@@ -1,0 +1,7 @@
+function,before,after
+get_wchan,0,1
+dequeue_task_fair,0,1
+switched_to_fair,0,1
+prio_changed_fair,0,1
+__wake_up_bit,1,1
+swake_up_all_locked,0,1

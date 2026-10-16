@@ -1,0 +1,8 @@
+function,source_file,load_first,load_second,linked,reason
+__wake_up_bit,kernel/sched/wait_bit.c,-22,-22,False,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+dequeue_task_fair,kernel/sched/fair.c,0,0,True,
+dl_server_init,kernel/sched/deadline.c,-22,-22,False,Caller passes invalid args into func#1 ('dl_server_init')
+get_wchan,kernel/sched/core.c,0,0,True,
+prio_changed_fair,kernel/sched/fair.c,0,0,True,
+swake_up_all_locked,kernel/sched/swait.c,0,0,True,
+switched_to_fair,kernel/sched/fair.c,0,0,True,

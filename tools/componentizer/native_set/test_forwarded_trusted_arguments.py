@@ -88,6 +88,11 @@ long guarded_read_conditional(struct item *p,int flag) { return p ? (flag ? cons
 long guarded_write_conditional(struct item *p,int flag,long value) { if(!p)return 3;p->value=value;return flag ? consume(p) : p->value; }
 long guarded_member_read(struct enclosing *p,int flag) { return p ? (flag ? enclosing_consume(p) : p->first.value) : 3; }
 long guarded_member_write(struct enclosing *p,int flag,long value) { if(!p)return 3;p->first.value=value;return flag ? enclosing_consume(p) : p->first.value; }
+long guarded_displaced_compare(struct displaced *p,struct displaced *other) { if(!p || p==other)return 3;return consume(&p->item); }
+long guarded_displaced_bad(struct displaced *p,struct displaced *other) { if(!p || p==other)return 3;return consume((struct item *)((char *)p+1)); }
+long guarded_displaced_loaded(struct displaced *p,struct displaced *other) { if(!p || p==other)return 3;return consume(p->item.next); }
+long guarded_displaced_explicit(struct displaced *p __attribute__((btf_decl_tag("arg:untrusted"))),struct displaced *other) { if(!p || p==other)return 3;return consume(&p->item); }
+long guarded_displaced_wrong_edge(struct displaced *p,int flag) { if(!p && flag)return 3;return consume(&p->item); }
 long unguarded_member_read(struct enclosing *p,int flag) { return flag ? enclosing_consume(p) : p->first.value; }
 long guarded_value_escape(struct item *p,struct item **out) { if(!p)return 3;*out=p;return consume(p); }
 long guarded_void_input(struct item *p) { if(!p)return 3;return p->value+consume(p)+void_input(p,p); }
@@ -142,6 +147,7 @@ long delayed_unused(struct item *p,int flag) { long n=opaque_scalar();return n+(
 long delayed_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
 long delayed_inferred(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
 long delayed_scalar_writer(struct scalar *p,int flag) { long n=opaque_scalar();p->value=n;return flag ? scalar_consume(p) : n; }'''
+SOURCE+='\nlong eager_scalar_writer(struct scalar *p) { p->value=3;return scalar_consume(p); }\n'
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
@@ -171,6 +177,9 @@ def main():
  incoming,n=re.subn(r'(^define[^\n]*@delayed_inferred\(ptr)( )',
      r'\1 "ebpfos.inferred.read.object"\2',incoming,flags=re.M)
  assert n==1
+ incoming,n=re.subn(r'(^define[^\n]*@eager_scalar_writer\(ptr)( )',
+     r'\1 "ebpfos.required.memory.extent"="8"\2',incoming,flags=re.M)
+ assert n==1
  for name,fact in [('inferred_direct','ebpfos.inferred.nonnull'),('closed_direct','ebpfos.closed.image.nonnull')]:
   incoming,n=re.subn(r'(^define[^\n]*@'+name+r'\(ptr)( )',
       r'\1 "'+fact+r'"\2',incoming,flags=re.M)
@@ -186,10 +195,13 @@ def main():
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
+ positive.add('guarded_displaced_compare')
+ negative.update({'guarded_displaced_bad','guarded_displaced_loaded','guarded_displaced_explicit','guarded_displaced_wrong_edge'})
  positive.update({'scalar_union_forward','scalar_union_alias_forward'})
  positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer','inferred_direct','closed_direct'})
  positive.update({'delayed_read','delayed_inferred'})
  negative.update({'delayed_unused','delayed_explicit','delayed_scalar_writer'})
+ negative.add('eager_scalar_writer')
  negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
  negative.update({'scalar_union_conditional','scalar_union_bad_offset','pointer_union_forward'})
  negative.add('scalar_pointer_union_forward')
@@ -206,6 +218,7 @@ def main():
  nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
  nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
+ nullable.add('guarded_displaced_compare')
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  assert 'ebpfos.inferred.read.object' in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]

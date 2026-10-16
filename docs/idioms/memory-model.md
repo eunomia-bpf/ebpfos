@@ -391,6 +391,19 @@ reload. All17 source operations, complete machine bodies and writer tables
 match. Sixty-five host controls, three invalid caller refusals and512 separate
 native/BPF lock observations pass; source link phases remain open.
 
+The [scheduler guarded-consumer replay](../../experiments/sch-file-link/forward-contracts-20261016/analysis.md)
+composes these same requirements after native/provider binding. Guarded uses
+may compare addresses and pass a fixed embedded member, provided the shared
+source-edge proof establishes the original input's non-NULL edge at every
+required use. Equality supplies no type or lifetime fact. Loaded pointers,
+unmatched offsets, escapes and explicit untrusted contracts remain excluded.
+Existing bounded-memory interfaces stay intact for pointer-free consumers;
+their actual native calls still undergo verification. The complete enclosing
+requirement is checked at every caller. Five original scheduler entries newly
+link, all267 residents remain unchanged, and source BPF instructions and owner
+rows are preserved. Two remaining callers still refuse their callback/key
+contracts. No kernel rule, field annotation, budget or runtime check is added.
+
 [Global scalar maxima/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
 extend this same paired contract with `arg:max:N` on 32/64-bit integers:
 every ordinary caller proves the complete physical register lies in `0..N`,

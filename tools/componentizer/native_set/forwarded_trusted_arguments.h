@@ -196,6 +196,15 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         return result;
       };
       auto select=[&](unsigned index,unsigned type,bool mayNull,uint64_t offset=0) {
+        // A pointer-free native consumer accepts the existing checked byte
+        // window. Requiring a trusted enclosing object would unnecessarily
+        // reject valid bounded-memory callers of a compiled writer. Preserve
+        // that interface, including calls in its entry block.
+        auto attributes=function.getAttributes();
+        if(!nativeRecordHasPointer(types,type) &&
+            (attributes.hasParamAttr(index,"ebpfos.required.memory.extent") ||
+             attributes.hasParamAttr(index,"ebpfos.record.writer.extent") ||
+             attributes.hasParamAttr(index,"ebpfos.enclosing.writer.extent")))return;
         auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
         // A consumer may receive an embedded member at a checked fixed
         // offset. Its different pointee cannot replace the enclosing source
@@ -326,13 +335,11 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             selected.count(argument.getArgNo()))continue;
         unsigned type=0;bool valid=true,observed=false;
         auto guarded=[&](Instruction *instruction) {
-          for(User *candidate:argument.users())if(auto *compare=nullComparison(candidate,&argument))
-            for(User *use:compare->users())if(auto *branch=dyn_cast<BranchInst>(use)) {
-              if(!branch->isConditional() || branch->getCondition()!=compare)continue;
-              unsigned nonNull=compare->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
-              if(dominance.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(nonNull)),instruction->getParent()))return true;
-            }
-          return false;
+          // Share the source-edge proof with checked uses, including a
+          // combined NULL/address-equality condition. Neither LLVM nonnull
+          // attributes nor another pointer's value establish this edge.
+          return ebpfos::image_nonnull_detail::sourceNonnullByBranch(
+              &argument,*instruction,dominance);
         };
         SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
         while(valid && !pending.empty()) {
@@ -340,6 +347,13 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
          if(!seen.insert(value).second)continue;
          for(User *user:value->users()) {
           if(isa<DbgInfoIntrinsic>(user) || (value==&argument && nullComparison(user,&argument)))continue;
+          // Address equality observes the pointer without publishing it or
+          // deriving an object capability from the other operand. The source
+          // comparison stays; the incoming object requirement is checked at
+          // every caller independently of its result.
+          if(auto *compare=dyn_cast<ICmpInst>(user);compare && compare->isEquality() &&
+              compare->getOperand(0)->getType()->isPointerTy() &&
+              compare->getOperand(0)->getType()==compare->getOperand(1)->getType())continue;
           if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
             APInt offset(types.layout.getIndexTypeSizeInBits(gep->getType()),0);
             if(gep->getPointerOperand()!=value || gep->getPointerAddressSpace() ||
@@ -385,9 +399,19 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
                   !pointer->type && guarded(call))continue;
               valid=false;break;
             }
-            if(value!=&argument ||
-                (type && !types.equivalent(type,found->second))) {valid=false;break;}
-            type=found->second;observed=true;
+            unsigned incoming=found->second;
+            if(value!=&argument) {
+              int64_t offset=0;
+              auto *base=GetPointerBaseWithConstantOffset(value,offset,types.layout);
+              auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
+              // Reuse the ordinary fixed-member/layout proof. A loaded
+              // pointer, dynamic/negative offset or unmatched enclosing
+              // record cannot impose this input's object requirement.
+              if(base!=&argument || offset<0 ||
+                  !(incoming=enclosingParameter(incoming,source,offset))) {valid=false;break;}
+            }
+            if(type && !types.equivalent(type,incoming)) {valid=false;break;}
+            type=incoming;observed=true;
             if(!nullable[callee].count(i) && !guarded(call)){valid=false;break;}
           }
           if(!valid)break;

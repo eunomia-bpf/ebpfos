@@ -2732,17 +2732,28 @@ struct ReadChains : PassInfoMixin<ReadChains> {
   }
 };
 
-// Metadata-only compatibility for retained units compiled before publication
-// was part of the checked argument classifier. No bodies/checks are rewritten.
+// Reconcile incoming requirements after native/provider binding on retained
+// units too. The same source/layout classifier checks each caller; it never
+// promotes a loaded pointer. Nullable selections retain their source arms.
 struct PublicationArguments : PassInfoMixin<PublicationArguments> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("publication arguments require EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
+    DIBuilder debug(module,true);
+    auto *file=debug.createFile("matching-image-publication-arguments","/");
+    DebugTypes descriptions(types,debug,file,true);
+    unsigned forwarded=ebpfos::native_set::describeForwardedTrustedArguments(module,types,
+        [&](unsigned id)->DIType * {
+          auto *type=descriptions.get(id);
+          return descriptions.supported ? type : nullptr;
+        });
+    debug.finalize();
     unsigned count=typedObjectParameters(module,types,true);
     if(verifyModule(module,&errs()))report_fatal_error("invalid publication arguments");
-    outs()<<json::Value(json::Object{{"publication_arguments",count}})<<'\n';
-    return count ? PreservedAnalyses::none():PreservedAnalyses::all();
+    outs()<<json::Value(json::Object{{"publication_arguments",count},
+        {"forwarded_arguments",forwarded}})<<'\n';
+    return PreservedAnalyses::none();
   }
 };
 

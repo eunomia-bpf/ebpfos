@@ -1,0 +1,8 @@
+function,same_source_bpf,same_diagnostic_bpf,same_owner_rows,source_slots_before,source_slots_after
+get_wchan,True,True,True,22,22
+dequeue_task_fair,True,True,True,46,46
+prio_changed_fair,True,True,True,21,21
+switched_to_fair,True,True,True,44,44
+__wake_up_bit,True,True,True,18,18
+dl_server_init,True,False,True,6,6
+swake_up_all_locked,True,False,True,20,20
