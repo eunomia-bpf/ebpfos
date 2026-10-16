@@ -277,3 +277,8 @@ Hold the compiler, source image and selected functions fixed while changing one 
 [loop scalar range](loop-scalar-range.md), [shared state extraction](shared-state-extraction.md), [duplicate image batches](duplicate-image-batches.md).
 
 The [October15 complete first-stop comparison/CSVs](../history/wk-runs/wk-busybox-open-scope-20261015T003254Z-result/first-stop-analysis.md) distinguishes18 new admissions,127 later-phase stops without admission and145 earlier-phase/admission regressions, including15 lost admissions. Another60 class changes and52 position changes within a phase have unestablished direction: changed bytecode positions cannot establish progress. All1,012 pairs retain both causes, positions and failing subprograms; phase movement does not remove remaining body/closure obligations. Four focused and23 existing publisher controls pass.
+
+
+## BusyBox190→187,October16
+
+The [complete180014 comparison/CSVs](../history/wk-runs/wk-busybox-open-scope-20261016T180014Z-result/admission-losses.md) has1 own-body gain and4 losses despite unchanged928 compilations and18 closures. cputime_adjust,has_pid_permissions,irq_can_handle_pm and task_dump_owner all change both actual ELF and authority protocol and reject named pointer/type checks at18/21/117/35. Retain all4 exact current diagnostic inputs;704 unchanged verdict keys reuse and exactly223 changed keys recheck. The separately measured RT281/EV281 has_pid_permissions version does not replace this rejection or supply its missing proof. Report named losses before net change;no single-rule attribution or retroactive runtime loss is inferred.

@@ -1,0 +1,4 @@
+normalized_cause,functions
+"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",2
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1
+pointer_provenance: # invalid mem access 'scalar',1

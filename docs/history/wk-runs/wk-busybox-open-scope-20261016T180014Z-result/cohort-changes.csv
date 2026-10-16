@@ -1,0 +1,6 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+i8042_command,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+cputime_adjust,own_body_admitted,lost,True,False,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+has_pid_permissions,own_body_admitted,lost,True,False,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+irq_can_handle_pm,own_body_admitted,lost,True,False,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+task_dump_owner,own_body_admitted,lost,True,False,pointer_provenance: # invalid mem access 'scalar',V,

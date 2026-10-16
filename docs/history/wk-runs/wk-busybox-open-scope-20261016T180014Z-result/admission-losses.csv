@@ -1,0 +1,5 @@
+function,owner,normalized_cause,own_body_verdict,instruction,failed_subprogram,input_state,verdict_reused,previous_cause,previous_instruction
+cputime_adjust,V,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",rejected,18,cputime_adjust,changed ELF and protocol,False,admitted,
+has_pid_permissions,V,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",rejected,21,has_pid_permissions,changed ELF and protocol,False,admitted,
+irq_can_handle_pm,V,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",rejected,117,irq_can_handle_pm,changed ELF and protocol,False,admitted,
+task_dump_owner,V,pointer_provenance: # invalid mem access 'scalar',rejected,35,task_dump_owner,changed ELF and protocol,False,admitted,
