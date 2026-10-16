@@ -1,3 +1,8 @@
+The current usefulness target is ordinary memory-management code without an
+existing extension hook: `is_mergeable_anon_vma`. Scheduler policy changes are
+excluded by the coordinator. The [superseded scheduler diagnostic](usefulness/superseded-scheduler.md)
+retains six completed KVM arms and the incomplete repetition scope.
+
 # Evaluation, 2026-10-16
 
 The follow-up runs fourteen focused KVM guests plus one preliminary compiled

@@ -63,7 +63,7 @@ after a newer image is verified. They are rebuildable from the committed kernel 
 
 ## Lanes
 
-EV (2026-10-16): 14 focused follow-up KVM arms pass; 185 installed (144/827 scheduler), 55 fixed-work entries observed (25 scheduler). Three ordinary guest pairs show 20.2–31.6% lower getrusage workload time after a live checked arithmetic improvement; identical-code controls −1.8/+3.8%. Full-run call spans native/old/new40/240/40ns expose startup sampling bias. Seven faulty real replacements reject; 2,960 entry-byte checks pass. Analyses/CSVs: `experiments/eval/`; RT/U artifact handoff `results/ev-eval-20261016-02/candidate/functions.json`. Next: integrate the generic guard, then an admitted policy with throughput/latency and fairness objectives. No whole-image batch; inherited 2,048-subprogram cap remains.
+EV (2026-10-16): Five paper questions and executed coverage/overhead/switching/safety cohorts are in `experiments/eval/`. Usefulness now targets already linked `is_mergeable_anon_vma` in ordinary memory management: propose an equality fast path and measure normal mmap/mprotect callers after live replacement. Scheduler policies are excluded by coordinator instruction; six completed scheduler diagnostic arms are preserved separately in `usefulness/superseded-scheduler.md`, with no benefit claim for the revised question. Prior getrusage arithmetic result remains historical. No whole-image batch; inherited 2,048-subprogram cap remains.
 
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
