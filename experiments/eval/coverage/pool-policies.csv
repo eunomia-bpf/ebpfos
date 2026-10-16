@@ -1,0 +1,9 @@
+case,mode,pool_size,native_fixed_calls,native_false_returns,native_high_map_calls,original_fixed_calls,original_false_returns,original_high_map_calls,revised_fixed_calls,revised_false_returns,revised_high_map_calls
+0,default-locked,1,0,0,0,0,0,0,0,0,0
+1,default-locked,8,0,0,0,0,0,0,0,0,0
+2,default-locked,32,0,0,0,0,0,0,0,0,0
+3,default-locked,64,0,0,0,0,0,0,0,0,0
+4,explicit-unlock,1,65536,0,0,32768,0,0,32768,32768,0
+5,explicit-unlock,8,8192,0,0,4096,0,0,4096,4096,0
+6,explicit-unlock,32,2048,0,2048,1024,0,1024,1024,0,1024
+7,explicit-unlock,64,1024,0,1024,512,0,512,512,0,512

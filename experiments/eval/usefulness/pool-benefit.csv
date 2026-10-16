@@ -1,0 +1,17 @@
+group,case,mode,pool_size,native_samples,original_samples,revised_samples,native_ns_per_update,original_ns_per_update,revised_ns_per_update,revised_over_original
+ordinary/repeat-00,0,default-locked,1,2,1,1,922.779,910.796,887.664,0.9746024356716542
+ordinary/repeat-00,1,default-locked,8,2,1,1,968.8115,959.207,981.193,1.0229210170484577
+ordinary/repeat-00,2,default-locked,32,2,1,1,1056.2665000000002,1036.528,1064.049,1.0265511399595573
+ordinary/repeat-00,3,default-locked,64,2,1,1,1069.83,1058.968,1140.484,1.0769768302724916
+ordinary/repeat-00,4,explicit-unlock,1,2,1,1,3294.95,4066.6,964.8,0.23724979098018
+ordinary/repeat-00,5,explicit-unlock,8,2,1,1,1096.226,1029.336,854.514,0.8301604140921914
+ordinary/repeat-00,6,explicit-unlock,32,2,1,1,981.134,968.802,1114.897,1.1507996473995719
+ordinary/repeat-00,7,explicit-unlock,64,2,1,1,946.8525,941.251,1162.795,1.2353718614907183
+ordinary/repeat-01,0,default-locked,1,2,1,1,981.1835,942.684,957.624,1.015848364881551
+ordinary/repeat-01,1,default-locked,8,2,1,1,1040.5045,970.122,1024.072,1.055611562257118
+ordinary/repeat-01,2,default-locked,32,2,1,1,1143.3870000000002,1123.335,1127.38,1.003600884865156
+ordinary/repeat-01,3,default-locked,64,2,1,1,1144.605,1193.955,1136.037,0.9514906340691233
+ordinary/repeat-01,4,explicit-unlock,1,2,1,1,4560.557,14880.214,1213.47,0.08154923040757345
+ordinary/repeat-01,5,explicit-unlock,8,2,1,1,1240.958,1111.888,995.569,0.8953860460765832
+ordinary/repeat-01,6,explicit-unlock,32,2,1,1,1049.745,1155.169,1208.265,1.045963837325967
+ordinary/repeat-01,7,explicit-unlock,64,2,1,1,1028.274,1024.397,1940.873,1.8946492424323775

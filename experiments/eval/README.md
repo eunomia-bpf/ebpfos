@@ -1,5 +1,28 @@
 # Evaluation, 2026-10-16
 
+<!-- pool-begin -->
+The ordinary memory-policy usefulness test now includes pools of 1, 8, 32 and
+64 guarded libsodium allocations. Six KVM guests pass 60 fixed jobs,
+2,752,512 updates, 336 COW checks and 882 access-fault probes. All 4,410
+allocations are freed. The existing full-source agent proposal is unchanged.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Locked loops have 0 calls; unlocked calls shrink with pool size, and the revised return matches the original above the map-count guard | [Paths](coverage/pool-analysis.md), [counts/returns](coverage/pool-policies.csv) |
+| Overhead | BusyBox and simple benchmarks retain all ratios and variation; no new per-call timing | [Costs/setup](overhead/pool-analysis.md), [command ratios](overhead/pool-job-ratios.csv) |
+| Switching | 36 loaded requests, 33 true retargets; only 13 overlap timed pool loops | [Overlap limits](switching/pool-analysis.md), [requests](switching/pool-requests.csv), [intervals](switching/pool-overlap.csv) |
+| Safety | 3 cold actual faulty-body refusals; data/COW/access/free and fresh work after native restoration pass | [Scope](safety/pool-analysis.md), [completions](safety/pool-completions.csv), [access probes](safety/pool-access.csv) |
+| Usefulness | Unlocked size 8 costs 10.5–17.0% less; sizes 32/64 are slower, and locked cases have no target calls | [Benefit and failures](usefulness/pool-analysis.md), [all comparisons](usefulness/pool-benefit.csv), [resources](usefulness/pool-resources.csv) |
+
+Raw: `results/ev-eval-20261016-27/`. This reuses the earlier memory-policy
+image and verified bodies, with only one selected memory entry and other code
+native. Size-1 original cost varies 3.7x, so its large gain is not a stable
+estimate. Fork/COW is outside loop timing here; the earlier one-allocation
+result is not a directly comparable pool-size control. No new policy, kernel,
+product-runtime, verifier/JIT, authority or budget change; no whole-image batch.
+[Runner](pool_run.py), [reader](pool_report.py). The five RQs stay unchanged.
+<!-- pool-end -->
+
 <!-- proc-begin -->
 Ordinary procfs permission coverage now includes16 mount/credential cases,
 not only default-mode allows. Eight KVM guests pass 80 jobs and
