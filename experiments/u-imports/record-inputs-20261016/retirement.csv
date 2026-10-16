@@ -1,0 +1,3 @@
+path,allocated_bytes,files,analysis,pushed_analysis_commit,active_readers
+results/u-writer-producers-20261016,123838464,6677,experiments/u-imports/record-inputs-20261016/analysis.md,5fd173aa2ddaa5234deabeecc9ce3eba0d2e7ff8,0
+.build/u-writer-producers-20261016,4065521664,9807,experiments/u-imports/record-inputs-20261016/analysis.md,5fd173aa2ddaa5234deabeecc9ce3eba0d2e7ff8,0
