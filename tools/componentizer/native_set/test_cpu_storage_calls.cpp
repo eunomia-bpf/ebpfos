@@ -46,7 +46,7 @@ int main(int argc,char **argv) {
   auto siteAttributes=site->getAttributes().removeFnAttribute(context,"ebpfos.native.call");
   auto otherAttributes=other ? other->getAttributes().removeFnAttribute(context,"ebpfos.native.call"):AttributeList{};
   std::string incoming;raw_string_ostream incomingStream(incoming);module->print(incomingStream,nullptr);
-  unsigned count=ebpfos::native_set::outlineCpuStorageCalls(*module);
+  unsigned count=ebpfos::native_set::outlineStorageCalls(*module);
   bool valid=mode=="valid" || mode=="repeat" || paired;assert(count==(paired ? 2u:unsigned(valid)));
   if(valid) {
    assert(!verifyModule(*module,&errs()));
@@ -67,7 +67,7 @@ int main(int argc,char **argv) {
     assert((target==forward)==(mode=="same-attributes"));
    }
    std::string once;raw_string_ostream onceStream(once);module->print(onceStream,nullptr);
-   assert(ebpfos::native_set::outlineCpuStorageCalls(*module)==0);
+   assert(ebpfos::native_set::outlineStorageCalls(*module)==0);
    std::string twice;raw_string_ostream twiceStream(twice);module->print(twiceStream,nullptr);assert(once==twice);
   } else assert(site->getArgOperand(0)==original || mode=="loaded" || mode=="null" || mode=="scalar" || mode=="map" || mode=="variable-offset" || mode=="negative-offset" || mode=="formal" || mode=="select" || mode=="overflow-offset");
   if(!valid) {std::string unchanged;raw_string_ostream stream(unchanged);module->print(stream,nullptr);assert(incoming==unchanged);}

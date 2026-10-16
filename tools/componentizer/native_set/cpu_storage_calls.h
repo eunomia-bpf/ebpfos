@@ -4,6 +4,7 @@
 #include "../idioms/percpu_area_types.h"
 #include "declarations.h"
 #include "call_witness.h"
+#include "bound_object_consumers.h"
 #include "../plan/koperation_result.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
@@ -33,21 +34,93 @@ inline bool directCpuStorage(llvm::Value *value,const llvm::DataLayout &layout) 
       global && global->isDeclaration() && global->getSection()==".ksyms" &&
       global->getMetadata("ebpfos.percpu.area.root");
 }
+// Only an address of persistent, mutable kernel storage participates. Reading
+// a pointer from that storage does not inherit its allocation or lifetime.
+inline std::optional<std::pair<llvm::GlobalVariable *,uint64_t>> directGlobalStorage(
+    llvm::Value *value,const llvm::DataLayout &layout) {
+  using namespace llvm;
+  APInt offset(64,0);
+  while(auto *gep=dyn_cast<GEPOperator>(value)) {
+    APInt part(64,0);bool overflow=false;
+    if(gep->getPointerAddressSpace() || !gep->accumulateConstantOffset(layout,part))return {};
+    offset=offset.sadd_ov(part,overflow);if(overflow)return {};
+    value=gep->getPointerOperand();
+  }
+  auto *global=dyn_cast<GlobalVariable>(value);
+  if(offset.isNegative() || !global || !global->isDeclaration() || global->isConstant() ||
+      global->isThreadLocal() || global->getAddressSpace() || global->getSection()!=".ksyms")return {};
+  return std::pair{global,offset.getZExtValue()};
+}
+inline bool persistentKernelStorage(ImageTypes &types,llvm::Value *value,unsigned target,
+    const llvm::SmallPtrSetImpl<const btf_type *> &allocated,
+    const StaticDataIdentities &identities) {
+  auto storage=directGlobalStorage(value,types.layout);if(!storage)return false;
+  auto [global,offset]=*storage;
+  // Share the earlier source/native extent, layout, declaration and local
+  // symbol checks. A .ksyms spelling alone establishes none of those facts.
+  unsigned root=boundNativeAllocation(*global,types,allocated,identities);
+  if(!root)return false;
+  // Match a complete record or a complete embedded record/array element,
+  // preserving every qualifier and rejecting unions and pointer dereferences.
+  std::set<std::pair<unsigned,uint64_t>> seen;
+  auto match=[&](auto &&self,unsigned id,uint64_t at)->bool {
+    if(!seen.insert({id,at}).second || types.declarationTags.count(id))return false;
+    auto *record=types.image.type(id);if(!record)return false;
+    if(btf_is_typedef(record))return self(self,record->type,at);
+    // Native compilation units can retain distinct IDs for the same complete
+    // C record. Require its exact nominal graph, including all qualifiers and
+    // declaration contracts, rather than equating different shapes by name.
+    if(!at && btf_is_struct(record) && record->size) {
+      std::set<std::pair<unsigned,unsigned>> graph;
+      if(id==target || types.image.sameGraph(id,target,graph))return true;
+    }
+    if(btf_is_array(record)) {
+      auto *array=btf_array(record);auto bytes=btf__resolve_size(types.image.data,array->type);
+      return bytes>0 && at/uint64_t(bytes)<array->nelems &&
+          self(self,array->type,at%uint64_t(bytes));
+    }
+    if(!btf_is_struct(record) || at>=record->size)return false;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      const auto &field=btf_members(record)[i];auto bit=btf_member_bit_offset(record,i);
+      auto bytes=btf__resolve_size(types.image.data,field.type);
+      if(!btf_member_bitfield_size(record,i) && !(bit%8) && bytes>0 && at>=bit/8 &&
+          at-bit/8<uint64_t(bytes) && self(self,field.type,at-bit/8))return true;
+    }
+    return false;
+  };
+  return match(match,root,offset);
+}
+// Keep an immutable literal operand in the outlined body. It stays the same
+// allocation and native-call operand, rather than becoming a trusted formal.
+inline bool readonlyLiteral(llvm::Value *value) {
+  using namespace llvm;
+  auto *constant=dyn_cast<Constant>(value);if(!constant)return false;
+  auto *global=dyn_cast<GlobalVariable>(constant->stripPointerCasts());
+  auto *array=global ? dyn_cast<ArrayType>(global->getValueType()):nullptr;
+  return global && global->hasDefinitiveInitializer() && global->isConstant() &&
+      !global->isThreadLocal() && !global->getAddressSpace() &&
+      array && array->getNumElements() && array->getElementType()->isIntegerTy(8) &&
+      (isa<ConstantDataArray>(global->getInitializer()) ||
+       isa<ConstantAggregateZero>(global->getInitializer()));
+}
 // Compile the unchanged native call in a separately checked global function.
 // The ordinary caller must supply the exact BTF object; the global retains its
 // checked trusted input and the original native call is checked again. This
 // composes existing global/kfunc contracts, without changing a verifier rule.
-inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
+inline unsigned outlineStorageCalls(llvm::Module &module) {
   using namespace llvm;
   const char *imagePath=std::getenv("EBPFOS_TYPE_BTF"),*listPath=std::getenv("EBPFOS_NATIVE_SET");
   if(!imagePath || !listPath)return 0;
   SmallVector<CallInst *,8> calls;
   for(Function &function:module) {
-    if(function.getName().starts_with("__ebpfos_cpu_native_"))continue;
+    if(function.getName().starts_with("__ebpfos_cpu_native_") ||
+        function.getName().starts_with("__ebpfos_storage_native_"))continue;
     for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallInst>(&instruction)) {
       bool pointer=false,storage=true;
       for(Value *argument:call->args())if(argument->getType()->isPointerTy()) {
-        pointer=true;storage &= directCpuStorage(argument,module.getDataLayout());
+        bool object=directCpuStorage(argument,module.getDataLayout()) ||
+            directGlobalStorage(argument,module.getDataLayout()).has_value();
+        pointer |= object;storage &= object || readonlyLiteral(argument);
       }
       if(pointer && storage && call->getCalledFunction() && existingKoperationMetadata(*call,"ebpfos.native.entry"))
         calls.push_back(call);
@@ -55,8 +128,17 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
   }
   if(calls.empty())return 0;
   ImageTypes types(imagePath,module.getDataLayout());auto list=read(listPath);
+  SmallPtrSet<const btf_type *,16> allocated;
+  for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
+    auto *section=types.image.type(id);if(!btf_is_datasec(section))continue;
+    auto name=types.image.name(id);if(name!=".data" && name!=".bss")continue;
+    for(unsigned i=0;i<btf_vlen(section);++i)
+      allocated.insert(types.image.type(btf_var_secinfos(section)[i].type));
+  }
+  StaticDataIdentities identities(imagePath);
   std::unique_ptr<DIBuilder> descriptionsBuilder;DIFile *file=nullptr;DICompileUnit *unit=nullptr;
-  DenseMap<Function *,SmallVector<std::pair<AttributeList,Function *>,2>> forwarders;
+  struct Variant {AttributeList attributes;Function *function;SmallVector<Value *,5> captures;};
+  DenseMap<Function *,SmallVector<Variant,2>> forwarders;
   unsigned changed=0;
   for(CallInst *call:calls) {
     auto *native=call->getCalledFunction();auto *record=native->getMetadata("ebpfos.native.entry");
@@ -82,7 +164,7 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
     auto entry=list.entries.find(name->getString().str());if(entry==list.entries.end())continue;
     StringRef flags=entry->second.arguments.back();uint64_t bits=0;
     if(flags!="KF_DESTRUCTIVE" && (flags.getAsInteger(0,bits) || (bits!=0 && bits!=64)))continue;
-    bool valid=true;
+    bool valid=true;SmallVector<Value *,5> captures(call->arg_size(),nullptr);
     for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]])
       valid &= !flag && index==-1 && name=="bpf_kfunc";
     for(unsigned i=0;i<call->arg_size();++i) {
@@ -98,8 +180,16 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
         unsigned target=type && btf_is_ptr(type) ? type->type:0;
         while(target && btf_is_typedef(types.image.type(target)))target=types.image.type(target)->type;
         auto *record=types.image.type(target);
+        if(readonlyLiteral(call->getArgOperand(i))) {
+          auto *scalar=record && btf_is_const(record) ? types.image.type(record->type):nullptr;
+          valid &= physical->isPointerTy() && !physical->getPointerAddressSpace() &&
+              scalar && btf_is_int(scalar) && scalar->size==1;
+          captures[i]=call->getArgOperand(i);continue;
+        }
         valid &= physical->isPointerTy() && !physical->getPointerAddressSpace() && record &&
             btf_is_struct(record) && record->size;
+        if(valid && !directCpuStorage(call->getArgOperand(i),module.getDataLayout()))
+          valid &= persistentKernelStorage(types,call->getArgOperand(i),target,allocated,identities);
       }
     }
     if(!valid)continue;
@@ -107,10 +197,14 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
     // Call-site attributes can express different facts even for one native
     // target. Never apply one caller's alignment, memory or value promises
     // to another caller through a shared compiled body.
-    for(auto &[attributes,function]:variants)
-      if(attributes==call->getAttributes()){forward=function;break;}
+    for(auto &variant:variants)
+      if(variant.attributes==call->getAttributes() && variant.captures==captures)
+        {forward=variant.function;break;}
     if(!forward) {
-      std::string name="__ebpfos_cpu_native_"+native->getName().str();
+      bool cpuOnly=true;
+      for(Value *argument:call->args())if(argument->getType()->isPointerTy())
+        cpuOnly &= directCpuStorage(argument,module.getDataLayout());
+      std::string name=(cpuOnly ? "__ebpfos_cpu_native_":"__ebpfos_storage_native_")+native->getName().str();
       if(!variants.empty())name+="_call_"+std::to_string(variants.size());
       if(module.getNamedValue(name))continue;
       if(!descriptionsBuilder) {
@@ -121,27 +215,48 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
       DebugTypes descriptions(types,debug,file,true);
       auto *signature=dyn_cast_or_null<DISubroutineType>(descriptions.get(function->type));
       if(!signature || !descriptions.supported)continue;
+      SmallVector<Type *,5> parameters;SmallVector<Metadata *,6> parameterDescriptions{signature->getTypeArray()[0]};
+      for(unsigned i=0;i<call->arg_size();++i)if(!captures[i]) {
+        parameters.push_back(call->getArgOperand(i)->getType());
+        parameterDescriptions.push_back(signature->getTypeArray()[i+1]);
+      }
+      bool captured=llvm::any_of(captures,[](Value *value){return value;});
+      if(captured)signature=debug.createSubroutineType(debug.getOrCreateTypeArray(parameterDescriptions));
       if(!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"CPU storage calls",true,"",0);
-      forward=Function::Create(native->getFunctionType(),GlobalValue::ExternalLinkage,name,module);
+      forward=Function::Create(FunctionType::get(call->getType(),parameters,false),GlobalValue::ExternalLinkage,name,module);
       forward->setCallingConv(native->getCallingConv());forward->setSection(".text");
       forward->addFnAttr(Attribute::NoInline);
       auto *scope=debug.createFunction(file,name,name,file,1,signature,1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
       scope->replaceUnit(unit);forward->setSubprogram(scope);
       auto tags=debug.getOrCreateArray({MDTuple::get(module.getContext(),{
           MDString::get(module.getContext(),"btf_decl_tag"),MDString::get(module.getContext(),"arg:trusted")})});
-      for(unsigned i=0;i<call->arg_size();++i)
+      for(unsigned i=0;i<parameters.size();++i)
         debug.createParameterVariable(scope,"argument_"+std::to_string(i),i+1,file,1,
             cast<DIType>(signature->getTypeArray()[i+1]),true,DINode::FlagZero,
-            call->getArgOperand(i)->getType()->isPointerTy() ? tags:nullptr);
+            parameters[i]->isPointerTy() ? tags:nullptr);
       IRBuilder<> builder(BasicBlock::Create(module.getContext(),"entry",forward));
       builder.SetCurrentDebugLocation(DILocation::get(module.getContext(),1,0,scope));
-      SmallVector<Value *,5> arguments;for(Argument &argument:forward->args())arguments.push_back(&argument);
+      SmallVector<Value *,5> arguments;unsigned argument=0;
+      for(Value *capture:captures)arguments.push_back(capture ? capture:forward->getArg(argument++));
       auto *next=builder.CreateCall(native,arguments);next->setCallingConv(native->getCallingConv());
       next->setAttributes(call->getAttributes());markNativeCall(*next,record);
       if(call->getType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(next);
-      variants.push_back({call->getAttributes(),forward});
+      variants.push_back({call->getAttributes(),forward,captures});
     }
-    call->setCalledFunction(forward);markNativeCall(*call,nullptr);++changed;
+    if(llvm::any_of(captures,[](Value *value){return value;})) {
+      SmallVector<Value *,5> arguments;SmallVector<AttributeSet,5> attributes;
+      for(unsigned i=0;i<call->arg_size();++i)if(!captures[i]) {
+        arguments.push_back(call->getArgOperand(i));attributes.push_back(call->getAttributes().getParamAttrs(i));
+      }
+      auto *next=CallInst::Create(forward->getFunctionType(),forward,arguments,"",call);
+      next->takeName(call);next->setCallingConv(call->getCallingConv());
+      next->setTailCallKind(call->getTailCallKind());next->copyMetadata(*call);
+      next->setAttributes(AttributeList::get(module.getContext(),
+          call->getAttributes().getFnAttrs().removeAttribute(module.getContext(),Attribute::Memory),
+          call->getAttributes().getRetAttrs(),attributes));
+      markNativeCall(*next,nullptr);call->replaceAllUsesWith(next);call->eraseFromParent();
+    } else {call->setCalledFunction(forward);markNativeCall(*call,nullptr);}
+    ++changed;
   }
   if(descriptionsBuilder)descriptionsBuilder->finalize();return changed;
 }

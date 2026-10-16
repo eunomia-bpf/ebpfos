@@ -1,0 +1,11 @@
+function,arm,native_object,rc,full_load,own_verdict,stop,object_sha256
+_raw_read_lock,before,tasklist_lock,-22,0,not_checked,R1 must be referenced or trusted,a9b9a8f9d1ac8a5ba354dc9fe37e94ed9439f9b96e14a282a383722be93351a7
+_raw_read_lock,after,tasklist_lock,0,1,admitted,,64730b92c8d982ed72741c5dc5258374b5260aaa0f18f6c1a888d95106eb58f3
+_raw_read_unlock,before,tasklist_lock,-22,0,not_checked,R1 must be referenced or trusted,a79a81ee368842cb07a26443184d9dc82d19b8f83df6b27e71228cbe5b3632bc
+_raw_read_unlock,after,tasklist_lock,0,1,admitted,,876ba27815016b93cf32ec52648b017667146fef184231c605ddce6fc5186210
+_raw_write_lock,before,tasklist_lock,-22,0,not_checked,R1 must be referenced or trusted,3bf5c51bdc367f48bbe2e6398936b662788881e1f266a433ca23808e304833cb
+_raw_write_lock,after,tasklist_lock,-22,0,not_checked,R1 must be referenced or trusted,3bf5c51bdc367f48bbe2e6398936b662788881e1f266a433ca23808e304833cb
+_raw_write_unlock,before,tasklist_lock,-22,0,not_checked,R1 must be referenced or trusted,bbf0ac6a309c4b2f6660d42bf48081ac88950de52c8e0f1c0b84a48ef6d7805f
+_raw_write_unlock,after,tasklist_lock,-22,0,not_checked,R1 must be referenced or trusted,bbf0ac6a309c4b2f6660d42bf48081ac88950de52c8e0f1c0b84a48ef6d7805f
+_raw_spin_lock,before,jiffies_lock,-22,0,not_checked,R1 must be referenced or trusted,8afa3be32212c74581dee2adfda600178fb9c48a187d4b80ccb0591186175de5
+_raw_spin_lock,after,jiffies_lock,-22,0,not_checked,R1 must be referenced or trusted,8afa3be32212c74581dee2adfda600178fb9c48a187d4b80ccb0591186175de5

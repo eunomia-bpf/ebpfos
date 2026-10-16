@@ -1,0 +1,8 @@
+case,rc,own_verdict,failed_body,stop,instruction,object_sha256
+valid,-13,rejected,__ebpfos_storage_native____ratelimit,"write into map forbidden, value_size=62 off=0 size=1",7,d33112d3c2f00451453196fab8e497b427a551976749dac6d5c72ba56c3113ca
+null,-22,not_checked,,Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974'),,a94414d4d2462bfb050393b03a4bafb5e793182fe05d59967fa2353d9b0f02fc
+scalar,-22,not_checked,,Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974'),,c711bab2e6ee5bbf6145fb411bbcdd14d8b38248e98d5054a75683fb4b9d980b
+map,-13,not_checked,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,0545bf58e869697eee8dd108100990e6c2f47be64285a027526fdf469b805222
+interior,-13,not_checked,,Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974'),,f7d2409e9001c5909a5629ccea271fb47c6187c0076bdb77e87ab4739e923d26
+wrong-object,-13,not_checked,,Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974'),,d90460706c0431286c1b41d6d048a8023929b029f4d4377d05ce30194f2a3f68
+cpu-template,-22,not_checked,,Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974'),,0b29f6dd7b950fac569a8b3ec075f0f7569eaaace761ddaffca84b7500ea689f

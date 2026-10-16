@@ -1,0 +1,73 @@
+suite,case,expected,outlined,passed
+native globals,record,1,1,1
+native globals,embedded,1,1,1
+native globals,array-element,1,1,1
+native globals,nested-array,1,1,1
+native globals,typedef,1,1,1
+native globals,loaded,0,0,1
+native globals,map,0,0,1
+native globals,initializer,0,0,1
+native globals,constant,0,0,1
+native globals,variable-offset,0,0,1
+native globals,negative-offset,0,0,1
+native globals,overflow-offset,0,0,1
+native globals,interior,0,0,1
+native globals,one-past,0,0,1
+native globals,missing-var,0,0,1
+native globals,ambiguous-var,0,0,1
+native globals,extern-var,0,0,1
+native globals,missing-allocation,0,0,1
+native globals,init-section,0,0,1
+native globals,exit-section,0,0,1
+native globals,readonly-section,0,0,1
+native globals,cpu-template,0,0,1
+native globals,qualified-record,0,0,1
+native globals,pointer-cell,0,0,1
+native globals,union,0,0,1
+native globals,null,0,0,1
+native globals,scalar,0,0,1
+native globals,collision,0,0,1
+native globals,special-native,0,0,1
+native globals,readonly-literal,1,1,1
+native globals,same-literal,1,2,1
+native globals,different-literals,1,2,1
+native globals,odr-literal,1,1,1
+native globals,interposable-literal,0,0,1
+native globals,external-literal,0,0,1
+native globals,literal-first,1,1,1
+native globals,memory-effects-literal,1,1,1
+native globals,different-attributes-literal,1,2,1
+native globals,duplicate-record,1,1,1
+native globals,different-record-name,0,0,1
+native globals,different-record-size,0,0,1
+native globals,different-record-field,0,0,1
+native globals,different-record-tag,0,0,1
+native globals,missing-source,0,0,1
+native globals,wrong-extent,0,0,1
+native globals,source-expression,0,0,1
+native globals,external-initialization,0,0,1
+native globals,writable-literal,0,0,1
+native globals,qualified-literal,0,0,1
+native globals,literal-only,0,0,1
+existing CPU storage,valid,1,1,1
+existing CPU storage,repeat,1,1,1
+existing CPU storage,loaded,0,0,1
+existing CPU storage,null,0,0,1
+existing CPU storage,scalar,0,0,1
+existing CPU storage,map,0,0,1
+existing CPU storage,variable-offset,0,0,1
+existing CPU storage,negative-offset,0,0,1
+existing CPU storage,formal,0,0,1
+existing CPU storage,select,0,0,1
+existing CPU storage,overflow-offset,0,0,1
+existing CPU storage,other-helper,0,0,1
+existing CPU storage,missing-root,0,0,1
+existing CPU storage,missing-native,0,0,1
+existing CPU storage,wrong-native,0,0,1
+existing CPU storage,noreturn,0,0,1
+existing CPU storage,musttail,0,0,1
+existing CPU storage,koperation-metadata,0,0,1
+existing CPU storage,koperation-attribute,0,0,1
+existing CPU storage,collision,0,0,1
+existing CPU storage,same-attributes,2,2,1
+existing CPU storage,different-attributes,2,2,1

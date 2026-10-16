@@ -25,9 +25,9 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
     bool changed = component_link::finalizeSubprograms(module);
     component_link::checkMemoryCallContracts(module);
     changed |= ebpfos::lowerPointerPredicates(module) != 0;
-    unsigned cpuCalls=ebpfos::native_set::outlineCpuStorageCalls(module);
-    if(cpuCalls)llvm::errs()<<"CPU_STORAGE_CALLS "<<cpuCalls<<'\n';
-    changed |= cpuCalls!=0;
+    unsigned storageCalls=ebpfos::native_set::outlineStorageCalls(module);
+    if(storageCalls)llvm::errs()<<"NATIVE_STORAGE_CALLS "<<storageCalls<<'\n';
+    changed |= storageCalls!=0;
     unsigned exits=component_link::materializeUnreachableExits(module);
     if(exits)llvm::errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
     changed |= exits!=0;

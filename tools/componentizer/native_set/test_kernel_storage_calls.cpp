@@ -1,0 +1,176 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// The selector supplies checked interfaces, never a pointer read or cast.
+#include "cpu_storage_calls.h"
+#include "llvm/AsmParser/Parser.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Support/SourceMgr.h"
+#include <cassert>
+#include <fstream>
+using namespace llvm;
+int main(int argc,char **argv) {
+  assert(argc==2);std::string directory=argv[1];
+  std::ofstream(directory+"/native.def")<<"NATIVE_FUNCTION(native_probe, native_probe, 0)\n";
+  setenv("EBPFOS_NATIVE_SET",(directory+"/native.def").c_str(),1);
+  struct Case {const char *name;bool accepted;};
+  Case cases[]={{"record",true},{"embedded",true},{"array-element",true},
+      {"nested-array",true},{"typedef",true},{"loaded",false},{"map",false},
+      {"initializer",false},{"constant",false},{"variable-offset",false},
+      {"negative-offset",false},{"overflow-offset",false},{"interior",false},
+      {"one-past",false},{"missing-var",false},{"ambiguous-var",false},
+      {"extern-var",false},{"missing-allocation",false},{"init-section",false},
+      {"exit-section",false},{"readonly-section",false},{"cpu-template",false},
+      {"qualified-record",false},{"pointer-cell",false},{"union",false},
+      {"null",false},{"scalar",false},{"collision",false},{"special-native",false},
+      {"readonly-literal",true},{"same-literal",true},{"different-literals",true},
+      {"odr-literal",true},{"interposable-literal",false},{"external-literal",false},
+      {"literal-first",true},{"memory-effects-literal",true},{"different-attributes-literal",true},
+      {"duplicate-record",true},{"different-record-name",false},{"different-record-size",false},
+      {"different-record-field",false},{"different-record-tag",false},
+      {"missing-source",false},{"wrong-extent",false},{"source-expression",false},
+      {"external-initialization",false},
+      {"writable-literal",false},{"qualified-literal",false},{"literal-only",false}};
+  std::puts("case,expected,outlined");
+  for(auto test:cases) {
+    StringRef mode=test.name;bool literal=mode.contains("literal");
+    bool firstLiteral=mode=="literal-first";
+    bool paired=mode=="same-literal" || mode=="different-literals" || mode=="different-attributes-literal";
+    btf *image=btf__new_empty();assert(image);
+    unsigned i32=btf__add_int(image,"int",4,BTF_INT_SIGNED);
+    unsigned i64=btf__add_int(image,"long",8,BTF_INT_SIGNED);
+    unsigned record=btf__add_struct(image,"record",8);assert(!btf__add_field(image,"value",i64,0,0));
+    unsigned pointer=btf__add_ptr(image,record),object=record,offset=0;
+    if(mode=="embedded") {object=btf__add_struct(image,"outer",16);assert(!btf__add_field(image,"prefix",i64,0,0));assert(!btf__add_field(image,"record",record,64,0));offset=8;}
+    if(mode=="array-element" || mode=="nested-array") {object=btf__add_array(image,i32,record,3);offset=8;}
+    if(mode=="nested-array") {unsigned array=object;object=btf__add_struct(image,"outer",32);assert(!btf__add_field(image,"prefix",i64,0,0));assert(!btf__add_field(image,"records",array,64,0));offset=16;}
+    if(mode=="typedef")object=btf__add_typedef(image,"record_alias",record);
+    if(mode=="qualified-record")object=btf__add_const(image,record);
+    if(mode=="pointer-cell")object=pointer;
+    if(mode=="union") {object=btf__add_union(image,"overlay",8);assert(!btf__add_field(image,"record",record,0,0));}
+    if(mode=="array-element" || mode=="nested-array") {
+      unsigned array=object;auto bytes=btf__resolve_size(image,array);
+      object=btf__add_struct(image,"__btf_global_storage_fixture",bytes);
+      assert(!btf__add_field(image,"__value",array,0,0));
+    }
+    unsigned var=btf__add_var(image,"kernel_storage",mode=="extern-var" ? BTF_VAR_GLOBAL_EXTERN:BTF_VAR_GLOBAL_ALLOCATED,object);
+    if(mode=="ambiguous-var")assert(btf__add_var(image,"kernel_storage",BTF_VAR_STATIC,object)>0);
+    if(mode!="missing-allocation") {
+      const char *section=mode=="init-section" ? ".init.data":mode=="exit-section" ? ".exit.data":
+          mode=="readonly-section" ? ".rodata":mode=="cpu-template" ? ".data..percpu":".bss";
+      auto bytes=btf__resolve_size(image,object);assert(bytes>0);
+      assert(btf__add_datasec(image,section,bytes)>0);assert(!btf__add_datasec_var_info(image,var,0,bytes));
+    }
+    unsigned byte=btf__add_int(image,"char",1,BTF_INT_CHAR),constant=btf__add_const(image,byte);
+    unsigned literalPointer=btf__add_ptr(image,mode=="qualified-literal" ? byte:constant);
+    if(mode.contains("record") && mode!="record" && mode!="qualified-record") {
+      unsigned duplicate=btf__add_struct(image,mode=="different-record-name" ? "other":"record",
+          mode=="different-record-size" ? 16:8);
+      assert(!btf__add_field(image,"value",mode=="different-record-field" ? i32:i64,0,0));
+      if(mode=="different-record-tag")assert(btf__add_decl_tag(image,"other_contract",duplicate,-1)>0);
+      pointer=btf__add_ptr(image,duplicate);
+    }
+    unsigned proto=btf__add_func_proto(image,i32);
+    if(firstLiteral)assert(!btf__add_func_param(image,"text",literalPointer));
+    assert(!btf__add_func_param(image,"input",pointer));
+    if(literal && !firstLiteral)assert(!btf__add_func_param(image,"text",literalPointer));
+    unsigned native=btf__add_func(image,"native_probe",BTF_FUNC_EXTERN,proto);
+    unsigned cpuNative=btf__add_func(image,"mlock_folio_batch",BTF_FUNC_EXTERN,proto);
+    if(mode=="special-native")assert(btf__add_decl_tag(image,"arg:nullable",native,0)>0);
+    unsigned size=0;auto *data=btf__raw_data(image,&size);assert(data);
+    {std::ofstream out(directory+"/types.btf",std::ios::binary);out.write(static_cast<const char *>(data),size);}
+    if(mode=="record") {
+      {std::ofstream out(directory+"/cpu.btf",std::ios::binary);out.write(static_cast<const char *>(data),size);}
+      std::ofstream(directory+"/cpu.def")<<"NATIVE_FUNCTION(mlock_folio_batch, mlock_folio_batch, 0)\n";
+      std::ofstream(directory+"/cpu.ll")<<"target datalayout=\"e-p:64:64-i64:64-n8:16:32:64\"\n"
+          "@__percpu_area=external global [64 x i8],section \".ksyms\",!ebpfos.percpu.area.root !0\n"
+          "declare !ebpfos.native.entry !1 i32 @mlock_folio_batch(ptr) section \".ksyms\"\n"
+          "define i32 @root(){\n%cpu=call ptr inttoptr(i64 154 to ptr)(ptr @__percpu_area)\n"
+          "%v=call i32 @mlock_folio_batch(ptr %cpu),!ebpfos.native.entry !1\nret i32 %v\n}\n"
+          "!0=!{}\n!1=!{!\"mlock_folio_batch\",!\"mlock_folio_batch\",i32 "<<cpuNative<<",i32 "<<proto<<"}\n";
+    }
+    setenv("EBPFOS_TYPE_BTF",(directory+"/types.btf").c_str(),1);
+    LLVMContext context;SMDiagnostic error;
+    auto bytes=btf__resolve_size(image,object);assert(bytes>0);
+    std::string shape="["+std::to_string(bytes+(mode=="wrong-extent" ? 8:0))+" x i8]";
+    std::string storage="@kernel_storage=external global "+shape+",section \".ksyms\"\n";
+    if(mode=="initializer")storage="@kernel_storage=global "+shape+" zeroinitializer,section \".ksyms\"\n";
+    if(mode=="constant")storage="@kernel_storage=external constant "+shape+",section \".ksyms\"\n";
+    if(mode=="map")storage="@kernel_storage=external global "+shape+"\n";
+    if(literal)storage+="@literal=private "+std::string(mode=="writable-literal" ? "global":"constant")+
+        " [4 x i8] c\"abc\\00\"\n@second=private constant [4 x i8] c\"def\\00\"\n";
+    std::string address="%address=getelementptr i8,ptr @kernel_storage,i64 "+std::to_string(offset)+"\n";
+    if(mode=="negative-offset")address="%address=getelementptr i8,ptr @kernel_storage,i64 -1\n";
+    if(mode=="overflow-offset")address="%base=getelementptr i8,ptr @kernel_storage,i64 9223372036854775807\n%address=getelementptr i8,ptr %base,i64 1\n";
+    if(mode=="interior")address="%address=getelementptr i8,ptr @kernel_storage,i64 1\n";
+    if(mode=="one-past")address="%address=getelementptr i8,ptr @kernel_storage,i64 8\n";
+    if(mode=="variable-offset")address="%address=getelementptr i8,ptr @kernel_storage,i64 %n\n";
+    if(mode=="loaded")address="%address=load ptr,ptr @kernel_storage\n";
+    if(mode=="null")address="%address=inttoptr i64 0 to ptr\n";
+    if(mode=="scalar")address="%address=inttoptr i64 17 to ptr\n";
+    auto module=parseAssemblyString("target datalayout=\"e-p:64:64-i64:64-n8:16:32:64\"\n"+storage+
+        "declare i32 @native_probe(ptr"+std::string(literal ? ",ptr":"")+
+        ") section \".ksyms\"\ndefine i32 @root(i64 %n){\n"+address+
+        "%v=call i32 @native_probe(ptr "+(firstLiteral ? std::string("@literal,ptr %address"):
+        std::string(mode=="literal-only" ? "@literal":"%address")+(literal ? ",ptr @literal":""))+
+        ")\nret i32 %v\n}\n",error,context);assert(module);
+    module->addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    if(mode!="missing-source") {
+      DIBuilder debug(*module,true);auto *file=debug.createFile("storage-controls.c","/");
+      auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"storage controls",true,"",0);
+      ebpfos::ImageTypes types((directory+"/types.btf").c_str(),module->getDataLayout());
+      ebpfos::DebugTypes descriptions(types,debug,file,true);
+      auto *expression=mode=="source-expression" ? debug.createExpression({dwarf::DW_OP_plus_uconst,1}):debug.createExpression();
+      module->getNamedGlobal("kernel_storage")->addDebugInfo(debug.createGlobalVariableExpression(
+          unit,"kernel_storage","kernel_storage",file,1,descriptions.get(object),false,false,expression));
+      debug.finalize();
+    }
+    if(mode=="external-initialization")module->getNamedGlobal("kernel_storage")->setExternallyInitialized(true);
+    if(mode=="missing-var")module->getGlobalVariable("kernel_storage")->setName("absent");
+    if(mode=="collision")Function::Create(module->getFunction("native_probe")->getFunctionType(),GlobalValue::ExternalLinkage,"__ebpfos_storage_native_native_probe",*module);
+    auto *declaration=module->getFunction("native_probe");
+    if(mode=="odr-literal")module->getNamedGlobal("literal")->setLinkage(GlobalValue::LinkOnceODRLinkage);
+    if(mode=="interposable-literal")module->getNamedGlobal("literal")->setLinkage(GlobalValue::WeakAnyLinkage);
+    if(mode=="external-literal")module->getNamedGlobal("literal")->setExternallyInitialized(true);
+    auto *tag=MDNode::get(context,{MDString::get(context,"native_probe"),MDString::get(context,"native_probe"),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),native)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),proto))});
+    declaration->setMetadata("ebpfos.native.entry",tag);CallInst *site=nullptr;
+    for(auto &instruction:instructions(module->getFunction("root")))if(auto *call=dyn_cast<CallInst>(&instruction))site=call;
+    assert(site);ebpfos::native_set::markNativeCall(*site,tag);
+    if(mode=="memory-effects-literal") {
+      site->setMemoryEffects(MemoryEffects::argMemOnly());
+      site->addParamAttr(0,Attribute::getWithAlignment(context,Align(8)));
+      site->addParamAttr(1,Attribute::getWithAlignment(context,Align(1)));
+    }
+    if(paired) {auto *other=cast<CallInst>(site->clone());other->insertBefore(site);
+      if(mode=="different-literals")other->setArgOperand(1,module->getNamedGlobal("second"));
+      if(mode=="different-attributes-literal")other->addParamAttr(0,Attribute::getWithAlignment(context,Align(16)));}
+    std::string before;raw_string_ostream beforeStream(before);module->print(beforeStream,nullptr);
+    unsigned outlined=ebpfos::native_set::outlineStorageCalls(*module);assert(outlined==(paired ? 2u:unsigned(test.accepted)));
+    assert(!verifyModule(*module,&errs()));
+    if(test.accepted) {
+      site=nullptr;
+      for(auto &instruction:instructions(module->getFunction("root")))if(auto *call=dyn_cast<CallInst>(&instruction))site=call;
+      assert(site);
+      auto *forward=site->getCalledFunction();assert(forward->hasFnAttribute(Attribute::NoInline));
+      auto &inner=cast<CallInst>(forward->getEntryBlock().front());
+      assert(inner.getCalledFunction()==declaration && inner.getArgOperand(firstLiteral ? 1:0)==forward->getArg(0));
+      assert(!site->getMetadata("ebpfos.native.entry") && inner.getMetadata("ebpfos.native.entry")==tag);
+      assert(forward->getSubprogram()->getRetainedNodes().size()==1);
+      if(literal)assert(inner.getArgOperand(firstLiteral ? 0:1)==module->getNamedGlobal("literal") && forward->arg_size()==1);
+      if(mode=="memory-effects-literal") {
+        assert(!site->getFnAttr(Attribute::Memory).isValid());
+        assert(site->getParamAlign(0)==Align(8) && inner.getParamAlign(0)==Align(8));
+        assert(inner.getParamAlign(1)==Align(1) && inner.getFnAttr(Attribute::Memory).isValid());
+      }
+      if(paired) {
+        CallInst *first=nullptr;
+        for(auto &instruction:instructions(module->getFunction("root")))
+          if(auto *call=dyn_cast<CallInst>(&instruction)){first=call;break;}
+        assert(first);
+        assert((first->getCalledFunction()==forward)==(mode=="same-literal"));
+      }
+      assert(ebpfos::native_set::outlineStorageCalls(*module)==0);
+    } else {std::string after;raw_string_ostream stream(after);module->print(stream,nullptr);assert(before==after);}
+    std::printf("%s,%d,%u\n",test.name,test.accepted,outlined);std::fflush(stdout);btf__free(image);
+  }
+}

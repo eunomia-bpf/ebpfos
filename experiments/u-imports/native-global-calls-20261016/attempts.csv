@@ -1,0 +1,13 @@
+raw,loads,credited_final_pair,scope
+results/u-native-storage-calls-20261016/caller-controls/kvm/callers.tar.gz,7,1,callers
+results/u-native-storage-calls-20261016/caller-controls-before-source-proof/kvm/callers.tar.gz,7,0,callers
+results/u-native-storage-calls-20261016/caller-controls-missing-main-debug/kvm/callers.tar.gz,7,0,callers
+results/u-native-storage-calls-20261016/kvm-after/kvm/after-source-proof.tar.gz,24,1,class
+results/u-native-storage-calls-20261016/kvm-after-before-graph/kvm/after.tar.gz,24,0,class
+results/u-native-storage-calls-20261016/kvm-after-before-source-proof/kvm/after-graph.tar.gz,24,0,class
+results/u-native-storage-calls-20261016/kvm-before/kvm/before.tar.gz,24,1,class
+results/u-native-storage-calls-20261016/real-object-pocs/kvm/object-pocs.tar.gz,10,1,PoC
+results/u-native-storage-calls-20261016/real-object-pocs-before-graph/kvm/object-pocs.tar.gz,10,0,PoC
+results/u-native-storage-calls-20261016/real-object-pocs-before-source-proof/kvm/object-pocs.tar.gz,10,0,PoC
+results/u-native-storage-calls-20261016/real-object-pocs-missing-debug-version/kvm/object-pocs.tar.gz,10,0,PoC
+results/u-native-storage-calls-20261016/real-object-pocs-missing-license/kvm/object-pocs.tar.gz,10,0,PoC
