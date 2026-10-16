@@ -1,0 +1,23 @@
+function,source_sites_restored,BusyBox_member,scheduler_member,original145_member,current_BusyBox_compiled,current_BusyBox_own,current_BusyBox_cause,source_regression_commit,source_fix_commit,causal_scope
+__handle_irq_event_percpu,2,True,False,False,False,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,704980577,150e9460d,isolated source enum-import control; no new WK admission
+__hrtimer_run_queues,1,True,False,False,False,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,704980577,150e9460d,isolated source enum-import control; no new WK admission
+__list_lru_walk_one,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+d_walk,2,True,False,False,False,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,704980577,150e9460d,isolated source enum-import control; no new WK admission
+device_get_dma_attr,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+ebpfos_restricted_irq_event,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+handle_fasteoi_nmi,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+handle_nested_irq,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+handle_percpu_devid_irq,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+init_hybrid_pmu,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+irq_thread_fn,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+microcode_bsp_resume,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+print_graph_function_flags,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+print_hex_fmt,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+print_raw_fmt,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+print_trace_fmt,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+print_trace_line,2,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+ps2_interrupt,1,True,False,False,False,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,704980577,150e9460d,isolated source enum-import control; no new WK admission
+psmouse_handle_byte,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+psmouse_resync,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission
+serio_interrupt,1,True,False,False,False,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,704980577,150e9460d,isolated source enum-import control; no new WK admission
+trace_event_buffer_commit,1,False,False,False,outside measured trace,outside measured trace,outside measured trace,704980577,150e9460d,isolated source enum-import control; no new WK admission

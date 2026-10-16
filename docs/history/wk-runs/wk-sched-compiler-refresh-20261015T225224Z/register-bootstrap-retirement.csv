@@ -1,0 +1,7 @@
+path,allocated_bytes,removed,reason
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T225224Z,4558848,True,analysis/CSV pushed; no active argument/FD; compressed source/serial and metadata retained
+.build/wk-register-class-handoff-0002.py,8192,True,analysis/CSV pushed; no active argument/FD; compressed source/serial and metadata retained
+.build/wk-register-queue-0001.py,8192,True,analysis/CSV pushed; no active argument/FD; compressed source/serial and metadata retained
+.build/wk-cache-readback-0001.py,4096,True,analysis/CSV pushed; no active argument/FD; compressed source/serial and metadata retained
+.build/wk-sched-completion-0003.py,12288,True,analysis/CSV pushed; no active argument/FD; compressed source/serial and metadata retained
+.build/wk-sched-regression-handoff-0004.py,12288,True,analysis/CSV pushed; no active argument/FD; compressed source/serial and metadata retained

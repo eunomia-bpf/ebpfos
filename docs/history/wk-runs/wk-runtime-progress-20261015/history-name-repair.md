@@ -1,0 +1,5 @@
+# Preserve the earlier frontier report under its original filename
+
+Publication review of `bba4e9f46` finds two report-name collisions: the new union-refusal/lock-cost readback replaced `frontier-readback.md` and its CSV, which already described the earlier108-body/110-active-group scope from RT4d454c01b. Restore both earlier files byte-for-byte from `bba4e9f46^`, retain the new report as [expansion-lock-readback.md](expansion-lock-readback.md) and [CSV](expansion-lock-readback.csv), and update only links identifying that new scope. [Exact old/new paths and SHA values](history-name-repair.csv). No source data, measurement or execution count changes.
+
+The actual repair preserves both before/after byte sequences and the corrected creator source under `results/wk-20261015T143402Z/runtime-frontier-readback/name-repair/`. Check an intended report path before writing it; an existing historical name is not a free output destination. This correction uses zero compiler/KVM calls and copies no canonical input.

@@ -123,7 +123,7 @@ def render(name, data):
                        f'{len(delta["gained"])} gained, {len(delta["lost"])} lost. ')
             else:
                 text+='No completed production baseline matches this canonical IR and descriptor image/BTF; no compiler delta is inferred. '
-            text+=('The named gains/losses, cause-only ranks, overlapping source blockers and actual cache operations are extracted beside this analysis; '
+            text+=('The available compilation counts, cause-only ranks, overlapping source blockers and actual cache operations are extracted beside this analysis; '
                    'KVM loads and closure results remain pending. '
                    'The compiler-checkpoint script and compressed compilation-only table retain the calculation. '
                    'Source dependency reach is not a verifier verdict or predicted admission gain. '
