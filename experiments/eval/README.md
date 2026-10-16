@@ -20,6 +20,8 @@ performance, whole-driver coverage or a disruption bound. No kernel, product
 runtime, verifier/JIT, authority or budget change and no whole-image batch.
 [Runner](serial_run.py), [reader](serial_report.py). The five RQs stay unchanged.
 
+After result commit `40438f5be` reached origin/main, cleanup archived and byte-checked 211 exact input files and removed only `.build/ev-eval-20261016-24` (227 regular files, 151,388,409 logical bytes). All eight guest inputs and the actual boot image remain under raw. The complete reader JSON and all 23 CSVs reproduce byte-for-byte after removal. [Cleanup extract](serial-cleanup.csv).
+
 <!-- serial-end -->
 ## Earlier: current 281-entry cohort
 
