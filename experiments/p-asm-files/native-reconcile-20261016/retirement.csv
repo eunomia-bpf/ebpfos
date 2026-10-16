@@ -1,0 +1,3 @@
+scope,paths,allocated_bytes,active_readers,after_pushed_commit
+completed scratch,2680,50372608,0,7c7b323215084d157ee13c23da955b4f71adb09b
+pushed raw,4266,136089600,0,7c7b323215084d157ee13c23da955b4f71adb09b
