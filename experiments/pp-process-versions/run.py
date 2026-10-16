@@ -7,15 +7,16 @@ ROOT=HERE.parents[1]
 def packed(path,data):
  path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--arm',choices=['all','native','compiled'],default='all');p.add_argument('--source-bitcode',type=Path);p.add_argument('--elf-plugin',type=Path);p.add_argument('--process-views',action='store_true');p.add_argument('--reuse-objects',type=Path);p.add_argument('--ownership',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--arm',choices=['all','native','compiled'],default='all');p.add_argument('--source-bitcode',type=Path);p.add_argument('--elf-plugin',type=Path);p.add_argument('--process-views',action='store_true');p.add_argument('--reuse-objects',type=Path);p.add_argument('--ownership',action='store_true');p.add_argument('--shared-objects',action='store_true');a=p.parse_args()
  if bool(a.source_bitcode)!=bool(a.elf_plugin):p.error('--source-bitcode and --elf-plugin are required together')
+ if a.shared_objects and not a.process_views:p.error('--shared-objects requires --process-views')
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);work=a.work.resolve();work.mkdir(parents=True,exist_ok=True)
  def command(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True);packed(out/(label+'.log.gz'),json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr)
   if r.returncode:raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
   return r.stdout
  try:
-  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp','process_control.cpp','process_worker.c','ownership_control.cpp']:
+  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp','process_control.cpp','process_worker.c','ownership_control.cpp','shared_control.cpp','shared_worker.c','shared_transport.h']:
    packed(out/(name+'.gz'),(HERE/name).read_bytes())
   contract=ROOT/'kernel/kernel/ebpfos/function_contract.h';packed(out/'function_contract.h.gz',contract.read_bytes());shutil.copyfile(contract,work/'function_contract.h')
   if a.process_views:
@@ -57,6 +58,10 @@ def main():
    packed(out/'source-input.json.gz',json.dumps(dict(native_ir=str(a.source_bitcode.resolve()),native_ir_sha256=hashlib.sha256(a.source_bitcode.read_bytes()).hexdigest(),elf_plugin=str(a.elf_plugin.resolve()),elf_plugin_sha256=hashlib.sha256(a.elf_plugin.read_bytes()).hexdigest(),source_symbol='special_mapping_split',source_body_supplied_by_driver=False,compiler_rule='existing lowerAddressValueArguments',variant='allow version remains an intentional private-page policy change')).encode())
   command('worker-build',['gcc','-O2','-static',HERE/('process_worker.c'if a.process_views else'worker.c'),'-o',work/'worker'])
   command('control-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/('process_control.cpp'if a.process_views else'control.cpp'),'/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'])
+  if a.shared_objects:
+   command('shared-worker-build',['gcc','-O2','-static',HERE/'shared_worker.c','-o',work/'shared-worker'])
+   command('shared-control-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'shared_control.cpp','/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'shared-control'])
+   for name in ['shared-worker','shared-control']:packed(out/(name+'.gz'),(work/name).read_bytes())
   if a.ownership:
    command('ownership-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'ownership_control.cpp','/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'ownership'])
    packed(out/'ownership.gz',(work/'ownership').read_bytes())
@@ -74,10 +79,13 @@ echo $? > /output/control.rc
 /bin/busybox rmmod probe > /output/remove.log 2>&1
 echo $? > /output/remove.rc
 '''
+   if a.shared_objects:launch=launch.replace('/bin/busybox rmmod probe','/shared-control '+arm+' > /output/shared.csv 2> /output/shared.log\necho $? > /output/shared.rc\n/bin/busybox rmmod probe')
    if a.ownership and arm=='compiled':launch=launch.replace('/bin/busybox rmmod probe','/ownership > /output/ownership.csv 2> /output/ownership.log\necho $? > /output/ownership.rc\n/bin/busybox rmmod probe')
    packed(out/(arm+'-launch.sh.gz'),launch.encode())
    files={name:work/name for name in ['probe.ko','control','worker','deny.o','allow.o','helper.o','wrong-return.o']}
    if a.process_views:files['process-worker']=work/'worker'
+   if a.shared_objects:
+    for name in ['shared-control','shared-worker']:files[name]=work/name
    if a.ownership:files['ownership']=work/'ownership'
    guest(work/"guests"/out.name,out,image,files,launch,arm)
    for step in ['module','control','remove']:
@@ -85,6 +93,8 @@ echo $? > /output/remove.rc
     if rc!=b'0':raise RuntimeError(arm+' '+step+' rc='+str(rc))
    if a.ownership and arm=='compiled':
     if gzip.decompress((out/arm/'ownership.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError('ownership controls failed')
+   if a.shared_objects:
+    if gzip.decompress((out/arm/'shared.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError('shared object controls failed')
    print(arm+' KVM passed',flush=True)
  except BaseException:packed(out/'failure.log.gz',traceback.format_exc().encode());raise
 if __name__=='__main__':main()

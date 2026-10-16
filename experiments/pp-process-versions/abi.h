@@ -20,3 +20,6 @@ struct pp_view_batch {
  __s32 descriptor;
  __u32 reserved;
 };
+
+#define PP_OBJECT_CREATE 0x505005
+struct pp_object_create { __s32 descriptor; __u32 reserved; };

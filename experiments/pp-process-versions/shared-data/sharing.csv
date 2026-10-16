@@ -1,0 +1,5 @@
+arm,group,selected_process_version,own_object_version,received_object_version,fresh_mapping_checks,last_child_mapping_checks,received_writes_seen_in_creator,held_alias_bytes_checked,missing_process_view_refused,errors
+native,0,0,0,1,128,2,1,24576,1,0
+native,1,1,1,0,128,2,1,24576,1,0
+compiled,0,0,0,1,128,2,1,24576,1,0
+compiled,1,1,1,0,128,2,1,24576,1,0

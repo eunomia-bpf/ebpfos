@@ -1,0 +1,3 @@
+arm,busybox_groups,phases,workers,fork_children,new_mapping_checks,old_mapping_checks,cold_refusals,errors
+native,2,5,20,20,360,10,3,0
+compiled,2,5,20,20,360,10,8,0

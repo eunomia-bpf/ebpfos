@@ -91,6 +91,44 @@ static int create_view(const struct pp_select *request)
   return ebpfos_function_view_open_pure(&source,1,request->version,BPF_PROG_TYPE_RAW_TRACEPOINT,types);
  }
 }
+/* A file owns both its pages and its immutable operation binding. Ordinary
+ * vm_file references keep both alive through SCM_RIGHTS, fork and VMA splits;
+ * a receiver's process view cannot reinterpret this object's operations.
+ */
+struct shared_object {
+ void *pages;
+ struct file *view;
+ struct vm_operations_struct operations;
+};
+static int shared_object_release(struct inode *inode,struct file *file)
+{
+ struct shared_object *object=file->private_data;
+ fput(object->view);vfree(object->pages);kfree(object);return 0;
+}
+static int shared_object_mmap(struct file *file,struct vm_area_struct *vma)
+{
+ struct shared_object *object=file->private_data;int error;
+ if(vma->vm_end-vma->vm_start!=3*PAGE_SIZE || vma->vm_pgoff)return -EINVAL;
+ error=remap_vmalloc_range(vma,object->pages,0);if(error)return error;
+ vma->vm_ops=&object->operations;vma->vm_private_data=object;return 0;
+}
+static const struct file_operations shared_object_operations={
+ .owner=THIS_MODULE,.release=shared_object_release,.mmap=shared_object_mmap,
+ .llseek=noop_llseek,
+};
+static int create_shared_object(void)
+{
+ const struct ebpfos_function_view *view;struct shared_object *object;int fd;
+ object=kzalloc(sizeof(*object),GFP_KERNEL);if(!object)return -ENOMEM;
+ object->view=current_view(&view);
+ if(IS_ERR(object->view)){fd=PTR_ERR(object->view);kfree(object);return fd;}
+ object->pages=vmalloc_user(3*PAGE_SIZE);
+ if(!object->pages){fput(object->view);kfree(object);return -ENOMEM;}
+ object->operations.may_split=(void *)view->members[0].binding.address;
+ fd=anon_inode_getfd("pp-memory-object",&shared_object_operations,object,O_CLOEXEC|O_RDWR);
+ if(fd<0){fput(object->view);vfree(object->pages);kfree(object);}
+ return fd;
+}
 #endif
 static int pp_open(struct inode *inode,struct file *file)
 {struct selection *s=kzalloc(sizeof(*s),GFP_KERNEL);if(!s)return -ENOMEM;mutex_init(&s->lock);s->bound.split=native_deny;file->private_data=s;return 0;}
@@ -100,6 +138,15 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
 {
  struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
 #ifdef PP_PROCESS_VIEWS
+ if(command==PP_OBJECT_CREATE){
+  struct pp_object_create response;int fd;
+  /* No request pointers or addresses enter the object. Holding a prepared
+   * process-view descriptor is the capability needed to create one. */
+  fd=create_shared_object();if(fd<0)return fd;
+  response=(struct pp_object_create){.descriptor=fd};
+  if(copy_to_user((void __user*)arg,&response,sizeof(response))){close_fd(fd);return -EFAULT;}
+  return 0;
+ }
  if(command==PP_VIEW_BATCH_CREATE){
   struct pp_view_batch batch;struct ebpfos_function_view_source sources[2];
   struct btf *types;int fd;unsigned i;
