@@ -83,3 +83,10 @@ reproduce through `aligned_report.py --run results/pp-aligned-20261016-01
 `rt_run.py --aligned-mappings` rebuilds the focused controllers/worker and
 one new policy, using the retained original objects. All fifteen prior
 original-caller CSVs still reproduce with the extended reporter.
+
+After evidence commit `c717288ec` reached origin/main, the owned build tree
+was removed with no live cwd/file/mapping references. The
+[retirement extract](aligned-data/build-retirement.csv) records 495,083,520
+allocated bytes removed. Exact image, encoder source/tools and execution
+inputs/output remain compressed; no `.build/pp-*` tree remains. Raw record:
+`results/pp-aligned-20261016-01/build-retirement.json.gz`.
