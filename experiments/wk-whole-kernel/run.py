@@ -36,6 +36,8 @@ BPF_CPU = None
 CACHE = None
 NATIVE_UNITS = None
 NATIVE_PREPARATION_SET = None
+from source_callsite_types import SourceCallsiteTypes
+SOURCE_CALLSITE_TYPES = SourceCallsiteTypes()
 TOTAL = 20965
 GUEST_MEMORY_MB = 4096
 
@@ -119,7 +121,8 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU
+    global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES
+    SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(args, identity)
     requested_cpu = getattr(args,"bpf_cpu",None)
     recorded_cpu = identity.get("bpf_cpu","v3") if identity is not None else None
     if requested_cpu and recorded_cpu and requested_cpu != recorded_cpu:
@@ -184,6 +187,8 @@ def _source_key():
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
+    if SOURCE_CALLSITE_TYPES.path:
+        h.update(SOURCE_CALLSITE_TYPES.digest().encode())
     if NATIVE_SET:
         h.update(digest(NATIVE_SET).encode())
         if NATIVE_PREPARATION_SET:
@@ -426,6 +431,7 @@ def environment():
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+    env = SOURCE_CALLSITE_TYPES.environment(env)
     return NATIVE_UNITS.environment(env) if NATIVE_UNITS else env
 
 
@@ -1249,6 +1255,7 @@ def run_once(args):
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
+    source_types_input = SOURCE_CALLSITE_TYPES.capture(build, run)
     native_input = None
     inline_input = None
     if NATIVE_SET:
@@ -1272,6 +1279,7 @@ def run_once(args):
         source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
         libbpf=digest(libbpf_archive()),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
+    CACHE.context.update(source_types_input)
     if native_input:
         CACHE.context['native_set'] = digest(native_input)
         if NATIVE_PREPARATION_SET:
@@ -1309,6 +1317,7 @@ def run_once(args):
     identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
     if linker_map is not None: identities['linker.map'] = digest(linker_map)
     identities['source_btf'] = identities['vmlinux.btf']
+    identities.update(source_types_input)
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     if native_input:
         identities['native-set.def'] = digest(native_input)
@@ -1329,6 +1338,7 @@ def run_once(args):
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         native_set=str(NATIVE_SET) if NATIVE_SET else None,
+        source_callsite_types=str(SOURCE_CALLSITE_TYPES.path) if SOURCE_CALLSITE_TYPES.path else None,
         native_preparation_set=str(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None,
         native_boundary_data=str(NATIVE_UNITS.data_path) if NATIVE_UNITS else None,
         native_support=str(NATIVE_UNITS.support_path) if NATIVE_UNITS and NATIVE_UNITS.support_path else None,
@@ -1672,6 +1682,7 @@ def main():
     p.add_argument("--bpf-cpu",choices=("v3","v4"),help="BPF ISA; new L1 builds default to v4, canonical and legacy resumes to v3")
     p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
+    p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')
     p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')

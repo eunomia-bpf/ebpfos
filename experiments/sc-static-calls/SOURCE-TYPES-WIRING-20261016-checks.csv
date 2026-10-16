@@ -1,0 +1,4 @@
+check,rc,tests,kind,raw
+controls,0,28,host diagnostic,results/sc-source-types-wiring-20261016/controls.log.gz
+whole-help,0,0,host diagnostic,results/sc-source-types-wiring-20261016/whole-help.log.gz
+scoped-help,0,0,host diagnostic,results/sc-source-types-wiring-20261016/scoped-help.log.gz

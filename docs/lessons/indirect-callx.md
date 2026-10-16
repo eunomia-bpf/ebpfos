@@ -918,3 +918,17 @@ the FUNC linkage lives in btf_vlen. Frozen kernel/tools/lib supplies the headers
 WK retired the completed borrowed objects after the read and before evidence
 extraction. Exact origin/input-hash cache records recover all6; both reader
 tables reproduce byte-for-byte. Retain consumed small inputs through publication.
+
+
+### Frontend facts are a retained compiler input, 2026-10-16
+
+The source-type recovery was committed, but an actual active WK scheduler
+bindings process had no `EBPFOS_CHECKED_CALLSITE_TYPES` variable. A compiler
+mechanism absent from the launch cannot advance that class. The
+[runner wiring/CSV](../../experiments/sc-static-calls/SOURCE-TYPES-WIRING-20261016.md)
+adds an explicit argument to both drivers, retains only the small input and
+includes it in existing cache/replay inputs. Identical facts reuse lowering;
+changed facts miss it. Historical replays keep absent facts rather than
+inheriting new expected types. All28 host controls pass; existing full source
+prototype and runtime target checks stay mandatory. WK must consume the input
+in its next coalesced run; no new original admission is inferred.

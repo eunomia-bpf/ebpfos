@@ -287,7 +287,16 @@ def measure(args):
     sys.path.insert(0,str(captured.runner.parent));runner=importlib.import_module('run')
     resumed_host=resume_preparation_runner(runner,getattr(args,'preparation_runner',None)) if resumed is not None else None
     runner.ROOT=ROOT
-    runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set))
+    source_types = getattr(args, 'source_callsite_types', None)
+    if source_types and not hasattr(runner, 'SOURCE_CALLSITE_TYPES'):
+        raise RuntimeError('captured runner has no source-callsite-types input; select a fresh compiler')
+    runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set,
+        source_callsite_types=source_types))
+    if resumed is not None and hasattr(runner,'SOURCE_CALLSITE_TYPES'):
+        runner.SOURCE_CALLSITE_TYPES = runner.SourceCallsiteTypes.configure(
+            args,json.loads(gzip.decompress(resumed['identity.json.gz'])))
+    source_types_input = (runner.SOURCE_CALLSITE_TYPES.capture(build,raw)
+                          if hasattr(runner,'SOURCE_CALLSITE_TYPES') else {})
     from cache import Cache, content, key
     from compile_results import CompileResults
     from busybox_coverage import trace_names
@@ -341,11 +350,14 @@ def measure(args):
         source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
         libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
         native_set=runner.digest(args.native_set),preparation_native_set=runner.digest(build/'inputs/native-set.def'))
+    runner.CACHE.context.update(source_types_input)
     identity=dict(scope=(args.module_name+' module cut; outside original functions native only' if module_mode else
         '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         bpf_cpu=runner.codegen_flags()[1].split('=',1)[1] if hasattr(runner,'codegen_flags') else 'v3',
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+    if source_types_input:
+        identity['source_callsite_types']=str(runner.SOURCE_CALLSITE_TYPES.path)
     if resumed_host:identity['host_load_preparation']=resumed_host
     load_jobs=args.load_jobs or args.jobs
     identity['load_preparation_workers']=load_jobs
@@ -645,6 +657,7 @@ if __name__=='__main__':
     parser.add_argument('--load-jobs',type=int,
         help='host load-preparation workers; compiler workers and KVM configuration are unchanged')
     parser.add_argument('--inventory-reader',type=Path)
+    parser.add_argument('--source-callsite-types',type=Path,help='captured C call types before optimization; retained as a compiler input')
     parser.add_argument('--resume-preparation',action='store_true',help='reuse the stopped same-input compiled rows and real units; refresh host load preparation only')
     parser.add_argument('--preparation-runner',type=Path,help='retained host runner source for --resume-preparation; compiler tools stay frozen')
     parser.add_argument('--module-members',type=Path,help='complete module/function CSV; use a strict native outside cut')

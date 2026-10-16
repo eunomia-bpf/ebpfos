@@ -1,0 +1,2 @@
+pid,process,source_callsite_types_present,raw
+371157,active WK scheduler bindings preparation,False,results/sc-source-types-wiring-20261016/wk-input-observation.json.gz

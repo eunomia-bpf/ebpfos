@@ -20,7 +20,7 @@ SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
 # Compiler/shared LLVM, libbpf, argv, source/header and library bytes remain.
 HOST_BUILD_UNCONSUMED = frozenset({'image', 'btf', 'ir', 'source_btf',
     'source_table', 'features', 'native_set', 'preparation_native_set',
-    'native-inline.bc'})
+    'native-inline.bc', 'source-callsite-types'})
 
 
 @dataclass(frozen=True)

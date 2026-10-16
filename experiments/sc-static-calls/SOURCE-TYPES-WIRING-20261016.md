@@ -1,0 +1,9 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---|---|
+| Retain frontend call-type input through WK launch/replay; six-function missing-view group | **0 measured**; original functions not recompiled in this step | 28 host controls; changed facts miss lowering cache, identical facts hit; both CLIs expose the input |
+
+The active scheduler preparation has no `EBPFOS_CHECKED_CALLSITE_TYPES` input ([observation](SOURCE-TYPES-WIRING-20261016-observation.csv)). Both runners now accept `--source-callsite-types`, retain its small bytes with raw evidence and include it in existing compiler/cache/replay inputs. Old replays retain their absence of facts. Full C prototype, actual target and verifier checks remain. The [prior class check](SOURCE-CALLSITE-TYPES-20261016.md) advanced eight of nine missing-view sites; this step claims no additional original-function progress.
+
+WK next coalesced capture: include bdb616e75 plus this wiring; pass `--source-callsite-types /workspaces/repository/experiments/sc-static-calls/source-callsite-types-20261016.json` to scheduler/BusyBox and full-run drivers. Active055459Z/055349Z stay frozen. The historical98 scheduler functions already passed unresolved-indirect compilation; P’s matching provider image/ABI and fresh WK admission/closure remain pending.
+
+[Counts](SOURCE-TYPES-WIRING-20261016-counts.csv), [controls](SOURCE-TYPES-WIRING-20261016-checks.csv), [inputs](SOURCE-TYPES-WIRING-20261016-inputs.csv). Raw `results/sc-source-types-wiring-20261016/` has compressed host receipts and the selected process-input observation; scratch `.build/sc-source-types-wiring-20261016/` contains committed compiler source plus only this step’s changes. The initial live cache test omitted test Cache.context; corrected before the isolated28-test run. No original source compilation, module/full batch, KVM or canonical copy. Retire raw/build after this analysis and CSV push.
