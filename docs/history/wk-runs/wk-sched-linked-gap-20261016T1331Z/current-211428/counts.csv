@@ -2,12 +2,12 @@ metric,value
 compiled,809
 own_body_admitted,307
 closure_complete,81
-linked_all_modules,282
-linked_scheduler,238
-compiled_not_linked,571
+linked_all_modules,322
+linked_scheduler,239
+compiled_not_linked,570
 named_WK_rejections,333
 WK_unchecked,121
-WK_own_admitted_runtime_obligations,117
+WK_own_admitted_runtime_obligations,116
 dependency_not_compiled,38
 first_stop_changed_direction_unestablished,1
 unchanged_first_stop,826

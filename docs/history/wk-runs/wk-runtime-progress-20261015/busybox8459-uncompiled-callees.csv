@@ -1,0 +1,17 @@
+callee,functions_blocked,owners,functions
+is_mergeable_anon_vma,2,U/P/SCH,can_vma_merge_left;can_vma_merge_right
+rcu_gpnum_ovf,2,U/P/SCH,__note_gp_changes;rcu_watching_snap_save
+timestamp_truncate,2,U/P/SCH,current_time;inode_set_ctime_current
+__ebpfos_callback_136,1,U/P/SCH,lru_add_drain_cpu
+__ebpfos_callback_137,1,U/P/SCH,lru_add_drain_cpu
+__ebpfos_callback_138,1,U/P/SCH,lru_add_drain_cpu
+__ebpfos_callback_139,1,U/P/SCH,lru_add_drain_cpu
+__ebpfos_callback_140,1,U/P/SCH,lru_add_drain_cpu
+__ebpfos_callback_141,1,U/P/SCH,lru_add_drain_cpu
+calc_global_load,1,U/P/SCH,tick_periodic
+chacha_permute,1,U/P/SCH,chacha_block_generic
+mm_free_global_asid,1,U/SC,__mmdrop
+pcpu_block_update,1,U/P/SCH,pcpu_chunk_refresh_hint
+rcu_segcblist_accelerate,1,U/P/SCH,rcu_accelerate_cbs
+simple_ioremap_prepare,1,U/P/SCH,mmap_action_prepare
+vma_needs_dirty_tracking,1,U/P/SCH,check_vma_flags

@@ -1,0 +1,4 @@
+arm,linked,scheduler_linked,new_total_links,new_scheduler_logic_links,new_scheduler_wrapper_links,load_refused_functions,cold_refused_functions,entry_checks,errors,new_timing_samples
+native,0,0,0,0,0,0,0,0,0,0
+compiled,322,239,40,1,0,12,16,3299,0,0
+failure,322,239,40,1,0,12,16,3299,0,0

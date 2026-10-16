@@ -1,5 +1,5 @@
 normalized_cause,functions,scheduler_logic,trace_forwarders,instrumentation,init_wrappers,owners,examples,verdict_scope
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,12,0,69,0,P / V,"__do_trace_cpu_idle, __do_trace_ipi_send_cpu, __do_trace_pelt_cfs_tp","{""admitted"": 1, ""rejected"": 80}"
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,11,0,69,0,P / V,"__do_trace_cpu_idle, __do_trace_ipi_send_cpu, __do_trace_pelt_cfs_tp","{""rejected"": 80}"
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,66,25,0,41,0,P / V,"__balance_push_cpu_stop, __traceiter_ipi_send_cpu, __traceiter_ipi_send_cpumask","{""not_checked"": 62, ""rejected"": 4}"
 link: native entry argument contract,42,4,38,0,0,P / SC / RT; U / V,"__bpf_trace_ipi_send_cpu, __bpf_trace_ipi_send_cpumask, __bpf_trace_pelt_cfs_tp","{""admitted"": 42}"
 dependency not compiled,38,37,0,0,1,P / U / V / SC,"___migrate_enable, __initstub__kmod_build_utility__808_247_sched_clock_init_late7, __sched_setaffinity","{""not_checked"": 38}"

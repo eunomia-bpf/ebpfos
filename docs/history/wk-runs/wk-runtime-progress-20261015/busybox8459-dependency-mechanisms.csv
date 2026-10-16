@@ -1,0 +1,4 @@
+mechanism,functions,scope
+missing_compiled_body,14,overlapping within26 unresolved executable-dependency rows
+undefined_executable_operand,9,overlapping within26 unresolved executable-dependency rows
+native_dispatch_target_set,6,overlapping within26 unresolved executable-dependency rows
