@@ -1,0 +1,15 @@
+table,rows,byte_identical
+overhead/state-spans.csv,16,True
+overhead/state-comparisons.csv,4,True
+overhead/state-exclusions.csv,6,True
+overhead/state-workloads.csv,320,True
+coverage/state-calls.csv,6,True
+coverage/state-observer-misses.csv,8,True
+safety/state-checks.csv,474,True
+safety/state-admissions.csv,8,True
+safety/state-completions.csv,8,True
+switching/state-requests.csv,104,True
+switching/state-loads.csv,8,True
+switching/state-disruption.csv,12,True
+usefulness/state-memory.csv,64,True
+usefulness/state-benefit.csv,4,True

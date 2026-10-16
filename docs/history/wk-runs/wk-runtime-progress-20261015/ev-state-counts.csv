@@ -1,0 +1,13 @@
+metric,value
+workloads,320
+reproduced_tables,14
+consumed_input_files,504
+selected_entries,12928000
+paired_spans,12927301
+epoch_exclusions,699
+unpaired,0
+migrated,0
+entry_lost,0
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0
+additional_WK_timings,0

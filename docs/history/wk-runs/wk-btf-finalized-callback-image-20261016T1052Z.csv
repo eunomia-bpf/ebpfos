@@ -1,0 +1,12 @@
+metric,value
+state,host retained-BTF metadata relink running
+kernel_metadata_source_pin,c863c7c01d700bc3bbb44de3354cec7c730fb950
+tool_source_revision,7cd2eeb0686571553a07fcfc3727adad1633da4e
+machine_object,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/vmlinux.o
+btf_source,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/image/vmlinux
+registration_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/registration.def
+compiler_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/compiler.def
+KVM_calls,0
+BPF_compiler_calls,0
+canonical_inputs_copied,0
+image,/workspaces/repository/.build/wk-typed-store-callback-final-btf-20261016T1052Z/image
