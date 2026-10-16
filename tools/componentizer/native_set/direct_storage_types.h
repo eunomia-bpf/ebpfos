@@ -14,7 +14,7 @@ namespace ebpfos::native_set {
 // annotations and ambiguous nominal records retain their refusal.
 class DirectStorageTypes {
   BTF &image;
-  std::map<std::tuple<uintptr_t,unsigned,bool>,bool> matched;
+  std::map<std::tuple<uintptr_t,unsigned,bool,bool>,bool> matched;
   std::vector<std::pair<Dwarf_Die,unsigned>> records;
   static bool number(Dwarf_Die die,unsigned attr,Dwarf_Word &value) {
     Dwarf_Attribute record;
@@ -86,7 +86,7 @@ class DirectStorageTypes {
         dimensions[dimension]==btf_array(type)->nelems &&
         array(element,dimensions,dimension+1,btf_array(type)->type,depth+1,anchored);
   }
-  bool compare(Dwarf_Die die,unsigned id,unsigned depth,bool anchored) {
+  bool compare(Dwarf_Die die,unsigned id,unsigned depth,bool anchored,bool pointerTarget) {
     if(depth>64)return false;
     auto *type=image.type(id);
     if(!type || image.storageDeclTags.count(id))return false;
@@ -147,7 +147,7 @@ class DirectStorageTypes {
       }
       auto child=referenced(die);Dwarf_Attribute declared;
       if(dwarf_attr(&die,DW_AT_type,&declared) && !child)return false;
-      return child ? matches(*child,target,depth+1,anchored) : tag==DW_TAG_pointer_type && !target;
+      return child ? matches(*child,target,depth+1,anchored,tag==DW_TAG_pointer_type || pointerTarget) : tag==DW_TAG_pointer_type && !target;
     }
     if(tag==DW_TAG_array_type) {
       if(!btf_is_array(type))return false;
@@ -171,10 +171,20 @@ class DirectStorageTypes {
     }
     if(tag!=DW_TAG_structure_type && tag!=DW_TAG_union_type)return false;
     if(kind!=(tag==DW_TAG_structure_type?BTF_KIND_STRUCT:BTF_KIND_UNION) ||
-        (name.empty() && !anchored) || name!=image.name(id) || !number(die,DW_AT_byte_size,bytes) ||
-        bytes!=type->size)return false;
+        (name.empty() && !anchored) || name!=image.name(id))return false;
     Dwarf_Attribute annotation;
-    if(dwarf_attr(&die,DW_AT_declaration,&annotation))return false;
+    if(dwarf_attr(&die,DW_AT_declaration,&annotation)) {
+      // A pointer's declared target embeds no record layout. Its C name and
+      // record kind must identify one native type; complete objects, aliases,
+      // annotated declarations and ambiguous names still need their facts.
+      bool declaration=false;Dwarf_Attribute size;
+      auto candidates=image.find(kind,name);
+      return pointerTarget && !name.empty() && !dwarf_haschildren(&die) &&
+          !dwarf_attr(&die,DW_AT_byte_size,&size) &&
+          !dwarf_formflag(&annotation,&declaration) && declaration &&
+          candidates.size()==1 && candidates.front()==id;
+    }
+    if(!number(die,DW_AT_byte_size,bytes) || bytes!=type->size)return false;
     unsigned index=0;Dwarf_Die member;
     if(!dwarf_child(&die,&member))do {
       // C places nested type definitions beside members in DWARF. They
@@ -204,12 +214,12 @@ class DirectStorageTypes {
     if(index!=btf_vlen(type))return false;
     records.push_back({die,id});return true;
   }
-  bool matches(Dwarf_Die die,unsigned id,unsigned depth,bool anchored=false) {
-    auto key=std::make_tuple(reinterpret_cast<uintptr_t>(die.addr),id,anchored);
+  bool matches(Dwarf_Die die,unsigned id,unsigned depth,bool anchored=false,bool pointerTarget=false) {
+    auto key=std::make_tuple(reinterpret_cast<uintptr_t>(die.addr),id,anchored,pointerTarget);
     if(auto old=matched.find(key);old!=matched.end())return old->second;
     // Native recursive C records close at the same DIE/type pair. Every
     // enclosing kind, field, qualifier and contract still has to match.
-    matched[key]=true;bool result=compare(die,id,depth,anchored);matched[key]=result;return result;
+    matched[key]=true;bool result=compare(die,id,depth,anchored,pointerTarget);matched[key]=result;return result;
   }
 public:
   explicit DirectStorageTypes(BTF &types):image(types) {}

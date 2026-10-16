@@ -1,0 +1,7 @@
+symbol,var,value_type,linkage
+__lru_add_drain_all.lock,73187,59967,0
+proc_do_static_key.static_key_mutex,73987,59967,0
+register_irq_proc.register_lock,74059,59967,0
+sched_rr_handler.mutex,74084,59967,0
+sched_rt_handler.mutex,74085,59967,0
+set_attr_rdpmc.rdpmc_mutex,74092,59967,0
