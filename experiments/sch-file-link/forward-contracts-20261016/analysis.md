@@ -57,3 +57,8 @@ census, explicitly marked in the function CSV. The 272-entry
 `current-functions.json.gz` retains all artifact triples; five new triples are
 under `artifacts/`. Input, compiler and control archives preserve exact replay
 products and final frozen sources. This run adds no manual field annotation.
+
+After feature commit `c12515fb5` was pushed, all four archives passed readback
+and the sole SCH build tree was removed. All272 artifact triples remain present;
+zero SCH build trees remain. [Retirement](retirement.csv). Borrowed builds and
+the prior execution image remain untouched; no reclaimed-byte claim is made.
