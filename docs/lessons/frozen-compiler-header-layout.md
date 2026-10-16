@@ -862,3 +862,5 @@ Reconstruct only the owned hunks on the frozen source. Test a separately
 labelled complete alias overlay identically in both composition arms. The
 first standalone audit also required llvm/IR/Module.h, beyond the IR reader's
 forward declaration. Failed builds stay in `results/sc-callcast-20261016/`.
+
+The [October 16 per-CPU image build](../../experiments/p-asm-files/cpu-instances-20261016/analysis.md) finds two retired predecessor paths: the register image no longer has its temporary initcall-order script, and U's published raw image has been removed. The resumption uses the retained packet image's script (validated against current initcall symbols) and the published register image's storage BTF instead. All 7,218 prior prototypes/tags and 234 per-CPU symbol locations remain equal. The failed paths and corrected link receipts are in `results/p-cpu-instances-20261016/image-build-{01,03,04}/`; absent predecessor files are setup failures, not KVM or verifier verdicts.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "global_storage_views.h"
+#include "cpu_instance_calls.h"
 #include "../idioms/percpu_symbol_types.h"
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
@@ -45,6 +46,15 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     Value *root=nullptr;uint64_t displacement=0;
     if(field && field->indices.empty() && x86_effects::cpuAreaBound(*field->global) &&
         field->global->getMetadata("ebpfos.percpu.symbol")) {
+      IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
+      if(auto *selected=originalCpuInstance(builder,*field->global,cpu,image)) {
+        // Preserve the subobject's original offset, the producer's NULL and
+        // every checked-use failure path. Matching images without this
+        // binding retain the existing stock helper below.
+        auto *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
+            builder.getInt64(field->first),"kernel.cpu.field");
+        address->replaceAllUsesWith(replacement);address->eraseFromParent();++changed;continue;
+      }
       root=x86_effects::cpuTemplate(*field->global);if(!root)continue;
       x86_effects::exposeCpuSymbol(*field->global);
       displacement=x86_effects::cpuAreaNumber(*field->global,2)+field->first;

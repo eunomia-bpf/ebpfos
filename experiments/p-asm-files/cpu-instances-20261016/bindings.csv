@@ -1,0 +1,235 @@
+object,status,native_symbol,type,bytes,reason
+cpu_loops_per_jiffy,refused,,,,return is not a complete nominal struct
+guest_lvtpc_loaded,refused,,,,return is not a complete nominal struct
+perf_nmi_tstamp,refused,,,,return is not a complete nominal struct
+insn_buffer,refused,,,,return is not a complete nominal struct
+p4_running,refused,,,,return is not a complete nominal struct
+pmc_prev_left,refused,,,,return is not a complete nominal struct
+pt_ctx,exported,__ebpfos_cpu_instance_70745f637478,63924,192,
+cpu_hw_events,exported,__ebpfos_cpu_instance_6370755f68775f6576656e7473,49342,6736,
+irq_stack_backing_store,exported,__ebpfos_cpu_instance_6972715f737461636b5f6261636b696e675f73746f7265,57433,16384,
+nmi_stats,exported,__ebpfos_cpu_instance_6e6d695f7374617473,59988,88,
+nmi_state,refused,,,,return is not a complete nominal struct
+nmi_cr2,refused,,,,return is not a complete nominal struct
+nmi_dr7,refused,,,,return is not a complete nominal struct
+last_nmi_rip,refused,,,,return is not a complete nominal struct
+swallow_nmi,refused,,,,return is not a complete nominal struct
+text_poke_array_refs,exported,__ebpfos_cpu_instance_746578745f706f6b655f61727261795f72656673,68,4,
+bp_per_reg,refused,,,,return is not a complete nominal struct
+cpu_debugreg,refused,,,,return is not a complete nominal struct
+cyc2ns,exported,__ebpfos_cpu_instance_637963326e73,49887,40,
+__tss_limit_invalid,refused,,,,return is not a complete nominal struct
+ssb_state,exported,__ebpfos_cpu_instance_7373625f7374617465,67165,24,
+xfd_state,refused,,,,return is not a complete nominal struct
+const_current_task,refused,,,,not a proved permanent native per-CPU object
+cpu_current_top_of_stack,refused,,,,return is not a complete nominal struct
+__x86_call_depth,refused,,,,return is not a complete nominal struct
+cpu_samples,exported,__ebpfos_cpu_instance_6370755f73616d706c6573,36857,48,
+msr_misc_features_shadow,refused,,,,return is not a complete nominal struct
+amd_dr_addr_mask,refused,,,,return is not a complete nominal struct
+cache_state_incoherent,refused,,,,return is not a complete nominal struct
+fpu_fpregs_owner_ctx,refused,,,,return is not a complete nominal struct
+cpu_llc_shared_map,refused,,,,return is not a complete nominal struct
+cpu_l2c_shared_map,refused,,,,return is not a complete nominal struct
+kernel_fpu_allowed,refused,,,,return is not a complete nominal struct
+mwait_cpu_dead,exported,__ebpfos_cpu_instance_6d776169745f6370755f64656164,59725,8,
+x86_spec_ctrl_current,refused,,,,return is not a complete nominal struct
+tsc_adjust,exported,__ebpfos_cpu_instance_7473635f61646a757374,70562,32,
+x86_cpu_to_acpiid,refused,,,,return is not a complete nominal struct
+lapic_events,exported,__ebpfos_cpu_instance_6c617069635f6576656e7473,48600,256,
+vector_irq,refused,,,,return is not a complete nominal struct
+vector_cleanup,exported,__ebpfos_cpu_instance_766563746f725f636c65616e7570,71635,48,
+nmi_user_regs,exported,__ebpfos_cpu_instance_6e6d695f757365725f72656773,63965,168,
+sched_core_priority,refused,,,,return is not a complete nominal struct
+cpu_dr7,refused,,,,return is not a complete nominal struct
+flush_tlb_info,exported,__ebpfos_cpu_instance_666c7573685f746c625f696e666f,53994,40,
+irq_stat,exported,__ebpfos_cpu_instance_6972715f73746174,3322,64,
+cea_exception_stacks,refused,,,,return is not a complete nominal struct
+_cea_offset,refused,,,,return is not a complete nominal struct
+entry_stack_storage,exported,__ebpfos_cpu_instance_656e7472795f737461636b5f73746f72616765,52564,4096,
+gdt_page,refused,,,,not a proved permanent native per-CPU object
+exception_stacks,exported,__ebpfos_cpu_instance_657863657074696f6e5f737461636b73,53418,32768,
+cpu_debug_store,exported,__ebpfos_cpu_instance_6370755f64656275675f73746f7265,50001,4096,
+cached_stacks,refused,,,,return is not a complete nominal struct
+cpuhp_state,exported,__ebpfos_cpu_instance_63707568705f7374617465,49592,128,
+__percpu_rwsem_rc_cpu_hotplug_lock,refused,,,,return is not a complete nominal struct
+process_counts,refused,,,,return is not a complete nominal struct
+hardirq_stack_inuse,refused,,,,return is not a complete nominal struct
+hardirq_stack_ptr,refused,,,,return is not a complete nominal struct
+tasklet_vec,exported,__ebpfos_cpu_instance_7461736b6c65745f766563,68053,16,
+tasklet_hi_vec,exported,__ebpfos_cpu_instance_7461736b6c65745f68695f766563,68053,16,
+pending_timer_softirq,refused,,,,return is not a complete nominal struct
+ksoftirqd,refused,,,,return is not a complete nominal struct
+ktimerd,refused,,,,return is not a complete nominal struct
+bh_worker_pools,refused,,,,return is not a complete nominal struct
+cpu_worker_pools,refused,,,,return is not a complete nominal struct
+wq_rr_cpu_last,refused,,,,return is not a complete nominal struct
+bh_pool_irq_works,refused,,,,return is not a complete nominal struct
+irq_work_NMI_resume,exported,__ebpfos_cpu_instance_6972715f776f726b5f4e4d495f726573756d65,57448,32,
+idle_threads,refused,,,,return is not a complete nominal struct
+sched_change_ctx,exported,__ebpfos_cpu_instance_73636865645f6368616e67655f637478,65602,32,
+push_work,exported,__ebpfos_cpu_instance_707573685f776f726b,49441,48,
+cpu_tlbstate,exported,__ebpfos_cpu_instance_6370755f746c627374617465,68454,128,
+cpu_tlbstate_shared,exported,__ebpfos_cpu_instance_6370755f746c6273746174655f736861726564,68455,1,
+load_balance_mask,refused,,,,return is not a complete nominal struct
+select_rq_mask,refused,,,,return is not a complete nominal struct
+should_we_balance_tmpmask,refused,,,,return is not a complete nominal struct
+sched_rnd_state,exported,__ebpfos_cpu_instance_73636865645f726e645f7374617465,65347,16,
+local_cpu_mask,refused,,,,return is not a complete nominal struct
+local_cpu_mask_dl,refused,,,,return is not a complete nominal struct
+rt_push_head,exported,__ebpfos_cpu_instance_72745f707573685f68656164,37504,16,
+rt_pull_head,exported,__ebpfos_cpu_instance_72745f70756c6c5f68656164,37504,16,
+arch_freq_scale,refused,,,,return is not a complete nominal struct
+dl_push_head,exported,__ebpfos_cpu_instance_646c5f707573685f68656164,37504,16,
+dl_pull_head,exported,__ebpfos_cpu_instance_646c5f70756c6c5f68656164,37504,16,
+cpufreq_update_util_data,refused,,,,return is not a complete nominal struct
+sd_llc,refused,,,,return is not a complete nominal struct
+sd_llc_size,refused,,,,return is not a complete nominal struct
+sd_llc_id,refused,,,,return is not a complete nominal struct
+sd_share_id,refused,,,,return is not a complete nominal struct
+sd_llc_shared,refused,,,,return is not a complete nominal struct
+sd_numa,refused,,,,return is not a complete nominal struct
+sd_asym_packing,refused,,,,return is not a complete nominal struct
+sd_asym_cpucapacity,refused,,,,return is not a complete nominal struct
+sched_clock_data,exported,__ebpfos_cpu_instance_73636865645f636c6f636b5f64617461,65609,24,
+sugov_cpu,exported,__ebpfos_cpu_instance_7375676f765f637075,67495,56,
+osq_node,exported,__ebpfos_cpu_instance_6f73715f6e6f6465,60362,24,
+qnodes,refused,,,,return is not a complete nominal struct
+console_srcu_srcu_data,exported,__ebpfos_cpu_instance_636f6e736f6c655f737263755f737263755f64617461,67121,384,
+printk_count_nmi,refused,,,,return is not a complete nominal struct
+printk_count,refused,,,,return is not a complete nominal struct
+printk_pending,refused,,,,return is not a complete nominal struct
+wake_up_klogd_work,exported,__ebpfos_cpu_instance_77616b655f75705f6b6c6f67645f776f726b,57448,32,
+printk_context,refused,,,,return is not a complete nominal struct
+nbcon_pcpu_emergency_nesting,refused,,,,return is not a complete nominal struct
+__tmp_mask,exported,__ebpfos_cpu_instance_5f5f746d705f6d61736b,49725,8,
+rcu_tasks_trace_srcu_struct_srcu_data,exported,__ebpfos_cpu_instance_7263755f7461736b735f74726163655f737263755f7374727563745f737263755f64617461,67121,384,
+rcu_tasks__percpu,exported,__ebpfos_cpu_instance_7263755f7461736b735f5f706572637075,64704,320,
+rcu_tasks_rude__percpu,exported,__ebpfos_cpu_instance_7263755f7461736b735f727564655f5f706572637075,64704,320,
+rcu_data,exported,__ebpfos_cpu_instance_7263755f64617461,64542,528,
+x86_ibpb_exit_to_user,refused,,,,return is not a complete nominal struct
+unwind_ctx_ctr,refused,,,,return is not a complete nominal struct
+unwind_srcu_srcu_data,exported,__ebpfos_cpu_instance_756e77696e645f737263755f737263755f64617461,67121,384,
+timer_bases,refused,,,,return is not a complete nominal struct
+watchdog_cpu_data,exported,__ebpfos_cpu_instance_7761746368646f675f6370755f64617461,72216,128,
+hrtimer_bases,exported,__ebpfos_cpu_instance_687274696d65725f6261736573,55718,640,
+tick_percpu_dev,exported,__ebpfos_cpu_instance_7469636b5f7065726370755f646576,50433,464,
+tick_cpu_device,exported,__ebpfos_cpu_instance_7469636b5f6370755f646576696365,68291,16,
+cfd_data,exported,__ebpfos_cpu_instance_6366645f64617461,48172,24,
+call_single_queue,exported,__ebpfos_cpu_instance_63616c6c5f73696e676c655f7175657565,58539,8,
+__softirq_pending,refused,,,,return is not a complete nominal struct
+trigger_backtrace,exported,__ebpfos_cpu_instance_747269676765725f6261636b7472616365,68,4,
+csd_data,exported,__ebpfos_cpu_instance_6373645f64617461,27076,32,
+cpu_stopper,exported,__ebpfos_cpu_instance_6370755f73746f70706572,49442,96,
+tracepoint_srcu_srcu_data,exported,__ebpfos_cpu_instance_7472616365706f696e745f737263755f737263755f64617461,67121,384,
+ftrace_stack_reserve,refused,,,,return is not a complete nominal struct
+ftrace_stacks,exported,__ebpfos_cpu_instance_6674726163655f737461636b73,54775,32768,
+user_stack_count,refused,,,,return is not a complete nominal struct
+cpu_access_lock,exported,__ebpfos_cpu_instance_6370755f6163636573735f6c6f636b,59711,24,
+trace_buffered_event,refused,,,,return is not a complete nominal struct
+trace_buffered_event_cnt,refused,,,,return is not a complete nominal struct
+trace_taskinfo_save,refused,,,,return is not a complete nominal struct
+idle_ret_stack,refused,,,,return is not a complete nominal struct
+bpf_event_output_nest_level,refused,,,,return is not a complete nominal struct
+bpf_misc_sds,exported,__ebpfos_cpu_instance_6270665f6d6973635f736473,47099,768,
+bpf_pt_regs,exported,__ebpfos_cpu_instance_6270665f70745f72656773,46574,504,
+bpf_trace_sds,exported,__ebpfos_cpu_instance_6270665f74726163655f736473,47099,768,
+bpf_trace_nest_level,refused,,,,return is not a complete nominal struct
+bpf_raw_tp_regs,exported,__ebpfos_cpu_instance_6270665f7261775f74705f72656773,46792,504,
+bpf_raw_tp_nest_level,refused,,,,return is not a complete nominal struct
+send_signal_work,exported,__ebpfos_cpu_instance_73656e645f7369676e616c5f776f726b,65793,104,
+raised_list,exported,__ebpfos_cpu_instance_7261697365645f6c697374,58539,8,
+lazy_list,exported,__ebpfos_cpu_instance_6c617a795f6c697374,58539,8,
+bpf_user_rnd_state,exported,__ebpfos_cpu_instance_6270665f757365725f726e645f7374617465,65347,16,
+__bpf_map_cookie,exported,__ebpfos_cpu_instance_5f5f6270665f6d61705f636f6f6b6965,60855,16,
+bpf_bprintf_nest_level,refused,,,,return is not a complete nominal struct
+bpf_bprintf_bufs,refused,,,,return is not a complete nominal struct
+irqsave_flags,refused,,,,return is not a complete nominal struct
+hrtimer_running,refused,,,,return is not a complete nominal struct
+async_cb_running,refused,,,,return is not a complete nominal struct
+runqueues,exported,__ebpfos_cpu_instance_72756e717565756573,65382,2944,
+rqnodes,refused,,,,return is not a complete nominal struct
+rqspinlock_held_locks,exported,__ebpfos_cpu_instance_72717370696e6c6f636b5f68656c645f6c6f636b73,65397,256,
+mmap_unlock_work,exported,__ebpfos_cpu_instance_6d6d61705f756e6c6f636b5f776f726b,59370,40,
+perf_cpu_context,exported,__ebpfos_cpu_instance_706572665f6370755f636f6e74657874,61752,280,
+running_sample_length,refused,,,,return is not a complete nominal struct
+perf_sched_cb_usages,refused,,,,return is not a complete nominal struct
+sched_cb_list,exported,__ebpfos_cpu_instance_73636865645f63625f6c697374,58513,16,
+perf_throttled_seq,refused,,,,return is not a complete nominal struct
+perf_throttled_count,refused,,,,return is not a complete nominal struct
+__perf_regs,refused,,,,return is not a complete nominal struct
+pmu_sb_events,exported,__ebpfos_cpu_instance_706d755f73625f6576656e7473,62633,24,
+__percpu_rwsem_rc_global_ctx_data_rwsem,refused,,,,return is not a complete nominal struct
+bpf_prog_active,refused,,,,return is not a complete nominal struct
+swevent_htable,exported,__ebpfos_cpu_instance_73776576656e745f687461626c65,67563,40,
+nop_txn_flags,refused,,,,return is not a complete nominal struct
+callchain_recursion,refused,,,,return is not a complete nominal struct
+__percpu_rwsem_rc_bp_cpuinfo_sem,refused,,,,return is not a complete nominal struct
+bp_cpuinfo,refused,,,,return is not a complete nominal struct
+uretprobes_srcu_srcu_data,exported,__ebpfos_cpu_instance_7572657470726f6265735f737263755f737263755f64617461,67121,384,
+__percpu_rwsem_rc_dup_mmap_sem,refused,,,,return is not a complete nominal struct
+context_tracking,exported,__ebpfos_cpu_instance_636f6e746578745f747261636b696e67,49060,24,
+dirty_throttle_leaks,refused,,,,return is not a complete nominal struct
+bdp_ratelimits,refused,,,,return is not a complete nominal struct
+cpu_fbatches,exported,__ebpfos_cpu_instance_6370755f6662617463686573,49331,1536,
+lru_add_drain_work,exported,__ebpfos_cpu_instance_6c72755f6164645f647261696e5f776f726b,72297,32,
+vmstat_work,exported,__ebpfos_cpu_instance_766d737461745f776f726b,50132,88,
+boot_nodestats,exported,__ebpfos_cpu_instance_626f6f745f6e6f64657374617473,60916,62,
+mlock_fbatch,exported,__ebpfos_cpu_instance_6d6c6f636b5f666261746368,59315,256,
+vfree_deferred,exported,__ebpfos_cpu_instance_76667265655f6465666572726564,71664,40,
+vmap_block_queue,exported,__ebpfos_cpu_instance_766d61705f626c6f636b5f7175657565,71934,40,
+ne_fit_preload_node,refused,,,,return is not a complete nominal struct
+boot_pageset,exported,__ebpfos_cpu_instance_626f6f745f70616765736574,60917,256,
+boot_zonestats,exported,__ebpfos_cpu_instance_626f6f745f7a6f6e657374617473,60920,11,
+slub_flush,exported,__ebpfos_cpu_instance_736c75625f666c757368,66870,48,
+defer_free_objects,exported,__ebpfos_cpu_instance_64656665725f667265655f6f626a65637473,50084,40,
+nr_dentry,refused,,,,return is not a complete nominal struct
+nr_dentry_unused,refused,,,,return is not a complete nominal struct
+nr_dentry_negative,refused,,,,return is not a complete nominal struct
+nr_inodes,refused,,,,return is not a complete nominal struct
+last_ino,refused,,,,return is not a complete nominal struct
+nr_unused,refused,,,,return is not a complete nominal struct
+__pidfs_ino_cookie,exported,__ebpfos_cpu_instance_5f5f70696466735f696e6f5f636f6f6b6965,60855,16,
+kstat,exported,__ebpfos_cpu_instance_6b73746174,57730,48,
+eventfs_srcu_srcu_data,exported,__ebpfos_cpu_instance_6576656e7466735f737263755f737263755f64617461,67121,384,
+processor_device_array,refused,,,,return is not a complete nominal struct
+x86_cpu_to_apicid,refused,,,,return is not a complete nominal struct
+cpufreq_thermal_reduction_step,refused,,,,return is not a complete nominal struct
+acpi_cpuidle_device,refused,,,,return is not a complete nominal struct
+acpi_cstate,refused,,,,return is not a complete nominal struct
+cpc_desc_ptr,refused,,,,return is not a complete nominal struct
+cpu_pcc_subspace_idx,refused,,,,return is not a complete nominal struct
+batched_entropy_u8,exported,__ebpfos_cpu_instance_626174636865645f656e74726f70795f7538,37533,112,
+batched_entropy_u16,exported,__ebpfos_cpu_instance_626174636865645f656e74726f70795f753136,37530,112,
+batched_entropy_u32,exported,__ebpfos_cpu_instance_626174636865645f656e74726f70795f753332,37531,112,
+batched_entropy_u64,exported,__ebpfos_cpu_instance_626174636865645f656e74726f70795f753634,37532,112,
+crngs,exported,__ebpfos_cpu_instance_63726e6773,49807,40,
+irq_randomness,exported,__ebpfos_cpu_instance_6972715f72616e646f6d6e657373,53511,88,
+device_links_srcu_srcu_data,exported,__ebpfos_cpu_instance_6465766963655f6c696e6b735f737263755f737263755f64617461,67121,384,
+cpu_sys_devices,refused,,,,return is not a complete nominal struct
+cpu_devices,exported,__ebpfos_cpu_instance_6370755f64657669636573,49272,472,
+cpu_scale,refused,,,,return is not a complete nominal struct
+cpu_sibling_map,refused,,,,return is not a complete nominal struct
+cpu_core_map,refused,,,,return is not a complete nominal struct
+cpu_die_map,refused,,,,return is not a complete nominal struct
+ci_cpu_cacheinfo,exported,__ebpfos_cpu_instance_63695f6370755f6361636865696e666f,49288,24,
+ci_cache_dev,refused,,,,return is not a complete nominal struct
+ci_index_dev,refused,,,,return is not a complete nominal struct
+thermal_state,exported,__ebpfos_cpu_instance_746865726d616c5f7374617465,68187,1216,
+cpufreq_cpu_data,refused,,,,return is not a complete nominal struct
+cpufreq_pressure,refused,,,,return is not a complete nominal struct
+kernel_cpustat,exported,__ebpfos_cpu_instance_6b65726e656c5f63707573746174,57689,80,
+cpufreq_transition_notifier_list_head_srcu_data,exported,__ebpfos_cpu_instance_637075667265715f7472616e736974696f6e5f6e6f7469666965725f6c6973745f686561645f737263755f64617461,67121,384,
+processors,refused,,,,return is not a complete nominal struct
+cpuidle_dev,exported,__ebpfos_cpu_instance_63707569646c655f646576,49652,640,
+cpuidle_devices,refused,,,,return is not a complete nominal struct
+ladder_devices,exported,__ebpfos_cpu_instance_6c61646465725f64657669636573,58376,320,
+distribute_cpu_mask_prev,refused,,,,return is not a complete nominal struct
+__irq_regs,refused,,,,return is not a complete nominal struct
+radix_tree_preloads,exported,__ebpfos_cpu_instance_72616469785f747265655f7072656c6f616473,64234,16,
+cpu_info,exported,__ebpfos_cpu_instance_6370755f696e666f,49723,336,
+cpu_number,refused,,,,return is not a complete nominal struct
+__preempt_count,refused,,,,return is not a complete nominal struct
+this_cpu_off,refused,,,,return is not a complete nominal struct
+cpu_tss_rw,exported,__ebpfos_cpu_instance_6370755f7473735f7277,70595,20480,
+current_task,refused,,,,return is not a complete nominal struct

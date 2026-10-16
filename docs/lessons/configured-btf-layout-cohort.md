@@ -136,3 +136,5 @@ refusals; ordinary configuration equality does not establish source-patch/layout
 identity. A first independent-subgraph walker stopped at recursive parent edges;
 instrumenting the unchanged comparison supplies the actual first failed node.
 Raw: `results/sc-reference-graphs-20261015/`; no new compiler rule or KVM gain.
+
+The [October 16 per-CPU producer check](../../experiments/p-asm-files/cpu-instances-20261016/analysis.md) repeats the variable-feature trap: pahole 1.31 with `--btf_gen_all` emitted no VAR/DATASEC for the native family object. Explicit `--btf_features=var,global_var` exposes its original per-CPU object and makes the complete storage proof pass. The native fixture source and corrected flags are retained in `results/p-cpu-instances-20261016/family-source/`; no missing-variable candidate is credited.

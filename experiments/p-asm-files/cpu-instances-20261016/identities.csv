@@ -1,0 +1,10 @@
+item,path,sha256
+compiler_source,/tmp/p-cpu-instances-20261016/source-commit,89ce9564752c149dfb4971e051e0f909bba9f71b9984931a137ed47a1bc5d40d
+native_input,/tmp/p-native-register-class-20261015/native-final.bc,eb6217751cb1c59c3760b27b31751a46b8cc90c3ff18ac8ed1641e46a91fff7f
+native_extended,/tmp/p-cpu-instances-20261016/native.bc,7ee1a98044650eeb603b9c6e608e330ad8d56faf9fd2dc81f83d09baf07e5b9c
+native_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-04/vmlinux,89bcf8846eac5a1489b03b50e4a7ceebc9a9f924464cb06f87a571ef5d98698f
+boot_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-04/arch/x86/boot/bzImage,7619d6a242d96d7714c7bff569360591f9687fe688aec89c3f639da0813d6c7e
+compiler_definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/compiler.def,b7955035d84ea335f8b24a6298adce4795af3178925b613824bddad6465c86e5
+final_bpf,/tmp/p-cpu-instances-20261016/boundary-final.o,690ed4e71896fdf826d2ac04274ba8f057e7df43cce6a1728d373777578dd986
+loader,/tmp/p-cpu-instances-20261016/load,86a8176c51838ddbd6f80eeafeea941e86e8616a03fd56be254242b7caaddb1d
+family,/tmp/p-cpu-instances-20261016/controls/family,e43370b7778f521e9f7f6c308a205e82484dc3b1dd8fa7274cb77904029382c1

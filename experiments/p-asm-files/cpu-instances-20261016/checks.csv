@@ -1,0 +1,24 @@
+check,status,scope
+complete permanent native struct,PASS,host
+nullable checked producer keeps allocation-neutral address arithmetic,PASS,host
+CPU_INSTANCE_FAMILY pairs=720896 mismatches=0,PASS,host
+weak source refuses,PASS,host
+constant source refuses,PASS,host
+externally initialized source refuses,PASS,host
+missing source description refuses,PASS,host
+different nominal record refuses,PASS,host
+different storage extent refuses,PASS,host
+missing native CPU count refuses,PASS,host
+weak native offset array refuses,PASS,host
+retired native offset storage refuses,PASS,host
+symbol collision refuses,PASS,host
+complete permanent native struct replay,PASS,host
+native prototype class matching,103 matched; lost 0,host image BTF
+consumer refusal and phase controls,14 PASS,host
+prior native prototypes and tags,7218 unchanged; missing 0; changed 0,host image BTF
+address family differential,720896 pairs; mismatches 0,final KVM guest userspace
+direct native lock boundary,1536 calls; valid 1024; NULL 512,final KVM
+local BTF,valid fd required; PASS,final KVM
+earlier local BTF attempt,EINVAL; optional fallback; excluded from final credit,initial KVM
+original scheduler admissions,pending WK,not measured
+activation / timing,0 / 0,final KVM

@@ -67,3 +67,5 @@ Follow an object through stock load, metadata inspection, component admission an
 ## Related lessons
 
 [global verification attribution](global-verification-attribution.md), [debug type recovery](debug-type-recovery.md), [typed memory model](typed-memory-model.md).
+
+The [October 16 per-CPU boundary PoC](../../experiments/p-asm-files/cpu-instances-20261016/analysis.md) repeats optional-BTF fallback: its initial generated entry omitted a retained context parameter and loaded with BTF `EINVAL`. The final generator retains the context name, removes unnecessary unwind metadata and requires a valid BTF fd before execution. The final 1,536-call result uses accepted local BTF; the earlier fallback is excluded from that credit. Both receipts remain in `results/p-cpu-instances-20261016/`; no original scheduler activation or stock-limit equivalence follows.

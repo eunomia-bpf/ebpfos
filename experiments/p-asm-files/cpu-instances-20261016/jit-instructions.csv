@@ -1,0 +1,25 @@
+address,bytes,instruction,origin
+0xffffffffa00000b0,f30f1efa,endbr64,entry / return glue
+0xffffffffa00000b4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry padding
+0xffffffffa00000b9,0f1f00,nopl   (%rax),entry padding
+0xffffffffa00000bc,55,push   %rbp,entry / return glue
+0xffffffffa00000bd,4889e5,"mov    %rsp,%rbp",entry / return glue
+0xffffffffa00000c0,f30f1efa,endbr64,entry / return glue
+0xffffffffa00000c4,53,push   %rbx,live pointer save / restore
+0xffffffffa00000c5,488b7f00,"mov    0x0(%rdi),%rdi",PoC context input load
+0xffffffffa00000c9,e8329736e1,call   0xffffffff81369800,plain direct native call
+0xffffffffa00000ce,4889c3,"mov    %rax,%rbx",argument / result copy
+0xffffffffa00000d1,4885db,"test   %rbx,%rbx",required NULL check
+0xffffffffa00000d4,741c,je     0xffffffffa00000f2,required NULL check
+0xffffffffa00000d6,4883c348,"add    $0x48,%rbx",original embedded lock offset
+0xffffffffa00000da,4889df,"mov    %rbx,%rdi",argument / result copy
+0xffffffffa00000dd,e8eea95fe1,call   0xffffffff815faad0,plain direct native call
+0xffffffffa00000e2,4889df,"mov    %rbx,%rdi",argument / result copy
+0xffffffffa00000e5,4889c6,"mov    %rax,%rsi",argument / result copy
+0xffffffffa00000e8,e813aa5fe1,call   0xffffffff815fab00,plain direct native call
+0xffffffffa00000ed,31c0,"xor    %eax,%eax",PoC return / error path
+0xffffffffa00000ef,5b,pop    %rbx,live pointer save / restore
+0xffffffffa00000f0,c9,leave,entry / return glue
+0xffffffffa00000f1,c3,ret,entry / return glue
+0xffffffffa00000f2,b801000000,"mov    $0x1,%eax",PoC return / error path
+0xffffffffa00000f7,ebf6,jmp    0xffffffffa00000ef,PoC return / error path
