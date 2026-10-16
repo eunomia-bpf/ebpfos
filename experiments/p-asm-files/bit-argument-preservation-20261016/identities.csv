@@ -1,0 +1,8 @@
+input,path,sha256
+KVM command,results/p-loop-counter-reuse-20261016/bit-arguments-ordinary.command.json.gz,f1dee86ff217a3b7b7e409be475b9786580855768d20b8eeffb23c5d268f6a2e
+before BPF,/tmp/p-loop-counter-reuse-20261016/bit-safe-before.o,4b470acc087938edd434f78a48d9109f021740365908ac745d34a6443c6f7ec7
+after BPF,/tmp/p-loop-counter-reuse-20261016/bit-safe-after.o,d1525948813bb5eee705b64b8d3a3d4b6be194cce8657afcc367447aa702f7ea
+native oracle,/tmp/p-loop-counter-reuse-20261016/bit-native.o,ed628cf37c994711782a788efdf65201c87346a2ac54ee374ce86a97910274f2
+loader,/tmp/p-loop-counter-reuse-20261016/bit-check,02792488303efe8be717ed52d816af75fbdc0433b66842da2b4fb25064c92e51
+emitter,tools/componentizer/plan/koperation_emitter.h,667f8584237ee5b8703c9f797a64d9409962ccbc7550bc78b198fcf969f0c222
+LLVM clang,/usr/lib/llvm-18/bin/clang,8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45

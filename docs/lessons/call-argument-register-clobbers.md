@@ -1,6 +1,6 @@
 # A call's argument registers were declared read-only
 
-An embedded BPF call overwrites R1–R5. Declaring its argument registers only as inline-assembly inputs lets LLVM assume their values survive and keep unrelated live values there across the call.
+An actual embedded BPF call overwrites R1–R5. Declaring its argument registers only as inline-assembly inputs lets LLVM assume their values survive and keep unrelated live values there across the call.
 
 ## What happened
 
@@ -17,6 +17,23 @@ Before/after logs and the missing-sysfs attempt remain compressed under
 
 On 2026-10-03 [b1db47dd](https://github.com/eunomia-bpf/ebpfos/commit/b1db47dd) tied each KOperation argument to an unused output and declared the remaining argument registers clobbered. The [whole register-contract record](https://github.com/eunomia-bpf/ebpfos/blob/b1db47dd/experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md) contrasts an LLVM 18 fixture using live R2 after the old call with corrected code saving that value in R6 first. Raw: `results/p-kop-arg-clobber-20261003/fixture/`. A paired complete 993-root round remained 225 compiled/76 stock-admitted in six real four-vCPU KVM batches, with no gained or lost verdicts. Raw: `results/p-kop-arg-clobber-20261003/full/`. Those loads did not establish execution of the copied Linux bodies or composed replacement.
 
+## Existing instruction inputs, 2026-10-16
+
+The [bit-update input contract and CSVs](../../experiments/p-asm-files/bit-argument-preservation-20261016/analysis.md)
+find the opposite overstatement for existing inline bit instructions: their
+expanded proofs and native recipes both preserve R1/R2. The compiler now
+retains those inputs for all seven update recipes; ordinary calls and other
+instruction families keep their conservative clobbers. R0 and R3–R5 retain
+their existing result/scratch contracts, including the native zero writes
+that match visible proof state. No kernel/proof/native template changes.
+One eight-recipe KVM family retains 32,780 complete native comparisons with
+zero differences; the JIT drops six copies (147→141 instructions, 566→548
+bytes). Both unbounded-index controls still refuse. The selected scheduler
+initializer emits identical BPF; its apparent duplicate-counter cost also
+survives neither LLVM cleanup nor paired codegen, so that candidate is
+removed. Raw `results/p-loop-counter-reuse-20261016/` retains both diagnoses;
+original scheduler admission remains WK's measurement.
+
 ## Root cause
 
 The record directly identifies an incomplete inline-assembly register contract. Inference: LLVM allocation obeyed the declared read-only inputs while the actual call invalidated those registers.
@@ -27,7 +44,7 @@ Read-only inputs are simple and incorrect for a clobbering call. Tied outputs an
 
 ## Decision and rule location
 
-The generic lowering described all argument-register clobbers. [Design Compilation and KOperations](../design.md) owns faithful machine lowering; [AGENTS.md Safety invariant](../../AGENTS.md) forbids bytecode repairs that hide structure or weakened verifier rules. General closure-complete source execution remains open.
+The default lowering retains all argument-register clobbers; the existing bit-update instruction family retains inputs only because both its proof and native recipe preserve them. [Design Compilation and KOperations](../design.md) owns faithful machine lowering; [AGENTS.md Safety invariant](../../AGENTS.md) forbids bytecode repairs that hide structure or weakened verifier rules. General closure-complete source execution remains open.
 
 ## Notice it early
 

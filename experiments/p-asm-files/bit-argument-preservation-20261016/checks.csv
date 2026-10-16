@@ -1,0 +1,11 @@
+check,count,result
+KVM native/full-16-word comparisons,32780,zero differences
+KVM distinct inputs,16390,all 64 indices and seeded/edge words
+KVM result words,524480,equal
+KVM positive admissions,2,before and after
+KVM unbounded-index refusals,2,unbounded map_value pointer arithmetic
+host field/register/default-ABI controls,984,pass
+MC bit-family unittest methods,4,pass
+original scheduler admission gains,0,WK pending
+discarded loop-family comparisons per candidate,32780,zero differences; no instruction savings
+selected original init_rt_rq bit updates,2,BPF byte-identical; no admission execution claim

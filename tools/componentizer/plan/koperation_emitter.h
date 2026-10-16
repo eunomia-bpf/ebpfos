@@ -12,7 +12,8 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
                              ArrayRef<Value *> arguments, unsigned bits,
                              bool preservesSourceDirection=false,
                              unsigned memoryBytes=0, bool memoryWrite=false,
-                             bool clobbersR6=false, bool clobbersR7=false) {
+                             bool clobbersR6=false, bool clobbersR7=false,
+                             bool preservesArguments=false) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -43,17 +44,23 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   for (Value *argument : arguments) types.push_back(argument->getType());
   Type *result = builder.getIntNTy(bits);
   SmallVector<Type *> outputs{result};
-  outputs.append(types.begin(), types.end());
-  Type *returnType = arguments.empty() ? result :
+  if (!preservesArguments) outputs.append(types.begin(), types.end());
+  Type *returnType = arguments.empty() || preservesArguments ? result :
       StructType::get(builder.getContext(), outputs);
   FunctionType *type = FunctionType::get(returnType, types, false);
-  // A BPF call overwrites r1-r5, including its input registers. Tied outputs
-  // make LLVM spill values live across the call; plain input constraints do not.
+  // Calls conservatively overwrite r1-r5. A registered instruction whose
+  // proof AND native recipe preserve every input can retain those registers.
+  // All other instructions keep tied outputs and explicit scratch clobbers.
   std::string constraints = "={r0}";
-  for (unsigned i = 1; i <= arguments.size(); ++i)
-    constraints += ",={r" + std::to_string(i) + "}";
-  for (unsigned i = 1; i <= arguments.size(); ++i)
-    constraints += "," + std::to_string(i);
+  if (preservesArguments) {
+    for (unsigned i = 1; i <= arguments.size(); ++i)
+      constraints += ",{r" + std::to_string(i) + "}";
+  } else {
+    for (unsigned i = 1; i <= arguments.size(); ++i)
+      constraints += ",={r" + std::to_string(i) + "}";
+    for (unsigned i = 1; i <= arguments.size(); ++i)
+      constraints += "," + std::to_string(i);
+  }
   for (unsigned i = arguments.size() + 1; i <= 5; ++i)
     constraints += ",~{r" + std::to_string(i) + "}";
   if (clobbersR6) constraints += ",~{r6}";
@@ -70,7 +77,7 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   // lowering. BPF proof bytes cannot establish an x86 flag transfer.
   if (preservesSourceDirection)
     call->setMetadata("ebpfos.asm.preserves-df", MDNode::get(builder.getContext(), {}));
-  return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
+  return arguments.empty() || preservesArguments ? call : builder.CreateExtractValue(call, 0);
 }
 
 // Used only after the source instruction's complete memory footprint is
@@ -137,12 +144,14 @@ inline std::pair<Value *, Value *> bit64Word(IRBuilder<> &builder,
 
 // Bit64 recipes 2/3 return the old bit. Rebase before the proof call so its
 // original eight-byte write remains visible to source ownership/ABI analysis.
+// Every existing bit64 proof and native recipe leaves r1/r2 unchanged. Keep
+// those inputs live, while retaining the r0 result and r3-r5 scratch clobbers.
 inline Value *emitLockedBit64(IRBuilder<> &builder, unsigned btfId,
                               Value *memory, Value *index, bool reset) {
   auto [selected, bit] = bit64Word(builder, memory, index);
   return emitKoperation(builder, btfId,
       (uint64_t(btfId) << 8) | (reset ? 3 : 2),
-      {selected, bit}, 64, true, 8, true);
+      {selected, bit}, 64, true, 8, true, false, false, true);
 }
 
 // Bit64 recipes 4/5 perform one unlocked BTR/BTS and return zero. Recipes
@@ -154,7 +163,7 @@ inline Value *emitLocalBit64(IRBuilder<> &builder, unsigned btfId,
   auto [selected, bit] = bit64Word(builder, memory, index);
   return emitKoperation(builder, btfId,
       (uint64_t(btfId) << 8) | (toggle?8:carry?(reset?6:7):(reset?4:5)),
-      {selected, bit}, 64, true, 8, true);
+      {selected, bit}, 64, true, 8, true, false, false, true);
 }
 
 } // namespace koperation_data

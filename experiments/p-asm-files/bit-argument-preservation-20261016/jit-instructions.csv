@@ -1,0 +1,289 @@
+arm,offset,opcode,operands,origin
+before,0,endbr64,,stock entry / patch area
+before,4,nopl,"0x0(%rax,%rax,1)",stock entry / patch area
+before,9,nopl,(%rax),stock entry / patch area
+before,c,push,%rbp,stock frame / register saves
+before,d,mov,"%rsp,%rbp",source / ordinary register allocation
+before,10,endbr64,,stock entry / patch area
+before,14,push,%rbx,stock frame / register saves
+before,15,push,%r13,stock frame / register saves
+before,17,push,%r14,stock frame / register saves
+before,19,mov,"%rdi,%r13",source / ordinary register allocation
+before,1c,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,20,xor,"$0x12345,%rdi",source / ordinary register allocation
+before,27,mov,"0x8(%r13),%rbx",source / ordinary register allocation
+before,2b,movabs,"$0xffffc9000007e000,%r14",source / ordinary register allocation
+before,35,mov,"%rdi,0x0(%r14)",source / ordinary register allocation
+before,39,and,"$0x3f,%rbx",source / ordinary register allocation
+before,3d,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,47,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,4a,bt,"%rsi,(%rdi)",source / ordinary register allocation
+before,4e,setb,%al,existing recipe result / proof scratch poststate
+before,51,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+before,54,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,56,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,58,mov,"0x0(%r14),%rdi",source / ordinary register allocation
+before,5c,shr,"$0x7,%rdi",source / ordinary register allocation
+before,60,xor,"%rbx,%rax",source / ordinary register allocation
+before,63,add,"%rax,%rdi",source / ordinary register allocation
+before,66,mov,"%rdi,0x8(%r14)",source / ordinary register allocation
+before,6a,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,6e,xor,"$0x2468a,%rdi",source / ordinary register allocation
+before,75,mov,"%rdi,0x10(%r14)",source / ordinary register allocation
+before,79,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,83,add,"$0x10,%rdi",source / ordinary register allocation
+before,87,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,8a,lock,"bts %rsi,(%rdi)",existing bit instruction recipe
+before,8f,setb,%al,existing recipe result / proof scratch poststate
+before,92,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+before,95,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,97,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,99,mov,"0x10(%r14),%rdi",source / ordinary register allocation
+before,9d,shr,"$0x7,%rdi",source / ordinary register allocation
+before,a1,xor,"%rbx,%rax",source / ordinary register allocation
+before,a4,add,"%rax,%rdi",source / ordinary register allocation
+before,a7,mov,"%rdi,0x18(%r14)",source / ordinary register allocation
+before,ab,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,af,xor,"$0x369cf,%rdi",source / ordinary register allocation
+before,b6,mov,"%rdi,0x20(%r14)",source / ordinary register allocation
+before,ba,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,c4,add,"$0x20,%rdi",source / ordinary register allocation
+before,c8,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,cb,lock,"btr %rsi,(%rdi)",existing bit instruction recipe
+before,d0,setb,%al,existing recipe result / proof scratch poststate
+before,d3,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+before,d6,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,d8,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,da,mov,"0x20(%r14),%rdi",source / ordinary register allocation
+before,de,shr,"$0x7,%rdi",source / ordinary register allocation
+before,e2,xor,"%rbx,%rax",source / ordinary register allocation
+before,e5,add,"%rax,%rdi",source / ordinary register allocation
+before,e8,mov,"%rdi,0x28(%r14)",source / ordinary register allocation
+before,ec,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,f0,xor,"$0x48d14,%rdi",source / ordinary register allocation
+before,f7,mov,"%rdi,0x30(%r14)",source / ordinary register allocation
+before,fb,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,105,add,"$0x30,%rdi",source / ordinary register allocation
+before,109,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,10c,btr,"%rsi,(%rdi)",existing bit instruction recipe
+before,110,xor,"%eax,%eax",existing recipe result / proof scratch poststate
+before,112,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,114,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,116,mov,"0x30(%r14),%rdi",source / ordinary register allocation
+before,11a,shr,"$0x7,%rdi",source / ordinary register allocation
+before,11e,xor,"%rbx,%rax",source / ordinary register allocation
+before,121,add,"%rax,%rdi",source / ordinary register allocation
+before,124,mov,"%rdi,0x38(%r14)",source / ordinary register allocation
+before,128,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,12c,xor,"$0x5b059,%rdi",source / ordinary register allocation
+before,133,mov,"%rdi,0x40(%r14)",source / ordinary register allocation
+before,137,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,141,add,"$0x40,%rdi",source / ordinary register allocation
+before,145,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,148,bts,"%rsi,(%rdi)",existing bit instruction recipe
+before,14c,xor,"%eax,%eax",existing recipe result / proof scratch poststate
+before,14e,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,150,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,152,mov,"0x40(%r14),%rdi",source / ordinary register allocation
+before,156,shr,"$0x7,%rdi",source / ordinary register allocation
+before,15a,xor,"%rbx,%rax",source / ordinary register allocation
+before,15d,add,"%rax,%rdi",source / ordinary register allocation
+before,160,mov,"%rdi,0x48(%r14)",source / ordinary register allocation
+before,164,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,168,xor,"$0x6d39e,%rdi",source / ordinary register allocation
+before,16f,mov,"%rdi,0x50(%r14)",source / ordinary register allocation
+before,173,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,17d,add,"$0x50,%rdi",source / ordinary register allocation
+before,181,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,184,btr,"%rsi,(%rdi)",existing bit instruction recipe
+before,188,setb,%al,existing recipe result / proof scratch poststate
+before,18b,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+before,18e,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,190,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,192,xor,"%r8d,%r8d",existing recipe result / proof scratch poststate
+before,195,mov,"0x50(%r14),%rdi",source / ordinary register allocation
+before,199,shr,"$0x7,%rdi",source / ordinary register allocation
+before,19d,xor,"%rbx,%rax",source / ordinary register allocation
+before,1a0,add,"%rax,%rdi",source / ordinary register allocation
+before,1a3,mov,"%rdi,0x58(%r14)",source / ordinary register allocation
+before,1a7,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,1ab,xor,"$0x7f6e3,%rdi",source / ordinary register allocation
+before,1b2,mov,"%rdi,0x60(%r14)",source / ordinary register allocation
+before,1b6,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,1c0,add,"$0x60,%rdi",source / ordinary register allocation
+before,1c4,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,1c7,bts,"%rsi,(%rdi)",existing bit instruction recipe
+before,1cb,setb,%al,existing recipe result / proof scratch poststate
+before,1ce,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+before,1d1,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,1d3,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,1d5,xor,"%r8d,%r8d",existing recipe result / proof scratch poststate
+before,1d8,mov,"0x60(%r14),%rdi",source / ordinary register allocation
+before,1dc,shr,"$0x7,%rdi",source / ordinary register allocation
+before,1e0,xor,"%rbx,%rax",source / ordinary register allocation
+before,1e3,add,"%rax,%rdi",source / ordinary register allocation
+before,1e6,mov,"%rdi,0x68(%r14)",source / ordinary register allocation
+before,1ea,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+before,1ee,xor,"$0x91a28,%rdi",source / ordinary register allocation
+before,1f5,mov,"%rdi,0x70(%r14)",source / ordinary register allocation
+before,1f9,movabs,"$0xffffc9000007e000,%rdi",source / ordinary register allocation
+before,203,add,"$0x70,%rdi",source / ordinary register allocation
+before,207,mov,"%rbx,%rsi",copy preserved bit index to argument register
+before,20a,btc,"%rsi,(%rdi)",existing bit instruction recipe
+before,20e,setb,%al,existing recipe result / proof scratch poststate
+before,211,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+before,214,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+before,216,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+before,218,xor,"%r8d,%r8d",existing recipe result / proof scratch poststate
+before,21b,xor,"%rbx,%rax",source / ordinary register allocation
+before,21e,mov,"0x70(%r14),%rdi",source / ordinary register allocation
+before,222,shr,"$0x7,%rdi",source / ordinary register allocation
+before,226,add,"%rax,%rdi",source / ordinary register allocation
+before,229,mov,"%rdi,0x78(%r14)",source / ordinary register allocation
+before,22d,xor,"%eax,%eax",existing recipe result / proof scratch poststate
+before,22f,pop,%r14,stock frame / register saves
+before,231,pop,%r13,stock frame / register saves
+before,233,pop,%rbx,stock frame / register saves
+before,234,leave,,stock frame / register saves
+before,235,ret,,stock frame / register saves
+after,0,endbr64,,stock entry / patch area
+after,4,nopl,"0x0(%rax,%rax,1)",stock entry / patch area
+after,9,nopl,(%rax),stock entry / patch area
+after,c,push,%rbp,stock frame / register saves
+after,d,mov,"%rsp,%rbp",source / ordinary register allocation
+after,10,endbr64,,stock entry / patch area
+after,14,push,%rbx,stock frame / register saves
+after,15,push,%r13,stock frame / register saves
+after,17,push,%r14,stock frame / register saves
+after,19,mov,"%rdi,%r13",source / ordinary register allocation
+after,1c,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,20,xor,"$0x12345,%rdi",source / ordinary register allocation
+after,27,mov,"0x8(%r13),%rbx",source / ordinary register allocation
+after,2b,movabs,"$0xffffc900000b6000,%r14",source / ordinary register allocation
+after,35,mov,"%rdi,0x0(%r14)",source / ordinary register allocation
+after,39,and,"$0x3f,%rbx",source / ordinary register allocation
+after,3d,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,47,mov,"%rbx,%rsi",copy preserved bit index to argument register
+after,4a,bt,"%rsi,(%rdi)",source / ordinary register allocation
+after,4e,setb,%al,existing recipe result / proof scratch poststate
+after,51,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+after,54,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,56,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,58,mov,"0x0(%r14),%rdi",source / ordinary register allocation
+after,5c,shr,"$0x7,%rdi",source / ordinary register allocation
+after,60,xor,"%rbx,%rax",source / ordinary register allocation
+after,63,add,"%rax,%rdi",source / ordinary register allocation
+after,66,mov,"%rdi,0x8(%r14)",source / ordinary register allocation
+after,6a,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,6e,xor,"$0x2468a,%rdi",source / ordinary register allocation
+after,75,mov,"%rdi,0x10(%r14)",source / ordinary register allocation
+after,79,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,83,add,"$0x10,%rdi",source / ordinary register allocation
+after,87,mov,"%rbx,%rsi",copy preserved bit index to argument register
+after,8a,lock,"bts %rsi,(%rdi)",existing bit instruction recipe
+after,8f,setb,%al,existing recipe result / proof scratch poststate
+after,92,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+after,95,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,97,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,99,xor,"%rbx,%rax",source / ordinary register allocation
+after,9c,mov,"0x10(%r14),%rdi",source / ordinary register allocation
+after,a0,shr,"$0x7,%rdi",source / ordinary register allocation
+after,a4,add,"%rax,%rdi",source / ordinary register allocation
+after,a7,mov,"%rdi,0x18(%r14)",source / ordinary register allocation
+after,ab,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,af,xor,"$0x369cf,%rdi",source / ordinary register allocation
+after,b6,mov,"%rdi,0x20(%r14)",source / ordinary register allocation
+after,ba,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,c4,add,"$0x20,%rdi",source / ordinary register allocation
+after,c8,lock,"btr %rsi,(%rdi)",existing bit instruction recipe
+after,cd,setb,%al,existing recipe result / proof scratch poststate
+after,d0,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+after,d3,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,d5,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,d7,xor,"%rbx,%rax",source / ordinary register allocation
+after,da,mov,"0x20(%r14),%rdi",source / ordinary register allocation
+after,de,shr,"$0x7,%rdi",source / ordinary register allocation
+after,e2,add,"%rax,%rdi",source / ordinary register allocation
+after,e5,mov,"%rdi,0x28(%r14)",source / ordinary register allocation
+after,e9,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,ed,xor,"$0x48d14,%rdi",source / ordinary register allocation
+after,f4,mov,"%rdi,0x30(%r14)",source / ordinary register allocation
+after,f8,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,102,add,"$0x30,%rdi",source / ordinary register allocation
+after,106,btr,"%rsi,(%rdi)",existing bit instruction recipe
+after,10a,xor,"%eax,%eax",existing recipe result / proof scratch poststate
+after,10c,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,10e,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,110,xor,"%rbx,%rax",source / ordinary register allocation
+after,113,mov,"0x30(%r14),%rdi",source / ordinary register allocation
+after,117,shr,"$0x7,%rdi",source / ordinary register allocation
+after,11b,add,"%rax,%rdi",source / ordinary register allocation
+after,11e,mov,"%rdi,0x38(%r14)",source / ordinary register allocation
+after,122,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,126,xor,"$0x5b059,%rdi",source / ordinary register allocation
+after,12d,mov,"%rdi,0x40(%r14)",source / ordinary register allocation
+after,131,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,13b,add,"$0x40,%rdi",source / ordinary register allocation
+after,13f,bts,"%rsi,(%rdi)",existing bit instruction recipe
+after,143,xor,"%eax,%eax",existing recipe result / proof scratch poststate
+after,145,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,147,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,149,xor,"%rbx,%rax",source / ordinary register allocation
+after,14c,mov,"0x40(%r14),%rdi",source / ordinary register allocation
+after,150,shr,"$0x7,%rdi",source / ordinary register allocation
+after,154,add,"%rax,%rdi",source / ordinary register allocation
+after,157,mov,"%rdi,0x48(%r14)",source / ordinary register allocation
+after,15b,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,15f,xor,"$0x6d39e,%rdi",source / ordinary register allocation
+after,166,mov,"%rdi,0x50(%r14)",source / ordinary register allocation
+after,16a,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,174,add,"$0x50,%rdi",source / ordinary register allocation
+after,178,btr,"%rsi,(%rdi)",existing bit instruction recipe
+after,17c,setb,%al,existing recipe result / proof scratch poststate
+after,17f,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+after,182,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,184,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,186,xor,"%r8d,%r8d",existing recipe result / proof scratch poststate
+after,189,xor,"%rbx,%rax",source / ordinary register allocation
+after,18c,mov,"0x50(%r14),%rdi",source / ordinary register allocation
+after,190,shr,"$0x7,%rdi",source / ordinary register allocation
+after,194,add,"%rax,%rdi",source / ordinary register allocation
+after,197,mov,"%rdi,0x58(%r14)",source / ordinary register allocation
+after,19b,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,19f,xor,"$0x7f6e3,%rdi",source / ordinary register allocation
+after,1a6,mov,"%rdi,0x60(%r14)",source / ordinary register allocation
+after,1aa,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,1b4,add,"$0x60,%rdi",source / ordinary register allocation
+after,1b8,bts,"%rsi,(%rdi)",existing bit instruction recipe
+after,1bc,setb,%al,existing recipe result / proof scratch poststate
+after,1bf,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+after,1c2,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,1c4,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,1c6,xor,"%r8d,%r8d",existing recipe result / proof scratch poststate
+after,1c9,xor,"%rbx,%rax",source / ordinary register allocation
+after,1cc,mov,"0x60(%r14),%rdi",source / ordinary register allocation
+after,1d0,shr,"$0x7,%rdi",source / ordinary register allocation
+after,1d4,add,"%rax,%rdi",source / ordinary register allocation
+after,1d7,mov,"%rdi,0x68(%r14)",source / ordinary register allocation
+after,1db,mov,"0x0(%r13),%rdi",source / ordinary register allocation
+after,1df,xor,"$0x91a28,%rdi",source / ordinary register allocation
+after,1e6,mov,"%rdi,0x70(%r14)",source / ordinary register allocation
+after,1ea,movabs,"$0xffffc900000b6000,%rdi",source / ordinary register allocation
+after,1f4,add,"$0x70,%rdi",source / ordinary register allocation
+after,1f8,btc,"%rsi,(%rdi)",existing bit instruction recipe
+after,1fc,setb,%al,existing recipe result / proof scratch poststate
+after,1ff,movzbl,"%al,%eax",existing recipe result / proof scratch poststate
+after,202,xor,"%edx,%edx",existing recipe result / proof scratch poststate
+after,204,xor,"%ecx,%ecx",existing recipe result / proof scratch poststate
+after,206,xor,"%r8d,%r8d",existing recipe result / proof scratch poststate
+after,209,xor,"%rbx,%rax",source / ordinary register allocation
+after,20c,mov,"0x70(%r14),%rdi",source / ordinary register allocation
+after,210,shr,"$0x7,%rdi",source / ordinary register allocation
+after,214,add,"%rax,%rdi",source / ordinary register allocation
+after,217,mov,"%rdi,0x78(%r14)",source / ordinary register allocation
+after,21b,xor,"%eax,%eax",existing recipe result / proof scratch poststate
+after,21d,pop,%r14,stock frame / register saves
+after,21f,pop,%r13,stock frame / register saves
+after,221,pop,%rbx,stock frame / register saves
+after,222,leave,,stock frame / register saves
+after,223,ret,,stock frame / register saves

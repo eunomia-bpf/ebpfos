@@ -1,0 +1,5 @@
+artifact,bytes,bpf_slots,sha256
+bit-safe-before,944,118,97a1b543f597d2c09d224310ec555c9ebae05eb98e5a5f12fedae6afa33b3175
+bit-safe-after,896,112,bbe7e6b3e796febbed38a43a51068c6dd3bf3e0d178029ef1da7811194b594c3
+init_rt_rq-before,296,37,aca7e1c9f8a44190a621722be33807e55d883ec5a9ff2209348f89bbcf6e7574
+preserved-diagnostic,296,37,aca7e1c9f8a44190a621722be33807e55d883ec5a9ff2209348f89bbcf6e7574

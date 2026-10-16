@@ -10,7 +10,9 @@ int main() {
     ++checks;
     if (!valid) { errs() << "bit footprint check " << checks << " line " << line << '\n'; std::abort(); }
   };
-  for (bool locked : {false, true}) for (bool reset : {false, true}) {
+  for (unsigned recipe : {2U,3U,4U,5U,6U,7U,8U}) {
+    bool locked=recipe==2 || recipe==3;
+    bool reset=recipe==3 || recipe==4 || recipe==6;
     LLVMContext context; Module module("bit-string writes", context);
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     auto *function = Function::Create(FunctionType::get(Type::getVoidTy(context),
@@ -23,9 +25,12 @@ int main() {
       Value *result = locked ? koperation_data::emitLockedBit64(builder, 123,
           function->getArg(0), builder.getInt64(index), reset) :
           koperation_data::emitLocalBit64(builder, 123,
-          function->getArg(0), builder.getInt64(index), reset);
-      auto *extract = cast<ExtractValueInst>(result);
-      auto *call = cast<CallInst>(extract->getAggregateOperand());
+          function->getArg(0), builder.getInt64(index), reset,recipe>=6,recipe==8);
+      auto *call = cast<CallInst>(result);
+      expect(ebpfos::koperationFunction(*call)==123);
+      auto *assembly = cast<InlineAsm>(call->getCalledOperand());
+      expect(assembly->getConstraintString()==
+          "={r0},{r1},{r2},~{r3},~{r4},~{r5},~{memory}");
       int64_t offset = 0;
       expect(GetPointerBaseWithConstantOffset(call->getArgOperand(0), offset,
           module.getDataLayout()) == function->getArg(0));
@@ -49,6 +54,21 @@ int main() {
     expect(mask->getOpcode() == Instruction::And &&
         cast<ConstantInt>(mask->getOperand(1))->getZExtValue() == 63);
     builder.CreateRetVoid(); expect(!verifyModule(module, &errs()));
+  }
+  // An arbitrary/default call must retain the conservative argument ABI.
+  {
+    LLVMContext context;Module module("default clobbers",context);
+    auto *f=Function::Create(FunctionType::get(Type::getInt64Ty(context),
+        {PointerType::getUnqual(context),Type::getInt64Ty(context)},false),
+        GlobalValue::ExternalLinkage,"default_call",module);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",f));
+    Value *result=koperation_data::emitKoperation(b,123,123,{f->getArg(0),f->getArg(1)},64);
+    auto *extract=dyn_cast<ExtractValueInst>(result);expect(extract);
+    auto *call=cast<CallInst>(extract->getAggregateOperand());
+    expect(cast<InlineAsm>(call->getCalledOperand())->getConstraintString()==
+        "={r0},={r1},={r2},1,2,~{r3},~{r4},~{r5},~{memory}");
+    expect(ebpfos::koperationFunction(*extract)==123);
+    b.CreateRet(result);expect(!verifyModule(module,&errs()));
   }
   outs() << "BIT_WRITE_FOOTPRINT_CHECKS " << checks
          << " signed word selection, exact span, no manufactured pointer facts\n";

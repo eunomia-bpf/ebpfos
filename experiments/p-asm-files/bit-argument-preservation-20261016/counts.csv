@@ -1,0 +1,3 @@
+arm,jit_instructions,jit_bytes,argument_copies,processed,limit
+before,147,566,8,223,1000000
+after,141,548,2,217,1000000
