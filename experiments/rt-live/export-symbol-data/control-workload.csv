@@ -1,0 +1,3 @@
+arm,complete_blocks,complete_bodies_equal_native,partial_tail_bytes,entry_checks
+before,36,True,0,2037
+cold-abi,4,True,0,10

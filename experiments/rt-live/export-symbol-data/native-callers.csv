@@ -1,0 +1,5 @@
+function,caller,address,bytes,instruction
+sched_domains_mutex_lock,sched_rt_handler,0xffffffff8136b6d5,e836271e00,call   ffffffff8154de10 <sched_domains_mutex_lock>
+sched_domains_mutex_unlock,sched_rt_handler,0xffffffff8136b761,e8da261e00,call   ffffffff8154de40 <sched_domains_mutex_unlock>
+sched_domains_mutex_lock,sched_init_smp,0xffffffff81d038bf,e84ca584ff,call   ffffffff8154de10 <sched_domains_mutex_lock>
+sched_domains_mutex_unlock,sched_init_smp,0xffffffff81d038d0,e86ba584ff,call   ffffffff8154de40 <sched_domains_mutex_unlock>

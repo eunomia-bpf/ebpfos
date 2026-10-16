@@ -165,16 +165,15 @@ int main(int argc,char **argv){
      bool coldClean=true;
      auto resolve=[&](Loaded &selected,const std::string &suffix){
       int nextId=btf__find_by_name_kind(bpf_object__btf(selected.object),c.name.c_str(),BTF_KIND_FUNC);
-     // The existing cold L1 pair interface has one compiled BTF ID. Never
-     // treat a different second-object ordinal as the intended export.
+     // The first graph uses the explicit ordinal; L1 resolves the second
+     // graph's same-named export independently and checks its native ABI.
       if(nid<=0||id<=0||nextId<=0)return -2;
-      if(id!=nextId)return -EOPNOTSUPP;
       c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(selected.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;
       int result=request(resolver,probe,journal,"resolve-"+suffix+c.name);
       // A failed transport or release cannot establish a clean cold resolver.
       // Stop publication rather than retrying against uncertain ownership.
       if(result){coldClean=probe.descriptor<0;return result;}
-      c.first_target=target(c.first,id,prefix+"-first");c.second_target=target(selected,id,prefix+"-second");probe.operation=3;
+      c.first_target=target(c.first,id,prefix+"-first");c.second_target=target(selected,nextId,prefix+"-second");probe.operation=3;
       result=request(resolver,probe,journal,"release-cold-"+suffix+c.name);
       if(result){coldClean=false;return result;}
       return c.first_target&&c.second_target?0:-2;

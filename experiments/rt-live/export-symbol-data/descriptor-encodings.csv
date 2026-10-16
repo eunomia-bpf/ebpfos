@@ -1,0 +1,3 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+sched_domains_mutex_lock,0,5,3,38901,38901,b7357f090000000085400000f5970000
+sched_domains_mutex_unlock,0,5,3,38901,38901,b7357f090000000085400000f5970000

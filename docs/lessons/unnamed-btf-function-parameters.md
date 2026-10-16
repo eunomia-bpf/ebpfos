@@ -175,3 +175,5 @@ global in run13, preserving types/source locations and all checks. The source
 before/after unused-pointer lowering remains one return of-22; the actual KVM
 VMA callbacks and separate native comparisons then pass. Keep these two
 successive preparation prerequisites distinct from verifier semantics.
+
+The October16 [RT independent-export control](../../experiments/rt-live/export-symbol-analysis.md) repeats this trap while adding a deliberately incompatible unused scalar formal. The full-set negative input and the first debug-value correction both fail BTF with Invalid arg#1; neither tests the intended cold ABI check. Preserve the parameter variable in retainedNodes after DIBuilder finalization. The corrected focused KVM loads both graphs, reaches L1 and refuses the real prototype mismatch with EPROTOTYPE while retaining the independently eligible original. All failed source/receipts remain under results/rt-export-symbol-20261016-01/; no malformed candidate executes.

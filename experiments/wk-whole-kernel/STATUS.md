@@ -11,6 +11,7 @@
 
 Installed:SCH267;12 logic/0 wrapper arrivals versus255. EV267 observes85 total/55 scheduler originals/55 canonical BusyBox members/4 VFS;6 of13 arrivals sinceEV254 execute. Ordinary BusyBox0.946–1.018×/accounting1.310–1.595×native are workload ratios; RR ranking reverses across repeats. Whole-cohort per-call costs remain unmeasured. Older224 scheduler and separate memory30→40/30ns observed spans retain their contexts. [Execution/cost readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev267-readback.md).
 RT retains267 across cold-refusal repair,0 arrivals/losses;4,074 entry checks and complete BusyBox blocks pass. Its repair adds no counter/timing study; EV267 above uses separate matching-image guests. [RT result/CSVs](../rt-live/cold-resident-analysis.md).
+RT independent-export linking keeps267 together (225 scheduler/42 elsewhere;68 canonical BusyBox members), unchanged count. Cold symbol resolution accepts an unchanged-body update with different local BTF IDs2/63 and distinct JIT targets; the final loaded incompatible-prototype control still refuses EPROTOTYPE. Main normal/forced KVM restores267/passes4,074 byte checks and every complete BusyBox body matches separate native. All267 rebased text/authority tables stay identical. No new source body, timing or call-path instruction; source hits/state differentials/costs remain unmeasured. [RT evidence/CSVs](../rt-live/export-symbol-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

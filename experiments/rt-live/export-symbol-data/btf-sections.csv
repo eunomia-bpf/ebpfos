@@ -1,0 +1,5 @@
+id,name,kind,prior_entries,new_entries,every_prior_VAR_and_width_preserved,changed_offsets
+23989,.bss,15,1347,1350,True,0
+23990,.data,15,4522,4533,True,586
+23993,.rodata,15,3440,3447,True,2893
+31696,__param,15,158,160,True,0

@@ -1,0 +1,6 @@
+attempt,stage,rc,execution_credit,outcome
+host full-BTF equality,image metadata comparison,assertion,False,reserialization and DATASEC completion; existing non-DATASEC records equal
+host old DATASEC physical offsets,image metadata comparison,assertion,False,"dependent rebase interrupted; old VAR identities and widths retained, offsets relinked"
+full-set incompatible prototype,BTF before program verification,-22,False,Invalid arg#1; resident retained
+focused debug-value-only correction,BTF before program verification,-22,False,retainedNodes cleared at finalization; resident retained
+focused retained parameter after finalization,cold native ABI after both loads,-91,False,EPROTOTYPE; original independently checked and retained

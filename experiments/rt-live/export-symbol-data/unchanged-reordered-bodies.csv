@@ -1,0 +1,4 @@
+function,bytes,identical
+sched_domains_mutex_lock,96,True
+__ebpfos_native_member___mutex_lock_slowpath,16,True
+__wk_load_component,24,True

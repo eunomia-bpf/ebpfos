@@ -1,0 +1,9 @@
+arm,function,load_first,load_second,offered_cold_link,selected_cold,retained_first,first_id,selected_id,distinct_objects,distinct_targets
+before,sched_domains_mutex_lock,0,0,-95,0,1,2,2,0,False
+before,sched_domains_mutex_unlock,0,-22,,0,1,2,2,0,False
+compiled,sched_domains_mutex_lock,0,0,0,0,0,2,63,1,True
+compiled,sched_domains_mutex_unlock,0,-22,,0,1,2,2,0,False
+failure,sched_domains_mutex_lock,0,0,0,0,0,2,63,1,True
+failure,sched_domains_mutex_unlock,0,-22,,0,1,2,2,0,False
+cold-abi,sched_domains_mutex_lock,0,0,0,0,0,2,63,1,True
+cold-abi,sched_domains_mutex_unlock,0,0,-91,0,1,2,2,0,False
