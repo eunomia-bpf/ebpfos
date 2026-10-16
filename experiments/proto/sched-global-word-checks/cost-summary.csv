@@ -1,0 +1,2 @@
+pairs,proof_median_ns,proof_p95_ns,checked_median_ns,checked_p95_ns,paired_median_added_ns,paired_p95_added_ns,copy_median_min_ns,copy_median_max_ns,timed_calls
+189,3.28125,3.59375,3.828125,4.140625,0.625,0.9375,0.546875,0.859375,48384
