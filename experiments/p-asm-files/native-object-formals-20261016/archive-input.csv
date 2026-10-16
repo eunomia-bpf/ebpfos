@@ -1,0 +1,2 @@
+old_path,retained_path,bytes,sha256,same_bytes
+/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/probe.o,/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/dispatch-effect-probe.o,9956,798ea4ba0473ec57da70b502d9e02bb1a57fe5dc0f610fd1409311f0e0ffe7ce,True
