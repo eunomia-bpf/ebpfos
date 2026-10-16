@@ -71,3 +71,8 @@ python3 experiments/proto/sched-cpu-offset-checks/cost.py --out results/<fresh> 
 python3 experiments/proto/sched-cpu-offset-checks/cost-report.py --raw results/<fresh>
 python3 experiments/proto/sched-cpu-offset-checks/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `887501b85`, the completed raw tree was retired
+(6,493 files; 1,633,271,808 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

@@ -141,3 +141,8 @@ program, not a gain for its newer checkpoint. More scalar checks cannot fix
 all 143 unexamined interfaces or 49 compilation exclusions. The full827-body
 answer and aggregate per-call cost remain incomplete. Canonical inputs and
 borrowed builds remain in place; this work creates zero own `.build` trees.
+
+
+After analysis and CSV push `887501b85`, the completed raw tree was retired
+(6,493 files; 1,633,271,808 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
