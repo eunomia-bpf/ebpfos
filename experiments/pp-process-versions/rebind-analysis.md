@@ -80,3 +80,10 @@ in those roots; the unchanged matching SDK remains in
 [refusals](rebind-data/refusals.csv), [lifetime](rebind-data/lifetime.csv),
 [RT journal](rebind-data/rt-integration.csv), [requests](rebind-data/requests.csv)
 and [attempts](rebind-data/attempts.csv) reproduce through `rebind_report.py`.
+
+After evidence commit `52a1de4ad` reached origin/main, the owned build tree was
+removed with no live cwd/file/mapping references. The
+[retirement extract](rebind-data/build-retirement.csv) records 475,545,600
+allocated bytes of removed outputs. Exact image/raw evidence and borrowed
+inputs remain; no `.build/pp-*` tree remains. Raw retirement record:
+`results/pp-rebind-20261016-01/build-retirement.json.gz`.
