@@ -1,0 +1,13 @@
+case,expected,shared,verified,branches_frozen
+same-condition,1,1,1,1
+different-widths,1,1,1,1
+poison-condition,0,0,1,1
+extra-users,1,1,1,1
+different-condition,0,0,1,1
+dependent-input,0,0,1,1
+direct-selected-input,0,0,1,1
+intervening-call,0,0,1,1
+intervening-load,0,0,1,1
+pointer-result,0,0,1,1
+wide-result,0,0,1,1
+separate-blocks,0,0,1,1

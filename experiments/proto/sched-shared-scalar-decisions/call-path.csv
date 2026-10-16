@@ -1,0 +1,17 @@
+caller,source_instruction,version,patch_slot,jit_target,extra_native_entry_instructions,per_call_lookup_or_lock,argument_adapter
+do_task_stat,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+do_task_stat,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+do_task_stat,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+do_task_stat,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+thread_group_cputime_adjusted,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+thread_group_cputime_adjusted,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+task_cputime_adjusted,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+task_cputime_adjusted,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+wait_consider_task,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+wait_consider_task,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+getrusage,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+getrusage,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+getrusage,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+getrusage,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0
+__x64_sys_times,call   ffffffff812d2c40 <cputime_adjust>,1,18446744071581805636,18446744072098954916,2,0,0
+__x64_sys_times,call   ffffffff812d2c40 <cputime_adjust>,2,18446744071581805636,18446744072098987740,2,0,0

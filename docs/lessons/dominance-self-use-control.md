@@ -34,3 +34,7 @@ Make a negative control fail for the intended reason before evaluating a repair.
 ## Related lessons
 
 [Numeric code-storage origin](numeric-code-storage-origin.md), [source census authority](source-census-authority.md), [workload oracle boundaries](workload-oracle-boundaries.md).
+
+## Paired scalar selections, October16
+
+The [PX2 scalar-decision prototype](../../experiments/proto/sched-shared-scalar-decisions/analysis.md) checked a second select that directly consumes the first select as an arm. An inspection initially expected the dominance query to accept that value at itself. The actual LLVM18 Value/Instruction availability query already refuses it; the added control passes unchanged. A driver assertion expecting a new failure was wrong, not evidence of an unsafe rewrite. Twelve final controls distinguish direct/indirect unavailable inputs from independent same/mixed-width pairs. The raw availability audit is in `results/proto-sched-shared-scalar-decisions-20261016-01/`; no new product gate or verifier rule was added.
