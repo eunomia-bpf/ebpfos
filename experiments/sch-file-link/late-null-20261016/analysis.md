@@ -46,3 +46,18 @@ U/V retain pointer-store authority, lifetime, nominal objects and list/cpumask
 bounds. P/SC retain missing bindings and actual dispatch target membership.
 The7 new ELF/owner-table/final-IR triples are retained in `artifacts/`, and
 `current-functions.json.gz` combines them with the185 baseline entries for RT.
+
+Publication repair49b0e6bef removes duplicate option/pass insertions from the
+committed scripts. A concurrent RT publication had already included the new
+NULL-pass lines before SCH constructed its selected change. The live tested
+copy retained a single insertion, while86f5ff778 duplicated the committed
+copy. [Exact committed counts](publication-repair.csv); both repaired CLIs
+pass --help. This repair adds no execution credit. Raw Git readback is under
+`results/sch-fair-20261016-01/publication-repair.json.gz`.
+
+After the analysis/extract pushes, all3 completed SCH core build roots are
+removed:1,689,919,488 allocated bytes. [Retirement](retirement.csv).
+The234 typed inputs remain in core02/inputs.zip;20 paired final products and
+pre/post-check IR remain in core03/paired-inputs.zip. Current192 handoff
+artifacts remain outside the retired builds; borrowed RT/compiler/image
+inputs are preserved.

@@ -55,6 +55,16 @@ a duplicate commit or resetting other lanes' staging.
 
 ## What happened
 
+SCH's [late-check publication repair/CSV](../../experiments/sch-file-link/late-null-20261016/analysis.md)
+finds a concurrent RT commit had already included its new NULL-pass lines.
+Constructing the selected change from that advanced HEAD inserted them twice
+in86f5ff778, while the live tested copy still had one.49b0e6bef removes only
+the duplicates; both CLIs pass --help and actual KVM counts stay separate.
+Before applying an owned patch to a moving HEAD, check whether its hunk has
+already landed and compare the resulting staged program with the tested copy.
+The raw readback and four committed-count rows retain this failure; no history
+rewrite or foreign hunk deletion is used.
+
 P's `80ffda6ea` NULL-formal publication repeats the shared-source race:
 `btf_type_pass.cpp` gained another lane's direct-call iterator after P's diff
 inspection. The next commit removes only that foreign hunk from the committed
