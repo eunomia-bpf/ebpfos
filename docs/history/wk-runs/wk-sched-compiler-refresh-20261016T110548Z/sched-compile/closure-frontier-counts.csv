@@ -1,0 +1,12 @@
+metric,value
+compiler_roots,827
+compiled,807
+uncompiled,20
+top_uncompiled_callees,3
+compiled_roots_reaching_each_top_callee,709
+top_blocked_sets_identical,True
+top_canonical_BusyBox_scheduler_roots,88
+own_body_admissions,pending
+closure_admissions,pending
+additional_compiler_calls,0
+additional_KVM_calls,0
