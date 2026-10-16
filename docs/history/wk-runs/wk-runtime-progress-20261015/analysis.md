@@ -1,3 +1,5 @@
+Current coherent8459 switch: **282 linked/238 scheduler/73 BusyBox/6 VFS**;set_task_cpu adds1 original logic binding. Individual hits and per-call costs remain **unmeasured**. [Actual switch/readback](admitted-refresh-readback.md). Earlier entries below keep their historical cohorts.
+
 Current coherent8459-image switch: **281 linked/237 scheduler/72 BusyBox/6 VFS**;0 new names. Current-image function hits and per-call costs are **unmeasured**. Earlier EV28192 observations and prices remain on their old image. [New-image raw readback/CSVs](catalog8459-readback.md). Earlier records below retain their historical image scopes.
 
 Current retained switch: **276 linked/234 scheduler/69 BusyBox/5 VFS**;2 logic arrivals since274,0 wrappers/0 losses. Current276 hits/costs unmeasured; EV272 remains88 observed/58 scheduler/56 BusyBox/4 VFS. [Current RT276 consistency](rt276-readback.md), [EV full-workload replay](ev13-readback.md). Earlier records retain their cohorts below.

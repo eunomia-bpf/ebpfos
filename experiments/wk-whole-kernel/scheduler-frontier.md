@@ -1,14 +1,14 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:237/827. Compiled but unlinked:572.** Largest coherent switch:281 functions total,237 scheduler/72 BusyBox. Latest complete WK211428 census:809 compiled/307 own-body admitted/81 closure-complete. 826 first stops unchanged;1 unordered cause change.770 verdicts reused/37 changed-or-new KVM load attempts. The coordinator's807/234 is an earlier checkpoint. The queued next measurement adopts the verified final-storage guest;no later admission delta is inferred.
+**Linked in place:238/827. Compiled but unlinked:571.** Largest coherent switch:282 functions total,238 scheduler/73 BusyBox. Latest complete WK211428 census:809 compiled/307 own-body admitted/81 closure-complete. 826 first stops unchanged;1 unordered cause change.770 verdicts reused/37 changed-or-new KVM load attempts. The coordinator's807/234 is an earlier checkpoint. The queued next measurement adopts the verified final-storage guest;no later admission delta is inferred.
 
-The572 names partition **333 actual named WK verifier rejections,121 unchecked WK bodies,118 WK-own-admitted bodies with separate runtime obligations**. Images/provider graphs/entry contracts differ between WK and runtime;48 already linked names lack own admission under this WK recipe. These cohorts are not one sequential funnel. R/U/A below means named rejected/unchecked/own-admitted with runtime obligation. Rank is normalized cause alone;scope and idioms/function kinds are breakdowns. [Complete CSV](scheduler-frontier.csv),[every function/PC/witness/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/functions.csv).
+The571 names partition **333 actual named WK verifier rejections,121 unchecked WK bodies,117 WK-own-admitted bodies with separate runtime obligations**. Images/provider graphs/entry contracts differ between WK and runtime;48 already linked names lack own admission under this WK recipe. These cohorts are not one sequential funnel. R/U/A below means named rejected/unchecked/own-admitted with runtime obligation. Rank is normalized cause alone;scope and idioms/function kinds are breakdowns. [Complete CSV](scheduler-frontier.csv),[every function/PC/witness/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/functions.csv).
 
 ## One generic class per lane
 
 | Lead | Class to take now | Class size | Required boundary |
 |---|---|---:|---|
-| P | Native argument pointee transport |80|Keep actual source/native pointee and ABI contracts;69 instrumentation/11 logic |
+| P | Native argument pointee transport |81|80 WK named rejects plus1 later runtime contract;69 instrumentation/12 logic |
 | V | Reference type/extent at arguments |66|4 named rejects/62 unchecked;retain actual allocation/type/nullable extent |
 | SC | Native entry argument/context transport |42|38 trace forwarders/4 logic;U/V retain the4 logic contracts |
 | U | Referenced/trusted pointer provenance and lifetime |26|26 logic;25 current WK rejects/1 prior runtime obligation |
@@ -20,21 +20,23 @@ P's generic pointee transport now advances4/11 logic bodies in the80-member clas
 
 SCH's corrected-storage37-caller run joins3 recovered real providers:28 actual missing-dependency open stops(22 sched_balance_rq,SCH/U),8 named-root rejects,1 unchecked entry refusal;0 admissions/links. These37 exclude the newly reclassified38th dependency name. [Complete actual next-stop rank](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/callee-closure-readback.md).
 
-RT now retains the same281/237 names on coherent8459 image1f87687bce82. All10 former rc−6 runtime boundary cases advance:5 root-admitted graphs stop at callee typed-write authority(U/V),4 logical provider ABI(SCH/U),1 result ABI(P/V);0 new links. The runtime obligation rows are refreshed,WK own verdicts preserved. Typed-write21→26,provider ABI1→5,native-entry ABI11→12;old boundary10→0. Current-image hits and per-call prices are unmeasured;older EV281 observations remain separate. [Raw twenty-copy readback/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/catalog8459-readback.md).
+The earlier coherent8459 rebase retained the same281/237 names on image1f87687bce82. All10 former rc−6 runtime boundary cases advance:5 root-admitted graphs stop at callee typed-write authority(U/V),4 logical provider ABI(SCH/U),1 result ABI(P/V);0 new links. The runtime obligation rows are refreshed,WK own verdicts preserved. Typed-write21→26,provider ABI1→5,native-entry ABI11→12;old boundary10→0. Current-image hits and per-call prices are unmeasured;older EV281 observations remain separate. [Raw twenty-copy readback/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/catalog8459-readback.md).
 
 P's8 generated stock-__str interfaces include seq_vprintf for the4 later format-memory stops,but coherent8459 registration and actual scheduler caller measurements remain pending. Static8-body instruction/relocation comparisons add0 extra instructions;no new admission/link/per-call price. [Handoff/counts/refusals](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/string-contract-handoff.md).
 
 U's balanced source-spinlock/stock-RCU rule advances6/21 logic bodies. Its subsequent source-induction rule restores37 per-unit declarations across11 roots and advances4 of those6 past field authority to same-instruction pointer-representation refusal(U/V);15 destination/2 stored-value failures remain. Both prior-admitted rwlock controls stay admitted. **Linked237→237;0 new own admissions/losses.** [RCU paired checks](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/atomic-rcu-readback.md),[induction paired checks/tables](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/induction-readback.md). These are6 distinct advancing originals,not10. Active batches predate both rules;serial successors coalesce them. Primary counts remain frozen pending the complete rerun.
 
+RT's later admitted-frontier refresh links set_task_cpu: **237→238 scheduler,281→282 total,72→73 BusyBox**;1 logic/0 wrapper gain. All preceding281 records remain unchanged. Eight old opaque/unjoined stops now expose scalar/void result contracts(P/V/RT),migrate_disable tracing attach policy(RT/P),and set_next_task_idle adds1 runtime pointee refusal(P/V). The571 gap is333 rejected/121 unchecked/117 WK-admitted runtime obligations;WK own/closure flags stay unchanged. [All68 actual loads and switch journals](../../docs/history/wk-runs/wk-runtime-progress-20261015/admitted-refresh-readback.md). Current-image hits/prices remain unmeasured.
+
 Assignments identify the first generic rule to work on,not predicted admission gains. After each rule publish **linked in place before→after**,named admissions and real closure delta;split logic from tracing wrappers. RT offers every newly eligible function at its next switch point. Do not wait for module-wide admission. A compiler-only advance or a successful helper-body compile receives0 link credit.
 
-Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potential source closures among the572(overlap);actual current preparation stops name __schedule30/set_rq_offline9. [Callee ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/internal-blocking-callees.csv),[direct preparation failures](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/call-binding-blockers.csv). These are not execution frequency or promised gains. SC's storage fix recovers the same3 host compilations,0 original admissions measured. Its8459-interface image has now passed WK4CPU/4GiB registration/guard readback and is active in scheduler221501 and queued after BusyBox205113. Current linked-in-place remains237;post-image admission/link delta is pending. [Verified queue](../../docs/history/wk-runs/wk-final-storage-catalog-20261016T213741Z/handoff.md). SCH's latest27 source-boundary advances/10 more providers lead to11 runtime offers,all refused:U/V10 stops,P/SC missing sugov_work BTF1. [Every actual next stop](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md). SCH's next7 C-import emissions yield5 admitted roots blocked in a real callee(U/V),1 root pointer-store reject(U/P),1 unchecked entry-context refusal(RT/P);0 new links. [Actual subprogram attribution](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md).
+Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block544 potential source closures among the571(overlap);actual current preparation stops name __schedule30/set_rq_offline9. [Callee ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/internal-blocking-callees.csv),[direct preparation failures](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/call-binding-blockers.csv). These are not execution frequency or promised gains. SC's storage fix recovers the same3 host compilations,0 original admissions measured. Its8459-interface image has now passed WK4CPU/4GiB registration/guard readback and is active in scheduler221501 and queued after BusyBox205113. That SC image step adds0 links;its WK post-image admission delta is pending. [Verified queue](../../docs/history/wk-runs/wk-final-storage-catalog-20261016T213741Z/handoff.md). SCH's latest27 source-boundary advances/10 more providers lead to11 runtime offers,all refused:U/V10 stops,P/SC missing sugov_work BTF1. [Every actual next stop](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md). SCH's next7 C-import emissions yield5 admitted roots blocked in a real callee(U/V),1 root pointer-store reject(U/P),1 unchecked entry-context refusal(RT/P);0 new links. [Actual subprogram attribution](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md).
 
 ## Every class,including explicit assembly/opcode/dependency rows
 
 | Normalized cause | Count | R/U/A | Owners |
 |---|---:|---:|---|
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 80 | 80/0/0 | P / V |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 81 | 80/0/1 | P / V |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 66 | 4/62/0 | P / V |
 | link: native entry argument contract | 42 | 0/0/42 | P / SC / RT; U / V |
 | dependency not compiled | 38 | 0/38/0 | P / U / V / SC |
@@ -44,14 +46,14 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | pointer_provenance: # invalid mem access 'scalar' | 20 | 20/0/0 | U / V |
 | link: no native entry trace site | 18 | 0/0/18 | RT; SCH / RT |
 | memory_write_authority: write into map forbidden, value_size=# off=# size=# | 16 | 16/0/0 | U / V |
-| memory_bounds: access beyond BTF type bounds | 13 | 12/0/1 | U / V |
+| memory_bounds: access beyond BTF type bounds | 13 | 12/0/1 | SC / V; U / V |
 | other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_ | 13 | 13/0/0 | U / V |
 | link: native entry ABI selection refused | 12 | 0/0/12 | P / V; SCH / RT / P |
 | link: outside live core text | 10 | 0/0/10 | RT |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 9 | 7/0/2 | U / V |
 | global_linkage: callback function not static | 9 | 9/0/0 | U / V |
 | other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | 9 | 0/9/0 | U / V |
-| no_diagnostic: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read # | 8 | 0/0/8 | U / V |
+| link: replacement result requires scalar or void | 8 | 0/0/8 | P / V / RT |
 | other: # type=scalar expected=fp | 7 | 7/0/0 | U / V |
 | pointer_provenance: Possibly NULL pointer passed to trusted arg2 | 7 | 7/0/0 | V |
 | link: dependency not compiled in runtime offer | 6 | 0/0/6 | SCH / RT |
@@ -75,7 +77,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_) | 3 | 3/0/0 | P / V |
 | field_authority: pointer store: field authority missing for func## type=# off=# size=# | 2 | 2/0/0 | U / V |
 | global_linkage: load succeeded without independent global-root prototype verification | 2 | 0/2/0 | P / V |
-| link: runtime KVM load refused (retained diagnostic not joined) | 2 | 0/0/2 | WK / RT |
 | link: runtime dispatch target set unestablished | 2 | 0/0/2 | SC |
 | memory_bounds: invalid access to memory, mem_size=# off=-# size=# | 2 | 2/0/0 | U / V |
 | offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed | 2 | 2/0/0 | U / V |
@@ -86,7 +87,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | other: pointer store: stored value is untrusted or expired | 2 | 2/0/0 | U / V |
 | btf_metadata: pointer store: incompatible BTF pointee | 1 | 1/0/0 | U / V |
 | link: emit refused (rc 1; retained detail unavailable) | 1 | 0/0/1 | WK / RT |
-| link: image binding refused (diagnostic rc 7) | 1 | 0/0/1 | P / SC / RT |
+| link: tracing attach policy refusal | 1 | 0/0/1 | RT / P |
 | memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size # | 1 | 1/0/0 | U / V |
 | no_diagnostic | 1 | 1/0/0 | WK |
 | offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed | 1 | 1/0/0 | U / V |
@@ -111,6 +112,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | inline assembly | 0 | 0/0/0 | P |
 | unimplemented opcode | 0 | 0/0/0 | U |
 
-The full table sums572;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T211428Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The full table sums571;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T211428Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
 
 211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).
