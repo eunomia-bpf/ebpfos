@@ -29,6 +29,14 @@ relocation reaches the latter without verifier/budget changes. No executing-
 fault recovery, state inverse, new policy or whole-image batch.
 [Runner](catalog_memory_run.py), [reader](catalog_memory_report.py).
 The five RQs remain unchanged.
+
+After result commit `56eb6e91d` reached origin/main, cleanup archived and
+byte-checked 372 exact component/tool files from all ten guest trees,
+including the stale-object diagnostic, then removed only
+`.build/ev-eval-20261016-35` (392 regular files, 227,496,254 logical bytes).
+Raw output, original/corrected inputs, build sources, component/tool archives
+and borrowed images/SDKs remain. All 26 result CSVs and the JSON summary
+reproduce exactly after cleanup. [Cleanup extract](catalog-memory-cleanup.csv).
 <!-- catalog-memory-end -->
 
 <!-- catalog-cohort-begin -->
