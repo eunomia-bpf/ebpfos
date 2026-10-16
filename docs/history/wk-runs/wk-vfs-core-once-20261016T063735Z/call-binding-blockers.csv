@@ -1,0 +1,51 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+fs/*.c,___d_drop,214,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,____fput;__cleanup_mnt;__d_drop;__d_move;__d_obtain_alias
+fs/*.c,alloc_anon_inode,11,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__anon_inode_getfd;__anon_inode_getfile;__x64_sys_fsopen;anon_inode_create_getfd;anon_inode_create_getfile
+fs/*.c,alloc_super,9,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,get_tree_keyed;get_tree_nodev;get_tree_single;nullfs_fs_get_tree;pseudo_fs_get_tree
+fs/*.c,alloc_vfsmnt,9,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__do_loopback;clone_mnt;clone_private_mount;copy_tree;fc_mount
+fs/*.c,copy_splice_read,9,internal BPF linkage,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,do_splice;do_splice_direct;do_splice_direct_actor;do_splice_read;splice_direct_to_actor
+fs/*.c,warn_unsupported,7,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__kernel_read;__kernel_write;__kernel_write_iter;kernel_read;kernel_read_file
+fs/*.c,__d_rehash,6,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__d_add;d_add;d_make_persistent;d_rehash;simple_link
+fs/*.c,inode_init_always_gfp,6,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,alloc_inode;iget5_locked;iget5_locked_rcu;new_inode;nullfs_fs_fill_super
+fs/*.c,__filename_parentat,4,internal BPF linkage,False,codegen: unsupported argument ABI,__start_removing_path;filename_create;filename_renameat2;kern_path_parent
+fs/*.c,alloc_empty_file,4,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,alloc_file;alloc_file_clone;dentry_open;dentry_open_nonotify
+fs/*.c,__d_lookup,3,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,d_hash_and_lookup;d_lookup;try_lookup_noperm
+fs/*.c,do_dentry_open,3,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,finish_open;kernel_file_open;vfs_open
+fs/*.c,do_sys_poll,3,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_poll;__x64_sys_ppoll;do_restart_poll
+fs/*.c,__d_lookup_rcu,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,d_alloc_parallel;lookup_fast
+fs/*.c,__ebpfos_bound_tp_func_sb_clear_inode_writeback,2,outside checked native binding,False,unavailable checked binding,__do_trace_sb_clear_inode_writeback;sb_clear_inode_writeback
+fs/*.c,__ebpfos_bound_tp_func_sb_mark_inode_writeback,2,outside checked native binding,False,unavailable checked binding,__do_trace_sb_mark_inode_writeback;sb_mark_inode_writeback
+fs/*.c,alloc_mnt_ns,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,copy_mnt_ns;open_new_namespace
+fs/*.c,cdev_add,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__register_chrdev;cdev_device_add
+fs/*.c,do_execveat_common,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_execve;__x64_sys_execveat
+fs/*.c,do_open_execat,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,alloc_bprm;load_script
+fs/*.c,do_pipe2,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_pipe;__x64_sys_pipe2
+fs/*.c,shrink_dcache_sb,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,reconfigure_super;vfs_fsconfig_locked
+fs/*.c,simple_xattr_set,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,pidfs_xattr_set;simple_xattr_set_limited
+fs/*.c,stash_dentry,2,internal BPF linkage,False,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,path_from_stashed;pidfs_stash_dentry
+fs/*.c,vfs_read,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,ksys_pread64;ksys_read
+fs/*.c,vfs_readv,2,internal BPF linkage,False,codegen: unsupported argument ABI,do_preadv;do_readv
+fs/*.c,vfs_write,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,ksys_pwrite64;ksys_write
+fs/*.c,vfs_writev,2,internal BPF linkage,False,codegen: unsupported argument ABI,do_pwritev;do_writev
+fs/*.c,<diagnostic without named extern>,1,outside checked native binding,False,unavailable checked binding,__initstub__kmod_filesystems__427_259_proc_filesystems_init6
+fs/*.c,__ebpfos_bound_tp_func_sched_prepare_exec,1,outside checked native binding,False,unavailable checked binding,__do_trace_sched_prepare_exec
+fs/*.c,core_sys_select,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_select
+fs/*.c,cp_new_stat,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_newfstat
+fs/*.c,cp_old_stat,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_fstat
+fs/*.c,cp_statx,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,do_statx_fd
+fs/*.c,d_splice_alias_ops,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,d_add_ci
+fs/*.c,dcache_init_early,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,vfs_caches_init_early
+fs/*.c,do_getxattr,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,file_getxattr
+fs/*.c,elf_load,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,load_elf_interp
+fs/*.c,filename_init,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,vfs_caches_init
+fs/*.c,filldir,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_getdents
+fs/*.c,filldir64,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_getdents64
+fs/*.c,fillonedir,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_old_readdir
+fs/*.c,free_vfsmnt,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,delayed_free_vfsmnt
+fs/*.c,get_next_ino,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,create_pipe_files
+fs/*.c,prune_dcache_sb,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,super_cache_scan
+fs/*.c,seq_read_iter,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,seq_read
+fs/*.c,show_sb_opts,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,show_vfsmnt
+fs/*.c,show_vfsmnt_opts,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,show_mountinfo
+fs/*.c,simple_read_from_buffer,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,simple_attr_read
+fs/*.c,simple_xattr_get,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,pidfs_xattr_get

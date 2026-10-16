@@ -1,0 +1,12 @@
+metric,value
+reproduced_tables,13
+read_files,522
+installed,224
+compiled_observed,70
+scheduler_logic_observed,40
+canonical_BusyBox_observed,47
+VFS_core_observed,4
+trace_forwarder_or_instrumentation_observed,0
+new_WK_compiler_calls,0
+new_WK_KVM_calls,0
+new_linked_entries_by_readback,0

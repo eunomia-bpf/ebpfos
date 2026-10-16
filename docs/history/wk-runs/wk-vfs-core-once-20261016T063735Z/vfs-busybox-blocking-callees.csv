@@ -1,0 +1,26 @@
+callee,compiled_BusyBox_path_roots_blocked,compiler_cause,examples
+___d_drop,83,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,____fput;__dentry_kill;__do_pipe_flags
+free_vfsmnt,77,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,____fput;__do_pipe_flags;__fput
+alloc_vfsmnt,31,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__traverse_mounts;__x64_sys_execve;__x64_sys_mount
+__d_lookup,28,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__start_dirop;__x64_sys_execve;__x64_sys_mount
+__d_lookup_rcu,27,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__lookup_slow;__x64_sys_execve;__x64_sys_mount
+__d_lookup_rcu_op_compare,27,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__lookup_slow;__x64_sys_execve;__x64_sys_mount
+__vfs_removexattr,12,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__x64_sys_execve;__x64_sys_openat;alloc_bprm
+alloc_empty_file,12,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__do_pipe_flags;__x64_sys_execve;__x64_sys_openat
+__vfs_getxattr,11,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__x64_sys_execve;__x64_sys_openat;alloc_bprm
+do_dentry_open,8,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_execve;__x64_sys_openat;alloc_bprm
+copy_splice_read,6,native-boundary: source ABI differs from matching-image FUNC_PROTO,__x64_sys_sendfile64;do_sendfile;do_splice_direct_actor
+warn_unsupported,5,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__kernel_read;__x64_sys_execve;bprm_execve
+inode_init_always_gfp,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__do_pipe_flags;alloc_inode;create_pipe_files
+__d_rehash,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,d_add;d_make_persistent;simple_lookup
+__filename_parentat,3,codegen: unsupported argument ABI,__x64_sys_symlink;filename_create;filename_symlinkat
+do_open_execat,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_execve;alloc_bprm;load_script
+alloc_file_pseudo,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__do_pipe_flags;create_pipe_files
+get_next_ino,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__do_pipe_flags;create_pipe_files
+path_mount,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_mount;do_mount
+shrink_dcache_sb,2,native-boundary: outside module function lacks a checked native binding,__x64_sys_mount;do_mount
+cp_new_stat,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_newfstatat
+do_execveat_common,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__x64_sys_execve
+vfs_read,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,ksys_read
+vfs_readlink,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,do_readlinkat
+vfs_write,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,ksys_write

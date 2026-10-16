@@ -1,0 +1,5 @@
+kind,source_functions,wk_compiled,wk_own_body_admitted,wk_closure_complete,installed,native_fixed_observed,compiled_fixed_observed
+trace-forwarding wrappers,42,42,42,0,2,0,0
+tracepoint/perf instrumentation,173,154,44,42,42,0,0
+boot initstub wrappers,8,4,3,0,0,0,0
+scheduler logic and initialization,604,578,182,38,138,42,40

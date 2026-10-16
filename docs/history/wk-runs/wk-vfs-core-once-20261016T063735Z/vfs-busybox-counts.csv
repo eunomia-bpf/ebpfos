@@ -1,0 +1,8 @@
+metric,value
+canonical_BusyBox_functions,1012
+originals_in_VFS_cut,287
+compiled,260
+own_body_admitted,24
+closure_complete,2
+additional_KVM_calls,0
+additional_linked_entries,0

@@ -1,0 +1,5 @@
+# Completed scheduler build-top retirement
+
+Removed after the completed074400Z analysis, counts, load-object audit and source handoff were committed and pushed: its completed top-level build directory and two frozen controller files. [Exact removed paths](completed-build-top-retirement.csv). The active084732Z refresh resolves the same stable image directly, and no old controller remained alive. The removed top contained only its short controller log and image symlink; the symlink target and all retained typed-source/KVM/per-function evidence remain.
+
+Logs and controller source files are compressed in `results/wk-sched-compiler-refresh-20261016T074400Z/completed-build-top.zip`; the retirement receipt and reader are alongside it. File logical/allocated bytes describe the removed local regular files without following image symlinks; they are not a measured net-filesystem reclamation. No canonical or active input, shared cache or another lane's build was removed. This housekeeping adds0 compiler/KVM calls and no verdict or activation credit.

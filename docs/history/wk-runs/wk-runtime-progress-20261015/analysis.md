@@ -1,3 +1,5 @@
+Latest execution evidence: **70 entries observed,40 scheduler logic/47 BusyBox/4 VFS, in the retained224-entry cohort**. Newer installed set remains230. A separate task_woken_rt observer records80ns native versus150/140ns compiled medians; other per-call costs remain unmeasured. [All13 tables independently replayed and scope limits](ev-readback.md).
+
 Latest retained RT switch: **230 together;188 scheduler/42 other modules,60 BusyBox and5 VFS members**. Six logic arrivals/0 wrapper gains/0 losses versus RT224. Hits/per-call costs unmeasured. [Latest source-table readback](descriptor-readback.md); [independently replayed224 union](union-readback.md). Earlier switches below retain their own cohorts.
 
 Latest tested retained RT switch: **224 together;182 scheduler/42 other modules,60 BusyBox and5 VFS members**. All RT200 names retained;24 logic arrivals/0 wrapper gains/0 losses. Hits/per-call costs unmeasured. [Eight-table union readback](union-readback.md). Earlier223 fork and200 switches below retain their separate membership.

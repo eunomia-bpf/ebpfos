@@ -1,0 +1,4 @@
+path,files,file_logical_bytes,file_allocated_bytes_before,removed
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T074400Z,1,47,4096,True
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T074400Z-run.py,1,36427,36864,True
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T074400Z-scoped.py,1,42610,45056,True

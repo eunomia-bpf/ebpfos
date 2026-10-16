@@ -31,3 +31,5 @@ The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/un
 The labelled `*-terminal-authority-counts.csv` tables retain supplemental write declarations from real terminal units, derived by the existing field tool before loading. Prepared-source declarations remain; unit-local helper names contribute no merged permissions. No source value, lifetime, bounds or NULL proof follows from these destination declarations.
 
 [Completed cache/elapsed readback](cache-join.md):760 exact verdicts reused,1 fresh KVM program; all827 first stops unchanged, delta0/0/0.
+
+Removed after push: the completed074400Z top-level build and its two frozen controllers; compressed logs/sources remain. [Removed paths](completed-build-top-retirement.csv).

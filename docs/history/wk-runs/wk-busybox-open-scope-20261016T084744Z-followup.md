@@ -1,0 +1,7 @@
+# One coalesced BusyBox successor
+
+The active084744Z1012-root run remains on66e325660 and image4523b5a21be1. After its joined result is audited, all analysis/CSV are pushed, and generated intermediates retire, one successor will retain its real admitted eBPF support and test the newer committed compiler. The initial request selects `056c2d52d203ac7dfac644d62bf04fe98986cfb9`; immediately before launching it coalesces subsequent committed relevant compiler changes through the same scheduler helper, rather than repeatedly starting stale requests. [Request counts/configuration](wk-busybox-open-scope-20261016T084744Z-followup.csv). No run starts until this request itself is pushed.
+
+Four host compile/preparation workers, four guest CPUs/4GiB, the finalized registered image and all limits remain unchanged, including the historical2048-subprogram caveat. Canonical IR/BTF/image are borrowed; P9 stage/verdict caches remain enabled. Unavailable real callees remain dependency-not-compiled. No duplicate BusyBox, scheduler, VFS or whole-image batch is launched. New counts, first-stop movements, activation and costs remain pending; this request adds0 executions or verdicts.
+
+Raw request, frozen waiter and actual launch-selection receipt are retained under `results/wk-busybox-open-scope-20261016T084744Z/`. The actual successor gets its own launch analysis/CSV and frozen compiler pin. The sole whole-image watcher adopts scoped input refresh only at its completed boundary.

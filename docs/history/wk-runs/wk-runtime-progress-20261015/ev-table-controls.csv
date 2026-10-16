@@ -1,0 +1,14 @@
+table,rows,bytes,byte_identical
+coverage/union-entry-hits.csv,224,20722,True
+coverage/union-modules.csv,12,382,True
+coverage/union-kinds.csv,4,324,True
+overhead/union-workloads.csv,352,27464,True
+overhead/union-ratios.csv,44,3289,True
+overhead/union-call-spans.csv,3,404,True
+switching/union-requests.csv,130,11452,True
+switching/union-loads.csv,1348,82738,True
+switching/union-disruption.csv,15,1171,True
+safety/union-checks.csv,546,26681,True
+safety/union-completions.csv,10,2998,True
+usefulness/resource-samples.csv,640,85383,True
+usefulness/resource-summary.csv,120,16643,True

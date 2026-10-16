@@ -1,0 +1,11 @@
+table,rows,bytes,committed_source_equal
+counts,3,266,True
+functions,827,114546,True
+gains,1,180,True
+loads,5,1894,True
+authority,10,438,True
+code,8,760,True
+host-controls,10,644,True
+route-comparison,2,211,True
+cost-scope,6,630,True
+shapes,3,209,True

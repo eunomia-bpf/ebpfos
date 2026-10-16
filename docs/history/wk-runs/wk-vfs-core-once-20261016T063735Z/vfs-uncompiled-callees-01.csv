@@ -1,0 +1,72 @@
+module,callee,functions,examples,state,compiler_cause,owner
+fs/*.c,___d_drop,446,"['____fput', '__anon_inode_getfd', '__anon_inode_getfile']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,free_vfsmnt,378,"['____fput', '__anon_inode_getfd', '__anon_inode_getfile']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,alloc_vfsmnt,181,"['__do_loopback', '__initstub__kmod_anon_inodes__419_359_anon_inode_init5', '__initstub__kmod_pipe__467_1552_init_pipe_fs5']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,__d_lookup,179,"['__start_dirop', '__start_removing_path', '__start_renaming']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,__d_lookup_rcu,165,"['__lookup_slow', '__start_removing_path', '__x64_sys_access']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,__d_lookup_rcu_op_compare,165,"['__lookup_slow', '__start_removing_path', '__x64_sys_access']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,__vfs_removexattr,72,"['__generic_remap_file_range_prep', '__vfs_removexattr_locked', '__x64_sys_chmod']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__vfs_getxattr,71,"['__generic_remap_file_range_prep', '__x64_sys_chmod', '__x64_sys_chown']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,alloc_empty_file,50,"['__anon_inode_getfd', '__anon_inode_getfile', '__do_pipe_flags']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,inode_init_always_gfp,41,"['__anon_inode_getfd', '__anon_inode_getfile', '__do_pipe_flags']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,do_dentry_open,38,"['__x64_sys_creat', '__x64_sys_execve', '__x64_sys_execveat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,__filename_parentat,34,"['__start_removing_path', '__x64_sys_link', '__x64_sys_linkat']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,get_next_ino,19,"['__anon_inode_getfd', '__anon_inode_getfile', '__do_pipe_flags']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,__d_rehash,18,"['__d_add', '__d_move', '__d_unalias']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,alloc_file_pseudo,15,"['__anon_inode_getfd', '__anon_inode_getfile', '__do_pipe_flags']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,shrink_dcache_sb,14,"['__x64_sys_fsconfig', '__x64_sys_mount', '__x64_sys_oldumount']",not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,warn_unsupported,14,"['__kernel_read', '__kernel_write', '__kernel_write_iter']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,alloc_anon_inode,13,"['__anon_inode_getfd', '__anon_inode_getfile', '__initstub__kmod_anon_inodes__419_359_anon_inode_init5']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,copy_splice_read,13,"['__x64_sys_sendfile', '__x64_sys_sendfile64', 'do_sendfile']",not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P
+fs/*.c,stash_dentry,13,"['__x64_sys_open_tree', '__x64_sys_open_tree_attr', 'ns_get_path']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+fs/*.c,prune_dcache_sb,11,"['get_tree_keyed', 'get_tree_nodev', 'get_tree_single']",not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,prune_icache_sb,11,"['get_tree_keyed', 'get_tree_nodev', 'get_tree_single']",not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,__vfs_setxattr_noperm,10,"['__vfs_setxattr_locked', '__x64_sys_fsetxattr', '__x64_sys_lsetxattr']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,alloc_super,10,"['get_tree_keyed', 'get_tree_nodev', 'get_tree_single']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,do_getxattr,7,"['__x64_sys_fgetxattr', '__x64_sys_getxattr', '__x64_sys_getxattrat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,alloc_mnt_ns,6,"['__x64_sys_open_tree', '__x64_sys_open_tree_attr', 'copy_mnt_ns']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,do_open_execat,6,"['__x64_sys_execve', '__x64_sys_execveat', 'alloc_bprm']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,listxattr,5,"['__x64_sys_flistxattr', '__x64_sys_listxattr', '__x64_sys_listxattrat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,vfs_readv,5,"['__x64_sys_preadv', '__x64_sys_preadv2', '__x64_sys_readv']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,vfs_writev,5,"['__x64_sys_pwritev', '__x64_sys_pwritev2', '__x64_sys_writev']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,cp_new_stat,4,"['__x64_sys_newfstat', '__x64_sys_newfstatat', '__x64_sys_newlstat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,show_sb_opts,4,"['mountinfo_open', 'mounts_open', 'show_mountinfo']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,show_vfsmnt_opts,4,"['mountinfo_open', 'mounts_open', 'show_mountinfo']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,vfs_read,4,"['__x64_sys_pread64', '__x64_sys_read', 'ksys_pread64']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,vfs_rename,4,"['__x64_sys_rename', '__x64_sys_renameat', '__x64_sys_renameat2']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_write,4,"['__x64_sys_pwrite64', '__x64_sys_write', 'ksys_pwrite64']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,cp_old_stat,3,"['__x64_sys_fstat', '__x64_sys_lstat', '__x64_sys_stat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,cp_statx,3,"['__x64_sys_statx', 'do_statx', 'do_statx_fd']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,d_splice_alias_ops,3,"['d_add_ci', 'd_splice_alias', 'vfs_caches_init']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,do_sys_poll,3,"['__x64_sys_poll', '__x64_sys_ppoll', 'do_restart_poll']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,path_mount,3,"['__x64_sys_mount', 'do_mount', 'init_mount']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,simple_xattr_set,3,"['pidfs_xattr_set', 'simple_xattr_set_limited', 'vfs_caches_init']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,vfs_readlink,3,"['__x64_sys_readlink', '__x64_sys_readlinkat', 'do_readlinkat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,cdev_add,2,"['__register_chrdev', 'cdev_device_add']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,do_execveat_common,2,"['__x64_sys_execve', '__x64_sys_execveat']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,do_pipe2,2,"['__x64_sys_pipe', '__x64_sys_pipe2']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,poll_select_finish,2,"['__x64_sys_ppoll', '__x64_sys_select']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,seq_read_iter,2,"['seq_read', 'vfs_caches_init']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,simple_read_from_buffer,2,"['simple_attr_read', 'simple_transaction_read']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,simple_xattr_get,2,"['pidfs_xattr_get', 'vfs_caches_init']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,core_sys_select,1,['__x64_sys_select'],not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,dcache_init,1,['vfs_caches_init'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,dcache_init_early,1,['vfs_caches_init_early'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,dirtytime_interval_handler,1,['__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6'],not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P
+fs/*.c,do_select,1,['__x64_sys_select'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,elf_load,1,['load_elf_interp'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,filename_init,1,['vfs_caches_init'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,files_init,1,['vfs_caches_init'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,filldir,1,['__x64_sys_getdents'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,filldir64,1,['__x64_sys_getdents64'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,fillonedir,1,['__x64_sys_old_readdir'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,init_fs_dcache_sysctls,1,['__initstub__kmod_dcache__425_246_init_fs_dcache_sysctls5'],not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,init_mount_tree,1,['vfs_caches_init'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,init_pipe_fs,1,['__initstub__kmod_pipe__467_1552_init_pipe_fs5'],not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,inode_init_early,1,['vfs_caches_init_early'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,mnt_init,1,['vfs_caches_init'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fs/*.c,perf_trace_writeback_folio_template,1,['vfs_caches_init'],not compiled,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P
+fs/*.c,pipe_poll,1,['vfs_caches_init'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,proc_dopipe_max_size,1,['__initstub__kmod_pipe__467_1552_init_pipe_fs5'],not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,start_dirtytime_writeback,1,['__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6'],not compiled,native-boundary: outside module function lacks a checked native binding,P
+fs/*.c,trace_event_raw_event_writeback_folio_template,1,['vfs_caches_init'],not compiled,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P
