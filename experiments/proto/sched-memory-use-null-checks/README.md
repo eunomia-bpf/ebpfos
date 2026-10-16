@@ -88,3 +88,8 @@ python3 experiments/proto/sched-memory-use-null-checks/run.py --out results/<fre
 python3 experiments/proto/sched-memory-use-null-checks/run.py --out results/<fresh> --stage load --arm after
 python3 experiments/proto/sched-memory-use-null-checks/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `be29f432d`, the completed raw tree was retired
+(7,351 files; 1,069,051,904 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

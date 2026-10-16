@@ -125,3 +125,8 @@ frozen census; no comparison to a different current compiler/image is causal.
 All ordinary verifier semantics, budgets and the image/JIT remain unchanged.
 The image has the two approved generic type rules and historical2048-function
 cap, unused by objects below upstream256. Nothing enters the product path.
+
+
+After analysis and CSV push `be29f432d`, the completed raw tree was retired
+(7,351 files; 1,069,051,904 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
