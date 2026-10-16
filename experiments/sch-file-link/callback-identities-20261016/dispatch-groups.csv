@@ -1,0 +1,15 @@
+callee,roots,functions,owner
+__ebpfos_checked_status_p4963,8,deactivate_task; dequeue_task; detach_task; move_queued_task; move_queued_task_locked; sched_change_begin; switching_from_fair; wait_task_inactive,SC / P / RT
+__ebpfos_checked_status_p4965,6,__balance_callbacks; balance_callbacks; dl_server_start; do_sched_yield; finish_task_switch; task_sched_runtime,SC / P / RT
+__ebpfos_checked_status_p4961,4,activate_task; enqueue_task; sched_change_end; wakeup_preempt,SC / P / RT
+__ebpfos_checked_status_p4983,3,sched_change_begin; sched_change_end; ttwu_do_activate,SC / P / RT
+__ebpfos_checked_status_p4975,2,put_prev_set_next_task; sched_change_begin,SC / P / RT
+__ebpfos_checked_status_p4977,2,put_prev_set_next_task; sched_change_end,SC / P / RT
+__ebpfos_checked_status_p4979,2,sched_exec; select_task_rq,SC / P / RT
+__ebpfos_checked_status_p4981,1,set_task_cpu,SC / P / RT
+__ebpfos_checked_status_p4985,1,do_set_cpus_allowed,SC / P / RT
+__ebpfos_checked_status_p4990,1,finish_task_switch,SC / P / RT
+__ebpfos_checked_status_p4992,1,sched_change_begin,SC / P / RT
+__ebpfos_checked_status_p4994,1,sched_change_end,SC / P / RT
+__ebpfos_checked_status_p4996,1,set_load_weight,SC / P / RT
+__ebpfos_checked_status_p5000,1,__x64_sys_sched_rr_get_interval,SC / P / RT

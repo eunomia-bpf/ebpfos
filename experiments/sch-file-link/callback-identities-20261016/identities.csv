@@ -1,0 +1,11 @@
+source_type,kind,arguments,target_type,source_fields,compatible_copies
+4983,13,3,4983,owner 65858 sched_class.enqueue_task; owner 65858 sched_class.wakeup_preempt; owner 65858 sched_class.task_tick,6
+4985,13,3,4985,owner 65858 sched_class.dequeue_task,3
+4987,13,1,4987,owner 37658 balance_callback.func; owner 65858 sched_class.yield_task; owner 65858 sched_class.rq_online; owner 65858 sched_class.rq_offline; owner 65858 sched_class.update_curr,4
+4997,13,3,4997,owner 65858 sched_class.put_prev_task,4
+5001,13,3,5001,owner 65858 sched_class.select_task_rq,5
+5003,13,2,5003,owner 65858 sched_class.migrate_task_rq,13
+5005,13,2,5005,owner 65858 sched_class.task_woken; owner 65858 sched_class.switching_from; owner 65858 sched_class.switched_from; owner 65858 sched_class.switching_to; owner 65858 sched_class.switched_to,3
+5007,13,2,5007,owner 65858 sched_class.set_cpus_allowed,3
+5018,13,3,5018,owner 65858 sched_class.reweight_task,3
+5022,13,2,5022,owner 65858 sched_class.get_rr_interval,3

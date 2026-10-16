@@ -281,6 +281,16 @@ contradictory row or an ordinary native function ID still refuses. This neither
 emits a new operation nor establishes a pointer fact; the resulting program
 still needs the normal verifier check. [Scheduler replay](../../../experiments/rt-live/descriptor-analysis.md).
 
+Anonymous callback signatures can have several equal native BTF copies: a
+table field, its named implementations and a generated dispatcher. Image/type
+relocation binds an ambiguous callable through the same member of an already
+identified complete named C record or union. All identified owner fields must
+agree on the endpoint. Field layout, qualifiers, declaration tags and argument
+contract names remain checked; ordinary argument labels may differ. Unidentified
+or conflicting owners retain the refusal. This changes type references, not
+Linux calls, bodies or write permissions. `test_callback_relocations.cpp` covers
+source field identity and conflicting interfaces.
+
 `field_relocate.cpp OLD_BTF NEW_BTF INPUT.tsv OUTPUT.tsv TYPES.csv` preserves
 exact source write declarations across equal storage layouts. An optional
 `--percpu-symbols` uses the same named-allocation coordinate resolution as the

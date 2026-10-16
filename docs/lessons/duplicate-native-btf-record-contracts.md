@@ -86,3 +86,17 @@ checker's `task_struct` candidate ambiguity at297 instructions. Keep the actual
 KVM refusal; compiler metadata relocation cannot waive native candidate identity.
 
 The [October 16 native field/alias identity rule/CSVs](../../experiments/u-imports/anchored-native-storage-20261016/analysis.md) distinguishes selecting a type by name from retaining the exact native child ID already fixed by a matched field or unique named typedef. It recovers nine representative bindings and preserves the refusal of an unanchored ambiguous pointer, incompatible layouts, contracts and duplicate complete roots. Native completion adds74 Linux descriptions and two existing prototype captures; the full113-root storage group advances6 past7 errors with0 observed admissions/0 losses. All827 scheduler bodies and existing writer facts retain meaning. init_struct_pid now matches its type graph but still refuses its144-byte allocation against a128-byte C type with a structured flexible tail; field identity supplies neither that missing bound nor pointer lifetime.
+
+
+SCH's [callback field identity/CSVs](../../experiments/sch-file-link/callback-identities-20261016/analysis.md)
+finds the same ambiguity in ten anonymous callback signatures: the field,
+named methods and generated dispatchers are equal calling shapes but distinct
+native records. Resolve a callable only through an already identified complete
+C owner and its actual member, preserving qualifiers, tags and argument
+contracts; all such owner fields must agree. Choosing the lowest equal ID is
+not identity. The complete30-caller image-relocation class advances, but26
+callers then retain dispatch-target obligations and4 native ABI refusals.
+Two wrappers still need the blocked provider. All99 host controls pass; no
+new object emits, no fresh KVM run or admission is claimed, and the scheduler's
+last measured237/827 count remains. The separate actual memory, entry and
+lifetime obligations stay intact.

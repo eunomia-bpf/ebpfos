@@ -92,6 +92,57 @@ struct Relocations {
   }
   return result;
  }
+ // An anonymous callback signature can have several equal native copies:
+ // the table field, a named implementation and a generated dispatcher. Bind
+ // it through an already identified complete C record and the same member,
+ // rather than choosing the first equal signature in native BTF order.
+ unsigned memberRoot(unsigned id) {
+  unsigned endpoint=id;std::set<unsigned> chain;
+  while(endpoint && chain.insert(endpoint).second) {
+   auto *part=old.type(endpoint);
+   if(!part || !(btf_is_ptr(part) || btf_is_mod(part) || btf_is_typedef(part)))break;
+   endpoint=part->type;
+  }
+  auto *signature=old.type(endpoint);
+  if(!signature || !btf_is_func_proto(signature))return 0;
+  unsigned result=0;
+  for(unsigned owner=1;owner<=delta;++owner) {
+   auto *record=old.type(owner);
+   if(!record || (!btf_is_struct(record) && !btf_is_union(record)) || old.name(owner).empty())continue;
+   for(unsigned field=0;field<btf_vlen(record);++field) {
+    unsigned before=btf_members(record)[field].type;std::set<unsigned> seen;
+    while(before && before!=id && seen.insert(before).second) {
+     auto *part=old.type(before);
+     if(!part || !(btf_is_ptr(part) || btf_is_mod(part) || btf_is_typedef(part)))break;
+     before=part->type;
+    }
+    if(before!=id)continue;
+    unsigned mapped=type(owner);auto *target=next.type(mapped);
+    if(!mapped || !target || btf_kind(record)!=btf_kind(target) || btf_vlen(record)!=btf_vlen(target))continue;
+    const auto &a=btf_members(record)[field],&b=btf_members(target)[field];
+    if(a.offset!=b.offset || std::string(btf__name_by_offset(old.data,a.name_off))!=
+        btf__name_by_offset(next.data,b.name_off))return 0;
+    std::set<std::tuple<unsigned,unsigned,bool>> graph;
+    if(!layout(a.type,b.type,false,graph))return 0;
+    // Ordinary parameter labels may differ. Names carrying verifier argument
+    // contracts are part of the callable interface, including nested ones.
+    for(auto [left,right,pointee]:graph) {
+     auto *x=old.type(left),*y=next.type(right);
+     if(!x || !y || !btf_is_func_proto(x))continue;
+     for(unsigned i=0;i<btf_vlen(x);++i) {
+      llvm::StringRef first=btf__name_by_offset(old.data,btf_params(x)[i].name_off);
+      llvm::StringRef second=btf__name_by_offset(next.data,btf_params(y)[i].name_off);
+      if((first.contains("__") || second.contains("__")) && first!=second)return 0;
+     }
+    }
+    unsigned left=a.type,right=b.type;
+    while(left!=id) {left=old.type(left)->type;right=next.type(right)->type;}
+    if(!equal(id,right) || (result && result!=right))return 0;
+    result=right;
+   }
+  }
+  return result;
+ }
  unsigned type(unsigned id) {
   if (auto known = resolved.find(id); known != resolved.end()) return known->second;
   auto *source = old.type(id);
@@ -174,6 +225,7 @@ struct Relocations {
    if (candidates.size() == 1) result = candidates[0];
    else if (candidates.size() > 1) {
     unsigned endpoint = interfaceRoot(id);
+    if (!endpoint) endpoint = memberRoot(id);
     if (std::find(candidates.begin(), candidates.end(), endpoint) != candidates.end()) result = endpoint;
    }
   }
