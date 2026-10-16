@@ -1,0 +1,19 @@
+function,checked_native_calls,retained_original_calls,advanced,admitted
+perf_trace_ipi_send_cpu,1,0,1,WK pending
+perf_trace_ipi_send_cpumask,1,0,1,WK pending
+perf_trace_sched_kthread_stop,1,0,1,WK pending
+perf_trace_sched_kthread_stop_ret,1,0,1,WK pending
+perf_trace_sched_kthread_work_execute_end,1,0,1,WK pending
+perf_trace_sched_kthread_work_execute_start,1,0,1,WK pending
+perf_trace_sched_kthread_work_queue_work,1,0,1,WK pending
+perf_trace_sched_migrate_task,1,0,1,WK pending
+perf_trace_sched_pi_setprio,1,0,1,WK pending
+perf_trace_sched_prepare_exec,1,0,1,WK pending
+perf_trace_sched_process_exec,1,0,1,WK pending
+perf_trace_sched_process_exit,1,0,1,WK pending
+perf_trace_sched_process_fork,1,0,1,WK pending
+perf_trace_sched_process_template,1,0,1,WK pending
+perf_trace_sched_process_wait,1,0,1,WK pending
+perf_trace_sched_stat_runtime,1,0,1,WK pending
+perf_trace_sched_switch,1,0,1,WK pending
+perf_trace_sched_wake_idle_without_ipi,1,0,1,WK pending

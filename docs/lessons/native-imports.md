@@ -5,14 +5,17 @@ Cutting a source function’s callees into registered native calls lets one body
 ## What happened
 
 The [literal NULL native-ABI projection/CSVs](../../experiments/p-asm-files/native-null-formals-20261016/analysis.md)
-finds that five live pointer positions cannot enter a scalar-only tail. Retain
-only the pointers actually passed: a source literal NULL can become a fixed
-native-body formal before the existing scalar packet pass. Check both image
-prototypes and every changed call; poison, undef, non-NULL values and dropped
-or reindexed contracts must refuse. Copy the actual native body with its target
-attributes instead of adding a forwarding call. Two actual wide interfaces
-export; one KVM family agrees on8,192 complete result/store pairs, while image
-registration and scheduler admission remain separate pending work.
+finds that five pointer positions cannot enter a scalar-only tail. A proved
+source literal NULL becomes a fixed native-body formal before scalar packing;
+non-NULL calls and the original function's name/type/address remain intact.
+Generated compiler aliases must resolve again during late reconciliation.
+The7,068-entry compiler plan is not the complete7,321-entry registration
+catalog: append ABI exports to that catalog instead of rebuilding it from
+source aliases. The final7,323-ID KVM image preserves all old prototype/contract
+graphs;214 callers cross this ABI class,including18 scheduler blockers.
+Poison,undef,unknown contracts and namespace collisions still refuse. One
+KVM userspace family matches8,192 complete return/store pairs;source admission
+and activation remain separate WK/RT work.
 
 The [late-import phase repair/CSV](../../experiments/p-asm-files/native-reconcile-20261016/analysis.md)
 finds234 scheduler inputs replaying x86 inline-frame reconstruction after

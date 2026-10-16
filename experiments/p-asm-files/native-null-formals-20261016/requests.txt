@@ -1,0 +1,2 @@
+perf_trace_run_bpf_submit 128
+do_proc_dointvec 32

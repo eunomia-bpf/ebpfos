@@ -1,8 +1,20 @@
 check,passed
-NULL caller refusal/identity controls,20
+"NULL caller controls,including preserved function address and prior specialization",22
 native exporter controls,8
+complete-registration extension controls,10
 existing constant/packet controls,11
-complete result/store pairs in KVM,8192
-aliased-pointer cases in KVM,7424
-KVM differences,0
-native forwarding calls in family entries,0
+latest KVM complete result/store pairs,8192
+latest KVM aliased-pointer cases,7424
+latest KVM differences,0
+unchanged noneligible caller/original bodies by llvm-diff,29
+unchanged actual native original bodies by llvm-diff,2
+repeat and late reconciliation preserve instructions,2
+prior complete native prototype/contract graphs unchanged,7321
+per-CPU allocation offsets and sizes unchanged,241
+per-CPU section bytes,159040
+retained initcall selectors resolved,281
+separate console initializers preserved,2
+native registration/replacement returns,0/0
+guest BTF equals actual ELF section,True
+forwarding calls or jumps in actual new native entries,0
+SIMD operands in actual new native entries,0

@@ -1,0 +1,3 @@
+entry,linked_instructions,forwarding_calls_or_jumps,simd_operands
+__ebpfos_native_packet___ebpfos_native_null_128_perf_trace_run_bpf_submit,50,0,0
+__ebpfos_native_null_32_do_proc_dointvec,189,0,0

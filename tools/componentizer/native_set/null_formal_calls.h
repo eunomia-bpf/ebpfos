@@ -6,15 +6,28 @@
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
 template<class Match>
-inline unsigned bindNullFormalCalls(llvm::Module &module,const List &list,
+inline unsigned bindNullFormalCalls(llvm::Module &module,List &list,
                                    ImageTypes &types,Match match) {
   using namespace llvm;unsigned changed=0;
+  // Recreate these deterministic compiler aliases on every import/reconcile
+  // pass, so durable call witnesses still resolve after extraction. Preserve
+  // the original function's name, type and address for its other consumers.
+  SmallVector<std::pair<std::string,std::string>,8> aliases;
+  for(auto &[name,target]:list.sources) {
+    StringRef original(target);original.consume_front("__ebpfos_native_packet_");unsigned mask=0;
+    if(nullFormalName(original,mask))aliases.emplace_back(target+".source-null-formals",target);
+  }
+  for(auto &[name,target]:aliases) {
+    if(auto *existing=module.getFunction(name);existing && !existing->isDeclaration())continue;
+    list.sources.emplace(name,target);
+  }
   for(auto &[name,target]:list.sources) {
     auto *source=module.getFunction(name);StringRef projected(target);
     projected.consume_front("__ebpfos_native_packet_");
     StringRef original(projected);unsigned mask=0;
-    if(!source || !nullFormalName(original,mask) || source->hasAddressTaken() ||
+    if(!source || !nullFormalName(original,mask) ||
         source->isVarArg() || source->arg_size()>16 || (mask>>source->arg_size()) ||
+        source->getAddressSpace() || (source->getCallingConv()!=CallingConv::C && source->getCallingConv()!=CallingConv::Fast) ||
         source->hasFnAttribute(Attribute::Naked) || source->hasFnAttribute(Attribute::AllocSize))continue;
     auto oldIds=types.image.find(BTF_KIND_FUNC,original),newIds=types.image.find(BTF_KIND_FUNC,projected);
     if(oldIds.size()!=1 || newIds.size()!=1)continue;
@@ -58,14 +71,19 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,const List &list,
     if(!valid || calls.empty())continue;
     SmallVector<Type *,16> parameters;SmallVector<AttributeSet,16> attrs;
     for(unsigned i:retained){parameters.push_back(source->getArg(i)->getType());attrs.push_back(source->getAttributes().getParamAttrs(i));}
-    auto *entry=Function::Create(FunctionType::get(source->getReturnType(),parameters,false),
-        GlobalValue::ExternalLinkage,"",module);
-    entry->setCallingConv(source->getCallingConv());entry->setDSOLocal(source->isDSOLocal());
-    entry->setAttributes(AttributeList::get(module.getContext(),source->getAttributes().getFnAttrs(),source->getAttributes().getRetAttrs(),attrs));
-    // Keep non-NULL calls on the original implementation. The source-facing
-    // name continues to identify the checked native export in later passes;
-    // no outside body is accepted merely because another call can project.
-    source->setName(name+".unprojected.native");entry->setName(name);
+    auto *signature=FunctionType::get(source->getReturnType(),parameters,false);
+    auto attributes=AttributeList::get(module.getContext(),source->getAttributes().getFnAttrs(),source->getAttributes().getRetAttrs(),attrs);
+    std::string alias=target+".source-null-formals";
+    auto binding=list.sources.find(alias);
+    if(binding==list.sources.end() || binding->second!=target)continue;
+    auto *entry=module.getFunction(alias);
+    if(entry && (!entry->isDeclaration() || entry->getFunctionType()!=signature ||
+        entry->getCallingConv()!=source->getCallingConv() || entry->getAttributes()!=attributes))continue;
+    if(!entry) {
+      if(module.getNamedValue(alias))continue;
+      entry=Function::Create(signature,GlobalValue::ExternalLinkage,alias,module);
+      entry->setCallingConv(source->getCallingConv());entry->setDSOLocal(source->isDSOLocal());entry->setAttributes(attributes);
+    }
     for(CallInst *call:calls) {
       IRBuilder<> b(call);b.SetCurrentDebugLocation(call->getDebugLoc());SmallVector<Value *,16> values;
       for(unsigned i:retained)values.push_back(call->getArgOperand(i));

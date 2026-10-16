@@ -1,5 +1,13 @@
 role,path,sha256
-compiler_base,,23b86d6a3f198d052f30271c8dce60609ae9f3d7
-family,/tmp/p-null-formals-20261016/family/family,ffd9a957f77f4d2c6b1dc7e065616bd1474f766b1b482d34f9adfdd2d0ec9b8c
-native_input,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/native.bc,0dccf2ad50f678523f7d1338b5af67bf326d45976c58ea78d7e10b191662e1e4
-image,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/image/arch/x86/boot/bzImage,6332cbb5a27a5e46f669c5eedd43719549388595fd2e1c3d1d4e1966f2c63c70
+kernel_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/null-formals/image-04/arch/x86/boot/bzImage,07db5dc8f24f0bbdbd46058c3639f6db7e87f64ab90d475d104b85e49bc14101
+kernel_ELF_BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/null-formals/image-04/vmlinux,0f51742fad30204e064e7f27e128b09fe482e2e1c5cf47ffda8193ce13f95893
+derived_native_IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/null-formals/native.bc,d0b966940e6ecf7876b8eb863fc346269e6e81a12ef8c45eed8f70e15e5adb12
+aggregate_machine_object,/workspaces/repository/.build/p-native-binding-bulk-20261014/null-formals/vmlinux-complete.o,27a75414e6a21897817215dcfd01d8f5294636c5cf51d8a2fcef5bd0e75e9d61
+compiler_definition,/workspaces/repository/experiments/p-asm-files/native-null-formals-20261016/compiler.def,668fddc1ed7dd0ed98a3996a6cdf3c1212c1432f026899969099e398ef48c6ca
+complete_registration_definition,/workspaces/repository/experiments/p-asm-files/native-null-formals-20261016/registration.def,b9a0b73ac022bfebd7c3a2e4ba34dd6a4ec9e5f4afcfe8fd2f44fb6c23a5c448
+family,/tmp/p-null-formals-20261016/family-complete/family,4d561b81cfd06979df259d5cd651eedf9c7f7d69e969da7ad93dc7905cc2ed91
+scoped_actual_source,/tmp/p-null-formals-20261016/source-complete-class.bc,5b42f30c9ccf58c69aa8b304b6cfef1e96b2c21b25afaa1e0234f5dc1a057329
+imported_class,/tmp/p-null-formals-20261016/complete-class-imported.bc,1d141caa23e13fe77444e5c806f9c39050a4a246ec8be49829941d7719f62919
+isolated_plugin,/tmp/p-null-formals-20261016/isolated.so,16cc16cb75d0c73262e0417568b5c739d1268fdbde534602713dc31f23facee5
+owned_import_header,/workspaces/repository/tools/componentizer/native_set/null_formal_calls.h,23d478c0e418f03452fa7abb35a574b057e38564449aa2108c2d92f3110ea93e
+isolated_compiler_base_with_owned_import_header,a75cf6b1f tools/componentizer plus owned import header,a75cf6b1f

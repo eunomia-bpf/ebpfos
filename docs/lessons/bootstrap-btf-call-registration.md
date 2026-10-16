@@ -28,6 +28,16 @@ under `results/p-native-coherent-20261015/abi-frontier/`.
 
 ## What happened
 
+The [October16 NULL-ABI bulk/CSVs](../../experiments/p-asm-files/native-null-formals-20261016/analysis.md)
+repeats this after rebuilding registration metadata. The first diagnostic
+uses the compiler subset and changes the counter7732→7479;the kernel boots,
+but registration never runs. Keep the complete catalog and append the two
+exports,then resolve the retained order against actual archive symbols:
+7732→7734,all281 selectors and two console initializers accounted for. The
+corrected KVM image registers7,323 IDs with return0. Both the boot-without-
+registration and corrected outputs remain in the cited run;BTF presence was
+never counted as successful registration.
+
 The [early BTF prototype](../../experiments/proto/bootstrap-btf-kfunc/README.md)
 parsed the native test kernel's 2,418,571-byte BTF before workqueue
 initialization. Both RCU function IDs had already been resolved at image link

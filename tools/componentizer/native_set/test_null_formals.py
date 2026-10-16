@@ -79,6 +79,6 @@ def main():
     run('build',['clang-18','-O2','-static',out/'native.bc',out/'plain-before.bc',out/'plain-after.bc',out/'driver.c','-o',out/'family'])
     text=run('host-differential',[out/'family'])
     assert 'result_store_pairs,8192\n' in text and text.endswith('differences,0\n'),text
-    summary=dict(caller_controls=20,export_controls=8,host_pairs=8192,original_body_unchanged=True,forwarders=0,kvm_claim=False)
+    summary=dict(caller_controls=22,export_controls=8,host_pairs=8192,original_body_unchanged=True,forwarders=0,kvm_claim=False)
     (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
 if __name__=='__main__':main()

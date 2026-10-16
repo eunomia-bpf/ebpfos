@@ -1,2 +1,2 @@
-rule,actual_native_interfaces,remaining_perf_callers,advanced,admitted,lost,activated,new_timing_studies
-checked literal NULL projection before scalar packing,2,18,WK pending,WK pending,WK pending,0,0
+rule,class_callers,class_calls,advanced_callers,checked_native_calls,retained_other_calls,scheduler_callers_advanced,admitted,admission_losses,prior_native_bindings_removed,registered_native_ids,prior_registered_native_ids,new_native_interfaces,activated,new_timing_studies
+checked literal NULL projection before scalar packing,241,246,214,214,32,18,WK pending,WK pending,0,7323,7321,2,0,0
