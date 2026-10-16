@@ -120,3 +120,13 @@ prior RT-owned paths. The current274-entry controller/manager are promoted to
 `results/rt-export-symbol-20261016-01/execution-image/`. Frozen sources, binaries,
 new input triple, producer/readback recipes and inspection sources are retained
 in inputs.zip. Finished build scratch retires after publication.
+
+After feature84534f572 and its extracts were pushed, retired finished
+ready274 scratch (1,709 files/250,227,207 logical bytes) and preceding
+single-journal verifier/guest-transport bulk (1,094 files/6,440,691 logical
+bytes). The [inventory](ready274-data/retirement.csv) totals2,803 files/
+256,667,898 logical bytes, not measured filesystem reclamation. The complete
+per-file plan preceded deletion. All274 selected triples, promoted ready274
+controller/manager, actual execution image, frozen source/code/control evidence
+and this latest complete KVM output remain. No active input was removed; two
+RT build roots remain. No execution, count or performance result changes.

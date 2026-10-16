@@ -98,3 +98,11 @@ The complete per-file plan preceded deletion. All273 selected triples,
 promoted full-ready controller/manager, actual execution image, frozen source,
 code comparisons and this latest complete KVM output remain. No active input
 is removed; two RT build roots remain. No result changes.
+
+After the successor [274-entry intake](ready274-analysis.md) and extracts were
+pushed, retired this run's superseded verifier/guest-transport bulk:1,094 files/
+6,440,691 logical bytes. The complete plan preceded deletion; the successor's
+[inventory](ready274-data/retirement.csv) records it. Selected triples,
+source/controls, actual JIT/code comparisons and compact KVM receipts remain.
+Latest complete KVM output is `results/rt-ready274-20261016-01/kvm/`; retired
+deep transport replay is unavailable. No earlier result changes.
