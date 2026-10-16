@@ -1,0 +1,17 @@
+metric,value
+compiler_roots,827
+compiled,778
+compile_gains,119
+compile_losses,3
+remaining_compile_failures,49
+outside_boundary_roots,32
+previous_own_boundary_roots,1
+source_definitions_in_named_targets,0
+ksyms_declaration_targets,6
+distinct_target_names,20
+own_body_admitted,pending
+closure_complete,pending
+compiler_calls,0
+kvm_calls,0
+pick_last_llvm_executable_IR_diff_rc,0
+pick_last_final_unit_bytes_equal,False

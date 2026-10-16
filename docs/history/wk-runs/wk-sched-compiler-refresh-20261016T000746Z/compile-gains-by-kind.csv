@@ -1,0 +1,5 @@
+kind,gained,lost,scope
+trace-forwarding wrappers,1,0,compilation only; admission pending
+tracepoint/perf instrumentation,3,0,compilation only; admission pending
+boot initstub wrappers,0,0,compilation only; admission pending
+scheduler logic and initialization,115,3,compilation only; admission pending

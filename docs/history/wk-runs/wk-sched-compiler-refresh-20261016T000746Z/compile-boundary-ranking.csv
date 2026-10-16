@@ -1,0 +1,21 @@
+callee,roots_stopped,previous_own_roots_stopped,forms,marked_native_declaration,direct_calls,unmarked_direct_calls
+__ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_5,9,0,other declaration,False,9,9
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_16,3,0,other declaration,False,3,3
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_27,2,0,other declaration,False,2,2
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_29,2,0,other declaration,False,2,2
+__register_sysctl_init,2,0,other declaration,False,2,2
+preempt_schedule_thunk,2,0,ksyms declaration,True,2,2
+__ebpfos_callback_29,1,0,other declaration,False,1,1
+__ebpfos_callback_44,1,0,other declaration,False,1,1
+__ebpfos_callback_63,1,0,other declaration,False,1,1
+__ebpfos_callback_64,1,0,other declaration,False,1,1
+__ebpfos_callback_65,1,0,other declaration,False,1,1
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_23,1,0,other declaration,False,1,1
+__ebpfos_null_args_do_proc_dointvec_5,1,0,other declaration,False,1,1
+__ebpfos_null_args_perf_trace_run_bpf_submit_7,1,0,other declaration,False,1,1
+__memblock_alloc_or_panic,1,0,other declaration,False,2,2
+bpf_iter_num_destroy,1,1,ksyms declaration,False,9,9
+bpf_iter_num_new,1,1,ksyms declaration,False,6,6
+bpf_iter_num_next,1,1,ksyms declaration,False,3,3
+memblock_free,1,0,other declaration,False,1,1
+rb_erase,1,0,ksyms declaration,True,3,1
