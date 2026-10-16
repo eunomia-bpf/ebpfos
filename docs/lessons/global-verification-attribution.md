@@ -284,3 +284,6 @@ The [both-loaded cold-choice control/CSVs](../history/wk-runs/wk-sched-linked-ga
 
 
 The [31-caller provider readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md) keeps44 refused loads separate:36 reject their actual named root,4 stop at wake_up_var's entry caller arguments,and4 have empty sugov_init verifier logs with a real missing-sugov_work libbpf error. The11 newly offered entries and10 body-only providers add0 admissions/links. Preserve the unchecked scopes and the different SCH7369 versus WK8459 graphs rather than overwriting WK's frozen572 primary causes with fresh runtime diagnoses.
+
+
+The [seven C-import readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md) attributes28 refused graph loads:20 already admit the requested root and fail their real _sched_setscheduler callee at check_same_owner's typed write authority;4 reject the named sched_set_stop_task root;4 refuse do_sched_setscheduler's entry context before named validation. Five refused graphs therefore do not mean five own-body rejections. Those five roots already passed the separate frozen WK census;only their later runtime closure obligations advance. Keep actual per-subprogram attribution and both context diagnostics.
