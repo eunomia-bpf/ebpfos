@@ -1,0 +1,10 @@
+metric,value
+resumed_controller,1263937
+publisher,1263938
+compiled_rows_reused,807
+compiler,33013317a1be78b8dca07061f85a400021aae4e4
+image,c4e3025fcf1302b1ce4425c9391d4b81e77eadc98d93ade2e6a7e1e850df664b
+retired_paths,1
+retired_allocated_regular_bytes,2737659904
+changed_verifier_budgets,0
+canonical_copies,0
