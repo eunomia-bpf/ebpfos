@@ -1,0 +1,3 @@
+role,path,sha256,bytes
+source BTF read in place,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,2573062
+captured compiler proof input,experiments/wk-whole-kernel/source-callsite-types.json,ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da,2147

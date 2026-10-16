@@ -897,3 +897,6 @@ and the parent `btf_image.h`. Freezing the committed local headers and parent
 include layout fixes tool preparation; the final native image registers7,355
 IDs in KVM. All three incomplete snapshots remain compressed in the cited raw;
 none is counted as a compiler/verifier refusal or execution result.
+
+
+The [Oct16 frontend-input default check/CSVs](../../experiments/sc-static-calls/SOURCE-TYPES-DEFAULT-20261016.md) finds a non-code dependency omitted by the source-suffix snapshot: optional frontend JSON was wired into the runner but absent from fresh captures, so the old runner selected0 proof records. Capture the consumed small input alongside its Python module, resolve it from that module rather than a controller's reassigned repository ROOT, and include its bytes in the watcher. The matching source-BTF candidate selects all8 existing records;27 host controls retain historical replay absence and exclude stale bundled BTF facts. This is input delivery evidence, not new original-function compilation or KVM admission.

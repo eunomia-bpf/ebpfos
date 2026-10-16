@@ -1,0 +1,5 @@
+scope,functions,call_records,checks,new_admissions
+before host controls,0,0,19,unmeasured
+after host controls,0,0,27,unmeasured
+before fresh default input,0,0,1,unmeasured
+after fresh default input,6,8,1,unmeasured

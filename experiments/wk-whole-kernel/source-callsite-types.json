@@ -1,0 +1,77 @@
+{
+  "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+  "calls": [
+    {
+      "capture": "__ebpfos_callsite_type_0",
+      "column": 10,
+      "file": "kernel-src/lib/sort.c",
+      "function": "do_cmp",
+      "line": 159,
+      "prototype": 6186,
+      "source_md5": "61b6dc286597aa498b26f4e12196a224"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_1",
+      "column": 9,
+      "file": "kernel-src/lib/sort.c",
+      "function": "do_cmp",
+      "line": 160,
+      "prototype": 10506,
+      "source_md5": "61b6dc286597aa498b26f4e12196a224"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_2",
+      "column": 3,
+      "file": "kernel-src/lib/sort.c",
+      "function": "do_swap",
+      "line": 140,
+      "prototype": 0,
+      "source_md5": "61b6dc286597aa498b26f4e12196a224"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_3",
+      "column": 3,
+      "file": "kernel-src/lib/sort.c",
+      "function": "do_swap",
+      "line": 151,
+      "prototype": 10508,
+      "source_md5": "61b6dc286597aa498b26f4e12196a224"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_0",
+      "column": 8,
+      "file": "kernel-src/fs/proc/base.c",
+      "function": "call_proc_get_link",
+      "line": 1790,
+      "prototype": 10258,
+      "source_md5": "e341935749f8a7e92b3c857dbb6895ab"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_1",
+      "column": 8,
+      "file": "kernel-src/fs/proc/base.c",
+      "function": "proc_single_show",
+      "line": 792,
+      "prototype": 10260,
+      "source_md5": "e341935749f8a7e92b3c857dbb6895ab"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_0",
+      "column": 3,
+      "file": "kernel-src/drivers/acpi/glue.c",
+      "function": "acpi_device_notify_remove",
+      "line": 411,
+      "prototype": 904,
+      "source_md5": "40bf700ea248d55346426fb1710773b5"
+    },
+    {
+      "capture": "__ebpfos_callsite_type_0",
+      "column": 11,
+      "file": "kernel-src/kernel/ebpfos/function_stubs_generated.c",
+      "function": "stub_0",
+      "line": 14,
+      "prototype": 7579,
+      "source_md5": "dd4ed21128e20c0250a9db2199f295a0"
+    }
+  ]
+}

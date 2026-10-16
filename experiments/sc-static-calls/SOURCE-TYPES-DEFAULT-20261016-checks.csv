@@ -1,0 +1,7 @@
+arm,check,controls,rc,raw
+before,before-test_source_callsite_types,5,0,results/sc-source-types-default-20261016/before-test_source_callsite_types.gz
+before,before-test_hub_sources,14,0,results/sc-source-types-default-20261016/before-test_hub_sources.gz
+before,before-fresh-default,0,0,results/sc-source-types-default-20261016/before-fresh-default.gz
+after,after-test_source_callsite_types,12,0,results/sc-source-types-default-20261016/after-test_source_callsite_types.gz
+after,after-test_hub_sources,15,0,results/sc-source-types-default-20261016/after-test_hub_sources.gz
+after,after-fresh-default,0,0,results/sc-source-types-default-20261016/after-fresh-default.gz

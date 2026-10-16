@@ -122,7 +122,8 @@ def libbpf_archive():
 
 def configure_image(args, identity=None):
     global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES
-    SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(args, identity)
+    SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(
+        args, identity, source_btf=CANONICAL/'vmlinux.btf')
     requested_cpu = getattr(args,"bpf_cpu",None)
     recorded_cpu = identity.get("bpf_cpu","v3") if identity is not None else None
     if requested_cpu and recorded_cpu and requested_cpu != recorded_cpu:
@@ -187,6 +188,8 @@ def _source_key():
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
+    bundled_types = SourceCallsiteTypes.bundled_digest()
+    if bundled_types: h.update(bundled_types.encode())
     if SOURCE_CALLSITE_TYPES.path:
         h.update(SOURCE_CALLSITE_TYPES.digest().encode())
     if NATIVE_SET:

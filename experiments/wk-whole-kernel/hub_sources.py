@@ -16,6 +16,7 @@ PREFIXES = ('tools/componentizer', 'tools/ownership',
             'experiments/wk-whole-kernel', 'experiments/p-asm-files',
             'tools/kvm_guest.py')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
+SOURCE_DATA = frozenset({'experiments/wk-whole-kernel/source-callsite-types.json'})
 # These are execution/pass inputs, not inputs to compiling the host tools.
 # Compiler/shared LLVM, libbpf, argv, source/header and library bytes remain.
 HOST_BUILD_UNCONSUMED = frozenset({'image', 'btf', 'ir', 'source_btf',
@@ -58,7 +59,7 @@ def snapshot(repository, revision='HEAD', store=None):
         metadata, name = record.split(b'\t', 1)
         name = name.decode()
         path = Path(name)
-        if path.suffix not in SOURCE_SUFFIXES and not (
+        if name not in SOURCE_DATA and path.suffix not in SOURCE_SUFFIXES and not (
                 path.suffix == '.py' and (name.startswith('experiments/') or
                                          name == 'tools/kvm_guest.py')):
             continue

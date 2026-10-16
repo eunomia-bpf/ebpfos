@@ -104,6 +104,20 @@ class CommittedSources(unittest.TestCase):
             self.capture(self.first)
         self.assertEqual(changed.read_text(), 'another controller modified this source\n')
 
+    def test_frontend_facts_are_captured_from_commit_not_live_repository(self):
+        name='experiments/wk-whole-kernel/source-callsite-types.json'
+        self.write(name, 'committed frontend facts')
+        self.git('add','--',name)
+        self.git('-c','user.name=Test','-c','user.email=test@example.invalid',
+                 'commit','-qm','frontend compiler input')
+        self.write(name, 'foreign live frontend facts')
+        captured=self.capture()
+        self.assertEqual((captured.root/name).read_text(),'committed frontend facts')
+        self.assertFalse((self.capture(self.first).root/name).exists())
+        # The proof input is adjacent to the frozen Python module even when a
+        # controller uses the live repository ROOT for shared canonical paths.
+        self.assertEqual(captured.runner.with_name('source-callsite-types.json'),captured.root/name)
+
     def test_git_export_attributes_cannot_rewrite_or_omit_sources(self):
         self.write('.gitattributes', '*.h export-ignore\n*.cpp export-subst\n')
         self.write('tools/componentizer/plan/pass.cpp', '$Format:%H$\n')

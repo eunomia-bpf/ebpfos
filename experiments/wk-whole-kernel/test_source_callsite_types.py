@@ -1,5 +1,7 @@
 """A declared-type repair must reach compiler invocations and saved replays."""
 import gzip
+import hashlib
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -9,6 +11,7 @@ from unittest.mock import patch
 
 from cache import Cache
 import run
+import source_callsite_types
 from source_callsite_types import INPUT, VARIABLE, SourceCallsiteTypes
 
 
@@ -72,6 +75,85 @@ class CallsiteInputs(unittest.TestCase):
             source=Path(tmp)/'facts.json';source.write_text('frontend input')
             with patch.dict(os.environ,{VARIABLE:str(source)}):
                 self.assertEqual(SourceCallsiteTypes.configure(SimpleNamespace()).path,source)
+
+
+class BundledCallsiteInputs(unittest.TestCase):
+    def setUp(self):
+        temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
+        self.root=Path(temporary.name)
+        self.btf=self.root/'source.btf';self.btf.write_bytes(b'source BTF bytes')
+        self.bundle=self.root/'source-callsite-types.json'
+        self.bundle.write_text(json.dumps({'source_btf_sha256':hashlib.sha256(self.btf.read_bytes()).hexdigest(),'calls':[]}))
+        replacement=patch.object(source_callsite_types,'BUNDLED',self.bundle)
+        replacement.start();self.addCleanup(replacement.stop)
+        environment=patch.dict(os.environ,{},clear=True)
+        environment.start();self.addCleanup(environment.stop)
+
+    def configure(self, **kwargs):
+        return SourceCallsiteTypes.configure(SimpleNamespace(),source_btf=self.btf,**kwargs)
+
+    def test_fresh_compile_uses_matching_bundle_and_captures_immutable_bytes(self):
+        facts=self.configure();self.assertEqual(facts.path,self.bundle)
+        raw=self.root/'raw';raw.mkdir()
+        captured=facts.capture(self.root/'build',raw)
+        self.assertEqual(captured[INPUT],SourceCallsiteTypes.bundled_digest())
+        before=facts.path.read_bytes();self.bundle.write_bytes(b'changed live bundle')
+        self.assertEqual(facts.path.read_bytes(),before)
+        self.assertEqual(gzip.decompress((raw/'source-callsite-types.json.gz').read_bytes()),before)
+
+    def test_changed_source_btf_has_no_bundled_proof(self):
+        self.btf.write_bytes(b'another source BTF')
+        self.assertIsNone(self.configure().path)
+
+    def test_explicit_and_environment_inputs_override_bundle_even_when_stale(self):
+        external=self.root/'external.json';external.write_text('explicit proof is validated by compiler')
+        with patch.dict(os.environ,{VARIABLE:str(external)}):
+            self.assertEqual(self.configure().path,external)
+            explicit=self.root/'explicit.json';explicit.write_text('explicit override')
+            self.assertEqual(SourceCallsiteTypes.configure(SimpleNamespace(source_callsite_types=explicit),
+                             source_btf=self.btf).path,explicit)
+
+    def test_historical_absence_wins_over_matching_bundle_and_environment(self):
+        with patch.dict(os.environ,{VARIABLE:str(self.bundle)}):
+            self.assertIsNone(self.configure(identity={'input':{}}).path)
+
+    def test_recorded_input_wins_over_new_bundle(self):
+        saved=self.root/'captured.json';saved.write_bytes(self.bundle.read_bytes())
+        facts=SourceCallsiteTypes(saved)
+        self.bundle.write_text('new compiler input')
+        restored=self.configure(identity={'source_callsite_types':str(saved),'input':{INPUT:facts.digest()}})
+        self.assertEqual(restored.path,saved)
+
+    def test_missing_bundle_does_not_invent_proof(self):
+        self.bundle.unlink()
+        self.assertIsNone(self.configure().path)
+        self.assertIsNone(SourceCallsiteTypes.bundled_digest())
+
+    def test_actual_runner_selects_bundle_and_watcher_sees_changed_bytes(self):
+        canonical=self.root/'canonical';canonical.mkdir()
+        (canonical/'vmlinux.btf').write_bytes(self.btf.read_bytes())
+        previous=run.SOURCE_CALLSITE_TYPES
+        self.addCleanup(setattr,run,'SOURCE_CALLSITE_TYPES',previous)
+        with patch.object(run,'CANONICAL',canonical):
+            run.configure_image(SimpleNamespace(kernel_build=None))
+        self.assertEqual(run.SOURCE_CALLSITE_TYPES.path,self.bundle)
+        # A captured active input must not stop the watcher seeing a new bundle.
+        raw=self.root/'raw';raw.mkdir()
+        run.SOURCE_CALLSITE_TYPES.capture(self.root/'build',raw)
+        source=self.root/'repo';here=source/'experiments/wk-whole-kernel'
+        here.mkdir(parents=True)
+        (here/'run.py').write_text('fixed runner')
+        names=['tools/ownership/btf_model.cpp','tools/ownership/btf_model.h',
+               'experiments/p-asm-files/prepare-batch.py','experiments/p-asm-files/rebind-objects.cpp',
+               'experiments/p-asm-files/image_input.py']
+        for name in names:
+            path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('fixed input')
+        with patch.object(run,'ROOT',source),patch.object(run,'HERE',here), \
+             patch.object(run,'TOOLS',source/'tools/componentizer'), \
+             patch.object(run,'digest',return_value='fixed other input'):
+            before=run._source_key()
+            self.bundle.write_text('changed bundled frontend facts')
+            self.assertNotEqual(before,run._source_key())
 
 
 if __name__=='__main__':unittest.main()
