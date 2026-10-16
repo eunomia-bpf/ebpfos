@@ -16,6 +16,7 @@
 #include <fstream>
 #include <vector>
 #include "abi.h"
+#include "channels.h"
 #ifdef PP_VERIFIED_MANAGER
 #include "manager_client.h"
 #endif
@@ -99,27 +100,27 @@ int main(int argc,char **argv)
   costs<<v<<','<<w<<','<<r.calls<<','<<r.cycles<<','<<r.sum<<','<<r.tsc_khz<<'\n';
  }
  close(PP_PROCESS_VIEW_FD);
- int channels[2][2];pid_t children[2];
+ pp_channel channels[2][2];pid_t children[2];
  for(unsigned group=0;group<2;group++){
-  if(socketpair(AF_UNIX,SOCK_STREAM,0,channels[group]))return 17;
+  if(pp_channel_pair(channels[group]))return 17;
   children[group]=fork();if(children[group]<0)return 18;
   if(!children[group]){
-   setpgid(0,0);close(channels[group][0]);if(group)close(channels[0][0]);
+   setpgid(0,0);pp_channel_close(channels[group][0]);if(group)pp_channel_close(channels[0][0]);
    if(dup2(views[group],PP_PROCESS_VIEW_FD)!=PP_PROCESS_VIEW_FD)_exit(19);
-   char script[256];snprintf(script,sizeof(script),"/process-worker %u %d %d %d %d",group,device,views[0],views[1],channels[group][1]);
+   char script[256];snprintf(script,sizeof(script),"/process-worker %u %d %d %d %d %d",group,device,views[0],views[1],channels[group][1].read,channels[group][1].write);
    execl("/bin/busybox","busybox","sh","-c",script,(char*)nullptr);_exit(127);
   }
-  setpgid(children[group],children[group]);close(channels[group][1]);
+  setpgid(children[group],children[group]);pp_channel_close(channels[group][1]);
  }
  close(device);close(views[0]);close(views[1]);
  for(auto *o:objects)if(o)bpf_object__close(o);
  for(unsigned phase=0;phase<5;phase++){
   // Both groups have selected their current table before either is released.
-  for(unsigned g=0;g<2;g++)if(!byte(channels[g][0],'r'))return 20;
-  for(unsigned g=0;g<2;g++)if(write(channels[g][0],"r",1)!=1)return 21;
-  for(unsigned g=0;g<2;g++)if(!byte(channels[g][0],'d'))return 22;
+  for(unsigned g=0;g<2;g++)if(!byte(channels[g][0].read,'r'))return 20;
+  for(unsigned g=0;g<2;g++)if(write(channels[g][0].write,"r",1)!=1)return 21;
+  for(unsigned g=0;g<2;g++)if(!byte(channels[g][0].read,'d'))return 22;
  }
- for(unsigned g=0;g<2;g++){close(channels[g][0]);int status;if(waitpid(children[g],&status,0)!=children[g]||!WIFEXITED(status)||WEXITSTATUS(status))return 23;}
+ for(unsigned g=0;g<2;g++){pp_channel_close(channels[g][0]);int status;if(waitpid(children[g],&status,0)!=children[g]||!WIFEXITED(status)||WEXITSTATUS(status))return 23;}
  printf("process-summary,%s,2,5,20,20,360,10,%u,0\n",compiled?"compiled":"native",refusals);
  btf__free(native);return 0;
 }

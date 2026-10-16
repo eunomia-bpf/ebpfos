@@ -58,3 +58,7 @@ SEC("syscall") int manage(void *context)
  return 0;
 }
 char LICENSE[] SEC("license")="GPL";
+#ifdef RT_PROCESS_VIEWS
+#define RT_VIEWS_EMBEDDED
+#include "function_views.bpf.c"
+#endif

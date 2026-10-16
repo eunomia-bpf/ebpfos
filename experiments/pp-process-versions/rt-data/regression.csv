@@ -1,0 +1,2 @@
+raw,arm,evolution_checks,sharing_checks,cold_refusals,ownership_controls,module_controls,manager_controls,transport,errors
+results/pp-rt-regression-20261016-02,compiled,370,260,8,4,14,6,sockets and SCM_RIGHTS,0

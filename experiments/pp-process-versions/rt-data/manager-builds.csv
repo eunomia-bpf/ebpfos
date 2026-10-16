@@ -1,0 +1,3 @@
+mode,capacity,result,scope
+pair,1,0,combined manager verifies and executes in final KVM
+independent,230,0,host compile only; independent objects plus process views; no admission or cohort execution

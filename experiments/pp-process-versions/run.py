@@ -18,7 +18,7 @@ def main():
   if r.returncode:raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
   return r.stdout
  try:
-  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp','process_control.cpp','process_worker.c','ownership_control.cpp','shared_control.cpp','shared_worker.c','shared_transport.h']:
+  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp','process_control.cpp','process_worker.c','ownership_control.cpp','shared_control.cpp','shared_worker.c','shared_transport.h','channels.h']:
    packed(out/(name+'.gz'),(HERE/name).read_bytes())
   contract=ROOT/'kernel/kernel/ebpfos/function_contract.h';packed(out/'function_contract.h.gz',contract.read_bytes());shutil.copyfile(contract,work/'function_contract.h')
   binding=ROOT/'kernel/kernel/ebpfos/function_binding.h';packed(out/'function_binding.h.gz',binding.read_bytes());shutil.copyfile(binding,work/'function_binding.h')
@@ -72,6 +72,7 @@ def main():
   manager_flags=['-DPP_VERIFIED_MANAGER']if a.verified_manager else[]
   if a.verified_manager:
    for name in ['view_manager.bpf.c','view_manager.h','manager_client.h']:packed(out/(name+'.gz'),(HERE/name).read_bytes())
+   for name in ['function_views.h','function_views.bpf.c','function_views_client.h']:packed(out/('rt-'+name+'.gz'),(ROOT/'experiments/rt-live'/name).read_bytes())
    command('manager-build',['clang-18','-target','bpf','-g','-O2','-I',ROOT/'kernel/tools/lib','-I','/usr/include/x86_64-linux-gnu','-c',HERE/'view_manager.bpf.c','-o',work/'view-manager.o'])
    command('manager-bytecode',['llvm-objdump-18','-dr',work/'view-manager.o'])
    packed(out/'view-manager.o.gz',(work/'view-manager.o').read_bytes())

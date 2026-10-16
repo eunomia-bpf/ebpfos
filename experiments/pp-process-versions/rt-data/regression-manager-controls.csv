@@ -1,0 +1,7 @@
+case,stage,result,published
+wrong-context,admission,-13,0
+not-sleepable,admission,-22,0
+empty-request,service,-22,0
+partial-record,service,-22,0
+oversize-request,manager,-22,0
+wrong-program-type,service,-22,0

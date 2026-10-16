@@ -1,0 +1,10 @@
+journal,request,manager_id,processed_instructions,count,source_bytes,generation,result,published
+manager-55.csv.gz,0,10,21,1,12,0,19,True
+manager-55.csv.gz,1,10,21,1,12,1,22,True
+manager-55.csv.gz,2,10,21,1,12,0,-91,False
+manager-55.csv.gz,3,10,21,1,12,0,-91,False
+manager-55.csv.gz,4,10,21,1,12,0,-91,False
+manager-55.csv.gz,5,10,21,1,12,0,-22,False
+manager-55.csv.gz,6,10,21,1,12,0,-9,False
+manager-55.csv.gz,0,10,21,1,12,0,19,True
+manager-55.csv.gz,1,10,21,1,12,1,23,True

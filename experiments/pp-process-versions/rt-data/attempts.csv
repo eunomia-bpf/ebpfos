@@ -1,0 +1,12 @@
+raw,stage,result
+results/pp-rt-image-20261016-01,native compile,base SDK lacks BPF_TRACE_REPLACE; no execution
+results/pp-rt-image-20261016-02,native link preparation,initcall script doubles absolute archive path; no execution
+results/pp-rt-image-20261016-03,native link preparation,partial tool snapshot lacks btf_image.h; no execution
+results/pp-rt-image-20261016-04,native link,two appended native C objects and complete image; no eBPF image batch
+results/pp-rt-combined-20261016-01,BPF host compile,system UAPI include order requests unavailable gnu/stubs-32.h; no execution
+results/pp-rt-combined-20261016-02,native KVM,CONFIG_NET=n socketpair failure; process controller rc17; no full workload credit
+results/pp-rt-combined-20261016-03,native and compiled KVM,pipes and inherited files; 630 checks per arm pass
+results/pp-rt-combined-20261016-04,native and compiled KVM,630 checks per arm pass; actual RT program metadata also retained
+results/pp-rt-combined-20261016-05,native and compiled KVM,630 checks per arm pass; the same live RT manager publishes every view
+results/pp-rt-regression-20261016-02,compiled KVM,"630 checks plus ownership, module and manager refusal controls pass"
+results/pp-rt-regression-20261016-01,compiled KVM,earlier common-publisher regression passes all controls

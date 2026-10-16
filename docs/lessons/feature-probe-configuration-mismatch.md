@@ -102,3 +102,17 @@ refuses. Kernel registration, verifier rules and budgets are unchanged.
 A public setter's intermediate value does not establish the flags submitted
 by a later loader callback; inspect that preparation path when a control
 unexpectedly admits.
+
+## Process coordination also depends on networking configuration, 2026-10-16
+
+The [PP/RT integration](../../experiments/pp-process-versions/rt-analysis.md)
+reaches native callback measurement but stops at `socketpair` on RT's retained
+`CONFIG_NET=n` image: process controller rc17, outer controller rc14. Raw
+`results/pp-rt-combined-20261016-02/` is a failed setup, not a policy mismatch.
+Two pipes replace the phase channel and fork inheritance transports the same
+shared object files; no kernel configuration changes. Separate native and
+compiled `-03/`, `-04/` and `-05/` guests pass all 630 checks. The older NET-enabled
+module carrier separately reruns its existing socket/SCM_RIGHTS path, including
+unload/reload and last-owner controls. Transport changes must keep the actual
+shared pages and owner lifetimes under test; successful pipe coordination
+does not establish SCM_RIGHTS support on the NET-disabled image.

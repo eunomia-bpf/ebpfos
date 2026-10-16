@@ -4,13 +4,14 @@ import argparse,gzip,json,shlex,subprocess
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 
-def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False):
+def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     selection=json.loads(sites.read_bytes())
     capacity=len(selection if independent else selection['entries'])
     if not capacity:raise ValueError('empty link selection')
     defines=['-DRT_ENTRY_CAPACITY='+str(capacity)]
     if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
+    if process_views:defines.append('-DRT_PROCESS_VIEWS')
     includes=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
     def run(label,args):
         args=list(map(str,args));p=subprocess.run(args,capture_output=True)
@@ -31,6 +32,7 @@ def main():
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--source',type=Path,default=HERE)
     p.add_argument('--independent',action='store_true',help='consume an on-demand function manifest and link independently loaded objects')
+    p.add_argument('--process-views',action='store_true',help='include cold per-process view publication in the on-demand manager')
     a=p.parse_args();values={name:(value.resolve()if isinstance(value,Path)else value) for name,value in vars(a).items()}
     print(json.dumps(dict(capacity=build(**values))),flush=True)
 

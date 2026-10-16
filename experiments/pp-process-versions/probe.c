@@ -37,7 +37,7 @@ static const struct btf_type *pp_skip(const struct btf *b,u32 id,u32 *result)
 struct binding {struct bpf_prog *program;int (*split)(struct vm_area_struct *,unsigned long);unsigned version;};
 struct selection {struct mutex lock;struct binding bound;};
 struct mapping {refcount_t references;void *pages;struct binding bound;struct vm_operations_struct operations;struct file *view;};
-#ifdef PP_PROCESS_VIEWS
+#if defined(PP_PROCESS_VIEWS) && !defined(PP_BUILTIN)
 /* The native oracle's entries reside with the view owner: a table can outlive
  * this consumer module, so its bare callback must not live in this module. */
 extern int pp_native_deny(struct vm_area_struct *,unsigned long);
@@ -239,6 +239,10 @@ static int pp_mmap(struct file *file,struct vm_area_struct *vma)
 static const struct file_operations operations={.owner=THIS_MODULE,.open=pp_open,.release=pp_release,.unlocked_ioctl=pp_ioctl,.mmap=pp_mmap};
 static struct miscdevice device={.minor=MISC_DYNAMIC_MINOR,.name="pp-versions",.fops=&operations,.mode=0600};
 static int __init pp_init(void){
+#ifdef PP_BUILTIN
+ btf_address=(unsigned long)bpf_get_btf_vmlinux;
+ name_address=(unsigned long)btf_name_by_offset;
+#endif
  if(!btf_address||!name_address)return -EINVAL;
 #ifdef PP_PROCESS_VIEWS
  {
@@ -258,6 +262,11 @@ static int __init pp_init(void){
  return misc_register(&device);
 }
 static void __exit pp_exit(void){misc_deregister(&device);}
-module_init(pp_init);module_exit(pp_exit);MODULE_LICENSE("GPL");
+#ifdef PP_BUILTIN
+late_initcall(pp_init);
+#else
+module_init(pp_init);
+#endif
+module_exit(pp_exit);MODULE_LICENSE("GPL");
 
 MODULE_DESCRIPTION("Private VMA policy binding KVM diagnostic");

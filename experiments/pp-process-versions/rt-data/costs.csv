@@ -1,0 +1,5 @@
+arm,version,windows,calls_per_window,median_ns_per_call,p99_window_ns_per_call,max_window_ns_per_call,extra_version_selection_instructions,scope
+native,0,1024,1024,1.8359775576921677,3.44734083970923,21.182102779969746,0,callback plus loop; view resolution before timed bracket
+native,1,1024,1024,2.729551741356175,3.3008532686167698,181.62505647850497,0,callback plus loop; view resolution before timed bracket
+compiled,0,1024,1024,2.158247270966906,9.941609601105478,199.31071743512936,0,callback plus loop; view resolution before timed bracket
+compiled,1,1024,1024,2.7539625810527943,2.802791704830326,259.438900454782,0,callback plus loop; view resolution before timed bracket

@@ -46,17 +46,17 @@ static int worker(int fd,unsigned version,unsigned phase)
 }
 int main(int argc,char **argv)
 {
- if(argc!=6)return 2;
+ if(argc!=6&&argc!=7)return 2;
  if(argv[1][0]=='w')return worker(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));
  unsigned group=atoi(argv[1]);int device=atoi(argv[2]),views[2]={atoi(argv[3]),atoi(argv[4])};
- int channel=atoi(argv[5]);
+ int channel=atoi(argv[5]),write_channel=argc==7?atoi(argv[6]):channel;
  const unsigned versions[2][5]={{0,1,1,0,0},{1,1,0,0,1}};
  unsigned char *held[5];
  for(unsigned i=0;i<5;i++){held[i]=mapping(device);if(held[i]==MAP_FAILED)return 11;}
  for(unsigned phase=0;phase<5;phase++){
   unsigned version=versions[group][phase];
   if(dup2(views[version],PP_PROCESS_VIEW_FD)!=PP_PROCESS_VIEW_FD)return 12;
-  char token='r';if(write(channel,&token,1)!=1 || read(channel,&token,1)!=1)return 13;
+  char token='r';if(write(write_channel,&token,1)!=1 || read(channel,&token,1)!=1)return 13;
   /* Each held object was created before any evolution. Use an untouched
    * mapping on every phase, so its first split really invokes the old policy. */
   if(check(held[phase],versions[group][0]) || munmap(held[phase],12288))return 14;
@@ -70,7 +70,7 @@ int main(int argc,char **argv)
   }
   for(unsigned i=0;i<2;i++){int status;if(waitpid(children[i],&status,0)!=children[i] || !WIFEXITED(status) || WEXITSTATUS(status))return 16;}
   printf("phase,%u,%u,%u,%u,36,1\n",group,phase,version,versions[group][0]);fflush(stdout);
-  token='d';if(write(channel,&token,1)!=1)return 17;
+  token='d';if(write(write_channel,&token,1)!=1)return 17;
  }
- close(views[0]);close(views[1]);close(PP_PROCESS_VIEW_FD);close(device);close(channel);return 0;
+ close(views[0]);close(views[1]);close(PP_PROCESS_VIEW_FD);close(device);close(channel);if(write_channel!=channel)close(write_channel);return 0;
 }

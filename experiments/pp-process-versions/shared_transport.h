@@ -3,6 +3,12 @@
 #include <sys/socket.h>
 #include <string.h>
 #include <unistd.h>
+#ifdef PP_PIPE_CHANNELS
+static int shared_send(int channel,char tag,int descriptor)
+{if(descriptor>=0)return -1;return write(channel,&tag,1)==1?0:-1;}
+static int shared_receive(int channel,char expected,int *descriptor)
+{char tag;if(descriptor)return -1;return read(channel,&tag,1)==1&&tag==expected?0:-1;}
+#else
 /* SOCK_SEQPACKET keeps a descriptor and its phase token in one message. */
 static int shared_send(int socket,char tag,int descriptor)
 {
@@ -32,3 +38,4 @@ static int shared_receive(int socket,char expected,int *descriptor)
  if(descriptor)*descriptor=fd;
  return 0;
 }
+#endif
