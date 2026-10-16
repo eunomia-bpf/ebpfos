@@ -1,0 +1,7 @@
+function,version,native_samples,compiled_samples,native_median_ns,compiled_median_ns,median_difference_ns,native_p99_ns,compiled_p99_ns
+io_serial_in,1,2952,2371,18800.0,24270,5470.0,59901,62791
+io_serial_in,2,2952,2372,18800.0,24025.5,5225.5,59901,57391
+io_serial_out,1,4096,4096,29781.0,30146.0,365.0,86462,89232
+io_serial_out,2,4096,4096,29781.0,29931.0,150.0,86462,84172
+tty_port_default_wakeup,1,2824,2308,660.0,890.0,230.0,2680,3280
+tty_port_default_wakeup,2,2824,2308,660.0,910.0,250.0,2680,2300

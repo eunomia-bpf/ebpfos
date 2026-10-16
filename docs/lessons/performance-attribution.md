@@ -385,3 +385,8 @@ The [WK record-word readback/CSVs](../history/wk-runs/wk-sched-checks-readback-2
 ## Full-source call price versus installed-cohort cost, October16
 
 The [EV18 WK readback and matched-cell CSV](../history/wk-runs/wk-runtime-progress-20261015/ev18-readback.md) cross-checks4 current full-source native/compiled memory cells,16 distribution summaries,40 command ratios and30 observer-cost ratios. The original predicate's30→40ns/30→30ns medians include tracing, pre-entry field warming and roughly10ns steps; equal medians do not prove zero production overhead, and context-switch exclusions do not bound interrupted tails. That source installs one entry, while the separate EV17 same-image272-entry matrix measures BusyBox1.173–1.558x. Keep these different installed sets and observation windows visible; neither result prices the current277-entry switch per call. No new WK compiler, KVM or timing run accompanies this source-table readback.
+
+
+## A smaller driver selection does not enlarge a coherent cohort,October16
+
+The [EV24 independent readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/ev24-readback.md) measures3 actual UART bodies in a4-entry selection while277 RT281 names stay native. EV23's coherent281 selection observes92 names in its different workload. Even on the same image,the separate observations cannot become95 simultaneous compiled entries or a new scheduler gain. The UART observer sees917,453 entries,2 context-switch exclusions and27,423 reservoir samples;preserve omitted durations and both identical loaded copies. Emulated I/O/context and tracing remain in the+150..5470ns median differences,not a universal compiler per-call price.

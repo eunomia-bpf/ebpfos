@@ -1,0 +1,9 @@
+arm,installed,fixed_jobs,entry_byte_checks,controller_errors
+coverage/compiled-counted,4,40,8,0
+coverage/native-counted,0,40,0,0
+observed/compiled-observed,4,40,8,0
+observed/native-observed,0,40,0,0
+ordinary/repeat-00/compiled-plain,4,40,8,0
+ordinary/repeat-00/native-plain,0,40,0,0
+ordinary/repeat-01/compiled-plain,4,40,8,0
+ordinary/repeat-01/native-plain,0,40,0,0

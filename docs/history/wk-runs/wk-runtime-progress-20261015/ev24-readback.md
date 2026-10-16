@@ -1,0 +1,17 @@
+# Three UART bodies execute in a separate four-entry selection
+
+**4 installed/3 observed**,all canonical BusyBox-path members,from the already linked RT281 manifest. Other277 functions remain native in these guests. The native UART/TTY callers enter io_serial_in,io_serial_out and tty_port_default_wakeup in both independently loaded copies;uart_flush_chars has0 hits and no measured cost. This is not95 observed in one281-entry run,nor a new scheduler admission/link. [Every selected count including zero](ev24-entries.csv),[scope/counts](ev24-counts.csv).
+
+| Entry | Native median ns | Compiled copies1/2 ns | Native p99 ns | Compiled p99 copies1/2 ns |
+|---|---:|---:|---:|---:|
+| io_serial_in |18,800|24,270/24,025.5|59,901|62,791/57,391|
+| io_serial_out |29,781|30,146/29,931|86,462|89,232/84,172|
+| tty_port_default_wakeup |660|890/910|2,680|3,280/2,300|
+
+Independent actual-span aggregation reproduces all6 comparisons,including both identical input copies. Median differences range+150..5,470ns;they include tracing and actual emulated port I/O/wakeup contexts,not an intrinsic per-instruction compiler price. Register offsets,I/O values,interrupt context and UART instance are not stratified. [Complete comparisons](ev24-per-call.csv). Of917,453 observer entries,917,451 spans pair;2 context-switch crossings are excluded. The bounded per-CPU reservoirs retain27,423 samples and omit the remaining durations. No unpaired,migrated,lost or residual entries;recursion misses0. [All omissions/exclusions](ev24-exclusions.csv). Do not equate reservoir samples with all call durations or infer a latency bound.
+
+Eight actual4CPU/2GiB KVM guests run320 complete fixed jobs,8,192 packets and1,114,112 byte/order checks.12 removable counter attachments succeed. [Every arm](ev24-arms.csv). Two ordinary native/compiled pairs reverse order;separate observers supply coverage and spans. Recomputed ordinary serial-session ratios1.013–1.055x,BusyBox1.013–1.039x. [All ordinary ratios](ev24-ordinary-ratios.csv). Shared-host/emulated-UART effects remain;case means are not packet percentiles,byte equality is not per-entry argument/result or complete driver-state equivalence. Concurrent switch/recovery traffic stays in the primary source rather than the fixed-job totals.
+
+Primary40438f5be:[coverage](../../../../experiments/eval/coverage/serial-analysis.md),[cost](../../../../experiments/eval/overhead/serial-analysis.md). Raw `results/ev-eval-20261016-24/` retains all guest outputs and executed input archives after its build retirement. The image6d83e7d9698d74e344faa149337e50960726bc8917da48ee1bb6177110ce7481 matches EV23,but the selected entries/workload differ. Linux7.1.8 build6,LLVM18.1.3/BPFv4 source bodies,BPFv3 evaluation tools,GCC13.3.0 C workload;historical2048-versus-upstream256 subprogram and million-instruction limits remain. No body recompiles or verifier/runtime rule changes.
+
+WK independently checks the actual four-name subset,all fixed-window counters,raw reservoir samples/exclusions,eight KVM commands/jobs and ordinary timings. It adds0 compiler/KVM/link calls and copies no canonical IR/BTF/image. Compressed inputs,executed reader and checks remain under `results/wk-sched-compiler-refresh-20261016T201949Z/sched/ev24-readback/`. The separate [EV281 result](ev23-readback.md) remains281 linked/92 observed,60 scheduler/59 BusyBox;its two filesystem prices are not replaced by this UART selection.

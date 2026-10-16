@@ -1,0 +1,17 @@
+metric,value
+selected_installed,4
+observed_selected,3
+canonical_BusyBox_members_selected,4
+scheduler_entries_selected,0
+KVM_guests,8
+complete_fixed_jobs,320
+fixed_packets,8192
+fixed_checked_bytes,1114112
+entry_byte_checks,32
+counter_attachments,12
+observed_entries,917453
+paired_spans,917451
+retained_reservoir_samples,27423
+context_switch_exclusions,2
+new_distinct_linked_names,0
+new_WK_KVM_calls,0
