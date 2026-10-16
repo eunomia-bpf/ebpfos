@@ -88,3 +88,13 @@ controller and manager are promoted to
 remains `results/rt-export-symbol-20261016-01/execution-image/`. Both binaries,
 exact frozen runner/builder sources, compiler commands and readback recipe are
 retained in inputs.zip. The surrounding build scratch retires after publication.
+
+After feature37c433c3d and its extracts were pushed, retired finished
+single-journal scratch (1,691 files/247,305,337 logical bytes) and the preceding
+ready273 verifier/guest-transport bulk (1,098 files/6,701,573 logical bytes).
+The [retirement inventory](single-journal-data/retirement.csv) totals2,789
+files/254,006,910 logical bytes; no net filesystem reclamation is inferred.
+The complete per-file plan preceded deletion. All273 selected triples,
+promoted full-ready controller/manager, actual execution image, frozen source,
+code comparisons and this latest complete KVM output remain. No active input
+is removed; two RT build roots remain. No result changes.

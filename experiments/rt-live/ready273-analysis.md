@@ -132,3 +132,12 @@ per-file plan preceded deletion. All273 selected object/IR/authority triples,
 operational image/controller/manager, code/control/source evidence and this
 latest complete KVM output remain; two RT build roots remain. No active input
 was removed and no execution/count/performance claim changes.
+
+After the successor [single-journal step](single-journal-analysis.md) and its
+extracts were pushed, retired this run's superseded verifier/guest-transport
+bulk:1,098 files/6,701,573 logical bytes, with a complete plan written first.
+[Successor inventory](single-journal-data/retirement.csv). Exact selected
+triples, actual JIT/code, source/controls and compact KVM receipts remain;
+latest complete raw KVM output is now
+`results/rt-single-journal-20261016-01/kvm/`. Retired deep guest transport
+replay is unavailable; no binding, workload or performance result changes.
