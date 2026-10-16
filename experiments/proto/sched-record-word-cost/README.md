@@ -70,3 +70,8 @@ python3 experiments/proto/sched-record-word-cost/run.py --out results/<fresh> --
 python3 experiments/proto/sched-record-word-cost/run.py --out results/<fresh> --stage kvm
 python3 experiments/proto/sched-record-word-cost/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `34a8b745c`, the completed raw tree was retired
+(1,170 files; 88,043,520 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

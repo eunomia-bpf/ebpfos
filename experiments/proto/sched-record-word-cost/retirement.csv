@@ -1,0 +1,2 @@
+path,regular_files,logical_bytes,unique_allocated_bytes,symlinks_not_followed,active_readers,permission_skipped_processes,external_hardlinks,own_build_trees,analysis_and_csv_pushed_commit
+results/proto-sched-record-word-cost-20261016-01,1170,85371180,88043520,1,0,0,0,0,34a8b745cf972009b38e3716847fb87a5b88b9cd

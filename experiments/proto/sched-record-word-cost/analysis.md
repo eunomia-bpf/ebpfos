@@ -110,3 +110,8 @@ of independent contracts. No missing-BTF load is counted as a successful
 experiment. The report's initial expected refusal wording also differed from
 the actual kernel message; it was corrected to retain that exact diagnostic.
 [Failed-attempt extract](attempts.csv), [existing debug lesson](../../../docs/lessons/debug-type-recovery.md).
+
+
+After analysis and CSV push `34a8b745c`, the completed raw tree was retired
+(1,170 files; 88,043,520 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
