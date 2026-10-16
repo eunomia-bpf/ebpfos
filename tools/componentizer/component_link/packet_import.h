@@ -5,7 +5,10 @@
 // into a pointer. Ordinary typed provider contracts and verification remain.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/LegacyPassManager.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/Pass.h"
+#include "llvm/Transforms/Scalar.h"
 #include "transport_abi.h"
 #include "packet_layout.h"
 namespace component_link::compiled_import {
@@ -203,8 +206,10 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
    scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName()));
  entry->setMetadata("ebpfos.source.value-abi",provider.getMetadata("ebpfos.source.value-abi"));
  entry->setMetadata("ebpfos.source.transport-abi",provider.getMetadata("ebpfos.source.transport-abi"));
+ SmallPtrSet<Function *,8> callers;
  for(auto &proof:proofs){
   auto *call=proof.call;IRBuilder<> builder(call);SmallVector<Value *,5> args(provider.arg_size(),nullptr);
+  callers.insert(call->getFunction());
   SmallVector<AttributeSet,5> attrs(provider.arg_size());
   for(unsigned i=0;i<plan.registers.size();++i){
    args[plan.registers[i]]=call->getArgOperand(i);attrs[plan.registers[i]]=call->getAttributes().getParamAttrs(i);
@@ -225,6 +230,16 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
   call->replaceAllUsesWith(next);call->eraseFromParent();
  }
  old.replaceAllUsesWith(entry);old.eraseFromParent();
+ // Forwarding removed the sole reader of each proved private packet. Run
+ // ordinary LLVM scalar replacement and dead-code cleanup on the affected
+ // callers now, before final field analysis and ELF emission. Otherwise the
+ // obsolete alloca/stores survive into BPF and its native stack frame.
+ legacy::FunctionPassManager cleanup(entry->getParent());
+ cleanup.add(createSROAPass(/*PreserveCFG=*/true));
+ cleanup.add(createDeadCodeEliminationPass());
+ cleanup.doInitialization();
+ for(auto *caller:callers)cleanup.run(*caller);
+ cleanup.doFinalization();
  outs()<<"restored_packet_import "<<entry->getName()<<" calls="<<proofs.size()<<'\n';return entry;
 }
 // Reconcile two independently selected physical layouts of the same source

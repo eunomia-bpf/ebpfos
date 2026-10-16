@@ -1,0 +1,4 @@
+stage,returncode,failure,repair,kvm
+compiler snapshot,1,missing sibling debug_linkage.h before any compiler control,freeze complete same-pin componentizer/ownership subtree,False
+compiler environment,-6,publication arguments require EBPFOS_TYPE_BTF,replay original explicit image environment; baseline text then exact,False
+legacy unit-suite CLI,2,required --previous-linker absent; zero cases executed,retain stopped invocation separately; actual-source ordinary unit join passes,False

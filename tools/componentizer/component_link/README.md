@@ -174,7 +174,10 @@ provider lowering and before ELF emission. It checks the original source
 prototype retained in `ebpfos.source.value-abi` (or the ordinary source debug
 type), argument record completeness, register ABI and target data layout.
 Matching imports receive the provider's physical BPF debug prototype with the
-actual ELF symbol. Instructions and source values stay unchanged. Duplicate
+actual ELF symbol. Checked private-packet forwarding restores the original SSA
+arguments; ordinary LLVM SROA and dead-code cleanup then remove obsolete private
+packet storage from the affected callers, before final field analysis and ELF
+emission. Source values and caller/provider contract checks stay intact. Duplicate
 providers and source differences refuse; `.ksyms` declarations retain the
 kernel prototype. This does not supply verification or code ownership.
 `build-elf.sh` also builds this tool. The

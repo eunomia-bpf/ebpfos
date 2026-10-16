@@ -1,0 +1,40 @@
+function,form,category,instructions
+entity_eligible,execution-native,entry frame and return,2
+entity_eligible,execution-native,internal direct call,1
+entity_eligible,execution-native,source memory,1
+entity_eligible,jit,entry frame and return,8
+entity_eligible,jit,internal direct call,1
+entity_eligible,jit,nullable source-object check,3
+entity_eligible,jit,source memory,1
+entity_eligible,jit,untrusted read checks,9
+entity_eligible,jit-before,entry frame and return,8
+entity_eligible,jit-before,internal direct call,1
+entity_eligible,jit-before,nullable source-object check,3
+entity_eligible,jit-before,removed private packet,2
+entity_eligible,jit-before,source memory,1
+entity_eligible,jit-before,untrusted read checks,9
+entity_eligible,native,entry frame and return,2
+entity_eligible,native,internal direct call,1
+entity_eligible,native,source memory,1
+vruntime_eligible,execution-native,entry frame and return,2
+vruntime_eligible,execution-native,scalar source control and copies,14
+vruntime_eligible,execution-native,source memory,9
+vruntime_eligible,execution-native,wide arithmetic and comparison,7
+vruntime_eligible,jit,entry frame and return,17
+vruntime_eligible,jit,nullable source-object check,3
+vruntime_eligible,jit,scalar source control and copies,20
+vruntime_eligible,jit,source memory,9
+vruntime_eligible,jit,spill reload,4
+vruntime_eligible,jit,untrusted read checks,80
+vruntime_eligible,jit,wide arithmetic and comparison,56
+vruntime_eligible,jit-before,entry frame and return,17
+vruntime_eligible,jit-before,nullable source-object check,3
+vruntime_eligible,jit-before,scalar source control and copies,20
+vruntime_eligible,jit-before,source memory,9
+vruntime_eligible,jit-before,spill reload,4
+vruntime_eligible,jit-before,untrusted read checks,80
+vruntime_eligible,jit-before,wide arithmetic and comparison,56
+vruntime_eligible,native,entry frame and return,2
+vruntime_eligible,native,scalar source control and copies,14
+vruntime_eligible,native,source memory,9
+vruntime_eligible,native,wide arithmetic and comparison,7

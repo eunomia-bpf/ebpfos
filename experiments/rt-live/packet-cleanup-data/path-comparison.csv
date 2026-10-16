@@ -1,0 +1,14 @@
+function,category,native_instructions,compiled_before,compiled_after,after_minus_native
+entity_eligible,entry frame and return,2,8,8,6
+entity_eligible,internal direct call,1,1,1,0
+entity_eligible,nullable source-object check,0,3,3,3
+entity_eligible,removed private packet,0,2,0,0
+entity_eligible,source memory,1,1,1,0
+entity_eligible,untrusted read checks,0,9,9,9
+vruntime_eligible,entry frame and return,2,17,17,15
+vruntime_eligible,nullable source-object check,0,3,3,3
+vruntime_eligible,scalar source control and copies,14,20,20,6
+vruntime_eligible,source memory,9,9,9,0
+vruntime_eligible,spill reload,0,4,4,4
+vruntime_eligible,untrusted read checks,0,80,80,80
+vruntime_eligible,wide arithmetic and comparison,7,56,56,49

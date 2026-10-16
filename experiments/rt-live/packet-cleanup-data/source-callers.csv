@@ -1,0 +1,3 @@
+source_caller,form,relation,observed_stack
+yield_task_fair,native,source inlines entity_eligible; not a direct root caller,False
+yield_task_fair,execution-native,source inlines entity_eligible; not a direct root caller,False

@@ -1,5 +1,16 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The October16 [RT packet cleanup/CSVs](../../experiments/rt-live/packet-cleanup-analysis.md)
+repeats this trap: copying only component_link and ownership omits sibling
+`debug_linkage.h`, stopping clang before any control. The first pipeline replay
+also lacks its original `EBPFOS_TYPE_BTF` environment and aborts in publication
+analysis. Freeze the complete same-pin componentizer/ownership tree and restore
+the producer's explicit image environment. The repaired baseline reproduces
+the installed744-byte BPF text and source authority exactly before comparing
+the optimized graph. Both host setup failures remain raw and separately
+[extracted](../../experiments/rt-live/packet-cleanup-data/preparation-failures.csv);
+neither is a verifier failure or KVM result.
+
 The [scheduler object-order PoC/CSV](../../experiments/v-verifier/SCHEDULER-OBJECT-ORDER-20261015.md)
 also catches a patch that did not reach its nested source snapshot: invoking
 Git from a directory inside the shared checkout did not produce the intended

@@ -1,0 +1,9 @@
+root,function,form,symbol_present,instructions,bytes
+entity_eligible,entity_eligible,jit-before,True,24,88
+entity_eligible,vruntime_eligible,jit-before,True,189,707
+entity_eligible,entity_eligible,jit,True,22,77
+entity_eligible,vruntime_eligible,jit,True,189,707
+entity_eligible,entity_eligible,native,True,4,18
+entity_eligible,entity_eligible,execution-native,True,4,18
+entity_eligible,vruntime_eligible,native,True,32,109
+entity_eligible,vruntime_eligible,execution-native,True,32,109
