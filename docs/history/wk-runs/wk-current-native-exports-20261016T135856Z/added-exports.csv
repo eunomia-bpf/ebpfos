@@ -1,0 +1,4 @@
+change,macro,source,old_native,native,flags
+added compiler import,NATIVE_FUNCTION,__register_sysctl_init,,__ebpfos_native_live___register_sysctl_init,KF_DESTRUCTIVE
+retargeted compiler import,NATIVE_FUNCTION,do_brk_flags,do_brk_flags,__ebpfos_native_abi_do_brk_flags,KF_DESTRUCTIVE
+retargeted compiler import,NATIVE_FUNCTION,pcpu_block_refresh_hint,pcpu_block_refresh_hint,__ebpfos_native_loads_pcpu_block_refresh_hint,KF_DESTRUCTIVE
