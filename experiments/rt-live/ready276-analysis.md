@@ -99,3 +99,12 @@ prior RT-owned paths. Controller/manager are promoted to
 `results/rt-export-symbol-20261016-01/execution-image/`. Frozen tools, input
 triples, sources and recipes remain in inputs.zip. Finished scratch retires
 only after this analysis and extracts are pushed.
+
+After feature9293141f4 and its extracts were pushed, retired finished
+ready276 scratch (1,729 files/251,846,181 logical bytes) and preceding
+ready274 verifier/guest-transport bulk (1,100 files/6,617,849 logical bytes).
+The [inventory](ready276-data/retirement.csv) totals2,829 files/258,464,030
+logical bytes, not measured filesystem reclamation. The complete per-file
+plan preceded deletion. All276 selected triples, promoted controller/manager,
+actual image, frozen source/code/control evidence and latest full276 KVM
+output remain; two RT build roots. No execution or cost result changes.

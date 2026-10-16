@@ -130,3 +130,9 @@ per-file plan preceded deletion. All274 selected triples, promoted ready274
 controller/manager, actual execution image, frozen source/code/control evidence
 and this latest complete KVM output remain. No active input was removed; two
 RT build roots remain. No execution, count or performance result changes.
+
+After [RT276](ready276-analysis.md) feature9293141f4 and extracts were pushed,
+retired this run's superseded verifier/guest-transport bulk only:1,100 files/
+6,617,849 logical bytes. [Successor inventory](ready276-data/retirement.csv).
+Selected triples, code/JIT dumps, source/controls and compact readbacks remain;
+the successor retains the latest complete276-entry KVM output.
