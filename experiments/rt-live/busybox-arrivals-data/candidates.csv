@@ -1,0 +1,10 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,offered_update,offered_update_accepted,stage,load_first,load_second,offered_cold_link,reason
+flush_tlb_one_user,arch/x86/mm/tlb.c,True,False,False,False,False,False,,,-2,-2,,kfunc btf_id 38913 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+__mmdrop,kernel/fork.c,False,False,False,False,False,False,,emit,,,,emit: 1
+get_next_ino,fs/inode.c,True,True,True,False,False,False,,,0,0,0,
+generic_permission,fs/namei.c,False,False,False,False,False,False,,emit,,,,emit: 1
+may_create_dentry,fs/namei.c,False,False,False,False,False,False,,emit,,,,emit: 1
+has_pid_permissions,fs/proc/base.c,True,True,True,False,False,False,,,0,0,0,
+set_task_cpu,kernel/sched/core.c,False,False,False,False,False,False,,image-link,,,,image-link: 7
+setattr_should_drop_sgid,fs/attr.c,False,False,False,False,False,False,,emit,,,,emit: 1
+try_release_thread_stack_to_cache,kernel/fork.c,True,False,False,False,False,False,,,-2,-2,,kfunc btf_id 38967 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

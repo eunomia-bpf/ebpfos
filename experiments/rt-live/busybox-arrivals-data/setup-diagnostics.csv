@@ -1,0 +1,2 @@
+stage,cause,resolution,object_changes,guests
+host source-label reader,split /kernel/ removed a real source path segment and did not recognize kernel-src,read DIFile filename relative to kernel-src; retain existing module prefix groups,0,0

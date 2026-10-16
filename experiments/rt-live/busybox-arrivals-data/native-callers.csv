@@ -1,0 +1,14 @@
+function,caller,address,bytes,instruction
+has_pid_permissions,proc_pid_readdir,0xffffffff812c1d9e,e8cd010000,call   ffffffff812c1f70 <has_pid_permissions>
+get_next_ino,proc_pid_make_inode,0xffffffff812c27e2,e869000000,call   ffffffff812c2850 <get_next_ino>
+has_pid_permissions,pid_getattr,0xffffffff812d762f,e83ca9feff,call   ffffffff812c1f70 <has_pid_permissions>
+has_pid_permissions,proc_pid_permission,0xffffffff812d98af,e8bc86feff,call   ffffffff812c1f70 <has_pid_permissions>
+has_pid_permissions,proc_pid_lookup,0xffffffff812d9b82,e8e983feff,call   ffffffff812c1f70 <has_pid_permissions>
+get_next_ino,bpf_get_inode,0xffffffff8140de42,e8094aebff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,alloc_anon_inode,0xffffffff81475ab7,e894cde4ff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,ramfs_get_inode,0xffffffff8148687a,e8d1bfe3ff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,tracefs_get_inode,0xffffffff81487337,e814b5e3ff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,eventfs_dir_ino,0xffffffff81560ab1,e89a1dd6ff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,eventfs_dir_ino,0xffffffff81560ac0,e88b1dd6ff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,proc_sys_make_inode,0xffffffff81562877,e8d4ffd5ff,call   ffffffff812c2850 <get_next_ino>
+get_next_ino,create_pipe_files,0xffffffff81571c06,e8450cd5ff,call   ffffffff812c2850 <get_next_ino>

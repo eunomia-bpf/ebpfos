@@ -1,0 +1,5 @@
+arm,function,module,first_rc,second_rc,reason,owner
+compiled,flush_tlb_one_user,arch/x86,-2,-2,existing KOperation not registered in non-sleepable native replacement context,P: existing instruction context registration; no new KOperation
+compiled,try_release_thread_stack_to_cache,kernel,-2,-2,existing KOperation not registered in non-sleepable native replacement context,P: existing instruction context registration; no new KOperation
+failure,flush_tlb_one_user,arch/x86,-2,-2,existing KOperation not registered in non-sleepable native replacement context,P: existing instruction context registration; no new KOperation
+failure,try_release_thread_stack_to_cache,kernel,-2,-2,existing KOperation not registered in non-sleepable native replacement context,P: existing instruction context registration; no new KOperation

@@ -1,0 +1,3 @@
+btf_id,name
+38913,bpf_ebpfos_kop_invlpg
+38967,bpf_ebpfos_kop_percpu_area_cmpxchg64

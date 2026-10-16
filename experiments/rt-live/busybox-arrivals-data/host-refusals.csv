@@ -1,0 +1,6 @@
+function,module,stage,reason,owner
+__mmdrop,kernel,emit,"{""requested"":1,""linked"":0,""refused"":[{""function"":""__mmdrop"",""status"":""missing_compiled_dependency"",""dependencies"":[{""callee"":""__mmdrop"",""function"":""__mmdrop"",""reason"":""undefined_executable_operand"",""status"":""poison_control""},{""callee"":""__mmdrop"",""function"":""__mmdrop"",""reason"":""undefined_executable_operand"",""status"":""poison_control""},{""callee"":""mm_free_global_asid"",""function"":""__mmdrop"",""reason"":""missing_compiled_body""}]}]}",U/P/SC: executable poison and missing mm_free_global_asid provider
+generic_permission,fs,emit,logical_argument_layout,U/V: original logical argument layout/native entry ABI
+may_create_dentry,fs,emit,logical_argument_layout,U/V: original logical argument layout/native entry ABI
+set_task_cpu,kernel/sched,image-link,image-link: unmatched source storage type5003,U/V: exact source storage type/image rebase
+setattr_should_drop_sgid,fs,emit,logical_argument_layout,U/V: original logical argument layout/native entry ABI
