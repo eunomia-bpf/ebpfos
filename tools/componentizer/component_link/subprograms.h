@@ -6,6 +6,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "parameter_debug.h"
+#include "typed_memory_writers.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "../indirect_calls/ready.h"
@@ -18,7 +19,8 @@ namespace component_link {
 inline bool finalizeSubprograms(llvm::Module &module) {
   using namespace llvm;
   ebpfos::requireResolvedCalls(module);
-  bool changed = ebpfos::finalizeNativeImportNames(module);
+  bool changed = inlineTypedMemoryWriters(module) != 0;
+  changed |= ebpfos::finalizeNativeImportNames(module);
   for (Function &function : module) {
     if (function.isDeclaration()) continue;
     // A BTF-global entry is checked with unconstrained scalar registers.

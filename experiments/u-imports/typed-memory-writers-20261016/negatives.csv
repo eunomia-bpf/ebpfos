@@ -1,0 +1,3 @@
+case,rc,own_admitted,message
+missing-inode-field,-13,False,pointer store: field authority missing for func#2 type=50963 off=328 size=1
+missing-cpu-field,-13,False,pointer store: field authority missing for func#2 type=27530 off=81964 size=4

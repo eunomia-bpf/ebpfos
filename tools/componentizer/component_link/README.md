@@ -88,6 +88,20 @@ check the actual borrowed-pointer spill. This grants no pointer lifetime or owne
 Surviving inlined source attribution and loaded containing-function BTF must
 be reported; no separate JIT function is claimed for an inlined constructor.
 
+Finalizing compiled subprograms also inlines a bound writable-memory helper
+when its actual argument comes from typed kernel storage. A writable byte
+interface cannot discard that object's BTF field identity. Ordinary LLVM
+inlining keeps the complete helper at the call site, where each store still
+requires the caller's exact source write declaration and the verifier's type,
+bounds and lifetime checks. Existing field/range/global/bitfield declarations
+stay attached to cloned writes; no permission or pointer fact is synthesized.
+The helper's export and address uses remain. Recursive, weak/interposable,
+unknown, variadic, optnone and incompatible calls keep their existing boundary.
+Nominal typed writer interfaces and ordinary stack/byte-buffer callers stay
+on their existing calls. The rule runs both in the product component linker
+and in normal subprogram finalization, including already compiled units.
+It adds no loop state or runtime check; per-call timing requires execution.
+
 The plugin also exposes `ebpfos-inline-register-results`. It removes bound,
 direct aggregate-return calls with ordinary LLVM inlining, before
 WK extracts individual bodies or after component internalization. Callers and

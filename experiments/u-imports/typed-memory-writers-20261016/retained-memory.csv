@@ -1,0 +1,8 @@
+case,expected_accept,compiler_rc
+O1-VALID_CALL,True,0
+O1-NULL_CALL,False,-6
+O1-UNKNOWN_CALL,True,0
+O1-GUARDED_CALL,True,0
+O1-FORWARDED_CALL,True,0
+O0-VALID_CALL,True,0
+O0-NULL_CALL,False,-6

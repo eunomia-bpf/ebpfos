@@ -1,0 +1,9 @@
+role,path,resolved,bytes,sha256
+before plugin,.build/u-writer-boundary-20261016/before-subprograms.so,/workspaces/repository/.build/u-writer-boundary-20261016/before-subprograms.so,404840,14ab52aa3f74f9d43633b13b3a93fd5f76f2ad03acbac3e4fb95ec3d7c62c262
+after plugin,.build/u-writer-boundary-20261016/after-subprograms.so,/workspaces/repository/.build/u-writer-boundary-20261016/after-subprograms.so,409904,21750ae317a91481a858813ca2376b89d9a3d77ab52ed1c70cc0ad284fd4aba4
+before product linker,.build/u-writer-boundary-20261016/before-linker,/workspaces/repository/.build/u-writer-boundary-20261016/before-linker,579296,487cf4f31bcdccd8b0a3c61d78f3d2193ec52068ea1fd8a79829436fba190646
+after product linker,.build/u-writer-boundary-20261016/after-linker,/workspaces/repository/.build/u-writer-boundary-20261016/after-linker,584816,4c8d78c5d5a9d50b1e557c903c1a69b308b35a2e02624e3a51c2e186e87c8933
+reused field tool,.build/wk-whole-kernel/wk-busybox-open-scope-20261015T235314Z/field-tool,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T235314Z/field-tool,2269144,1d0873578cc2b57fc32fd93589acd967b64265453b9a169788f5b5517f6406ea
+actual guest loader,.build/u-writer-boundary-20261016/class-guest/typed-writer-whole-class-fs/loader,/workspaces/repository/.build/u-writer-boundary-20261016/class-guest/typed-writer-whole-class-fs/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+kernel ELF,.build/u-writer-boundary-20261016/image/vmlinux,/workspaces/repository/.build/p-native-binding-bulk-20261014/coherent/image-coherent/vmlinux,70882280,be93e0afc0e44188cd283281eb69d2e46d657869e074c0f1a653e47eb5c3ba6e
+boot image,.build/u-writer-boundary-20261016/image/arch/x86/boot/bzImage,/workspaces/repository/.build/p-native-binding-bulk-20261014/coherent/image-coherent/arch/x86/boot/bzImage,3306496,fd393fbf0154c01d2fba5e8945fc1ae13d10e62cbd9a71c13856d7a1a93af8b3
