@@ -29,3 +29,5 @@ control first lacked `EBPFOS_NATIVE_SET`; the corrected run checks all 103
 existing producers. WK retired its completed build during replay; compiler
 rebuilds use the same frozen source and borrowed kernel headers. No canonical
 IR, BTF or image was copied. No new timing study or whole-image batch ran.
+
+After `19a63dea9` was pushed, retired this step's raw output, temporary compiler tree and scratch directory: 1538 files / 126803968 allocated bytes; zero active readers. [Removal record](retirement.csv).

@@ -1,0 +1,4 @@
+path,files,allocated_bytes,active_readers,analysis_commit
+/workspaces/repository/results/p-native-call-witness-20261016,112,1990656,0,19a63dea9
+/workspaces/repository/.build/p-native-binding-bulk-20261014/call-witness,1321,28798976,0,19a63dea9
+/tmp/p-native-call-witness-20261016,105,96014336,0,19a63dea9
