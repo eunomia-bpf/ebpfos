@@ -1,0 +1,4 @@
+step,tool,rc,seconds,newly_linked_in_place
+build-headers-before,types.so,1,15.233,0
+build-fixed-before,types.so,0,65.036,0
+existing-array-storage-controls,test-storage-arrays,0,,0

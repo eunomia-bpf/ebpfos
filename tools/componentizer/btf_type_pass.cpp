@@ -26,6 +26,7 @@
 #include "idioms/container_argument_contracts.h"
 #include "idioms/typed_scalar_store_widths.h"
 #include "idioms/percpu_store_footprint.h"
+#include "idioms/percpu_symbol_types.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/object_writes.h"
 #include "idioms/writable_scalar_arguments.h"
@@ -156,7 +157,10 @@ static const btf_type *prototype(ImageTypes &types, Function &function) {
   auto *result=types.image.type(types.image.type(ids[0])->type);
   return result && btf_is_func_proto(result) ? result : nullptr;
 }
-#include "btf_storage_types.h"
+using x86_effects::matches;
+using x86_effects::matchesStorage;
+using x86_effects::constantAddress;
+using x86_effects::sourceStorageRoots;
 struct NativeGlobalDeclarations : PassInfoMixin<NativeGlobalDeclarations> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
