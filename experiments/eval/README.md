@@ -33,6 +33,12 @@ wording; failed default setup and both executed client versions remain.
 SQLite's [VFS documentation](https://www.sqlite.org/vfs.html) describes the
 built-in no-lock choice. The [five RQs](../../docs/paper/STATUS.md) stay short.
 
+After result commit `b6f411212` reached origin/main, cleanup archived and
+byte-checked 5,101 retained files and removed only `.build/ev-eval-20261016-20`
+(5,115 regular files, 765,821,671 logical bytes). Both the failed default setup
+and successful constrained guest inputs remain under the raw run. The reader
+reproduces every CSV after removal. [Cleanup extract](sqlite-cleanup.csv).
+
 ## Earlier: work after rejected publication
 
 <!-- sqlite-end -->
