@@ -1,0 +1,9 @@
+case,rejected,rc,partial_output,passed
+moved,0,0,0,1
+readonly,0,0,0,1
+bss,0,0,0,1
+absent,0,0,0,1
+size,1,7,0,1
+section,1,7,0,1
+ambiguous,1,7,0,1
+stripped,1,7,0,1

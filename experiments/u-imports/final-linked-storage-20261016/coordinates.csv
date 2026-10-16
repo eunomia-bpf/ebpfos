@@ -1,0 +1,11 @@
+arm,variable,section,btf_offset,elf_offset,btf_bytes,elf_bytes,matches
+before,stop_sched_class,.rodata,913472,1998400,232,232,0
+before,dl_sched_class,.rodata,913704,1998632,232,232,0
+before,rt_sched_class,.rodata,913936,1998864,232,232,0
+before,fair_sched_class,.rodata,914168,1999096,232,232,0
+before,idle_sched_class,.rodata,914400,1999328,232,232,0
+after,stop_sched_class,.rodata,1998400,1998400,232,232,1
+after,dl_sched_class,.rodata,1998632,1998632,232,232,1
+after,rt_sched_class,.rodata,1998864,1998864,232,232,1
+after,fair_sched_class,.rodata,1999096,1999096,232,232,1
+after,idle_sched_class,.rodata,1999328,1999328,232,232,1
