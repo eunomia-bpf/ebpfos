@@ -69,3 +69,10 @@ remain open.
 `concurrent_report.py --run results/pp-concurrent-20261016-01 --out <directory>`.
 `concurrent_run.py` reconstructs the guest with the retained image/runtime
 and builds only the C caller worker with GCC 13.3 and pthreads.
+
+After evidence commit `aacb0c625` reached origin/main, the owned build tree
+was removed with no live cwd/file/mapping references. The
+[retirement extract](concurrent-data/build-retirement.csv) records 47,345,664
+allocated bytes removed. Exact compressed execution inputs and the reused
+image remain; no `.build/pp-*` tree remains. Raw retirement record:
+`results/pp-concurrent-20261016-01/build-retirement.json.gz`.
