@@ -1,0 +1,14 @@
+function,symbol,cause,introduced_after_binding
+__schedule,stop_sched_class,no binding row,True
+__schedule,dl_sched_class,no binding row,True
+__schedule,rt_sched_class,no binding row,True
+sched_show_task,task_index_to_char.state_char.7835,missing or ambiguous image VAR,False
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,sched_core_sysctls,missing or ambiguous image VAR,False
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,sched_fair_sysctls,missing or ambiguous image VAR,False
+do_idle,initialized,uncomposed variable contract,False
+__x64_sys_sched_getparam,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,False
+__x64_sys_sched_getattr,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,False
+__x64_sys_sched_getaffinity,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,False
+sched_clock_init_late,__sched_clock_stable_early,uncomposed variable contract,False
+clear_sched_clock_stable,__sched_clock_stable_early,uncomposed variable contract,False
+sysrq_sched_debug_show,task_index_to_char.state_char.7835,missing or ambiguous image VAR,False

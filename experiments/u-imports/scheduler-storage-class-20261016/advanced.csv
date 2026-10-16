@@ -1,0 +1,23 @@
+function,symbol,before,after
+trace_raw_output_sched_switch,trace_raw_output_sched_switch.__flags,missing or ambiguous image VAR,typed kernel symbol
+__schedule,init_mm,missing or ambiguous image VAR,typed kernel symbol
+__schedule,__sched_class_highest,no binding row,no binding row
+__schedule,__sched_class_lowest,no binding row,no binding row
+__schedule,init_top_pgt,missing or ambiguous image VAR,missing or ambiguous image VAR
+sched_tick,cpu_resched_latency.warned_once,missing or ambiguous image VAR,typed kernel symbol
+preempt_model_str,preempt_model_str.buf,missing or ambiguous image VAR,typed kernel symbol
+set_rq_online,__sched_class_highest,no binding row,no binding row
+set_rq_online,__sched_class_lowest,no binding row,no binding row
+set_rq_offline,__sched_class_highest,no binding row,no binding row
+set_rq_offline,__sched_class_lowest,no binding row,no binding row
+sched_cpu_wait_empty,init_mm,missing or ambiguous image VAR,typed kernel symbol
+sched_cpu_wait_empty,init_top_pgt,missing or ambiguous image VAR,missing or ambiguous image VAR
+sched_init_smp,sched_init_smp.___once_key,missing or ambiguous image VAR,typed kernel symbol
+sched_init_smp,sched_init_smp.___done,missing or ambiguous image VAR,typed kernel symbol
+sched_init,init_mm,missing or ambiguous image VAR,typed kernel symbol
+sched_init,init_top_pgt,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_idle,off.24409,missing or ambiguous image VAR,no binding row
+sched_rr_handler,sched_rr_handler.mutex,missing or ambiguous image VAR,typed kernel symbol
+enqueue_task_dl,enqueue_task_dl.__already_done,missing or ambiguous image VAR,typed kernel symbol
+replenish_dl_entity,replenish_dl_entity.__already_done,missing or ambiguous image VAR,typed kernel symbol
+resched_latency_warn,resched_latency_warn.latency_check_ratelimit,missing or ambiguous image VAR,typed kernel symbol

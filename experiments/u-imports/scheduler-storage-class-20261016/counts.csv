@@ -1,0 +1,13 @@
+metric,value
+roots,23
+advanced roots,14
+advanced instances,22
+before allocation errors,32
+after allocation errors,13
+before storage-complete,0
+after storage-complete,12
+lost typed bindings,0
+body comparisons differing,4
+allocated sections unchanged,41
+KVM loads,0
+new admissions observed,0
