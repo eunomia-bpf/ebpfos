@@ -1,0 +1,165 @@
+suite,case,accepted,provider_body_equal,diagnostic
+new,1-signext-register-before,False,,component unit ABI mismatch: provider
+new,1-signext-register,True,True,restored_packet_import provider calls=1
+new,1-signext-tail-before,False,,component unit ABI mismatch: provider
+new,1-signext-tail,True,True,restored_packet_import provider calls=1
+new,1-zeroext-register-before,False,,component unit ABI mismatch: provider
+new,1-zeroext-register,True,True,restored_packet_import provider calls=1
+new,1-zeroext-tail-before,False,,component unit ABI mismatch: provider
+new,1-zeroext-tail,True,True,restored_packet_import provider calls=1
+new,8-signext-register-before,False,,component unit ABI mismatch: provider
+new,8-signext-register,True,True,restored_packet_import provider calls=1
+new,8-signext-tail-before,False,,component unit ABI mismatch: provider
+new,8-signext-tail,True,True,restored_packet_import provider calls=1
+new,8-zeroext-register-before,False,,component unit ABI mismatch: provider
+new,8-zeroext-register,True,True,restored_packet_import provider calls=1
+new,8-zeroext-tail-before,False,,component unit ABI mismatch: provider
+new,8-zeroext-tail,True,True,restored_packet_import provider calls=1
+new,16-signext-register-before,False,,component unit ABI mismatch: provider
+new,16-signext-register,True,True,restored_packet_import provider calls=1
+new,16-signext-tail-before,False,,component unit ABI mismatch: provider
+new,16-signext-tail,True,True,restored_packet_import provider calls=1
+new,16-zeroext-register-before,False,,component unit ABI mismatch: provider
+new,16-zeroext-register,True,True,restored_packet_import provider calls=1
+new,16-zeroext-tail-before,False,,component unit ABI mismatch: provider
+new,16-zeroext-tail,True,True,restored_packet_import provider calls=1
+new,32-signext-register-before,False,,component unit ABI mismatch: provider
+new,32-signext-register,True,True,restored_packet_import provider calls=1
+new,32-signext-tail-before,False,,component unit ABI mismatch: provider
+new,32-signext-tail,True,True,restored_packet_import provider calls=1
+new,32-zeroext-register-before,False,,component unit ABI mismatch: provider
+new,32-zeroext-register,True,True,restored_packet_import provider calls=1
+new,32-zeroext-tail-before,False,,component unit ABI mismatch: provider
+new,32-zeroext-tail,True,True,restored_packet_import provider calls=1
+new,63-signext-register-before,False,,component unit ABI mismatch: provider
+new,63-signext-register,True,True,restored_packet_import provider calls=1
+new,63-signext-tail-before,False,,component unit ABI mismatch: provider
+new,63-signext-tail,True,True,restored_packet_import provider calls=1
+new,63-zeroext-register-before,False,,component unit ABI mismatch: provider
+new,63-zeroext-register,True,True,restored_packet_import provider calls=1
+new,63-zeroext-tail-before,False,,component unit ABI mismatch: provider
+new,63-zeroext-tail,True,True,restored_packet_import provider calls=1
+new,refuse-register-native-target,False,,component unit ABI mismatch: provider
+new,refuse-register-provider-opposite,False,,component unit ABI mismatch: provider
+new,refuse-register-provider-new-promise,False,,component unit ABI mismatch: provider
+new,refuse-register-result-contract,False,,component unit ABI mismatch: provider
+new,refuse-register-source-layout,False,,component unit ABI mismatch: provider
+new,refuse-register-source-width,False,,component unit ABI mismatch: provider
+new,refuse-register-capture,False,,component unit ABI mismatch: provider
+new,refuse-register-duplicate-store,False,,component unit ABI mismatch: provider
+new,refuse-register-volatile,False,,component unit ABI mismatch: provider
+new,refuse-register-address-escape,False,,component unit ABI mismatch: provider
+new,refuse-register-native-import,False,,component unit ABI mismatch: provider
+new,refuse-register-ordinary-mode,False,,component unit ABI mismatch: provider
+new,refuse-register-full-width,False,,component unit ABI mismatch: provider
+new,register-reverse-order,True,,restored_packet_import zz_provider calls=1
+new,refuse-tail-native-target,False,,component unit ABI mismatch: provider
+new,refuse-tail-provider-opposite,False,,component unit ABI mismatch: provider
+new,refuse-tail-provider-new-promise,False,,component unit ABI mismatch: provider
+new,refuse-tail-result-contract,False,,component unit ABI mismatch: provider
+new,refuse-tail-source-layout,False,,component unit ABI mismatch: provider
+new,refuse-tail-source-width,False,,component unit ABI mismatch: provider
+new,refuse-tail-capture,False,,component unit ABI mismatch: provider
+new,refuse-tail-duplicate-store,False,,component unit ABI mismatch: provider
+new,refuse-tail-volatile,False,,component unit ABI mismatch: provider
+new,refuse-tail-address-escape,False,,component unit ABI mismatch: provider
+new,refuse-tail-native-import,False,,component unit ABI mismatch: provider
+new,refuse-tail-ordinary-mode,False,,component unit ABI mismatch: provider
+new,refuse-tail-full-width,False,,component unit ABI mismatch: provider
+new,tail-reverse-order,True,,restored_packet_import zz_provider calls=1
+existing-current-baseline,3-32-0-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-0,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-1-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-1,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-2-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-2,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-3-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-3,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-4-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-32-4,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-0-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-0,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-1-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-1,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-2-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-2,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-3-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-3,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-4-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,3-64-4,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-0-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-0,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-1-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-1,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-2-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-2,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-3-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-3,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-4-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-32-4,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-0-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-0,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-1-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-1,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-2-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-2,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-3-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-3,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-4-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,4-64-4,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-0-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-0,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-1-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-1,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-2-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-2,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-3-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-3,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-4-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-32-4,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-0-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-0,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-1-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-1,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-2-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-2,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-3-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-3,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-4-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,5-64-4,True,,repacked_packet_import provider calls=1
+existing-current-baseline,promoted-slot-count-previous,True,,repacked_packet_import provider calls=1
+existing-current-baseline,promoted-slot-count,True,,repacked_packet_import provider calls=1
+existing-current-baseline,promoted-no-transport,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-one-sided-transport,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-wrong-slot-count,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-logical-type-conflict,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-same-width-pointee-conflict,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-arbitrary-pointer-bits,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-ordinary-previous,True,,restored_packet_import provider calls=1
+existing-current-baseline,promoted-ordinary,True,,restored_packet_import provider calls=1
+existing-current-baseline,promoted-ordinary-missing-transport,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-ordinary-arbitrary-pointer-bits,False,,component unit ABI mismatch: provider
+existing-current-baseline,promoted-ordinary-conflicting-source,False,,component unit ABI mismatch: provider
+existing-current-baseline,pure-packet-memory-effects,True,,repacked_packet_import provider calls=1
+existing-current-baseline,two-call-packet-lifetimes,True,,repacked_packet_import provider calls=2
+existing-current-baseline,indexed-allocation-contract,False,,component unit ABI mismatch: provider
+existing-current-baseline,reverse-unit-order,True,,repacked_packet_import zz_provider calls=1
+existing-current-baseline,arbitrary-pointer-bits,False,,component unit ABI mismatch: provider
+existing-current-baseline,pointer-arithmetic,False,,component unit ABI mismatch: provider
+existing-current-baseline,packet-capture,False,,component unit ABI mismatch: provider
+existing-current-baseline,volatile-store,False,,component unit ABI mismatch: provider
+existing-current-baseline,duplicate-store,False,,component unit ABI mismatch: provider
+existing-current-baseline,missing-store,False,,component unit ABI mismatch: provider
+existing-current-baseline,address-escape,False,,component unit ABI mismatch: provider
+existing-current-baseline,operand-bundle,False,,component unit ABI mismatch: provider
+existing-current-baseline,missing-source,False,,component unit ABI mismatch: provider
+existing-current-baseline,bad-slot,False,,component unit ABI mismatch: provider
+existing-current-baseline,changed-width,False,,component unit ABI mismatch: provider
+existing-current-baseline,changed-flags,False,,component unit ABI mismatch: provider
+existing-current-baseline,changed-source-layout,False,,component unit ABI mismatch: provider
+existing-current-baseline,address-word-in-scalar-register,False,,component unit ABI mismatch: provider
+existing-current-baseline,ordinary-mode,False,,component unit ABI mismatch: provider
+existing-current-baseline,pointer-word-mistaken-for-field,False,,component unit ABI mismatch: provider
+existing-current-baseline,missing-pointer-word-type,False,,component unit ABI mismatch: provider
+existing-current-baseline,old-call-descriptor-conflict,False,,component unit ABI mismatch: provider
+existing-current-baseline,unproved-promoted-slot,False,,component unit ABI mismatch: provider

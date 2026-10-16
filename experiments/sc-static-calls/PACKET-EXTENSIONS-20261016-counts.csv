@@ -1,0 +1,16 @@
+metric,value,scope
+WK group,15,completed scheduler062409 ABI first stops
+original terminal units,16,15 callers and unchanged original provider
+packet calls restored,6,one complete16-unit scoped join
+advanced,15,component join only; complete load/closure not rerun
+new original admissions,unmeasured,WK pending
+new original closures,unmeasured,WK pending
+new controls,68,host compiler and refusal controls
+existing controls,96,current-baseline comparator; two historical negative anchors are now positive
+host return/store pairs,31287,20500 new +8738 packet/layout +2049 helper
+provider LLVM difference,0,llvm-diff original __sched_setscheduler
+canonical input copies,0,read saved inventory only; reused derived WK units
+new KVM runs,0,host diagnostics only
+saved image reach,23,overlapping graph union; not measured gains
+saved CORE reach,0,overlapping graph union; not measured gains
+saved BusyBox reach,0,overlapping graph union; not measured gains

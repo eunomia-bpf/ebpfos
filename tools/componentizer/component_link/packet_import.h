@@ -28,6 +28,21 @@ static DISubroutineType *packetInputSignature(const Function &old,const Function
  }
  return logical[0]->getTypeArray().size()==logical[1]->getTypeArray().size() ? logical[1]:nullptr;
 }
+// A compiled BPF global normalizes its own narrow inputs. A caller's old
+// extension promise may therefore be stronger than that real provider needs,
+// including after packet selection changed argument positions. Keep InReg,
+// opposite/new extension requirements, full-width words and native ABIs exact.
+// Complete source graphs and private SSA packet values are still proved below.
+static bool packetInputABI(const Function &old,const Function &provider,Type *type,
+                           Attribute::AttrKind kind,bool promised,bool required) {
+ if(promised==required)return true;
+ auto *integer=dyn_cast<IntegerType>(type);
+ return promised && !required && (kind==Attribute::SExt || kind==Attribute::ZExt) &&
+   integer && integer->getBitWidth()<64 && !provider.hasLocalLinkage() &&
+   old.getSection()!=".ksyms" && provider.getSection()!=".ksyms" &&
+   Triple(old.getParent()->getTargetTriple()).isBPF() &&
+   Triple(provider.getParent()->getTargetTriple()).isBPF();
+}
 static bool packetDescription(const Function &old,const Function &provider,PacketImport &plan) {
  if(!old.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
     provider.isVarArg() || provider.arg_size()>5 || !packetLayout(old,provider.arg_size(),plan))return false;
@@ -43,12 +58,14 @@ static bool packetDescription(const Function &old,const Function &provider,Packe
   unsigned index=plan.registers[i];
   if(old.getFunctionType()->getParamType(i)!=provider.getFunctionType()->getParamType(index))return false;
   for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
-   if(old.getAttributes().getParamAttr(i,kind)!=provider.getAttributes().getParamAttr(index,kind))return false;
+   if(!packetInputABI(old,provider,provider.getFunctionType()->getParamType(index),kind,
+       old.getAttributes().hasParamAttr(i,kind),provider.getAttributes().hasParamAttr(index,kind)))return false;
  }
  for(unsigned i=0;i<plan.indices.size();++i){
   unsigned index=plan.indices[i];auto attrs=provider.getAttributes().getParamAttrs(index);
   for(auto pair:{std::make_pair('s',Attribute::SExt),std::make_pair('z',Attribute::ZExt),std::make_pair('r',Attribute::InReg)})
-   if((plan.flags[i].find(pair.first)!=std::string::npos)!=attrs.hasAttribute(pair.second))return false;
+   if(!packetInputABI(old,provider,provider.getFunctionType()->getParamType(index),pair.second,
+       plan.flags[i].find(pair.first)!=std::string::npos,attrs.hasAttribute(pair.second)))return false;
   Type *type=provider.getFunctionType()->getParamType(index);
   if(type->isPointerTy()){
    if(cast<PointerType>(type)->getAddressSpace()!=0 || plan.widths[i]!=64 || !plan.flags[i].empty())return false;

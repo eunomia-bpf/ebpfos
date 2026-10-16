@@ -1,0 +1,22 @@
+kind,function,source,sha256,bytes
+terminal typed source,__sched_setscheduler,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3969.bc.gz,df5f4d7e85799336968342c5a71944a2844e8bbd3e482fac844cdf337c4ae5d2,1694144
+terminal typed source,__x64_sys_sched_setattr,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4159.bc.gz,dc7e769f2b54c51e868c1f2dc63b8f3206ca83ebf69689a47328fb97530aa30e,379348
+terminal typed source,__x64_sys_sched_setparam,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4158.bc.gz,b52a4eec8f3186eab7f1cf77f4f215fe6f90d2c2d356fd18b36b0013b2cec5fe,14828
+terminal typed source,__x64_sys_sched_setscheduler,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4155.bc.gz,d003658113b51280926ed686a2f8f9ac777177d3d6142ab5e9f2623613ee7f51,15316
+terminal typed source,_sched_setscheduler,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3978.bc.gz,bed163512b03645e0947e3dace1a3e546a07e16fde45db15cfb9e152ba08f0b2,364608
+terminal typed source,do_sched_setscheduler,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4156.bc.gz,eb29fd23834dd1fced98339f31ee210149dc8a4b5982cf3c0001846ed4ceff18,370712
+terminal typed source,sched_set_fifo,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3979.bc.gz,3b49276dc18026b071b6d26a6923caa2697bc4cbf6266b02a3555ddfe1d55241,360748
+terminal typed source,sched_set_fifo_low,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3977.bc.gz,edd1f1d4d7ed9d3e2d89d09215306b50c9a30d850c81930663f3c371e5bfd2b7,360756
+terminal typed source,sched_set_fifo_secondary,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4154.bc.gz,88847c587f5060e5cfc905fa85c72f1cd8f47f49c2a5531cedd0b6d21edd6851,360776
+terminal typed source,sched_set_normal,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3976.bc.gz,0c9ccac8fe9285883c92ad6e786619f591efa9879ee39abf3ed012a0bd811f4f,362188
+terminal typed source,sched_set_stop_task,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3810.bc.gz,f87d0cfbde16d6fde9387b732a842086cfd8ab923e8736f9d4d3fa87f3d762b0,834204
+terminal typed source,sched_setattr,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4152.bc.gz,7f76ce0e77677e9793a3b72c35e1cf2b1408c5eaadbfe1259f232d5ad45214fa,361676
+terminal typed source,sched_setattr_nocheck,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/3968.bc.gz,5885fdd0da2051515d38619edf9f8e469bd8cfc5a4f680fb894acd540b9af588,361708
+terminal typed source,sched_setscheduler,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4151.bc.gz,fe421b7d2040482a17ac87a12370ea6134d3374dda1d61b8c707b66aa94f7277,361344
+terminal typed source,sched_setscheduler_nocheck,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4153.bc.gz,bb9cdf6fe727ea2b6b91bce0de6e123ff5e3c61711c21ead46fbce482edf3e43,361368
+terminal typed source,sugov_init,results/wk-sched-compiler-refresh-20261016T062409Z/sched/module-sources.zip#units/4268.bc.gz,ba650b3a8da8db930e60812802277c1e6201ca8527a612bc01589654a8e01fab,2267732
+compiler snapshot,,8bb246850e85ad81adf754ec028640fe428df32d,,
+tested candidate source,,tools/componentizer/component_link/packet_import.h,4b3b8f5f4136c34604c2f93daa966a7ac283d6025082d3b73d476d7c3599a491,23800
+tested candidate source,,tools/componentizer/component_link/test_packet_argument_extensions.py,1eb64f99830fcb037237d04009d0ae31cdd90ac1eefac573186e521252545384,6519
+scoped compiler binary,,.build/sc-packet-extensions-20261016/linker-before,92a404b7f241fe2614f63dd9a59a8ec17194426f7c02a96c4ee9b959aea93f55,2280088
+scoped compiler binary,,.build/sc-packet-extensions-20261016/linker-after,5cd1256b4abbcb24d3cf4d4a753585a12afde0eeddb43c7b6667c157f02add20,2280136
