@@ -15,3 +15,5 @@ WK/SC/RT handoff:replay the generic exporter with optional `OUTPUT_BTF` on the c
 Compressed raw `results/p-native-strings-20261016/` retains exact sources,commands,failed attempts,ten final verifier triplets,registration and family output. [Identities](identities.csv),[raw inventory](archives.csv). LLVM/Clang18.1.3. Canonical inputs were borrowed in place;no whole-image batch,KOperation,verifier or budget change.
 
 The superseded7165-ID P build was retired after its evidence was pushed:240,791,552 allocated bytes,0 open readers/0 incoming symlinks. Keep register-direct and string-contracts build roots. [Prior receipt](build-retirement.csv).
+
+After the analysis/CSVs were pushed in77a337c9f,the verified compressed archive retained the owned scratch inputs. Retired 1732325376 allocated bytes from temporary scratch and three superseded diagnostic images;0 open readers/0 incoming build symlinks. Keep both current build roots and the matching image-sc handoff. Compressed execution evidence remains retained. [Final receipt](final-retirement.csv).
