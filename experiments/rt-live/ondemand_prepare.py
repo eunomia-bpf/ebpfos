@@ -11,7 +11,6 @@ def main():
  p.add_argument('--register-entry',type=Path);p.add_argument('--module',default='kernel/sched');p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int)
  p.add_argument('--provider-manifest',type=Path)
  p.add_argument('--null-pass',type=Path)
- p.add_argument('--null-pass',type=Path)
  p.add_argument('--compiled-imports',type=Path)
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  (w/'functions.complete').unlink(missing_ok=True)
@@ -19,7 +18,6 @@ def main():
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
  source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
  def run(d,label,args,env=env):
-  if label=='emit'and a.null_pass:args=[*args,'--null-pass',a.null_pass]
   if label=='emit'and a.null_pass:args=[*args,'--null-pass',a.null_pass]
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env)
   (d/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
