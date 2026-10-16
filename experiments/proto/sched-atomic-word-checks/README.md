@@ -97,3 +97,8 @@ Run `run.py --out results/<fresh> --stage` with `build`, `shape`, `prepare`,
 `load`; add `--arm all-checks` for the combined form after the initial build.
 Run `host-controls.py --raw`, `cost.py --out`, then `report.py --raw` for the
 atomic form and again with `--arm all-checks` for the complete table.
+
+Raw retirement (October16): the complete run, including combined-mode and
+excluded-attempt raw, was removed after all analyses and extracts were pushed.
+Source and small data remain. See the [retirement record](retirement.md);
+earlier raw-retention statements describe the result-publication state.

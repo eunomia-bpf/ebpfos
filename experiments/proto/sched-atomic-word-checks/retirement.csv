@@ -1,0 +1,2 @@
+raw,regular_files,logical_file_bytes,unique_inode_allocated_bytes,symlinks,own_build_trees,status
+results/proto-sched-atomic-word-checks-20261016-01,7810,534094744,562003968,1,0,removed after all analysis and CSV pushes; no active readers

@@ -122,3 +122,8 @@ The image retains historical2048 subprograms versus upstream256; all new
 objects stay below256. No setting, verifier/JIT rule, kernel, product source,
 canonical input or whole-image batch changes. U/V/P/WK receive this shape;
 RT gets no source execution or entry credit. No own .build tree is created.
+
+Raw retirement (October16): the complete run, including combined-mode and
+excluded-attempt raw, was removed after all analyses and extracts were pushed.
+Source and small data remain. See the [retirement record](retirement.md);
+earlier raw-retention statements describe the result-publication state.
