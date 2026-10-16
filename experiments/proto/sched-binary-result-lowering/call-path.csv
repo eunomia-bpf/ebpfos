@@ -1,0 +1,2 @@
+caller,is_selected_call,address,bytes,instruction,native_entry,compiled_entry_prefix_instructions,per_call_lock_or_lookup,adapter
+no direct or tail caller in retained native image,False,,,,18446744071584894944,2,0,0

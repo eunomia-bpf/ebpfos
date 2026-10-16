@@ -1,0 +1,7 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes
+baseline,0,372,143,3563,43944,23344
+binary,0,372,143,3562,43940,23339
+replacement-baseline,0,372,143,3563,43944,23344
+replacement-binary,0,372,143,3562,43940,23339
+switch-first,0,372,143,3562,43940,23339
+switch-second,0,372,143,3562,43940,23339

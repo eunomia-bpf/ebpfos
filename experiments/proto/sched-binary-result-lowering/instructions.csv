@@ -1,0 +1,81 @@
+form,offset,address,bytes,instruction,callee,origin
+baseline,0,18446744072098965664,f30f1efa,endbr64,,JIT entry ENDBR and patch slots
+baseline,4,18446744072098965668,0f1f440000,"nopl   0x0(%rax,%rax,1)",,JIT entry ENDBR and patch slots
+baseline,9,18446744072098965673,0f1f00,nopl   (%rax),,JIT entry ENDBR and patch slots
+baseline,12,18446744072098965676,55,push   %rbp,,frame and return
+baseline,13,18446744072098965677,4889e5,"mov    %rsp,%rbp",,frame and return
+baseline,16,18446744072098965680,f30f1efa,endbr64,,JIT entry ENDBR and patch slots
+baseline,20,18446744072098965684,53,push   %rbx,,callee-saved register save or restore
+baseline,21,18446744072098965685,4155,push   %r13,,callee-saved register save or restore
+baseline,23,18446744072098965687,4989fd,"mov    %rdi,%r13",,argument preservation or copy
+baseline,26,18446744072098965690,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",,per-CPU instruction ABI operand or dummy result
+baseline,33,18446744072098965697,be01000000,"mov    $0x1,%esi",,per-CPU instruction ABI operand or dummy result
+baseline,38,18446744072098965702,4889f3,"mov    %rsi,%rbx",,per-CPU instruction ABI operand or dummy result
+baseline,41,18446744072098965705,65ff872c400100,incl   %gs:0x1402c(%rdi),,source per-CPU INC or DEC
+baseline,48,18446744072098965712,ba00000000,"mov    $0x0,%edx",,per-CPU instruction ABI operand or dummy result
+baseline,53,18446744072098965717,b800000000,"mov    $0x0,%eax",,per-CPU instruction ABI operand or dummy result
+baseline,58,18446744072098965722,4d85ed,"test   %r13,%r13",,inserted NULL failure path
+baseline,61,18446744072098965725,7502,jne    0xffffffffa00068e1,,inserted NULL failure path
+baseline,63,18446744072098965727,0f0b,ud2,,inserted NULL failure path
+baseline,65,18446744072098965729,4983c548,"add    $0x48,%r13",,source embedded-lock address
+baseline,69,18446744072098965733,4c89ef,"mov    %r13,%rdi",,argument preservation or copy
+baseline,72,18446744072098965736,e8e3415de1,call   0xffffffff815daad0,_raw_spin_trylock,source native call
+baseline,77,18446744072098965741,4189c5,"mov    %eax,%r13d",,save native call result across preemption check
+baseline,80,18446744072098965744,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",,per-CPU instruction ABI operand or dummy result
+baseline,87,18446744072098965751,be01000000,"mov    $0x1,%esi",,per-CPU instruction ABI operand or dummy result
+baseline,92,18446744072098965756,4889f3,"mov    %rsi,%rbx",,per-CPU instruction ABI operand or dummy result
+baseline,95,18446744072098965759,65ff8f2c400100,decl   %gs:0x1402c(%rdi),,source per-CPU INC or DEC
+baseline,102,18446744072098965766,ba00000000,"mov    $0x0,%edx",,per-CPU instruction ABI operand or dummy result
+baseline,107,18446744072098965771,b800000000,"mov    $0x0,%eax",,per-CPU instruction ABI operand or dummy result
+baseline,112,18446744072098965776,0f94c0,sete   %al,,materialize and test per-CPU zero flag
+baseline,115,18446744072098965779,25ff000000,"and    $0xff,%eax",,materialize and test per-CPU zero flag
+baseline,120,18446744072098965784,85c0,"test   %eax,%eax",,materialize and test per-CPU zero flag
+baseline,122,18446744072098965786,7405,je     0xffffffffa0006921,,source conditional preemption branch
+baseline,124,18446744072098965788,e8ffa71fe1,call   0xffffffff81201120,preempt_schedule_thunk,source native call
+baseline,129,18446744072098965793,b801000000,"mov    $0x1,%eax",,binary return conversion
+baseline,134,18446744072098965798,4585ed,"test   %r13d,%r13d",,binary return conversion
+baseline,137,18446744072098965801,7502,jne    0xffffffffa000692d,,binary return conversion
+baseline,139,18446744072098965803,31c0,"xor    %eax,%eax",,binary return conversion
+baseline,141,18446744072098965805,415d,pop    %r13,,callee-saved register save or restore
+baseline,143,18446744072098965807,5b,pop    %rbx,,callee-saved register save or restore
+baseline,144,18446744072098965808,c9,leave,,frame and return
+baseline,145,18446744072098965809,c3,ret,,frame and return
+binary,0,18446744072098965644,f30f1efa,endbr64,,JIT entry ENDBR and patch slots
+binary,4,18446744072098965648,0f1f440000,"nopl   0x0(%rax,%rax,1)",,JIT entry ENDBR and patch slots
+binary,9,18446744072098965653,0f1f00,nopl   (%rax),,JIT entry ENDBR and patch slots
+binary,12,18446744072098965656,55,push   %rbp,,frame and return
+binary,13,18446744072098965657,4889e5,"mov    %rsp,%rbp",,frame and return
+binary,16,18446744072098965660,f30f1efa,endbr64,,JIT entry ENDBR and patch slots
+binary,20,18446744072098965664,53,push   %rbx,,callee-saved register save or restore
+binary,21,18446744072098965665,4155,push   %r13,,callee-saved register save or restore
+binary,23,18446744072098965667,4989fd,"mov    %rdi,%r13",,argument preservation or copy
+binary,26,18446744072098965670,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",,per-CPU instruction ABI operand or dummy result
+binary,33,18446744072098965677,be01000000,"mov    $0x1,%esi",,per-CPU instruction ABI operand or dummy result
+binary,38,18446744072098965682,4889f3,"mov    %rsi,%rbx",,per-CPU instruction ABI operand or dummy result
+binary,41,18446744072098965685,65ff872c400100,incl   %gs:0x1402c(%rdi),,source per-CPU INC or DEC
+binary,48,18446744072098965692,ba00000000,"mov    $0x0,%edx",,per-CPU instruction ABI operand or dummy result
+binary,53,18446744072098965697,b800000000,"mov    $0x0,%eax",,per-CPU instruction ABI operand or dummy result
+binary,58,18446744072098965702,4d85ed,"test   %r13,%r13",,inserted NULL failure path
+binary,61,18446744072098965705,7502,jne    0xffffffffa00068cd,,inserted NULL failure path
+binary,63,18446744072098965707,0f0b,ud2,,inserted NULL failure path
+binary,65,18446744072098965709,4983c548,"add    $0x48,%r13",,source embedded-lock address
+binary,69,18446744072098965713,4c89ef,"mov    %r13,%rdi",,argument preservation or copy
+binary,72,18446744072098965716,e8f7415de1,call   0xffffffff815daad0,_raw_spin_trylock,source native call
+binary,77,18446744072098965721,4189c5,"mov    %eax,%r13d",,save native call result across preemption check
+binary,80,18446744072098965724,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",,per-CPU instruction ABI operand or dummy result
+binary,87,18446744072098965731,be01000000,"mov    $0x1,%esi",,per-CPU instruction ABI operand or dummy result
+binary,92,18446744072098965736,4889f3,"mov    %rsi,%rbx",,per-CPU instruction ABI operand or dummy result
+binary,95,18446744072098965739,65ff8f2c400100,decl   %gs:0x1402c(%rdi),,source per-CPU INC or DEC
+binary,102,18446744072098965746,ba00000000,"mov    $0x0,%edx",,per-CPU instruction ABI operand or dummy result
+binary,107,18446744072098965751,b800000000,"mov    $0x0,%eax",,per-CPU instruction ABI operand or dummy result
+binary,112,18446744072098965756,0f94c0,sete   %al,,materialize and test per-CPU zero flag
+binary,115,18446744072098965759,25ff000000,"and    $0xff,%eax",,materialize and test per-CPU zero flag
+binary,120,18446744072098965764,85c0,"test   %eax,%eax",,materialize and test per-CPU zero flag
+binary,122,18446744072098965766,7405,je     0xffffffffa000690d,,source conditional preemption branch
+binary,124,18446744072098965768,e813a81fe1,call   0xffffffff81201120,preempt_schedule_thunk,source native call
+binary,129,18446744072098965773,4183e501,"and    $0x1,%r13d",,binary return conversion
+binary,133,18446744072098965777,4489e8,"mov    %r13d,%eax",,binary return conversion
+binary,136,18446744072098965780,415d,pop    %r13,,callee-saved register save or restore
+binary,138,18446744072098965782,5b,pop    %rbx,,callee-saved register save or restore
+binary,139,18446744072098965783,c9,leave,,frame and return
+binary,140,18446744072098965784,c3,ret,,frame and return

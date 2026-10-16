@@ -1,0 +1,7 @@
+form,offset,address,bytes,instruction,callee,origin
+baseline,129,18446744072098965793,b801000000,"mov    $0x1,%eax",,binary return conversion
+baseline,134,18446744072098965798,4585ed,"test   %r13d,%r13d",,binary return conversion
+baseline,137,18446744072098965801,7502,jne    0xffffffffa000692d,,binary return conversion
+baseline,139,18446744072098965803,31c0,"xor    %eax,%eax",,binary return conversion
+binary,129,18446744072098965773,4183e501,"and    $0x1,%r13d",,binary return conversion
+binary,133,18446744072098965777,4489e8,"mov    %r13d,%eax",,binary return conversion

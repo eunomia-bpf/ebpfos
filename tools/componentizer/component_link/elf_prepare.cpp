@@ -4,6 +4,7 @@
 #include "../idioms/constant_word_division.h"
 #include "../idioms/parallel_pointer_selects.h"
 #include "../idioms/finite_effect_loops.h"
+#include "../idioms/binary_call_results.h"
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "llvm/Transforms/Scalar/SimplifyCFG.h"
 #include "llvm/IR/Module.h"
@@ -107,6 +108,7 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
     }
    }
   }
+  changed |= ebpfos::lowerBinaryCallResults(module)!=0;
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even

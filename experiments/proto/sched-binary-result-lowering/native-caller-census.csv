@@ -1,0 +1,2 @@
+function,native_direct_or_tail_call_sites,source_calls_in_other_configurations
+raw_spin_rq_trylock,0,not evidence of a caller in this image

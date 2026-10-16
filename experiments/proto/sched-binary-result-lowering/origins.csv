@@ -1,0 +1,14 @@
+origin,baseline,binary,native,extra_before,extra_after
+JIT entry ENDBR and patch slots,4,4,2,2,2
+argument preservation or copy,2,2,0,2,2
+binary return conversion,4,2,2,2,0
+callee-saved register save or restore,4,4,0,4,4
+frame and return,4,4,4,0,0
+inserted NULL failure path,3,3,0,3,3
+materialize and test per-CPU zero flag,3,3,0,3,3
+per-CPU instruction ABI operand or dummy result,10,10,0,10,10
+save native call result across preemption check,1,1,0,1,1
+source conditional preemption branch,1,1,2,-1,-1
+source embedded-lock address,1,1,1,0,0
+source native call,2,2,2,0,0
+source per-CPU INC or DEC,2,2,2,0,0

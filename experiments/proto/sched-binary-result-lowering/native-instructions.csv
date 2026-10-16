@@ -1,0 +1,16 @@
+address,bytes,instruction,offset,origin
+18446744071584894944,f30f1efa,endbr64,0,JIT entry ENDBR and patch slots
+18446744071584894948,0f1f440000,"nopl   0x0(%rax,%rax,1)",4,JIT entry ENDBR and patch slots
+18446744071584894953,55,push   %rbp,9,frame and return
+18446744071584894954,4889e5,"mov    %rsp,%rbp",10,frame and return
+18446744071584894957,65ff0538708100,incl   %gs:0x817038(%rip)        # ffffffff81ddc02c <__preempt_count>,13,source per-CPU INC or DEC
+18446744071584894964,4883c748,"add    $0x48,%rdi",20,source embedded-lock address
+18446744071584894968,e8d35a0100,call   ffffffff815daad0 <_raw_spin_trylock>,24,source native call
+18446744071584894973,65ff0d28708100,decl   %gs:0x817028(%rip)        # ffffffff81ddc02c <__preempt_count>,29,source per-CPU INC or DEC
+18446744071584894980,7407,je     ffffffff815c500d <raw_spin_rq_trylock+0x2d>,36,source conditional preemption branch
+18446744071584894982,85c0,"test   %eax,%eax",38,binary return conversion
+18446744071584894984,0f95c0,setne  %al,40,binary return conversion
+18446744071584894987,5d,pop    %rbp,43,frame and return
+18446744071584894988,c3,ret,44,frame and return
+18446744071584894989,e80ec1c3ff,call   ffffffff81201120 <preempt_schedule_thunk>,45,source native call
+18446744071584894994,ebf2,jmp    ffffffff815c5006 <raw_spin_rq_trylock+0x26>,50,source conditional preemption branch

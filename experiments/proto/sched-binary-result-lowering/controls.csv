@@ -1,0 +1,13 @@
+case,expected,rewritten,passed
+byte,1,1,True
+word,1,1,True
+long,1,1,True
+two-consumers,2,2,True
+missing,0,0,True
+includes-two,0,0,True
+singleton,0,0,True
+nonzero-low,0,0,True
+signed-wrap,0,0,True
+equality,0,0,True
+not-call,0,0,True
+native,0,0,True
