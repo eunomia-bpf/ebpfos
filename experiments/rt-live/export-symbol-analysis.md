@@ -113,3 +113,12 @@ protocol. Next intake can use WK's newer scoped scheduler admissions without
 waiting for a whole module.
 
 After publication, removed finished export-symbol scratch and pushed prior cold-resident verifier/transport bulk. A duplicate-image comparison then stops before deleting either old image file. Its exact total deletion inventory had not yet been written, so retired byte/file totals remain unknown rather than inferred. The native boot image, every ELF section, BTF and decoded symbol match; a scratch reproduction shows that an implicit-output llvm-objcopy section dump rewrites the outer container by eight bytes. Explicit distinct output preserves both inputs and the extracted sections. [Readback controls](export-symbol-data/section-readback.csv), [toolchain lesson](../../docs/lessons/objcopy-dump-rewrites-input.md), [retirement inventory](export-symbol-data/retirement.csv). The old image pair remains retained. Completed readback scratch is also removed with its inventory written first. No runtime/code/count/timing result changes. Every selected triple, exact source/controls, actual JIT/export/code and latest complete KVM output remain. Operational controller:`.build/rt-whole-scheduler-20261016-01/arrivals/controller-symbol-exports`; image:`results/rt-export-symbol-20261016-01/execution-image/`; selected manifest:`results/rt-export-symbol-20261016-01/current-functions.json.gz`. Two RT roots remain.
+
+After the successor [272-function intake](ready272-analysis.md) and its CSVs
+were pushed, retired this run's superseded verifier and guest transport bulk:
+1,615 files/9,832,188 logical bytes, recorded in the successor's
+[retirement inventory](ready272-data/retirement.csv). Exact mutex control
+failures, selected triples, source/control archives, JIT/code dumps and the
+operational execution image remain. Latest complete KVM output is now
+`results/rt-ready272-20261016-01/kvm/`; retired deep transport replay is
+unavailable. No binding, admission, workload or timing claim changes.
