@@ -6,6 +6,7 @@
 #include "memory_call_contracts.h"
 #include "unreachable_exits.h"
 #include "object_arguments.h"
+#include "atomic_rcu_regions.h"
 #include "../native_set/cpu_storage_calls.h"
 #include "../idioms/pointer_predicates.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -35,6 +36,8 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
       // The shared analysis can also retain a nullable pointer selection as
       // control flow without adding a parameter description.
       changed=true;
+      unsigned regions=component_link::retainAtomicRcuRegions(module,image);
+      if(regions)llvm::errs()<<"ATOMIC_RCU_REGIONS "<<regions<<'\n';
     }
     unsigned exits=component_link::materializeUnreachableExits(module);
     if(exits)llvm::errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
