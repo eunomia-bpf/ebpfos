@@ -1,0 +1,10 @@
+path,retirement,allocated_regular_bytes
+results/wk-sched-compiler-refresh-20261016T121809Z/sched/objects,automatic after b67ab9757 analysis/CSV push,not inventoried
+results/wk-sched-compiler-refresh-20261016T121809Z/sched/units,automatic after b67ab9757 analysis/CSV push,not inventoried
+results/wk-sched-compiler-refresh-20261016T121809Z/sched/load-objects,automatic after b67ab9757 analysis/CSV push,not inventoried
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T121809Z/sched,automatic after b67ab9757 analysis/CSV push,not inventoried
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T121809Z,completed wrapper after b67ab9757 push; no open consumers,4096
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T121809Z-run.py,completed wrapper after b67ab9757 push; no open consumers,36864
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T121809Z-scoped.py,completed wrapper after b67ab9757 push; no open consumers,45056
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T121809Z-transport-scoped.py,completed wrapper after b67ab9757 push; no open consumers,45056
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T121809Z-guest-runner.py,completed wrapper after b67ab9757 push; no open consumers,110592

@@ -1,0 +1,14 @@
+metric,value
+compiler,b67ab9757e6567d154d6781df9bdb70a9424961b
+image,9d510de9c0ebe796bd4a3135349f771dac21a5f476e4802a85653b76935f3368
+baseline_compiled,807
+baseline_own_body,306
+baseline_closure,81
+registry_source,/workspaces/repository/results/wk-btf-storage-rebase-20261016T123922Z/registry.json.gz
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0
