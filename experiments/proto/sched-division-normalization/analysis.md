@@ -79,3 +79,6 @@ The retained image still contains its historical2048-subprogram compare;
 upstream parent256. [Binary evidence](verifier-limit.csv) preserves that limit.
 No check or limit is changed here, but these loads remain diagnostic pending
 a coherent256-cap replay. The complete native/compiled speed goal stays open.
+
+Finished raw output was retired after analysis/CSV push and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.

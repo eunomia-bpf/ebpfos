@@ -31,3 +31,6 @@ parent256. No check/limit changes here; loads are diagnostic pending a coherent
 [body counts](selected.csv), [all instructions](instructions.csv),
 [machine edits](machine-edits.csv), [reproduction](reproduce.md).
 Raw: `results/proto-sched-division-normalization-20261016-01/`.
+
+Finished raw output was retired after analysis/CSV push and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.
