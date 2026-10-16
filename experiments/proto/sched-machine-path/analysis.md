@@ -111,3 +111,6 @@ Remaining checked boundaries and exact next changes are in the
 [handoff](handoff.md). They are not silently deleted: RT's direct-forwarder
 experiment actually rejects lost trusted-pointer origin, and the memory
 guards protect real safety properties. Stock JIT frames remain stock.
+
+The cited raw output has been retired after its analysis/extract were pushed;
+[cleanup receipt](../sched-machine-path/cleanup.md) retains paths and counts.

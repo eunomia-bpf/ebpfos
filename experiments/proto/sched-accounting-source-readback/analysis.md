@@ -16,3 +16,6 @@ alone establish no stored-value, lifetime, input-context or concurrency proof.
 The two task predicates read flags or the volatile on-runqueue value and retain
 source-required NULL failure paths. This cancelled setup is not a measured
 question and must not be presented as a speed improvement.
+
+The cited raw output has been retired after its analysis/extract were pushed;
+[cleanup receipt](../sched-machine-path/cleanup.md) retains paths and counts.
