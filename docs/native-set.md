@@ -1175,6 +1175,7 @@ The [complete80-caller check/CSVs](../experiments/sc-static-calls/NATIVE-BINDING
 | Declared L1 entry | Stock interface considered | Choice and semantic reason |
 |---|---|---|
 | `bpf_ebpfos_function_view_open_pure` | `bpf_sys_bpf`, `bpf_sys_close` | BPF commands and file close do not create an immutable, native-prototype-checked function table that owns every verified program graph. Add one cold publication service; reuse ordinary descriptors and stock close afterwards. |
+| `bpf_ebpfos_function_view_compose` | `dup`, `dup3` | Descriptor duplication aliases the whole table; it cannot replace selected typed exports while sharing the remaining program graphs. Copy already checked bindings into one immutable table at cold publication, retaining ordinary program references. |
 
 The [verified runtime publication run/CSVs](../experiments/pp-process-versions/manager-analysis.md)
 executes the existing generic pure-function contract through a verified
@@ -1187,6 +1188,18 @@ This is a policy-free lifetime/binding service, not an extra native source
 body or a policy-call wrapper. Process inheritance and object operations keep
 the selected table through existing Linux file references; policy calls add
 no table lookup. Other BPF program contexts cannot invoke this service.
+
+The [view-derivation run/CSVs](../experiments/pp-process-versions/compose-analysis.md)
+adds cold composition by native export identity. Its verified manager imports
+only existing view descriptors; it accepts no code address. A complete flat
+table retains unchanged program graphs, drops overridden references and
+publishes only after every import resolves uniquely. Existing publication
+contracts remain the authority for imported bindings. CAP_SYS_ADMIN, sleepable
+syscall context and snapshotting remain unchanged. Source views and managers
+can close before use; ordinary fdinfo exposes generation/native/program IDs
+for sharing and lifetime diagnostics, without callback addresses. Separate
+native/compiled KVM runs use two derived BusyBox policy groups concurrently;
+no policy call enters the service.
 
 
 ### Destructive typed dispatch (SC, 2026-10-16)

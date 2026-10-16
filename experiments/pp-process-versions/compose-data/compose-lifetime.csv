@@ -1,0 +1,9 @@
+role,stage,program_id,present,passed
+0,derived-only,1112,0,1
+1,derived-only,1114,1,1
+2,derived-only,1116,1,1
+shared,derived-only,1118,1,1
+0,retired,1112,0,1
+1,retired,1114,0,1
+2,retired,1116,0,1
+shared,retired,1118,0,1

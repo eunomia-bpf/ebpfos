@@ -1,0 +1,7 @@
+arm,role,program_id,verified_instructions,functions
+native,manager,3,21,1
+compiled,manager,1110,21,1
+compiled,0,1112,6,2
+compiled,1,1114,8,2
+compiled,2,1116,18,2
+compiled,shared,1118,14,2

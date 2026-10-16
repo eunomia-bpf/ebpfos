@@ -25,6 +25,7 @@ def main():
     p.add_argument('--shared-export', type=Path, help='add this unchanged scalar export to each compiled policy view')
     p.add_argument('--process-launch', action='store_true', help='exercise shared descriptor-table isolation and exec selection')
     p.add_argument('--process-updates', action='store_true', help='exercise serialized threaded updates and selection rollback')
+    p.add_argument('--compose-views', action='store_true', help='derive process views by importing checked exports')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -58,12 +59,17 @@ def main():
             names += ['process_launch.cpp', 'process_launch_worker.c']
         if a.process_updates:
             names += ['process_updates.cpp', 'process_updates_worker.c']
+        if a.compose_views:
+            names += ['compose_control.cpp', 'process_launch_worker.c']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
             pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
         if a.process_updates:
             pack('rt-function_view_update.h', (ROOT/'experiments/rt-live/function_view_update.h').read_bytes())
+        if a.compose_views:
+            for name in ['function_view_compose.h', 'function_view_compose.bpf.c', 'function_view_compose_client.h']:
+                pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
         tools = work/'tools'
         tools.mkdir()
         for name in ['image-link-allocated', 'field-relocate-allocated', 'entry-abi', 'entry-points-emitted']:
@@ -133,6 +139,9 @@ def main():
         if a.process_updates:
             flags.append('-DPP_PROCESS_UPDATES')
             extra_sources.append(HERE/'process_updates.cpp')
+        if a.compose_views:
+            flags.append('-DPP_COMPOSE_VIEWS')
+            extra_sources.append(HERE/'compose_control.cpp')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
@@ -145,9 +154,13 @@ def main():
                  'scheduler-load': a.scheduler_load.resolve()}
         for name in ['pp-control', 'aligned-worker', 'view-courier', 'pp-manager.o']:
             files[name] = work/name
-        if a.process_launch:
+        if a.process_launch or a.compose_views:
             run('launch-worker-build', ['gcc', '-O2', '-static', HERE/'process_launch_worker.c', '-o', work/'process-launch-worker'])
             files['process-launch-worker'] = work/'process-launch-worker'
+        if a.compose_views:
+            run('compose-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *includes,
+                                         '-c', ROOT/'experiments/rt-live/function_view_compose.bpf.c', '-o', work/'compose-manager.o'])
+            files['compose-manager.o'] = work/'compose-manager.o'
         if a.process_updates:
             run('updates-worker-build', ['gcc', '-O2', '-static', '-pthread', HERE/'process_updates_worker.c', '-o', work/'process-updates-worker'])
             files['process-updates-worker'] = work/'process-updates-worker'

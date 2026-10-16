@@ -23,6 +23,7 @@ def main():
     p.add_argument('--native-prototypes', type=Path, help='append missing original prototypes for the selected native aggregate')
     p.add_argument('--service-source', type=Path, default=ROOT/'kernel/kernel/ebpfos', help='native linker/view service source directory')
     p.add_argument('--type-appender', type=Path, default=HERE/'append_function_types.cpp', help='C++ type appender source, including retained snapshots')
+    p.add_argument('--compose-views', action='store_true', help='append the cold view-composition kfunc prototype too')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -84,7 +85,8 @@ def main():
             pack('native-seed.btf', (native/'native-seed.btf').read_bytes())
             base = native/'native-seed.btf'
         run('append-function-types', [native/'append-function-types', base, native/'views.btf',
-                                     native/'seed.btf', 'bpf_ebpfos_function_view_open_pure'])
+                                     native/'seed.btf', 'bpf_ebpfos_function_view_open_pure',
+                                     *(['bpf_ebpfos_function_view_compose'] if a.compose_views else [])])
         pack('seed.btf', (native/'seed.btf').read_bytes())
         archive = work/'extra.a'
         run('extra-archive', ['llvm-ar-18', 'cDPrST', archive, *[native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]])

@@ -1,0 +1,13 @@
+arm,case,result,retained_calls,retained_sum,base_unchanged
+native,missing-base,-9,1024,-22528,1
+native,unrelated-base,-22,1024,-22528,1
+native,missing-source,-9,1024,-22528,1
+native,missing-export,-2,1024,-22528,1
+native,duplicate-export,-76,1024,-22528,1
+native,last-import-missing,-2,1024,-22528,1
+compiled,missing-base,-9,1024,-22528,1
+compiled,unrelated-base,-22,1024,-22528,1
+compiled,missing-source,-9,1024,-22528,1
+compiled,missing-export,-2,1024,-22528,1
+compiled,duplicate-export,-76,1024,-22528,1
+compiled,last-import-missing,-2,1024,-22528,1

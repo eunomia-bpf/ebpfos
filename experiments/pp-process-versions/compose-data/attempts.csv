@@ -1,0 +1,4 @@
+run,phase,result,split_decisions,failed_compositions,retained_calls
+pp-compose-image-20261016-01,native-image-build,0,0,0,0
+pp-compose-20261016-01,native-KVM,0,8,6,6144
+pp-compose-20261016-01,compiled-KVM,0,8,6,6144

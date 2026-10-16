@@ -1,0 +1,11 @@
+arm,view,generation,exports
+native,base,0,1
+native,source1,1,1
+native,source2,2,1
+native,derived1,101,1
+native,derived2,102,1
+compiled,base,0,2
+compiled,source1,1,1
+compiled,source2,2,1
+compiled,derived1,101,2
+compiled,derived2,102,2

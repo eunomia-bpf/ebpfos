@@ -54,7 +54,6 @@ def main():
     native_seed_path = a.image_run/'native-seed.btf.gz'
     native_seed = types(gzip.decompress(native_seed_path.read_bytes())) if native_seed_path.exists() else original
     assert native_seed[:len(original)] == original and seed[:len(native_seed)] == native_seed
-    assert len(seed)-len(native_seed) == 6
     changed = [i for i in range(len(original)) if original[i] != final[i]]
     assert len(changed) == 4 and all(original[i][0] == final[i][0] == 15 for i in changed)
     image_rows = [dict(stage=stage, total_types=len(records), original_types=len(original),
