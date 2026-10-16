@@ -1,0 +1,78 @@
+source_file,function,id,before_status,before_stage,before_reason,after_status,after_stage,after_reason,load_first,load_second,linked_in_place,diagnostic
+kernel/sched/core.c,migration_cpu_stop,3755,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/core.c,preempt_schedule,3770,native,emit,emit: 1,native,emit,native-entry: no_entry_trace_site,,,False,native-entry: no_entry_trace_site
+kernel/sched/core.c,relax_compatible_cpus_allowed_ptr,3809,native,emit,emit: 1,emitted,,,-13,-13,False,R1 invalid mem access 'scalar'
+kernel/sched/core.c,__balance_push_cpu_stop,3831,native,emit,emit: 1,emitted,,,-22,-22,False,Caller passes invalid args into func#1 ('__balance_push_cpu_stop')
+kernel/sched/core.c,init_idle,3858,native,emit,native-entry: outside_live_core_text,native,emit,native-entry: outside_live_core_text,,,False,native-entry: outside_live_core_text
+kernel/sched/core.c,cpuset_cpumask_can_shrink,3859,native,emit,emit: 1,emitted,,,-13,-13,False,access beyond struct __btf_global_storage_5960 at off 248 size 8
+kernel/sched/fair.c,yield_to_task_fair,3890,native,emit,emit: 1,emitted,,,-13,-13,False,pointer store: stored value is not a BTF pointer
+kernel/sched/fair.c,wakeup_preempt_fair,3891,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/fair.c,set_cpus_allowed_fair,3898,emitted,,,emitted,,,0,0,True,Func#1 ('set_cpus_allowed_fair') is safe for any args that match its prototype
+kernel/sched/fair.c,reweight_task_fair,3908,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/fair.c,update_cfs_rq_load_avg,3923,native,emit,emit: 1,native,emit,native-entry: no_entry_trace_site,,,False,native-entry: no_entry_trace_site
+kernel/sched/fair.c,dequeue_entities,3926,native,native-boundary,native-boundary: -6,native,native-boundary,native-boundary: -6,,,False,native-boundary: -6
+kernel/sched/fair.c,requeue_delayed_entity,3945,native,native-boundary,native-boundary: -6,native,native-boundary,native-boundary: -6,,,False,native-boundary: -6
+kernel/sched/rt.c,push_rt_task,4009,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,find_lock_lowest_rq,4014,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,enqueue_task_rt,4016,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,dequeue_task_rt,4017,native,emit,emit: 1,emitted,,,-22,-22,False,R2 must be referenced or trusted
+kernel/sched/rt.c,yield_task_rt,4018,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,wakeup_preempt_rt,4019,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,balance_rt,4020,native,emit,emit: 1,emitted,,,-13,-13,False,R1 is ptr_list_head invalid negative access: off=-892
+kernel/sched/rt.c,put_prev_task_rt,4022,native,emit,emit: 1,emitted,,,-22,-22,False,R2 must be referenced or trusted
+kernel/sched/rt.c,set_next_task_rt,4023,native,emit,emit: 1,native,emit,native-entry: no_entry_trace_site,,,False,native-entry: no_entry_trace_site
+kernel/sched/rt.c,select_task_rq_rt,4024,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,rq_online_rt,4026,native,emit,emit: 1,emitted,,,-13,-13,False,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+kernel/sched/rt.c,task_tick_rt,4028,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/rt.c,pull_rt_task,4034,native,emit,emit: 1,emitted,,,-13,-13,False,R1 is ptr_list_head invalid negative access: off=-892
+kernel/sched/rt.c,dequeue_rt_stack,4044,native,emit,emit: 1,emitted,,,-13,-13,False,R2 invalid mem access 'scalar'
+kernel/sched/deadline.c,dequeue_task_dl,4064,native,emit,emit: 1,emitted,,,-13,-13,False,Caller passes invalid args into func#2 ('update_curr_dl')
+kernel/sched/deadline.c,yield_task_dl,4065,native,emit,emit: 1,emitted,,,-13,-13,False,pointer store: destination is not writable
+kernel/sched/deadline.c,balance_dl,4067,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,put_prev_task_dl,4069,native,emit,emit: 1,emitted,,,-13,-13,False,Caller passes invalid args into func#2 ('update_curr_dl')
+kernel/sched/deadline.c,select_task_rq_dl,4071,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,set_cpus_allowed_dl,4074,emitted,,,emitted,,,-22,-22,False,R1 must be referenced or trusted
+kernel/sched/deadline.c,rq_online_dl,4075,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,rq_offline_dl,4076,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,find_lock_later_rq,4077,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,task_tick_dl,4078,native,emit,emit: 1,emitted,,,-13,-13,False,Caller passes invalid args into func#2 ('update_curr_dl')
+kernel/sched/deadline.c,switched_to_dl,4081,native,emit,emit: 1,emitted,,,-22,-22,False,callback function not static
+kernel/sched/deadline.c,get_prio_dl,4082,native,emit,emit: 1,emitted,,,-13,-13,False,Caller passes invalid args into func#2 ('update_curr_dl')
+kernel/sched/deadline.c,dequeue_dl_entity,4090,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,pull_dl_task,4095,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,push_dl_task,4098,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,enqueue_dl_entity,4104,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,__getparam_dl,4134,native,emit,emit: 1,emitted,,,-22,-22,False,R2 must be referenced or trusted
+kernel/sched/deadline.c,dl_task_timer,4136,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/topology.c,partition_sched_domains,4354,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/syscalls.c,yield,3963,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/syscalls.c,__x64_sys_sched_setscheduler,4155,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/syscalls.c,__x64_sys_sched_setparam,4158,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/syscalls.c,get_params,4160,native,emit,emit: 1,emitted,,,-22,-22,False,R2 must be referenced or trusted
+kernel/sched/syscalls.c,__sched_setaffinity,4165,emitted,,,emitted,,,-13,-13,False,pointer store: stored value is not a BTF pointer
+kernel/sched/syscalls.c,sched_setaffinity,4166,native,emit,emit: 1,emitted,,,-13,-13,False,R7 invalid mem access 'scalar'
+kernel/sched/syscalls.c,__x64_sys_sched_setaffinity,4167,native,emit,emit: 1,emitted,,,-22,-22,False,sleepable global function __x64_sys_sched_setaffinity() called in non-sleepable prog
+kernel/sched/syscalls.c,__x64_sys_sched_yield,4170,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/debug.c,__initstub__kmod_build_utility__844_641_sched_init_debug7,4264,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/cpufreq_schedutil.c,sugov_exit,4269,native,emit,emit: 1,emitted,,,-22,-22,False,"arg#0 pointer type STRUCT gov_attr_set must point to scalar, or struct with scalar"
+kernel/sched/cpufreq_schedutil.c,sugov_update_single_freq,4273,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/cpufreq_schedutil.c,sugov_update_shared,4274,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/cpufreq_schedutil.c,sugov_update_single_perf,4275,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/idle.c,play_idle_precise,3980,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/idle.c,default_idle_call,3983,native,emit,emit: 1,native,emit,native-entry: no_entry_trace_site,,,False,native-entry: no_entry_trace_site
+kernel/sched/idle.c,cpu_startup_entry,4002,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/pelt.c,update_rt_rq_load_avg,4037,native,emit,emit: 1,emitted,,,-13,-13,False,"R5 is ptr___btf_global_storage_7553 invalid variable offset: off=0, var_off=(0x0; 0x7c)"
+kernel/sched/pelt.c,__update_load_avg_se,4057,native,emit,emit: 1,emitted,,,-13,-13,False,"R7 is ptr___btf_global_storage_7553 invalid variable offset: off=0, var_off=(0x0; 0x7c)"
+kernel/sched/pelt.c,__update_load_avg_cfs_rq,4058,native,emit,emit: 1,emitted,,,-13,-13,False,"R7 is ptr___btf_global_storage_7553 invalid variable offset: off=0, var_off=(0x0; 0x7c)"
+kernel/sched/pelt.c,update_dl_rq_load_avg,4060,native,emit,emit: 1,emitted,,,-13,-13,False,"R5 is ptr___btf_global_storage_7553 invalid variable offset: off=0, var_off=(0x0; 0x7c)"
+kernel/sched/clock.c,__initstub__kmod_build_utility__808_247_sched_clock_init_late7,4287,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/completion.c,wait_for_completion_io_timeout,4203,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/completion.c,wait_for_completion_io,4205,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/isolation.c,housekeeping_nohz_full_setup,4186,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/isolation.c,housekeeping_isolcpus_setup,4188,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/wait_bit.c,out_of_line_wait_on_bit_timeout,4223,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/wait_bit.c,out_of_line_wait_on_bit_lock,4226,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/wait_bit.c,out_of_line_wait_on_bit,4228,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/cpudeadline.c,cpudl_clear,4049,native,emit,emit: 1,emitted,,,-22,-22,False,math between ptr_ pointer and register with unbounded min value is not allowed
+kernel/sched/cpudeadline.c,cpudl_heapify,4050,native,emit,emit: 1,emitted,,,-13,-13,False,"R5 is ptr_cpudl_item invalid variable offset: off=0, var_off=(0x0; 0x7fffffff0)"
+kernel/sched/cpudeadline.c,cpudl_set,4052,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1

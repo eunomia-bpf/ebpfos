@@ -1,0 +1,118 @@
+function,source_file,refusal,argument,nondebug_uses,unused,native_type,compiled_type,native_consumers
+idle_inject_timer_fn,kernel/sched/idle.c,argument_0,0,1,False,ptr(4:hrtimer:80),ptr(array[88](1:unsigned char:1)),
+__bpf_trace_sched_wakeup_template,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_wakeup_template,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run1
+__bpf_trace_sched_wake_idle_without_ipi,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_wake_idle_without_ipi,kernel/sched/core.c,argument_0,1,1,False,1:int:4,1:int:4,bpf_trace_run1
+__bpf_trace_sched_process_template,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_process_template,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run1
+__bpf_trace_sched_util_est_se_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_util_est_se_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_entity:256),ptr(4:sched_entity:256),bpf_trace_run1
+__bpf_trace_sched_util_est_cfs_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_util_est_cfs_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:cfs_rq:256),ptr(4:cfs_rq:256),bpf_trace_run1
+__bpf_trace_sched_update_nr_running_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_update_nr_running_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:rq:2944),ptr(4:rq:2944),bpf_trace_run2
+__bpf_trace_sched_update_nr_running_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run2
+__bpf_trace_sched_switch,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run4
+__bpf_trace_sched_switch,kernel/sched/core.c,argument_0,1,1,False,bool(1:_Bool:1),bool(1:_Bool:1),bpf_trace_run4
+__bpf_trace_sched_switch,kernel/sched/core.c,argument_0,2,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run4
+__bpf_trace_sched_switch,kernel/sched/core.c,argument_0,3,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run4
+__bpf_trace_sched_switch,kernel/sched/core.c,argument_0,4,1,False,1:unsigned int:4,1:unsigned int:4,bpf_trace_run4
+__bpf_trace_sched_stat_runtime,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_stat_runtime,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_stat_runtime,kernel/sched/core.c,argument_0,2,1,False,u64(__u64(1:unsigned long long:8)),u64(__u64(1:unsigned long long:8)),bpf_trace_run2
+__bpf_trace_sched_set_need_resched_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_set_need_resched_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run3
+__bpf_trace_sched_set_need_resched_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_set_need_resched_tp,kernel/sched/core.c,argument_0,3,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_process_wait,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_process_wait,kernel/sched/core.c,argument_0,1,1,False,ptr(4:pid:128),ptr(4:pid:128),bpf_trace_run1
+__bpf_trace_sched_process_fork,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_process_fork,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_process_fork,kernel/sched/core.c,argument_0,2,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_process_exit,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_process_exit,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_process_exit,kernel/sched/core.c,argument_0,2,1,False,bool(1:_Bool:1),bool(1:_Bool:1),bpf_trace_run2
+__bpf_trace_sched_process_exec,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_process_exec,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run3
+__bpf_trace_sched_process_exec,kernel/sched/core.c,argument_0,2,1,False,pid_t(__kernel_pid_t(1:int:4)),pid_t(__kernel_pid_t(1:int:4)),bpf_trace_run3
+__bpf_trace_sched_process_exec,kernel/sched/core.c,argument_0,3,1,False,ptr(4:linux_binprm:408),ptr(4:linux_binprm:408),bpf_trace_run3
+__bpf_trace_sched_prepare_exec,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_prepare_exec,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_prepare_exec,kernel/sched/core.c,argument_0,2,1,False,ptr(4:linux_binprm:408),ptr(4:linux_binprm:408),bpf_trace_run2
+__bpf_trace_sched_pi_setprio,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_pi_setprio,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_pi_setprio,kernel/sched/core.c,argument_0,2,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_overutilized_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_overutilized_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:root_domain:1816),ptr(4:root_domain:1816),bpf_trace_run2
+__bpf_trace_sched_overutilized_tp,kernel/sched/core.c,argument_0,2,1,False,bool(1:_Bool:1),bool(1:_Bool:1),bpf_trace_run2
+__bpf_trace_sched_migrate_task,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_migrate_task,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run2
+__bpf_trace_sched_migrate_task,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run2
+__bpf_trace_sched_kthread_work_queue_work,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_kthread_work_queue_work,kernel/sched/core.c,argument_0,1,1,False,ptr(4:kthread_worker:56),ptr(4:kthread_worker:56),bpf_trace_run2
+__bpf_trace_sched_kthread_work_queue_work,kernel/sched/core.c,argument_0,2,1,False,ptr(4:kthread_work:40),ptr(4:kthread_work:40),bpf_trace_run2
+__bpf_trace_sched_kthread_work_execute_start,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_kthread_work_execute_start,kernel/sched/core.c,argument_0,1,1,False,ptr(4:kthread_work:40),ptr(4:kthread_work:40),bpf_trace_run1
+__bpf_trace_sched_kthread_work_execute_end,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run2
+__bpf_trace_sched_kthread_work_execute_end,kernel/sched/core.c,argument_0,1,1,False,ptr(4:kthread_work:40),ptr(4:kthread_work:40),bpf_trace_run2
+__bpf_trace_sched_kthread_work_execute_end,kernel/sched/core.c,argument_0,2,1,False,kthread_work_func_t(ptr(13::0)),kthread_work_func_t(ptr(13::0)),bpf_trace_run2
+__bpf_trace_sched_kthread_stop_ret,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_kthread_stop_ret,kernel/sched/core.c,argument_0,1,1,False,1:int:4,1:int:4,bpf_trace_run1
+__bpf_trace_sched_kthread_stop,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_kthread_stop,kernel/sched/core.c,argument_0,1,1,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),bpf_trace_run1
+__bpf_trace_sched_exit_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_exit_tp,kernel/sched/core.c,argument_0,1,1,False,bool(1:_Bool:1),bool(1:_Bool:1),bpf_trace_run1
+__bpf_trace_sched_entry_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_entry_tp,kernel/sched/core.c,argument_0,1,1,False,bool(1:_Bool:1),bool(1:_Bool:1),bpf_trace_run1
+__bpf_trace_sched_dl_update_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_dl_update_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_dl_entity:272),ptr(4:sched_dl_entity:272),bpf_trace_run3
+__bpf_trace_sched_dl_update_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_dl_update_tp,kernel/sched/core.c,argument_0,3,1,False,u8(__u8(1:unsigned char:1)),u8(__u8(1:unsigned char:1)),bpf_trace_run3
+__bpf_trace_sched_dl_throttle_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_dl_throttle_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_dl_entity:272),ptr(4:sched_dl_entity:272),bpf_trace_run3
+__bpf_trace_sched_dl_throttle_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_dl_throttle_tp,kernel/sched/core.c,argument_0,3,1,False,u8(__u8(1:unsigned char:1)),u8(__u8(1:unsigned char:1)),bpf_trace_run3
+__bpf_trace_sched_dl_server_stop_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_dl_server_stop_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_dl_entity:272),ptr(4:sched_dl_entity:272),bpf_trace_run3
+__bpf_trace_sched_dl_server_stop_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_dl_server_stop_tp,kernel/sched/core.c,argument_0,3,1,False,u8(__u8(1:unsigned char:1)),u8(__u8(1:unsigned char:1)),bpf_trace_run3
+__bpf_trace_sched_dl_server_start_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_dl_server_start_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_dl_entity:272),ptr(4:sched_dl_entity:272),bpf_trace_run3
+__bpf_trace_sched_dl_server_start_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_dl_server_start_tp,kernel/sched/core.c,argument_0,3,1,False,u8(__u8(1:unsigned char:1)),u8(__u8(1:unsigned char:1)),bpf_trace_run3
+__bpf_trace_sched_dl_replenish_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_sched_dl_replenish_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_dl_entity:272),ptr(4:sched_dl_entity:272),bpf_trace_run3
+__bpf_trace_sched_dl_replenish_tp,kernel/sched/core.c,argument_0,2,1,False,1:int:4,1:int:4,bpf_trace_run3
+__bpf_trace_sched_dl_replenish_tp,kernel/sched/core.c,argument_0,3,1,False,u8(__u8(1:unsigned char:1)),u8(__u8(1:unsigned char:1)),bpf_trace_run3
+__bpf_trace_sched_cpu_capacity_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_sched_cpu_capacity_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:rq:2944),ptr(4:rq:2944),bpf_trace_run1
+__bpf_trace_pelt_se_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_pelt_se_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:sched_entity:256),ptr(4:sched_entity:256),bpf_trace_run1
+__bpf_trace_pelt_rt_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_pelt_rt_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:rq:2944),ptr(4:rq:2944),bpf_trace_run1
+__bpf_trace_pelt_irq_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_pelt_irq_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:rq:2944),ptr(4:rq:2944),bpf_trace_run1
+__bpf_trace_pelt_hw_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_pelt_hw_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:rq:2944),ptr(4:rq:2944),bpf_trace_run1
+__bpf_trace_pelt_dl_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_pelt_dl_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:rq:2944),ptr(4:rq:2944),bpf_trace_run1
+__bpf_trace_pelt_cfs_tp,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run1
+__bpf_trace_pelt_cfs_tp,kernel/sched/core.c,argument_0,1,1,False,ptr(4:cfs_rq:256),ptr(4:cfs_rq:256),bpf_trace_run1
+__bpf_trace_ipi_send_cpumask,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_ipi_send_cpumask,kernel/sched/core.c,argument_0,1,1,False,ptr((4:cpumask:8)),ptr((4:cpumask:8)),bpf_trace_run3
+__bpf_trace_ipi_send_cpumask,kernel/sched/core.c,argument_0,2,1,False,1:unsigned long:8,1:unsigned long:8,bpf_trace_run3
+__bpf_trace_ipi_send_cpumask,kernel/sched/core.c,argument_0,3,1,False,ptr(void),ptr(void),bpf_trace_run3
+__bpf_trace_ipi_send_cpu,kernel/sched/core.c,argument_0,0,2,False,ptr(void),ptr(4:bpf_raw_tp_link:96),bpf_trace_run3
+__bpf_trace_ipi_send_cpu,kernel/sched/core.c,argument_0,1,1,False,(1:unsigned int:4),(1:unsigned int:4),bpf_trace_run3
+__bpf_trace_ipi_send_cpu,kernel/sched/core.c,argument_0,2,1,False,1:unsigned long:8,1:unsigned long:8,bpf_trace_run3
+__bpf_trace_ipi_send_cpu,kernel/sched/core.c,argument_0,3,1,False,ptr(void),ptr(void),bpf_trace_run3
+get_avenrun,kernel/sched/loadavg.c,argument_0,0,3,False,ptr(1:unsigned long:8),ptr(array[24](1:unsigned char:1)),
+get_avenrun,kernel/sched/loadavg.c,argument_0,1,3,False,1:unsigned long:8,1:unsigned long:8,
+get_avenrun,kernel/sched/loadavg.c,argument_0,2,1,False,1:int:4,1:int:4,
+min_vruntime_cb_rotate,kernel/sched/fair.c,argument_0,0,7,False,ptr(4:rb_node:24),ptr(array[240](1:unsigned char:1)),
+min_vruntime_cb_rotate,kernel/sched/fair.c,argument_0,1,1,False,ptr(4:rb_node:24),ptr(array[240](1:unsigned char:1)),
+select_idle_core,kernel/sched/fair.c,argument_2,0,2,False,ptr(4:task_struct:2368),ptr(4:task_struct:2368),
+select_idle_core,kernel/sched/fair.c,argument_2,1,3,False,1:int:4,1:int:4,
+select_idle_core,kernel/sched/fair.c,argument_2,2,4,False,ptr(4:cpumask:8),ptr(array[536870912](1:unsigned char:1)),
+select_idle_core,kernel/sched/fair.c,argument_2,3,4,False,ptr(1:int:4),ptr(1:int:4),

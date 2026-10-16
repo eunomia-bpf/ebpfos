@@ -1,0 +1,828 @@
+source_file,function,compiled,linked_in_place,preparation,load_first,load_second,newly_linked,stage,reason,host_scanned_this_step,guest_checked_this_step
+kernel/sched/core.c,___migrate_enable,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,___task_rq_lock,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/pelt.c,__accumulate_pelt_segments,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,__balance_callbacks,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/core.c,__balance_push_cpu_stop,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/core.c,__bpf_trace_ipi_send_cpu,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_ipi_send_cpumask,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_pelt_cfs_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_pelt_dl_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_pelt_hw_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_pelt_irq_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_pelt_rt_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_pelt_se_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_compute_energy_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__bpf_trace_sched_cpu_capacity_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_dl_replenish_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_dl_server_start_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_dl_server_stop_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_dl_throttle_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_dl_update_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_entry_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_exit_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_kthread_stop,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_kthread_stop_ret,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_kthread_work_execute_end,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_kthread_work_execute_start,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_kthread_work_queue_work,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_migrate_task,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_overutilized_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_pi_setprio,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_prepare_exec,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_process_exec,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_process_exit,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_process_fork,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_process_template,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_process_wait,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_set_need_resched_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_stat_runtime,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_switch,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_update_nr_running_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_util_est_cfs_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_util_est_se_tp,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_wake_idle_without_ipi,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,__bpf_trace_sched_wakeup_template,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/deadline.c,__checkparam_dl,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__cond_resched_lock,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__cond_resched_rwlock_read,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__cond_resched_rwlock_write,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,__dequeue_entity,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,__dl_server_attach_root,True,False,emitted,,,False,,,False,False
+kernel/sched/build_policy.c,__do_trace_cpu_idle,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__do_trace_ipi_send_cpu,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,__do_trace_pelt_cfs_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_pelt_cfs_tp.4967,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/build_policy.c,__do_trace_pelt_dl_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_pelt_rt_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_pelt_se_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,__do_trace_sched_cpu_capacity_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_sched_dl_replenish_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_sched_dl_server_start_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_sched_dl_server_stop_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_sched_dl_throttle_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,__do_trace_sched_dl_update_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_entry_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_exit_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_migrate_task,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_pi_setprio,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_set_need_resched_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_set_state_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,__do_trace_sched_stat_runtime,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_switch,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_update_nr_running_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,__do_trace_sched_util_est_cfs_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,__do_trace_sched_util_est_se_tp,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_wait_task,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_wake_idle_without_ipi,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_wakeup,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_wakeup_new,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__do_trace_sched_waking,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,__enqueue_entity,True,False,emitted,,,False,,,False,False
+kernel/sched/swait.c,__finish_swait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,__getparam_dl,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/swait.c,__init_swait_queue_head,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait.c,__init_waitqueue_head,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,False,False,not rerun,,,False,,outside module functions cannot become BPF support: __register_sysctl_init,False,False
+kernel/sched/deadline.c,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,False,False,not rerun,,,False,,outside module functions cannot become BPF support: __register_sysctl_init,False,False
+kernel/sched/clock.c,__initstub__kmod_build_utility__808_247_sched_clock_init_late7,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/cpufreq_schedutil.c,__initstub__kmod_build_utility__840_950_schedutil_gov_init1,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/debug.c,__initstub__kmod_build_utility__844_641_sched_init_debug7,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,__initstub__kmod_core__1269_8858_migration_initearly,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/fair.c,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,__migrate_task,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,True,False
+kernel/sched/fair.c,__pick_first_entity,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,__pick_last_entity,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,__pick_root_entity,True,False,emitted,,,False,,,False,False
+kernel/sched/swait.c,__prepare_to_swait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_ipi_send_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_ipi_send_cpumask,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_pelt_cfs_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_pelt_dl_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_pelt_hw_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_pelt_irq_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_pelt_rt_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_pelt_se_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_compute_energy_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__probestub_sched_cpu_capacity_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_dl_replenish_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_dl_server_start_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_dl_server_stop_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_dl_throttle_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_dl_update_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_entry_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_exit_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_kthread_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_kthread_stop_ret,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_kthread_work_execute_end,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_kthread_work_execute_start,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_kthread_work_queue_work,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_migrate_task,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_overutilized_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_pi_setprio,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_prepare_exec,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_process_exec,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_process_exit,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_process_fork,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_process_free,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_process_wait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_set_need_resched_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_set_state_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_stat_runtime,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_switch,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_update_nr_running_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_util_est_cfs_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_util_est_se_tp,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_wait_task,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_wake_idle_without_ipi,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_wakeup,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_wakeup_new,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__probestub_sched_waking,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__resched_curr,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,__sched_balance_update_blocked_averages,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/clock.c,__sched_clock_gtod_offset,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/clock.c,__sched_clock_work,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,__sched_fork,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/syscalls.c,__sched_setaffinity,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/syscalls.c,__sched_setscheduler,True,False,native,-13,-13,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,__schedule,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,__schedule_bug,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,__set_cpus_allowed_ptr,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__set_cpus_allowed_ptr_locked,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,__setparam_dl,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,__setparam_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__setscheduler_class,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/core.c,__trace_set_current_state,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__trace_set_need_resched,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,__traceiter_ipi_send_cpu,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_ipi_send_cpumask,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_pelt_cfs_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_pelt_dl_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_pelt_hw_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_pelt_irq_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_pelt_rt_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_pelt_se_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_compute_energy_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_cpu_capacity_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_dl_replenish_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_dl_server_start_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_dl_server_stop_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_dl_throttle_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_dl_update_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_entry_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_exit_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_kthread_stop,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_kthread_stop_ret,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_kthread_work_execute_end,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_kthread_work_execute_start,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_kthread_work_queue_work,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_migrate_task,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_overutilized_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_pi_setprio,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_prepare_exec,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_process_exec,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_process_exit,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_process_fork,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_process_free,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_process_wait,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_set_need_resched_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_set_state_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_stat_runtime,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_switch,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_update_nr_running_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_util_est_cfs_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_util_est_se_tp,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_wait_task,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_wake_idle_without_ipi,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_wakeup,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_wakeup_new,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,__traceiter_sched_waking,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,__update_idle_core,True,True,emitted,0,0,False,,,False,True
+kernel/sched/pelt.c,__update_load_avg_blocked_se,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/pelt.c,__update_load_avg_cfs_rq,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/pelt.c,__update_load_avg_se,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/wait_bit.c,__var_waitqueue,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait_bit.c,__wait_on_bit,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/wait_bit.c,__wait_on_bit_lock,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/wait.c,__wake_up,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait_bit.c,__wake_up_bit,True,False,emitted,-22,-22,False,,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar",False,False
+kernel/sched/wait.c,__wake_up_common,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/wait.c,__wake_up_common_lock,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait.c,__wake_up_locked,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait.c,__wake_up_locked_key,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait.c,__wake_up_locked_sync_key,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait.c,__wake_up_on_current_cpu,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait.c,__wake_up_pollfree,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/wait.c,__wake_up_sync,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait.c,__wake_up_sync_key,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/syscalls.c,__x64_sys_nice,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/syscalls.c,__x64_sys_sched_get_priority_max,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/syscalls.c,__x64_sys_sched_get_priority_min,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/syscalls.c,__x64_sys_sched_getaffinity,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/syscalls.c,__x64_sys_sched_getattr,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/syscalls.c,__x64_sys_sched_getparam,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/syscalls.c,__x64_sys_sched_getscheduler,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/syscalls.c,__x64_sys_sched_rr_get_interval,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/syscalls.c,__x64_sys_sched_setaffinity,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/syscalls.c,__x64_sys_sched_setattr,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,__x64_sys_sched_setparam,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/syscalls.c,__x64_sys_sched_setscheduler,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/syscalls.c,__x64_sys_sched_yield,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,_raw_spin_rq_lock_irqsave,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/syscalls.c,_sched_setscheduler,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,_task_rq_lock,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/cputime.c,account_guest_time,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cputime.c,account_idle_ticks,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cputime.c,account_idle_time,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cputime.c,account_process_tick,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cputime.c,account_steal_time,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cputime.c,account_system_index_time,True,True,emitted,0,0,False,,,False,True
+kernel/sched/cputime.c,account_system_time,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cputime.c,account_user_time,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,activate_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/fair.c,active_load_balance_cpu_stop,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/wait.c,add_wait_queue,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait.c,add_wait_queue_exclusive,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait.c,add_wait_queue_priority,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait.c,add_wait_queue_priority_exclusive,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,alloc_rt_sched_group,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/topology.c,alloc_sched_domains,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/idle.c,arch_cpu_idle_exit,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,arch_cpu_idle_prepare,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,asym_cpu_capacity_scan,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/fair.c,attach_entity_load_avg,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/wait.c,autoremove_wake_function,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/fair.c,avg_vruntime,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,balance_callbacks,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,balance_dl,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/idle.c,balance_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,balance_push,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,balance_push_set,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,balance_rt,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/stop_task.c,balance_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,bit_wait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,bit_wait_io,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,bit_wait_timeout,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,bit_waitqueue,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/topology.c,build_sched_domains,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/loadavg.c,calc_global_load,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/loadavg.c,calc_global_load_tick,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/loadavg.c,calc_load_fold_active,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/loadavg.c,calc_load_n,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,call_cpuidle,True,True,emitted,0,0,False,,,False,True
+kernel/sched/core.c,call_function_single_prep_ipi,True,True,emitted,0,0,False,,,False,True
+kernel/sched/core.c,call_trace_sched_update_nr_running,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,can_migrate_task,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/syscalls.c,can_nice,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/syscalls.c,check_same_owner,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,choose_idle_cpu,True,True,emitted,0,0,False,,,False,True
+kernel/sched/clock.c,clear_sched_clock_stable,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/completion.c,complete,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,complete_all,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,complete_on_current_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,complete_with_flags,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,completion_done,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,cond_tick_broadcast_enter,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/idle.c,cond_tick_broadcast_exit,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/topology.c,cpu_attach_domain,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/topology.c,cpu_cluster_flags,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,cpu_core_flags,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,cpu_curr_snapshot,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/idle.c,cpu_idle_poll,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/idle.c,cpu_idle_poll_ctrl,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,cpu_in_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,cpu_smt_flags,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,cpu_startup_entry,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,cpu_util,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,cpu_util_cfs,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/fair.c,cpu_util_cfs_boost,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/cpudeadline.c,cpudl_cleanup,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpudeadline.c,cpudl_clear,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/cpudeadline.c,cpudl_find,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cpudeadline.c,cpudl_heapify,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/cpudeadline.c,cpudl_heapify_up,True,False,emitted,-22,-22,False,,,True,False
+kernel/sched/cpudeadline.c,cpudl_init,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cpudeadline.c,cpudl_set,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/cpufreq.c,cpufreq_add_update_util_hook,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,cpufreq_default_governor,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/cpufreq.c,cpufreq_remove_update_util_hook,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cpufreq.c,cpufreq_this_cpu_can_update,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cpupri.c,cpupri_cleanup,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpupri.c,cpupri_find,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/cpupri.c,cpupri_find_fitness,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/cpupri.c,cpupri_init,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cpupri.c,cpupri_set,True,False,emitted,-13,-13,False,,,True,False
+kernel/sched/core.c,cpus_equal_capacity,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,cpus_share_cache,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,cpus_share_resources,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,cpuset_cpumask_can_shrink,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/cputime.c,cputime_adjust,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,dattrs_equal,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,deactivate_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/idle.c,default_idle_call,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/core.c,default_wake_function,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,dequeue_dl_entity,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,dequeue_entities,True,False,native,,,False,native-boundary,native-boundary: -6,True,False
+kernel/sched/deadline.c,dequeue_pushable_dl_task,True,False,emitted,,,False,,,False,False
+kernel/sched/rt.c,dequeue_pushable_task,True,False,emitted,,,False,,,True,False
+kernel/sched/rt.c,dequeue_rt_stack,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/core.c,dequeue_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,dequeue_task_dl,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/fair.c,dequeue_task_fair,True,True,emitted,0,0,False,,,False,True
+kernel/sched/idle.c,dequeue_task_idle,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/rt.c,dequeue_task_rt,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/stop_task.c,dequeue_task_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,destroy_sched_domain,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/topology.c,destroy_sched_domains_rcu,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/fair.c,detach_entity_load_avg,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,detach_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/debug.c,dirty_sched_domain_sysctl,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/deadline.c,dl_add_task_root_domain,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,dl_bw_alloc,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_bw_deactivate,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_bw_free,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_bw_manage,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,dl_bw_visited,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_clear_root_domain,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_clear_root_domain_cpu,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,dl_cpuset_cpumask_can_shrink,True,False,emitted,-13,-13,False,,,True,False
+kernel/sched/deadline.c,dl_param_changed,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_rq_change_utilization,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/deadline.c,dl_scaled_delta_exec,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_server_apply_params,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/deadline.c,dl_server_init,True,False,emitted,-22,-22,False,,Caller passes invalid args into func#1 ('dl_server_init'),False,False
+kernel/sched/deadline.c,dl_server_start,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,dl_server_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_server_update,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,dl_server_update_idle,True,False,emitted,,,False,,,False,False
+kernel/sched/syscalls.c,dl_task_check_affinity,True,True,emitted,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_task_needs_bw_move,True,True,emitted,0,0,False,,,False,True
+kernel/sched/deadline.c,dl_task_offline_migration,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/deadline.c,dl_task_timer,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/idle.c,do_idle,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/syscalls.c,do_sched_setscheduler,True,False,native,,,False,native-boundary,native-boundary: -6,True,False
+kernel/sched/syscalls.c,do_sched_yield,True,False,native,,,False,image-link,image-link: 7,True,False
+kernel/sched/core.c,do_set_cpus_allowed,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/core.c,do_task_dead,True,False,emitted,,,False,,,False,False
+kernel/sched/wait.c,do_wait_intr,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait.c,do_wait_intr_irq,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,double_rq_lock,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,dump_cpu_task,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,dup_user_cpus_ptr,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,effective_cpu_util,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,enqueue_dl_entity,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/deadline.c,enqueue_pushable_dl_task,True,False,emitted,,,False,,,True,False
+kernel/sched/rt.c,enqueue_pushable_task,True,False,emitted,,,False,,,True,False
+kernel/sched/core.c,enqueue_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,enqueue_task_dl,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/fair.c,enqueue_task_fair,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/rt.c,enqueue_task_rt,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/stop_task.c,enqueue_task_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,enqueue_top_rt_rq,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,entity_eligible,True,True,emitted,0,0,False,,,False,True
+kernel/sched/fair.c,entity_lag,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,fair_server_init,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,fair_server_pick_task,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,find_get_task,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,True,False
+kernel/sched/deadline.c,find_later_rq,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/deadline.c,find_lock_later_rq,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/rt.c,find_lock_lowest_rq,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/rt.c,find_lowest_rq,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/swait.c,finish_swait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,finish_task_switch,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/wait.c,finish_wait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,force_compatible_cpus_allowed_ptr,True,False,emitted,,,False,,,False,False
+kernel/sched/topology.c,free_asym_cap_entry,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/topology.c,free_rootdomain,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/rt.c,free_rt_sched_group,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/topology.c,free_sched_domains,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/loadavg.c,get_avenrun,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/cpufreq_schedutil.c,get_next_freq,True,False,emitted,-22,-22,False,,,True,False
+kernel/sched/syscalls.c,get_params,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/deadline.c,get_prio_dl,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/build_policy.c,get_push_task,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,True,False
+kernel/sched/fair.c,get_rr_interval_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,get_rr_interval_rt,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,get_wchan,True,True,emitted,0,0,False,,,False,True
+kernel/sched/topology.c,group_balance_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/isolation.c,housekeeping_affine,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/isolation.c,housekeeping_any_cpu,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/isolation.c,housekeeping_cpumask,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/isolation.c,housekeeping_enabled,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/isolation.c,housekeeping_init,False,False,not rerun,,,False,,outside module functions cannot become BPF support: memblock_free,False,False
+kernel/sched/isolation.c,housekeeping_isolcpus_setup,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/isolation.c,housekeeping_nohz_full_setup,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/isolation.c,housekeeping_setup,False,False,not rerun,,,False,,outside module functions cannot become BPF support: __memblock_alloc_or_panic,False,False
+kernel/sched/isolation.c,housekeeping_test_cpu,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/isolation.c,housekeeping_update,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/syscalls.c,idle_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,idle_inject_timer_fn,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/syscalls.c,idle_task,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/core.c,in_sched_functions,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,inactive_task_timer,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,init_cfs_rq,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,init_defrootdomain,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/deadline.c,init_dl_bw,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,init_dl_entity,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,init_dl_rq,True,True,emitted,0,0,False,,,False,True
+kernel/sched/deadline.c,init_dl_rq_bw_ratio,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,init_entity_runnable_average,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,init_idle,True,False,native,,,False,emit,native-entry: outside_live_core_text,True,False
+kernel/sched/topology.c,init_rootdomain,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/rt.c,init_rt_rq,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,init_sched_dl_class,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/fair.c,init_sched_fair_class,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/rt.c,init_sched_rt_class,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/wait.c,init_wait_entry,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait_bit.c,init_wait_var_entry,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/core.c,io_schedule,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,io_schedule_finish,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,io_schedule_prepare,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,io_schedule_timeout,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,kick_process,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/clock.c,local_clock,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/clock.c,local_clock_noinstr,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,migrate_disable,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,migrate_enable,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,migrate_task_rq_dl,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,migrate_task_rq_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,migration_cpu_stop,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,min_vruntime_cb_rotate,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_0,True,False
+kernel/sched/core.c,move_queued_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/build_policy.c,move_queued_task_locked,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/fair.c,need_active_balance,True,True,emitted,0,0,False,,,False,True
+kernel/sched/core.c,nr_context_switches,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,nr_context_switches_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,nr_iowait,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,nr_iowait_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,nr_running,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,out_of_line_wait_on_bit,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/wait_bit.c,out_of_line_wait_on_bit_lock,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/wait_bit.c,out_of_line_wait_on_bit_timeout,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/topology.c,partition_sched_domains,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,perf_trace_ipi_send_cpu,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13,False,False
+kernel/sched/core.c,perf_trace_ipi_send_cpumask,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_kthread_stop,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_kthread_stop_ret,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,False,False
+kernel/sched/core.c,perf_trace_sched_kthread_work_execute_end,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_28,False,False
+kernel/sched/core.c,perf_trace_sched_kthread_work_execute_start,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_28,False,False
+kernel/sched/core.c,perf_trace_sched_kthread_work_queue_work,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13,False,False
+kernel/sched/core.c,perf_trace_sched_migrate_task,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_pi_setprio,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_prepare_exec,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_process_exec,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_process_exit,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13,False,False
+kernel/sched/core.c,perf_trace_sched_process_fork,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_process_template,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_process_wait,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4,False,False
+kernel/sched/core.c,perf_trace_sched_stat_runtime,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_null_args_perf_trace_run_bpf_submit_7,False,False
+kernel/sched/core.c,perf_trace_sched_switch,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21,False,False
+kernel/sched/core.c,perf_trace_sched_wake_idle_without_ipi,True,False,not rerun,,,False,,outside module functions cannot become BPF support: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,False,False
+kernel/sched/core.c,perf_trace_sched_wakeup_template,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/deadline.c,pick_earliest_pushable_dl_task,True,False,emitted,,,False,,,True,False
+kernel/sched/fair.c,pick_next_entity,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/deadline.c,pick_next_pushable_dl_task,True,False,emitted,,,False,,,True,False
+kernel/sched/rt.c,pick_next_pushable_task,True,False,emitted,,,False,,,True,False
+kernel/sched/fair.c,pick_next_task_fair,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,pick_task_dl,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,pick_task_fair,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/idle.c,pick_task_idle,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/rt.c,pick_task_rt,True,False,emitted,,,False,,,False,False
+kernel/sched/stop_task.c,pick_task_stop,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/fair.c,place_entity,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,play_idle_precise,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,post_init_entity_util_avg,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,preempt_model_str,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,preempt_schedule,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/core.c,preempt_schedule_common,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/core.c,preempt_schedule_irq,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,preempt_schedule_notrace,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/swait.c,prepare_to_swait_event,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/swait.c,prepare_to_swait_exclusive,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait.c,prepare_to_wait,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait.c,prepare_to_wait_event,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/wait.c,prepare_to_wait_exclusive,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/debug.c,print_cfs_rq,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/fair.c,print_cfs_stats,True,True,emitted,0,0,False,,,False,True
+kernel/sched/debug.c,print_dl_rq,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/deadline.c,print_dl_stats,True,False,emitted,,,False,,,False,False
+kernel/sched/debug.c,print_rt_rq,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/rt.c,print_rt_stats,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,prio_changed_dl,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,prio_changed_fair,True,True,emitted,0,0,False,,,False,True
+kernel/sched/idle.c,prio_changed_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,prio_changed_rt,True,False,emitted,,,False,,,False,False
+kernel/sched/stop_task.c,prio_changed_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/debug.c,proc_sched_set_task,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/debug.c,proc_sched_show_task,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/deadline.c,pull_dl_task,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/rt.c,pull_rt_task,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/core.c,push_cpu_stop,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/deadline.c,push_dl_task,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/deadline.c,push_dl_tasks,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,push_rt_task,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/rt.c,push_rt_tasks,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,put_prev_set_next_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,put_prev_task_dl,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/fair.c,put_prev_task_fair,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/idle.c,put_prev_task_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,put_prev_task_rt,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/stop_task.c,put_prev_task_stop,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,rate_limit_us_show,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,rate_limit_us_store,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/core.c,raw_spin_rq_lock_nested,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,raw_spin_rq_trylock,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,relax_compatible_cpus_allowed_ptr,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/core.c,release_user_cpus_ptr,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,remove_entity_load_avg,True,False,emitted,,,False,,,False,False
+kernel/sched/wait.c,remove_wait_queue,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/deadline.c,replenish_dl_entity,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/deadline.c,replenish_dl_new_period,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,requeue_delayed_entity,True,False,native,,,False,native-boundary,native-boundary: -6,True,False
+kernel/sched/rt.c,requeue_task_rt,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,resched_cpu,True,True,emitted,0,0,False,,,False,True
+kernel/sched/core.c,resched_curr,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,resched_curr_lazy,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/debug.c,resched_latency_warn,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/fair.c,reweight_task_fair,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/topology.c,rq_attach_root,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/deadline.c,rq_offline_dl,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,rq_offline_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,rq_offline_rt,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,rq_online_dl,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,rq_online_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,rq_online_rt,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/core.c,rt_mutex_post_schedule,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,rt_mutex_pre_schedule,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,rt_mutex_schedule,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,rt_mutex_setprio,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/rt.c,rt_task_fits_capacity,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/rt.c,rto_next_cpu,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,rto_push_irq_work_func,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/clock.c,running_clock,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,sched_balance_find_dst_cpu,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/fair.c,sched_balance_rq,False,False,not rerun,,,False,,"error: <unknown>:0:0: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",False,False
+kernel/sched/fair.c,sched_balance_softirq,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/fair.c,sched_balance_trigger,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,sched_cancel_fork,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,sched_cgroup_fork,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,sched_change_begin,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/core.c,sched_change_end,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/clock.c,sched_clock_cpu,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/clock.c,sched_clock_idle_sleep_event,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/clock.c,sched_clock_idle_wakeup_event,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/clock.c,sched_clock_init,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/clock.c,sched_clock_init_late,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/clock.c,sched_clock_stable,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/clock.c,sched_clock_tick,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/clock.c,sched_clock_tick_stable,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,sched_cpu_activate,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,sched_cpu_deactivate,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,sched_cpu_dying,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,sched_cpu_starting,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,sched_cpu_util,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,sched_cpu_wait_empty,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/topology.c,sched_debug_setup,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/deadline.c,sched_dl_do_global,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/deadline.c,sched_dl_global_validate,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,sched_dl_overflow,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/topology.c,sched_domains_mutex_lock,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,sched_domains_mutex_unlock,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,sched_exec,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/core.c,sched_fork,True,False,emitted,,,False,,,False,False
+kernel/sched/topology.c,sched_get_rd,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/syscalls.c,sched_getaffinity,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/idle.c,sched_idle_set_state,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/core.c,sched_init,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/debug.c,sched_init_debug,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/deadline.c,sched_init_dl_servers,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/topology.c,sched_init_domains,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/fair.c,sched_init_granularity,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/core.c,sched_init_smp,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,sched_post_fork,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/topology.c,sched_put_rd,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/rt.c,sched_rr_handler,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/rt.c,sched_rt_handler,True,False,not rerun,,,False,,LLVM ERROR: native-set proc_first_pos_non_zero_ignore: source ABI differs from matching-image FUNC_PROTO,False,False
+kernel/sched/syscalls.c,sched_set_fifo,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_set_fifo_low,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_set_fifo_secondary,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_set_normal,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,sched_set_stop_task,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_setaffinity,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/syscalls.c,sched_setattr,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_setattr_nocheck,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_setscheduler,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/syscalls.c,sched_setscheduler_nocheck,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,sched_show_task,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,sched_task_on_rq,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,sched_tick,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,sched_ttwu_pending,True,False,emitted,,,False,,,False,False
+kernel/sched/topology.c,sched_update_asym_prefer_cpu,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/fair.c,sched_update_scaling,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,sched_use_asym_prio,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,schedule,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,schedule_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,schedule_preempt_disabled,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,schedule_tail,True,False,emitted,,,False,,,False,False
+kernel/sched/topology.c,sd_degenerate,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,select_fallback_rq,True,False,emitted,,,False,,,True,False
+kernel/sched/fair.c,select_idle_core,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_2,True,False
+kernel/sched/core.c,select_task_rq,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,select_task_rq_dl,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/fair.c,select_task_rq_fair,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/idle.c,select_task_rq_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,select_task_rq_rt,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/stop_task.c,select_task_rq_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,set_cpus_allowed_common,True,True,emitted,0,0,False,,,False,True
+kernel/sched/deadline.c,set_cpus_allowed_dl,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/fair.c,set_cpus_allowed_fair,True,True,emitted,0,0,True,,,True,True
+kernel/sched/core.c,set_cpus_allowed_force,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,set_cpus_allowed_ptr,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,set_load_weight,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,set_next_task_dl,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,set_next_task_fair,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/idle.c,set_next_task_idle,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/rt.c,set_next_task_rt,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/stop_task.c,set_next_task_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,set_preempt_buddy,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,set_rq_offline,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,set_rq_online,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/topology.c,set_sched_topology,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/core.c,set_task_cpu,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/fair.c,set_task_max_allowed_capacity,True,False,emitted,,,False,,,False,False
+kernel/sched/syscalls.c,set_user_nice,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,setup_new_dl_entity,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,setup_proxy_exec,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/topology.c,setup_relax_domain_level,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/core.c,setup_resched_latency_warn_ms,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/fair.c,setup_sched_thermal_decay_shift,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/core.c,show_state_filter,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,single_task_running,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,splice_balance_callbacks,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/deadline.c,start_dl_timer,True,False,emitted,,,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_effective_cpu_perf,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cpufreq_schedutil.c,sugov_exit,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/cpufreq_schedutil.c,sugov_get_util,True,False,native,,,False,native-boundary,native-boundary: -6,True,False
+kernel/sched/cpufreq_schedutil.c,sugov_init,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_iowait_apply,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cpufreq_schedutil.c,sugov_iowait_boost,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/cpufreq_schedutil.c,sugov_irq_work,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_is_governor,True,True,emitted,0,0,False,,,False,True
+kernel/sched/cpufreq_schedutil.c,sugov_kthread_stop,True,False,emitted,-22,-22,False,,,True,False
+kernel/sched/cpufreq_schedutil.c,sugov_limits,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_should_update_freq,True,False,emitted,-13,-13,False,,,True,False
+kernel/sched/cpufreq_schedutil.c,sugov_start,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_stop,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_tunables_free,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/cpufreq_schedutil.c,sugov_update_shared,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/cpufreq_schedutil.c,sugov_update_single_freq,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/cpufreq_schedutil.c,sugov_update_single_perf,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/cpufreq_schedutil.c,sugov_work,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/swait.c,swake_up_all,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/swait.c,swake_up_all_locked,True,True,emitted,0,0,False,,,False,True
+kernel/sched/swait.c,swake_up_locked,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/swait.c,swake_up_one,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,switched_from_dl,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,switched_from_fair,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/rt.c,switched_from_rt,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,switched_to_dl,True,False,emitted,-22,-22,False,,,True,True
+kernel/sched/fair.c,switched_to_fair,True,True,emitted,0,0,False,,,False,True
+kernel/sched/rt.c,switched_to_rt,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,switching_from_fair,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/idle.c,switching_to_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/stop_task.c,switching_to_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/debug.c,sysrq_sched_debug_show,False,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,task_call_func,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,task_can_attach,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,task_contending,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/cputime.c,task_cputime_adjusted,True,True,emitted,0,0,False,,,False,True
+kernel/sched/core.c,task_curr,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/fair.c,task_dead_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,task_fork_dl,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,task_fork_fair,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,task_non_contending,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/syscalls.c,task_prio,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,task_rq_unlock,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/build_policy.c,task_rq_unlock.4934,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,task_sched_runtime,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,task_tick_dl,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/fair.c,task_tick_fair,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/idle.c,task_tick_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,task_tick_rt,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/stop_task.c,task_tick_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/deadline.c,task_woken_dl,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,task_woken_rt,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,tell_cpu_to_push,True,False,emitted,-22,-22,False,,,True,False
+kernel/sched/cputime.c,thread_group_cputime,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/cputime.c,thread_group_cputime_adjusted,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/topology.c,tl_cls_mask,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/topology.c,tl_mc_mask,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/topology.c,tl_pkg_mask,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/topology.c,tl_smt_mask,True,False,native,,,False,emit,native-entry: emitted_native_contract_result,False,False
+kernel/sched/core.c,to_ratio,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/build_policy.c,trace_cpu_idle,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,trace_event_raw_event_ipi_send_cpu,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_ipi_send_cpumask,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_kthread_stop,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_kthread_stop_ret,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_kthread_work_execute_end,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_kthread_work_execute_start,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_kthread_work_queue_work,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_migrate_task,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_pi_setprio,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_prepare_exec,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_process_exec,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_process_exit,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_process_fork,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_process_template,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_process_wait,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_stat_runtime,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_switch,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_wake_idle_without_ipi,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_event_raw_event_sched_wakeup_template,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_ipi_send_cpu,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_ipi_send_cpumask,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_kthread_stop,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_kthread_stop_ret,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_kthread_work_execute_end,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_kthread_work_execute_start,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_kthread_work_queue_work,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_migrate_task,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_pi_setprio,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_prepare_exec,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_process_exec,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_process_exit,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_process_fork,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_process_template,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_process_wait,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_stat_runtime,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_switch,True,False,not rerun,,,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False
+kernel/sched/core.c,trace_raw_output_sched_wake_idle_without_ipi,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,trace_raw_output_sched_wakeup_template,True,False,native,,,False,emit,native-entry: no_entry_trace_site,False,False
+kernel/sched/core.c,try_to_wake_up,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/completion.c,try_wait_for_completion,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,ttwu_do_activate,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/core.c,ttwu_queue_wakelist,True,True,emitted,0,0,False,,,False,True
+kernel/sched/rt.c,unregister_rt_sched_group,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,update_cfs_rq_load_avg,True,False,native,,,False,emit,native-entry: no_entry_trace_site,True,False
+kernel/sched/fair.c,update_curr,True,False,emitted,,,False,,,False,False
+kernel/sched/fair.c,update_curr_common,True,False,emitted,,,False,,,False,False
+kernel/sched/deadline.c,update_curr_dl,True,False,emitted,,,False,,,True,False
+kernel/sched/deadline.c,update_curr_dl_se,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/fair.c,update_curr_fair,True,True,emitted,0,0,False,,,False,True
+kernel/sched/idle.c,update_curr_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,update_curr_rt,True,False,emitted,,,False,,,False,False
+kernel/sched/stop_task.c,update_curr_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,update_deadline,True,False,emitted,,,False,,,False,False
+kernel/sched/pelt.c,update_dl_rq_load_avg,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/fair.c,update_group_capacity,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/fair.c,update_load_avg,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,update_max_interval,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/pelt.c,update_other_load_avgs,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/fair.c,update_protect_slice,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/core.c,update_rq_avg_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,update_rq_clock,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/pelt.c,update_rt_rq_load_avg,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/debug.c,update_sched_domain_debugfs,True,False,emitted,-13,-13,False,,,False,False
+kernel/sched/fair.c,update_se,True,False,native,,,False,emit,native-entry: emitted_native_contract_argument_1,False,False
+kernel/sched/wait_bit.c,var_wake_function,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/fair.c,vruntime_eligible,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,wait_bit_init,True,False,native,,,False,emit,native-entry: outside_live_core_text,False,False
+kernel/sched/completion.c,wait_for_common,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/completion.c,wait_for_common_io,True,False,native,,,False,native-boundary,native-boundary: -6,True,False
+kernel/sched/completion.c,wait_for_completion,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,wait_for_completion_interruptible,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,wait_for_completion_interruptible_timeout,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,wait_for_completion_io,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/completion.c,wait_for_completion_io_timeout,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/completion.c,wait_for_completion_killable,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,wait_for_completion_killable_timeout,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,wait_for_completion_state,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/completion.c,wait_for_completion_timeout,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,wait_task_inactive,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/wait.c,wait_woken,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,wake_bit_function,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/core.c,wake_q_add,False,False,not rerun,,,False,,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add at line 2165637458,False,False
+kernel/sched/core.c,wake_q_add_safe,False,False,not rerun,,,False,,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add_safe at line 2165637458,False,False
+kernel/sched/wait_bit.c,wake_up_bit,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,wake_up_if_idle,True,True,emitted,0,0,False,,,False,True
+kernel/sched/core.c,wake_up_new_task,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/core.c,wake_up_process,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/core.c,wake_up_q,True,False,emitted,,,False,,,False,False
+kernel/sched/core.c,wake_up_state,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait_bit.c,wake_up_var,True,False,native,,,False,native-boundary,native-boundary: -6,False,False
+kernel/sched/core.c,wakeup_preempt,True,False,native,,,False,image-link,image-link: 7,False,False
+kernel/sched/deadline.c,wakeup_preempt_dl,True,False,emitted,,,False,,,True,False
+kernel/sched/fair.c,wakeup_preempt_fair,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/idle.c,wakeup_preempt_idle,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/rt.c,wakeup_preempt_rt,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/stop_task.c,wakeup_preempt_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/wait.c,woken_wake_function,True,False,emitted,-22,-22,False,,,False,False
+kernel/sched/syscalls.c,yield,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/deadline.c,yield_task_dl,True,False,emitted,-13,-13,False,,,True,True
+kernel/sched/fair.c,yield_task_fair,True,False,emitted,-13,-13,False,,,True,False
+kernel/sched/rt.c,yield_task_rt,True,False,native,,,False,emit,emit: 1,True,False
+kernel/sched/stop_task.c,yield_task_stop,True,True,not rerun,0,0,False,,,False,True
+kernel/sched/syscalls.c,yield_to,True,False,native,,,False,emit,emit: 1,False,False
+kernel/sched/fair.c,yield_to_task_fair,True,False,emitted,-13,-13,False,,,True,True

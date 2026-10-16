@@ -1,0 +1,54 @@
+function,source_file,reused,status,wave,stage,reason
+select_fallback_rq,kernel/sched/core.c,True,compiled,,,
+__migrate_task,kernel/sched/core.c,False,compiled,providers-1,,
+preempt_schedule_common,kernel/sched/core.c,False,compiled,providers-1,,
+yield_task_fair,kernel/sched/fair.c,False,compiled,providers-1,,
+entity_lag,kernel/sched/fair.c,False,compiled,providers-1,,
+set_preempt_buddy,kernel/sched/fair.c,False,compiled,providers-1,,
+update_protect_slice,kernel/sched/fair.c,False,compiled,providers-1,,
+pick_next_pushable_task,kernel/sched/rt.c,True,compiled,,,
+find_lowest_rq,kernel/sched/rt.c,False,native,providers-1,emit,emit: 1
+find_lock_lowest_rq,kernel/sched/rt.c,False,native,providers-1,emit,emit: 1
+pull_rt_task,kernel/sched/rt.c,False,compiled,providers-2,,
+tell_cpu_to_push,kernel/sched/rt.c,False,compiled,providers-1,,
+requeue_task_rt,kernel/sched/rt.c,False,compiled,providers-1,,
+dequeue_pushable_task,kernel/sched/rt.c,True,compiled,,,
+enqueue_pushable_task,kernel/sched/rt.c,True,compiled,,,
+dequeue_rt_stack,kernel/sched/rt.c,False,compiled,providers-1,,
+wakeup_preempt_dl,kernel/sched/deadline.c,True,compiled,,,
+find_lock_later_rq,kernel/sched/deadline.c,False,native,providers-1,emit,emit: 1
+update_curr_dl,kernel/sched/deadline.c,True,compiled,,,
+pull_dl_task,kernel/sched/deadline.c,False,native,providers-2,emit,emit: 1
+pick_earliest_pushable_dl_task,kernel/sched/deadline.c,True,compiled,,,
+pick_next_pushable_dl_task,kernel/sched/deadline.c,True,compiled,,,
+find_later_rq,kernel/sched/deadline.c,False,native,providers-1,emit,emit: 1
+enqueue_pushable_dl_task,kernel/sched/deadline.c,True,compiled,,,
+task_contending,kernel/sched/deadline.c,False,native,providers-1,emit,emit: 1
+setup_new_dl_entity,kernel/sched/deadline.c,False,compiled,providers-1,,
+__getparam_dl,kernel/sched/deadline.c,False,compiled,providers-1,,
+dl_cpuset_cpumask_can_shrink,kernel/sched/deadline.c,False,compiled,providers-1,,
+dattrs_equal,kernel/sched/topology.c,False,compiled,providers-1,,
+do_sched_yield,kernel/sched/syscalls.c,False,native,providers-1,image-link,image-link: 7
+do_sched_setscheduler,kernel/sched/syscalls.c,False,native,providers-1,native-boundary,native-boundary: -6
+find_get_task,kernel/sched/syscalls.c,False,compiled,providers-1,,
+__sched_setaffinity,kernel/sched/syscalls.c,False,compiled,providers-1,,
+sched_setaffinity,kernel/sched/syscalls.c,False,compiled,providers-2,,
+sched_init_debug,kernel/sched/debug.c,False,compiled,providers-1,,
+sugov_update_single_freq,kernel/sched/cpufreq_schedutil.c,False,native,providers-1,emit,emit: 1
+sugov_should_update_freq,kernel/sched/cpufreq_schedutil.c,True,compiled,,,
+sugov_get_util,kernel/sched/cpufreq_schedutil.c,False,native,providers-1,native-boundary,native-boundary: -6
+get_next_freq,kernel/sched/cpufreq_schedutil.c,True,compiled,,,
+sugov_kthread_stop,kernel/sched/cpufreq_schedutil.c,True,compiled,,,
+cond_tick_broadcast_enter,kernel/sched/idle.c,False,compiled,providers-1,,
+cond_tick_broadcast_exit,kernel/sched/idle.c,False,compiled,providers-1,,
+__accumulate_pelt_segments,kernel/sched/pelt.c,False,compiled,providers-1,,
+__update_load_avg_cfs_rq,kernel/sched/pelt.c,False,compiled,providers-2,,
+wait_for_common_io,kernel/sched/completion.c,False,compiled,providers-1,,
+cpupri_set,kernel/sched/cpupri.c,True,compiled,,,
+__wait_on_bit,kernel/sched/wait_bit.c,False,native,providers-1,emit,emit: 1
+__wait_on_bit_lock,kernel/sched/wait_bit.c,False,native,providers-1,emit,emit: 1
+cpudl_clear,kernel/sched/cpudeadline.c,False,compiled,providers-2,,
+cpudl_heapify,kernel/sched/cpudeadline.c,False,compiled,providers-1,,
+cpudl_heapify_up,kernel/sched/cpudeadline.c,True,compiled,,,
+cpudl_set,kernel/sched/cpudeadline.c,False,native,providers-2,emit,emit: 1
+get_push_task,kernel/sched/build_policy.c,False,compiled,providers-1,,

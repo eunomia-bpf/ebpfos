@@ -27,6 +27,7 @@ def main():
     p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
     p.add_argument('--provider-manifest',type=Path,help='resolve needed compiled definitions from existing emitted artifacts')
     p.add_argument('--compiled-imports',type=Path,help='check and resolve source C imports before joining provider definitions')
+    p.add_argument('--body-only',action='store_true',help='compile callable bodies without requiring a replaceable native entry')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
     p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
@@ -65,7 +66,7 @@ def main():
     if a.provider_manifest:
         data=a.provider_manifest.read_bytes()
         for row in json.loads(gzip.decompress(data)if a.provider_manifest.suffix=='.gz'else data):
-            if row.get('status')!='emitted':continue
+            if row.get('status')not in ('emitted','compiled'):continue
             name=row['function']
             if name in providers:raise ValueError('duplicate compiled provider: '+name)
             providers[name]=dict(ir=str(Path(row['object']).with_name('component-final.bc')),fields=row['fields'])
@@ -99,7 +100,7 @@ def main():
         linked=w/('component'+suffix+'.bc')
         command('link'+suffix,['llvm-link-18',*[by_name[row['function']]for row in rows],'-o',linked])
         library=linked
-        if a.register_entry:
+        if a.register_entry and not a.body_only:
             members=w/('register-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
             library=w/('register-library'+suffix+'.bc')
             command('register-entries'+suffix,[a.register_entry.resolve(),linked,a.btf.resolve(),members,library,w/('register-report'+suffix+'.json')])
@@ -164,7 +165,7 @@ def main():
         if not failures and a.without_timed_loops:
             failures=[dict(function=row['function'],callee='',reason='native_entry_timed_loop',status='unsupported_context')
                 for row in verdict['functions']if row.get('checked_loop_branches',0)]
-        if not failures and a.live_entries_only:
+        if not failures and a.live_entries_only and not a.body_only:
             members=w/('abi-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
             checked=w/('abi-selection'+suffix+'.json')
             command('abi-selection'+suffix,[a.entry_abi.resolve(),library,a.btf.resolve(),members,checked],accepted=(0,6))
@@ -234,7 +235,7 @@ def main():
             writer=csv.writer(stream,delimiter='\t',lineterminator='\n');writer.writerow(columns);writer.writerows(sorted(supplied))
         (o/'fields.tsv.gz').write_bytes(gzip.compress((w/'fields.tsv').read_bytes()))
 
-    if a.entry_abi:
+    if a.entry_abi and not a.body_only:
         # Read-only native-entry planning keeps refused ABI/slot rows visible;
         # it creates no adapters and does not claim activation or admission.
         command('native-entry-abi',[a.entry_abi.resolve(),library,a.btf.resolve(),

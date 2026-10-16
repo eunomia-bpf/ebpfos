@@ -1,0 +1,4 @@
+function,same_object,same_fields
+set_cpus_allowed_fair,True,True
+set_cpus_allowed_dl,True,True
+__sched_setaffinity,True,True

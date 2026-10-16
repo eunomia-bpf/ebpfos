@@ -944,3 +944,5 @@ images then boot and pass the bounded record/COW differential; no partial
 image is counted and no new source snapshot is mixed in. Initial commands,
 compiler output and the retained-aggregate resumption remain under
 results/ev-eval-20261016-17/initial-build/ and the parent run directory.
+
+The [October16 scheduler provider/entry audit](../../experiments/sch-file-link/body-providers-20261016/analysis.md) repeats the incomplete LLVM reader include: IRReader supplies only a forward declaration of Module. Include llvm/IR/Module.h in the diagnostic itself before using getFunction or destroying its unique_ptr; the corrected build reads all42 emitted entry contracts. This host setup failure supplies no verifier or linking credit.

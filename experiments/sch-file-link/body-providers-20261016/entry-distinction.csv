@@ -1,0 +1,5 @@
+function,ordinary_status,ordinary_reason,body_status,body_has_native_site,body_object_exists
+entity_lag,native,emit: 1,compiled,False,True
+preempt_schedule_common,native,native-entry: no_entry_trace_site,compiled,False,True
+requeue_task_rt,native,emit: 1,compiled,False,True
+__accumulate_pelt_segments,native,emit: 1,compiled,False,True

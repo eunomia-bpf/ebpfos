@@ -1,0 +1,5 @@
+suite,controls,passed,host_pairs
+checked packet provider joins,24,24,1285
+checked source C joins,12,12,4097
+actual compiled-only entry distinction,4,4,0
+fresh native argument contracts,42,42,0

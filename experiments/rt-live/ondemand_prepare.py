@@ -14,12 +14,13 @@ def main():
  p.add_argument('--global-bounds-pass',type=Path)
  p.add_argument('--percpu-bounds-pass',type=Path)
  p.add_argument('--compiled-imports',type=Path)
+ p.add_argument('--body-only',action='store_true',help='emit compiled providers without claiming native-entry eligibility or verification')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  providers=set()
  if a.provider_manifest:
   payload=a.provider_manifest.read_bytes()
   providers={r['function']for r in json.loads(gzip.decompress(payload)if a.provider_manifest.suffix=='.gz'else payload)
-             if r.get('status')=='emitted'}
+             if r.get('status')in ('emitted','compiled')}
  (w/'functions.complete').unlink(missing_ok=True)
  initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
@@ -68,7 +69,9 @@ def main():
    (b/'native.def').write_text('\n'.join(declared)+'\n')
    stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-set,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
    item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
-   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
+   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),*(['--body-only']if a.body_only else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
+   if a.body_only:
+    return dict(function=name,module=row.get('module',a.module),status='compiled',object=str(b/'component/component.o'),fields=str(b/'component/fields.tsv'))
    sites=json.loads((b/'component/entry-sites.json').read_bytes());site=next((x for x in sites['entries']if x['function']==name),None)
    if site is None:
     refusal=next((x['status']for x in sites.get('refused',[])if x['function']==name),'no native entry emitted')
@@ -84,5 +87,5 @@ def main():
    # Publish an atomic snapshot as each independent unit finishes. A switch
    # can consume the ready prefix while other units continue compiling.
    temporary=w/'functions.json.tmp';temporary.write_text(json.dumps(results));temporary.replace(w/'functions.json')
- (o/'functions.json.gz').write_bytes(gzip.compress(json.dumps(results).encode()));final=w/'functions.json.tmp';final.write_text(json.dumps(results));final.replace(w/'functions.json');(w/'functions.complete').write_text(str(len(results))+'\n');print(json.dumps(dict(requested=len(rows),emitted=sum(x['status']=='emitted'for x in results),native=sum(x['status']=='native'for x in results))),flush=True)
+ (o/'functions.json.gz').write_bytes(gzip.compress(json.dumps(results).encode()));final=w/'functions.json.tmp';final.write_text(json.dumps(results));final.replace(w/'functions.json');(w/'functions.complete').write_text(str(len(results))+'\n');print(json.dumps(dict(requested=len(rows),emitted=sum(x['status']=='emitted'for x in results),compiled=sum(x['status']=='compiled'for x in results),native=sum(x['status']=='native'for x in results))),flush=True)
 if __name__=='__main__':main()
