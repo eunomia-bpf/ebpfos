@@ -1,0 +1,4 @@
+function,gap_scope,gap_instruction,gap_runtime_failed_body,before_own,before_stop,after_stop
+get_params,runtime KVM load refusal; WK own body admitted,89,update_curr_dl,admitted,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority
+put_prev_task_fair,named body rejected in KVM,64,,rejected,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",R1 must be referenced or trusted
+task_tick_fair,named body rejected in KVM,60,,rejected,"R3 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",R1 must be referenced or trusted

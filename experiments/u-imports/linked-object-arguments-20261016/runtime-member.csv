@@ -1,0 +1,2 @@
+function,evidence,own_body,failed_body,instruction,stop,producer,source_null_check,consumer,raw,sha256
+get_params,"retained SCH runtime load, not the new scoped recipe",admitted,update_curr_dl,89,R2 must be referenced or trusted,rq.curr: rcu_untrusted_ptr_or_null_task_struct,79,update_se,results/u-scheduler-trust-gap-20261016/get_params-runtime-before.verifier.gz,e16885448cfba38ddef3c36c041039e4244e813228089481b3b6389d58cb1177

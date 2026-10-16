@@ -5,6 +5,7 @@
 #include "callsite_contracts.h"
 #include "memory_call_contracts.h"
 #include "unreachable_exits.h"
+#include "object_arguments.h"
 #include "../native_set/cpu_storage_calls.h"
 #include "../idioms/pointer_predicates.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -28,6 +29,13 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
     unsigned storageCalls=ebpfos::native_set::outlineStorageCalls(module);
     if(storageCalls)llvm::errs()<<"NATIVE_STORAGE_CALLS "<<storageCalls<<'\n';
     changed |= storageCalls!=0;
+    if(const char *image=std::getenv("EBPFOS_TYPE_BTF")) {
+      unsigned arguments=component_link::reconcileObjectArguments(module,image);
+      if(arguments)llvm::errs()<<"LINKED_OBJECT_ARGUMENTS "<<arguments<<'\n';
+      // The shared analysis can also retain a nullable pointer selection as
+      // control flow without adding a parameter description.
+      changed=true;
+    }
     unsigned exits=component_link::materializeUnreachableExits(module);
     if(exits)llvm::errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
     changed |= exits!=0;

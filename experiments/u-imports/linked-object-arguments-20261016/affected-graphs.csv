@@ -1,0 +1,6 @@
+root,source_argument_requirements
+__sched_setscheduler,2
+enqueue_task_fair,1
+put_prev_task_fair,2
+set_cpus_allowed_dl,1
+task_tick_fair,2

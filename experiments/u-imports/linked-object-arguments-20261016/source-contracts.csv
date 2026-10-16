@@ -1,0 +1,9 @@
+root,function,parameter,before,after
+__sched_setscheduler,task_rq_unlock.4934,0,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+__sched_setscheduler,task_rq_unlock.4934,1,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+enqueue_task_fair,update_deadline,0,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+put_prev_task_fair,put_prev_task_fair,1,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+put_prev_task_fair,update_deadline,0,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+set_cpus_allowed_dl,set_cpus_allowed_dl,1,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+task_tick_fair,task_tick_fair,1,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"
+task_tick_fair,update_deadline,0,"!{!""btf_decl_tag"", !""arg:untrusted""}","!{!""btf_decl_tag"", !""arg:trusted""};!{!""btf_decl_tag"", !""arg:nullable""}"

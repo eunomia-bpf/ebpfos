@@ -1,0 +1,2952 @@
+function,arm,stop,failed_body,instruction,tail
+__dl_server_attach_root,before,R1 must be referenced or trusted,__dl_server_attach_root,27,"d: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (bf) r6 = r0                       ; R0=trusted_ptr_task_struct() R6=trusted_ptr_task_struct()
+2: (07) r6 += 432                     ; R6=trusted_ptr_task_struct(imm=432)
+3: (18) r1 = 0xffffffff81fef080       ; R1=percpu_ptr_rq()
+5: (85) call bpf_this_cpu_ptr#154     ; R0=ptr_rq()
+6: (bf) r1 = r6                       ; R1=trusted_ptr_task_struct(imm=432) R6=trusted_ptr_task_struct(imm=432)
+7: (bf) r2 = r0                       ; R2=ptr_rq()
+8: (85) call pc+2
+Func#1 ('__wk_btf_5f5f646c5f7365727665725f6174746163685f726f6f74') is global and assumed valid.
+9:
+9: (b4) w0 = 0                        ; R0=0
+10: (95) exit
+Validating __wk_btf_5f5f646c5f7365727665725f6174746163685f726f6f74() func#1...
+11: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+;  @ deadline.c:1878
+11: (55) if r1 != 0x0 goto pc+1       ; R1=untrusted_ptr_sched_dl_entity(id=1)
+12: (b7) r0 = 6
+
+from 11 to 13: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+13: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+;  @ sched.h:1376
+13: (55) if r2 != 0x0 goto pc+1       ; R2=untrusted_ptr_rq(id=2)
+14: (b7) r0 = 6
+
+from 13 to 15: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+15: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+;  @ deadline.c:0
+15: (79) r9 = *(u64 *)(r1 +48)        ; R1=untrusted_ptr_sched_dl_entity(id=1) R9=scalar()
+;  @ sched.h:1376
+16: (61) r7 = *(u32 *)(r2 +2664)      ; R2=untrusted_ptr_rq(id=2) R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ deadline.c:125
+17: (bc) w1 = w7                      ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+18: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=4)
+19: (55) if r0 != 0x0 goto pc+1       ; R0=0
+20: (b7) r0 = 6
+
+from 19 to 21: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar() R10=fp0
+21: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar() R10=fp0
+21: (79) r8 = *(u64 *)(r0 +2568)      ; R8=untrusted_ptr_or_null_root_domain(id=5)
+22: (55) if r8 != 0x0 goto pc+1       ; R8=0
+23: (b7) r0 = 6
+
+from 22 to 24: R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=untrusted_ptr_root_domain() R9=scalar() R10=fp0
+24: R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=untrusted_ptr_root_domain() R9=scalar() R10=fp0
+24: (7b) *(u64 *)(r10 -8) = r8        ; R8=untrusted_ptr_root_domain() R10=fp0 fp-8=untrusted_ptr_root_domain()
+25: (07) r8 += 64                     ; R8=untrusted_ptr_root_domain(imm=64)
+;  @ spinlock.h:535
+26: (bf) r1 = r8                      ; R1=untrusted_ptr_root_domain(imm=64) R8=untrusted_ptr_root_domain(imm=64)
+27: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+__dl_server_attach_root,after,R1 must be referenced or trusted,__dl_server_attach_root,27,"d: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (bf) r6 = r0                       ; R0=trusted_ptr_task_struct() R6=trusted_ptr_task_struct()
+2: (07) r6 += 432                     ; R6=trusted_ptr_task_struct(imm=432)
+3: (18) r1 = 0xffffffff81fef080       ; R1=percpu_ptr_rq()
+5: (85) call bpf_this_cpu_ptr#154     ; R0=ptr_rq()
+6: (bf) r1 = r6                       ; R1=trusted_ptr_task_struct(imm=432) R6=trusted_ptr_task_struct(imm=432)
+7: (bf) r2 = r0                       ; R2=ptr_rq()
+8: (85) call pc+2
+Func#1 ('__wk_btf_5f5f646c5f7365727665725f6174746163685f726f6f74') is global and assumed valid.
+9:
+9: (b4) w0 = 0                        ; R0=0
+10: (95) exit
+Validating __wk_btf_5f5f646c5f7365727665725f6174746163685f726f6f74() func#1...
+11: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+;  @ deadline.c:1878
+11: (55) if r1 != 0x0 goto pc+1       ; R1=untrusted_ptr_sched_dl_entity(id=1)
+12: (b7) r0 = 6
+
+from 11 to 13: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+13: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+;  @ sched.h:1376
+13: (55) if r2 != 0x0 goto pc+1       ; R2=untrusted_ptr_rq(id=2)
+14: (b7) r0 = 6
+
+from 13 to 15: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+15: R1=untrusted_ptr_sched_dl_entity(id=1) R2=untrusted_ptr_rq(id=2) R10=fp0
+;  @ deadline.c:0
+15: (79) r9 = *(u64 *)(r1 +48)        ; R1=untrusted_ptr_sched_dl_entity(id=1) R9=scalar()
+;  @ sched.h:1376
+16: (61) r7 = *(u32 *)(r2 +2664)      ; R2=untrusted_ptr_rq(id=2) R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ deadline.c:125
+17: (bc) w1 = w7                      ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+18: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=4)
+19: (55) if r0 != 0x0 goto pc+1       ; R0=0
+20: (b7) r0 = 6
+
+from 19 to 21: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar() R10=fp0
+21: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar() R10=fp0
+21: (79) r8 = *(u64 *)(r0 +2568)      ; R8=untrusted_ptr_or_null_root_domain(id=5)
+22: (55) if r8 != 0x0 goto pc+1       ; R8=0
+23: (b7) r0 = 6
+
+from 22 to 24: R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=untrusted_ptr_root_domain() R9=scalar() R10=fp0
+24: R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=untrusted_ptr_root_domain() R9=scalar() R10=fp0
+24: (7b) *(u64 *)(r10 -8) = r8        ; R8=untrusted_ptr_root_domain() R10=fp0 fp-8=untrusted_ptr_root_domain()
+25: (07) r8 += 64                     ; R8=untrusted_ptr_root_domain(imm=64)
+;  @ spinlock.h:535
+26: (bf) r1 = r8                      ; R1=untrusted_ptr_root_domain(imm=64) R8=untrusted_ptr_root_domain(imm=64)
+27: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+__sched_setscheduler,before,R1 must be referenced or trusted,__sched_setscheduler,111," frame0: parent state regs=r5 stack=:  R1=0 R2=P3 R5=P6 R7=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=pppp6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-72=pppp0
+mark_precise: frame0: last_idx 64 first_idx 266 subseq_idx 65
+mark_precise: frame0: regs=r5 stack= before 64: (04) w2 += -3
+mark_precise: frame0: regs=r5 stack= before 63: (bc) w2 = w5
+mark_precise: frame0: regs=r5 stack= before 50: (56) if w5 != 0x0 goto pc+12
+mark_precise: frame0: regs=r5 stack= before 49: (16) if w5 == 0x3 goto pc+1
+mark_precise: frame0: regs=r5 stack= before 48: (16) if w2 == 0x0 goto pc+76
+mark_precise: frame0: regs=r5 stack= before 47: (54) w2 &= 1
+mark_precise: frame0: regs=r5 stack= before 46: (61) r2 = *(u32 *)(r10 -32)
+mark_precise: frame0: regs=r5 stack= before 273: (16) if w2 == 0x0 goto pc-228
+mark_precise: frame0: regs=r5 stack= before 272: (b4) w1 = 0
+mark_precise: frame0: regs=r5 stack= before 271: (61) r2 = *(u32 *)(r9 +20)
+mark_precise: frame0: regs=r5 stack= before 270: (63) *(u32 *)(r10 -72) = r1
+mark_precise: frame0: regs=r5 stack= before 269: (b4) w1 = 0
+mark_precise: frame0: regs=r5 stack= before 268: (16) if w0 == 0x0 goto pc+39
+mark_precise: frame0: regs=r5 stack= before 267: (61) r5 = *(u32 *)(r10 -40)
+mark_precise: frame0: regs= stack=-40 before 266: (85) call pc+686
+mark_precise: frame0: parent state regs= stack=:  R1=untrusted_ptr_sched_attr(id=2) R2=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R3=scalar() R4=scalar() R5=6 R6=0xffffffea R7=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=ppppP6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+69: R5=6
+;  @ current.h:25
+100: (85) call bpf_get_current_task_btf#158   ; R0=trusted_ptr_task_struct()
+101: (bf) r8 = r0                     ; R8=trusted_ptr_task_struct()
+;  @ capability.c:342
+102: (55) if r8 != 0x0 goto pc+1      ; R8=trusted_ptr_task_struct()
+104: (79) r1 = *(u64 *)(r8 +1432)     ; R1=untrusted_ptr_or_null_cred(id=5) R8=trusted_ptr_task_struct()
+;  @ security.h:701
+105: (55) if r1 != 0x0 goto pc+1      ; R1=0
+106: (b7) r0 = 6
+
+from 105 to 107: R1=untrusted_ptr_cred() R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=pppp6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-72=pppp0
+107: R1=untrusted_ptr_cred() R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=pppp6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-72=pppp0
+107: (18) r2 = 0xffffffff81ed0480     ; R2=ptr_user_namespace()
+109: (b4) w3 = 23                     ; R3=23
+110: (b4) w4 = 0                      ; R4=0
+111: (85) call cap_capable#49274
+R1 must be referenced or trusted
+processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+"
+__sched_setscheduler,after,R1 must be referenced or trusted,__sched_setscheduler,111," frame0: parent state regs=r5 stack=:  R1=0 R2=P3 R5=P6 R7=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=pppp6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-72=pppp0
+mark_precise: frame0: last_idx 64 first_idx 266 subseq_idx 65
+mark_precise: frame0: regs=r5 stack= before 64: (04) w2 += -3
+mark_precise: frame0: regs=r5 stack= before 63: (bc) w2 = w5
+mark_precise: frame0: regs=r5 stack= before 50: (56) if w5 != 0x0 goto pc+12
+mark_precise: frame0: regs=r5 stack= before 49: (16) if w5 == 0x3 goto pc+1
+mark_precise: frame0: regs=r5 stack= before 48: (16) if w2 == 0x0 goto pc+76
+mark_precise: frame0: regs=r5 stack= before 47: (54) w2 &= 1
+mark_precise: frame0: regs=r5 stack= before 46: (61) r2 = *(u32 *)(r10 -32)
+mark_precise: frame0: regs=r5 stack= before 273: (16) if w2 == 0x0 goto pc-228
+mark_precise: frame0: regs=r5 stack= before 272: (b4) w1 = 0
+mark_precise: frame0: regs=r5 stack= before 271: (61) r2 = *(u32 *)(r9 +20)
+mark_precise: frame0: regs=r5 stack= before 270: (63) *(u32 *)(r10 -72) = r1
+mark_precise: frame0: regs=r5 stack= before 269: (b4) w1 = 0
+mark_precise: frame0: regs=r5 stack= before 268: (16) if w0 == 0x0 goto pc+39
+mark_precise: frame0: regs=r5 stack= before 267: (61) r5 = *(u32 *)(r10 -40)
+mark_precise: frame0: regs= stack=-40 before 266: (85) call pc+686
+mark_precise: frame0: parent state regs= stack=:  R1=untrusted_ptr_sched_attr(id=2) R2=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R3=scalar() R4=scalar() R5=6 R6=0xffffffea R7=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=ppppP6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+69: R5=6
+;  @ current.h:25
+100: (85) call bpf_get_current_task_btf#158   ; R0=trusted_ptr_task_struct()
+101: (bf) r8 = r0                     ; R8=trusted_ptr_task_struct()
+;  @ capability.c:342
+102: (55) if r8 != 0x0 goto pc+1      ; R8=trusted_ptr_task_struct()
+104: (79) r1 = *(u64 *)(r8 +1432)     ; R1=untrusted_ptr_or_null_cred(id=5) R8=trusted_ptr_task_struct()
+;  @ security.h:701
+105: (55) if r1 != 0x0 goto pc+1      ; R1=0
+106: (b7) r0 = 6
+
+from 105 to 107: R1=untrusted_ptr_cred() R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=pppp6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-72=pppp0
+107: R1=untrusted_ptr_cred() R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-24=0 fp-32=ppppscalar() fp-40=pppp6 fp-48=ppppscalar() fp-56=pppp6 fp-64=ppppscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-72=pppp0
+107: (18) r2 = 0xffffffff81ed0480     ; R2=ptr_user_namespace()
+109: (b4) w3 = 23                     ; R3=23
+110: (b4) w4 = 0                      ; R4=0
+111: (85) call cap_capable#49274
+R1 must be referenced or trusted
+processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+"
+__x64_sys_nice,before,R1 must be referenced or trusted,__x64_sys_nice,45,"ptr_task_struct() R8=Pscalar(smin=0x8000000080000000,smax=0x7fffffffffffffd8,umin=umin32=0x80000000,umax=0xffffffffffffffd8,smax32=-40,umax32=0xffffffd8,var_off=(0x80000000; 0xffffffff7fffffff)) R10=fp0
+mark_precise: frame0: last_idx 18 first_idx 8 subseq_idx 19
+mark_precise: frame0: regs=r8 stack= before 18: (04) w1 += -120
+mark_precise: frame0: regs=r8 stack= before 17: (0c) w1 += w7
+mark_precise: frame0: regs=r8 stack= before 16: (61) r1 = *(u32 *)(r6 +112)
+mark_precise: frame0: regs=r8 stack= before 14: (55) if r6 != 0x0 goto pc+1
+mark_precise: frame0: regs=r8 stack= before 13: (bf) r6 = r0
+mark_precise: frame0: regs=r8 stack= before 12: (85) call bpf_get_current_task_btf#158
+mark_precise: frame0: regs=r8 stack= before 10: (c6) if w7 s< 0x28 goto pc+1
+mark_precise: frame0: regs=r8 stack= before 9: (b4) w7 = -40
+mark_precise: frame0: regs=r8 stack= before 8: (66) if w8 s> 0xffffffd8 goto pc+1
+mark_precise: frame0: parent state regs=r8 stack=:  R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=Pscalar() R10=fp0
+mark_precise: frame0: last_idx 7 first_idx 4 subseq_idx 8
+mark_precise: frame0: regs=r8 stack= before 7: (bc) w7 = w8
+mark_precise: frame0: regs=r8 stack= before 6: (79) r8 = *(u64 *)(r1 +112)
+24: R8=scalar(smin=0x8000000080000000,smax=0x7fffffffffffffd8,umin=umin32=0x80000000,umax=0xffffffffffffffd8,smax32=-40,umax32=0xffffffd8,var_off=(0x80000000; 0xffffffff7fffffff))
+;  @ signal.h:761
+25: (79) r1 = *(u64 *)(r6 +1488)      ; R1=untrusted_ptr_or_null_signal_struct(id=2) R6=trusted_ptr_task_struct()
+26: (55) if r1 != 0x0 goto pc+1       ; R1=0
+27: (b7) r0 = 6
+
+from 26 to 28: R1=untrusted_ptr_signal_struct() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+28: R1=untrusted_ptr_signal_struct() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+28: (b4) w2 = 20                      ; R2=20
+;  @ syscalls.c:110
+29: (1c) w2 -= w7                     ; R2=40 R7=-20
+30: (bf) r8 = (s32)r2                 ; R2=40 R8=40
+;  @ signal.h:761
+31: (07) r1 += 600                    ; R1=untrusted_ptr_signal_struct(imm=600)
+32: (b7) r2 = 0                       ; R2=0
+33: (b7) r3 = 0                       ; R3=0
+34: (b7) r4 = 0                       ; R4=0
+35: (b7) r5 = 0                       ; R5=0
+36: (85) call pc+25
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65') is global and assumed valid.
+37: R0=scalar()
+;  @ syscalls.c:120
+37: (bd) if r8 <= r0 goto pc+14       ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=39,var_off=(0x0; 0x3f)) R8=40
+;  @ capability.c:342
+38: (79) r1 = *(u64 *)(r6 +1432)      ; R1=untrusted_ptr_or_null_cred(id=3) R6=trusted_ptr_task_struct()
+;  @ security.h:701
+39: (55) if r1 != 0x0 goto pc+1       ; R1=0
+40: (b7) r0 = 6
+
+from 39 to 41: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+41: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+41: (18) r2 = 0xffffffff81ed0480      ; R2=ptr_user_namespace()
+43: (b4) w3 = 23                      ; R3=23
+44: (b4) w4 = 0                       ; R4=0
+45: (85) call cap_capable#49274
+R1 must be referenced or trusted
+processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+"
+__x64_sys_nice,after,R1 must be referenced or trusted,__x64_sys_nice,45,"ptr_task_struct() R8=Pscalar(smin=0x8000000080000000,smax=0x7fffffffffffffd8,umin=umin32=0x80000000,umax=0xffffffffffffffd8,smax32=-40,umax32=0xffffffd8,var_off=(0x80000000; 0xffffffff7fffffff)) R10=fp0
+mark_precise: frame0: last_idx 18 first_idx 8 subseq_idx 19
+mark_precise: frame0: regs=r8 stack= before 18: (04) w1 += -120
+mark_precise: frame0: regs=r8 stack= before 17: (0c) w1 += w7
+mark_precise: frame0: regs=r8 stack= before 16: (61) r1 = *(u32 *)(r6 +112)
+mark_precise: frame0: regs=r8 stack= before 14: (55) if r6 != 0x0 goto pc+1
+mark_precise: frame0: regs=r8 stack= before 13: (bf) r6 = r0
+mark_precise: frame0: regs=r8 stack= before 12: (85) call bpf_get_current_task_btf#158
+mark_precise: frame0: regs=r8 stack= before 10: (c6) if w7 s< 0x28 goto pc+1
+mark_precise: frame0: regs=r8 stack= before 9: (b4) w7 = -40
+mark_precise: frame0: regs=r8 stack= before 8: (66) if w8 s> 0xffffffd8 goto pc+1
+mark_precise: frame0: parent state regs=r8 stack=:  R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=Pscalar() R10=fp0
+mark_precise: frame0: last_idx 7 first_idx 4 subseq_idx 8
+mark_precise: frame0: regs=r8 stack= before 7: (bc) w7 = w8
+mark_precise: frame0: regs=r8 stack= before 6: (79) r8 = *(u64 *)(r1 +112)
+24: R8=scalar(smin=0x8000000080000000,smax=0x7fffffffffffffd8,umin=umin32=0x80000000,umax=0xffffffffffffffd8,smax32=-40,umax32=0xffffffd8,var_off=(0x80000000; 0xffffffff7fffffff))
+;  @ signal.h:761
+25: (79) r1 = *(u64 *)(r6 +1488)      ; R1=untrusted_ptr_or_null_signal_struct(id=2) R6=trusted_ptr_task_struct()
+26: (55) if r1 != 0x0 goto pc+1       ; R1=0
+27: (b7) r0 = 6
+
+from 26 to 28: R1=untrusted_ptr_signal_struct() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+28: R1=untrusted_ptr_signal_struct() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+28: (b4) w2 = 20                      ; R2=20
+;  @ syscalls.c:110
+29: (1c) w2 -= w7                     ; R2=40 R7=-20
+30: (bf) r8 = (s32)r2                 ; R2=40 R8=40
+;  @ signal.h:761
+31: (07) r1 += 600                    ; R1=untrusted_ptr_signal_struct(imm=600)
+32: (b7) r2 = 0                       ; R2=0
+33: (b7) r3 = 0                       ; R3=0
+34: (b7) r4 = 0                       ; R4=0
+35: (b7) r5 = 0                       ; R5=0
+36: (85) call pc+25
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65') is global and assumed valid.
+37: R0=scalar()
+;  @ syscalls.c:120
+37: (bd) if r8 <= r0 goto pc+14       ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=39,var_off=(0x0; 0x3f)) R8=40
+;  @ capability.c:342
+38: (79) r1 = *(u64 *)(r6 +1432)      ; R1=untrusted_ptr_or_null_cred(id=3) R6=trusted_ptr_task_struct()
+;  @ security.h:701
+39: (55) if r1 != 0x0 goto pc+1       ; R1=0
+40: (b7) r0 = 6
+
+from 39 to 41: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+41: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R7=-20 R10=fp0
+41: (18) r2 = 0xffffffff81ed0480      ; R2=ptr_user_namespace()
+43: (b4) w3 = 23                      ; R3=23
+44: (b4) w4 = 0                       ; R4=0
+45: (85) call cap_capable#49274
+R1 must be referenced or trusted
+processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+"
+can_nice,before,R1 must be referenced or trusted,can_nice,29," pc+1
+     24: .......... (b7) r0 = 6
+     25: .1....6... (18) r2 = 0xffffffff81ed0480
+     27: .12...6... (b4) w3 = 23
+     28: .123..6... (b4) w4 = 0
+     29: .1234.6... (85) call cap_capable#49274
+     30: 0.....6... (bc) w1 = w0
+     31: .1....6... (56) if w1 != 0x0 goto pc+3
+     32: .1....6... (61) r2 = *(u32 *)(r6 +44)
+     33: .12...6... (44) w2 |= 256
+     34: .12...6... (63) *(u32 *)(r6 +44) = r2
+     35: .1........ (b4) w0 = 1
+     36: 01........ (16) if w1 == 0x0 goto pc+1
+     37: .......... (b4) w0 = 0
+     38: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (18) r1 = 0xffff88810024ed50       ; R1=map_value(ks=4,vs=4)
+3: (61) r2 = *(u32 *)(r1 +0)          ; R1=map_value(ks=4,vs=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (bf) r1 = r0                       ; R1=trusted_ptr_task_struct()
+5: (85) call pc+1
+Func#1 ('__wk_btf_63616e5f6e696365') is global and assumed valid.
+6: R0=scalar()
+6: (95) exit
+Validating __wk_btf_63616e5f6e696365() func#1...
+7: R1=untrusted_ptr_task_struct(id=1) R2=scalar() R10=fp0
+;  @ signal.h:761
+7: (55) if r1 != 0x0 goto pc+1        ; R1=untrusted_ptr_task_struct(id=1)
+8: (b7) r0 = 6
+
+from 7 to 9: R1=untrusted_ptr_task_struct(id=1) R2=scalar() R10=fp0
+9: R1=untrusted_ptr_task_struct(id=1) R2=scalar() R10=fp0
+9: (79) r1 = *(u64 *)(r1 +1488)       ; R1=untrusted_ptr_or_null_signal_struct(id=2)
+10: (55) if r1 != 0x0 goto pc+1       ; R1=0
+11: (b7) r0 = 6
+
+from 10 to 12: R1=untrusted_ptr_signal_struct() R2=scalar() R10=fp0
+12: R1=untrusted_ptr_signal_struct() R2=scalar() R10=fp0
+12: (b4) w3 = 20                      ; R3=20
+13: (1c) w3 -= w2                     ; R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+14: (bf) r2 = (s32)r3                 ; R2=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+15: (b4) w0 = 1                       ; R0=1
+16: (79) r1 = *(u64 *)(r1 +600)       ; R1=scalar()
+;  @ syscalls.c:120
+17: (bd) if r2 <= r1 goto pc+20       ; R1=scalar(umax=0xfffffffffffffffe) R2=scalar(smin=0xffffffff80000000,smax=0x7fffffff,umin=1)
+;  @ current.h:25
+18: (85) call bpf_get_current_task_btf#158    ; R0=trusted_ptr_task_struct()
+19: (bf) r6 = r0                      ; R6=trusted_ptr_task_struct()
+;  @ capability.c:342
+20: (55) if r6 != 0x0 goto pc+1       ; R6=trusted_ptr_task_struct()
+22: (79) r1 = *(u64 *)(r6 +1432)      ; R1=untrusted_ptr_or_null_cred(id=3) R6=trusted_ptr_task_struct()
+;  @ security.h:701
+23: (55) if r1 != 0x0 goto pc+1       ; R1=0
+24: (b7) r0 = 6
+
+from 23 to 25: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R10=fp0
+25: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R10=fp0
+25: (18) r2 = 0xffffffff81ed0480      ; R2=ptr_user_namespace()
+27: (b4) w3 = 23                      ; R3=23
+28: (b4) w4 = 0                       ; R4=0
+29: (85) call cap_capable#49274
+R1 must be referenced or trusted
+processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+can_nice,after,R1 must be referenced or trusted,can_nice,29," pc+1
+     24: .......... (b7) r0 = 6
+     25: .1....6... (18) r2 = 0xffffffff81ed0480
+     27: .12...6... (b4) w3 = 23
+     28: .123..6... (b4) w4 = 0
+     29: .1234.6... (85) call cap_capable#49274
+     30: 0.....6... (bc) w1 = w0
+     31: .1....6... (56) if w1 != 0x0 goto pc+3
+     32: .1....6... (61) r2 = *(u32 *)(r6 +44)
+     33: .12...6... (44) w2 |= 256
+     34: .12...6... (63) *(u32 *)(r6 +44) = r2
+     35: .1........ (b4) w0 = 1
+     36: 01........ (16) if w1 == 0x0 goto pc+1
+     37: .......... (b4) w0 = 0
+     38: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (18) r1 = 0xffff88810024af50       ; R1=map_value(ks=4,vs=4)
+3: (61) r2 = *(u32 *)(r1 +0)          ; R1=map_value(ks=4,vs=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (bf) r1 = r0                       ; R1=trusted_ptr_task_struct()
+5: (85) call pc+1
+Func#1 ('__wk_btf_63616e5f6e696365') is global and assumed valid.
+6: R0=scalar()
+6: (95) exit
+Validating __wk_btf_63616e5f6e696365() func#1...
+7: R1=untrusted_ptr_task_struct(id=1) R2=scalar() R10=fp0
+;  @ signal.h:761
+7: (55) if r1 != 0x0 goto pc+1        ; R1=untrusted_ptr_task_struct(id=1)
+8: (b7) r0 = 6
+
+from 7 to 9: R1=untrusted_ptr_task_struct(id=1) R2=scalar() R10=fp0
+9: R1=untrusted_ptr_task_struct(id=1) R2=scalar() R10=fp0
+9: (79) r1 = *(u64 *)(r1 +1488)       ; R1=untrusted_ptr_or_null_signal_struct(id=2)
+10: (55) if r1 != 0x0 goto pc+1       ; R1=0
+11: (b7) r0 = 6
+
+from 10 to 12: R1=untrusted_ptr_signal_struct() R2=scalar() R10=fp0
+12: R1=untrusted_ptr_signal_struct() R2=scalar() R10=fp0
+12: (b4) w3 = 20                      ; R3=20
+13: (1c) w3 -= w2                     ; R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+14: (bf) r2 = (s32)r3                 ; R2=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+15: (b4) w0 = 1                       ; R0=1
+16: (79) r1 = *(u64 *)(r1 +600)       ; R1=scalar()
+;  @ syscalls.c:120
+17: (bd) if r2 <= r1 goto pc+20       ; R1=scalar(umax=0xfffffffffffffffe) R2=scalar(smin=0xffffffff80000000,smax=0x7fffffff,umin=1)
+;  @ current.h:25
+18: (85) call bpf_get_current_task_btf#158    ; R0=trusted_ptr_task_struct()
+19: (bf) r6 = r0                      ; R6=trusted_ptr_task_struct()
+;  @ capability.c:342
+20: (55) if r6 != 0x0 goto pc+1       ; R6=trusted_ptr_task_struct()
+22: (79) r1 = *(u64 *)(r6 +1432)      ; R1=untrusted_ptr_or_null_cred(id=3) R6=trusted_ptr_task_struct()
+;  @ security.h:701
+23: (55) if r1 != 0x0 goto pc+1       ; R1=0
+24: (b7) r0 = 6
+
+from 23 to 25: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R10=fp0
+25: R1=untrusted_ptr_cred() R6=trusted_ptr_task_struct() R10=fp0
+25: (18) r2 = 0xffffffff81ed0480      ; R2=ptr_user_namespace()
+27: (b4) w3 = 23                      ; R3=23
+28: (b4) w4 = 0                       ; R4=0
+29: (85) call cap_capable#49274
+R1 must be referenced or trusted
+processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+dl_add_task_root_domain,before,R1 must be referenced or trusted,dl_add_task_root_domain,125,"R2=0 R3=0
+102: (57) r3 &= 1                     ; R3=0
+103: (55) if r3 != 0x0 goto pc+2
+mark_precise: frame0: last_idx 103 first_idx 96 subseq_idx -1
+mark_precise: frame0: regs=r3 stack= before 102: (57) r3 &= 1
+mark_precise: frame0: regs=r3 stack= before 101: (bf) r3 = r2
+mark_precise: frame0: regs=r2 stack= before 100: (77) r2 >>= 2
+mark_precise: frame0: regs=r2 stack= before 99: (07) r0 += 2
+mark_precise: frame0: regs=r2 stack= before 98: (55) if r3 != 0x0 goto pc+2
+mark_precise: frame0: regs=r2 stack= before 97: (57) r3 &= 3
+mark_precise: frame0: regs=r2 stack= before 96: (bf) r3 = r2
+mark_precise: frame0: parent state regs= stack=:  R0=28 R2=P0 R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R10=fp0 fp-16=scalar()
+103: R3=0
+104: (07) r0 += 1                     ; R0=31
+105: (77) r2 >>= 1                    ;
+106: (bf) r0 = r0                     ; R0=31
+;  @ deadline.c:3225
+107: (18) r1 = 0xffffffff81eec708     ; R1=ptr___btf_global_storage_10()
+109: (61) r1 = *(u32 *)(r1 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+110: (2e) if w1 > w0 goto pc+1        ; R0=31 R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))
+111: (b7) r0 = 6
+
+from 110 to 112: R0=31 R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R10=fp0 fp-16=scalar()
+112: R0=31 R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R10=fp0 fp-16=scalar()
+;  @ deadline.c:3226
+112: (bc) w1 = w0                     ; R0=31 R1=31
+113: (85) call __ebpfos_cpu_instance_72756e717565756573#29936         ; R0=trusted_ptr_or_null_rq(id=7)
+114: (bf) r9 = r0                     ; R9=trusted_ptr_or_null_rq(id=7)
+;  @ deadline.c:3227
+115: (55) if r9 != 0x0 goto pc+1      ; R9=0
+116: (b7) r0 = 6
+
+from 115 to 117: R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+117: R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+117: (79) r2 = *(u64 *)(r9 +2568)     ; R2=untrusted_ptr_or_null_root_domain(id=8) R9=trusted_ptr_rq()
+118: (55) if r2 != 0x0 goto pc+1      ; R2=0
+119: (b7) r0 = 6
+
+from 118 to 120: R2=untrusted_ptr_root_domain() R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+120: R2=untrusted_ptr_root_domain() R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+120: (7b) *(u64 *)(r10 -24) = r7      ; R7=trusted_ptr_task_struct(imm=1636) R10=fp0 fp-24=trusted_ptr_task_struct(imm=1636)
+121: (bf) r1 = r2                     ; R1=untrusted_ptr_root_domain() R2=untrusted_ptr_root_domain()
+122: (07) r1 += 64                    ; R1=untrusted_ptr_root_domain(imm=64)
+123: (bf) r7 = r2                     ; R2=untrusted_ptr_root_domain() R7=untrusted_ptr_root_domain()
+124: (7b) *(u64 *)(r10 -32) = r1      ; R1=untrusted_ptr_root_domain(imm=64) R10=fp0 fp-32=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3229
+125: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 113 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
+"
+dl_add_task_root_domain,after,R1 must be referenced or trusted,dl_add_task_root_domain,125,"R2=0 R3=0
+102: (57) r3 &= 1                     ; R3=0
+103: (55) if r3 != 0x0 goto pc+2
+mark_precise: frame0: last_idx 103 first_idx 96 subseq_idx -1
+mark_precise: frame0: regs=r3 stack= before 102: (57) r3 &= 1
+mark_precise: frame0: regs=r3 stack= before 101: (bf) r3 = r2
+mark_precise: frame0: regs=r2 stack= before 100: (77) r2 >>= 2
+mark_precise: frame0: regs=r2 stack= before 99: (07) r0 += 2
+mark_precise: frame0: regs=r2 stack= before 98: (55) if r3 != 0x0 goto pc+2
+mark_precise: frame0: regs=r2 stack= before 97: (57) r3 &= 3
+mark_precise: frame0: regs=r2 stack= before 96: (bf) r3 = r2
+mark_precise: frame0: parent state regs= stack=:  R0=28 R2=P0 R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R10=fp0 fp-16=scalar()
+103: R3=0
+104: (07) r0 += 1                     ; R0=31
+105: (77) r2 >>= 1                    ;
+106: (bf) r0 = r0                     ; R0=31
+;  @ deadline.c:3225
+107: (18) r1 = 0xffffffff81eec708     ; R1=ptr___btf_global_storage_10()
+109: (61) r1 = *(u32 *)(r1 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+110: (2e) if w1 > w0 goto pc+1        ; R0=31 R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))
+111: (b7) r0 = 6
+
+from 110 to 112: R0=31 R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R10=fp0 fp-16=scalar()
+112: R0=31 R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R10=fp0 fp-16=scalar()
+;  @ deadline.c:3226
+112: (bc) w1 = w0                     ; R0=31 R1=31
+113: (85) call __ebpfos_cpu_instance_72756e717565756573#29936         ; R0=trusted_ptr_or_null_rq(id=7)
+114: (bf) r9 = r0                     ; R9=trusted_ptr_or_null_rq(id=7)
+;  @ deadline.c:3227
+115: (55) if r9 != 0x0 goto pc+1      ; R9=0
+116: (b7) r0 = 6
+
+from 115 to 117: R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+117: R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+117: (79) r2 = *(u64 *)(r9 +2568)     ; R2=untrusted_ptr_or_null_root_domain(id=8) R9=trusted_ptr_rq()
+118: (55) if r2 != 0x0 goto pc+1      ; R2=0
+119: (b7) r0 = 6
+
+from 118 to 120: R2=untrusted_ptr_root_domain() R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+120: R2=untrusted_ptr_root_domain() R7=trusted_ptr_task_struct(imm=1636) R8=trusted_ptr_task_struct() R9=trusted_ptr_rq() R10=fp0 fp-16=scalar()
+120: (7b) *(u64 *)(r10 -24) = r7      ; R7=trusted_ptr_task_struct(imm=1636) R10=fp0 fp-24=trusted_ptr_task_struct(imm=1636)
+121: (bf) r1 = r2                     ; R1=untrusted_ptr_root_domain() R2=untrusted_ptr_root_domain()
+122: (07) r1 += 64                    ; R1=untrusted_ptr_root_domain(imm=64)
+123: (bf) r7 = r2                     ; R2=untrusted_ptr_root_domain() R7=untrusted_ptr_root_domain()
+124: (7b) *(u64 *)(r10 -32) = r1      ; R1=untrusted_ptr_root_domain(imm=64) R10=fp0 fp-32=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3229
+125: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 113 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
+"
+dl_bw_manage,before,R1 must be referenced or trusted,dl_bw_manage,36,"btf_646c5f62775f6d616e616765() func#1...
+11: R1=scalar() R2=scalar() R3=scalar() R10=fp0
+;  @ deadline.c:3791
+11: (7b) *(u64 *)(r10 -48) = r3       ; R3=scalar(id=1) R10=fp0 fp-48=scalar(id=1)
+12: (bc) w9 = w2                      ; R2=scalar() R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+13: (bc) w7 = w1                      ; R1=scalar() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ preempt.h:80
+14: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+16: (b7) r2 = 1                       ; R2=1
+17: (bf) r6 = r2                      ; R2=1 R6=1
+18: (85) call bpf_this_cpu_ptr#154    ; R0=ptr___percpu_layout()
+19: (07) r0 += 81964                  ; R0=ptr___percpu_layout(imm=0x1402c)
+20: (61) r3 = *(u32 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x1402c) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21: (04) w3 += 1                      ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+22: (63) *(u32 *)(r0 +0) = r3         ; R0=ptr___percpu_layout(imm=0x1402c) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23: (b4) w0 = 0                       ; R0=0
+24: (b4) w3 = 0                       ; R3=0
+;  @ deadline.c:125
+25: (bc) w1 = w9                      ; R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+26: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+27: (55) if r0 != 0x0 goto pc+1       ; R0=0
+28: (b7) r0 = 6
+
+from 27 to 29: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-48=scalar()
+29: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-48=scalar()
+29: (63) *(u32 *)(r10 -16) = r7       ; R7=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=ppppscalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+30: (79) r6 = *(u64 *)(r0 +2568)      ; R6=untrusted_ptr_or_null_root_domain(id=5)
+31: (55) if r6 != 0x0 goto pc+1       ; R6=0
+32: (b7) r0 = 6
+
+from 31 to 33: R6=untrusted_ptr_root_domain() R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=ppppscalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-48=scalar()
+33: R6=untrusted_ptr_root_domain() R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=ppppscalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-48=scalar()
+33: (bf) r7 = r6                      ; R6=untrusted_ptr_root_domain() R7=untrusted_ptr_root_domain()
+34: (07) r7 += 64                     ; R7=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3800
+35: (bf) r1 = r7                      ; R1=untrusted_ptr_root_domain(imm=64) R7=untrusted_ptr_root_domain(imm=64)
+36: (85) call _raw_spin_lock_irqsave#34884
+R1 must be referenced or trusted
+processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+dl_bw_manage,after,R1 must be referenced or trusted,dl_bw_manage,36,"btf_646c5f62775f6d616e616765() func#1...
+11: R1=scalar() R2=scalar() R3=scalar() R10=fp0
+;  @ deadline.c:3791
+11: (7b) *(u64 *)(r10 -48) = r3       ; R3=scalar(id=1) R10=fp0 fp-48=scalar(id=1)
+12: (bc) w9 = w2                      ; R2=scalar() R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+13: (bc) w7 = w1                      ; R1=scalar() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ preempt.h:80
+14: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+16: (b7) r2 = 1                       ; R2=1
+17: (bf) r6 = r2                      ; R2=1 R6=1
+18: (85) call bpf_this_cpu_ptr#154    ; R0=ptr___percpu_layout()
+19: (07) r0 += 81964                  ; R0=ptr___percpu_layout(imm=0x1402c)
+20: (61) r3 = *(u32 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x1402c) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21: (04) w3 += 1                      ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+22: (63) *(u32 *)(r0 +0) = r3         ; R0=ptr___percpu_layout(imm=0x1402c) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23: (b4) w0 = 0                       ; R0=0
+24: (b4) w3 = 0                       ; R3=0
+;  @ deadline.c:125
+25: (bc) w1 = w9                      ; R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+26: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+27: (55) if r0 != 0x0 goto pc+1       ; R0=0
+28: (b7) r0 = 6
+
+from 27 to 29: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-48=scalar()
+29: R0=trusted_ptr_rq() R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-48=scalar()
+29: (63) *(u32 *)(r10 -16) = r7       ; R7=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=ppppscalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+30: (79) r6 = *(u64 *)(r0 +2568)      ; R6=untrusted_ptr_or_null_root_domain(id=5)
+31: (55) if r6 != 0x0 goto pc+1       ; R6=0
+32: (b7) r0 = 6
+
+from 31 to 33: R6=untrusted_ptr_root_domain() R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=ppppscalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-48=scalar()
+33: R6=untrusted_ptr_root_domain() R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=ppppscalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-48=scalar()
+33: (bf) r7 = r6                      ; R6=untrusted_ptr_root_domain() R7=untrusted_ptr_root_domain()
+34: (07) r7 += 64                     ; R7=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3800
+35: (bf) r1 = r7                      ; R1=untrusted_ptr_root_domain(imm=64) R7=untrusted_ptr_root_domain(imm=64)
+36: (85) call _raw_spin_lock_irqsave#34884
+R1 must be referenced or trusted
+processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+dl_rq_change_utilization,before,R1 must be referenced or trusted,dl_rq_change_utilization,56," +80)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_sched_dl_entity()
+23: (54) w1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+;  @ deadline.c:287
+24: (56) if w1 != 0x0 goto pc+35      ; R1=0
+;  @ deadline.c:229
+25: (55) if r7 != 0x0 goto pc+1       ; R7=0
+26: (b7) r0 = 6
+
+from 25 to 27: R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+27: R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+;  @ deadline.c:288
+27: (79) r2 = *(u64 *)(r8 +48)        ; R2=scalar() R8=trusted_ptr_sched_dl_entity()
+;  @ deadline.c:229
+28: (79) r3 = *(u64 *)(r7 +2112)      ; R3=scalar() R7=trusted_ptr_rq()
+;  @ deadline.c:234
+29: (bf) r1 = r3                      ; R1=scalar(id=4) R3=scalar(id=4)
+30: (1f) r1 -= r2                     ; R1=scalar() R2=scalar()
+31: (b4) w2 = 1                       ; R2=1
+32: (2d) if r1 > r3 goto pc+1         ; R1=scalar() R3=scalar(id=4)
+33: (b4) w2 = 0                       ; R2=0
+34: (b7) r3 = 0                       ; R3=0
+35: (56) if w2 != 0x0 goto pc+1
+mark_precise: frame0: last_idx 35 first_idx 27 subseq_idx -1
+mark_precise: frame0: regs=r2 stack= before 34: (b7) r3 = 0
+mark_precise: frame0: regs=r2 stack= before 33: (b4) w2 = 0
+35: R2=0
+36: (bf) r3 = r1                      ; R3=scalar()
+;  @ deadline.c:0
+37: (7b) *(u64 *)(r7 +2112) = r3      ; R3=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:1376
+38: (61) r2 = *(u32 *)(r7 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_rq()
+;  @ sched.h:3501
+39: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+41: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=6)
+42: (55) if r0 != 0x0 goto pc+1       ; R0=0
+43: (b7) r0 = 6
+
+from 42 to 44: R0=ptr___percpu_layout() R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+44: R0=ptr___percpu_layout() R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+44: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+45: (79) r1 = *(u64 *)(r0 +0)         ; R1=untrusted_ptr_or_null_update_util_data(id=7)
+;  @ sched.h:3503
+46: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+47: (79) r2 = *(u64 *)(r7 +2512)      ; R2=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:3504
+48: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+49: (7b) *(u64 *)(r10 -16) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+50: (7b) *(u64 *)(r10 -32) = r2       ; R2=scalar(id=8) R10=fp0 fp-32=scalar(id=8)
+51: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+52: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+53: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+54: (07) r2 += -32                    ; R2=fp-32
+;  @ sched.h:3504
+55: (b4) w3 = 32                      ; R3=32
+56: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+dl_rq_change_utilization,after,R1 must be referenced or trusted,dl_rq_change_utilization,56," +80)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_sched_dl_entity()
+23: (54) w1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+;  @ deadline.c:287
+24: (56) if w1 != 0x0 goto pc+35      ; R1=0
+;  @ deadline.c:229
+25: (55) if r7 != 0x0 goto pc+1       ; R7=0
+26: (b7) r0 = 6
+
+from 25 to 27: R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+27: R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+;  @ deadline.c:288
+27: (79) r2 = *(u64 *)(r8 +48)        ; R2=scalar() R8=trusted_ptr_sched_dl_entity()
+;  @ deadline.c:229
+28: (79) r3 = *(u64 *)(r7 +2112)      ; R3=scalar() R7=trusted_ptr_rq()
+;  @ deadline.c:234
+29: (bf) r1 = r3                      ; R1=scalar(id=4) R3=scalar(id=4)
+30: (1f) r1 -= r2                     ; R1=scalar() R2=scalar()
+31: (b4) w2 = 1                       ; R2=1
+32: (2d) if r1 > r3 goto pc+1         ; R1=scalar() R3=scalar(id=4)
+33: (b4) w2 = 0                       ; R2=0
+34: (b7) r3 = 0                       ; R3=0
+35: (56) if w2 != 0x0 goto pc+1
+mark_precise: frame0: last_idx 35 first_idx 27 subseq_idx -1
+mark_precise: frame0: regs=r2 stack= before 34: (b7) r3 = 0
+mark_precise: frame0: regs=r2 stack= before 33: (b4) w2 = 0
+35: R2=0
+36: (bf) r3 = r1                      ; R3=scalar()
+;  @ deadline.c:0
+37: (7b) *(u64 *)(r7 +2112) = r3      ; R3=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:1376
+38: (61) r2 = *(u32 *)(r7 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_rq()
+;  @ sched.h:3501
+39: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+41: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=6)
+42: (55) if r0 != 0x0 goto pc+1       ; R0=0
+43: (b7) r0 = 6
+
+from 42 to 44: R0=ptr___percpu_layout() R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+44: R0=ptr___percpu_layout() R6=scalar() R7=trusted_ptr_rq() R8=trusted_ptr_sched_dl_entity() R10=fp0
+44: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+45: (79) r1 = *(u64 *)(r0 +0)         ; R1=untrusted_ptr_or_null_update_util_data(id=7)
+;  @ sched.h:3503
+46: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+47: (79) r2 = *(u64 *)(r7 +2512)      ; R2=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:3504
+48: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+49: (7b) *(u64 *)(r10 -16) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+50: (7b) *(u64 *)(r10 -32) = r2       ; R2=scalar(id=8) R10=fp0 fp-32=scalar(id=8)
+51: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+52: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+53: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+54: (07) r2 += -32                    ; R2=fp-32
+;  @ sched.h:3504
+55: (b4) w3 = 32                      ; R3=32
+56: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+dl_server_apply_params,before,R1 must be referenced or trusted,dl_server_apply_params,59,"ff00000))
+;  @ math64.h:69
+38: (3f) r1 /= r6                     ; R1=scalar() R6=scalar(umin=1)
+;  @ deadline.c:1895
+39: (55) if r7 != 0x0 goto pc+1       ; R7=trusted_ptr_sched_dl_entity()
+41: (7b) *(u64 *)(r10 -88) = r3       ; R3=scalar(id=6) R10=fp0 fp-88=scalar(id=6)
+42: (63) *(u32 *)(r10 -40) = r4       ; R4=scalar() R10=fp0 fp-40=????scalar()
+43: (7b) *(u64 *)(r10 -16) = r1       ; R1=scalar(id=7) R10=fp0 fp-16=scalar(id=7)
+44: (79) r1 = *(u64 *)(r7 +248)       ; R1=untrusted_ptr_or_null_rq(id=8) R7=trusted_ptr_sched_dl_entity()
+;  @ sched.h:1376
+45: (55) if r1 != 0x0 goto pc+1       ; R1=0
+46: (b7) r0 = 6
+
+from 45 to 47: R1=untrusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R10=fp0 fp-16=scalar(id=7) fp-40=ppppscalar() fp-88=scalar(id=6)
+47: R1=untrusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R10=fp0 fp-16=scalar(id=7) fp-40=ppppscalar() fp-88=scalar(id=6)
+47: (7b) *(u64 *)(r10 -64) = r1       ; R1=untrusted_ptr_rq() R10=fp0 fp-64=untrusted_ptr_rq()
+48: (81) r9 = *(s32 *)(r1 +2664)      ; R1=untrusted_ptr_rq() R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+;  @ deadline.c:125
+49: (bc) w1 = w9                      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+50: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=9)
+51: (55) if r0 != 0x0 goto pc+1       ; R0=0
+52: (b7) r0 = 6
+
+from 51 to 53: R0=trusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+53: R0=trusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+53: (79) r1 = *(u64 *)(r0 +2568)      ; R1=untrusted_ptr_or_null_root_domain(id=10)
+54: (55) if r1 != 0x0 goto pc+1       ; R1=0
+55: (b7) r0 = 6
+
+from 54 to 56: R1=untrusted_ptr_root_domain() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+56: R1=untrusted_ptr_root_domain() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+56: (7b) *(u64 *)(r10 -8) = r1        ; R1=untrusted_ptr_root_domain() R10=fp0 fp-8=untrusted_ptr_root_domain()
+57: (07) r1 += 64                     ; R1=untrusted_ptr_root_domain(imm=64)
+58: (7b) *(u64 *)(r10 -32) = r1       ; R1=untrusted_ptr_root_domain(imm=64) R10=fp0 fp-32=untrusted_ptr_root_domain(imm=64)
+;  @ spinlock.h:535
+59: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+dl_server_apply_params,after,R1 must be referenced or trusted,dl_server_apply_params,59,"ff00000))
+;  @ math64.h:69
+38: (3f) r1 /= r6                     ; R1=scalar() R6=scalar(umin=1)
+;  @ deadline.c:1895
+39: (55) if r7 != 0x0 goto pc+1       ; R7=trusted_ptr_sched_dl_entity()
+41: (7b) *(u64 *)(r10 -88) = r3       ; R3=scalar(id=6) R10=fp0 fp-88=scalar(id=6)
+42: (63) *(u32 *)(r10 -40) = r4       ; R4=scalar() R10=fp0 fp-40=????scalar()
+43: (7b) *(u64 *)(r10 -16) = r1       ; R1=scalar(id=7) R10=fp0 fp-16=scalar(id=7)
+44: (79) r1 = *(u64 *)(r7 +248)       ; R1=untrusted_ptr_or_null_rq(id=8) R7=trusted_ptr_sched_dl_entity()
+;  @ sched.h:1376
+45: (55) if r1 != 0x0 goto pc+1       ; R1=0
+46: (b7) r0 = 6
+
+from 45 to 47: R1=untrusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R10=fp0 fp-16=scalar(id=7) fp-40=ppppscalar() fp-88=scalar(id=6)
+47: R1=untrusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R10=fp0 fp-16=scalar(id=7) fp-40=ppppscalar() fp-88=scalar(id=6)
+47: (7b) *(u64 *)(r10 -64) = r1       ; R1=untrusted_ptr_rq() R10=fp0 fp-64=untrusted_ptr_rq()
+48: (81) r9 = *(s32 *)(r1 +2664)      ; R1=untrusted_ptr_rq() R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+;  @ deadline.c:125
+49: (bc) w1 = w9                      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+50: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=9)
+51: (55) if r0 != 0x0 goto pc+1       ; R0=0
+52: (b7) r0 = 6
+
+from 51 to 53: R0=trusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+53: R0=trusted_ptr_rq() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+53: (79) r1 = *(u64 *)(r0 +2568)      ; R1=untrusted_ptr_or_null_root_domain(id=10)
+54: (55) if r1 != 0x0 goto pc+1       ; R1=0
+55: (b7) r0 = 6
+
+from 54 to 56: R1=untrusted_ptr_root_domain() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+56: R1=untrusted_ptr_root_domain() R6=scalar(umin=1) R7=trusted_ptr_sched_dl_entity() R8=scalar(umax=0xfffffffffffffffe) R9=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R10=fp0 fp-16=scalar() fp-40=ppppscalar() fp-64=untrusted_ptr_rq() fp-88=scalar()
+56: (7b) *(u64 *)(r10 -8) = r1        ; R1=untrusted_ptr_root_domain() R10=fp0 fp-8=untrusted_ptr_root_domain()
+57: (07) r1 += 64                     ; R1=untrusted_ptr_root_domain(imm=64)
+58: (7b) *(u64 *)(r10 -32) = r1       ; R1=untrusted_ptr_root_domain(imm=64) R10=fp0 fp-32=untrusted_ptr_root_domain(imm=64)
+;  @ spinlock.h:535
+59: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+dl_server_start,before,R1 must be referenced or trusted,dl_server_start,33,"274') is global and assumed valid.
+4:
+4: (b4) w0 = 0                        ; R0=0
+5: (95) exit
+Validating __wk_btf_646c5f7365727665725f7374617274() func#1...
+6: R1=trusted_ptr_or_null_sched_dl_entity(id=1) R10=fp0
+;  @ deadline.c:1792
+6: (bf) r6 = r1                       ; R6=trusted_ptr_or_null_sched_dl_entity(id=1)
+;  @ deadline.c:1794
+7: (55) if r6 != 0x0 goto pc+1        ; R6=0
+8: (b7) r0 = 6
+
+from 7 to 9: R6=trusted_ptr_sched_dl_entity() R10=fp0
+9: R6=trusted_ptr_sched_dl_entity() R10=fp0
+;  @ deadline.c:1796
+9: (69) r1 = *(u16 *)(r6 +84)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=trusted_ptr_sched_dl_entity()
+10: (bc) w2 = w1                      ; R1=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R2=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+11: (54) w2 &= 65023                  ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfdff,var_off=(0x0; 0xfdff))
+12: (6b) *(u16 *)(r6 +84) = r2        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfdff,var_off=(0x0; 0xfdff)) R6=trusted_ptr_sched_dl_entity()
+;  @ deadline.c:1797
+13: (54) w1 &= 48                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=48,var_off=(0x0; 0x30))
+14: (56) if w1 != 0x10 goto pc+78     ; R1=16
+15: (79) r1 = *(u64 *)(r6 +24)        ; R1=scalar() R6=trusted_ptr_sched_dl_entity()
+16: (15) if r1 == 0x0 goto pc+76      ; R1=scalar(umin=1)
+;  @ deadline.c:0
+17: (79) r7 = *(u64 *)(r6 +248)       ; R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_or_null_rq(id=3)
+;  @ deadline.c:1803
+18: (55) if r7 != 0x0 goto pc+1       ; R7=0
+19: (b7) r0 = 6
+
+from 18 to 20: R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+20: R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+20: (79) r1 = *(u64 *)(r7 +16)        ; R1=untrusted_ptr_or_null_task_struct(id=4) R7=untrusted_ptr_rq()
+21: (55) if r1 != 0x0 goto pc+1       ; R1=0
+22: (b7) r0 = 6
+
+from 21 to 23: R1=untrusted_ptr_task_struct() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+23: R1=untrusted_ptr_task_struct() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+23: (79) r1 = *(u64 *)(r1 +712)       ; R1=untrusted_ptr_or_null_sched_class(id=5)
+24: (55) if r1 != 0x0 goto pc+1       ; R1=0
+25: (b7) r0 = 6
+
+from 24 to 26: R1=untrusted_ptr_sched_class() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+26: R1=untrusted_ptr_sched_class() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+26: (79) r1 = *(u64 *)(r1 +224)       ; R1=rdonly_untrusted_mem(sz=0)
+27: (7b) *(u64 *)(r10 -16) = r1       ; R1=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+28: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+29: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+30: (07) r2 += -16                    ; R2=fp-16
+31: (bf) r1 = r7                      ; R1=untrusted_ptr_rq() R7=untrusted_ptr_rq()
+32: (b4) w3 = 16                      ; R3=16
+33: (85) call __ebpfos_checked_status_p4965#29218
+R1 must be referenced or trusted
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+dl_server_start,after,R1 must be referenced or trusted,dl_server_start,33,"274') is global and assumed valid.
+4:
+4: (b4) w0 = 0                        ; R0=0
+5: (95) exit
+Validating __wk_btf_646c5f7365727665725f7374617274() func#1...
+6: R1=trusted_ptr_or_null_sched_dl_entity(id=1) R10=fp0
+;  @ deadline.c:1792
+6: (bf) r6 = r1                       ; R6=trusted_ptr_or_null_sched_dl_entity(id=1)
+;  @ deadline.c:1794
+7: (55) if r6 != 0x0 goto pc+1        ; R6=0
+8: (b7) r0 = 6
+
+from 7 to 9: R6=trusted_ptr_sched_dl_entity() R10=fp0
+9: R6=trusted_ptr_sched_dl_entity() R10=fp0
+;  @ deadline.c:1796
+9: (69) r1 = *(u16 *)(r6 +84)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=trusted_ptr_sched_dl_entity()
+10: (bc) w2 = w1                      ; R1=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R2=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+11: (54) w2 &= 65023                  ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfdff,var_off=(0x0; 0xfdff))
+12: (6b) *(u16 *)(r6 +84) = r2        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfdff,var_off=(0x0; 0xfdff)) R6=trusted_ptr_sched_dl_entity()
+;  @ deadline.c:1797
+13: (54) w1 &= 48                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=48,var_off=(0x0; 0x30))
+14: (56) if w1 != 0x10 goto pc+78     ; R1=16
+15: (79) r1 = *(u64 *)(r6 +24)        ; R1=scalar() R6=trusted_ptr_sched_dl_entity()
+16: (15) if r1 == 0x0 goto pc+76      ; R1=scalar(umin=1)
+;  @ deadline.c:0
+17: (79) r7 = *(u64 *)(r6 +248)       ; R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_or_null_rq(id=3)
+;  @ deadline.c:1803
+18: (55) if r7 != 0x0 goto pc+1       ; R7=0
+19: (b7) r0 = 6
+
+from 18 to 20: R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+20: R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+20: (79) r1 = *(u64 *)(r7 +16)        ; R1=untrusted_ptr_or_null_task_struct(id=4) R7=untrusted_ptr_rq()
+21: (55) if r1 != 0x0 goto pc+1       ; R1=0
+22: (b7) r0 = 6
+
+from 21 to 23: R1=untrusted_ptr_task_struct() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+23: R1=untrusted_ptr_task_struct() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+23: (79) r1 = *(u64 *)(r1 +712)       ; R1=untrusted_ptr_or_null_sched_class(id=5)
+24: (55) if r1 != 0x0 goto pc+1       ; R1=0
+25: (b7) r0 = 6
+
+from 24 to 26: R1=untrusted_ptr_sched_class() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+26: R1=untrusted_ptr_sched_class() R6=trusted_ptr_sched_dl_entity() R7=untrusted_ptr_rq() R10=fp0
+26: (79) r1 = *(u64 *)(r1 +224)       ; R1=rdonly_untrusted_mem(sz=0)
+27: (7b) *(u64 *)(r10 -16) = r1       ; R1=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+28: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+29: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+30: (07) r2 += -16                    ; R2=fp-16
+31: (bf) r1 = r7                      ; R1=untrusted_ptr_rq() R7=untrusted_ptr_rq()
+32: (b4) w3 = 16                      ; R3=16
+33: (85) call __ebpfos_checked_status_p4965#29218
+R1 must be referenced or trusted
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+dump_cpu_task,before,R1 must be referenced or trusted,dump_cpu_task,42,".. (55) if r0 != 0x0 goto pc+14
+     27: .......... (b7) r0 = 6
+     28: ......6... (bc) w2 = w6
+     29: ..2...6... (54) w2 &= 63
+     30: ..2...6... (04) w2 += 1
+     31: ..2...6... (67) r2 <<= 3
+     32: ..2...6... (18) r1 = 0xffffffff8199a5f0
+     34: .12...6... (0f) r1 += r2
+     35: .1....6... (74) w6 >>= 6
+     36: .1....6... (67) r6 <<= 3
+     37: .1....6... (1f) r1 -= r6
+     38: .1........ (b4) w2 = -1
+     39: .12....... (85) call __ebpfos_native_callback_2_29_nmi_trigger_cpumask_backtrace_nmi_raise_cpu_backtrace#30182
+     40: 0......... (95) exit
+     41: 0......... (bf) r1 = r0
+     42: .1........ (85) call show_regs#68140
+     43: 0......... (05) goto pc-4
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (18) r1 = 0xffff88810024ef50       ; R1=map_value(ks=4,vs=4)
+2: (61) r1 = *(u32 *)(r1 +0)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (85) call pc+2
+Func#1 ('__wk_btf_64756d705f6370755f7461736b') is global and assumed valid.
+4:
+4: (b4) w0 = 0                        ; R0=0
+5: (95) exit
+Validating __wk_btf_64756d705f6370755f7461736b() func#1...
+6: R1=scalar() R10=fp0
+;  @ core.c:10543
+6: (bc) w6 = w1                       ; R1=scalar() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ preempt.h:27
+7: (18) r1 = 0xffffffff81fc9000       ; R1=percpu_ptr___percpu_layout()
+9: (85) call bpf_this_cpu_ptr#154     ; R0=ptr___percpu_layout()
+10: (07) r0 += 81964                  ; R0=ptr___percpu_layout(imm=0x1402c)
+11: (61) r0 = *(u32 *)(r0 +0)         ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ core.c:10545
+12: (57) r0 &= 983040                 ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xf0000,var_off=(0x0; 0xf0000))
+13: (15) if r0 == 0x0 goto pc+14      ; R0=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0xf0000,var_off=(0x0; 0xf0000))
+14: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+16: (85) call bpf_this_cpu_ptr#154    ; R0=ptr___percpu_layout()
+17: (07) r0 += 81960                  ; R0=ptr___percpu_layout(imm=0x14028)
+18: (61) r0 = *(u32 *)(r0 +0)         ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+19: (5e) if w0 != w6 goto pc+8        ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ irq_regs.h:21
+20: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+22: (85) call bpf_this_cpu_ptr#154    ; R0=ptr___percpu_layout()
+23: (07) r0 += 150872                 ; R0=ptr___percpu_layout(imm=0x24d58)
+24: (79) r0 = *(u64 *)(r0 +0)         ; R0=ptr_or_null_pt_regs(id=1)
+;  @ core.c:10549
+25: (15) if r0 == 0x0 goto pc+2       ; R0=ptr_pt_regs()
+;  @ core.c:10550
+26: (55) if r0 != 0x0 goto pc+14      ; R0=ptr_pt_regs()
+27: (b7) r0 = 6
+
+from 26 to 41: R0=ptr_pt_regs() R10=fp0
+41: R0=ptr_pt_regs() R10=fp0
+41: (bf) r1 = r0                      ; R0=ptr_pt_regs() R1=ptr_pt_regs()
+42: (85) call show_regs#68140
+R1 must be referenced or trusted
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+dump_cpu_task,after,R1 must be referenced or trusted,dump_cpu_task,42,".. (55) if r0 != 0x0 goto pc+14
+     27: .......... (b7) r0 = 6
+     28: ......6... (bc) w2 = w6
+     29: ..2...6... (54) w2 &= 63
+     30: ..2...6... (04) w2 += 1
+     31: ..2...6... (67) r2 <<= 3
+     32: ..2...6... (18) r1 = 0xffffffff8199a5f0
+     34: .12...6... (0f) r1 += r2
+     35: .1....6... (74) w6 >>= 6
+     36: .1....6... (67) r6 <<= 3
+     37: .1....6... (1f) r1 -= r6
+     38: .1........ (b4) w2 = -1
+     39: .12....... (85) call __ebpfos_native_callback_2_29_nmi_trigger_cpumask_backtrace_nmi_raise_cpu_backtrace#30182
+     40: 0......... (95) exit
+     41: 0......... (bf) r1 = r0
+     42: .1........ (85) call show_regs#68140
+     43: 0......... (05) goto pc-4
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (18) r1 = 0xffff88810024a150       ; R1=map_value(ks=4,vs=4)
+2: (61) r1 = *(u32 *)(r1 +0)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (85) call pc+2
+Func#1 ('__wk_btf_64756d705f6370755f7461736b') is global and assumed valid.
+4:
+4: (b4) w0 = 0                        ; R0=0
+5: (95) exit
+Validating __wk_btf_64756d705f6370755f7461736b() func#1...
+6: R1=scalar() R10=fp0
+;  @ core.c:10543
+6: (bc) w6 = w1                       ; R1=scalar() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ preempt.h:27
+7: (18) r1 = 0xffffffff81fc9000       ; R1=percpu_ptr___percpu_layout()
+9: (85) call bpf_this_cpu_ptr#154     ; R0=ptr___percpu_layout()
+10: (07) r0 += 81964                  ; R0=ptr___percpu_layout(imm=0x1402c)
+11: (61) r0 = *(u32 *)(r0 +0)         ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ core.c:10545
+12: (57) r0 &= 983040                 ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xf0000,var_off=(0x0; 0xf0000))
+13: (15) if r0 == 0x0 goto pc+14      ; R0=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0xf0000,var_off=(0x0; 0xf0000))
+14: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+16: (85) call bpf_this_cpu_ptr#154    ; R0=ptr___percpu_layout()
+17: (07) r0 += 81960                  ; R0=ptr___percpu_layout(imm=0x14028)
+18: (61) r0 = *(u32 *)(r0 +0)         ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+19: (5e) if w0 != w6 goto pc+8        ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ irq_regs.h:21
+20: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+22: (85) call bpf_this_cpu_ptr#154    ; R0=ptr___percpu_layout()
+23: (07) r0 += 150872                 ; R0=ptr___percpu_layout(imm=0x24d58)
+24: (79) r0 = *(u64 *)(r0 +0)         ; R0=ptr_or_null_pt_regs(id=1)
+;  @ core.c:10549
+25: (15) if r0 == 0x0 goto pc+2       ; R0=ptr_pt_regs()
+;  @ core.c:10550
+26: (55) if r0 != 0x0 goto pc+14      ; R0=ptr_pt_regs()
+27: (b7) r0 = 6
+
+from 26 to 41: R0=ptr_pt_regs() R10=fp0
+41: R0=ptr_pt_regs() R10=fp0
+41: (bf) r1 = r0                      ; R0=ptr_pt_regs() R1=ptr_pt_regs()
+42: (85) call show_regs#68140
+R1 must be referenced or trusted
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+dup_user_cpus_ptr,before,R1 must be referenced or trusted,dup_user_cpus_ptr,25," call pc+10
+     50: 0.....6.89 (7b) *(u64 *)(r8 +0) = r0
+     51: ......6..9 (bf) r1 = r9
+     52: .1....6... (bf) r2 = r6
+     53: .12....... (85) call _raw_spin_unlock_irqrestore#34891
+     54: .......... (79) r1 = *(u64 *)(r10 -8)
+     55: .1........ (b4) w0 = 0
+     56: 01........ (15) if r1 == 0x0 goto pc+2
+     57: .1........ (85) call kfree#59230
+     58: .......... (b4) w0 = 0
+     59: 0......... (95) exit
+     60: .1........ (55) if r1 != 0x0 goto pc+1
+     61: .......... (b7) r0 = 6
+     62: .1........ (79) r0 = *(u64 *)(r1 +0)
+     63: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (18) r1 = 0xffff88810024f350       ; R1=map_value(ks=4,vs=4)
+3: (61) r3 = *(u32 *)(r1 +0)          ; R1=map_value(ks=4,vs=4) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (bf) r1 = r0                       ; R0=trusted_ptr_task_struct() R1=trusted_ptr_task_struct()
+5: (bf) r2 = r0                       ; R2=trusted_ptr_task_struct()
+6: (85) call pc+1
+Func#1 ('__wk_btf_6475705f757365725f637075735f707472') is global and assumed valid.
+7: R0=scalar()
+7: (95) exit
+Validating __wk_btf_6475705f757365725f637075735f707472() func#1...
+8: R1=trusted_ptr_or_null_task_struct(id=1) R2=trusted_ptr_or_null_task_struct(id=2) R3=scalar() R10=fp0
+;  @ core.c:2786
+8: (bf) r6 = r2                       ; R2=trusted_ptr_or_null_task_struct(id=2) R6=trusted_ptr_or_null_task_struct(id=2)
+9: (bf) r7 = r1                       ; R7=trusted_ptr_or_null_task_struct(id=1)
+;  @ core.c:2796
+10: (55) if r7 != 0x0 goto pc+1       ; R7=0
+11: (b7) r0 = 6
+
+from 10 to 12: R3=scalar() R6=trusted_ptr_or_null_task_struct(id=2) R7=trusted_ptr_task_struct() R10=fp0
+12: R3=scalar() R6=trusted_ptr_or_null_task_struct(id=2) R7=trusted_ptr_task_struct() R10=fp0
+12: (7a) *(u64 *)(r7 +800) = 0        ; R7=trusted_ptr_task_struct()
+;  @ core.c:2803
+13: (55) if r6 != 0x0 goto pc+1       ; R6=0
+14: (b7) r0 = 6
+
+from 13 to 15: R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+15: R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+15: (79) r1 = *(u64 *)(r6 +800)       ; R1=untrusted_ptr_or_null_cpumask(id=3) R6=trusted_ptr_task_struct()
+16: (b4) w0 = 0                       ; R0=0
+17: (15) if r1 == 0x0 goto pc+41      ; R1=untrusted_ptr_cpumask()
+;  @ slab.h:1093
+18: (18) r1 = 0xffffffff819ded60      ; R1=ptr___btf_global_storage_12188()
+20: (79) r1 = *(u64 *)(r1 +32)        ; R1=ptr_or_null_kmem_cache(id=4)
+;  @ slab.h:1092
+21: (55) if r1 != 0x0 goto pc+1       ; R1=0
+22: (b7) r0 = 6
+
+from 21 to 23: R1=ptr_kmem_cache() R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+23: R1=ptr_kmem_cache() R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+23: (b4) w2 = 3264                    ; R2=3264
+24: (b7) r4 = 16                      ; R4=16
+25: (85) call __kmalloc_cache_node_noprof#31539
+R1 must be referenced or trusted
+processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+dup_user_cpus_ptr,after,R1 must be referenced or trusted,dup_user_cpus_ptr,25," call pc+10
+     50: 0.....6.89 (7b) *(u64 *)(r8 +0) = r0
+     51: ......6..9 (bf) r1 = r9
+     52: .1....6... (bf) r2 = r6
+     53: .12....... (85) call _raw_spin_unlock_irqrestore#34891
+     54: .......... (79) r1 = *(u64 *)(r10 -8)
+     55: .1........ (b4) w0 = 0
+     56: 01........ (15) if r1 == 0x0 goto pc+2
+     57: .1........ (85) call kfree#59230
+     58: .......... (b4) w0 = 0
+     59: 0......... (95) exit
+     60: .1........ (55) if r1 != 0x0 goto pc+1
+     61: .......... (b7) r0 = 6
+     62: .1........ (79) r0 = *(u64 *)(r1 +0)
+     63: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (18) r1 = 0xffff88810024a150       ; R1=map_value(ks=4,vs=4)
+3: (61) r3 = *(u32 *)(r1 +0)          ; R1=map_value(ks=4,vs=4) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (bf) r1 = r0                       ; R0=trusted_ptr_task_struct() R1=trusted_ptr_task_struct()
+5: (bf) r2 = r0                       ; R2=trusted_ptr_task_struct()
+6: (85) call pc+1
+Func#1 ('__wk_btf_6475705f757365725f637075735f707472') is global and assumed valid.
+7: R0=scalar()
+7: (95) exit
+Validating __wk_btf_6475705f757365725f637075735f707472() func#1...
+8: R1=trusted_ptr_or_null_task_struct(id=1) R2=trusted_ptr_or_null_task_struct(id=2) R3=scalar() R10=fp0
+;  @ core.c:2786
+8: (bf) r6 = r2                       ; R2=trusted_ptr_or_null_task_struct(id=2) R6=trusted_ptr_or_null_task_struct(id=2)
+9: (bf) r7 = r1                       ; R7=trusted_ptr_or_null_task_struct(id=1)
+;  @ core.c:2796
+10: (55) if r7 != 0x0 goto pc+1       ; R7=0
+11: (b7) r0 = 6
+
+from 10 to 12: R3=scalar() R6=trusted_ptr_or_null_task_struct(id=2) R7=trusted_ptr_task_struct() R10=fp0
+12: R3=scalar() R6=trusted_ptr_or_null_task_struct(id=2) R7=trusted_ptr_task_struct() R10=fp0
+12: (7a) *(u64 *)(r7 +800) = 0        ; R7=trusted_ptr_task_struct()
+;  @ core.c:2803
+13: (55) if r6 != 0x0 goto pc+1       ; R6=0
+14: (b7) r0 = 6
+
+from 13 to 15: R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+15: R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+15: (79) r1 = *(u64 *)(r6 +800)       ; R1=untrusted_ptr_or_null_cpumask(id=3) R6=trusted_ptr_task_struct()
+16: (b4) w0 = 0                       ; R0=0
+17: (15) if r1 == 0x0 goto pc+41      ; R1=untrusted_ptr_cpumask()
+;  @ slab.h:1093
+18: (18) r1 = 0xffffffff819ded60      ; R1=ptr___btf_global_storage_12188()
+20: (79) r1 = *(u64 *)(r1 +32)        ; R1=ptr_or_null_kmem_cache(id=4)
+;  @ slab.h:1092
+21: (55) if r1 != 0x0 goto pc+1       ; R1=0
+22: (b7) r0 = 6
+
+from 21 to 23: R1=ptr_kmem_cache() R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+23: R1=ptr_kmem_cache() R3=scalar() R6=trusted_ptr_task_struct() R7=trusted_ptr_task_struct() R10=fp0
+23: (b4) w2 = 3264                    ; R2=3264
+24: (b7) r4 = 16                      ; R4=16
+25: (85) call __kmalloc_cache_node_noprof#31539
+R1 must be referenced or trusted
+processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+enqueue_task_fair,before,R1 must be referenced or trusted,enqueue_task_fair,79,"ecise: frame0: forcing fp-200 to be precise
+force_precise: frame0: forcing fp-208 to be precise
+force_precise: frame0: forcing r2 to be precise
+force_precise: frame0: forcing r3 to be precise
+force_precise: frame0: forcing fp-200 to be precise
+force_precise: frame0: forcing fp-208 to be precise
+force_precise: frame0: forcing r1 to be precise
+force_precise: frame0: forcing r2 to be precise
+52: R6=0
+;  @ fair.c:7226
+56: (71) r1 = *(u8 *)(r7 +1032)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=trusted_ptr_task_struct()
+57: (54) w1 &= 16                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16,var_off=(0x0; 0x10))
+58: (16) if w1 == 0x0 goto pc+25      ; R1=16
+59: (bc) w6 = w3                      ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ sched.h:1376
+60: (61) r2 = *(u32 *)(r8 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_rq()
+;  @ sched.h:3501
+61: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+63: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+64: (55) if r0 != 0x0 goto pc+1       ; R0=0
+65: (b7) r0 = 6
+
+from 64 to 66: R0=ptr___percpu_layout() R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_rq() R9=trusted_ptr_task_struct(imm=128) R10=fp0 fp-200=pppp0 fp-208=ppppscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+66: R0=ptr___percpu_layout() R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_rq() R9=trusted_ptr_task_struct(imm=128) R10=fp0 fp-200=pppp0 fp-208=ppppscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+66: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+67: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=6)
+68: (bc) w3 = w6                      ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ sched.h:3503
+69: (15) if r1 == 0x0 goto pc+14      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+70: (79) r2 = *(u64 *)(r8 +2512)      ; R2=scalar() R8=trusted_ptr_rq()
+;  @ sched.h:3504
+71: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+72: (7b) *(u64 *)(r10 -120) = r3      ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-120=rdonly_untrusted_mem(sz=0)
+73: (7b) *(u64 *)(r10 -136) = r2      ; R2=scalar(id=7) R10=fp0 fp-136=scalar(id=7)
+74: (7a) *(u64 *)(r10 -112) = 1       ; R10=fp0 fp-112=1
+75: (7a) *(u64 *)(r10 -128) = 1       ; R10=fp0 fp-128=1
+76: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+77: (07) r2 += -136                   ; R2=fp-136
+;  @ sched.h:3504
+78: (b4) w3 = 32                      ; R3=32
+79: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+enqueue_task_fair,after,R1 must be referenced or trusted,enqueue_task_fair,79,"ecise: frame0: forcing fp-200 to be precise
+force_precise: frame0: forcing fp-208 to be precise
+force_precise: frame0: forcing r2 to be precise
+force_precise: frame0: forcing r3 to be precise
+force_precise: frame0: forcing fp-200 to be precise
+force_precise: frame0: forcing fp-208 to be precise
+force_precise: frame0: forcing r1 to be precise
+force_precise: frame0: forcing r2 to be precise
+52: R6=0
+;  @ fair.c:7226
+56: (71) r1 = *(u8 *)(r7 +1032)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=trusted_ptr_task_struct()
+57: (54) w1 &= 16                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16,var_off=(0x0; 0x10))
+58: (16) if w1 == 0x0 goto pc+25      ; R1=16
+59: (bc) w6 = w3                      ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ sched.h:1376
+60: (61) r2 = *(u32 *)(r8 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_rq()
+;  @ sched.h:3501
+61: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+63: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+64: (55) if r0 != 0x0 goto pc+1       ; R0=0
+65: (b7) r0 = 6
+
+from 64 to 66: R0=ptr___percpu_layout() R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_rq() R9=trusted_ptr_task_struct(imm=128) R10=fp0 fp-200=pppp0 fp-208=ppppscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+66: R0=ptr___percpu_layout() R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_rq() R9=trusted_ptr_task_struct(imm=128) R10=fp0 fp-200=pppp0 fp-208=ppppscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+66: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+67: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=6)
+68: (bc) w3 = w6                      ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ sched.h:3503
+69: (15) if r1 == 0x0 goto pc+14      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+70: (79) r2 = *(u64 *)(r8 +2512)      ; R2=scalar() R8=trusted_ptr_rq()
+;  @ sched.h:3504
+71: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+72: (7b) *(u64 *)(r10 -120) = r3      ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-120=rdonly_untrusted_mem(sz=0)
+73: (7b) *(u64 *)(r10 -136) = r2      ; R2=scalar(id=7) R10=fp0 fp-136=scalar(id=7)
+74: (7a) *(u64 *)(r10 -112) = 1       ; R10=fp0 fp-112=1
+75: (7a) *(u64 *)(r10 -128) = 1       ; R10=fp0 fp-128=1
+76: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+77: (07) r2 += -136                   ; R2=fp-136
+;  @ sched.h:3504
+78: (b4) w3 = 32                      ; R3=32
+79: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+get_next_freq,before,R1 must be referenced or trusted,get_next_freq,37,"alar(id=2) R10=fp0
+13: (79) r1 = *(u64 *)(r4 +0)         ; R1=untrusted_ptr_or_null_cpufreq_policy(id=3) R4=trusted_ptr_sugov_policy()
+;  @ atomic.h:23
+14: (18) r2 = 0xffffffff82003910      ; R2=ptr_static_key_false()
+16: (61) r2 = *(u32 *)(r2 +0)         ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq_schedutil.c:161
+17: (c6) if w2 s< 0x1 goto pc+21      ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+;  @ cpufreq_schedutil.c:162
+18: (55) if r1 != 0x0 goto pc+1       ; R1=0
+19: (b7) r0 = 6
+
+from 18 to 20: R1=untrusted_ptr_cpufreq_policy() R3=scalar() R4=trusted_ptr_sugov_policy() R5=scalar() R10=fp0
+20: R1=untrusted_ptr_cpufreq_policy() R3=scalar() R4=trusted_ptr_sugov_policy() R5=scalar() R10=fp0
+20: (61) r2 = *(u32 *)(r1 +40)        ; R1=untrusted_ptr_cpufreq_policy() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.h:29
+21: (2f) r2 *= r5                     ; R2=scalar() R5=scalar()
+22: (3f) r2 /= r3                     ; R2=scalar() R3=scalar()
+;  @ cpufreq_schedutil.c:202
+23: (61) r3 = *(u32 *)(r4 +60)        ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=trusted_ptr_sugov_policy()
+24: (5e) if w3 != w2 goto pc+4        ; R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+25: (71) r3 = *(u8 *)(r4 +226)        ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=trusted_ptr_sugov_policy()
+26: (56) if w3 != 0x0 goto pc+2       ; R3=0
+;  @ cpufreq_schedutil.c:203
+27: (61) r0 = *(u32 *)(r4 +56)        ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=trusted_ptr_sugov_policy()
+28: (05) goto pc+9
+;  @ cpufreq_schedutil.c:207
+38: (95) exit
+
+from 26 to 29: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R4=trusted_ptr_sugov_policy() R10=fp0
+29: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R4=trusted_ptr_sugov_policy() R10=fp0
+;  @ cpufreq_schedutil.c:205
+29: (63) *(u32 *)(r4 +60) = r2        ; R2=scalar()
+;  @ cpufreq.c:533
+30: (55) if r1 != 0x0 goto pc+1       ; R1=untrusted_ptr_cpufreq_policy()
+31: (b7) r0 = 6
+
+from 30 to 32: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R10=fp0
+32: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R10=fp0
+32: (61) r3 = *(u32 *)(r1 +52)        ; R1=untrusted_ptr_cpufreq_policy() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.c:534
+33: (61) r4 = *(u32 *)(r1 +56)        ; R1=untrusted_ptr_cpufreq_policy() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.c:544
+34: (be) if w3 <= w4 goto pc+1        ; R3=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+35: (bc) w3 = w4                      ; R3=scalar(id=4,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R4=scalar(id=4,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.c:547
+36: (b4) w5 = 4                       ; R5=4
+37: (85) call __resolve_freq#32489
+R1 must be referenced or trusted
+processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+"
+get_next_freq,after,R1 must be referenced or trusted,get_next_freq,37,"alar(id=2) R10=fp0
+13: (79) r1 = *(u64 *)(r4 +0)         ; R1=untrusted_ptr_or_null_cpufreq_policy(id=3) R4=trusted_ptr_sugov_policy()
+;  @ atomic.h:23
+14: (18) r2 = 0xffffffff82003910      ; R2=ptr_static_key_false()
+16: (61) r2 = *(u32 *)(r2 +0)         ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq_schedutil.c:161
+17: (c6) if w2 s< 0x1 goto pc+21      ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+;  @ cpufreq_schedutil.c:162
+18: (55) if r1 != 0x0 goto pc+1       ; R1=0
+19: (b7) r0 = 6
+
+from 18 to 20: R1=untrusted_ptr_cpufreq_policy() R3=scalar() R4=trusted_ptr_sugov_policy() R5=scalar() R10=fp0
+20: R1=untrusted_ptr_cpufreq_policy() R3=scalar() R4=trusted_ptr_sugov_policy() R5=scalar() R10=fp0
+20: (61) r2 = *(u32 *)(r1 +40)        ; R1=untrusted_ptr_cpufreq_policy() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.h:29
+21: (2f) r2 *= r5                     ; R2=scalar() R5=scalar()
+22: (3f) r2 /= r3                     ; R2=scalar() R3=scalar()
+;  @ cpufreq_schedutil.c:202
+23: (61) r3 = *(u32 *)(r4 +60)        ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=trusted_ptr_sugov_policy()
+24: (5e) if w3 != w2 goto pc+4        ; R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+25: (71) r3 = *(u8 *)(r4 +226)        ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=trusted_ptr_sugov_policy()
+26: (56) if w3 != 0x0 goto pc+2       ; R3=0
+;  @ cpufreq_schedutil.c:203
+27: (61) r0 = *(u32 *)(r4 +56)        ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=trusted_ptr_sugov_policy()
+28: (05) goto pc+9
+;  @ cpufreq_schedutil.c:207
+38: (95) exit
+
+from 26 to 29: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R4=trusted_ptr_sugov_policy() R10=fp0
+29: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R4=trusted_ptr_sugov_policy() R10=fp0
+;  @ cpufreq_schedutil.c:205
+29: (63) *(u32 *)(r4 +60) = r2        ; R2=scalar()
+;  @ cpufreq.c:533
+30: (55) if r1 != 0x0 goto pc+1       ; R1=untrusted_ptr_cpufreq_policy()
+31: (b7) r0 = 6
+
+from 30 to 32: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R10=fp0
+32: R1=untrusted_ptr_cpufreq_policy() R2=scalar() R10=fp0
+32: (61) r3 = *(u32 *)(r1 +52)        ; R1=untrusted_ptr_cpufreq_policy() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.c:534
+33: (61) r4 = *(u32 *)(r1 +56)        ; R1=untrusted_ptr_cpufreq_policy() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.c:544
+34: (be) if w3 <= w4 goto pc+1        ; R3=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+35: (bc) w3 = w4                      ; R3=scalar(id=4,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R4=scalar(id=4,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+;  @ cpufreq.c:547
+36: (b4) w5 = 4                       ; R5=4
+37: (85) call __resolve_freq#32489
+R1 must be referenced or trusted
+processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+"
+get_params,before,arg#0 fixed memory cannot erase typed write authority,__getparam_dl,56,"9) r1 = *(u64 *)(r1 +272)       ; R1=scalar()
+26: (7b) *(u64 *)(r2 +24) = r1        ;
+;  @ syscalls.c:924
+27: (95) exit
+Func#1 ('__wk_btf_6765745f706172616d73') is safe for any args that match its prototype
+Validating __wk_btf_5f5f676574706172616d5f646c() func#2...
+28: R1=untrusted_ptr_task_struct(id=2) R2=mem(sz=56) R3=scalar() R10=fp0
+;  @ deadline.c:3639
+28: (bc) w8 = w3                      ; R3=scalar() R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+29: (bf) r6 = r2                      ; R2=mem(sz=56) R6=mem(sz=56)
+30: (bf) r7 = r1                      ; R7=untrusted_ptr_task_struct(id=2)
+;  @ sched.h:2296
+31: (55) if r7 != 0x0 goto pc+1       ; R7=untrusted_ptr_task_struct(id=2)
+32: (b7) r0 = 6
+
+from 31 to 33: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+33: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+33: (61) r1 = *(u32 *)(r7 +20)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_task_struct(id=2)
+;  @ deadline.c:3642
+34: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+35: (bf) r9 = r0                      ; R0=trusted_ptr_or_null_rq(id=3) R9=trusted_ptr_or_null_rq(id=3)
+;  @ deadline.c:3645
+36: (61) r1 = *(u32 *)(r7 +120)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_task_struct(id=2)
+37: (63) *(u32 *)(r6 +20) = r1        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=mem(sz=56)
+;  @ deadline.c:3646
+38: (54) w8 &= 1                      ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+39: (16) if w8 == 0x0 goto pc+2       ; R8=1
+;  @ deadline.c:3647
+40: (55) if r9 != 0x0 goto pc+6       ; R9=0
+41: (b7) r0 = 6
+
+from 40 to 47: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R9=trusted_ptr_rq() R10=fp0
+47: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R9=trusted_ptr_rq() R10=fp0
+47: (bf) r8 = r9                      ; R8=trusted_ptr_rq() R9=trusted_ptr_rq()
+48: (07) r8 += 72                     ; R8=trusted_ptr_rq(imm=72)
+;  @ spinlock.h:551
+49: (bf) r1 = r8                      ; R1=trusted_ptr_rq(imm=72) R8=trusted_ptr_rq(imm=72)
+50: (85) call _raw_spin_lock_irq#34883        ;
+;  @ deadline.c:3648
+51: (bf) r1 = r9                      ; R1=trusted_ptr_rq() R9=trusted_ptr_rq()
+52: (85) call pc+24
+Func#3 ('__wk_btf_7570646174655f72715f636c6f636b') is global and assumed valid.
+53:
+;  @ sched.h:2385
+53: (79) r1 = *(u64 *)(r9 +16)        ; R1=untrusted_ptr_or_null_task_struct(id=4) R9=trusted_ptr_rq()
+;  @ deadline.c:3649
+54: (5d) if r1 != r7 goto pc+2        ; R1=untrusted_ptr_or_null_task_struct(id=4) R7=untrusted_ptr_task_struct(id=2)
+;  @ deadline.c:3650
+55: (bf) r1 = r9                      ; R1=trusted_ptr_rq() R9=trusted_ptr_rq()
+56: (85) call pc+281
+arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#5 ('__wk_btf_7570646174655f637572725f646c')
+processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+get_params,after,arg#0 fixed memory cannot erase typed write authority,__getparam_dl,56,"9) r1 = *(u64 *)(r1 +272)       ; R1=scalar()
+26: (7b) *(u64 *)(r2 +24) = r1        ;
+;  @ syscalls.c:924
+27: (95) exit
+Func#1 ('__wk_btf_6765745f706172616d73') is safe for any args that match its prototype
+Validating __wk_btf_5f5f676574706172616d5f646c() func#2...
+28: R1=untrusted_ptr_task_struct(id=2) R2=mem(sz=56) R3=scalar() R10=fp0
+;  @ deadline.c:3639
+28: (bc) w8 = w3                      ; R3=scalar() R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+29: (bf) r6 = r2                      ; R2=mem(sz=56) R6=mem(sz=56)
+30: (bf) r7 = r1                      ; R7=untrusted_ptr_task_struct(id=2)
+;  @ sched.h:2296
+31: (55) if r7 != 0x0 goto pc+1       ; R7=untrusted_ptr_task_struct(id=2)
+32: (b7) r0 = 6
+
+from 31 to 33: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+33: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+33: (61) r1 = *(u32 *)(r7 +20)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_task_struct(id=2)
+;  @ deadline.c:3642
+34: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+35: (bf) r9 = r0                      ; R0=trusted_ptr_or_null_rq(id=3) R9=trusted_ptr_or_null_rq(id=3)
+;  @ deadline.c:3645
+36: (61) r1 = *(u32 *)(r7 +120)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_task_struct(id=2)
+37: (63) *(u32 *)(r6 +20) = r1        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=mem(sz=56)
+;  @ deadline.c:3646
+38: (54) w8 &= 1                      ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+39: (16) if w8 == 0x0 goto pc+2       ; R8=1
+;  @ deadline.c:3647
+40: (55) if r9 != 0x0 goto pc+6       ; R9=0
+41: (b7) r0 = 6
+
+from 40 to 47: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R9=trusted_ptr_rq() R10=fp0
+47: R6=mem(sz=56) R7=untrusted_ptr_task_struct(id=2) R9=trusted_ptr_rq() R10=fp0
+47: (bf) r8 = r9                      ; R8=trusted_ptr_rq() R9=trusted_ptr_rq()
+48: (07) r8 += 72                     ; R8=trusted_ptr_rq(imm=72)
+;  @ spinlock.h:551
+49: (bf) r1 = r8                      ; R1=trusted_ptr_rq(imm=72) R8=trusted_ptr_rq(imm=72)
+50: (85) call _raw_spin_lock_irq#34883        ;
+;  @ deadline.c:3648
+51: (bf) r1 = r9                      ; R1=trusted_ptr_rq() R9=trusted_ptr_rq()
+52: (85) call pc+24
+Func#3 ('__wk_btf_7570646174655f72715f636c6f636b') is global and assumed valid.
+53:
+;  @ sched.h:2385
+53: (79) r1 = *(u64 *)(r9 +16)        ; R1=untrusted_ptr_or_null_task_struct(id=4) R9=trusted_ptr_rq()
+;  @ deadline.c:3649
+54: (5d) if r1 != r7 goto pc+2        ; R1=untrusted_ptr_or_null_task_struct(id=4) R7=untrusted_ptr_task_struct(id=2)
+;  @ deadline.c:3650
+55: (bf) r1 = r9                      ; R1=trusted_ptr_rq() R9=trusted_ptr_rq()
+56: (85) call pc+281
+arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#5 ('__wk_btf_7570646174655f637572725f646c')
+processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+housekeeping_update,before,R1 must be referenced or trusted,housekeeping_update,13,"012....... (61) r2 = *(u32 *)(r2 +0)
+     57: 01........ (05) goto pc+8
+     58: 01........ (bf) r2 = r1
+     59: 012....... (57) r2 &= 2
+     60: 012....... (15) if r2 == 0x0 goto pc+5
+     61: 0......... (18) r1 = 0xffffffff820038c0
+     63: 01........ (79) r6 = *(u64 *)(r1 +8)
+     64: 0.....6... (05) goto pc+6
+     65: 012....... (62) *(u32 *)(r2 +0) = 1
+     66: 01........ (47) r1 |= 2
+     67: 01........ (18) r2 = 0xffffffff820038c0
+     69: 012....... (7b) *(u64 *)(r2 +32) = r1
+     70: 0......... (b7) r6 = 0
+     71: 0.....6... (18) r1 = 0xffffffff820038c0
+     73: 01....6... (7b) *(u64 *)(r1 +8) = r0
+     74: ......6... (85) call synchronize_rcu#69248
+     75: ......6... (18) r1 = 0xffffffff8202fba8
+     77: .1....6... (79) r1 = *(u64 *)(r1 +0)
+     78: .1....6... (55) if r1 != 0x0 goto pc+1
+     79: .......... (b7) r0 = 6
+     80: .1....6... (85) call __flush_workqueue#30994
+     81: ......6... (b7) r2 = 0
+     82: ..2...6... (18) r1 = 0xffffffff820038b8
+     84: .12...6... (61) r1 = *(u32 *)(r1 +0)
+     85: .12...6... (c6) if w1 s< 0x1 goto pc+6
+     86: ..2...6... (18) r1 = 0xffffffff820038c0
+     88: .12...6... (79) r3 = *(u64 *)(r1 +32)
+     89: .123..6... (57) r3 &= 2
+     90: .123..6... (15) if r3 == 0x0 goto pc+1
+     91: .1....6... (79) r2 = *(u64 *)(r1 +8)
+     92: ..2...6... (18) r1 = 0xffffffff819dedd8
+     94: .12...6... (15) if r2 == 0x0 goto pc+1
+     95: ..2...6... (bf) r1 = r2
+     96: .1....6... (85) call workqueue_unbound_housekeeping_update#74052
+     97: ......6... (b4) w1 = 1
+     98: .1....6... (85) call kthreads_update_affinity#59583
+     99: ......6... (55) if r6 != 0x0 goto pc+1
+    100: .......... (b7) r0 = 6
+    101: ......6... (bf) r1 = r6
+    102: .1........ (85) call kfree#59230
+    103: .......... (b4) w1 = 0
+    104: .1........ (bc) w0 = w1
+    105: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (07) r0 += 808                     ; R0=trusted_ptr_task_struct(imm=808)
+2: (bf) r1 = r0                       ; R1=trusted_ptr_task_struct(imm=808)
+3: (85) call pc+1
+Func#1 ('__wk_btf_686f7573656b656570696e675f757064617465') is global and assumed valid.
+4: R0=scalar()
+4: (95) exit
+Validating __wk_btf_686f7573656b656570696e675f757064617465() func#1...
+5: R1=untrusted_ptr_cpumask(id=1) R10=fp0
+;  @ isolation.c:121
+5: (bf) r6 = r1                       ; R1=untrusted_ptr_cpumask(id=1) R6=untrusted_ptr_cpumask(id=1)
+;  @ slab.h:966
+6: (18) r1 = 0xffffffff819ded60       ; R1=ptr___btf_global_storage_12188()
+8: (79) r1 = *(u64 *)(r1 +24)         ; R1=ptr_or_null_kmem_cache(id=2)
+;  @ slab.h:965
+9: (55) if r1 != 0x0 goto pc+1        ; R1=0
+10: (b7) r0 = 6
+
+from 9 to 11: R1=ptr_kmem_cache() R6=untrusted_ptr_cpumask(id=1) R10=fp0
+11: R1=ptr_kmem_cache() R6=untrusted_ptr_cpumask(id=1) R10=fp0
+11: (b4) w2 = 3264                    ; R2=3264
+12: (b7) r3 = 8                       ; R3=8
+13: (85) call __kmalloc_cache_noprof#31540
+R1 must be referenced or trusted
+processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+housekeeping_update,after,R1 must be referenced or trusted,housekeeping_update,13,"012....... (61) r2 = *(u32 *)(r2 +0)
+     57: 01........ (05) goto pc+8
+     58: 01........ (bf) r2 = r1
+     59: 012....... (57) r2 &= 2
+     60: 012....... (15) if r2 == 0x0 goto pc+5
+     61: 0......... (18) r1 = 0xffffffff820038c0
+     63: 01........ (79) r6 = *(u64 *)(r1 +8)
+     64: 0.....6... (05) goto pc+6
+     65: 012....... (62) *(u32 *)(r2 +0) = 1
+     66: 01........ (47) r1 |= 2
+     67: 01........ (18) r2 = 0xffffffff820038c0
+     69: 012....... (7b) *(u64 *)(r2 +32) = r1
+     70: 0......... (b7) r6 = 0
+     71: 0.....6... (18) r1 = 0xffffffff820038c0
+     73: 01....6... (7b) *(u64 *)(r1 +8) = r0
+     74: ......6... (85) call synchronize_rcu#69248
+     75: ......6... (18) r1 = 0xffffffff8202fba8
+     77: .1....6... (79) r1 = *(u64 *)(r1 +0)
+     78: .1....6... (55) if r1 != 0x0 goto pc+1
+     79: .......... (b7) r0 = 6
+     80: .1....6... (85) call __flush_workqueue#30994
+     81: ......6... (b7) r2 = 0
+     82: ..2...6... (18) r1 = 0xffffffff820038b8
+     84: .12...6... (61) r1 = *(u32 *)(r1 +0)
+     85: .12...6... (c6) if w1 s< 0x1 goto pc+6
+     86: ..2...6... (18) r1 = 0xffffffff820038c0
+     88: .12...6... (79) r3 = *(u64 *)(r1 +32)
+     89: .123..6... (57) r3 &= 2
+     90: .123..6... (15) if r3 == 0x0 goto pc+1
+     91: .1....6... (79) r2 = *(u64 *)(r1 +8)
+     92: ..2...6... (18) r1 = 0xffffffff819dedd8
+     94: .12...6... (15) if r2 == 0x0 goto pc+1
+     95: ..2...6... (bf) r1 = r2
+     96: .1....6... (85) call workqueue_unbound_housekeeping_update#74052
+     97: ......6... (b4) w1 = 1
+     98: .1....6... (85) call kthreads_update_affinity#59583
+     99: ......6... (55) if r6 != 0x0 goto pc+1
+    100: .......... (b7) r0 = 6
+    101: ......6... (bf) r1 = r6
+    102: .1........ (85) call kfree#59230
+    103: .......... (b4) w1 = 0
+    104: .1........ (bc) w0 = w1
+    105: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (07) r0 += 808                     ; R0=trusted_ptr_task_struct(imm=808)
+2: (bf) r1 = r0                       ; R1=trusted_ptr_task_struct(imm=808)
+3: (85) call pc+1
+Func#1 ('__wk_btf_686f7573656b656570696e675f757064617465') is global and assumed valid.
+4: R0=scalar()
+4: (95) exit
+Validating __wk_btf_686f7573656b656570696e675f757064617465() func#1...
+5: R1=untrusted_ptr_cpumask(id=1) R10=fp0
+;  @ isolation.c:121
+5: (bf) r6 = r1                       ; R1=untrusted_ptr_cpumask(id=1) R6=untrusted_ptr_cpumask(id=1)
+;  @ slab.h:966
+6: (18) r1 = 0xffffffff819ded60       ; R1=ptr___btf_global_storage_12188()
+8: (79) r1 = *(u64 *)(r1 +24)         ; R1=ptr_or_null_kmem_cache(id=2)
+;  @ slab.h:965
+9: (55) if r1 != 0x0 goto pc+1        ; R1=0
+10: (b7) r0 = 6
+
+from 9 to 11: R1=ptr_kmem_cache() R6=untrusted_ptr_cpumask(id=1) R10=fp0
+11: R1=ptr_kmem_cache() R6=untrusted_ptr_cpumask(id=1) R10=fp0
+11: (b4) w2 = 3264                    ; R2=3264
+12: (b7) r3 = 8                       ; R3=8
+13: (85) call __kmalloc_cache_noprof#31540
+R1 must be referenced or trusted
+processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+migrate_task_rq_dl,before,R1 must be referenced or trusted,migrate_task_rq_dl,84,"2473
+50: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+51: (85) call pc+72
+Func#2 ('__wk_btf_7570646174655f72715f636c6f636b') is global and assumed valid.
+52:
+;  @ sched.h:292
+52: (61) r1 = *(u32 *)(r8 +512)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_task_struct()
+53: (54) w1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+;  @ deadline.c:287
+54: (56) if w1 != 0x0 goto pc+33      ; R1=0
+;  @ deadline.c:288
+55: (79) r2 = *(u64 *)(r8 +480)       ; R2=scalar() R8=trusted_ptr_task_struct()
+;  @ deadline.c:229
+56: (79) r3 = *(u64 *)(r7 +2112)      ; R3=scalar() R7=trusted_ptr_rq()
+;  @ deadline.c:234
+57: (bf) r1 = r3                      ; R1=scalar(id=3) R3=scalar(id=3)
+58: (1f) r1 -= r2                     ; R1=scalar() R2=scalar()
+59: (b4) w2 = 1                       ; R2=1
+60: (2d) if r1 > r3 goto pc+1         ; R1=scalar() R3=scalar()
+61: (b4) w2 = 0                       ; R2=0
+62: (b7) r3 = 0                       ; R3=0
+63: (56) if w2 != 0x0 goto pc+1
+mark_precise: frame0: last_idx 63 first_idx 60 subseq_idx -1
+mark_precise: frame0: regs=r2 stack= before 62: (b7) r3 = 0
+mark_precise: frame0: regs=r2 stack= before 61: (b4) w2 = 0
+63: R2=0
+64: (bf) r3 = r1                      ; R3=scalar(id=4)
+;  @ deadline.c:0
+65: (7b) *(u64 *)(r7 +2112) = r3      ; R3=scalar(id=4) R7=trusted_ptr_rq()
+;  @ sched.h:1376
+66: (61) r2 = *(u32 *)(r7 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_rq()
+;  @ sched.h:3501
+67: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+69: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+70: (55) if r0 != 0x0 goto pc+1       ; R0=0
+71: (b7) r0 = 6
+
+from 70 to 72: R0=ptr___percpu_layout() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0
+72: R0=ptr___percpu_layout() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0
+72: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+73: (79) r1 = *(u64 *)(r0 +0)         ; R1=untrusted_ptr_or_null_update_util_data(id=6)
+;  @ sched.h:3503
+74: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+75: (79) r2 = *(u64 *)(r7 +2512)      ; R2=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:3504
+76: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+77: (7b) *(u64 *)(r10 -16) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+78: (7b) *(u64 *)(r10 -32) = r2       ; R2=scalar(id=7) R10=fp0 fp-32=scalar(id=7)
+79: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+80: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+81: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+82: (07) r2 += -32                    ; R2=fp-32
+;  @ sched.h:3504
+83: (b4) w3 = 32                      ; R3=32
+84: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 81 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+migrate_task_rq_dl,after,R1 must be referenced or trusted,migrate_task_rq_dl,84,"2473
+50: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+51: (85) call pc+72
+Func#2 ('__wk_btf_7570646174655f72715f636c6f636b') is global and assumed valid.
+52:
+;  @ sched.h:292
+52: (61) r1 = *(u32 *)(r8 +512)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_task_struct()
+53: (54) w1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+;  @ deadline.c:287
+54: (56) if w1 != 0x0 goto pc+33      ; R1=0
+;  @ deadline.c:288
+55: (79) r2 = *(u64 *)(r8 +480)       ; R2=scalar() R8=trusted_ptr_task_struct()
+;  @ deadline.c:229
+56: (79) r3 = *(u64 *)(r7 +2112)      ; R3=scalar() R7=trusted_ptr_rq()
+;  @ deadline.c:234
+57: (bf) r1 = r3                      ; R1=scalar(id=3) R3=scalar(id=3)
+58: (1f) r1 -= r2                     ; R1=scalar() R2=scalar()
+59: (b4) w2 = 1                       ; R2=1
+60: (2d) if r1 > r3 goto pc+1         ; R1=scalar() R3=scalar()
+61: (b4) w2 = 0                       ; R2=0
+62: (b7) r3 = 0                       ; R3=0
+63: (56) if w2 != 0x0 goto pc+1
+mark_precise: frame0: last_idx 63 first_idx 60 subseq_idx -1
+mark_precise: frame0: regs=r2 stack= before 62: (b7) r3 = 0
+mark_precise: frame0: regs=r2 stack= before 61: (b4) w2 = 0
+63: R2=0
+64: (bf) r3 = r1                      ; R3=scalar(id=4)
+;  @ deadline.c:0
+65: (7b) *(u64 *)(r7 +2112) = r3      ; R3=scalar(id=4) R7=trusted_ptr_rq()
+;  @ sched.h:1376
+66: (61) r2 = *(u32 *)(r7 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_rq()
+;  @ sched.h:3501
+67: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+69: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+70: (55) if r0 != 0x0 goto pc+1       ; R0=0
+71: (b7) r0 = 6
+
+from 70 to 72: R0=ptr___percpu_layout() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0
+72: R0=ptr___percpu_layout() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0
+72: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+73: (79) r1 = *(u64 *)(r0 +0)         ; R1=untrusted_ptr_or_null_update_util_data(id=6)
+;  @ sched.h:3503
+74: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+75: (79) r2 = *(u64 *)(r7 +2512)      ; R2=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:3504
+76: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+77: (7b) *(u64 *)(r10 -16) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+78: (7b) *(u64 *)(r10 -32) = r2       ; R2=scalar(id=7) R10=fp0 fp-32=scalar(id=7)
+79: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+80: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+81: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+82: (07) r2 += -32                    ; R2=fp-32
+;  @ sched.h:3504
+83: (b4) w3 = 32                      ; R3=32
+84: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 81 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+put_prev_task_fair,before,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",put_prev_task_fair,31,"value(ks=4,vs=16)
+3: (79) r1 = *(u64 *)(r1 +0)          ; R1=scalar()
+4: (18) r2 = 0xffff88810024eb58       ; R2=map_value(ks=4,vs=16,imm=8)
+6: (79) r3 = *(u64 *)(r2 +0)          ; R2=map_value(ks=4,vs=16,imm=8) R3=scalar()
+7: (bf) r2 = r0                       ; R2=trusted_ptr_task_struct()
+8: (85) call pc+2
+Func#1 ('__wk_btf_7075745f707265765f7461736b5f66616972') is global and assumed valid.
+9:
+9: (b4) w0 = 0                        ; R0=0
+10: (95) exit
+Validating __wk_btf_7075745f707265765f7461736b5f66616972() func#1...
+11: R2=untrusted_ptr_task_struct(id=1) R10=fp0
+;  @ fair.c:9336
+11: (bf) r7 = r2                      ; R7=untrusted_ptr_task_struct(id=1)
+;  @ fair.c:9338
+12: (55) if r7 != 0x0 goto pc+1       ; R7=untrusted_ptr_task_struct(id=1)
+13: (b7) r0 = 6
+
+from 12 to 14: R7=untrusted_ptr_task_struct(id=1) R10=fp0
+14: R7=untrusted_ptr_task_struct(id=1) R10=fp0
+;  @ sched.h:2296
+14: (61) r1 = *(u32 *)(r7 +20)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_task_struct(id=1)
+;  @ sched.h:1720
+15: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=2)
+16: (bf) r6 = r0                      ; R0=trusted_ptr_or_null_rq(id=2) R6=trusted_ptr_or_null_rq(id=2)
+;  @ sched.h:1722
+17: (55) if r6 != 0x0 goto pc+1       ; R6=0
+18: (b7) r0 = 6
+
+from 17 to 19: R0=trusted_ptr_rq() R6=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R10=fp0
+19: R0=trusted_ptr_rq() R6=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R10=fp0
+;  @ fair.c:5801
+19: (71) r1 = *(u8 *)(r7 +216)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=untrusted_ptr_task_struct(id=1)
+20: (16) if w1 == 0x0 goto pc+47      ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+;  @ fair.c:0
+21: (bf) r8 = r6                      ; R6=trusted_ptr_rq() R8=trusted_ptr_rq()
+22: (07) r8 += 128                    ; R8=trusted_ptr_rq(imm=128)
+;  @ fair.c:5802
+23: (bf) r1 = r8                      ; R1=trusted_ptr_rq(imm=128) R8=trusted_ptr_rq(imm=128)
+24: (85) call pc+45
+Func#2 ('__wk_btf_7570646174655f63757272') is global and assumed valid.
+25:
+;  @ fair.c:5807
+25: (71) r1 = *(u8 *)(r7 +216)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=untrusted_ptr_task_struct(id=1)
+26: (16) if w1 == 0x0 goto pc+41      ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+;  @ fair.c:0
+27: (bf) r2 = r7                      ; R2=untrusted_ptr_task_struct(id=1) R7=untrusted_ptr_task_struct(id=1)
+28: (07) r2 += 128                    ; R2=untrusted_ptr_task_struct(id=1,imm=128)
+;  @ fair.c:5810
+29: (bf) r1 = r8                      ; R1=trusted_ptr_rq(imm=128) R8=trusted_ptr_rq(imm=128)
+30: (7b) *(u64 *)(r10 -48) = r2       ; R2=untrusted_ptr_task_struct(id=1,imm=128) R10=fp0 fp-48=untrusted_ptr_task_struct(id=1,imm=128)
+31: (85) call pc+3356
+R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#37 ('__wk_btf_5f5f656e71756575655f656e74697479')
+processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+put_prev_task_fair,after,R1 must be referenced or trusted,put_prev_task_fair,64,"     ; R1=trusted_ptr_rq(imm=128) R8=trusted_ptr_rq(imm=128)
+30: (7b) *(u64 *)(r10 -48) = r2       ; R2=trusted_ptr_task_struct(imm=128) R10=fp0 fp-48=trusted_ptr_task_struct(imm=128)
+31: (85) call pc+3356
+Func#37 ('__wk_btf_5f5f656e71756575655f656e74697479') is global and assumed valid.
+32:
+;  @ pelt.h:74
+32: (79) r1 = *(u64 *)(r6 +2520)      ; R1=scalar() R6=trusted_ptr_rq()
+33: (79) r9 = *(u64 *)(r6 +2504)      ; R6=trusted_ptr_rq() R9=scalar()
+34: (1f) r9 -= r1                     ; R1=scalar() R9=scalar()
+;  @ fair.c:5053
+35: (79) r1 = *(u64 *)(r7 +320)       ; R1=scalar()
+36: (15) if r1 == 0x0 goto pc+5       ; R1=scalar(umin=1)
+;  @ fair.c:5054
+37: (7b) *(u64 *)(r10 -8) = r8        ; R8=trusted_ptr_rq(imm=128) R10=fp0 fp-8=trusted_ptr_rq(imm=128)
+38: (bf) r1 = r9                      ; R1=scalar(id=3) R9=scalar(id=3)
+39: (bf) r2 = r8                      ; R2=trusted_ptr_rq(imm=128) R8=trusted_ptr_rq(imm=128)
+40: (79) r3 = *(u64 *)(r10 -48)       ; R3=trusted_ptr_task_struct(imm=128) R10=fp0
+41: (85) call pc+3720
+Func#39 ('__wk_btf_5f5f7570646174655f6c6f61645f6176675f7365') is global and assumed valid.
+42:
+;  @ fair.c:5056
+42: (bf) r1 = r9                      ; R1=scalar(id=3) R9=scalar(id=3)
+43: (bf) r2 = r8                      ; R2=trusted_ptr_rq(imm=128)
+44: (85) call pc+4052
+Func#42 ('__wk_btf_7570646174655f6366735f72715f6c6f61645f617667') is global and assumed valid.
+45: R0=scalar()
+;  @ fair.c:5078
+45: (16) if w0 == 0x0 goto pc+22      ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+;  @ sched.h:1376
+46: (61) r2 = *(u32 *)(r6 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=trusted_ptr_rq()
+;  @ sched.h:3501
+47: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+49: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=4)
+50: (55) if r0 != 0x0 goto pc+1       ; R0=0
+51: (b7) r0 = 6
+
+from 50 to 52: R0=ptr___percpu_layout() R6=trusted_ptr_rq() R10=fp0
+52: R0=ptr___percpu_layout() R6=trusted_ptr_rq() R10=fp0
+52: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+53: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=5)
+;  @ sched.h:3503
+54: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+55: (79) r2 = *(u64 *)(r6 +2512)      ; R2=scalar() R6=trusted_ptr_rq()
+;  @ sched.h:3504
+56: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+57: (7b) *(u64 *)(r10 -24) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-24=rdonly_untrusted_mem(sz=0)
+58: (7b) *(u64 *)(r10 -40) = r2       ; R2=scalar(id=6) R10=fp0 fp-40=scalar(id=6)
+59: (7a) *(u64 *)(r10 -16) = 1        ; R10=fp0 fp-16=1
+60: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+61: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ fair.c:0
+62: (07) r2 += -40                    ; R2=fp-40
+;  @ sched.h:3504
+63: (b4) w3 = 32                      ; R3=32
+64: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 62 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+resched_latency_warn,before,Possibly NULL pointer passed to trusted arg2,resched_latency_warn,43,"...
+9: R1=scalar() R2=scalar() R10=fp0
+;  @ debug.c:1396
+9: (bf) r7 = r2                       ; R2=scalar(id=1) R7=scalar(id=1)
+10: (bc) w6 = w1                      ; R1=scalar() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ debug.c:1400
+11: (18) r1 = 0xffffffff81e29720      ; R1=ptr_ratelimit_state()
+13: (85) call pc+34
+Func#2 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974') is global and assumed valid.
+14: R0=scalar()
+14: (16) if w0 == 0x0 goto pc+32      ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+;  @ debug.c:1403
+15: (bc) w1 = w6                      ; R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+16: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+17: (55) if r0 != 0x0 goto pc+1       ; R0=0
+18: (b7) r0 = 6
+
+from 17 to 19: R0=trusted_ptr_rq() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar() R10=fp0
+19: R0=trusted_ptr_rq() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar() R10=fp0
+19: (61) r1 = *(u32 *)(r0 +2560)      ; R0=trusted_ptr_rq() R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20: (7b) *(u64 *)(r10 -56) = r1       ; R1=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-56=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21: (7b) *(u64 *)(r10 -64) = r7       ; R7=scalar(id=5) R10=fp0 fp-64=scalar(id=5)
+22: (bc) w1 = w6                      ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23: (7b) *(u64 *)(r10 -72) = r1       ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-72=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+24: (18) r1 = 0xffff88810024f565      ; R1=map_value(ks=4,vs=98,imm=21)
+26: (7b) *(u64 *)(r10 -80) = r1       ; R1=map_value(ks=4,vs=98,imm=21) R10=fp0 fp-80=map_value(ks=4,vs=98,imm=21)
+27: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+28: (07) r1 += -80                    ; R1=fp-80
+;  @ printk.c:2503
+29: (7b) *(u64 *)(r10 -16) = r1       ; R1=fp-80 R10=fp0 fp-16=fp-80
+30: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+;  @ debug.c:1403
+31: (07) r1 += -88                    ; R1=fp-88
+;  @ printk.c:2503
+32: (7b) *(u64 *)(r10 -24) = r1       ; R1=fp-88 R10=fp0 fp-24=fp-88
+33: (18) r1 = 0x3000000008            ; R1=0x3000000008
+35: (7b) *(u64 *)(r10 -32) = r1       ; R1=0x3000000008 R10=fp0 fp-32=0x3000000008
+36: (bf) r5 = r10                     ; R5=fp0 R10=fp0
+;  @ debug.c:1403
+37: (07) r5 += -32                    ; R5=fp-32
+;  @ printk.c:2494
+38: (b4) w1 = 0                       ; R1=0
+39: (b4) w2 = -1                      ; R2=0xffffffff
+40: (b7) r3 = 0                       ; R3=0
+41: (18) r4 = 0xffff88810024f565      ; R4=map_value(ks=4,vs=98,imm=21)
+43: (85) call vprintk_emit#73713
+Possibly NULL pointer passed to trusted arg2
+processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+resched_latency_warn,after,Possibly NULL pointer passed to trusted arg2,resched_latency_warn,43,"...
+9: R1=scalar() R2=scalar() R10=fp0
+;  @ debug.c:1396
+9: (bf) r7 = r2                       ; R2=scalar(id=1) R7=scalar(id=1)
+10: (bc) w6 = w1                      ; R1=scalar() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ debug.c:1400
+11: (18) r1 = 0xffffffff81e29720      ; R1=ptr_ratelimit_state()
+13: (85) call pc+34
+Func#2 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974') is global and assumed valid.
+14: R0=scalar()
+14: (16) if w0 == 0x0 goto pc+32      ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+;  @ debug.c:1403
+15: (bc) w1 = w6                      ; R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+16: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+17: (55) if r0 != 0x0 goto pc+1       ; R0=0
+18: (b7) r0 = 6
+
+from 17 to 19: R0=trusted_ptr_rq() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar() R10=fp0
+19: R0=trusted_ptr_rq() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar() R10=fp0
+19: (61) r1 = *(u32 *)(r0 +2560)      ; R0=trusted_ptr_rq() R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20: (7b) *(u64 *)(r10 -56) = r1       ; R1=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-56=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21: (7b) *(u64 *)(r10 -64) = r7       ; R7=scalar(id=5) R10=fp0 fp-64=scalar(id=5)
+22: (bc) w1 = w6                      ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23: (7b) *(u64 *)(r10 -72) = r1       ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-72=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+24: (18) r1 = 0xffff88810024b165      ; R1=map_value(ks=4,vs=98,imm=21)
+26: (7b) *(u64 *)(r10 -80) = r1       ; R1=map_value(ks=4,vs=98,imm=21) R10=fp0 fp-80=map_value(ks=4,vs=98,imm=21)
+27: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+28: (07) r1 += -80                    ; R1=fp-80
+;  @ printk.c:2503
+29: (7b) *(u64 *)(r10 -16) = r1       ; R1=fp-80 R10=fp0 fp-16=fp-80
+30: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+;  @ debug.c:1403
+31: (07) r1 += -88                    ; R1=fp-88
+;  @ printk.c:2503
+32: (7b) *(u64 *)(r10 -24) = r1       ; R1=fp-88 R10=fp0 fp-24=fp-88
+33: (18) r1 = 0x3000000008            ; R1=0x3000000008
+35: (7b) *(u64 *)(r10 -32) = r1       ; R1=0x3000000008 R10=fp0 fp-32=0x3000000008
+36: (bf) r5 = r10                     ; R5=fp0 R10=fp0
+;  @ debug.c:1403
+37: (07) r5 += -32                    ; R5=fp-32
+;  @ printk.c:2494
+38: (b4) w1 = 0                       ; R1=0
+39: (b4) w2 = -1                      ; R2=0xffffffff
+40: (b7) r3 = 0                       ; R3=0
+41: (18) r4 = 0xffff88810024b165      ; R4=map_value(ks=4,vs=98,imm=21)
+43: (85) call vprintk_emit#73713
+Possibly NULL pointer passed to trusted arg2
+processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+sched_dl_overflow,before,R1 must be referenced or trusted,sched_dl_overflow,51,"= 0x0 goto pc+1       ; R1=0
+27: (b7) r0 = 6
+
+from 26 to 28: R1=trusted_ptr_task_struct() R6=6 R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0
+28: R1=trusted_ptr_task_struct() R6=6 R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0
+28: (7b) *(u64 *)(r10 -16) = r1       ; R1=trusted_ptr_task_struct() R10=fp0 fp-16=trusted_ptr_task_struct()
+29: (81) r7 = *(s32 *)(r1 +20)        ; R1=trusted_ptr_task_struct() R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+;  @ deadline.c:125
+30: (bc) w1 = w7                      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+31: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=4)
+32: (55) if r0 != 0x0 goto pc+1       ; R0=0
+33: (b7) r0 = 6
+
+from 32 to 34: R0=trusted_ptr_rq() R6=6 R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct()
+34: R0=trusted_ptr_rq() R6=6 R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct()
+34: (63) *(u32 *)(r10 -24) = r6       ; R6=6 R10=fp0 fp-24=????6
+35: (79) r2 = *(u64 *)(r0 +2568)      ; R2=untrusted_ptr_or_null_root_domain(id=5)
+36: (55) if r2 != 0x0 goto pc+1       ; R2=0
+37: (b7) r0 = 6
+
+from 36 to 38: R2=untrusted_ptr_root_domain() R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct() fp-24=pppp6
+38: R2=untrusted_ptr_root_domain() R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct() fp-24=pppp6
+38: (b4) w6 = 0                       ; R6=0
+;  @ deadline.c:3571
+39: (79) r1 = *(u64 *)(r9 +8)         ; R1=scalar() R9=untrusted_ptr_sched_attr(id=2)
+40: (57) r1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+41: (79) r3 = *(u64 *)(r10 -16)       ; R3=trusted_ptr_task_struct() R10=fp0 fp-16=trusted_ptr_task_struct()
+42: (55) if r1 != 0x0 goto pc+379     ; R1=0
+;  @ deadline.c:3575
+43: (79) r1 = *(u64 *)(r3 +480)       ; R1=scalar() R3=trusted_ptr_task_struct()
+44: (5d) if r8 != r1 goto pc+2        ; R1=scalar() R8=scalar()
+;  @ sched.h:236
+45: (61) r1 = *(u32 *)(r3 +768)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ deadline.c:3575
+46: (16) if w1 == 0x6 goto pc+375     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+47: (7b) *(u64 *)(r10 -8) = r2        ; R2=untrusted_ptr_root_domain() R10=fp0 fp-8=untrusted_ptr_root_domain()
+;  @ deadline.c:0
+48: (bf) r6 = r2                      ; R2=untrusted_ptr_root_domain() R6=untrusted_ptr_root_domain()
+49: (07) r6 += 64                     ; R6=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3583
+50: (bf) r1 = r6                      ; R1=untrusted_ptr_root_domain(imm=64) R6=untrusted_ptr_root_domain(imm=64)
+51: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+sched_dl_overflow,after,R1 must be referenced or trusted,sched_dl_overflow,51,"= 0x0 goto pc+1       ; R1=0
+27: (b7) r0 = 6
+
+from 26 to 28: R1=trusted_ptr_task_struct() R6=6 R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0
+28: R1=trusted_ptr_task_struct() R6=6 R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0
+28: (7b) *(u64 *)(r10 -16) = r1       ; R1=trusted_ptr_task_struct() R10=fp0 fp-16=trusted_ptr_task_struct()
+29: (81) r7 = *(s32 *)(r1 +20)        ; R1=trusted_ptr_task_struct() R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+;  @ deadline.c:125
+30: (bc) w1 = w7                      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+31: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=4)
+32: (55) if r0 != 0x0 goto pc+1       ; R0=0
+33: (b7) r0 = 6
+
+from 32 to 34: R0=trusted_ptr_rq() R6=6 R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct()
+34: R0=trusted_ptr_rq() R6=6 R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct()
+34: (63) *(u32 *)(r10 -24) = r6       ; R6=6 R10=fp0 fp-24=????6
+35: (79) r2 = *(u64 *)(r0 +2568)      ; R2=untrusted_ptr_or_null_root_domain(id=5)
+36: (55) if r2 != 0x0 goto pc+1       ; R2=0
+37: (b7) r0 = 6
+
+from 36 to 38: R2=untrusted_ptr_root_domain() R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct() fp-24=pppp6
+38: R2=untrusted_ptr_root_domain() R7=scalar(smin=0xffffffff80000000,smax=0x7fffffff) R8=scalar() R9=untrusted_ptr_sched_attr(id=2) R10=fp0 fp-16=trusted_ptr_task_struct() fp-24=pppp6
+38: (b4) w6 = 0                       ; R6=0
+;  @ deadline.c:3571
+39: (79) r1 = *(u64 *)(r9 +8)         ; R1=scalar() R9=untrusted_ptr_sched_attr(id=2)
+40: (57) r1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+41: (79) r3 = *(u64 *)(r10 -16)       ; R3=trusted_ptr_task_struct() R10=fp0 fp-16=trusted_ptr_task_struct()
+42: (55) if r1 != 0x0 goto pc+379     ; R1=0
+;  @ deadline.c:3575
+43: (79) r1 = *(u64 *)(r3 +480)       ; R1=scalar() R3=trusted_ptr_task_struct()
+44: (5d) if r8 != r1 goto pc+2        ; R1=scalar() R8=scalar()
+;  @ sched.h:236
+45: (61) r1 = *(u32 *)(r3 +768)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ deadline.c:3575
+46: (16) if w1 == 0x6 goto pc+375     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+47: (7b) *(u64 *)(r10 -8) = r2        ; R2=untrusted_ptr_root_domain() R10=fp0 fp-8=untrusted_ptr_root_domain()
+;  @ deadline.c:0
+48: (bf) r6 = r2                      ; R2=untrusted_ptr_root_domain() R6=untrusted_ptr_root_domain()
+49: (07) r6 += 64                     ; R6=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3583
+50: (bf) r1 = r6                      ; R1=untrusted_ptr_root_domain(imm=64) R6=untrusted_ptr_root_domain(imm=64)
+51: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+sched_tick,before,R2 must be referenced or trusted,sched_tick,81,"                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+53: (63) *(u32 *)(r7 +2528) = r1      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) R7=trusted_ptr_rq()
+;  @ core.c:5659
+54: (79) r6 = *(u64 *)(r7 +16)        ; R6=untrusted_ptr_or_null_task_struct(id=5) R7=trusted_ptr_rq()
+;  @ core.c:5663
+55: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+56: (85) call pc+241
+Func#4 ('__wk_btf_7570646174655f72715f636c6f636b') is global and assumed valid.
+57:
+;  @ current.h:25
+57: (85) call bpf_get_current_task_btf#158    ; R0=trusted_ptr_task_struct()
+58: (bf) r8 = r0                      ; R8=trusted_ptr_task_struct()
+;  @ bitops.h:202
+59: (55) if r8 != 0x0 goto pc+1       ; R8=trusted_ptr_task_struct()
+61: (79) r1 = *(u64 *)(r8 +0)         ; R1=scalar() R8=trusted_ptr_task_struct()
+;  @ bitops.h:201
+62: (57) r1 &= 32                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=32,var_off=(0x0; 0x20))
+;  @ core.c:5667
+63: (15) if r1 == 0x0 goto pc+3       ; R1=32
+;  @ core.c:1214
+64: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+65: (b4) w2 = 4                       ; R2=4
+66: (85) call pc+492
+Func#6 ('__wk_btf_5f5f726573636865645f63757272') is global and assumed valid.
+67:
+;  @ core.c:5670
+67: (55) if r6 != 0x0 goto pc+1       ; R6=0
+68: (b7) r0 = 6
+
+from 67 to 69: R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69: R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69: (79) r1 = *(u64 *)(r6 +712)       ; R1=untrusted_ptr_or_null_sched_class(id=6) R6=untrusted_ptr_task_struct()
+70: (55) if r1 != 0x0 goto pc+1       ; R1=0
+71: (b7) r0 = 6
+
+from 70 to 72: R1=untrusted_ptr_sched_class() R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+72: R1=untrusted_ptr_sched_class() R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+72: (79) r1 = *(u64 *)(r1 +136)       ; R1=rdonly_untrusted_mem(sz=0)
+73: (7b) *(u64 *)(r10 -24) = r1       ; R1=rdonly_untrusted_mem(sz=0) R10=fp0 fp-24=rdonly_untrusted_mem(sz=0)
+74: (7a) *(u64 *)(r10 -16) = 1        ; R10=fp0 fp-16=1
+75: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+76: (bf) r3 = r10                     ; R3=fp0 R10=fp0
+77: (07) r3 += -32                    ; R3=fp-32
+78: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+79: (bf) r2 = r6                      ; R2=untrusted_ptr_task_struct() R6=untrusted_ptr_task_struct()
+80: (b4) w4 = 24                      ; R4=24
+81: (85) call __ebpfos_checked_status_p4961#29214
+R2 must be referenced or trusted
+processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+sched_tick,after,R2 must be referenced or trusted,sched_tick,81,"                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+53: (63) *(u32 *)(r7 +2528) = r1      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) R7=trusted_ptr_rq()
+;  @ core.c:5659
+54: (79) r6 = *(u64 *)(r7 +16)        ; R6=untrusted_ptr_or_null_task_struct(id=5) R7=trusted_ptr_rq()
+;  @ core.c:5663
+55: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+56: (85) call pc+241
+Func#4 ('__wk_btf_7570646174655f72715f636c6f636b') is global and assumed valid.
+57:
+;  @ current.h:25
+57: (85) call bpf_get_current_task_btf#158    ; R0=trusted_ptr_task_struct()
+58: (bf) r8 = r0                      ; R8=trusted_ptr_task_struct()
+;  @ bitops.h:202
+59: (55) if r8 != 0x0 goto pc+1       ; R8=trusted_ptr_task_struct()
+61: (79) r1 = *(u64 *)(r8 +0)         ; R1=scalar() R8=trusted_ptr_task_struct()
+;  @ bitops.h:201
+62: (57) r1 &= 32                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=32,var_off=(0x0; 0x20))
+;  @ core.c:5667
+63: (15) if r1 == 0x0 goto pc+3       ; R1=32
+;  @ core.c:1214
+64: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+65: (b4) w2 = 4                       ; R2=4
+66: (85) call pc+492
+Func#6 ('__wk_btf_5f5f726573636865645f63757272') is global and assumed valid.
+67:
+;  @ core.c:5670
+67: (55) if r6 != 0x0 goto pc+1       ; R6=0
+68: (b7) r0 = 6
+
+from 67 to 69: R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69: R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69: (79) r1 = *(u64 *)(r6 +712)       ; R1=untrusted_ptr_or_null_sched_class(id=6) R6=untrusted_ptr_task_struct()
+70: (55) if r1 != 0x0 goto pc+1       ; R1=0
+71: (b7) r0 = 6
+
+from 70 to 72: R1=untrusted_ptr_sched_class() R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+72: R1=untrusted_ptr_sched_class() R6=untrusted_ptr_task_struct() R7=trusted_ptr_rq() R8=trusted_ptr_task_struct() R9=trusted_ptr_rq(imm=72) R10=fp0 fp-40=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+72: (79) r1 = *(u64 *)(r1 +136)       ; R1=rdonly_untrusted_mem(sz=0)
+73: (7b) *(u64 *)(r10 -24) = r1       ; R1=rdonly_untrusted_mem(sz=0) R10=fp0 fp-24=rdonly_untrusted_mem(sz=0)
+74: (7a) *(u64 *)(r10 -16) = 1        ; R10=fp0 fp-16=1
+75: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+76: (bf) r3 = r10                     ; R3=fp0 R10=fp0
+77: (07) r3 += -32                    ; R3=fp-32
+78: (bf) r1 = r7                      ; R1=trusted_ptr_rq() R7=trusted_ptr_rq()
+79: (bf) r2 = r6                      ; R2=untrusted_ptr_task_struct() R6=untrusted_ptr_task_struct()
+80: (b4) w4 = 24                      ; R4=24
+81: (85) call __ebpfos_checked_status_p4961#29214
+R2 must be referenced or trusted
+processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+"
+select_fallback_rq,before,Possibly NULL pointer passed to trusted arg2,select_fallback_rq,330,"04 before 154: (b7) r0 = 0
+mark_precise: frame0: regs= stack=-104 before 153: (15) if r1 == 0x0 goto pc+31
+mark_precise: frame0: parent state regs= stack=:  R0=64 R1=Pscalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=1 R9=scalar() R10=fp0 fp-96=mem(sz=2368) fp-104=ppppP0 fp-112=ppppscalar()
+295: R1=0
+;  @ core.c:3561
+296: (79) r1 = *(u64 *)(r10 -96)      ; R1=mem(sz=2368) R10=fp0 fp-96=mem(sz=2368)
+297: (79) r1 = *(u64 *)(r1 +984)      ; R1=scalar()
+298: (15) if r1 == 0x0 goto pc+32     ; R1=scalar(umin=1)
+;  @ printk.c:4739
+299: (18) r1 = 0xffffffff81e9a050     ; R1=ptr_ratelimit_state()
+301: (85) call pc+1021
+Func#15 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974') is global and assumed valid.
+302: R0=scalar()
+;  @ core.c:3561
+302: (16) if w0 == 0x0 goto pc+28     ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+303: (79) r3 = *(u64 *)(r10 -96)      ; R3=mem(sz=2368) R10=fp0 fp-96=mem(sz=2368)
+;  @ pid.h:236
+304: (61) r1 = *(u32 *)(r3 +1104)     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=2368)
+;  @ core.c:3562
+305: (61) r2 = *(u32 *)(r10 -112)     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-112=ppppscalar()
+306: (bc) w2 = w2                     ; R2=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+307: (7b) *(u64 *)(r10 -56) = r2      ; R2=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-56=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+308: (07) r3 += 1440                  ; R3=mem(sz=2368,imm=1440)
+309: (7b) *(u64 *)(r10 -64) = r3      ; R3=mem(sz=2368,imm=1440) R10=fp0 fp-64=mem(sz=2368,imm=1440)
+310: (7b) *(u64 *)(r10 -72) = r1      ; R1=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-72=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+311: (18) r1 = 0xffff88810024f563     ; R1=map_value(ks=4,vs=62,imm=19)
+313: (7b) *(u64 *)(r10 -80) = r1      ; R1=map_value(ks=4,vs=62,imm=19) R10=fp0 fp-80=map_value(ks=4,vs=62,imm=19)
+314: (bf) r1 = r10                    ; R1=fp0 R10=fp0
+;  @ pid.h:0
+315: (07) r1 += -80                   ; R1=fp-80
+;  @ printk.c:4722
+316: (7b) *(u64 *)(r10 -16) = r1      ; R1=fp-80 R10=fp0 fp-16=fp-80
+317: (bf) r1 = r10                    ; R1=fp0 R10=fp0
+;  @ pid.h:0
+318: (07) r1 += -88                   ; R1=fp-88
+;  @ printk.c:4722
+319: (7b) *(u64 *)(r10 -24) = r1      ; R1=fp-88 R10=fp0 fp-24=fp-88
+320: (18) r1 = 0x3000000008           ; R1=0x3000000008
+322: (7b) *(u64 *)(r10 -32) = r1      ; R1=0x3000000008 R10=fp0 fp-32=0x3000000008
+323: (bf) r5 = r10                    ; R5=fp0 R10=fp0
+;  @ pid.h:0
+324: (07) r5 += -32                   ; R5=fp-32
+;  @ printk.c:4714
+325: (b4) w1 = 0                      ; R1=0
+326: (b4) w2 = -2                     ; R2=0xfffffffe
+327: (b7) r3 = 0                      ; R3=0
+328: (18) r4 = 0xffff88810024f563     ; R4=map_value(ks=4,vs=62,imm=19)
+330: (85) call vprintk_emit#73713
+Possibly NULL pointer passed to trusted arg2
+processed 286 insns (limit 1000000) max_states_per_insn 1 total_states 25 peak_states 25 mark_read 0
+"
+select_fallback_rq,after,Possibly NULL pointer passed to trusted arg2,select_fallback_rq,330,"04 before 154: (b7) r0 = 0
+mark_precise: frame0: regs= stack=-104 before 153: (15) if r1 == 0x0 goto pc+31
+mark_precise: frame0: parent state regs= stack=:  R0=64 R1=Pscalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=1 R9=scalar() R10=fp0 fp-96=mem(sz=2368) fp-104=ppppP0 fp-112=ppppscalar()
+295: R1=0
+;  @ core.c:3561
+296: (79) r1 = *(u64 *)(r10 -96)      ; R1=mem(sz=2368) R10=fp0 fp-96=mem(sz=2368)
+297: (79) r1 = *(u64 *)(r1 +984)      ; R1=scalar()
+298: (15) if r1 == 0x0 goto pc+32     ; R1=scalar(umin=1)
+;  @ printk.c:4739
+299: (18) r1 = 0xffffffff81e9a050     ; R1=ptr_ratelimit_state()
+301: (85) call pc+1021
+Func#15 ('__wk_btf_5f5f656270666f735f73746f726167655f6e61746976655f5f5f5f726174656c696d6974') is global and assumed valid.
+302: R0=scalar()
+;  @ core.c:3561
+302: (16) if w0 == 0x0 goto pc+28     ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+303: (79) r3 = *(u64 *)(r10 -96)      ; R3=mem(sz=2368) R10=fp0 fp-96=mem(sz=2368)
+;  @ pid.h:236
+304: (61) r1 = *(u32 *)(r3 +1104)     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=2368)
+;  @ core.c:3562
+305: (61) r2 = *(u32 *)(r10 -112)     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-112=ppppscalar()
+306: (bc) w2 = w2                     ; R2=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+307: (7b) *(u64 *)(r10 -56) = r2      ; R2=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-56=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+308: (07) r3 += 1440                  ; R3=mem(sz=2368,imm=1440)
+309: (7b) *(u64 *)(r10 -64) = r3      ; R3=mem(sz=2368,imm=1440) R10=fp0 fp-64=mem(sz=2368,imm=1440)
+310: (7b) *(u64 *)(r10 -72) = r1      ; R1=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-72=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+311: (18) r1 = 0xffff88810024a963     ; R1=map_value(ks=4,vs=62,imm=19)
+313: (7b) *(u64 *)(r10 -80) = r1      ; R1=map_value(ks=4,vs=62,imm=19) R10=fp0 fp-80=map_value(ks=4,vs=62,imm=19)
+314: (bf) r1 = r10                    ; R1=fp0 R10=fp0
+;  @ pid.h:0
+315: (07) r1 += -80                   ; R1=fp-80
+;  @ printk.c:4722
+316: (7b) *(u64 *)(r10 -16) = r1      ; R1=fp-80 R10=fp0 fp-16=fp-80
+317: (bf) r1 = r10                    ; R1=fp0 R10=fp0
+;  @ pid.h:0
+318: (07) r1 += -88                   ; R1=fp-88
+;  @ printk.c:4722
+319: (7b) *(u64 *)(r10 -24) = r1      ; R1=fp-88 R10=fp0 fp-24=fp-88
+320: (18) r1 = 0x3000000008           ; R1=0x3000000008
+322: (7b) *(u64 *)(r10 -32) = r1      ; R1=0x3000000008 R10=fp0 fp-32=0x3000000008
+323: (bf) r5 = r10                    ; R5=fp0 R10=fp0
+;  @ pid.h:0
+324: (07) r5 += -32                   ; R5=fp-32
+;  @ printk.c:4714
+325: (b4) w1 = 0                      ; R1=0
+326: (b4) w2 = -2                     ; R2=0xfffffffe
+327: (b7) r3 = 0                      ; R3=0
+328: (18) r4 = 0xffff88810024a963     ; R4=map_value(ks=4,vs=62,imm=19)
+330: (85) call vprintk_emit#73713
+Possibly NULL pointer passed to trusted arg2
+processed 286 insns (limit 1000000) max_states_per_insn 1 total_states 25 peak_states 25 mark_read 0
+"
+set_cpus_allowed_dl,before,R1 must be referenced or trusted,set_cpus_allowed_dl,50,"ot_domain(imm=24)
+;  @ bitmap.h:440
+25: (b7) r2 = 0                       ; R2=0
+26: (b7) r3 = 0                       ; R3=0
+27: (b7) r4 = 0                       ; R4=0
+28: (b7) r5 = 0                       ; R5=0
+29: (85) call pc+153
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is global and assumed valid.
+30: R0=scalar()
+30: (55) if r6 != 0x0 goto pc+1       ; R6=0
+31: (b7) r0 = 6
+
+from 30 to 32: R0=scalar() R6=untrusted_ptr_cpumask() R7=untrusted_ptr_task_struct(id=1) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+32: R0=scalar() R6=untrusted_ptr_cpumask() R7=untrusted_ptr_task_struct(id=1) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+32: (79) r1 = *(u64 *)(r6 +0)         ; R1=scalar() R6=untrusted_ptr_cpumask()
+33: (5c) w0 &= w1                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=scalar()
+34: (57) r0 &= 255                    ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+;  @ deadline.c:3122
+35: (55) if r0 != 0x0 goto pc+143     ; R0=0
+;  @ deadline.c:3115
+36: (bc) w1 = w8                      ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+37: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=7)
+;  @ sched.h:1376
+38: (55) if r0 != 0x0 goto pc+1       ; R0=0
+39: (b7) r0 = 6
+
+from 38 to 40: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+40: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+40: (61) r1 = *(u32 *)(r0 +2664)      ; R0=trusted_ptr_rq() R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ deadline.c:125
+41: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=8)
+42: (55) if r0 != 0x0 goto pc+1       ; R0=0
+43: (b7) r0 = 6
+
+from 42 to 44: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+44: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+44: (79) r8 = *(u64 *)(r0 +2568)      ; R8=untrusted_ptr_or_null_root_domain(id=9)
+45: (55) if r8 != 0x0 goto pc+1       ; R8=0
+46: (b7) r0 = 6
+
+from 45 to 47: R7=untrusted_ptr_task_struct(id=1) R8=untrusted_ptr_root_domain() R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+47: R7=untrusted_ptr_task_struct(id=1) R8=untrusted_ptr_root_domain() R9=untrusted_ptr_affinity_context(id=2) R10=fp0
+47: (bf) r1 = r8                      ; R1=untrusted_ptr_root_domain() R8=untrusted_ptr_root_domain()
+48: (07) r1 += 64                     ; R1=untrusted_ptr_root_domain(imm=64)
+49: (7b) *(u64 *)(r10 -24) = r1       ; R1=untrusted_ptr_root_domain(imm=64) R10=fp0 fp-24=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3131
+50: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+set_cpus_allowed_dl,after,R1 must be referenced or trusted,set_cpus_allowed_dl,49," += 24                     ; R1=untrusted_ptr_root_domain(imm=24)
+;  @ bitmap.h:440
+24: (b7) r2 = 0                       ; R2=0
+25: (b7) r3 = 0                       ; R3=0
+26: (b7) r4 = 0                       ; R4=0
+27: (b7) r5 = 0                       ; R5=0
+28: (85) call pc+153
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is global and assumed valid.
+29: R0=scalar()
+29: (55) if r6 != 0x0 goto pc+1       ; R6=0
+30: (b7) r0 = 6
+
+from 29 to 31: R0=scalar() R6=untrusted_ptr_cpumask() R7=untrusted_ptr_task_struct(id=1) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=trusted_ptr_affinity_context() R10=fp0
+31: R0=scalar() R6=untrusted_ptr_cpumask() R7=untrusted_ptr_task_struct(id=1) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=trusted_ptr_affinity_context() R10=fp0
+31: (79) r1 = *(u64 *)(r6 +0)         ; R1=scalar() R6=untrusted_ptr_cpumask()
+32: (5c) w0 &= w1                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=scalar()
+33: (57) r0 &= 255                    ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+;  @ deadline.c:3122
+34: (55) if r0 != 0x0 goto pc+143     ; R0=0
+;  @ deadline.c:3115
+35: (bc) w1 = w8                      ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=7)
+;  @ sched.h:1376
+37: (55) if r0 != 0x0 goto pc+1       ; R0=0
+38: (b7) r0 = 6
+
+from 37 to 39: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=trusted_ptr_affinity_context() R10=fp0
+39: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=trusted_ptr_affinity_context() R10=fp0
+39: (61) r1 = *(u32 *)(r0 +2664)      ; R0=trusted_ptr_rq() R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ deadline.c:125
+40: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=8)
+41: (55) if r0 != 0x0 goto pc+1       ; R0=0
+42: (b7) r0 = 6
+
+from 41 to 43: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=trusted_ptr_affinity_context() R10=fp0
+43: R0=trusted_ptr_rq() R7=untrusted_ptr_task_struct(id=1) R9=trusted_ptr_affinity_context() R10=fp0
+43: (79) r8 = *(u64 *)(r0 +2568)      ; R8=untrusted_ptr_or_null_root_domain(id=9)
+44: (55) if r8 != 0x0 goto pc+1       ; R8=0
+45: (b7) r0 = 6
+
+from 44 to 46: R7=untrusted_ptr_task_struct(id=1) R8=untrusted_ptr_root_domain() R9=trusted_ptr_affinity_context() R10=fp0
+46: R7=untrusted_ptr_task_struct(id=1) R8=untrusted_ptr_root_domain() R9=trusted_ptr_affinity_context() R10=fp0
+46: (bf) r1 = r8                      ; R1=untrusted_ptr_root_domain() R8=untrusted_ptr_root_domain()
+47: (07) r1 += 64                     ; R1=untrusted_ptr_root_domain(imm=64)
+48: (7b) *(u64 *)(r10 -24) = r1       ; R1=untrusted_ptr_root_domain(imm=64) R10=fp0 fp-24=untrusted_ptr_root_domain(imm=64)
+;  @ deadline.c:3131
+49: (85) call _raw_spin_lock#34881
+R1 must be referenced or trusted
+processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+set_next_task_fair,before,R1 must be referenced or trusted,set_next_task_fair,84,"ed_ptr_task_struct(imm=128)
+57: (85) call pc+608
+Func#6 ('__wk_btf_5f5f7570646174655f6c6f61645f6176675f7365') is global and assumed valid.
+58:
+;  @ fair.c:5056
+58: (bf) r1 = r6                      ; R1=scalar(id=8) R6=scalar(id=8)
+59: (bf) r2 = r9                      ; R2=trusted_ptr_rq(imm=128)
+60: (85) call pc+940
+Func#9 ('__wk_btf_7570646174655f6366735f72715f6c6f61645f617667') is global and assumed valid.
+61: R0=scalar()
+61: (79) r9 = *(u64 *)(r10 -64)       ; R9=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-64=trusted_ptr_or_null_rq(id=1)
+62: (61) r6 = *(u32 *)(r10 -56)       ; R6=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-56=ppppscalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+63: (79) r4 = *(u64 *)(r10 -48)       ; R4=trusted_ptr_rq() R10=fp0 fp-48=trusted_ptr_rq()
+;  @ fair.c:5078
+64: (16) if w0 == 0x0 goto pc+24      ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+;  @ sched.h:1376
+65: (61) r2 = *(u32 *)(r4 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=trusted_ptr_rq()
+;  @ sched.h:3501
+66: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+68: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=10)
+69: (55) if r0 != 0x0 goto pc+1       ; R0=0
+70: (b7) r0 = 6
+
+from 69 to 71: R0=ptr___percpu_layout() R6=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct(imm=128) R9=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-48=trusted_ptr_rq() fp-56=ppppscalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+71: R0=ptr___percpu_layout() R6=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct(imm=128) R9=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-48=trusted_ptr_rq() fp-56=ppppscalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+71: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+72: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=11)
+73: (79) r4 = *(u64 *)(r10 -48)       ; R4=trusted_ptr_rq() R10=fp0 fp-48=trusted_ptr_rq()
+;  @ sched.h:3503
+74: (15) if r1 == 0x0 goto pc+14      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+75: (79) r2 = *(u64 *)(r4 +2512)      ; R2=scalar() R4=trusted_ptr_rq()
+;  @ sched.h:3504
+76: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+77: (7b) *(u64 *)(r10 -24) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-24=rdonly_untrusted_mem(sz=0)
+78: (7b) *(u64 *)(r10 -40) = r2       ; R2=scalar(id=12) R10=fp0 fp-40=scalar(id=12)
+79: (7a) *(u64 *)(r10 -16) = 1        ; R10=fp0 fp-16=1
+80: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+81: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ fair.c:0
+82: (07) r2 += -40                    ; R2=fp-40
+;  @ sched.h:3504
+83: (b4) w3 = 32                      ; R3=32
+84: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 82 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+"
+set_next_task_fair,after,R1 must be referenced or trusted,set_next_task_fair,84,"ed_ptr_task_struct(imm=128)
+57: (85) call pc+608
+Func#6 ('__wk_btf_5f5f7570646174655f6c6f61645f6176675f7365') is global and assumed valid.
+58:
+;  @ fair.c:5056
+58: (bf) r1 = r6                      ; R1=scalar(id=8) R6=scalar(id=8)
+59: (bf) r2 = r9                      ; R2=trusted_ptr_rq(imm=128)
+60: (85) call pc+940
+Func#9 ('__wk_btf_7570646174655f6366735f72715f6c6f61645f617667') is global and assumed valid.
+61: R0=scalar()
+61: (79) r9 = *(u64 *)(r10 -64)       ; R9=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-64=trusted_ptr_or_null_rq(id=1)
+62: (61) r6 = *(u32 *)(r10 -56)       ; R6=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-56=ppppscalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+63: (79) r4 = *(u64 *)(r10 -48)       ; R4=trusted_ptr_rq() R10=fp0 fp-48=trusted_ptr_rq()
+;  @ fair.c:5078
+64: (16) if w0 == 0x0 goto pc+24      ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+;  @ sched.h:1376
+65: (61) r2 = *(u32 *)(r4 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=trusted_ptr_rq()
+;  @ sched.h:3501
+66: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+68: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=10)
+69: (55) if r0 != 0x0 goto pc+1       ; R0=0
+70: (b7) r0 = 6
+
+from 69 to 71: R0=ptr___percpu_layout() R6=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct(imm=128) R9=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-48=trusted_ptr_rq() fp-56=ppppscalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+71: R0=ptr___percpu_layout() R6=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct() R8=trusted_ptr_task_struct(imm=128) R9=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-48=trusted_ptr_rq() fp-56=ppppscalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+71: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+72: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=11)
+73: (79) r4 = *(u64 *)(r10 -48)       ; R4=trusted_ptr_rq() R10=fp0 fp-48=trusted_ptr_rq()
+;  @ sched.h:3503
+74: (15) if r1 == 0x0 goto pc+14      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+75: (79) r2 = *(u64 *)(r4 +2512)      ; R2=scalar() R4=trusted_ptr_rq()
+;  @ sched.h:3504
+76: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+77: (7b) *(u64 *)(r10 -24) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-24=rdonly_untrusted_mem(sz=0)
+78: (7b) *(u64 *)(r10 -40) = r2       ; R2=scalar(id=12) R10=fp0 fp-40=scalar(id=12)
+79: (7a) *(u64 *)(r10 -16) = 1        ; R10=fp0 fp-16=1
+80: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+81: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ fair.c:0
+82: (07) r2 += -40                    ; R2=fp-40
+;  @ sched.h:3504
+83: (b4) w3 = 32                      ; R3=32
+84: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 82 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+"
+sugov_irq_work,before,R1 must be referenced or trusted,sugov_irq_work,11,"func#0 @0
+func#1 @5
+topo_order[0] = __wk_btf_7375676f765f6972715f776f726b
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+subprog#0: analyzing (depth 0)...
+subprog#0 __wk_btf_5f5f776b5f6c6f61645f74657374:
+  0: (18) r1 = 0xffff88810024f150
+  2: (85) call pc+2
+  3: (b4) w0 = 0
+  4: (95) exit
+subprog#1: analyzing (depth 0)...
+subprog#1 __wk_btf_7375676f765f6972715f776f726b:
+  5: (bf) r2 = r1
+  6: (55) if r2 != 0x0 goto pc+1
+  7: (b7) r0 = 6
+  8: (bf) r1 = r2
+  9: (07) r1 += 96
+ 10: (07) r2 += 32
+ 11: (85) call kthread_queue_work#59564
+ 12: (95) exit
+stack use/def subprog#0 __wk_btf_5f5f776b5f6c6f61645f74657374 (d0,cs0):
+  0: (18) r1 = 0xffff88810024f150
+  2: (85) call pc+2
+  3: (b4) w0 = 0
+  4: (95) exit
+stack use/def subprog#1 __wk_btf_7375676f765f6972715f776f726b (d0,cs5):
+  5: (bf) r2 = r1
+  6: (55) if r2 != 0x0 goto pc+1
+  7: (b7) r0 = 6
+  8: (bf) r1 = r2
+  9: (07) r1 += 96
+ 10: (07) r2 += 32
+ 11: (85) call kthread_queue_work#59564
+ 12: (95) exit
+Live regs before insn:
+      0: ..2345.... (18) r1 = 0xffff88810024f150
+      2: .12345.... (85) call pc+2
+      3: .......... (b4) w0 = 0
+      4: 0......... (95) exit
+      5: .1........ (bf) r2 = r1
+      6: ..2....... (55) if r2 != 0x0 goto pc+1
+      7: .......... (b7) r0 = 6
+      8: ..2....... (bf) r1 = r2
+      9: .12....... (07) r1 += 96
+     10: .12....... (07) r2 += 32
+     11: .12....... (85) call kthread_queue_work#59564
+     12: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (18) r1 = 0xffff88810024f150       ; R1=map_value(ks=4,vs=32)
+2: (85) call pc+2
+Func#1 ('__wk_btf_7375676f765f6972715f776f726b') is global and assumed valid.
+3:
+3: (b4) w0 = 0                        ; R0=0
+4: (95) exit
+Validating __wk_btf_7375676f765f6972715f776f726b() func#1...
+5: R1=untrusted_ptr_irq_work(id=1) R10=fp0
+;  @ cpufreq_schedutil.c:570
+5: (bf) r2 = r1                       ; R2=untrusted_ptr_irq_work(id=1)
+;  @ cpufreq_schedutil.c:576
+6: (55) if r2 != 0x0 goto pc+1        ; R2=untrusted_ptr_irq_work(id=1)
+7: (b7) r0 = 6
+
+from 6 to 8: R2=untrusted_ptr_irq_work(id=1) R10=fp0
+8: R2=untrusted_ptr_irq_work(id=1) R10=fp0
+8: (bf) r1 = r2                       ; R1=untrusted_ptr_irq_work(id=1) R2=untrusted_ptr_irq_work(id=1)
+9: (07) r1 += 96                      ; R1=untrusted_ptr_irq_work(id=1,imm=96)
+10: (07) r2 += 32                     ; R2=untrusted_ptr_irq_work(id=1,imm=32)
+11: (85) call kthread_queue_work#59564
+R1 must be referenced or trusted
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+sugov_irq_work,after,R1 must be referenced or trusted,sugov_irq_work,11,"func#0 @0
+func#1 @5
+topo_order[0] = __wk_btf_7375676f765f6972715f776f726b
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+subprog#0: analyzing (depth 0)...
+subprog#0 __wk_btf_5f5f776b5f6c6f61645f74657374:
+  0: (18) r1 = 0xffff88810024a350
+  2: (85) call pc+2
+  3: (b4) w0 = 0
+  4: (95) exit
+subprog#1: analyzing (depth 0)...
+subprog#1 __wk_btf_7375676f765f6972715f776f726b:
+  5: (bf) r2 = r1
+  6: (55) if r2 != 0x0 goto pc+1
+  7: (b7) r0 = 6
+  8: (bf) r1 = r2
+  9: (07) r1 += 96
+ 10: (07) r2 += 32
+ 11: (85) call kthread_queue_work#59564
+ 12: (95) exit
+stack use/def subprog#0 __wk_btf_5f5f776b5f6c6f61645f74657374 (d0,cs0):
+  0: (18) r1 = 0xffff88810024a350
+  2: (85) call pc+2
+  3: (b4) w0 = 0
+  4: (95) exit
+stack use/def subprog#1 __wk_btf_7375676f765f6972715f776f726b (d0,cs5):
+  5: (bf) r2 = r1
+  6: (55) if r2 != 0x0 goto pc+1
+  7: (b7) r0 = 6
+  8: (bf) r1 = r2
+  9: (07) r1 += 96
+ 10: (07) r2 += 32
+ 11: (85) call kthread_queue_work#59564
+ 12: (95) exit
+Live regs before insn:
+      0: ..2345.... (18) r1 = 0xffff88810024a350
+      2: .12345.... (85) call pc+2
+      3: .......... (b4) w0 = 0
+      4: 0......... (95) exit
+      5: .1........ (bf) r2 = r1
+      6: ..2....... (55) if r2 != 0x0 goto pc+1
+      7: .......... (b7) r0 = 6
+      8: ..2....... (bf) r1 = r2
+      9: .12....... (07) r1 += 96
+     10: .12....... (07) r2 += 32
+     11: .12....... (85) call kthread_queue_work#59564
+     12: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (18) r1 = 0xffff88810024a350       ; R1=map_value(ks=4,vs=32)
+2: (85) call pc+2
+Func#1 ('__wk_btf_7375676f765f6972715f776f726b') is global and assumed valid.
+3:
+3: (b4) w0 = 0                        ; R0=0
+4: (95) exit
+Validating __wk_btf_7375676f765f6972715f776f726b() func#1...
+5: R1=untrusted_ptr_irq_work(id=1) R10=fp0
+;  @ cpufreq_schedutil.c:570
+5: (bf) r2 = r1                       ; R2=untrusted_ptr_irq_work(id=1)
+;  @ cpufreq_schedutil.c:576
+6: (55) if r2 != 0x0 goto pc+1        ; R2=untrusted_ptr_irq_work(id=1)
+7: (b7) r0 = 6
+
+from 6 to 8: R2=untrusted_ptr_irq_work(id=1) R10=fp0
+8: R2=untrusted_ptr_irq_work(id=1) R10=fp0
+8: (bf) r1 = r2                       ; R1=untrusted_ptr_irq_work(id=1) R2=untrusted_ptr_irq_work(id=1)
+9: (07) r1 += 96                      ; R1=untrusted_ptr_irq_work(id=1,imm=96)
+10: (07) r2 += 32                     ; R2=untrusted_ptr_irq_work(id=1,imm=32)
+11: (85) call kthread_queue_work#59564
+R1 must be referenced or trusted
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+sugov_kthread_stop,before,R1 must be referenced or trusted,sugov_kthread_stop,24," = 6
+     10: .1....6... (07) r1 += 633
+     11: .1....6... (b7) r2 = 0
+     12: .12...6... (b7) r3 = 0
+     13: .123..6... (b7) r4 = 0
+     14: .1234.6... (b7) r5 = 0
+     15: .123456... (85) call pc+10
+     16: 0.....6... (54) w0 &= 255
+     17: 0.....6... (56) if w0 != 0x0 goto pc+7
+     18: ......6... (bf) r1 = r6
+     19: .1....6... (07) r1 += 160
+     20: .1....6... (85) call kthread_flush_worker#59553
+     21: ......6... (79) r1 = *(u64 *)(r6 +216)
+     22: .1........ (55) if r1 != 0x0 goto pc+1
+     23: .......... (b7) r0 = 6
+     24: .1........ (85) call kthread_stop#59569
+     25: 0......... (95) exit
+     26: .1........ (55) if r1 != 0x0 goto pc+1
+     27: .......... (b7) r0 = 6
+     28: .1........ (71) r0 = *(u8 *)(r1 +0)
+     29: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (b7) r1 = 0                        ; R1=0
+1: (85) call pc+2
+mark_precise: frame0: last_idx 1 first_idx 0 subseq_idx -1
+mark_precise: frame0: regs=r1 stack= before 0: (b7) r1 = 0
+Func#1 ('__wk_btf_7375676f765f6b7468726561645f73746f70') is global and assumed valid.
+2:
+2: (b4) w0 = 0                        ; R0=0
+3: (95) exit
+Validating __wk_btf_7375676f765f6b7468726561645f73746f70() func#1...
+4: R1=trusted_ptr_or_null_sugov_policy(id=1) R10=fp0
+;  @ cpufreq_schedutil.c:712
+4: (bf) r6 = r1                       ; R6=trusted_ptr_or_null_sugov_policy(id=1)
+;  @ cpufreq_schedutil.c:715
+5: (55) if r6 != 0x0 goto pc+1        ; R6=0
+6: (b7) r0 = 6
+
+from 5 to 7: R6=trusted_ptr_sugov_policy() R10=fp0
+7: R6=trusted_ptr_sugov_policy() R10=fp0
+7: (79) r1 = *(u64 *)(r6 +0)          ; R1=untrusted_ptr_or_null_cpufreq_policy(id=2) R6=trusted_ptr_sugov_policy()
+8: (55) if r1 != 0x0 goto pc+1        ; R1=0
+9: (b7) r0 = 6
+
+from 8 to 10: R1=untrusted_ptr_cpufreq_policy() R6=trusted_ptr_sugov_policy() R10=fp0
+10: R1=untrusted_ptr_cpufreq_policy() R6=trusted_ptr_sugov_policy() R10=fp0
+10: (07) r1 += 633                    ; R1=untrusted_ptr_cpufreq_policy(imm=633)
+11: (b7) r2 = 0                       ; R2=0
+12: (b7) r3 = 0                       ; R3=0
+13: (b7) r4 = 0                       ; R4=0
+14: (b7) r5 = 0                       ; R5=0
+15: (85) call pc+10
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f385f6131') is global and assumed valid.
+16: R0=scalar()
+16: (54) w0 &= 255                    ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+17: (56) if w0 != 0x0 goto pc+7       ; R0=0
+;  @ cpufreq_schedutil.c:718
+18: (bf) r1 = r6                      ; R1=trusted_ptr_sugov_policy() R6=trusted_ptr_sugov_policy()
+19: (07) r1 += 160                    ; R1=trusted_ptr_sugov_policy(imm=160)
+20: (85) call kthread_flush_worker#59553      ;
+;  @ cpufreq_schedutil.c:719
+21: (79) r1 = *(u64 *)(r6 +216)       ; R1=untrusted_ptr_or_null_task_struct(id=3)
+22: (55) if r1 != 0x0 goto pc+1       ; R1=0
+23: (b7) r0 = 6
+
+from 22 to 24: R1=untrusted_ptr_task_struct() R10=fp0
+24: R1=untrusted_ptr_task_struct() R10=fp0
+24: (85) call kthread_stop#59569
+R1 must be referenced or trusted
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+sugov_kthread_stop,after,R1 must be referenced or trusted,sugov_kthread_stop,24," = 6
+     10: .1....6... (07) r1 += 633
+     11: .1....6... (b7) r2 = 0
+     12: .12...6... (b7) r3 = 0
+     13: .123..6... (b7) r4 = 0
+     14: .1234.6... (b7) r5 = 0
+     15: .123456... (85) call pc+10
+     16: 0.....6... (54) w0 &= 255
+     17: 0.....6... (56) if w0 != 0x0 goto pc+7
+     18: ......6... (bf) r1 = r6
+     19: .1....6... (07) r1 += 160
+     20: .1....6... (85) call kthread_flush_worker#59553
+     21: ......6... (79) r1 = *(u64 *)(r6 +216)
+     22: .1........ (55) if r1 != 0x0 goto pc+1
+     23: .......... (b7) r0 = 6
+     24: .1........ (85) call kthread_stop#59569
+     25: 0......... (95) exit
+     26: .1........ (55) if r1 != 0x0 goto pc+1
+     27: .......... (b7) r0 = 6
+     28: .1........ (71) r0 = *(u8 *)(r1 +0)
+     29: 0......... (95) exit
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (b7) r1 = 0                        ; R1=0
+1: (85) call pc+2
+mark_precise: frame0: last_idx 1 first_idx 0 subseq_idx -1
+mark_precise: frame0: regs=r1 stack= before 0: (b7) r1 = 0
+Func#1 ('__wk_btf_7375676f765f6b7468726561645f73746f70') is global and assumed valid.
+2:
+2: (b4) w0 = 0                        ; R0=0
+3: (95) exit
+Validating __wk_btf_7375676f765f6b7468726561645f73746f70() func#1...
+4: R1=trusted_ptr_or_null_sugov_policy(id=1) R10=fp0
+;  @ cpufreq_schedutil.c:712
+4: (bf) r6 = r1                       ; R6=trusted_ptr_or_null_sugov_policy(id=1)
+;  @ cpufreq_schedutil.c:715
+5: (55) if r6 != 0x0 goto pc+1        ; R6=0
+6: (b7) r0 = 6
+
+from 5 to 7: R6=trusted_ptr_sugov_policy() R10=fp0
+7: R6=trusted_ptr_sugov_policy() R10=fp0
+7: (79) r1 = *(u64 *)(r6 +0)          ; R1=untrusted_ptr_or_null_cpufreq_policy(id=2) R6=trusted_ptr_sugov_policy()
+8: (55) if r1 != 0x0 goto pc+1        ; R1=0
+9: (b7) r0 = 6
+
+from 8 to 10: R1=untrusted_ptr_cpufreq_policy() R6=trusted_ptr_sugov_policy() R10=fp0
+10: R1=untrusted_ptr_cpufreq_policy() R6=trusted_ptr_sugov_policy() R10=fp0
+10: (07) r1 += 633                    ; R1=untrusted_ptr_cpufreq_policy(imm=633)
+11: (b7) r2 = 0                       ; R2=0
+12: (b7) r3 = 0                       ; R3=0
+13: (b7) r4 = 0                       ; R4=0
+14: (b7) r5 = 0                       ; R5=0
+15: (85) call pc+10
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f385f6131') is global and assumed valid.
+16: R0=scalar()
+16: (54) w0 &= 255                    ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+17: (56) if w0 != 0x0 goto pc+7       ; R0=0
+;  @ cpufreq_schedutil.c:718
+18: (bf) r1 = r6                      ; R1=trusted_ptr_sugov_policy() R6=trusted_ptr_sugov_policy()
+19: (07) r1 += 160                    ; R1=trusted_ptr_sugov_policy(imm=160)
+20: (85) call kthread_flush_worker#59553      ;
+;  @ cpufreq_schedutil.c:719
+21: (79) r1 = *(u64 *)(r6 +216)       ; R1=untrusted_ptr_or_null_task_struct(id=3)
+22: (55) if r1 != 0x0 goto pc+1       ; R1=0
+23: (b7) r0 = 6
+
+from 22 to 24: R1=untrusted_ptr_task_struct() R10=fp0
+24: R1=untrusted_ptr_task_struct() R10=fp0
+24: (85) call kthread_stop#59569
+R1 must be referenced or trusted
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+"
+switched_from_dl,before,R1 must be referenced or trusted,switched_from_dl,61,".h:292
+27: (61) r1 = *(u32 *)(r7 +512)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct()
+28: (54) w1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+;  @ deadline.c:287
+29: (56) if w1 != 0x0 goto pc+35      ; R1=0
+;  @ deadline.c:229
+30: (55) if r6 != 0x0 goto pc+1       ; R6=0
+31: (b7) r0 = 6
+
+from 30 to 32: R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+32: R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+;  @ deadline.c:288
+32: (79) r2 = *(u64 *)(r7 +480)       ; R2=scalar() R7=trusted_ptr_task_struct()
+;  @ deadline.c:229
+33: (79) r3 = *(u64 *)(r6 +2112)      ; R3=scalar() R6=trusted_ptr_rq()
+;  @ deadline.c:234
+34: (bf) r1 = r3                      ; R1=scalar(id=3) R3=scalar(id=3)
+35: (1f) r1 -= r2                     ; R1=scalar() R2=scalar()
+36: (b4) w2 = 1                       ; R2=1
+37: (2d) if r1 > r3 goto pc+1         ; R1=scalar() R3=scalar()
+38: (b4) w2 = 0                       ; R2=0
+39: (b7) r3 = 0                       ; R3=0
+40: (56) if w2 != 0x0 goto pc+1
+mark_precise: frame0: last_idx 40 first_idx 37 subseq_idx -1
+mark_precise: frame0: regs=r2 stack= before 39: (b7) r3 = 0
+mark_precise: frame0: regs=r2 stack= before 38: (b4) w2 = 0
+40: R2=0
+41: (bf) r3 = r1                      ; R3=scalar(id=4)
+;  @ deadline.c:0
+42: (7b) *(u64 *)(r6 +2112) = r3      ; R3=scalar(id=4) R6=trusted_ptr_rq()
+;  @ sched.h:1376
+43: (61) r2 = *(u32 *)(r6 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=trusted_ptr_rq()
+;  @ sched.h:3501
+44: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+46: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+47: (55) if r0 != 0x0 goto pc+1       ; R0=0
+48: (b7) r0 = 6
+
+from 47 to 49: R0=ptr___percpu_layout() R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+49: R0=ptr___percpu_layout() R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+49: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+50: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=6)
+;  @ sched.h:3503
+51: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+52: (79) r2 = *(u64 *)(r6 +2512)      ; R2=scalar() R6=trusted_ptr_rq()
+;  @ sched.h:3504
+53: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+54: (7b) *(u64 *)(r10 -16) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+55: (7b) *(u64 *)(r10 -32) = r2       ; R2=scalar(id=7) R10=fp0 fp-32=scalar(id=7)
+56: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+57: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+58: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+59: (07) r2 += -32                    ; R2=fp-32
+;  @ sched.h:3504
+60: (b4) w3 = 32                      ; R3=32
+61: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 60 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+switched_from_dl,after,R1 must be referenced or trusted,switched_from_dl,61,".h:292
+27: (61) r1 = *(u32 *)(r7 +512)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct()
+28: (54) w1 &= 268435456              ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+;  @ deadline.c:287
+29: (56) if w1 != 0x0 goto pc+35      ; R1=0
+;  @ deadline.c:229
+30: (55) if r6 != 0x0 goto pc+1       ; R6=0
+31: (b7) r0 = 6
+
+from 30 to 32: R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+32: R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+;  @ deadline.c:288
+32: (79) r2 = *(u64 *)(r7 +480)       ; R2=scalar() R7=trusted_ptr_task_struct()
+;  @ deadline.c:229
+33: (79) r3 = *(u64 *)(r6 +2112)      ; R3=scalar() R6=trusted_ptr_rq()
+;  @ deadline.c:234
+34: (bf) r1 = r3                      ; R1=scalar(id=3) R3=scalar(id=3)
+35: (1f) r1 -= r2                     ; R1=scalar() R2=scalar()
+36: (b4) w2 = 1                       ; R2=1
+37: (2d) if r1 > r3 goto pc+1         ; R1=scalar() R3=scalar()
+38: (b4) w2 = 0                       ; R2=0
+39: (b7) r3 = 0                       ; R3=0
+40: (56) if w2 != 0x0 goto pc+1
+mark_precise: frame0: last_idx 40 first_idx 37 subseq_idx -1
+mark_precise: frame0: regs=r2 stack= before 39: (b7) r3 = 0
+mark_precise: frame0: regs=r2 stack= before 38: (b4) w2 = 0
+40: R2=0
+41: (bf) r3 = r1                      ; R3=scalar(id=4)
+;  @ deadline.c:0
+42: (7b) *(u64 *)(r6 +2112) = r3      ; R3=scalar(id=4) R6=trusted_ptr_rq()
+;  @ sched.h:1376
+43: (61) r2 = *(u32 *)(r6 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=trusted_ptr_rq()
+;  @ sched.h:3501
+44: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+46: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+47: (55) if r0 != 0x0 goto pc+1       ; R0=0
+48: (b7) r0 = 6
+
+from 47 to 49: R0=ptr___percpu_layout() R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+49: R0=ptr___percpu_layout() R6=trusted_ptr_rq() R7=trusted_ptr_task_struct() R10=fp0
+49: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+50: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=6)
+;  @ sched.h:3503
+51: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+52: (79) r2 = *(u64 *)(r6 +2512)      ; R2=scalar() R6=trusted_ptr_rq()
+;  @ sched.h:3504
+53: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+54: (7b) *(u64 *)(r10 -16) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+55: (7b) *(u64 *)(r10 -32) = r2       ; R2=scalar(id=7) R10=fp0 fp-32=scalar(id=7)
+56: (7a) *(u64 *)(r10 -8) = 1         ; R10=fp0 fp-8=1
+57: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+58: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ sched.h:0
+59: (07) r2 += -32                    ; R2=fp-32
+;  @ sched.h:3504
+60: (b4) w3 = 32                      ; R3=32
+61: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 60 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+task_tick_fair,before,"R3 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",task_tick_fair,37,"=ptr_rq()
+9: (bf) r2 = r6                       ; R2=trusted_ptr_task_struct()
+10: (85) call pc+2
+Func#1 ('__wk_btf_7461736b5f7469636b5f66616972') is global and assumed valid.
+11:
+11: (b4) w0 = 0                       ; R0=0
+12: (95) exit
+Validating __wk_btf_7461736b5f7469636b5f66616972() func#1...
+13: R1=trusted_ptr_or_null_rq(id=1) R2=untrusted_ptr_task_struct(id=2) R3=scalar() R10=fp0
+;  @ fair.c:13690
+13: (63) *(u32 *)(r10 -48) = r3       ; R3=scalar() R10=fp0 fp-48=????scalar()
+14: (bf) r6 = r2                      ; R2=untrusted_ptr_task_struct(id=2) R6=untrusted_ptr_task_struct(id=2)
+15: (7b) *(u64 *)(r10 -56) = r1       ; R10=fp0 fp-56=trusted_ptr_or_null_rq(id=1)
+;  @ sched.h:2296
+16: (55) if r6 != 0x0 goto pc+1       ; R6=untrusted_ptr_task_struct(id=2)
+17: (b7) r0 = 6
+
+from 16 to 18: R6=untrusted_ptr_task_struct(id=2) R10=fp0 fp-48=ppppscalar() fp-56=trusted_ptr_or_null_rq(id=1)
+18: R6=untrusted_ptr_task_struct(id=2) R10=fp0 fp-48=ppppscalar() fp-56=trusted_ptr_or_null_rq(id=1)
+18: (61) r1 = *(u32 *)(r6 +20)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=untrusted_ptr_task_struct(id=2)
+;  @ sched.h:1720
+19: (85) call __ebpfos_cpu_instance_72756e717565756573#29936          ; R0=trusted_ptr_or_null_rq(id=3)
+20: (bf) r7 = r0                      ; R7=trusted_ptr_or_null_rq(id=3)
+;  @ sched.h:1722
+21: (55) if r7 != 0x0 goto pc+1       ; R7=0
+22: (b7) r0 = 6
+
+from 21 to 23: R6=untrusted_ptr_task_struct(id=2) R7=trusted_ptr_rq() R10=fp0 fp-48=ppppscalar() fp-56=trusted_ptr_or_null_rq(id=1)
+23: R6=untrusted_ptr_task_struct(id=2) R7=trusted_ptr_rq() R10=fp0 fp-48=ppppscalar() fp-56=trusted_ptr_or_null_rq(id=1)
+23: (bf) r9 = r7                      ; R7=trusted_ptr_rq() R9=trusted_ptr_rq()
+24: (07) r9 += 128                    ; R9=trusted_ptr_rq(imm=128)
+;  @ fair.c:5824
+25: (bf) r1 = r9                      ; R1=trusted_ptr_rq(imm=128) R9=trusted_ptr_rq(imm=128)
+26: (85) call pc+92
+Func#2 ('__wk_btf_7570646174655f63757272') is global and assumed valid.
+27:
+;  @ pelt.h:74
+27: (79) r1 = *(u64 *)(r7 +2520)      ; R1=scalar() R7=trusted_ptr_rq()
+28: (79) r8 = *(u64 *)(r7 +2504)      ; R7=trusted_ptr_rq() R8=scalar()
+29: (1f) r8 -= r1                     ; R1=scalar() R8=scalar()
+;  @ fair.c:5053
+30: (79) r1 = *(u64 *)(r6 +320)       ; R1=scalar() R6=untrusted_ptr_task_struct(id=2)
+31: (15) if r1 == 0x0 goto pc+6       ; R1=scalar(umin=1)
+;  @ fair.c:5054
+32: (7b) *(u64 *)(r10 -8) = r9        ; R9=trusted_ptr_rq(imm=128) R10=fp0 fp-8=trusted_ptr_rq(imm=128)
+;  @ fair.c:13693
+33: (bf) r3 = r6                      ; R3=untrusted_ptr_task_struct(id=2) R6=untrusted_ptr_task_struct(id=2)
+34: (07) r3 += 128                    ; R3=untrusted_ptr_task_struct(id=2,imm=128)
+;  @ fair.c:5054
+35: (bf) r1 = r8                      ; R1=scalar(id=4) R8=scalar(id=4)
+36: (bf) r2 = r9                      ; R2=trusted_ptr_rq(imm=128) R9=trusted_ptr_rq(imm=128)
+37: (85) call pc+3399
+R3 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#37 ('__wk_btf_5f5f7570646174655f6c6f61645f6176675f7365')
+processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+"
+task_tick_fair,after,R1 must be referenced or trusted,task_tick_fair,60,"= *(u64 *)(r7 +2520)      ; R1=scalar() R7=trusted_ptr_rq()
+28: (79) r8 = *(u64 *)(r7 +2504)      ; R7=trusted_ptr_rq() R8=scalar()
+29: (1f) r8 -= r1                     ; R1=scalar() R8=scalar()
+;  @ fair.c:5053
+30: (79) r1 = *(u64 *)(r6 +320)       ; R1=scalar() R6=trusted_ptr_task_struct()
+31: (15) if r1 == 0x0 goto pc+6       ; R1=scalar(umin=1)
+;  @ fair.c:5054
+32: (7b) *(u64 *)(r10 -8) = r9        ; R9=trusted_ptr_rq(imm=128) R10=fp0 fp-8=trusted_ptr_rq(imm=128)
+;  @ fair.c:13693
+33: (bf) r3 = r6                      ; R3=trusted_ptr_task_struct() R6=trusted_ptr_task_struct()
+34: (07) r3 += 128                    ; R3=trusted_ptr_task_struct(imm=128)
+;  @ fair.c:5054
+35: (bf) r1 = r8                      ; R1=scalar(id=4) R8=scalar(id=4)
+36: (bf) r2 = r9                      ; R2=trusted_ptr_rq(imm=128) R9=trusted_ptr_rq(imm=128)
+37: (85) call pc+3399
+Func#37 ('__wk_btf_5f5f7570646174655f6c6f61645f6176675f7365') is global and assumed valid.
+38:
+;  @ fair.c:5056
+38: (bf) r1 = r8                      ; R1=scalar(id=4) R8=scalar(id=4)
+39: (bf) r2 = r9                      ; R2=trusted_ptr_rq(imm=128)
+40: (85) call pc+3731
+Func#40 ('__wk_btf_7570646174655f6366735f72715f6c6f61645f617667') is global and assumed valid.
+41: R0=scalar()
+;  @ fair.c:5078
+41: (16) if w0 == 0x0 goto pc+22      ; R0=scalar(smin=0x8000000000000001,umin=umin32=1)
+;  @ sched.h:1376
+42: (61) r2 = *(u32 *)(r7 +2664)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_rq()
+;  @ sched.h:3501
+43: (18) r1 = 0xffffffff81fc9000      ; R1=percpu_ptr___percpu_layout()
+45: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=5)
+46: (55) if r0 != 0x0 goto pc+1       ; R0=0
+47: (b7) r0 = 6
+
+from 46 to 48: R0=ptr___percpu_layout() R6=trusted_ptr_task_struct() R7=trusted_ptr_rq() R10=fp0 fp-48=ppppscalar() fp-56=trusted_ptr_or_null_rq(id=1)
+48: R0=ptr___percpu_layout() R6=trusted_ptr_task_struct() R7=trusted_ptr_rq() R10=fp0 fp-48=ppppscalar() fp-56=trusted_ptr_or_null_rq(id=1)
+48: (07) r0 += 93256                  ; R0=ptr___percpu_layout(imm=0x16c48)
+49: (79) r1 = *(u64 *)(r0 +0)         ; R0=ptr___percpu_layout(imm=0x16c48) R1=untrusted_ptr_or_null_update_util_data(id=6)
+;  @ sched.h:3503
+50: (15) if r1 == 0x0 goto pc+13      ; R1=untrusted_ptr_update_util_data()
+;  @ sched.h:1777
+51: (79) r2 = *(u64 *)(r7 +2512)      ; R2=scalar() R7=trusted_ptr_rq()
+;  @ sched.h:3504
+52: (79) r3 = *(u64 *)(r1 +0)         ; R1=untrusted_ptr_update_util_data() R3=rdonly_untrusted_mem(sz=0)
+53: (7b) *(u64 *)(r10 -24) = r3       ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-24=rdonly_untrusted_mem(sz=0)
+54: (7b) *(u64 *)(r10 -40) = r2       ; R2=scalar(id=7) R10=fp0 fp-40=scalar(id=7)
+55: (7a) *(u64 *)(r10 -16) = 1        ; R10=fp0 fp-16=1
+56: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+57: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ fair.c:0
+58: (07) r2 += -40                    ; R2=fp-40
+;  @ sched.h:3504
+59: (b4) w3 = 32                      ; R3=32
+60: (85) call __ebpfos_checked_status_p5186#29262
+R1 must be referenced or trusted
+processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
