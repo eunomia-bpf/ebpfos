@@ -1,0 +1,23 @@
+group,metric,value
+image,registrations_unchanged,8463
+image,non_DATASEC_records_unchanged,78104
+image,types,78114
+image,percpu_symbols,241
+image,percpu_bytes,159040
+image,exact_coordinates,10770
+image,stripped_aliases,15
+KVM,pairs,16384
+KVM,differences,0
+KVM,registered_ids,8463
+KVM,registration_rc,0
+KVM,replacement_rc,0
+KVM,image,b7772048c611a2db0ac9f7765071178a91d08335f8a306f670d4f2d93535a19d
+native-IR,register_entries_examined,70
+native-IR,packet_entries_examined,166
+native-IR,register_forwarders_removed,32
+native-IR,other_native_bodies_unchanged,26810
+native-IR,net_static_instructions_removed,80
+native-IR,new_bindings,0
+native-IR,new_original_admissions,WK pending
+native-IR,new_original_activation,0
+native-IR,new_timing_samples,0

@@ -1,0 +1,5 @@
+# Active collector keeps content-addressed cache below200GB
+
+The latest completed production collector receipt inventories and releases2,177,122,304 allocated bytes/4,903 blobs,ending at189,999,751,168/200,000,000,000 allocated bytes. [Actual receipt fields](cache-collector-current.csv). Protected active references remain in the source receipt;this is no compiler/verifier/admission delta. The sole periodic collector2073956 remains active alongside full054519,scheduler211428 and BusyBox205113. No second collector was started. Completed WK payloads were already retired after their analyses/CSVs were pushed;two full raw directories remain.
+
+Raw compressed receipt and executed readback are retained under `results/wk-sched-compiler-refresh-20261016T201949Z/sched/preparation-and-handoffs/`. The allocation unit is bytes,using the configured decimal200GB bound;the whole /workspaces filesystem is a different scope. No canonical data copied or evidence removed. This analysis and adjacent small CSV cover the added receipt.
