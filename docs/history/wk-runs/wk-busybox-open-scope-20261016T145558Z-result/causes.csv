@@ -1,0 +1,108 @@
+scope,cause,functions
+own body,ownership: # must be referenced or trusted,151
+closure only,callee closure not complete,148
+own body,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,65
+own body,other: pointer store: destination is not writable,47
+own body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44
+own body,btf_prototype: arg## fixed memory cannot erase typed write authority,43
+own body,pointer_provenance: # invalid mem access 'scalar',43
+own body,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,38
+own body,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",34
+own body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",34
+closure only,loaded global bodies not admitted,24
+own body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),20
+own body,memory_bounds: access beyond BTF type bounds,16
+own body,other: # cannot write into rdonly_untrusted_mem,16
+own body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,14
+own body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",14
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,14
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,14
+own body,dependency not compiled,13
+own body,other: # type=scalar expected=fp,11
+own body,pointer_provenance: # invalid mem access '<symbol>',11
+own body,btf_metadata: pointer store: stored value is not a BTF pointer,8
+own body,other: pointer store: stored value is untrusted or expired,7
+own body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),7
+own body,codegen: unsupported argument ABI,6
+own body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",6
+own body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+own body,global_linkage: callback function not static,5
+own body,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,5
+own body,memory_alignment: misaligned access off (#; #)+# size #,5
+own body,native-boundary: source ABI differs from matching-image FUNC_PROTO,5
+own body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,5
+own body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",5
+own body,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,4
+own body,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4
+own body,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,3
+own body,codegen: BPF stack limit exceeded,3
+own body,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,3
+own body,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,3
+own body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",3
+own body,"other: # is ptr___btf_global_storage_6266 invalid variable offset: off=#, var_off=(#; #)",3
+own body,other: # is ptr_inode invalid negative access: off=-#,3
+own body,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,3
+own body,pointer_provenance: # bitwise operator |= on pointer prohibited,3
+own body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",3
+own body,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+own body,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2
+own body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2
+own body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",2
+own body,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",2
+own body,other: arg1 expected pointer to func,2
+own body,pointer_provenance: # #-bit pointer arithmetic prohibited,2
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg0,2
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg3,2
+own body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),2
+own body,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,1
+own body,assembly: typed CPU/context storage binding required,1
+own body,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1
+own body,component_link: component unit ABI mismatch: <symbol>,1
+own body,instruction: last insn is not an exit or jmp,1
+own body,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1
+own body,no_diagnostic,1
+own body,no_diagnostic_store,1
+own body,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1
+own body,offset_bounds: value -# makes mem pointer be out of bounds,1
+own body,"other: # is ptr___btf_global_storage_13508 invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr___btf_global_storage_16118 invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr___btf_global_storage_8430 invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",1
+own body,other: # is ptr_hlist_node invalid negative access: off=-#,1
+own body,other: # is ptr_list_head invalid negative access: off=-#,1
+own body,"other: # is ptr_ps2dev invalid variable offset: off=#, var_off=(#; #)",1
+own body,other: # is ptr_rb_node invalid negative access: off=-#,1
+own body,other: # is ptr_sched_dl_entity invalid negative access: off=-#,1
+own body,other: # is ptr_sched_entity invalid negative access: off=-#,1
+own body,"other: # is ptr_slab_sheaf invalid variable offset: off=#, var_off=(#; #)",1
+own body,other: # pointer |= pointer prohibited,1
+own body,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",1
+own body,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+own body,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+own body,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1
+own body,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,1
+own body,other: cannot access ptr member next with moff # in struct callback_head with off # size #,1
+own body,other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,1
+own body,other: kernel function __ebpfos_checked_status_p8350 args## expected pointer to STRUCT file but #,1
+own body,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1
+own body,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,1
+own body,other: kernel function kfree args## pointer type UNKNOWN  is not supported,1
+own body,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1
+own body,other: kernel function mas_preallocate args## pointer type UNKNOWN  is not supported,1
+own body,other: kernel function notifier_call_chain args## pointer type PTR  is not supported,1
+own body,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,1
+own body,other: math between trusted_ptr_ pointer and # is not allowed,1
+own body,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1
+own body,other: pointer store: immediate is not a nullable null pointer,1
+own body,other: variable scalar_or_null access var_off=(#; #) disallowed,1
+own body,ownership: Unreleased reference id=# alloc_insn=#,1
+own body,pointer_provenance: # bitwise operator &= on pointer prohibited,1
+own body,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1
+own body,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1
+own body,pointer_provenance: # pointer arithmetic with >>= operator prohibited,1
+own body,return_abi: At subprogram exit the register # is not a scalar value (ptr_),1
+own body,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1
+own body,codegen: unimplemented opcode,0

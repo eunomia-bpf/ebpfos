@@ -1,0 +1,26 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+pcpu_block_update_hint_alloc,compiled,gained,False,True,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,
+vm_brk_flags,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+_raw_read_lock,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_lock,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_lock_irq,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_lock_irqsave,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_write_lock_irq,own_body_admitted,gained,False,True,,,callee closure not complete
+clear_inode,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+cputime_adjust,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+down_write,own_body_admitted,gained,False,True,,,callee closure not complete
+down_write_killable,own_body_admitted,gained,False,True,,,callee closure not complete
+dput_to_list,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+futex_cleanup_begin,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+iput,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+irq_can_handle_pm,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+pcpu_chunk_refresh_hint,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+ptrace_may_access,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+sched_cgroup_fork,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+signal_wake_up_state,own_body_admitted,gained,False,True,,,callee closure not complete
+swake_up_one,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+sync_lazytime,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+task_dump_owner,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+tick_periodic,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+truncate_inode_pages_final,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+update_deadline,own_body_admitted,gained,False,True,,,callee closure not complete
