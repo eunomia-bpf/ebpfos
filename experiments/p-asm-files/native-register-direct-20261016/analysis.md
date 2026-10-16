@@ -1,0 +1,16 @@
+| Rule | Functions newly admitted | Differential / code evidence |
+|---|---|---|
+| Inline the complete register-ABI forwarding class | **32 native boundary bodies advanced; original admissions pending WK; 0 binding losses** | One KVM family:16,384 complete return/state pairs,0 differences;7 host controls |
+| Existing direct boundary to the copied native body | No source activation claim | Two real checked group-membership calls match native credentials; each JIT has exactly one E8 to the entry, no native forwarder |
+
+One [bulk census](class.csv) examines70 register entries and166 scalar-tail entries. All32 register bridges still calling their original body are inlined together;38 register entries and166 packet entries have no such bridge. The C prototype, BTF contracts and original Linux bodies stay intact. Register bridges with extra memory effects refuse because the existing inline helper accounts only for the native body and tail reads. New exports already clone bodies;this repairs previously registered entries.
+
+[All instructions](instructions-1.csv),[part2](instructions-2.csv),[whole native paths](code.csv),[actual JIT](jit-instructions.csv):32 forwarding calls/jumps disappear and every selected path has fewer static instructions,80 net. Counts use exact ELF function extents and label excluded padding. For group membership,the native body remains27 instructions and the old3-instruction bridge disappears. The JIT has entry/exit glue,one argument constant and one direct native E8;no extra argument copy,spill,check or global load is introduced. This is a code audit,no new timing study or few-nanosecond claim.
+
+[Counts](counts.csv),[changed IR](changed-ir.csv),[registrations](registrations.csv),[per-CPU](percpu.csv):all8,463 prior IDs/prototypes/tags/flags and78,104 non-DATASEC records retain meaning/numeric IDs;26,810 other body hashes,module assembly and global count match. All241 per-CPU symbols/159,040 bytes,10,770 final allocation coordinates and15 stripped aliases agree. The shared finalizer rebases after kallsyms before packing;no verifier semantics or budget changes.
+
+[Controls](controls.csv),[boundary results](boundary-results.csv),[JIT checks](jit-checks.csv),[inherited native controls](inherited-boot-controls.csv). Final KVM:4 CPUs/1GiB,Linux7.1.8,LLVM/LLD18.1.3,8,463 registrations with registration/replacement=0. Source admission and original in-place execution remain WK/RT measurements. The3 remaining BusyBox ABI callers and init-only memblock bindings are unchanged.
+
+Raw:`results/p-register-forwarders-20261016/` ([compressed inventory](archives.csv));[identities](identities.csv),[withdrawn diagnostics](diagnostics.csv). The first info-export failure and padding-inclusive instruction count earn no final boundary/count credit. No canonical IR/BTF/image was copied,no new KOperation or separate whole-image verification batch was run.
+
+**WK/RT handoff:** `.build/p-native-binding-bulk-20261014/register-direct/{native.bc,compiler.def,registration.def,image/}`. Run the generic inliner against current SC/RT native IR/catalogs before the next coalesced image;keep the active WK image pin and later L1 changes. Image SHA256:`b7772048c611a2db0ac9f7765071178a91d08335f8a306f670d4f2d93535a19d`.

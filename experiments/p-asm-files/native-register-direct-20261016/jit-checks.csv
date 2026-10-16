@@ -1,0 +1,3 @@
+case,jit_bytes,direct_E8_calls,target,extra_native_forwarder
+0,29,1,0xffffffff81344f31,0
+1,34,1,0xffffffff81344f31,0

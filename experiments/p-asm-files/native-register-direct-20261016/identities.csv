@@ -1,0 +1,12 @@
+role,path,bytes,sha256
+compiler-base,/tmp/p-native-abi-frontier-20261016/base-commit,41,391f0f7d928797080e63b5d86f64c3c8d24acffe22aceaf84a33c62b04f51138
+native-IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-direct/native.bc,137707104,f5f17550c6a4c32c2cb1691679adb8fa6bd7eb306683a9dcc3cf80d29406e792
+compiler-definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-direct/compiler.def,755718,6fab0fef417f193b7f0223bf20ba5db178c293557b959cac4a85e6601cc2e0ed
+registration-definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-direct/registration.def,793536,73b06e4b2443ba4331b522d98e70d901162d81e6cc61f12b0b29250831ca35d6
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-direct/image/arch/x86/boot/bzImage,3445760,b7772048c611a2db0ac9f7765071178a91d08335f8a306f670d4f2d93535a19d
+BTF-ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-direct/image/vmlinux,77282680,71299cf0afc720b984143d5a4ddb54eea6d35d61db6eb65bcd3ebb4c467b16df
+family,/tmp/p-native-abi-frontier-20261016/test/family,795816,92c6a49107fdd9ae06b6608a32495228a63f572991cfa28f40f3fd98bf86e240
+boundary-PoC,/tmp/p-native-abi-frontier-20261016/boundary,3799168,40ceb3c29397b85530478499d03990d41bd3ed02f01fa1b28e546436fe7e46bb
+bulk-inliner,/tmp/p-native-abi-frontier-20261016/inline-entries,65072,b32e3e4efacd47a4973c1a12ff721db43552d7957e6f4fc9bb2b46ff1dbf23ee
+image-producer,/tmp/p-native-abi-frontier-20261016/snapshot/tools/componentizer/native_set/relink_registered_image.py,24752,ecc59eff6cf33b27f7cc2e435e975b7320eac6e5a145fbb94328ed0c5f719c9c
+finalizer,/tmp/p-native-abi-frontier-20261016/snapshot/tools/componentizer/native_set/finalize_linked_storage.cpp,4364,467cb3cf01faaf30cbc9b671d3b6aee03df669b3a91ac0aa7d1676310236b642

@@ -1,0 +1,21 @@
+case,address,bytes,instruction,origin
+0,ffffffffa0000014,f3 0f 1e fa,endbr64,entry/exit glue
+0,ffffffffa0000018,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)",entry/exit glue
+0,ffffffffa000001d,0f 1f 00,nopl   (%rax),entry/exit glue
+0,ffffffffa0000020,55,push   %rbp,entry/exit glue
+0,ffffffffa0000021,48 89 e5,"mov    %rsp,%rbp",entry/exit glue
+0,ffffffffa0000024,f3 0f 1e fa,endbr64,entry/exit glue
+0,ffffffffa0000028,31 ff,"xor    %edi,%edi",argument constant
+0,ffffffffa000002a,e8 02 4f 34 e1,call   0xffffffff81344f31,direct native boundary
+0,ffffffffa000002f,c9,leave,entry/exit glue
+0,ffffffffa0000030,c3,ret,entry/exit glue
+1,ffffffffa0000050,f3 0f 1e fa,endbr64,entry/exit glue
+1,ffffffffa0000054,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)",entry/exit glue
+1,ffffffffa0000059,0f 1f 00,nopl   (%rax),entry/exit glue
+1,ffffffffa000005c,55,push   %rbp,entry/exit glue
+1,ffffffffa000005d,48 89 e5,"mov    %rsp,%rbp",entry/exit glue
+1,ffffffffa0000060,f3 0f 1e fa,endbr64,entry/exit glue
+1,ffffffffa0000064,48 c7 c7 fe ff ff ff,"mov    $0xfffffffffffffffe,%rdi",argument constant
+1,ffffffffa000006b,e8 c1 4e 34 e1,call   0xffffffff81344f31,direct native boundary
+1,ffffffffa0000070,c9,leave,entry/exit glue
+1,ffffffffa0000071,c3,ret,entry/exit glue

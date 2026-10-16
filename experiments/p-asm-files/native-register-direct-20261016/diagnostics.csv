@@ -1,0 +1,5 @@
+diagnostic,result,execution_credit
+standalone C++ include dependencies,failed host builds retained; explicit IntrinsicInst/SmallString includes correct compilation,0
+reused JIT info output as request,first guest exits8 at second info query; fresh capacity/buffer query completes both cases,0
+disassembly includes padding beyond symbol extent,initial329 includes padding; exact ELF function extents give80 net static instructions removed,0
+three remaining source ABI shapes,source diagnostics only; no can_align_down/do_change_type/release_pages caller advance claimed,0
