@@ -319,3 +319,12 @@ The [linked initializer timing prototype](../../experiments/proto/sched-initiali
 The [linked-write regression check/CSVs](../../experiments/u-imports/linked-write-authority-20261016/analysis.md) reproduces all12 current U BusyBox regressions: provider linking inlines unlock byte stores after terminal-unit analysis, changing the writing function. Analyze the actual llc input before load and preserve prepared effects; retain final tables with their own objects, including cached preparations, instead of merging same-spelled private helpers across units. A physically unchanged source formal can still describe its complete storage after another argument is packed, without promoting trust, non-nullness, lifetime or stored-value facts. The same12 objects reject with the old table and load with the combined tables in24 real KVM loads: advanced12, admitted12, lost0; no entry execution or cost claim. The broad field fixture initially failed in both tool arms because it omitted an already-landed scalar-array span; update that exact expectation, retain the raw failure and rerun both arms.
 
 The [cross-branch bitfield comparison/CSVs](../../experiments/u-imports/bitfield-flow-authority-20261016/analysis.md) finds two exact source writes omitted because their preserved storage loads precede a branch. Require the same SSA storage value along every incoming path, refusing possible writes, conflicting loads and unresolved cycles; the existing complete-bitfield mask checks remain. All four scheduler authority failures are checked together with identical objects: advanced2, own bodies admitted1, complete objects loaded0, lost0. The admitted deadline body still has a rejected real trace helper, and detach_task reaches an untrusted argument. Exact destination metadata grants no trust or stored-value/lifetime proof;115 host checks pass.
+
+The [source pointer induction comparison/CSVs](../../experiments/u-imports/loaded-induction-fields-20261016/analysis.md)
+finds a second loss after explicit RCU scopes expose field checks: recursively
+rejecting cyclic pointer PHIs drops finite list-head/native-node coordinates.
+Resolve all alternatives through actual source seeds and native pointer fields;
+reject address-only cycles and unknown cells. This restores37 declarations
+across11 functions and advances four to a different-pointer-at-same-store
+refusal, with no admissions or losses. Scalar/pointer/nullability facts stay
+exact. Destination enumeration is never a lifetime or all-writer proof.

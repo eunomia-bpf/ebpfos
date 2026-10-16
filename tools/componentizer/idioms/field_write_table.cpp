@@ -825,10 +825,100 @@ static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &fu
   }
   return result;
 }
+// Solve the finite source address graph for load-time write declarations.
+// Pointer-field loads reset the coordinate system to their actual native
+// pointee. Every SSA cycle must pass through such a load; an incrementing
+// address PHI is not an object-layout proof. This result is never a writer,
+// non-null, trusted-pointer or lifetime fact.
+static std::vector<Binding> loadedInductionBindings(Value *destination,Function &function,
+    const btf_type *signature,const ebpfos::BTF &image) {
+  enum Kind {Seed,Offset,Join,Read};
+  using Address=std::pair<unsigned,int64_t>;
+  struct Node {Kind kind=Seed;int64_t delta=0;SmallVector<Value *,4> inputs;
+    std::set<Address> addresses;};
+  std::map<Value *,Node> nodes;SmallVector<Value *,16> pending{destination};
+  const auto &layout=function.getParent()->getDataLayout();
+  auto fits=[&](Address address) {
+    int64_t bytes=address.first ? btf__resolve_size(image.data,address.first):-1;
+    return bytes>0 && address.second>=0 && uint64_t(address.second)<uint64_t(bytes);
+  };
+  while(!pending.empty()) {
+    Value *value=pending.pop_back_val();if(nodes.count(value))continue;
+    if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return {};
+    Node node;
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      node.kind=Join;node.inputs.append(phi->incoming_values().begin(),phi->incoming_values().end());
+    } else if(auto *select=dyn_cast<SelectInst>(value)) {
+      node.kind=Join;node.inputs={select->getTrueValue(),select->getFalseValue()};
+    } else if(auto *freeze=dyn_cast<FreezeInst>(value)) {
+      node.kind=Join;node.inputs={freeze->getOperand(0)};
+    } else if(auto *load=dyn_cast<LoadInst>(value)) {
+      node.kind=Read;node.inputs={load->getPointerOperand()};
+    } else if(auto *gep=dyn_cast<GEPOperator>(value)) {
+      APInt offset(layout.getIndexTypeSizeInBits(value->getType()),0);
+      if(!gep->accumulateConstantOffset(layout,offset) || !offset.isSignedIntN(64))return {};
+      node.kind=Offset;node.delta=offset.getSExtValue();node.inputs={gep->getPointerOperand()};
+    } else if(auto *cast=dyn_cast<BitCastOperator>(value)) {
+      node.kind=Join;node.inputs={cast->getOperand(0)};
+    } else {
+      SmallPtrSet<Value *,32> active;
+      auto binding=pointerBinding(value,function,signature,image,active);
+      if(!binding.root) {active.clear();binding=sourceStorageBinding(value,image,layout,active);}
+      // Exact storage aliases retain their existing path. Do not erase a
+      // native VAR's declared typedef coordinate in this fallback.
+      if(!binding.root || !binding.reason.empty() || binding.storageRoot ||
+          !fits({binding.root,binding.offset}))return {};
+      node.addresses.insert({binding.root,binding.offset});
+    }
+    if(node.kind!=Seed && node.inputs.empty())return {};
+    for(Value *input:node.inputs)pending.push_back(input);
+    nodes.emplace(value,std::move(node));
+  }
+  // Removing loads must break every cycle. Otherwise address arithmetic
+  // could enumerate an allocation without any source extent proof.
+  std::map<Value *,unsigned> colors;
+  std::function<bool(Value *)> acyclic=[&](Value *value) {
+    if(colors[value]==1)return false;
+    if(colors[value]==2)return true;
+    colors[value]=1;auto &node=nodes.at(value);
+    if(node.kind!=Read)for(Value *input:node.inputs)if(!acyclic(input))return false;
+    colors[value]=2;return true;
+  };
+  for(auto &[value,node]:nodes)if(!acyclic(value))return {};
+  bool changed=true;
+  while(changed) {
+    changed=false;
+    for(auto &[value,node]:nodes)if(node.kind!=Seed)
+      for(Value *input:node.inputs)for(auto address:nodes.at(input).addresses) {
+        if(node.kind==Offset) {
+          if(__builtin_add_overflow(address.second,node.delta,&address.second) || !fits(address))return {};
+        } else if(node.kind==Read) {
+          std::set<unsigned> active;
+          auto leaf=scalarLeaf(image,address.first,address.second,layout.getPointerSize(0),active,true);
+          if(!leaf.reason.empty())return {};
+          auto *pointer=image.type(leaf.id);address={image.strip(pointer->type),0};
+          if(!fits(address))return {};
+        }
+        changed |= node.addresses.insert(address).second;
+      }
+  }
+  // No unresolved alternative, including an unseeded pointer-load cycle,
+  // may disappear from the union merely because another arm was resolved.
+  for(auto &[value,node]:nodes)if(node.addresses.empty())return {};
+  std::vector<Binding> result;
+  for(auto [root,offset]:nodes.at(destination).addresses) {
+    Binding binding;binding.root=root;binding.offset=offset;
+    binding.unresolvedStorage=true;binding.origin="source_loaded_induction";binding.reason="";
+    result.push_back(std::move(binding));
+  }
+  return result;
+}
 static std::vector<Binding> loadingBindings(Value *destination, Function &function,
     const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
   SmallPtrSet<Value *,16> joins;
-  return loadingBindingsImpl(destination,function,signature,image,bounded,joins);
+  auto result=loadingBindingsImpl(destination,function,signature,image,bounded,joins);
+  if(result.empty() && !bounded)result=loadedInductionBindings(destination,function,signature,image);
+  return result;
 }
 
 // Instantiate a helper's actual source write at a direct caller's exact
