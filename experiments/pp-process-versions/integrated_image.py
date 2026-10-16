@@ -26,7 +26,10 @@ def main():
     p.add_argument('--compose-views', action='store_true', help='append the cold view-composition kfunc prototype too')
     p.add_argument('--operations-bindings', action='store_true', help='compile typed construction-time operations bindings')
     p.add_argument('--constructor-bitcode', type=Path, help='retarget the original mmap preparation store with LLVM')
+    p.add_argument('--btf-projection', action='store_true', help='generate the owner path from BTF and source declarations')
     a = p.parse_args()
+    if a.btf_projection and not a.constructor_bitcode:
+        p.error('--btf-projection requires --constructor-bitcode')
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -77,27 +80,6 @@ def main():
             for name in ['operations_bindings.h', 'operations_bindings.json', 'ops-bindings']:
                 pack(name, (native/name).read_bytes())
         objects = [native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]
-        if a.constructor_bitcode:
-            compiler = ROOT/'tools/componentizer/plan/ops_constructor.cpp'
-            pack('ops_constructor.cpp', compiler.read_bytes())
-            pack('debug_linkage.h', (ROOT/'tools/componentizer/debug_linkage.h').read_bytes())
-            pack('constructor-original.bc', a.constructor_bitcode.read_bytes())
-            llvm = run('constructor-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
-                       'core', 'irreader', 'bitwriter', 'transformutils', 'linker', 'ipo', 'analysis']).decode().split()
-            run('constructor-compiler-build', ['clang++-18', '-O2', compiler, *llvm, '-std=c++17', '-o', native/'ops-constructor'])
-            run('constructor-projection-build', [*flags, '-emit-llvm', '-MD', '-MF', native/'factory_projection.d',
-                '-c', native/'factory_projection.c', '-o', native/'factory_projection.bc'])
-            for name in ['ops-constructor', 'factory_projection.bc', 'factory_projection.d']:
-                pack(name, (native/name).read_bytes())
-            run('constructor-lower', [native/'ops-constructor', '--input', a.constructor_bitcode,
-                '--projection', native/'factory_projection.bc', '--function', 'generic_file_mmap_prepare',
-                '--table', 'generic_file_vm_ops', '--lens', 'pp_factory_operations', '--name', 'pp_owned_mmap_prepare',
-                '--out', native/'constructor.bc', '--report', native/'constructor.json'])
-            run('constructor-emit', ['llc-18', '-filetype=obj', '-code-model=kernel', '-relocation-model=static',
-                native/'constructor.bc', '-o', native/'constructor.o'])
-            objects.append(native/'constructor.o')
-            for name in ['ops-constructor', 'factory_projection.bc', 'factory_projection.d', 'constructor.bc', 'constructor.json', 'constructor.o']:
-                pack(name, (native/name).read_bytes())
         for name in ['function_entries', 'function_views', 'probe']:
             args = [*flags, '-MD', '-MF', native/(name+'.d'), '-c', native/(name+'.c'), '-o', native/(name+'.o')]
             if name == 'probe':
@@ -111,6 +93,47 @@ def main():
             run(name+'-build', args)
             pack(name+'.o', (native/(name+'.o')).read_bytes())
             pack(name+'.d', (native/(name+'.d')).read_bytes())
+        if a.constructor_bitcode:
+            compiler = ROOT/'tools/componentizer/plan/ops_constructor.cpp'
+            pack('ops_constructor.cpp', compiler.read_bytes())
+            pack('debug_linkage.h', (ROOT/'tools/componentizer/debug_linkage.h').read_bytes())
+            pack('constructor-original.bc', a.constructor_bitcode.read_bytes())
+            llvm = run('constructor-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
+                       'core', 'irreader', 'bitwriter', 'transformutils', 'linker', 'ipo', 'analysis']).decode().split()
+            run('constructor-compiler-build', ['clang++-18', '-O2', compiler, *llvm, '-std=c++17', '-o', native/'ops-constructor'])
+            if a.btf_projection:
+                run('owner-btf', [pahole/'pahole', '-j1', '--btf_encode_detached='+str(native/'owner.btf'),
+                                 '--btf_features=decl_tag,decl_tag_kfuncs,type_tag', native/'probe.o'], env=env)
+                pack('owner.btf', (native/'owner.btf').read_bytes())
+                projection = ROOT/'tools/componentizer/plan/ops_projection.cpp'
+                pack('ops_projection.cpp', projection.read_bytes())
+                llvm = run('projection-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
+                           'core', 'irreader', 'bitwriter']).decode().split()
+                run('projection-compiler-build', ['clang++-18', '-O2', projection, '-I', ROOT/'kernel/tools/lib', *llvm,
+                    '-std=c++17', '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
+                    '-lelf', '-lz', '-lzstd', '-o', native/'ops-projection'])
+                run('constructor-projection-build', [native/'ops-projection', '--input', a.constructor_bitcode,
+                    '--function', 'generic_file_mmap_prepare', '--table', 'generic_file_vm_ops', '--btf', a.rt_image,
+                    '--owner-btf', native/'owner.btf', '--path', 'file.private_data', '--owner', 'policy_file',
+                    '--member', 'mapping_operations', '--name', 'pp_factory_operations',
+                    '--out', native/'factory_projection.bc', '--report', native/'projection.json'])
+                for name in ['ops-projection', 'projection.json']:
+                    pack(name, (native/name).read_bytes())
+            else:
+                run('constructor-projection-build', [*flags, '-emit-llvm', '-MD', '-MF', native/'factory_projection.d',
+                    '-c', native/'factory_projection.c', '-o', native/'factory_projection.bc'])
+                pack('factory_projection.d', (native/'factory_projection.d').read_bytes())
+            for name in ['ops-constructor', 'factory_projection.bc']:
+                pack(name, (native/name).read_bytes())
+            run('constructor-lower', [native/'ops-constructor', '--input', a.constructor_bitcode,
+                '--projection', native/'factory_projection.bc', '--function', 'generic_file_mmap_prepare',
+                '--table', 'generic_file_vm_ops', '--lens', 'pp_factory_operations', '--name', 'pp_owned_mmap_prepare',
+                '--out', native/'constructor.bc', '--report', native/'constructor.json'])
+            run('constructor-emit', ['llc-18', '-filetype=obj', '-code-model=kernel', '-relocation-model=static',
+                native/'constructor.bc', '-o', native/'constructor.o'])
+            objects.append(native/'constructor.o')
+            for name in ['constructor.bc', 'constructor.json', 'constructor.o']:
+                pack(name, (native/name).read_bytes())
         run('view-btf', [pahole/'pahole', '-j1', '--btf_encode_detached='+str(native/'views.btf'),
                         '--btf_features=decl_tag,decl_tag_kfuncs,type_tag', native/'function_views.o'], env=env)
         pack('views.btf', (native/'views.btf').read_bytes())

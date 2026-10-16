@@ -1,0 +1,7 @@
+run,stage,result,key_count,scope
+results/pp-projection-host-20261016-02,host diagnostics,pass,10,valid path; eight rejected paths; 64 source-effect/refused-path comparisons; before pointer-depth repair
+results/pp-projection-root-20261016-01,host counterexample,incorrect acceptance retained,1,initial compiler emits projection for pointer-to-pointer constructor root; not executed
+results/pp-projection-host-20261016-03,host diagnostics,pass,11,valid path; nine rejected paths including pointer-to-pointer; 64 source-effect/refused-path comparisons
+results/pp-projection-image-20261016-01,native image,built; not executed,1,initial BTF path compiler; valid constructor/projection/probe objects match repaired build
+results/pp-projection-image-20261016-02,native image,built; executed in native and compiled KVM runs,1,pointer-depth repair; refreshed owner BTF; regenerated initcall selectors; only image executed
+results/pp-projection-kvm-20261016-01,native and compiled KVM,pass,272,two process groups; 96 splits/48 shared-alias/48 private-copy checks per guest; 272 shared RT bindings restored

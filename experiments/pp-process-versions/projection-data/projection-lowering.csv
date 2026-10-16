@@ -1,0 +1,2 @@
+original_calls,original_table,output,projection,projection_instructions,replaced_stores,result_blocks,result_instructions,source,source_blocks,source_instructions,argument,owner,owner_bytes,root,target,target_bytes,void_owner_bridge,valid_object_identical_after_pointer_depth_repair,native_text_before_bytes,native_text_after_bytes,native_text_identical,handwritten_projection_compiled
+touch_atime,generic_file_vm_ops,pp_owned_mmap_prepare,pp_factory_operations,5,1,5,27,generic_file_mmap_prepare,5,22,0,policy_file,120,vm_area_desc,vm_operations_struct,112,True,1,73,73,1,0

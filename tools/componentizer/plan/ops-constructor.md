@@ -29,7 +29,7 @@ nominal identity and size, and LLVM must unify their layouts at linking.
 Equal opaque pointer widths alone do not establish that identity.
 
 The owner supplies a real C projection using the same configured headers as
-its allocation. It establishes that the returned table is already bound and
+its allocation, or a [BTF-generated field path](ops-projection.md). It establishes that the returned table is already bound and
 that normal object references keep the table and immutable view alive. The
 constructor arguments and original table store must be valid under that
 contract. This transformation does not discover ownership, grant pointer or

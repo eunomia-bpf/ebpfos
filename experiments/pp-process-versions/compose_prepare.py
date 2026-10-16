@@ -19,7 +19,10 @@ def main():
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--operations-bindings', action='store_true')
     p.add_argument('--constructor-bitcode', type=Path)
+    p.add_argument('--btf-projection', action='store_true')
     a = p.parse_args()
+    if a.btf_projection and not a.constructor_bitcode:
+        p.error('--btf-projection requires --constructor-bitcode')
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -58,6 +61,8 @@ def main():
             command.append('--operations-bindings')
         if a.constructor_bitcode:
             command += ['--constructor-bitcode', a.constructor_bitcode.resolve()]
+        if a.btf_projection:
+            command.append('--btf-projection')
         subprocess.run(list(map(str, command)), check=True)
         (out/'prepare-inputs.json.gz').write_bytes(gzip.compress(json.dumps(vars(a), default=str, indent=2).encode()))
     except BaseException:

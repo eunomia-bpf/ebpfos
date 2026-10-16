@@ -224,3 +224,15 @@ compiler actually accepts that counterexample. The repaired argument-origin
 walk refuses it and leaves the valid native constructor object byte-identical.
 This supplies no ownership proof; the owner still establishes the table and
 view lifetime.
+
+The [BTF projection follow-up](../../experiments/pp-process-versions/projection-analysis.md)
+exposes a second declaration-walk trap: stripping every derived debug type
+collapses `record **` into `record`, allowing a field load from the wrong
+allocation. The retained earlier compiler accepts that counterexample. Consume
+exactly one pointer at the constructor argument, then only aliases and supported
+qualifiers before the record; apply the same distinction at each path member.
+The corrected compiler refuses it without changing the valid constructor or
+projection bytes. Selected field offsets are checked against source declarations;
+the explicit final `void *` owner bridge still supplies no ownership proof.
+
+The [RT selected-export context class](../../experiments/rt-live/context8459-analysis.md) finds16 whole-graph-admitted exports refused because an unreachable diagnostic entry calls bpf_find_vma. Native context eligibility now starts at the ABI-checked export and follows stock-resolved direct calls and every function-address callback; it keeps all reached helper/private-stack checks and refuses unknown tail/exception closure. Seven paired cold controls distinguish unused diagnostic code from direct/callee/inlined-callback/address-callback helper dependencies;3 safe controls open only inactive journals and4 reachable-helper cases still refuse. The initial map-lookup control had no retained helper after stock inlining and supplies no negative-control evidence. All16 original executable/authority pairs stay exact;normal and failure KVM link338 and restore338. Group membership and diagnostic scaffolding grant no field or execution-context authority.
