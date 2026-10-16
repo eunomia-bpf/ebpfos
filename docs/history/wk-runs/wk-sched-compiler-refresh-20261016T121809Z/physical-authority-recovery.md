@@ -1,0 +1,7 @@
+# Physical authority audit follows each loaded object
+
+The completed scheduler named-body audit records805 exact KVM triplets,306 own-body admissions and81 closure flags. Its publisher correctly stops before final tables when physical-object readback reconstructs a protocol without the per-load linked-authority sidecar: `physical load object authority protocol differs:3542`. All805 recorded object protocols include their exact local sidecars; the actual loader/cache and named-body audit already use those inputs. No key or authority changed. [Key counts](physical-authority-recovery.csv).
+
+The readback now passes the object's own numeric ID into the existing `VerdictProtocols.for_object` API, just as real loading does. All805 real ELF/object-protocol/receipt tuples match; all805 local sidecars remain present. Three focused controls preserve matching-sidecar success, changed-sidecar refusal and isolation from another object's private names;45 relevant host controls pass. There are0 compiler/KVM calls, added permissions or verifier changes. Final census publication is retried separately rather than bypassing the failed check.
+
+Raw: `results/wk-sched-compiler-refresh-20261016T121809Z/sched/physical-authority-recovery/` retains the stopped publisher log, complete physical-readback count and host control output. The original raw805 triplets/objects/authority sidecars and own-body audit remain in its parent. Historical2048-subprogram limit versus upstream256 is unchanged; no upstream-budget claim.

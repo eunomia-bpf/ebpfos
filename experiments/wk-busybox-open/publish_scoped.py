@@ -127,7 +127,7 @@ def physical_object_readback(raw, rows):
         actual = content(obj)
         if actual != expected:
             raise ValueError('physical load object differs from recorded verdict input: ' + name)
-        protocol = protocols.for_object(obj)
+        protocol = protocols.for_object(obj, int(name))
         if protocol != inputs.get('object_protocols', {}).get(name, inputs['protocol']):
             raise ValueError('physical load object authority protocol differs: ' + name)
         receipt = key(dict(object=actual, image=inputs['image'], btf=inputs['btf'],

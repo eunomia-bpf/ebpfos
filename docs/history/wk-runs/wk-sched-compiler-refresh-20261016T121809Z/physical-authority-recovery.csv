@@ -1,0 +1,12 @@
+metric,value
+objects,805
+local_authority_sidecars,805
+exact_physical_ELF_protocol_receipts,805
+host_tests,45
+compiler_calls,0
+KVM_calls,0
+changed_permissions,0
+changed_verifier_semantics,0
+own_body_admitted,306
+closure_complete,81
+published_census,pending publisher retry
