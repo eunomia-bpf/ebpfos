@@ -1,0 +1,5 @@
+root,function,form,instructions,bytes
+place_entity,place_entity,jit,206,703
+place_entity,avg_vruntime,jit,128,435
+place_entity,avg_vruntime,native,50,159
+place_entity,place_entity,native,98,346

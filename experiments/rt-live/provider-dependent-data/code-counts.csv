@@ -1,0 +1,9 @@
+root,function,form,instructions,bytes
+account_system_time,account_system_time,jit,62,242
+account_system_time,account_guest_time,jit,62,243
+account_system_time,account_guest_time,native,16,78
+account_system_time,account_system_time,native,22,90
+place_entity,place_entity,jit,203,696
+place_entity,avg_vruntime,jit,128,435
+place_entity,avg_vruntime,native,50,159
+place_entity,place_entity,native,98,346

@@ -1,0 +1,6 @@
+caller,provider,ir,fields
+can_vma_merge_right,is_mergeable_anon_vma,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/product/1/units/12355/component/component-final.bc,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/product/1/units/12355/component/fields.tsv
+internal_add_timer,calc_wheel_index,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/guarded-units/6294/component/component-final.bc,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/guarded-units/6294/component/fields.tsv
+account_system_time,account_guest_time,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/units/4670/component/component-final.bc,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/units/4670/component/fields.tsv
+place_entity,avg_vruntime,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/units/4439/component/component-final.bc,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/units/4439/component/fields.tsv
+account_process_tick,account_system_time,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/providers/units/4675/component/component-final.bc,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/providers/units/4675/component/fields.tsv

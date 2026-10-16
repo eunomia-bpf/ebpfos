@@ -1,0 +1,5 @@
+arm,wave,new_functions,total_functions,active_waves
+dependent-kvm/compiled,0,182,182,1
+dependent-kvm/compiled,1,2,184,2
+dependent-kvm/failure,0,182,182,1
+dependent-kvm/failure,1,2,184,2

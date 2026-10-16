@@ -90,3 +90,43 @@ its missing real callee. A dependent preparation then emits
 `account_process_tick` using the new provider graph; this initial report gives
 it no activation credit. Its separate execution follow-up must verify the
 whole imported graph before counting its entry.
+
+Follow-up retains184; no185th entry is claimed. Two more KVM guests offer
+`account_process_tick` after the184-entry wave. Its full graph emits but both
+loads refuse: the imported hidden `account_system_time` is checked as static,
+its argument tag is unsupported there, and a subsequent read sees
+`trusted_ptr_or_null`. The184 admitted entries still update and restore;
+24/20 complete workload blocks match the same separate native oracle, with
+a404-byte partial tail on forced failure. [Follow-up candidates](provider-dependent-data/candidates.csv),
+[arms](provider-dependent-data/arms.csv), [workload](provider-dependent-data/workload.csv),
+[entry bytes](provider-dependent-data/entry-bytes.csv).
+
+A proposed second C-export pass restores imported providers' public visibility
+using the existing compiler tool. Two further KVM guests show that this is
+regressive: only183 bindings (scheduler142, BusyBox50) survive. Public
+`account_system_time` now receives `mem(sz=2368)` and cannot forward it to the
+typed `account_guest_time`. `account_process_tick` instead refuses because
+fixed memory cannot erase typed write authority. `place_entity` still loads.
+The proposal is withdrawn; the component builder and retained184 artifacts
+stay exactly as in2192190fc. No inferred pointer fact, NULL assumption or
+verifier relaxation repairs these refusals. [Rejected-proposal candidates](provider-public-data/candidates.csv),
+[actual183-entry arms](provider-public-data/arms.csv),
+[code](provider-public-data/instructions.csv), [journals](provider-public-data/journals.csv).
+These diagnostic183-entry runs are excluded from the retained-path headline.
+
+U/V handoff: compiled-global publication must preserve the actual nominal
+object/argument relationship through this forwarding chain, along with its
+write authority. A field table, matching pointer register shape or arbitrary
+public-visibility change supplies no such relationship. Exact source/final IR,
+field tables and pre/post-export inputs are retained in `followup-inputs.zip`;
+actual stage commands and both versions' verifier logs remain under
+`dependent-prepare/`, `public-prepare/`, `public-dependent-prepare/` and their
+KVM directories. No source function-differential failure is inferred from
+these admission failures.
+
+Across all seven guests (one native, six compiled),8,786 entry-byte checks
+pass. The rejected proposal's normal/forced arms restore183 entries after24/20
+matching complete workload blocks; its forced tail is199 bytes. Every compiled
+arm reports zero controller errors and no kernel fault signatures. Extract
+the follow-ups with `provider_review.py --phase dependent` or `--phase public`.
+No additional timing samples or individually observed source calls are added.
