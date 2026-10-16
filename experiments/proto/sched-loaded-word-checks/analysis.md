@@ -54,7 +54,7 @@ replacement executes.
    only that access's GEP index to constant zero. The original loaded pointer,
    i64 load, alignment1, volatility, metadata, result bit selection and return
    remain. Remove the variable GEP only if unused; an escaping address stays.
-   There is no loop cut, saved state, repeated source work or new native call.
+   There is no loop cut, saved state, repeated source work or new normal-path native Linux call.
 5. Invalidate effects incompatible with the new failure edge. For independent
    integer32–64 interfaces the generic pass can encode -ERANGE, as earlier
    prototypes do; these scheduler inputs select only the Boolean terminal
@@ -80,7 +80,7 @@ pointer addition, adds one branch and changes the shift immediate: one fewer
 executed BPF instruction there. Two additional cold terminal-operation slots
 make total body growth one slot. Existing branch displacements change with
 layout; the source bit mask is scheduled earlier. No new spill, map lookup,
-native call or saved state is introduced. The existing align1 volatile word
+native Linux call or saved state is introduced on the normal path. The existing align1 volatile word
 read still becomes eight byte loads and assembly operations in both forms;
 this pass does not widen it or claim a native atomic-width equivalence.
 
@@ -107,3 +107,8 @@ No storage or source-writer permission is invented: the separate
 `set_load_weight` aggregate-assignment declaration remains a storage compiler
 issue, and bounded per-CPU offset-table indices still do not give the loaded
 offset a typed object origin. No runtime publication credit is added.
+
+
+After analysis and CSV push `462b082fa`, the completed raw tree was retired
+(4,131 files; 259,305,472 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

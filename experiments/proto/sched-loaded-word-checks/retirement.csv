@@ -1,0 +1,2 @@
+path,regular_files,logical_bytes,unique_allocated_bytes,symlinks_not_followed,active_readers,permission_skipped_processes,external_hardlinks,own_build_trees,analysis_and_csv_pushed_commit
+results/proto-sched-loaded-word-checks-20261016-01,4131,246451428,259305472,1,0,0,0,0,462b082faa98e77355a1afa9d976120c1e45fc31
