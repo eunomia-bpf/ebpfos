@@ -23,6 +23,8 @@ results are separate. No whole-image batch, kernel/verifier/budget/authority
 or runtime-product change. [Runner](cohort_run.py),
 [reader](current_cohort_report.py). The five RQs stay unchanged.
 
+After result commit `8a7568664` reached origin/main, cleanup archived and byte-checked 5,179 exact input files and removed only `.build/ev-eval-20261016-23` (5,195 regular files, 744,679,815 logical bytes). All eight guest inputs remain under raw, together with a retained copy of the actual boot image. Every CSV and the complete reader JSON reproduce after removal. [Cleanup extract](current-cohort-cleanup.csv).
+
 ## Earlier: guarded-memory library control
 
 <!-- current-cohort-end -->
