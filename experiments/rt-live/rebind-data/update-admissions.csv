@@ -1,0 +1,7 @@
+arm,attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied
+compiled,1,0,sched_domains_mutex_unlock,/552.o,/553.tsv,0,-91,,,,,0
+compiled,2,0,entity_eligible,/554.o,/555.tsv,0,0,0,0,1,2,1
+compiled,3,0,entity_eligible,/556.o,/557.tsv,0,0,0,0,2,1,1
+failure,1,0,sched_domains_mutex_unlock,/552.o,/553.tsv,0,-91,,,,,0
+failure,2,0,entity_eligible,/554.o,/555.tsv,0,0,0,0,1,2,1
+failure,3,0,entity_eligible,/556.o,/557.tsv,0,0,0,0,2,1,1

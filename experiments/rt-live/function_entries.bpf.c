@@ -12,6 +12,10 @@ extern int bpf_ebpfos_function_entries_open(__u32 first, __u32 second,
 #endif
 extern int bpf_ebpfos_function_entries_switch(__u32 fd, __u32 from, __u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_state(__u32 fd) __ksym;
+#ifdef RT_INDEPENDENT_OBJECTS
+extern int bpf_ebpfos_function_entries_prepare(__u32 fd, __u32 from,
+ const struct ebpfos_function_link *entries, __u32 entries__sz) __ksym __weak;
+#endif
 struct { __uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
  __type(key,__u32);__type(value,struct rt_entry_request); } requests SEC(".maps");
 static int resident = -1;
@@ -41,7 +45,17 @@ SEC("syscall") int manage(void *context)
    if(actual>=0 && actual!=state)
     recovery=bpf_ebpfos_function_entries_switch(resident,actual,state);
   }
- }else if(r->operation==5){
+ }
+#ifdef RT_INDEPENDENT_OBJECTS
+ else if(r->operation==6){
+  __u32 count=r->count;
+  if(!bpf_ksym_exists(bpf_ebpfos_function_entries_prepare))result=-95;
+  else if(count && count<=RT_ENTRY_CAPACITY)
+   result=bpf_ebpfos_function_entries_prepare(resident,r->from,
+    r->entries,count*sizeof(r->entries[0]));
+ }
+#endif
+ else if(r->operation==5){
   result=bpf_probe_read_kernel(&r->probe_first,16,(const void *)r->probe_address);
   r->probe_result=result;
  }else if(r->operation==4){

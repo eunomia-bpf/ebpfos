@@ -22,7 +22,7 @@ def main():
     code = args.run / 'code'
     code.mkdir(exist_ok=True)
     with (args.out / 'functions.csv').open() as stream:
-        roots = {r['function']: r.get('jit_version', '1') for r in csv.DictReader(stream)
+        roots = {r['function']: r for r in csv.DictReader(stream)
                  if r['newly_linked'] == 'True' or r.get('updated') == 'True'
                  or r.get('retained_first') == 'True'}
     native_symbols = {}
@@ -60,11 +60,16 @@ def main():
             rows.append(dict(root=root, function=name, form=form,
                 offset=address-base, bytes=raw, instruction=instruction, target=target))
 
+    selected_path = args.run / 'kvm/compiled/selected.csv.gz'
+    selected = {r['function']: r for r in csv.DictReader(io.StringIO(
+        gzip.decompress(selected_path.read_bytes()).decode()))} if selected_path.exists() else {}
     for root in sorted(roots):
         names = set()
-        versions = [('first', 'jit-before'), ('second', 'jit')] if roots[root] == '2' else [('first', 'jit')]
+        final_prefix = selected[root]['dump_prefix'] if root in selected else root + (
+            '-second' if roots[root].get('jit_version', '1') == '2' else '-first')
+        versions = [(root + '-first', 'jit-before'), (final_prefix, 'jit')] if roots[root].get('updated') == 'True' else [(final_prefix, 'jit')]
         for version, form in versions:
-            prefix = args.run / 'kvm/compiled' / (root + '-' + version)
+            prefix = args.run / 'kvm/compiled' / version
             exports = list(csv.DictReader(io.StringIO(
                 gzip.decompress(Path(str(prefix) + '.exports.csv.gz').read_bytes()).decode())))
             jit = gzip.decompress(Path(str(prefix) + '.jit.gz').read_bytes())

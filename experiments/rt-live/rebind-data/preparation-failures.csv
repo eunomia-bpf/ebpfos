@@ -1,0 +1,3 @@
+stage,executed,linked,errors,cause,repair
+preliminary native image assembly,False,0,0,actual object initcall counter/line selector changed; regenerated before boot,scripts/generate_initcall_order.pl on final C object
+first manager load,True,0,2,base BTF lacks old entry API prototypes; manager extern open_many not found,append all missing actual object prototypes:19 functions/42 types; retain prior74698 IDs

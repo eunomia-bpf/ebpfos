@@ -12,7 +12,7 @@ def main():
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':Path(__file__).with_name('workload.sh')}
- seen={};snapshots=[];counts=[]
+ seen={};snapshots=[];counts=[];attempts=set()
  for path in a.snapshot:
   data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
   for row in rows:
@@ -20,7 +20,8 @@ def main():
    for key,suffix in [('object','.o'),('fields','.tsv'),('next_object','.o'),('next_fields','.tsv')]:
     if key not in row:continue
     host=Path(row[key]).resolve();name=seen.setdefault(('object'if key.endswith('object')else'fields',str(host)),str(len(seen))+suffix);files[name]=host;row[key]='/'+name
-  snapshots.append(rows);counts.append(len({(r['function'],r['object'],r['fields'],r.get('next_object',r['object']),r.get('next_fields',r['fields']))for r in rows if r['status']=='emitted'}))
+  attempts.update((r['function'],r['object'],r['fields'],r.get('next_object',r['object']),r.get('next_fields',r['fields']))for r in rows if r['status']=='emitted')
+  snapshots.append(rows);counts.append(len(attempts))
  for i,rows in enumerate(snapshots):
   target=w/f'snapshot{i}.json';target.write_text(json.dumps(rows));files[target.name]=target
  # Publish each complete snapshot atomically, after verdicts for its predecessor.

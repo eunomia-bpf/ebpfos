@@ -63,7 +63,8 @@ static unsigned long long target(Loaded &p,unsigned id,const std::string &prefix
   if(functions[i].type_id==id)selected=addresses[i];offset+=lengths[i];
  }return selected;
 }
-struct Candidate {std::string name,module;Loaded first,second;ebpfos_function_entry entry;unsigned long long ip,first_target,second_target,before[2];bool linked=false,retained_first=false;};
+struct Binding {unsigned fd=0,id=0;unsigned long long target=0;std::string object,table,dump;};
+struct Candidate {std::string name,module;Loaded first,second;ebpfos_function_entry entry;unsigned long long ip,first_target,second_target,before[2];Binding bindings[2];unsigned wave=0;bool linked=false,retained_first=false;};
 static bool code(Loaded &manager,rt_entry_request &r,std::ofstream &journal,
  std::ofstream &patches,Candidate &c,int version,const std::string &phase){
  r.operation=5;r.probe_address=c.ip;int rc=request(manager,r,journal,phase+"-"+c.name);
@@ -73,9 +74,9 @@ static bool code(Loaded &manager,rt_entry_request &r,std::ofstream &journal,
  auto expected=version==1?c.first_target:version==2?c.second_target:0;
  if(!version)match=!memcmp(words,c.before,sizeof(words));
  else match=bytes[0]==0xe9 && c.ip+5+(long long)displacement==expected;
- patches<<phase<<','<<c.module<<','<<c.name<<','<<version<<','<<c.ip<<','<<words[0]<<','<<words[1]<<','<<expected<<','<<match<<'\n';patches.flush();return match;
+ patches<<phase<<','<<c.module<<','<<c.name<<','<<version<<','<<c.ip<<','<<words[0]<<','<<words[1]<<','<<expected<<','<<match<<','<<(version?c.bindings[version-1].dump:"")<<'\n';patches.flush();return match;
 }
-struct Wave {Loaded manager;rt_entry_request request{};std::vector<size_t> members;unsigned version=0;};
+struct Wave {Loaded manager;rt_entry_request request{};std::vector<size_t> members;unsigned version=0;bool rebound=false;};
 static bool exists(const std::string &path){return !path.empty()&&!access(path.c_str(),F_OK);}
 static void marker(const char *path,unsigned value){
  std::string temporary=std::string(path)+".tmp";{std::ofstream out(temporary);out<<value<<'\n';}rename(temporary.c_str(),path);
@@ -97,10 +98,14 @@ int main(int argc,char **argv){
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link\n";
  std::ofstream versions("/output/versions.csv");versions<<"module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects\n";
- std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched\n";
+ std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
+ std::ofstream updates("/output/updates.csv");updates<<"attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied\n";
  std::ofstream progress("/output/progress.csv");progress<<"wave,new_functions,total_functions,active_waves\n";
  Loaded resolver;rt_entry_request probe{};std::vector<Candidate> ready;std::vector<std::unique_ptr<Wave>> waves;
- std::set<std::string> resident;std::set<std::tuple<std::string,std::string,std::string,std::string,std::string>> attempted;std::vector<size_t> pending;
+ std::map<std::string,size_t> resident;std::set<std::tuple<std::string,std::string,std::string,std::string,std::string>> attempted;std::vector<size_t> pending;
+ std::vector<Loaded> generations;
+ struct Offer {size_t index;Binding binding;unsigned attempt;};std::vector<Offer> offered;
+ unsigned update_attempts=0,update_admitted=0,update_load_failures=0,update_cold_failures=0,updates_applied=0;
  unsigned admitted=0,load_failures=0,cold_failures=0,offered_cold_failures=0,duplicates=0;int errors=0;bool child_reaped=false;int status=0;
  unlink("/tmp/rt-stop");unlink("/tmp/rt-final-block");marker("/tmp/rt-active",0);
  pid_t child=fork();if(child<0)return 2;
@@ -129,10 +134,53 @@ int main(int argc,char **argv){
   r.operation=1;r.from=0;r.to=1;
   int rc=errors?-1:request(wave->manager,r,journal,label+"-publish");
   if(rc){++errors;r.operation=4;request(wave->manager,r,journal,label+"-activation-rollback");}
-  else{wave->version=1;inspect(*wave,label+"-first");for(auto index:wave->members)ready[index].linked=true;}
+  else{wave->version=1;inspect(*wave,label+"-first");for(auto index:wave->members){ready[index].linked=true;ready[index].wave=ordinal;}}
   waves.push_back(std::move(wave));inspect_old(label+"-all-active");
   progress<<ordinal<<','<<waves.back()->members.size()<<','<<active_count()<<','<<waves.size()<<'\n';progress.flush();
   marker("/output/rt-linked",active_count());
+ };
+ // Stage all accepted upgrades for each existing journal, then make one
+ // ordinary direct-target switch. No resident is removed or reloaded just
+ // because a later offered graph fails admission or callable checks.
+ auto publish_updates=[&](){
+  std::map<unsigned,std::vector<Offer *>> groups;
+  for(auto &offer:offered)groups[ready[offer.index].wave].push_back(&offer);
+  for(auto &[ordinal,changes]:groups){
+   auto &wave=*waves[ordinal];auto &r=wave.request;unsigned from=wave.version,to=3-from;
+   std::string label="wave"+std::to_string(ordinal)+"-arrival"+std::to_string(changes.front()->attempt);
+   std::vector<Binding> next;
+   for(auto index:wave.members){
+    Binding binding=ready[index].bindings[from-1];
+    for(auto *offer:changes)if(offer->index==index)binding=offer->binding;
+    next.push_back(binding);
+   }
+   r.operation=6;r.from=from;r.count=next.size();
+   for(unsigned i=0;i<r.count;++i)r.entries[i]={ready[wave.members[i]].entry.native_function,next[i].id,next[i].fd,next[i].fd};
+   r.from=to;
+   if(request(wave.manager,r,journal,label+"-stale")!=-ESTALE||r.state!=int(from))++errors;
+   inspect_old(label+"-stale-preserves-active");r.operation=6;r.from=from;
+   unsigned saved=r.entries[r.count-1].compiled_function;r.entries[r.count-1].compiled_function=0;
+   int bad=request(wave.manager,r,journal,label+"-invalid");
+   if(bad>=0||r.state!=int(from))++errors;
+   inspect_old(label+"-refusal-preserves-active");r.entries[r.count-1].compiled_function=saved;
+   r.operation=6;int prepared=errors?-1:request(wave.manager,r,journal,label+"-prepare");
+   if(!prepared&&r.state!=int(from)){++errors;prepared=-1;}
+   inspect_old(label+"-prepared-preserves-active");
+   int switched=-1;
+   if(!prepared&&!errors){
+    wave.rebound=true;
+    for(unsigned i=0;i<next.size();++i){auto &c=ready[wave.members[i]];c.bindings[to-1]=next[i];
+     if(to==1)c.first_target=next[i].target;else c.second_target=next[i].target;
+    }
+    r.operation=1;r.from=from;r.to=to;switched=request(wave.manager,r,journal,label+"-switch");
+    if(r.state==1||r.state==2)wave.version=r.state;else ++errors;
+    if(switched)++errors;else updates_applied+=changes.size();
+    inspect_old(label+"-all-active");
+   }
+   for(auto *offer:changes){auto &c=ready[offer->index];updates<<offer->attempt<<','<<ordinal<<','<<c.name<<','<<offer->binding.object<<','<<offer->binding.table<<",0,0,"<<prepared<<','<<switched<<','<<from<<','<<to<<','<<(!prepared&&!switched)<<'\n';}
+   updates.flush();if(prepared)++errors;
+  }
+  offered.clear();
  };
  if(!native){resolver=load(argv[2],nullptr,nullptr,"/output/resolver");if(resolver.fd<0)++errors;
   bool done=false;
@@ -149,7 +197,27 @@ int main(int argc,char **argv){
     auto nextObject=row->getString("next_object"),nextTable=row->getString("next_fields");
     if((row->get("next_object")||row->get("next_fields"))&&(!nextObject||!nextTable)){++errors;break;}
     std::string secondObject=nextObject?nextObject->str():object->str(),secondTable=nextTable?nextTable->str():table->str();
-    if(resident.count(name->str())){++duplicates;continue;}
+    auto existing=resident.find(name->str());
+    if(existing!=resident.end()){
+     auto &c=ready[existing->second];if(!c.linked){++duplicates;continue;}auto &wave=*waves[c.wave];auto &active=c.bindings[wave.version-1];
+     if(active.object==secondObject&&active.table==secondTable){++duplicates;continue;}
+     if(!attempted.insert({name->str(),object->str(),table->str(),secondObject,secondTable}).second)continue;
+     unsigned attempt=++update_attempts;std::string prefix=c.name+"-arrival"+std::to_string(attempt);
+     Loaded update=load(secondObject.c_str(),c.name.c_str(),secondTable.c_str(),"/output/"+prefix);
+     int rc=update.rc;unsigned id=0;unsigned long long address=0;
+     if(rc)++update_load_failures;
+     else{
+      int found=btf__find_by_name_kind(bpf_object__btf(update.object),c.name.c_str(),BTF_KIND_FUNC);if(found>0)id=found;
+      probe={};probe.count=1;probe.entries[0]={c.entry.native_function,id,unsigned(update.fd),unsigned(update.fd)};
+      rc=id?request(resolver,probe,journal,"resolve-"+prefix):-2;
+      if(!rc){address=target(update,id,"/output/"+prefix);probe.operation=3;rc=request(resolver,probe,journal,"release-cold-"+prefix);if(!address&&!rc)rc=-2;}
+      else if(probe.descriptor>=0)++errors;
+      if(rc)++update_cold_failures;
+     }
+     if(rc){updates<<attempt<<','<<c.wave<<','<<c.name<<','<<secondObject<<','<<secondTable<<','<<update.rc<<','<<rc<<",,,,,0\n";updates.flush();close(update);}
+     else{++update_admitted;generations.push_back(update);offered.push_back({existing->second,{unsigned(update.fd),id,address,secondObject,secondTable,prefix},attempt});}
+     continue;
+    }
     if(!attempted.insert({name->str(),object->str(),table->str(),secondObject,secondTable}).second)continue;
     Candidate c{};c.name=name->str();c.module=module->str();std::string prefix="/output/"+c.name;
     c.first=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-first");c.second=load(secondObject.c_str(),c.name.c_str(),secondTable.c_str(),prefix+"-second");
@@ -187,28 +255,34 @@ int main(int argc,char **argv){
      if(!coldClean)++errors;
      Loaded &selected=c.retained_first?c.first:c.second;
      int nextId=btf__find_by_name_kind(bpf_object__btf(selected.object),c.name.c_str(),BTF_KIND_FUNC);
+     c.bindings[0]={unsigned(c.first.fd),unsigned(id),c.first_target,object->str(),table->str(),c.name+"-first"};
+     c.bindings[1]={unsigned(selected.fd),unsigned(nextId),c.second_target,c.retained_first?object->str():secondObject,c.retained_first?table->str():secondTable,c.name+"-second"};
      versions<<c.module<<','<<c.name<<','<<object->str()<<','<<(c.retained_first?object->str():secondObject)<<','<<table->str()<<','<<(c.retained_first?table->str():secondTable)<<','<<id<<','<<nextId<<','<<(!c.retained_first&&object->str()!=secondObject)<<'\n';versions.flush();
      if(rc)++cold_failures;
     }
     outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<(!rc&&c.retained_first)<<','<<offeredCold<<'\n';outcomes.flush();
     if(rc){close(c.first);close(c.second);continue;}
     auto *site=row->getObject("site");if(!site||!site->getInteger("trace_address")){close(c.first);close(c.second);++errors;break;}c.ip=*site->getInteger("trace_address");
-    resident.insert(c.name);pending.push_back(ready.size());ready.push_back(c);
+    resident[c.name]=ready.size();pending.push_back(ready.size());ready.push_back(c);
     if(pending.size()>=batch)publish();
     if(errors||!alive())break;
    }
    // This switch point publishes every newly verified completion currently
    // available; it does not wait for the rest of a module or a later snapshot.
-   if(!errors&&alive())publish();marker("/output/rt-processed",attempted.size());done=finished;
+   if(!errors&&alive())publish_updates();if(!errors&&alive())publish();marker("/output/rt-processed",attempted.size());done=finished;
    if(!done&&!errors)usleep(10000);
   }
   if(!alive())++errors;if(ready.empty())++errors;
  }
  btf__free(types);
- if(!native&&!errors){for(unsigned i=0;i<waves.size();++i){auto &w=*waves[i];w.request.operation=1;w.request.from=w.version;w.request.to=2;
+ if(!native&&!errors){for(unsigned i=0;i<waves.size();++i){auto &w=*waves[i];
+   if(w.rebound){w.request.operation=2;errors+=request(w.manager,w.request,journal,"wave"+std::to_string(i)+"-final-state")!=0;continue;}
+   w.request.operation=1;w.request.from=w.version;w.request.to=2;
    if(request(w.manager,w.request,journal,"wave"+std::to_string(i)+"-update")){++errors;break;}w.version=2;inspect(w,"wave"+std::to_string(i)+"-second");}
   inspect_old("all-updated");
  }
+ std::ofstream selected("/output/selected.csv");selected<<"module,function,object,fields,active_generation,dump_prefix\n";
+ if(!native)for(auto &c:ready){if(!c.linked||c.wave>=waves.size())continue;unsigned version=waves[c.wave]->version;if(version){auto &b=c.bindings[version-1];selected<<c.module<<','<<c.name<<','<<b.object<<','<<b.table<<','<<version<<','<<b.dump<<'\n';}}
  unsigned peak=active_count();
  if(!errors&&!failure){marker("/tmp/rt-active",native?1:peak);
   while(!exists("/tmp/rt-final-block")&&alive())usleep(10000);
@@ -228,6 +302,6 @@ int main(int argc,char **argv){
  std::map<std::string,unsigned> modules;unsigned linked_count=0,retained_count=0;
  for(auto &c:ready){linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';if(c.linked){++linked_count;++modules[c.module];retained_count+=c.retained_first;}}
  std::ofstream module_counts("/output/modules.csv");module_counts<<"module,linked_in_place\n";for(auto &item:modules)module_counts<<item.first<<','<<item.second<<'\n';
- std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"new_timing_samples\":0}\n";
- for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}close(resolver);return errors||(!failure&&!workload_ok)?1:0;
+ std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"update_attempts\":"<<update_attempts<<",\"update_admitted\":"<<update_admitted<<",\"update_load_failures\":"<<update_load_failures<<",\"update_cold_failures\":"<<update_cold_failures<<",\"updates_applied\":"<<updates_applied<<",\"new_timing_samples\":0}\n";
+ for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}for(auto &p:generations)close(p);close(resolver);return errors||(!failure&&!workload_ok)?1:0;
 }

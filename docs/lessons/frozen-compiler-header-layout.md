@@ -1,5 +1,16 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The October16 [RT resident rebind/CSVs](../../experiments/rt-live/rebind-analysis.md)
+repeats the native-image preparation trap. Source counter/line changes move
+initcall section names; regenerate Linux's selector from the actual final C
+object instead of retaining an older selector. Before the first successful
+rebind boot, the reused base BTF also lacks older entry API signatures. The
+first manager load fails before any source program loads. Append every missing
+prototype from the actual C object (19 functions/42 types), retaining existing
+IDs; do not invent signatures or relax lookup. Preserve the failed boot and
+unexecuted assembly diagnostics separately. Exact source closures, objects,
+selectors and repair commands remain in the cited run archives.
+
 The October16 [RT packet cleanup/CSVs](../../experiments/rt-live/packet-cleanup-analysis.md)
 repeats this trap: copying only component_link and ownership omits sibling
 `debug_linkage.h`, stopping clang before any control. The first pipeline replay

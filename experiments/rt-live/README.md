@@ -1,5 +1,17 @@
 # Generic live function updates
 
+`ondemand_prepare.py --body-only` compiles callable providers through the
+ordinary source C export and checked linker without requiring a replaceable
+native entry. Its `compiled` rows can supply `--provider-manifest`; they carry
+no verification or activation claim and the runtime ignores them as entries.
+Native entry ABI restoration applies when preparing an actual replacement;
+compiler-private bodies retain their source call ABI. All imported bodies and
+their original write declarations still undergo the caller's normal verifier
+check. [Scheduler provider bodies and entry contracts](../sch-file-link/body-providers-20261016/analysis.md)
+records77 callers,27 additional emissions and278 bindings together, including
+236 scheduler entries; per-file counts and the unchanged42 entry contracts
+are retained separately.
+
 The current [checked C import join](c-import-analysis.md) links185 entries
 together (scheduler143 plus42 others), including52 canonical BusyBox members.
 The existing `compiled-imports` tool checks the complete retained C source ABI
@@ -287,9 +299,15 @@ site eligibility remains separate from compiled-call closure.
 The [BusyBox on-demand arrivals](busybox-link-analysis.md) use
 `ondemand_run.py --snapshot BASELINE --snapshot ARRIVALS` with the common
 controller, manager, scheduler workload and separate native image. Snapshots
-are cumulative additions with unchanged artifacts for resident names; changing
-an already resident artifact still requires the existing version-switch API.
-All ready arrivals are offered together. Independent object descriptors are
+are ordered, immutable completion sets. The [resident rebind step](rebind-analysis.md)
+also consumes changed object/authority tuples for existing names: independently
+load and resolve every offer, keep the resident on refusal, prepare all accepted
+replacements per existing journal and switch once. New names use arrival batches.
+All ready arrivals are offered together. `selected.csv` records actual final
+objects, active slots and JIT dump prefixes; readers must follow it when a slot
+is reused. The optional cold preparation kfunc is weak: old images keep initial
+snapshot support and return EOPNOTSUPP for later rebinds. Direct internal calls
+in immutable graphs stay fixed until their callers are re-emitted. Independent object descriptors are
 cold resources: the controller raises its inherited soft file-descriptor limit
 to the existing hard limit before loading. Neither verifier budgets nor source
 call paths change. The compiler's library audit refuses explicit poison/undef

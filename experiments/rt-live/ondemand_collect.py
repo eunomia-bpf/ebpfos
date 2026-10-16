@@ -55,6 +55,18 @@ def main():
             row.pop('next_object', None)
             row.pop('next_fields', None)
         selected_rows[row['function']] = row
+    selected_file = kvm / 'compiled/selected.csv.gz'
+    selected_bindings = {r['function']: r for r in records(selected_file)} if selected_file.exists() else {}
+    if selected_bindings:
+        inputs = json.loads(read(kvm / 'input-files.json.gz'))
+        for name, binding in selected_bindings.items():
+            row = dict(selected_rows[name] if name in selected_rows else
+                       next(r for r in baseline if r['function'] == name))
+            for key in ['object', 'fields']:
+                row[key] = inputs[Path(binding[key]).name]
+                row.pop('next_' + key, None)
+            row['status'] = 'emitted'
+            selected_rows[name] = row
     assert old <= links.keys()
     total, new = len(links), links.keys() - old
     prior_rows = {r['function']: r for r in baseline}
@@ -109,8 +121,12 @@ def main():
             assert summary['linked_in_place'] == summary['peak_active'] == total
             assert summary['rolled_back'] == total
             for wave in range(summary['waves']):
+                final = next((r for r in journal if r['step'] == f'wave{wave}-final-state'), None)
+                if final:
+                    assert final['active_version'] in ['1', '2']
                 stages = [('invalid', '-1'), ('open', '0'), ('publish', '1'),
-                          ('update', '2'), ('close', '-1')]
+                          ('final-state', final['active_version']) if final else ('update', '2'),
+                          ('close', '-1')]
                 for stage, version in stages:
                     receipt = next(r for r in journal
                                    if r['step'] == f'wave{wave}-{stage}')
@@ -133,7 +149,13 @@ def main():
                 target = (int(row['trace_address']) + 5 +
                           int.from_bytes(code[1:5], 'little', signed=True)) % 2**64
                 key = 'first_target' if version == 1 else 'second_target'
-                assert target == int(row['target']) == int(own[row['function']][key])
+                assert target == int(row['target'])
+                if row.get('dump_prefix'):
+                    exports = records(folder / (row['dump_prefix'] + '.exports.csv.gz'))
+                    actual = next(r for r in exports if r['function'] == row['function'])
+                    assert target == int(actual['address'])
+                else:
+                    assert target == int(own[row['function']][key])
             patches.append(dict(arm=arm, **row, decoded_target=target))
         text = read(folder / 'workload.log.gz').decode()
         blocks = list(re.finditer(
@@ -156,12 +178,27 @@ def main():
     for name, rows in [('arms', arms), ('workload', workload),
                        ('entry-bytes', patches), ('journals', journals),
                        ('progress', progress)]:
-        write(args.out / (name + '.csv'), rows)
+        if name == 'entry-bytes' and len(rows) > 4000:
+            parts = []
+            for offset in range(0, len(rows), 2000):
+                filename = name + ('' if not offset else '-part' + str(offset // 2000 + 1)) + '.csv'
+                chunk = rows[offset:offset + 2000]
+                write(args.out / filename, chunk)
+                parts.append(dict(file=filename, checks=len(chunk)))
+            write(args.out / 'entry-byte-parts.csv', parts)
+        else:
+            write(args.out / (name + '.csv'), rows)
+    if (kvm / 'compiled/updates.csv.gz').exists():
+        update_rows = [dict(arm=arm, **row) for arm in ['compiled', 'failure']
+                       for row in records(kvm / arm / 'updates.csv.gz')]
+        if update_rows:
+            write(args.out / 'update-admissions.csv', update_rows)
 
     members = {r['function'] for r in records(args.busybox)}
     write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,
         updated=name in updated, retained_first=name in retained,
-        jit_version=2 if name in updated and name not in retained else 1,
+        jit_version=int(selected_bindings[name]['active_generation']) if name in selected_bindings else
+            (2 if name in updated and name not in retained else 1),
         canonical_BusyBox_member=name in members, execution_hits='not measured',
         per_function_differential='not measured', per_call_median_ns='',
         per_call_tail_ns='', binding_jump_instructions=1)
