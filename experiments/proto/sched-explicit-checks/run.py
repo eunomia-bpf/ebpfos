@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Paired frozen scheduler compilation; never launch a whole-image batch."""
-import argparse,csv,gzip,hashlib,importlib,json,os,shlex,shutil,subprocess,sys
+import argparse,csv,gzip,hashlib,importlib,json,os,shlex,shutil,subprocess,sys,zipfile
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
@@ -11,11 +11,11 @@ from cache import Cache
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))
 def packed(p,v):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(v if isinstance(v,bytes) else json.dumps(v,sort_keys=True).encode(),mtime=0))
-p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stage',choices=['build','compile','prepare','load'],required=True);p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int,default=0);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stage',choices=['build','compile','prepare','audit','load','array-controls'],required=True);p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int,default=0);a=p.parse_args()
 out=a.out.resolve();w=out/'work';w.mkdir(parents=True,exist_ok=True)
 identity=read(BASE/'identity.json.gz');image=Path(identity['kernel_build'])
 wk.KERNEL_BUILD=image;wk.NATIVE_SET=None;wk.NATIVE_UNITS=None;wk.BPF_CPU='v4'
-wk.CACHE=Cache(ROOT/'results/wk-cache',out);wk.CACHE.context={k:v for k,v in identity['input'].items() if k not in ['image.bzImage','vmlinux.btf']}
+wk.CACHE=Cache(ROOT/'results/wk-cache',out);wk.CACHE.context={k:v for k,v in identity['input'].items() if k not in ['image.bzImage','vmlinux.btf','native-inline.bc']}
 wk.FROZEN_STAGES=identity['lowering_stages']
 original=wk.environment
 def env():
@@ -31,12 +31,18 @@ wk.CACHE.pin([r['input_ir_hash'] for r in rows if r.get('input_ir_hash')])
 if a.limit:rows=rows[:a.limit]
 if a.stage=='build':
  for name,digest in identity['compiler'].items():
-  path=w/name;path.write_bytes(wk.CACHE.read_blob(digest));path.chmod(0o755)
- (w/'native.def').write_bytes(gzip.decompress((BASE/'preparation-native.def.gz').read_bytes()))
+  path=w/name
+  if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:path.write_bytes(wk.CACHE.read_blob(digest))
+  path.chmod(0o755)
+ # Global preparation uses a narrower boundary than per-root compilation.
+ # Recreate the exact root list from the recorded registered definition.
+ sys.path.insert(0,str(ROOT/'experiments/wk-busybox-open'))
+ from scoped import definition,read as read_definition
+ definition(read_definition(BASE.parent/'candidate-definition.json.gz'),w/'native.def',excluded=members)
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','transformutils','object'],text=True))
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
  command('shape-build',['clang++-18','-shared','-fPIC','-O2',*flags,'-std=c++17','-I'+str(ROOT),'-I'+str(sdk/'libbpf-include'),'-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include'),'-I'+str(ROOT/'kernel/tools/include/uapi'),HERE/'shape.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',w/'checks.so'])
- packed(out/'identity.json.gz',dict(baseline=str(BASE),frozen=identity,prototype_sha256=hashlib.sha256((HERE/'shape.cpp').read_bytes()).hexdigest(),scope='827 kernel/sched originals only; matched proof and explicit-check arms',new_kernel_build=False))
+ packed(out/'identity.json.gz',dict(baseline=str(BASE),frozen=identity,prototype_sha256=hashlib.sha256((HERE/'shape.cpp').read_bytes()).hexdigest(),root_native_definition_sha256=hashlib.sha256((w/'native.def').read_bytes()).hexdigest(),scope='827 kernel/sched originals only; matched proof and explicit-check arms',new_kernel_build=False))
 elif a.stage=='compile':
  stages=identity['lowering_stages'];cut=next(i for i,s in enumerate(stages) if s[0]=='types')
  def one(row):
@@ -120,11 +126,52 @@ elif a.stage=='prepare':
     f.result()
     if n%50==0:print(arm,'preparations',n,'/',len(rows),flush=True)
   shutil.rmtree(units)
+elif a.stage=='audit':
+ flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','irreader'],text=True))
+ command('audit-build',['clang++-18','-O2',*flags,'-std=c++17',HERE/'audit.cpp','-o',w/'audit'])
+ with (wk.CANONICAL/'inventory/functions.tsv').open() as stream:
+  outside={r['function'] for r in csv.DictReader(stream,delimiter='\t')}-members
+ outside.update(read(BASE/'module-source-ownership.json.gz')['outside_or_unattributed'])
+ forbidden=w/'outside-source-functions';forbidden.write_text('\n'.join(sorted(outside))+'\n')
+ for arm in ['proof','checked']:
+  def one(row):
+   path=out/arm/'units'/f'{row["id"]}.bc.gz'
+   if not path.exists():return
+   unit=w/(f'audit-{arm}-{row["id"]}.bc');unit.write_bytes(gzip.decompress(path.read_bytes()))
+   result=subprocess.run([w/'audit',unit,forbidden],capture_output=True,check=True,text=True)
+   record=json.loads(result.stdout);record['function']=row['function'];unit.unlink()
+   object=out/arm/'load-objects'/f'{row["id"]}.o.gz'
+   if object.exists():
+    obj=w/(f'audit-{arm}-{row["id"]}.o');obj.write_bytes(gzip.decompress(object.read_bytes()))
+    text=subprocess.check_output(['llvm-readelf-18','--symbols','--wide',obj],text=True);obj.unlink()
+    record['elf_defined_functions']=sum(len(line.split())>=8 and line.split()[3]=='FUNC' and line.split()[6]!='UND' for line in text.splitlines())
+   packed(out/arm/'boundary'/f'{row["id"]}.json.gz',record)
+  with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+   for f in as_completed([pool.submit(one,row) for row in rows]):f.result()
+elif a.stage=='array-controls':
+ selected=[r for r in rows if not r['admitted'] and r['id'] in
+  {int(x['id']) for x in csv.DictReader((HERE/'functions.csv').open()) if x['checked_own']=='admitted'}]
+ target=out/'array-control';work=w/'array-control-linked';work.mkdir(exist_ok=True);archive=zipfile.ZipFile(BASE/'module-sources.zip')
+ by_name={r['function']:r['id'] for r in rows};ids=[]
+ for row in selected:
+  index=row['id'];ids.append(index);folder=work/str(index);folder.mkdir(exist_ok=True)
+  available=read(out/'checked/preparation'/f'{index}.json.gz')['members']
+  for name in available:
+   (folder/f'{by_name[name]}.bc').write_bytes(gzip.decompress(archive.read(f'units/{by_name[name]}.bc.gz')))
+  (folder/'members').write_text('\n'.join(available)+'\n');(folder/'units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str(folder/f'{by_name[n]}.bc')+'\n' for n in available))
+  command(f'array-control/{index}-linked',[w/'linker','--compiled-units','--units',folder/'units.tsv','--members',folder/'members','--entry',row['function'],'--out',folder/'linked.bc','--graph',folder/'graph.tsv'],env())
+  command(f'array-control/{index}-linked-driver',[w/'driver','--input',folder/'linked.bc','--entry',row['function'],'--btf',wk.CANONICAL/'vmlinux.btf','--out',folder/'driver.bc'],env())
+  command(f'array-control/{index}-linked-codegen',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',folder/'driver.bc','-o',folder/'program.o'])
+  packed(target/'load-objects'/f'{index}.o.gz',(folder/'program.o').read_bytes())
+ (target/'field-authority.tsv.gz').write_bytes((BASE/'field-authority.tsv.gz').read_bytes())
+ records=wk.guest(w,target,ids,'array-linked',4);assert set(records)==set(ids)
 elif a.stage=='load':
  for arm in ['proof','checked']:
   target=out/arm
   (target/'field-authority.tsv.gz').write_bytes((BASE/'field-authority.tsv.gz').read_bytes())
-  ready=[int(p.stem.split('.')[0]) for p in sorted((target/'load-objects').glob('*.o.gz'))]
+  ready=[int(p.stem.split('.')[0]) for p in sorted((target/'load-objects').glob('*.o.gz'))
+         if not read(target/'boundary'/(p.name.split('.')[0]+'.json.gz'))['outside_bodies']
+         and read(target/'boundary'/(p.name.split('.')[0]+'.json.gz'))['elf_defined_functions']<=256]
   for n in range(0,len(ready),64):
    if (target/'kvm'/f'{n//64}.serial.gz').exists():continue
    wk.guest(w,target,ready[n:n+64],n//64,4)

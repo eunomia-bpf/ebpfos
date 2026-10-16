@@ -1,57 +1,74 @@
-# Explicit-check scheduler hedge: first measured step
+# Scheduler explicit-check census
 
-The instruction-cost diagnostic completes in real four-CPU/2-GiB KVM using
-WK's retained `4523b5a21be1` image, LLVM18.1.3/BPFv4. No verifier, JIT or budget
-is modified. This historical image retains the previously reported 2,048
-subprogram cap versus upstream256; the diagnostic programs have two functions
-and do not test that difference. Upstream-budget scheduler coverage is not
-established by this image. Actual TSC clock readbacks before/after match.
+The paired result is **215/827 named bodies admitted with checks,118/827 without
+inserted NULL/backedge checks:97 gains,0 losses**. Both compile562; the265
+compiler stops are234 missing native-frame inputs,24 unavailable real-global
+bindings, five outside-module calls and two unsupported pointer exchanges.
+Checked:184 independently rejected,163 not reached before a dependency/load
+failure. [Every original](functions.csv), [counts](counts.csv), [classes](failure-classes.csv).
+Do not promote the163 unexamined bodies to either success or rejection.
 
-The source-bound reference uses one range branch and a variable array load.
-The new form also selects a constant address for each index, because some
-typed kernel pointers cannot accept even a bounded variable offset. This
-fixture uses ordinary private program arrays, never copies of Linux globals;
-the scheduler census instead keeps actual typed Linux storage. Seven host
-controls check widths/volatility, fixed versus dynamic indices, oversized and
-unbounded cases, multiple dynamic indices and repeat-pass stability. Host
-checks are not KVM execution or admission claims.
+There are562 fresh loader attempts per form in18 real four-CPU/4-GiB KVM groups;
+415 per form have retained instruction-check statistics. Complete loads are
+113/203. Independent named checks, including earlier successful globals in a
+later-failed load, give118/215 own-body admissions. All source bodies and real
+callees remain; no placeholder, inside native fallback or unverified callee
+produces admission credit. The five source-cut refusals are excluded from own
+admission even if their names occur in a linked diagnostic. Five dependent
+callers retain their actual pre-verifier open failures.
 
-All 1,050 paired windows match the arithmetic oracle across three loaded copies.
-There are 128 worker calls per window and 35 pairs per copy/input. The CSV
-reports median and empirical p95 of each form and of paired additions. These
-are batch elapsed ns divided by128, not a distribution of individually timed
-calls. Negative additions on early error inputs are retained; they do not
-establish an optimization. Constant-address selection adds 58 or915 JIT bytes
-to the containing program. It contributes 0.31–0.55ns on tested valid 4-element
-inputs and0.86–2.34ns for32 elements. No per-call lookup, native call, saved
-loop state or instrumentation counter is added by this array rule.
+Scheduler logic/initialization contributes57 gains; tracing forwarders39 and
+init wrappers1. First proof-arm failures among the97 gains are89 NULL, seven
+loop and one variable array offset; these are first stops, not independent
+causal prices. Some functions need more than one check. WK's same-checkpoint
+209 already uses NULL/loop guards: all209 survive and six additional load-average
+bodies admit after the array rule. A fresh six-body original checked control
+is retained under `array-control/`: all six reject their original variable
+offsets and all six transformed bodies admit. [Paired source controls](array-controls.csv).
+The first control preparation omitted real callees and five loads stopped at
+open; the corrected control links their actual compiled providers before loading.
+Those initial unexamined bodies receive no rejection/admission credit.
 
-The unbounded reader has no original range branch. Its transformed version
-returns original values for0/31 and `-ERANGE` for32/UINT_MAX in each copy.
-The six error cases execute the added default branch. The checker verifies
-that branch and every constant load. Resource/lock constraints may still
-reject this return in actual source functions. It is not a general unwinding
-or error-propagation mechanism.
+The source/compiler checkpoint is WK032528Z/1b25d387c, LLVM18.1.3/BPFv4,
+image4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a.
+Both forms use identical native-marked source units, checked native definitions,
+frozen compiler tools, typed Linux globals and source write authority. Only the
+inserted-check passes differ. No image/verifier/JIT/budget changes. The image's
+historical subprogram cap is2,048 rather than upstream256; every prepared object
+has at most48 defined functions. None needs the extra cap. This is the retained
+L1 checker, not a pristine-upstream whole-kernel result.
 
-Raw `results/proto-sched-explicit-checks-20261016-01/cost/` retains the successful
-KVM command, compressed serial/output, clock readbacks, program counts and
-every timing/error row. `attempts/cost-verbose-log-refusal/` retains the first
-full verbose-log refusal; the limit remained1,000,000 and the diagnostic log
-filled, so verbosity was reduced rather than increasing verifier work.
-`attempts/cost-optional-btf-static-diagnostic/` retains an earlier completed
-caller-context diagnostic with rejected optional BTF, excluded here.
-`attempts/cost-named-linkage-refusal/` retains the subsequent explicit BTF-record
-refusal. The final fixture names every entry parameter, uses C function
-linkage and checks that each program retains both function records. The shared
-LLVM plugin uses shared libbpf; a non-PIC standalone archive cannot provide a
-shared-plugin input. None of these preparation failures earns admission credit.
+The first replay incorrectly used the1,384-entry global-preparation boundary
+instead of the7,019-entry per-function boundary. Its701 emitted units are
+excluded, with no scheduler KVM loads issued from that attempt. Restoring the
+exact boundary recovers567 emitted units; the ordinary module-cut audit rejects
+five, matching WK's562. The excluded attempt and its checked compressed archive
+remain under `attempts/preparation-boundary-mismatch*`. This is no compiler gain.
 
-The full census uses frozen source/checker inputs, not the still-pending newer
-WK compiler refresh. WK's published209 own-admitted bodies already include
-NULL and loop checks and must not be labeled a pure proof baseline. The new
-paired proof arm removes those two inserted-check passes. Compilation, actual
-named body checks, complete loads, closure and real entry execution remain
-distinct. Census results and the U/V/P handoff follow in the next verified step.
+The current cost fixture completes3150 windows/403200 calls across three loaded
+copies and21 successful two-function program loads. All15 separate value/error
+controls match; nine take added error exits. Three NULL-interface negatives
+refuse. Loaded NULL workers have2→4 BPF slots and26→38 JIT bytes: one retained
+conditional, paired median+0.3125ns/call. Valid array cases add0.625–0.859ns
+(four elements) or0.625–1.875ns(32). Per-copy medians span0–0.938/0.625–2.188ns;
+[cost-summary.csv](cost-summary.csv) retains medians, empirical p95 and negative
+early-error contrasts. These are128-call batch durations divided by128, not
+individual-call tail distributions or native scheduler body measurements.
 
-No own `.build` tree was created or removed; previous PX2 raw/build retirements
-are already pushed. Only this active run's inputs and raw evidence are retained.
+The array worker grows57→115/972 JIT bytes. It pays for constant address
+selection in addition to a bound; [loaded code](cost-code.csv) confirms the
+extra branches. The separate NULL fixture compares a checked stock nonnull
+caller precondition against a nullable interface with a branch. Its source C
+fixture emits the parameter tag; the same Clang18 C++ spelling warned that the
+tag was ignored and the load correctly refused. Earlier optional-BTF and
+full-log fixtures are retained/excluded. The first pushed array-only timing
+set remains in `attempts/cost-first-pushed-1206d1b00`; the later resident set is
+reported here with its actual copy spread, not combined into one price.
+
+Raw `results/proto-sched-explicit-checks-20261016-01/` retains all source-stage
+commands, source-cut audits,18 KVM census groups, cost commands/output, actual
+clock readbacks and exclusions. Canonical IR/BTF/images are read in place.
+No original scheduler execution, replacement, workload non-exhaustion, source
+error propagation or general Linux equivalence is established. In particular,
+an integer result need not reserve -ERANGE, and timeout failure is terminal on
+this image. These are admission alternatives, not a production error policy.

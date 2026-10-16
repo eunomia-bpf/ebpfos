@@ -1,0 +1,4 @@
+copy,rc,expected
+0,-13,NULL interface refuses before execution
+1,-13,NULL interface refuses before execution
+2,-13,NULL interface refuses before execution

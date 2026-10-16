@@ -665,3 +665,17 @@ The [October16 committed native-call handoff/CSV](../history/wk-runs/wk-compiler
 The [October16 scheduler kind correction/CSV](../history/wk-runs/wk-scheduler-kind-split-20261016T0230Z/analysis.md) finds29 generated `__do_trace_*` bodies from trace-event headers classified as scheduler logic. They have zero own-body admissions, so the19/1 logic gains/losses remain unchanged. Include the dispatch family alongside other generated instrumentation and refresh kind-only extracts from measured rows before an old publisher retires inputs. The48 host controls preserve gain totals and verdict-table bytes; no new compiler/KVM result follows from reclassification.
 
 The [October16 on-demand link readback/CSV](../history/wk-runs/wk-on-demand-link-20261016T0345Z/analysis.md) replaces the misleading zero-complete-module headline with the actual135 linked scheduler names (93 logic/42 probes), while retaining22 historical observations and unavailable current call costs. A newer251-own/83-closure cut overlaps that older execution image imperfectly:123 own/12 closed names were not linked, and seven prior bindings lack current own admission. These are cross-image worklists, not activation gains or runtime regressions. Missing link data stays unmeasured; full-report rewrites preserve the independent next-switch policy and cannot silently reinstate an all-module gate. Named host controls cover those reporting failures; no new compiler/KVM result follows.
+
+## Different native boundaries in a scheduler replay, 2026-10-16
+
+The [explicit-check hedge](../../experiments/proto/sched-explicit-checks/analysis.md)
+first reuses the1,384-entry global-preparation native list for per-function
+compilation, where WK uses7,019 entries. It emits701 units, but none earns a
+scheduler KVM result in that attempt. Reconstructing the actual per-function
+list from the recorded registered definition restores567 emitted units; the
+source-call audit rejects five, matching the original562. The correct paired
+census then has118/215 named admissions with identical native boundaries.
+The excluded attempt, actual list hashes and compressed archive remain in its
+raw evidence. A frozen compiler binary does not make two different native-call
+lists one compiler recipe; do not report the apparent139 extra emissions as
+check gains.

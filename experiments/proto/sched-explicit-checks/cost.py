@@ -10,7 +10,7 @@ def command(label,argv):
  argv=list(map(str,argv));r=subprocess.run(argv,env=env,capture_output=True);(out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr));r.check_returncode()
 inc=['-I'+str(sdk/'libbpf-include'),'-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include'),'-I'+str(ROOT/'kernel/tools/include/uapi')]
 flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','irreader','bitwriter','transformutils'],text=True))
-command('cost-source',['clang++-18','-target','bpf','-mcpu=v4','-O2','-g','-ffreestanding','-fno-exceptions','-fno-rtti','-emit-llvm','-c',*inc,HERE/'cost.bpf.cpp','-o',w/'cost-before.bc'])
+command('cost-source',['clang-18','-target','bpf','-mcpu=v4','-O2','-g','-ffreestanding','-emit-llvm','-c',*inc,HERE/'cost.bpf.c','-o',w/'cost-before.bc'])
 command('cost-checks',['opt-18','-load-pass-plugin='+str(w/'checks.so'),'-passes=proto-array-checks,verify',w/'cost-before.bc','-o',w/'cost-all-checks.bc'])
 command('cost-join-build',['clang++-18','-O2',*flags,'-std=c++17',HERE/'cost-shape.cpp','-o',w/'cost-join'])
 command('cost-join',[w/'cost-join',w/'cost-before.bc',w/'cost-all-checks.bc',w/'cost.bc'])

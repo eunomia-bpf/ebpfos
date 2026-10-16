@@ -89,3 +89,17 @@ tagged controls distinct from this source API repair.
 [Caller work failed first at bound 40](px2-global-record-pointer-caller-exhausts-work.md),
 [global scalar bounds](px2-global-loop-caller-bounds.md),
 [static specialization and BTF](px2-static-record-specialization-retains-pointer-btf.md).
+
+## C++ parameter annotation spelling, 2026-10-16
+
+The operator-requested [explicit-check cost fixture](../../experiments/proto/sched-explicit-checks/analysis.md)
+uses `p __attribute__((btf_decl_tag("arg:nonnull")))`. Clang18 warns that this
+spelling is ignored in its C++ fixture: emitted metadata lacks the parameter
+tag and the ordinary checker rejects the memory read as nullable. Compiling
+the C fixture retains the actual tag; a caller supplying its real map address
+admits, while NULL-interface controls refuse. The separate nullable worker
+keeps an explicit branch, measured at2→4 loaded BPF slots and26→38 JIT bytes.
+This is the explicitly requested prototype alternative, not a source-nonnull
+annotation rule or a design change. Inspect emitted metadata and actual load
+behavior rather than treating a source attribute or a known caller as a
+retained global contract.

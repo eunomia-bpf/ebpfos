@@ -48,8 +48,8 @@ struct Checks : PassInfoMixin<Checks> {
    if(!valid||variable!=1||!extent)continue;
    auto *function=operation->getFunction();
    auto *result=function->getReturnType();
-   // An explicit integer error channel only. Void, boolean, pointer and
-   // callback interfaces need a separately defined error propagation policy.
+   // The diagnostic encodes -ERANGE in an integer result. Integer width does
+   // not establish a reserved error value or caller error propagation.
    if(extent>64||callbacks.contains(function)||!result->isIntegerTy()||
       result->getIntegerBitWidth()<32||result->getIntegerBitWidth()>64||
       index->getType()->getIntegerBitWidth()<7){++unsupported;continue;}
