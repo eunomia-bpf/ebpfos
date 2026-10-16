@@ -74,3 +74,8 @@ python3 experiments/proto/sched-budget-cold-remainder/report.py --raw results/<f
 
 For a fresh final-form replay the report omits historical initial extracts
 when their separately recorded first guest is absent.
+
+
+After analysis and CSV push `181ad47e5`, the completed raw tree was retired
+(1,625 files; 84,336,640 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

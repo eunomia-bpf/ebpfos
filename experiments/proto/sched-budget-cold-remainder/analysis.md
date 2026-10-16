@@ -151,3 +151,8 @@ BusyBox execution or evidence of source completion after a budget error.
 The requested entire-set timing and a complete827-body admission verdict
 remain unestablished; pointer origin, lifetime, write authority and callback
 typing cannot be supplied by more scalar checks. Nothing enters product code.
+
+
+After analysis and CSV push `181ad47e5`, the completed raw tree was retired
+(1,625 files; 84,336,640 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
