@@ -69,3 +69,5 @@ other lanes' host activity preclude a causal speedup claim.
 Owned build scratch is removed after these analyses and CSVs are pushed. Raw
 compressed evidence and small runtime artifacts remain under the cited result
 path; no borrowed RT image, SDK or artifact is removed.
+
+After result commit `2c7556162` was pushed, the owned build tree was removed: 1606 files, 223,221,719 logical bytes (227,934,208 allocated bytes). [Cleanup extract](cleanup.csv). `results/ev-eval-20261016-01/evaluation-tools.tar.gz` retains the executed controller, benchmark, BPF diagnostics, guest manifest and evaluator/RT source; each retained member was byte-checked before deletion. The complete raw KVM/report evidence remains. No borrowed input was deleted.
