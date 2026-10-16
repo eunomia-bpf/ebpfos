@@ -64,7 +64,7 @@ static unsigned long long target(Loaded &p,unsigned id,const std::string &prefix
  }return selected;
 }
 struct Binding {unsigned fd=0,id=0;unsigned long long target=0;std::string object,table,dump;};
-struct Candidate {std::string name,module;Loaded first,second;ebpfos_function_entry entry;unsigned long long ip,first_target,second_target,before[2];Binding bindings[2];unsigned wave=0;bool linked=false,retained_first=false;};
+struct Candidate {std::string name,module;Loaded first,second;ebpfos_function_entry entry;unsigned long long ip,first_target,second_target,before[2];Binding bindings[2];unsigned wave=0;bool linked=false,retained_first=false,retained_second=false;};
 static bool code(Loaded &manager,rt_entry_request &r,std::ofstream &journal,
  std::ofstream &patches,Candidate &c,int version,const std::string &phase){
  r.operation=5;r.probe_address=c.ip;int rc=request(manager,r,journal,phase+"-"+c.name);
@@ -96,7 +96,7 @@ int main(int argc,char **argv){
  std::ofstream("/output/fd-limits.csv")<<"soft_before,soft_after,hard\n"<<previous<<','<<limit.rlim_cur<<','<<limit.rlim_max<<'\n';
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
- std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link\n";
+ std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second\n";
  std::ofstream versions("/output/versions.csv");versions<<"module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects\n";
  std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
  std::ofstream updates("/output/updates.csv");updates<<"attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied\n";
@@ -224,51 +224,61 @@ int main(int argc,char **argv){
     c.first=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-first");c.second=load(secondObject.c_str(),c.name.c_str(),secondTable.c_str(),prefix+"-second");
     // A rejected offered version must not discard the independently admitted
     // resident. Keep its immutable graph for both journal generations. This
-    // still goes through the ordinary cold native-entry/ABI check below; a
-    // failed first load never gains eligibility from the offered version.
+    // still goes through the ordinary cold native-entry/ABI check below.
+    // No rejected graph receives a callable binding.
     if(c.first.rc||c.second.rc)++load_failures;
     c.retained_first=!c.first.rc&&c.second.rc;
-    int rc=c.first.rc?c.first.rc:(c.retained_first?c.first.rc:c.second.rc);
+    c.retained_second=c.first.rc&&!c.second.rc;
+    // Independently verified completions do not depend on a rejected earlier
+    // version. Use the admitted second graph in both slots, through the same
+    // cold native callable checks. Keep raw load results and actual dump/input
+    // identities separate from the selected journal generations.
+    Loaded &first=c.retained_second?c.second:c.first;
+    std::string firstObject=c.retained_second?secondObject:object->str();
+    std::string firstTable=c.retained_second?secondTable:table->str();
+    std::string firstDump=c.name+(c.retained_second?"-second":"-first");
+    int rc=first.rc;
     std::string offeredCold;
-    if(!rc){++admitted;int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC);
+    if(!rc){++admitted;int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(first.object),c.name.c_str(),BTF_KIND_FUNC);
      bool coldClean=true;
      auto resolve=[&](Loaded &selected,const std::string &suffix){
       int nextId=btf__find_by_name_kind(bpf_object__btf(selected.object),c.name.c_str(),BTF_KIND_FUNC);
-     // The first graph uses the explicit ordinal; L1 resolves the second
-     // graph's same-named export independently and checks its native ABI.
+      // The first graph uses the explicit ordinal; L1 resolves the second
+      // graph's same-named export independently and checks its native ABI.
       if(nid<=0||id<=0||nextId<=0)return -2;
-      c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(selected.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;
+      c.entry={unsigned(nid),unsigned(id),unsigned(first.fd),unsigned(selected.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;
       int result=request(resolver,probe,journal,"resolve-"+suffix+c.name);
       // A failed transport or release cannot establish a clean cold resolver.
       // Stop publication rather than retrying against uncertain ownership.
       if(result){coldClean=probe.descriptor<0;return result;}
-      c.first_target=target(c.first,id,prefix+"-first");c.second_target=target(selected,nextId,prefix+"-second");probe.operation=3;
+      c.first_target=target(first,id,"/output/"+firstDump);
+      c.second_target=target(selected,nextId,prefix+(c.retained_first?"-first":"-second"));probe.operation=3;
       result=request(resolver,probe,journal,"release-cold-"+suffix+c.name);
       if(result){coldClean=false;return result;}
       return c.first_target&&c.second_target?0:-2;
      };
-     rc=resolve(c.retained_first?c.first:c.second,"");
+     rc=resolve(c.retained_first?first:c.second,"");
      if(!c.retained_first){offeredCold=std::to_string(rc);if(rc)++offered_cold_failures;}
      // Loading is only the first eligibility step. A cold-refused offered
-     // graph also leaves the admitted resident available, but the resident
-     // must independently pass the same full native-entry/ABI checks.
-     if(rc&&!c.retained_first&&coldClean){c.retained_first=true;rc=resolve(c.first,"resident-");}
+     // graph leaves the admitted first available after independent rechecking.
+     if(rc&&!c.retained_first&&!c.retained_second&&coldClean){c.retained_first=true;rc=resolve(first,"resident-");}
      if(!coldClean)++errors;
-     Loaded &selected=c.retained_first?c.first:c.second;
+     Loaded &selected=c.retained_first?first:c.second;
      int nextId=btf__find_by_name_kind(bpf_object__btf(selected.object),c.name.c_str(),BTF_KIND_FUNC);
-     c.bindings[0]={unsigned(c.first.fd),unsigned(id),c.first_target,object->str(),table->str(),c.name+"-first"};
-     c.bindings[1]={unsigned(selected.fd),unsigned(nextId),c.second_target,c.retained_first?object->str():secondObject,c.retained_first?table->str():secondTable,c.name+"-second"};
-     versions<<c.module<<','<<c.name<<','<<object->str()<<','<<(c.retained_first?object->str():secondObject)<<','<<table->str()<<','<<(c.retained_first?table->str():secondTable)<<','<<id<<','<<nextId<<','<<(!c.retained_first&&object->str()!=secondObject)<<'\n';versions.flush();
+     c.bindings[0]={unsigned(first.fd),unsigned(id),c.first_target,firstObject,firstTable,firstDump};
+     c.bindings[1]={unsigned(selected.fd),unsigned(nextId),c.second_target,c.retained_first?firstObject:secondObject,c.retained_first?firstTable:secondTable,c.name+(c.retained_first?"-first":"-second")};
+     versions<<c.module<<','<<c.name<<','<<firstObject<<','<<(c.retained_first?firstObject:secondObject)<<','<<firstTable<<','<<(c.retained_first?firstTable:secondTable)<<','<<id<<','<<nextId<<','<<(!c.retained_first&&!c.retained_second&&object->str()!=secondObject)<<'\n';versions.flush();
      if(rc){
       ++cold_failures;
       // Preserve stock JIT readback even when an admitted graph has no usable
       // native entry. These addresses are observations, never bindings.
-      if(id>0)target(c.first,id,prefix+"-first");
+      if(!c.first.rc){int firstId=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC);
+       if(firstId>0)target(c.first,firstId,prefix+"-first");}
       if(!c.second.rc){int secondId=btf__find_by_name_kind(bpf_object__btf(c.second.object),c.name.c_str(),BTF_KIND_FUNC);
        if(secondId>0)target(c.second,secondId,prefix+"-second");}
      }
     }
-    outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<(!rc&&c.retained_first)<<','<<offeredCold<<'\n';outcomes.flush();
+    outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<(!rc&&c.retained_first)<<','<<offeredCold<<','<<(!rc&&c.retained_second)<<'\n';outcomes.flush();
     if(rc){close(c.first);close(c.second);continue;}
     auto *site=row->getObject("site");if(!site||!site->getInteger("trace_address")){close(c.first);close(c.second);++errors;break;}c.ip=*site->getInteger("trace_address");
     resident[c.name]=ready.size();pending.push_back(ready.size());ready.push_back(c);
@@ -307,9 +317,9 @@ int main(int argc,char **argv){
   for(size_t j=0;j<i;++j)inspect(*waves[j],"wave"+std::to_string(i)+"-rollback-preserves-earlier");
  }
  std::ofstream linked("/output/linked.csv");linked<<"module,function,linked,first_target,second_target,trace_address\n";
- std::map<std::string,unsigned> modules;unsigned linked_count=0,retained_count=0;
- for(auto &c:ready){linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';if(c.linked){++linked_count;++modules[c.module];retained_count+=c.retained_first;}}
+ std::map<std::string,unsigned> modules;unsigned linked_count=0,retained_count=0,retained_second_count=0;
+ for(auto &c:ready){linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';if(c.linked){++linked_count;++modules[c.module];retained_count+=c.retained_first;retained_second_count+=c.retained_second;}}
  std::ofstream module_counts("/output/modules.csv");module_counts<<"module,linked_in_place\n";for(auto &item:modules)module_counts<<item.first<<','<<item.second<<'\n';
- std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"update_attempts\":"<<update_attempts<<",\"update_admitted\":"<<update_admitted<<",\"update_load_failures\":"<<update_load_failures<<",\"update_cold_failures\":"<<update_cold_failures<<",\"updates_applied\":"<<updates_applied<<",\"new_timing_samples\":0}\n";
+ std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"retained_seconds\":"<<retained_second_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"update_attempts\":"<<update_attempts<<",\"update_admitted\":"<<update_admitted<<",\"update_load_failures\":"<<update_load_failures<<",\"update_cold_failures\":"<<update_cold_failures<<",\"updates_applied\":"<<updates_applied<<",\"new_timing_samples\":0}\n";
  for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}for(auto &p:generations)close(p);close(resolver);return errors||(!failure&&!workload_ok)?1:0;
 }

@@ -1,0 +1,2 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,reason
+sched_domains_mutex_lock,kernel/sched/topology.c,True,True,False,False,False,True,True,True,,-22,0,0,1,0,kernel btf_id 33903 is not a function | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

@@ -46,6 +46,8 @@ def main():
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
     retained = {name for name, row in loads.items()
                 if row.get('retained_first') == '1' and name in links}
+    retained_second = {name for name, row in loads.items()
+                       if row.get('retained_second') == '1' and name in links}
     # The offered update may have failed admission or cold linking. Select the actual retained
     # first graph, never publish the rejected second artifact as current.
     selected_rows = {}
@@ -98,9 +100,11 @@ def main():
         # Admission and callable entry availability are separate outcomes.
         # A clean cold refusal leaves that function native; it need not abort
         # publication or rollback of the independently eligible residents.
-        assert summary['admitted'] == sum(r['load_first'] == '0' for r in loads)
+        assert summary['admitted'] == sum(
+            r['load_first'] == '0' or r['load_second'] == '0' for r in loads)
         assert summary['cold_failures'] == sum(
-            r['load_first'] == '0' and r['cold_link'] not in ['', '0']
+            (r['load_first'] == '0' or r['load_second'] == '0') and
+            r['cold_link'] not in ['', '0']
             for r in loads)
         assert summary['load_failures'] == sum(
             r['load_first'] != '0' or r['load_second'] != '0' for r in loads)
@@ -113,17 +117,31 @@ def main():
                 assert load['eligible'] == '0'
                 assert load['function'] not in own
         kept = {r['function'] for r in loads if r.get('retained_first') == '1'}
+        kept_second = {r['function'] for r in loads if r.get('retained_second') == '1'}
         assert summary.get('retained_residents', 0) == len(kept)
+        assert summary.get('retained_seconds', 0) == len(kept_second)
+        assert not kept & kept_second
         journal = records(folder / 'journal.csv.gz')
         if arm != 'native':
             assert own.keys() == links.keys()
             assert kept == retained
+            assert kept_second == retained_second
             versions = {r['function']: r for r in records(folder / 'versions.csv.gz')}
             for name in kept:
                 load = next(r for r in loads if r['function'] == name)
                 assert load['load_first'] == load['cold_link'] == '0'
                 assert (load['load_second'] != '0' or
                         load.get('offered_cold_link', '') not in ['', '0'])
+                assert own[name]['first_target'] == own[name]['second_target']
+                version = versions[name]
+                assert version['first_object'] == version['second_object']
+                assert version['first_fields'] == version['second_fields']
+                assert version['first_btf_id'] == version['second_btf_id']
+            for name in kept_second:
+                load = next(r for r in loads if r['function'] == name)
+                assert load['load_first'] != '0'
+                assert load['load_second'] == load['cold_link'] == '0'
+                assert load['eligible'] == '1' and name in own
                 assert own[name]['first_target'] == own[name]['second_target']
                 version = versions[name]
                 assert version['first_object'] == version['second_object']
@@ -208,6 +226,7 @@ def main():
     members = {r['function'] for r in records(args.busybox)}
     write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,
         updated=name in updated, retained_first=name in retained,
+        retained_second=name in retained_second,
         jit_version=int(selected_bindings[name]['active_generation']) if name in selected_bindings else
             (2 if name in updated and name not in retained else 1),
         canonical_BusyBox_member=name in members, execution_hits='not measured',
@@ -219,6 +238,7 @@ def main():
     write(args.out / 'modules.csv', [dict(module=m, prior_linked=prior[m],
         linked_in_place=n, newly_linked=n-prior[m],
         retained_first=sum(links[name]['module'] == m for name in retained),
+        retained_second=sum(links[name]['module'] == m for name in retained_second),
         updated=sum(links[name]['module'] == m for name in updated), new_timing_samples=0)
         for m, n in sorted(modules.items())])
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
@@ -242,7 +262,7 @@ def main():
                     errors = [line for line in lines
                               if line.startswith(('image-link:', 'LLVM ERROR:'))]
                     reason = ' | '.join(errors or lines[-3:])
-        if name in loads and (name not in links or name in retained):
+        if name in loads and (name not in links or name in retained or name in retained_second):
             if load.get('cold_link', '') not in ['', '0'] and load.get('load_first') == '0':
                 reason = 'cold link refused: ' + load['cold_link']
             elif load.get('offered_cold_link', '') not in ['', '0']:
@@ -254,7 +274,7 @@ def main():
         outcomes.append(dict(function=name, source_file=candidates[name].get('source_file', ''),
             emitted=row['status'] == 'emitted', linked=name in links,
             newly_linked=name in new, updated=name in updated,
-            retained_first=name in retained,
+            retained_first=name in retained, retained_second=name in retained_second,
             offered_update='next_object' in row,
             offered_update_accepted=(name in links and name not in retained)
                 if 'next_object' in row else '',

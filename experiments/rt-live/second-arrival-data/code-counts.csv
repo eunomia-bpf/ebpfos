@@ -1,0 +1,11 @@
+root,function,form,symbol_present,instructions,bytes
+sched_domains_mutex_lock,sched_domains_mutex_lock,jit,True,19,70
+sched_domains_mutex_lock,__ebpfos_native_member___mutex_lock_slowpath,jit,True,9,27
+sched_domains_mutex_lock,__ebpfos_native_member___mutex_lock_slowpath,native,False,0,0
+sched_domains_mutex_lock,__ebpfos_native_member___mutex_lock_slowpath,execution-native,False,0,0
+sched_domains_mutex_lock,__mutex_lock_slowpath,native,True,4,16
+sched_domains_mutex_lock,__mutex_lock_slowpath,execution-native,True,4,16
+sched_domains_mutex_lock,sched_domains_mutex_lock,native,True,9,44
+sched_domains_mutex_lock,sched_domains_mutex_lock,execution-native,True,9,44
+sched_domains_mutex_lock,__mutex_lock,native,True,423,1732
+sched_domains_mutex_lock,__mutex_lock,execution-native,True,423,1732

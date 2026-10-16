@@ -62,3 +62,13 @@ looked for that unlinked body in the canonical binding manifest and raised
 KeyError. Read its actual loaded-object receipt and label its code jit-unlinked;
 keep admission, availability and actual binding counts distinct. Exact before/
 after readers and failure receipts remain in the cited raw run.
+
+The [independent-version control/CSVs](../../experiments/rt-live/second-arrival-analysis.md)
+then reproduces a refused first load discarding an independently admitted second
+version:280 bindings before,281 after selecting the admitted graph through the
+unchanged cold callable checks. Raw first-load failure remains−22 at0 processed
+instructions because its older catalog names a non-function BTF ID; it does not
+inherit its historical pointer-trust diagnosis. Both journal slots retain the
+actual admitted second graph. All281 prior canonical triples remain identical;
+this recovers a control's dropped binding, not a new distinct function or an
+execution, equivalence or cost observation.

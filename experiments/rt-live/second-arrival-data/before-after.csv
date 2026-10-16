@@ -1,0 +1,4 @@
+phase,arm,function,first_load,first_reason,first_instructions_processed,second_load,cold_link,eligible,retained_second,linked,kernel_sched,rolled_back,journal_count,entry_checks,all_entry_checks_match,controller_errors,complete_BusyBox_blocks,all_complete_BusyBox_bodies_equal_native,new_timing_samples
+before,compiled,sched_domains_mutex_lock,-22,kernel btf_id33903 is not a function,0,0,-22,0,0,280,236,280,1,1400,True,0,39,True,0
+corrected,compiled,sched_domains_mutex_lock,-22,kernel btf_id33903 is not a function,0,0,0,1,1,281,237,281,1,1405,True,0,45,True,0
+corrected,failure,sched_domains_mutex_lock,-22,kernel btf_id33903 is not a function,0,0,0,1,1,281,237,281,1,1405,True,0,36,True,0

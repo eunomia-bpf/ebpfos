@@ -32,7 +32,8 @@ def main():
     with (args.out / 'functions.csv').open() as stream:
         roots = {r['function']: r for r in csv.DictReader(stream)
                  if r['newly_linked'] == 'True' or r.get('updated') == 'True'
-                 or r.get('retained_first') == 'True' or r['function'] in applied}
+                 or r.get('retained_first') == 'True'
+                 or r.get('retained_second') == 'True' or r['function'] in applied}
     cold_refused = set()
     if args.include_cold_refusals:
         for row in csv.DictReader(io.StringIO(gzip.decompress(
