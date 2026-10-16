@@ -102,3 +102,7 @@ Raw output is `results/proto-sched-binary-result-lowering-20261016-01/`:
 compressed load/verifier/JIT outputs, full native-machine dump, compiler sources,
 controls and switch journal. Build/work files are packed after all readers exit;
 raw retirement follows only after this analysis and extracts are pushed.
+
+Published raw output has now been retired after push and a zero-reader check;
+[retirement record](cleanup.md) retains the exact byte/file totals. The committed
+instruction, admission, switch and control tables remain available.

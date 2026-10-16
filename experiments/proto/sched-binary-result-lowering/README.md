@@ -29,3 +29,6 @@ at typed write authority; this experiment does not cure that refusal.
 [Analysis](analysis.md), [U/V/P/RT handoff](handoff.md),
 [instruction ledger](origins.csv), [all machine instructions](instructions.csv),
 [admissions](admissions.csv). Raw: `results/proto-sched-binary-result-lowering-20261016-01/`.
+
+Finished raw output was retired after publication and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.
