@@ -1,0 +1,4 @@
+arm,linked,scheduler_linked,restored,load_failures,cold_failures,controller_errors,entry_checks,new_distinct_functions,new_timing_samples
+before,280,236,280,1,0,0,1400,0,0
+compiled,281,237,281,1,0,0,1405,0,0
+failure,281,237,281,1,0,0,1405,0,0

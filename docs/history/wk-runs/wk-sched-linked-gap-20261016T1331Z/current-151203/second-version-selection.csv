@@ -1,0 +1,3 @@
+arm,function,first_load,second_load,raw_load_row_linked,actual_binding_linked,selected_dump,selected_first_target,selected_second_target,selected_first_BTF,selected_second_BTF,cold_link,eligible
+compiled,sched_domains_mutex_lock,-22,0,0,1,sched_domains_mutex_lock-second,18446744072099158092,18446744072099158092,63,63,0,1
+failure,sched_domains_mutex_lock,-22,0,0,1,sched_domains_mutex_lock-second,18446744072099158096,18446744072099158096,63,63,0,1

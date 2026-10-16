@@ -268,3 +268,8 @@ The [BusyBox113039 full readback](../history/wk-runs/wk-busybox-open-scope-20261
 ## Context errors before named-body verification, October16
 
 The [provider-offer readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-151203/context-diagnostic-readback.md) finds two actual attachment errors hidden behind processed0 statistics and one sleepable-global error at instruction2 reported as no terminating diagnostic. Recognize the complete context-error forms after the final instruction; normalize function names without discarding the original error or PC. All3 have no named global check,so no own-body rejection or budget exhaustion is inferred.86 focused/batch host controls preserve unchecked flags and later-error precedence. Old/new parsers and actual KVM logs are retained; no verdict,limit or execution claim changes.
+
+
+## Failed first and admitted second are different graph verdicts,October16
+
+The [independent-version readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-151203/second-version-readback.md) retains sched_domains_mutex_lock's actual first-load native-catalog refusal at0 instructions and its independently admitted second graph. Final binding rows select that second target in both journal slots;the earlier raw load row's linked0 is not the later publication outcome. The corrected selector recovers1 binding in the control without adding a new name to canonical281. WK's parser also retains the explicit kernel-BTF-ID-is-not-a-function diagnostic before processed0 statistics;87 controls preserve unchecked flags. Count actual selected bindings,not successful copies or an earlier stage flag.

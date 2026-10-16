@@ -37,3 +37,5 @@ Raw `results/wk-sched-compiler-refresh-20261016T151203Z/sched/linked-gap-readbac
 [New compiler handoffs](compiler-handoffs.md):U advances33 frozen helper-link cases to missing sched_balance_rq BTF,0 own admissions;SCH refuses10 offers with0 new links;SC retains101/131 original-contract reference imports and refuses30 file-layout mismatches. Both serial cuts detect all3 changes. [Three real context-diagnostic repairs](context-diagnostic-readback.md) change no admission or primary WK gap count.
 
 [Current EV281 execution/cost readback](../../wk-runtime-progress-20261015/ev23-readback.md):92 observed functions,60 scheduler,59 BusyBox members,5 VFS-core. Costs cover2 filesystem entries only;the572-name admission/link gap is unchanged.
+
+[Independent-version RT control](second-version-readback.md) restores its eligible second mutex graph after first-load refusal while canonical281 membership stays exact. [Updated PX2 hedge](record-array-readback.md) has290 frozen body admissions/151 proof,with0 current rule gains and0 complete affected loads;its fixture timing is separate from native entry costs.

@@ -65,4 +65,19 @@ class UnreachableDiagnostics(unittest.TestCase):
         self.assertEqual(verifier_failure(text),
                          ('pointer store: destination is not writable', 4))
 
+    def test_measured_non_function_btf_reference_is_not_work_statistics(self):
+        for btf_id in [33903, 31]:
+            diagnostic = f'kernel btf_id {btf_id} is not a function'
+            text = diagnostic+'\nprocessed 0 insns (limit 1000000) max_states_per_insn 0\n'
+            self.assertEqual(verifier_failure(text), (diagnostic, None))
+            row = dict(id=1, function='sched_domains_mutex_lock', compiled=True,
+                       compiler_stage='compiled')
+            run.apply_verdict(row, dict(rc=-22, errno=22, stage='load'), text, '')
+            self.assertEqual(row['own_body_verdict'], 'not_checked')
+            self.assertFalse(row['admitted'])
+            self.assertEqual(row['subprogram_verdicts'], [])
+            self.assertEqual(cause(row),
+                             'native_catalog: referenced kernel BTF ID is not a function')
+            self.assertEqual(owner(cause(row), []), 'P')
+
 if __name__=='__main__':unittest.main()

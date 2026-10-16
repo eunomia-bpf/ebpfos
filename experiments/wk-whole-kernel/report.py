@@ -183,6 +183,7 @@ def cause(row):
     elif stage == 'call_structure' and text.startswith('recursive call from '): text = 'recursive call'
     elif stage == 'attachment': text = 'native function rejects tracing attachment'
     elif stage == 'program_context': text = 'sleepable global called from non-sleepable program'
+    elif stage == 'native_catalog': text = 'referenced kernel BTF ID is not a function'
     elif stage == 'btf_prototype' and 'must point to scalar, or struct with scalar' in text:
         text = 'native argument pointee must be scalar or a scalar-only struct'
     elif stage == 'pointer_provenance' and 'nonzero byte count requires a non-NULL buffer' in text:
@@ -206,6 +207,7 @@ def owner(cause, candidates):
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
     if category in {'attachment', 'program_context'}: return 'RT / P'
+    if category == 'native_catalog': return 'P'
     if 'native inline frames require EBPFOS_NATIVE_INLINE_IR' in cause: return 'WK'
     if 'native inline template target differs from source module' in cause: return 'SC'
     if category == 'kernel-globals' and 'live Linux allocation lacks real kernel storage' in cause: return 'U'
