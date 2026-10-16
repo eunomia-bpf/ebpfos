@@ -46,3 +46,9 @@ Check definition presence independently:all243 definitions remain and214
 native imports reproduce;only two unused declarations disappear. Executable
 instructions match,but enclosing bitcode identity is not claimed. The exact
 comparison and definition-set readback are retained in the cited raw run.
+
+The [GP-variadic refresh/CSVs](../../experiments/p-asm-files/native-variadic-direct-20261016/checks.csv)
+repeats the LLVM18 broad-comparison crash(rc139) after reporting the expected
+changed entries. Comparing the three original functions explicitly succeeds;
+matched scoped machine code agrees too. The partial broad diagnostic stays
+in compressed raw and supports no enclosing-module equality claim.

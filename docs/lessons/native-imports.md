@@ -524,3 +524,13 @@ The coherent-boundary timing build also needs the generated
 matching generated helper header and record it with the libbpf archive; do not
 silently substitute a different API. The initial two compiler refusals and
 successful commands remain in `results/p-native-coherent-20261015/boundary-cost/`.
+
+The [GP-variadic native-entry refresh/CSVs](../../experiments/p-asm-files/native-variadic-direct-20261016/analysis.md)
+finds32 fixed-format entries still forwarding to the original variadic body.
+Convert only a disposable clone through the existing SysV GP frame,then inline
+and apply ordinary LLVM cleanup only to the changed entries. An unrestricted
+conversion would also lower unrelated native va_copy consumers. The scoped
+control preserves them;three originals and32 image prototypes stay unchanged.
+KVM8,192 return/store pairs and24 format refusals match. Runtime format checks
+remain necessary;removing a forwarding call does not price the boundary or
+prove scheduler admission. New word exports share this same refresh.

@@ -1,0 +1,9 @@
+check,verdict,detail
+integrated fixed-format ABI family,pass,"{""KVM"": false, ""differences"": 0, ""entries"": 8, ""guard_controls"": 16, ""host_result_store_pairs"": 8192, ""refusal_controls"": 5, ""repeat_changes"": 0, ""static_guard_controls"": 24, ""unchanged_functions"": 6}"
+existing normal varargs class,pass,"{""mixed_integer_widths"": true, ""pointer_slots_preserved"": true, ""pointer_results_and_logical_prototypes_retained"": true, ""pointer_result_host_pairs"": 1032, ""pointer_result_differences"": 0, ""va_copy_retains_offset_field_widths"": true, ""repeated_start_and_copy"": true, ""fixed_allocas_in_entry"": true, ""idempotent"": true, ""unsupported_profiles_unchanged"": true, ""separate_nonvariadic_copy_consumer"": true, ""typed_linker_checks_varargs_abi"": true, ""uniqued_declaration_scope"": true, ""unrelated_partial_volatile_copies_untouched"": true, ""direct_retained_interface_controls"": {}, ""stock_admission_claim"": false}"
+existing source forwarding class,pass,"9 forwarding sites; 32768 host diagnostic pairs; missing bindings preserved; unprepared unchanged; idempotent
+fastcc forwarded; self/mutual recursion and interposition preserved"
+native original IR,pass,"llvm-diff of _printk,_dev_warn,_dev_err returns0; three definitions present in both"
+scoped native objtool,pass,"35 functions before/after, both rc0, both warning logs empty"
+integrated refresher replay,pass,native-integrated.bc equals native-final.bc byte-for-byte
+whole-module llvm-diff diagnostic,crashed,rc139 after differing entries; no enclosing-module identity claim; scoped originals compare successfully

@@ -1,0 +1,4 @@
+function,IR_unchanged,machine_instructions_before,machine_instructions_after,normalized_machine_equal
+_dev_err,True,27,27,True
+_dev_warn,True,27,27,True
+_printk,True,22,22,True

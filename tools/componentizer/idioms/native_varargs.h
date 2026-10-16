@@ -168,8 +168,12 @@ inline unsigned lowerVaListCopies(llvm::Module &module,
 // slots. Pointers remain LLVM pointers in caller-owned stack storage, never
 // integer address encodings. Floating and aggregate argument profiles stay
 // unresolved.
-inline unsigned lowerNativeVarargs(llvm::Module &module) {
+// A native entry refresh selects only its disposable body clone. The normal
+// source pass omits this argument and keeps its existing module-wide scope.
+inline unsigned lowerNativeVarargs(llvm::Module &module,
+                                  llvm::Function *selected = nullptr) {
   using namespace llvm;
+  const bool isolated = selected != nullptr;
   Triple target(module.getTargetTriple());
   const auto &layout = module.getDataLayout();
   if (target.getArch() != Triple::x86_64 || !target.isOSLinux() ||
@@ -188,6 +192,7 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
   };
   SmallVector<Plan, 16> plans;
   for (Function &function : module) {
+    if (selected && &function != selected) continue;
     if (!function.isVarArg() || function.isIntrinsic() ||
         function.getCallingConv() != CallingConv::C ||
         function.hasFnAttribute(Attribute::Naked) ||
@@ -240,7 +245,7 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       plans.push_back(std::move(plan));
   }
   bool consumers = false;
-  for (Function &function : module) if (!function.isVarArg())
+  for (Function &function : module) if (!isolated && !function.isVarArg())
     for (Instruction &instruction : instructions(function))
       if (auto *intrinsic = dyn_cast<IntrinsicInst>(&instruction))
         consumers |= intrinsic->getIntrinsicID() == Intrinsic::vacopy ||
@@ -478,7 +483,8 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
   // va_copy and va_end retain the native SysV list representation in ordinary
   // nonvariadic consumers too. They need no BPF backend varargs instruction.
   SmallVector<IntrinsicInst *> copies, ends;
-  for (Function &function : module) if (!function.isVarArg())
+  for (Function &function : module) if (!function.isVarArg() &&
+      (!isolated || llvm::any_of(plans, [&](const Plan &plan) { return plan.next == &function; })))
     for (Instruction &instruction : instructions(function))
     if (auto *intrinsic = dyn_cast<IntrinsicInst>(&instruction)) {
       if (intrinsic->getIntrinsicID() == Intrinsic::vacopy) copies.push_back(intrinsic);

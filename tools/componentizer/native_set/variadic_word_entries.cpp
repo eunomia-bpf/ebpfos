@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Fixed C entries call the unchanged original variadic function. The image's
-// ordinary BTF/linker tools provide their callable prototypes.
+// Fixed C entries contain the original GP-variadic body. The image's ordinary
+// BTF/linker tools provide their callable prototypes.
 #include "variadic_word_calls.h"
+#include "inline_variadic_bodies.h"
 #include "../idioms/native_varargs.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -166,7 +167,9 @@ int main(int argc, char **argv) {
     fragment << "NATIVE_FUNCTION(\"" << source << "\", " << native << ", 0)\n";
     rows.push_back(json::Object{{"source", source}, {"native", native}, {"profile", profile}, {"format", format}, {"arguments", unsigned(arguments.size())}});
   }
-  debug.finalize(); save(*module, argv[6]);
+  debug.finalize(); fragment.flush();
+  ebpfos::native_set::inlineVariadicEntries(*module, ebpfos::native_set::read(argv[7], false));
+  save(*module, argv[6]);
   std::error_code error; raw_fd_ostream output(argv[8], error);
   if (error) report_fatal_error(Twine(error.message())); output << formatv("{0:2}\n", json::Value(std::move(rows)));
   return 0;
