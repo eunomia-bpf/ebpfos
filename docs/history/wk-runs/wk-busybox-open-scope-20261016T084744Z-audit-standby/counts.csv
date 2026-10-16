@@ -1,0 +1,6 @@
+metric,value
+controller_restarted,0
+compiler_calls,0
+KVM_calls,0
+recovery_pending,1
+standby_pid,843970

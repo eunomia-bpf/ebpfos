@@ -322,11 +322,11 @@ def publish(args,completed):
     if source_inputs:
         lines += ['', '[Runtime source availability](runtime-source-inputs.csv) and the labelled `*-admitted-sources-01.csv` parts record every own-admitted typed input, including explicit missing sources. Each raw arm retains available final runtime inputs in `admitted-sources.zip`; generated unit/load-object directories can retire after this analysis and CSV push. Extract with `python3 experiments/wk-whole-kernel/admitted_sources.py RAW_ARM --extract RT_INPUTS`; the resulting artifact manifest works with RT’s existing `--units`/`--unit-manifest`. These are derived typed source artifacts, not copied canonical IR or new admission/execution.']
     if (out/'whole-module-inputs.md').is_file():
-        lines += ['', '[Complete required module link inputs](whole-module-inputs.md): all originals remain required, '
-                  'including compiled bodies whose isolated own-body check failed. The complete member/input '
-                  'manifest retains uncompiled and missing states before retirement; no admitted subset, '
-                  'placeholder or native original substitutes for the whole module. This handoff adds no '
-                  'whole-module verification or ordinary-native activation credit.']
+        lines += ['', '[Module source inventory and on-demand link inputs](whole-module-inputs.md): '
+                  'retain every original, including uncompiled and unverified bodies, before retirement. '
+                  'At each switch point link all newly verified functions independently and bind callers '
+                  'directly; pending functions retain their native versions. The complete inventory is '
+                  'not an activation gate. This source handoff adds no verification or activation credit.']
     if any(out.glob('*-terminal-authority-counts.csv')):
         lines += ['', 'The labelled `*-terminal-authority-counts.csv` tables retain supplemental write declarations from real terminal units, derived by the existing field tool before loading. Prepared-source declarations remain; unit-local helper names contribute no merged permissions. No source value, lifetime, bounds or NULL proof follows from these destination declarations.']
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')

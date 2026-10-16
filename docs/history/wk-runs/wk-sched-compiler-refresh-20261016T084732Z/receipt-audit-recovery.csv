@@ -1,0 +1,11 @@
+metric,value
+archived_triplets,776
+object_specific_receipts,776
+latest_cache_observations_different,12
+different_JSON_verdicts,0
+host_controls,49
+additional_compiler_calls,0
+additional_KVM_calls,0
+original_controller_to_failure_seconds,3477.75
+host_audit_replay_seconds,2.321205
+result_publication_wall_seconds,4089.204

@@ -1,0 +1,21 @@
+metric,value
+compiled,778
+own_body_admitted,282
+closure_complete,80
+load_objects,776
+exact_verdicts_reused,514
+fresh_KVM_programs,262
+compiled_outside_original_bodies,0
+loaded_outside_original_bodies,0
+all_root_flags_reproduced,827
+host_wall_from_run_name_to_result_mtime_seconds,4089.204
+additional_compiler_calls_by_readback,0
+additional_KVM_calls_by_readback,0
+trace-forwarding wrappers_own_gains,0
+trace-forwarding wrappers_own_losses,0
+tracepoint/perf instrumentation_own_gains,0
+tracepoint/perf instrumentation_own_losses,0
+boot initstub wrappers_own_gains,0
+boot initstub wrappers_own_losses,0
+scheduler logic and initialization_own_gains,11
+scheduler logic and initialization_own_losses,0

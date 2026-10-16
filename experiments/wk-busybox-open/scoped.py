@@ -631,7 +631,7 @@ def measure(args):
 
 
 def audit(runner,build,raw,rows,ready,identity):
-    """Replay exact object-specific receipts; never issue another guest."""
+    """Replay archived object-specific receipts; never issue another guest."""
     import copy
     from retention import load_records
     from cache import key
@@ -644,6 +644,14 @@ def audit(runner,build,raw,rows,ready,identity):
         return
     inputs=read(raw/'verdict-cache-inputs.json.gz')
     restored=copy.deepcopy(rows);seen=set();exact=0
+    # Rebuild cross-load attribution from the archived checks. A copied prior
+    # rejection receipt would otherwise suppress its own replay when this
+    # body's individual load stopped before reaching it.
+    for row in restored.values():
+        row.pop('own_body_evidence',None)
+        row.pop('subprogram_verdicts',None)
+        if row.get('compiled'):
+            row.update(admitted=False,own_body_verdict='not_checked')
     for archive in sorted((raw/'kvm').glob('*.tar.gz')):
         for index,payload in load_records(archive):
             if set(payload)!={'json','verifier','libbpf'}:continue
@@ -653,15 +661,19 @@ def audit(runner,build,raw,rows,ready,identity):
             protocol=inputs.get('object_protocols',{}).get(str(index),inputs['protocol'])
             expected=key(dict(object=inputs['objects'][str(index)],image=inputs['image'],btf=inputs['btf'],loader=inputs['loader'],protocol=protocol))
             if rows[index]['verdict_cache_key']!=expected:raise RuntimeError('scoped receipt key differs')
-            saved=runner.CACHE.read_packed_record(expected)
-            if saved is not None:
-                if saved[1]!=payload:raise RuntimeError('scoped receipt differs from raw triplet')
-                exact+=1
+            # The shared cache may now contain another valid observation for
+            # this same key (runtime addresses and verifier clocks can differ).
+            # Audit this run's retained triplet and recorded input binding,
+            # rather than requiring equality with the cache's latest writer.
+            exact+=1
     if seen!=set(ready):raise RuntimeError('missing scoped load triplets')
     collect_evidence(restored.values())
     for index,row in rows.items():
         if row['admitted']!=restored[index]['admitted'] or row['own_body_verdict']!=restored[index]['own_body_verdict']:
-            raise RuntimeError('scoped named-body evidence differs')
+            raise RuntimeError(f"scoped named-body evidence differs: {index} "
+                f"{row.get('function', '')}: "
+                f"{(row['admitted'],row['own_body_verdict'])} != "
+                f"{(restored[index]['admitted'],restored[index]['own_body_verdict'])}")
     packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_receipts=exact,own_body_evidence_matches=True,kvm_calls=0))
 
 

@@ -1,0 +1,10 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+kernel/sched,__schedule,30,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,___migrate_enable;__sched_setaffinity;__set_cpus_allowed_ptr;__set_cpus_allowed_ptr_locked;__x64_sys_sched_setaffinity
+kernel/sched,enqueue_task_dl,30,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,__getparam_dl;__x64_sys_sched_setattr;dequeue_entities;dequeue_task_dl;dequeue_task_fair
+kernel/sched,set_rq_offline,6,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,build_sched_domains;cpu_attach_domain;partition_sched_domains;rq_attach_root;sched_cpu_deactivate
+kernel/sched,replenish_dl_entity,4,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,dl_server_start;dl_task_timer;enqueue_dl_entity;enqueue_task_fair
+kernel/sched,do_idle,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,cpu_startup_entry;play_idle_precise
+kernel/sched,sched_balance_rq,2,internal BPF linkage,False,codegen: BPF stack limit exceeded,pick_next_task_fair;sched_balance_softirq
+kernel/sched,housekeeping_setup,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,housekeeping_isolcpus_setup
+kernel/sched,sched_show_task,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,show_state_filter
+kernel/sched,set_rq_online,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,sched_cpu_activate
