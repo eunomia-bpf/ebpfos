@@ -13,6 +13,9 @@
 #include <fstream>
 #include <string>
 #include "abi.h"
+#ifdef PP_VERIFIED_MANAGER
+#include "manager_client.h"
+#endif
 static bpf_object *load(unsigned version)
 {
  static char log[1<<20];memset(log,0,sizeof(log));
@@ -50,7 +53,12 @@ int main(int argc,char **argv)
   int device=open("/dev/pp-versions",O_RDWR);if(device<0)return 7;
   pp_view_create request{};request.descriptor=-1;
   request.source={program,unsigned(native),unsigned(btf__find_by_name_kind(bpf_object__btf(object),"special_mapping_split",BTF_KIND_FUNC)),version};
-  if(ioctl(device,PP_VIEW_CREATE,&request)||dup2(request.descriptor,PP_PROCESS_VIEW_FD)!=PP_PROCESS_VIEW_FD)return 8;
+#ifdef PP_VERIFIED_MANAGER
+  request.descriptor=pp_manager_publish(&request.source,1);if(request.descriptor<0)return 8;
+#else
+  if(ioctl(device,PP_VIEW_CREATE,&request))return 8;
+#endif
+  if(dup2(request.descriptor,PP_PROCESS_VIEW_FD)!=PP_PROCESS_VIEW_FD)return 8;
   close(request.descriptor);close(device);bpf_object__close(object);
   auto record=[&](const char *label,int actual,int expected=0){printf("%u,%s,%u,%d\n",version,label,info.id,actual);return actual==expected;};
   if(!record("producer-unloaded",remove_module("probe")))return 9;

@@ -1,0 +1,5 @@
+raw,result,all_requested_controls_pass
+results/pp-verified-views-20261016-01,native/compiled publication and workload pass; new negative controls not yet present,0
+results/pp-verified-views-20261016-02,workload passes; negative test mistakenly submits sleepable program and fails its expectation,0
+results/pp-verified-views-20261016-03,host build stops at C++ enum argument,0
+results/pp-verified-views-20261016-04,native/compiled workload and all manager controls pass,1

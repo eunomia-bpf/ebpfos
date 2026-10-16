@@ -1,0 +1,5 @@
+case,version,program_id,result,alive_with_mapping,released_after_last_owner
+partial-table,0,41,-22,0,1
+response-copy,0,45,-14,0,1
+sole-mapping,0,47,0,1,1
+sole-mapping,1,51,0,1,1

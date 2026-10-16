@@ -16,6 +16,9 @@
 #include <fstream>
 #include <vector>
 #include "abi.h"
+#ifdef PP_VERIFIED_MANAGER
+#include "manager_client.h"
+#endif
 static int id(const btf *b,const char *name){return btf__find_by_name_kind(b,name,BTF_KIND_FUNC);}
 static bpf_object *load(const char *path,const char *tag)
 {
@@ -38,6 +41,9 @@ static void dump(bpf_object *o,const char *label)
 }
 static int create(int device,const pp_select &source)
 {
+#ifdef PP_VERIFIED_MANAGER
+ if(source.program>=0&&source.version<=1)return pp_manager_publish(&source,1);
+#endif
  pp_view_create request{};request.source=source;
  if(ioctl(device,PP_VIEW_CREATE,&request))return -1;
  return request.descriptor;
@@ -76,7 +82,11 @@ int main(int argc,char **argv)
   for(unsigned mode=0;mode<3;mode++){
    pp_select bad=requests[0];int expected=EPROTOTYPE;
    if(mode==0)bad.compiled_function=id(bpf_object__btf(objects[0]),"load_root");
-   if(mode==1)bad.native_function=0;
+   if(mode==1){bad.native_function=0;
+#ifdef PP_VERIFIED_MANAGER
+    expected=EINVAL;
+#endif
+   }
    if(mode==2){bad.program=0x3fffffff;expected=EBADF;}
    errno=0;if(create(device,bad)!=-1||errno!=expected)return 13;refusals++;
   }

@@ -1,0 +1,2 @@
+requests,manager_loads,manager_processed_instructions,published_tables,refused_requests,admission_refusals,bytecode_limit,scope
+18,18,21,8,10,2,1000000,cold publication only; no manager on policy-call path

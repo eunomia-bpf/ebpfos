@@ -1168,3 +1168,21 @@ The [complete80-caller check/CSVs](../experiments/sc-static-calls/NATIVE-BINDING
 | `__ebpfos_cpu_instance_646c5f707573685f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `dl_push_head`;current RT registration/body pending |
 | `__ebpfos_cpu_instance_72745f70756c6c5f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `rt_pull_head`;current RT registration/body pending |
 | `__ebpfos_cpu_instance_72745f707573685f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `rt_push_head`;current RT registration/body pending |
+
+### Per-process function-view publication (PP, 2026-10-16)
+
+| Declared L1 entry | Stock interface considered | Choice and semantic reason |
+|---|---|---|
+| `bpf_ebpfos_function_view_open_pure` | `bpf_sys_bpf`, `bpf_sys_close` | BPF commands and file close do not create an immutable, native-prototype-checked function table that owns every verified program graph. Add one cold publication service; reuse ordinary descriptors and stock close afterwards. |
+
+The [verified runtime publication run/CSVs](../experiments/pp-process-versions/manager-analysis.md)
+executes the existing generic pure-function contract through a verified
+sleepable syscall manager. The service requires CAP_SYS_ADMIN, snapshots a
+whole array of source descriptors/native and compiled function IDs, prepares
+every binding before publication, and returns an ordinary file descriptor.
+Program type, ABI, independent-global verification and bare-context checks
+remain the existing binding contract. No raw callback address is accepted.
+This is a policy-free lifetime/binding service, not an extra native source
+body or a policy-call wrapper. Process inheritance and object operations keep
+the selected table through existing Linux file references; policy calls add
+no table lookup. Other BPF program contexts cannot invoke this service.

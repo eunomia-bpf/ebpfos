@@ -16,6 +16,9 @@
 #include <fstream>
 #include <vector>
 #include "abi.h"
+#ifdef PP_VERIFIED_MANAGER
+#include "manager_client.h"
+#endif
 static int id(const btf *b,const char *name){return btf__find_by_name_kind(b,name,BTF_KIND_FUNC);}
 static bpf_object *load(const char *path,const char *tag)
 {
@@ -38,6 +41,9 @@ static void dump(bpf_object *o,const char *label)
 }
 static int create(int device,const pp_select &source)
 {
+#ifdef PP_VERIFIED_MANAGER
+ if(source.program>=0&&source.version<=1)return pp_manager_publish(&source,1);
+#endif
  pp_view_create request{};request.source=source;request.descriptor=-1;
  if(ioctl(device,PP_VIEW_CREATE,&request))return -1;
  return request.descriptor;
@@ -80,7 +86,12 @@ int main()
  unsigned partial_id=program_id(partial);
  batch.sources[0]={bpf_program__fd(bpf_object__next_program(partial,nullptr)),unsigned(nid),unsigned(id(bpf_object__btf(partial),"special_mapping_split")),0};
  batch.sources[1]=batch.sources[0];batch.sources[1].native_function=0;
- errno=0;int rc=ioctl(device,PP_VIEW_BATCH_CREATE,&batch),saved=errno;
+ errno=0;int rc,saved;
+#ifdef PP_VERIFIED_MANAGER
+ int prepared=pp_manager_publish(batch.sources,2);saved=errno;rc=prepared<0?-1:0;if(prepared>=0)close(prepared);
+#else
+ rc=ioctl(device,PP_VIEW_BATCH_CREATE,&batch);saved=errno;
+#endif
  bpf_object__close(partial);
  if(rc!=-1||saved!=EINVAL||batch.descriptor!=-1||!gone(partial_id))return 5;
  printf("partial-table,0,%u,%d,0,1\n",partial_id,-saved);

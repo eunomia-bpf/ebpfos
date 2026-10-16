@@ -13,6 +13,9 @@
 #include <fstream>
 #include <string>
 #include "abi.h"
+#ifdef PP_VERIFIED_MANAGER
+#include "manager_client.h"
+#endif
 #include "shared_transport.h"
 static int id(const btf *types,const char *name)
 {return btf__find_by_name_kind(types,name,BTF_KIND_FUNC);}
@@ -54,7 +57,11 @@ int main(int argc,char **argv)
    if(bpf_obj_get_info_by_fd(request.source.program,&info,&size))return 6;
    programs[version]=info.id;printf("shared-loaded,%u,%u,%u,%u\n",version,info.id,info.verified_insns,info.nr_func_info);
   }
-  if(ioctl(device,PP_VIEW_CREATE,&request))return 7;views[version]=request.descriptor;
+#ifdef PP_VERIFIED_MANAGER
+  if(compiled){views[version]=pp_manager_publish(&request.source,1);if(views[version]<0)return 7;}
+  else
+#endif
+  {if(ioctl(device,PP_VIEW_CREATE,&request))return 7;views[version]=request.descriptor;}
  }
  int channels[2][2];pid_t children[2];
  for(unsigned group=0;group<2;group++)if(socketpair(AF_UNIX,SOCK_SEQPACKET,0,channels[group]))return 8;

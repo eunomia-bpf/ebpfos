@@ -1,0 +1,5 @@
+arm,version,windows,calls_per_window,median_ns_per_call,p99_window_ns_per_call,max_window_ns_per_call,extra_version_selection_instructions,scope
+native,0,1024,1024,9.1796875,38.896484375,76.337890625,0,callback plus loop; lookup outside bracket; one resident copy
+native,1,1024,1024,9.1796875,39.130859375,86.328125,0,callback plus loop; lookup outside bracket; one resident copy
+compiled,0,1024,1024,9.111328125,40.44921875,94.619140625,0,callback plus loop; lookup outside bracket; one resident copy
+compiled,1,1024,1024,9.111328125,38.310546875,61.474609375,0,callback plus loop; lookup outside bracket; one resident copy

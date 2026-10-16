@@ -86,3 +86,19 @@ Record the program type and configuration needed by a failed feature probe. Dist
 The October 15 [timestamp runtime step/CSVs](../../experiments/rt-component-runtime/native-entry/timestamp-analysis.md) separates two more configured interfaces on the retained L1 image. Native run02 returns EINVAL for `CLOCK_MONOTONIC_COARSE`: `CONFIG_POSIX_TIMERS=n` leaves the minimal clock implementation. Native run04 returns ENOSYS through libc `adjtimex`; disassembly shows that wrapper invokes `clock_adjtime` syscall 305, whereas raw `adjtimex` syscall 159 remains implemented. The corrected controller retains both refusal cases, checks supported monotonic reads and calls raw adjtimex for its guest-only offset. It does not change kernel configuration, source code or verifier checks. Run05's native observer sees eight positive-carry inputs as well as signed borrow; this is the actual source operation, not a substitute clock implementation. Raw `results/rt-busybox-timestamp-20261015-{02,04,05}/` preserves the errors and corrected calls.
 
 The October16 [wide-division prototype/attempts](../../experiments/proto/sched-wide-digit-division/analysis.md) first requests a socket-filter program on RT's CONFIG_NET=n image. Its load returns EINVAL without verifier arithmetic work. The existing syscall program type admits the same arithmetic; its test-run accepts neither packet data nor repeat/duration arguments. The corrected fixture compares full outputs in65,536 cases. Program-type registration, verification, byte export and execution remain separate stages; no configuration or check is weakened. Raw: results/proto-sched-wide-digit-division-20261016-01/.
+
+## libbpf adds syscall sleepability during preparation, 2026-10-16
+
+The [verified function-view manager run/CSVs](../../experiments/pp-process-versions/manager-analysis.md)
+first tries to submit a non-sleepable syscall program using
+`bpf_program__set_flags(program, 0)`. libbpf's built-in `syscall` section
+handler adds `BPF_F_SLEEPABLE` later, in program-load preparation. The
+program therefore correctly admits; the negative test fails its own
+expectation. Raw `results/pp-verified-views-20261016-02/` retains that actual
+successful verifier log and failed test. A custom prepare-load callback clears
+the flag on the real load options; the final `-04/` guest refuses the intended
+non-sleepable program with EINVAL. The unrelated raw-tracepoint context also
+refuses. Kernel registration, verifier rules and budgets are unchanged.
+A public setter's intermediate value does not establish the flags submitted
+by a later loader callback; inspect that preparation path when a control
+unexpectedly admits.
