@@ -1,0 +1,18 @@
+metric,value
+revision,5b41ac32acf24aba53879ce7be4a736fedd8fa63
+kernel_build,/workspaces/repository/.build/sc-l1-refresh-20261016/image
+native_set,/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261016T180014Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def,66fc105c5345336a39749dc8204ae80d17e973d828f37aa460e68ac6e06ad798
+/workspaces/repository/.build/sc-l1-refresh-20261016/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/sc-l1-refresh-20261016/image/arch/x86/boot/bzImage,56dee84a9d8147e31129335ea659d3472e8e0a6143559146fe6a426eab214237
+/workspaces/repository/.build/sc-l1-refresh-20261016/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+/workspaces/repository/.build/sc-l1-refresh-20261016/image/vmlinux,2c41a879a1ea063c693a4de2819b9d394c4aabe5834df1647a4d521d021302f5
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
+/workspaces/repository/results/wk-dispatch-catalog-20261016T143517Z/candidate-definition.json.gz,d66f821206b2e5bf77856dd8d2be083515daf55be58fb2353a3eb91b8fb0da08
