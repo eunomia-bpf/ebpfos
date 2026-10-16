@@ -1,0 +1,16 @@
+metric,value
+caller_graphs,22
+emitted_before,2
+emitted_after,22
+join_refusals_cleared,20
+named_caller_admitted,8
+named_caller_rejected,14
+named_caller_unchecked,0
+whole_graph_admitted,0
+provider_before_body_diagnostic,1
+actual_loader_attempts,54
+log_capture_retries,31
+coherent_scheduler_linked_before,239
+coherent_scheduler_linked_after,239
+new_rule_links,0
+new_WK_KVM_calls,0

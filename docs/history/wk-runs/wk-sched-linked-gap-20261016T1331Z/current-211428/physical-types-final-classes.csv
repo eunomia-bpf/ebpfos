@@ -1,0 +1,14 @@
+normalized_cause,functions,own_body_admitted,root_rejected,owners,examples
+stack pointer passed to typed reference,4,1,3,U/P/V,___migrate_enable;migrate_enable;relax_compatible_cpus_allowed_ptr
+compiled argument write authority,3,3,0,U/V,preempt_schedule;preempt_schedule_common;preempt_schedule_notrace
+pointer reference or trust,3,1,2,U/V,__x64_sys_sched_yield;do_sched_yield;sugov_init
+scalar used as pointer,3,1,2,V/U,pick_next_task_fair;__x64_sys_sched_setaffinity;sched_setaffinity
+unknown pointer argument shape,3,2,1,P/V,do_task_dead;sched_cpu_wait_empty;yield
+pointer index lacks lower bound,2,0,2,SCH/V,sched_balance_softirq;yield_to
+Bool pointer argument shape,1,0,1,P/V,sched_init_smp
+stored pointer trust or lifetime,1,0,1,U/V,__set_cpus_allowed_ptr_locked
+stored value lacks BTF pointer type,1,0,1,U/V,__sched_setaffinity
+typed object variable offset,1,0,1,SCH/V,housekeeping_affine
+dependency not compiled,0,0,0,SCH,
+inline assembly,0,0,0,P,
+unimplemented opcode,0,0,0,U,
