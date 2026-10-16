@@ -81,6 +81,24 @@ class ModuleDelta(unittest.TestCase):
         self.assertEqual(sum(row['admitted_gains'] for row in result.values()), len(names))
         self.assertTrue(all(row['new_real_entry_credit'] == 0 for row in result.values()))
 
+    def test_source_trace_forwarders_and_generated_idle_trace_are_not_scheduler_logic(self):
+        names = ['__trace_set_current_state', '__trace_set_need_resched',
+                 'call_trace_sched_update_nr_running', 'trace_cpu_idle', 'account_user_time']
+        before = {name: dict(admitted=False, closure_complete=False) for name in names}
+        after = {name: dict(admitted=True, closure_complete=False) for name in names}
+        result = {row['kind']: row for row in module.admission_kinds(before, after)}
+        self.assertEqual(result['trace-forwarding wrappers']['admitted_gains'], 3)
+        self.assertEqual(result['tracepoint/perf instrumentation']['admitted_gains'], 1)
+        self.assertEqual(result['scheduler logic and initialization']['admitted_gains'], 1)
+
+    def test_observed_native_frame_and_storage_stops_have_specific_mechanisms(self):
+        self.assertEqual(module.mechanism('native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR')[:2],
+                         ('retained native-frame input', 'WK'))
+        self.assertEqual(module.mechanism('native-reconcile: LLVM ERROR: native inline template target differs from source module')[:2],
+                         ('source ABI phase / checked native-frame import', 'SC / P'))
+        self.assertEqual(module.mechanism('kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage')[:2],
+                         ('typed globals', 'U'))
+
     def test_old_publisher_kind_extracts_refresh_without_changing_verdict_rows(self):
         from scheduler_kinds import refresh
         with tempfile.TemporaryDirectory() as directory:

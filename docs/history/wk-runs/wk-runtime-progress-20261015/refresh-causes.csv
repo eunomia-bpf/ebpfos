@@ -1,0 +1,15 @@
+cause,functions,scope,class_mechanism,owner
+native entry ABI: register lowering required,47,preparation,actual native entry selection and physical ABI adapter,RT / P
+logical ABI compatible; no live emitted native entry,26,preparation,actual native entry selection and physical ABI adapter,RT / P
+instruction disagrees with source binding,13,preparation,preserve and relocate actual source/native binding,U / P
+native entry prototype changed,13,preparation,matching source/image entry ABI adapter,U / P
+already resident; new artifact not reloaded,4,linked,,
+native entry ABI: missing source/native entry,4,preparation,actual native entry selection and physical ABI adapter,RT / P
+newly linked,4,linked,,
+dependency not compiled in independently emitted object,3,preparation,retain real compiled callee body or resolve its actual checked export,RT / P
+native entry ABI: logical argument layout,3,preparation,actual native entry selection and physical ABI adapter,RT / P
+source ABI differs from matching-image FUNC_PROTO,3,preparation,checked native ABI adapter; retain original prototype,P
+unmatched source storage type,2,preparation,typed globals with actual source and target object layout,U / P
+native argument: pointer-containing record cannot use scalar-only contract,1,kernel rejection,actual typed native argument/ABI contract retaining pointer origins,U / P
+inline assembly,0,none observed in this preparation cohort,,
+unimplemented opcode,0,none observed in this preparation cohort,,

@@ -4,11 +4,11 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **135/827**:93 logic/42 probe stubs | Unmeasured for independent objects | Unmeasured; one direct entry JMP |
-| Whole image (same RT switch) | **135/20,965**; all in kernel/sched | Unmeasured for independent objects | Unmeasured; one direct entry JMP |
-| BusyBox paths | **7/1,012** (previous10) | Unmeasured for independent objects | Unmeasured; one direct entry JMP |
+| Target kernel/sched | **139/827**:97 logic/42 probe stubs | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Whole image (same RT switch) | **139/20,965**; all in kernel/sched | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| BusyBox paths | **8/1,012** (previous7) | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 
-Independent objects; all135 ready members switch together. Four names enter/four leave; net0. BusyBox links10→7. Current hits/full-call cost unmeasured; prior22/10 observations belong to the older object. One direct entry JMP remains; no per-call manager/lookup. Per-function differentials unmeasured. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Next switch adds all4 newly verified logic functions while135 stay linked:139 active together;0 instrumentation gains/0 losses. BusyBox7→8. Current individual hits, per-call cost and per-function differentials unmeasured. One direct entry JMP remains; no per-call manager/lookup. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
@@ -27,9 +27,9 @@ Six scoped native hub bodies in image `fb4facfe88af` retain a fixed compiled/own
 
 Whole image completed `114931Z`: **18,147 compiled /3,697 own-body admitted /3,245 closure-complete of20,965**; compiler `beb8d3f0ea2d`, image `2ffcf02c2e54`. [Counts/delta](../../docs/history/wk-runs/wk-20261014T114931Z.md). Sole full batch `143402Z`: **17,720 originals +501 auxiliaries compiled** on `2896cca7973c`, image `5b663475275d`; own-body/closure pending. No matching-image production baseline. Top compiler stops:indirect2,092/native-address485(SC). [Compiler checkpoint](../../docs/history/wk-runs/wk-20261015T143402Z.md). Current compile-only stops:CPU/context assembly22, POP64r22, unsupported LLVM opcode4;256 emitted-callee preparation refusals.
 
-Target **kernel/sched (827 originals)**: **778 compiled / 251 own-body admitted / 83 closure-complete**; compiler `80f88aaf6`, image `7619d6a242d9`; VFS core is measured separately. [Counts/classes/mechanisms](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T013806Z/analysis.md). Delta compiled/own-body/closure: +0/-2/+0. First stops: 0 newly admitted /0 advanced phase /2 regressed. Own gains/losses: trace-forwarding wrappers 0/0; tracepoint/perf instrumentation 0/0; boot initstub wrappers 0/0; scheduler logic and initialization 0/2. Incremental compiler refresh `1b25d387c` is pending: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T032528Z/setup.md). [Scoped host-tool reuse/53 controls](../../docs/history/wk-runs/wk-host-tool-cache-context-20261016T0400Z/analysis.md); next-cycle adoption, no admission delta. Compiler-only checkpoint: **562/827** (1 gains/217 losses); own-body/closure pending. [CSV](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T032528Z/sched-compile/analysis.md). Missing frame-input class234 (196 logic/38 instrumentation;SC/WK):host fix advances234, emits0;target/ABI mismatch remains. [Handoff/CSV](../../docs/history/wk-runs/wk-native-inline-stage-handoff-20261016T0434Z/analysis.md).
+Target **kernel/sched (827 originals)**: **562 compiled / 209 own-body admitted / 75 closure-complete**; compiler `1b25d387c`, image `4523b5a21be1`; VFS core is measured separately. [Counts/classes/mechanisms](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T032528Z/analysis.md). Delta compiled/own-body/closure: -216/-42/-8. First stops: 11 newly admitted /89 advanced (59 dependency,30 typed-write-authority) /241 regressed. Own gains/losses: trace-forwarding wrappers 2/0; tracepoint/perf instrumentation 1/0; boot initstub wrappers 0/1; scheduler logic and initialization 8/52. Main compiler stop:234 missing native-frame inputs (195 logic/1 forwarder/38 instrumentation). Input fix advances234 but emits0:source/BPF target mismatch remains (SC/WK). [Replay/attribution](../../docs/history/wk-runs/wk-native-inline-stage-handoff-20261016T0434Z/analysis.md).
 
-Linking: independently resolve each verified function at the next switch; publish all new members together, leave unresolved functions native, and bind callers directly. Whole-module completion never gates publication. [251 retained inputs/12 closed names absent from prior linked set](../../docs/history/wk-runs/wk-on-demand-link-20261016T0345Z/analysis.md):different images; entry verification pending.
+Linking: resolve verified functions independently at the next switch, publish all new members together, and keep unresolved entries native. No whole-module gate. Current WK retains209 own-admitted/562 compiled source inputs; RT uses a different image and checks actual entry contracts. [Inputs](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T032528Z/whole-module-inputs.md).
 
 Completed full run, cause-only ranking; idioms in linked breakdowns.
 

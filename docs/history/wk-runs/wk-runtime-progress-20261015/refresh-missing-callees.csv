@@ -1,0 +1,4 @@
+callee,functions_blocked,BusyBox_roots_blocked,root,already_linked,latest_WK_compiled,latest_WK_own_body,prior_WK_compiled,cross_image_join_only
+dl_cpuset_cpumask_can_shrink,1,0,cpuset_cpumask_can_shrink,False,False,False,True,True
+sched_init_debug,1,0,__initstub__kmod_build_utility__844_641_sched_init_debug7,False,False,False,True,True
+vruntime_eligible,1,0,entity_eligible,True,True,True,True,True

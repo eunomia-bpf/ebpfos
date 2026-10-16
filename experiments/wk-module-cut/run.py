@@ -35,6 +35,14 @@ def table(path,fields,rows):
 
 def mechanism(cause):
     lower=cause.lower()
+    if 'native inline frames require ebpfos_native_inline_ir' in lower:
+        return 'retained native-frame input','WK','forward the real retained frame IR to the importer and its cache receipt; the subsequent source/BPF target check still applies'
+    if 'native inline template target differs from source module' in lower:
+        return 'source ABI phase / checked native-frame import','SC / P','preserve the original source target and frame ABI through native import; retain layout, prototype and argument checks'
+    if lower.startswith('kernel-globals:') and 'live linux allocation lacks real kernel storage' in lower:
+        return 'typed globals','U','describe and bind the actual live Linux allocation, preserving its object layout, lifetime and write authority'
+    if cause=='native-boundary: outside module function lacks a checked native binding':
+        return 'checked native boundary / ABI adapters','P','provide the original outside body and matching-image native contract; do not copy it into BPF support'
     if lower.startswith('component_link: component unit') and 'mismatch' in lower:
         return 'ABI adapters / source-call type transport','P / SC','retain original caller/callee source prototypes and checked argument transport when joining real compiled units; no placeholders'
     if 'switch_to' in lower or 'context-switch' in lower:

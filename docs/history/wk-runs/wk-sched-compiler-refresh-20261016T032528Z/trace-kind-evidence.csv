@@ -1,0 +1,5 @@
+function,kind,source,line,source_operation
+__trace_set_current_state,trace-forwarding wrappers,kernel/kernel/sched/core.c,541,"trace_sched_set_state_tp(current,state_value)"
+__trace_set_need_resched,trace-forwarding wrappers,kernel/kernel/sched/core.c,1206,"trace_sched_set_need_resched_tp(curr,smp_processor_id(),tif)"
+call_trace_sched_update_nr_running,trace-forwarding wrappers,kernel/kernel/sched/core.c,10603,"trace_sched_update_nr_running_tp(rq,count)"
+trace_cpu_idle,tracepoint/perf instrumentation,kernel/include/trace/events/power.h,36,"DEFINE_EVENT(cpu,cpu_idle)"

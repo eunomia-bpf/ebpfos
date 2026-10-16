@@ -1,0 +1,9 @@
+function,id,stage,diagnostic,owner,previous_own_body,current_own_body,scope
+sched_tick,4404,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+preempt_model_str,4415,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+set_rq_online,4422,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+set_rq_offline,4423,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+sched_init_smp,4430,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+enqueue_task_dl,4624,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+replenish_dl_entity,4667,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay
+resched_latency_warn,4870,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,U,False,not compiled; no verdict,other eight compiler losses; no focused candidate replay

@@ -1,0 +1,9 @@
+metric,functions
+original BusyBox regressions,145
+measured scheduler intersection,14
+outside this module measurement,131
+scheduler own-body admitted,3
+scheduler movement: newly admitted,1
+scheduler movement: position changed; direction unestablished,1
+scheduler movement: regressed,5
+scheduler movement: unchanged first stop,7

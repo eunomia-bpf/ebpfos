@@ -1,0 +1,828 @@
+function,id,member,compiled,own_body_admitted,closure_complete,status,ir_sha256,compressed_bytes,cause
+___migrate_enable,4334,units/4334.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+___task_rq_lock,4293,units/4293.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__accumulate_pelt_segments,4600,units/4600.bc.gz,True,False,False,retained,3f98e72db190fa3246889588f101e5f61762c160da8b66558374d064b0074ad1,8148,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)"
+__balance_callbacks,4393,units/4393.bc.gz,True,False,False,retained,e0c6fe36632f1add31cb7ca0ed2cad6185f6bf71484f60dd2e2c29ddfbf2929b,254207,other: pointer store: destination is not writable
+__balance_push_cpu_stop,4392,units/4392.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__bpf_trace_ipi_send_cpu,4288,units/4288.bc.gz,True,True,False,retained,b6979bb5a636863d1c7b6bb36dd0d418b899b202dbeb12096671c02a3d3e7fca,192019,admitted
+__bpf_trace_ipi_send_cpumask,4287,units/4287.bc.gz,True,True,False,retained,7da34070d25198404ec3aff833515cbe93e78fc4cde66a6c0c314a28799d47b4,192142,admitted
+__bpf_trace_pelt_cfs_tp,4286,units/4286.bc.gz,True,True,False,retained,5af377e04f8226b0d82f54e5112edf8d91873a74c66f168cdb5bbde4688818c6,194723,admitted
+__bpf_trace_pelt_dl_tp,4285,units/4285.bc.gz,True,True,False,retained,315954cede2e1dc2fbab9f03a8026cc3c5ac75dceeec284e04f8bb92aecfd929,391097,admitted
+__bpf_trace_pelt_hw_tp,4284,units/4284.bc.gz,True,True,False,retained,08cfb73776a7f63b13bd5c83fea74e9f94d0552a080d36b93484965e7f6fe878,391098,admitted
+__bpf_trace_pelt_irq_tp,4283,units/4283.bc.gz,True,True,False,retained,57dd3c263df4a988cc5a3f9c16ebb5ab7317f2cad411ffe7afd62a79c41807b6,391101,admitted
+__bpf_trace_pelt_rt_tp,4282,units/4282.bc.gz,True,True,False,retained,0cc6f26b57ef975bddc9ccec3c772c5c46e6484ab70151a5e2819850b01af19a,391096,admitted
+__bpf_trace_pelt_se_tp,4281,units/4281.bc.gz,True,True,False,retained,bb5efb2d655d1ad2a6aca72cd9c5258398eeccd8dc8308cda3d4ada916be8478,193219,admitted
+__bpf_trace_sched_compute_energy_tp,4280,units/4280.bc.gz,True,True,False,retained,be38689a58623adf537f5904590771889bf3355e7488233fdf83a1444510ff78,252991,admitted
+__bpf_trace_sched_cpu_capacity_tp,4279,units/4279.bc.gz,True,True,False,retained,df7768f1eb54a95e0064944f026e2b05e9161f436ba00935dcb3575f074b4446,391111,admitted
+__bpf_trace_sched_dl_replenish_tp,4278,units/4278.bc.gz,True,True,False,retained,89bc859fc43cf0437fdcf7d1902aaad050ed3737fa64c9da543ac25af2079950,391287,admitted
+__bpf_trace_sched_dl_server_start_tp,4277,units/4277.bc.gz,True,True,False,retained,482e2a8bcea4cb242c9ffb5d0c8cf8da5f65d0113613abc5fad06d8bae3abc67,391287,admitted
+__bpf_trace_sched_dl_server_stop_tp,4276,units/4276.bc.gz,True,True,False,retained,db961a2bfec0e809236ffd5974437b41bef2786635cb16b4a07262034c505687,391292,admitted
+__bpf_trace_sched_dl_throttle_tp,4275,units/4275.bc.gz,True,True,False,retained,465415b536ef684bb690da7ce2a822aa9a75319ef57e3c1101d3fddffc1b23f5,391279,admitted
+__bpf_trace_sched_dl_update_tp,4274,units/4274.bc.gz,True,True,False,retained,facfc3572546a6a3ce6964c5a002a36eb63173e843f0df5457dadabc30a2d325,391280,admitted
+__bpf_trace_sched_entry_tp,4273,units/4273.bc.gz,True,True,False,retained,4a9fcee162e243b33d9ad076e6973a0a5b1e0d67c2b61bedd41ac63d0945afe7,191404,admitted
+__bpf_trace_sched_exit_tp,4272,units/4272.bc.gz,True,True,False,retained,0c66c7e0c70816fb660b729243c0fe286fd6d1a701b06564fbf6ceadbce3015d,191407,admitted
+__bpf_trace_sched_kthread_stop,4271,units/4271.bc.gz,True,True,False,retained,4c0f8890e801a5b4378e042447c218b75690bca1d04dd2b5423067d363719ebe,391017,admitted
+__bpf_trace_sched_kthread_stop_ret,4270,units/4270.bc.gz,True,True,False,retained,df1742582a941bb193e25e7facc45c0c3a30a53657926e2a468fae8915c31b23,191380,admitted
+__bpf_trace_sched_kthread_work_execute_end,4269,units/4269.bc.gz,True,True,False,retained,e810ea81bb014f518bc3cb4a623cece0e5743554bb95753e4bbda402abe54b6f,390022,admitted
+__bpf_trace_sched_kthread_work_execute_start,4268,units/4268.bc.gz,True,True,False,retained,64a60b27a395f883122be1117d7e0f0dfae94a697f8596a855c2d6ac3721cd2e,389880,admitted
+__bpf_trace_sched_kthread_work_queue_work,4267,units/4267.bc.gz,True,True,False,retained,a311477402c8ea2732b420218cd51b3deb61a4468033b7cda8a751a7a92b6bf1,389935,admitted
+__bpf_trace_sched_migrate_task,4266,units/4266.bc.gz,True,True,False,retained,17cf888eb573de06d17f07059de40a08163d111b7b2b846cb8c2ba999ae5b273,390935,admitted
+__bpf_trace_sched_overutilized_tp,4265,units/4265.bc.gz,True,True,False,retained,bd925789c3cca63c06fb316542909d0eb1ff9754ec08604ccfc863cf89197643,391296,admitted
+__bpf_trace_sched_pi_setprio,4264,units/4264.bc.gz,True,True,False,retained,7c38ffdecc840e81a6fbc6d39658ec0371e1cdce0208f96cb2c0213c731fc0e8,391004,admitted
+__bpf_trace_sched_prepare_exec,4263,units/4263.bc.gz,True,True,False,retained,651136f3965ad9be51a04e69e082f6b437c9ee80fda16ef5f9ea6ed9ca823ff1,391408,admitted
+__bpf_trace_sched_process_exec,4262,units/4262.bc.gz,True,True,False,retained,5ab95baa61ec0266f2e286d685e3fca20d93873f2680589c7844a04f89b293d1,391475,admitted
+__bpf_trace_sched_process_exit,4261,units/4261.bc.gz,True,True,False,retained,79104ab9971d383d48654758774fd142b1caf93647b135acd807354db026357d,391206,admitted
+__bpf_trace_sched_process_fork,4260,units/4260.bc.gz,True,True,False,retained,1e3db713c1af2baf0e36d1ca1a1c9f171f02f33b3c9266f1104905d236aacfd1,391210,admitted
+__bpf_trace_sched_process_template,4252,units/4252.bc.gz,True,True,False,retained,51d46929761a86ae946ea3d7280f6cf96037acd49e6bfed1b3ebb2a3b427d879,390825,admitted
+__bpf_trace_sched_process_wait,4259,units/4259.bc.gz,True,True,False,retained,a682f9f9b4145edf1434e64b08ee9394e995b0cce34d8e4094a6fa4281ce6043,391120,admitted
+__bpf_trace_sched_set_need_resched_tp,4258,units/4258.bc.gz,True,True,False,retained,3bc9536d5c2c6e26998a244548c97302e0f5250fb81905a2c902f41c5e78e819,391317,admitted
+__bpf_trace_sched_stat_runtime,4257,units/4257.bc.gz,True,True,False,retained,b0ec91989b08de13f31e8c9b2337a7bc685ecf0489d16535e351aaf7a5c246d0,390871,admitted
+__bpf_trace_sched_switch,4256,units/4256.bc.gz,True,True,False,retained,2987271e8f9bf64689a7e38e7d3edbcdacdc1feef7251b44be8f1f194819d44e,391434,admitted
+__bpf_trace_sched_update_nr_running_tp,4255,units/4255.bc.gz,True,True,False,retained,f91b54938376fdf56b1f256548c2677d3bb7d29c91b132c7e43d7bd08f6bf67c,391389,admitted
+__bpf_trace_sched_util_est_cfs_tp,4254,units/4254.bc.gz,True,True,False,retained,9e79610b355c81cf8ce0844bff4eaa38aca0fe4142af07a49cfeebfa5d5af1db,194750,admitted
+__bpf_trace_sched_util_est_se_tp,4253,units/4253.bc.gz,True,True,False,retained,43ccd7e8b44c5274b158d134806771a0c843c48bc0615a40ba2fe3d3596ff469,193245,admitted
+__bpf_trace_sched_wake_idle_without_ipi,4251,units/4251.bc.gz,True,True,False,retained,e4f4d553f9c7c59c4a86ee774b912598541f8a8f345eec3a6bf9e21a35c0fff0,191383,admitted
+__bpf_trace_sched_wakeup_template,4250,units/4250.bc.gz,True,True,False,retained,aef07e12d541daf33e14c4babbe636d98dcc264f6ad73741e6b7fea6edf0dd75,390824,admitted
+__checkparam_dl,4531,units/4531.bc.gz,True,True,False,retained,2aa3a97cd08ce30df32d6bf2824e59d1e009cb3bf923a2d4bf223755258228d5,8510,admitted
+__cond_resched_lock,4347,units/4347.bc.gz,True,True,False,retained,de9278c14ddff81d4891a6476d571eb9b729ab18140460a3d4be14253dc7a387,11282,admitted
+__cond_resched_rwlock_read,4346,units/4346.bc.gz,True,True,False,retained,87dc3d16fc8ed614f8ff568f91114252fdfa76411a9a0344da11db8cf267313f,11681,admitted
+__cond_resched_rwlock_write,4345,units/4345.bc.gz,True,True,False,retained,26dc6ec3c99696e494dcee29eb30b669195caf4f2b6e1b5f2341f44e01a8fddf,11685,admitted
+__dequeue_entity,4477,units/4477.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+__dl_server_attach_root,4689,units/4689.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__do_trace_cpu_idle,4549,units/4549.bc.gz,True,False,False,retained,f6a805c26b9ce7daacf7a71b78807f99fbcc1419971e64d708dece6d34adc652,231537,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_ipi_send_cpu,4308,units/4308.bc.gz,True,False,False,retained,8132c67b2224e3fdb4e9ef5ae08ef0d64113a6eb0c61de70c0b4cae24784e814,171313,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_pelt_cfs_tp,4483,units/4483.bc.gz,True,False,False,retained,92bdf7ae9e1120037e0ead303705d8928ff507ad2737477f7fba7f91ef676de0,258200,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_pelt_cfs_tp.4967,4620,units/4620.bc.gz,True,False,False,retained,f6b810d4d15eef9d12d7d032970a58523455f4f2164faa18d1a8375024f8d282,258624,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_pelt_dl_tp,4622,units/4622.bc.gz,True,False,False,retained,6b4429350796e8b5f12b05ccffaaebf3da62a95f6330091ad6f960e76e8e024f,343529,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_pelt_rt_tp,4601,units/4601.bc.gz,True,False,False,retained,7bda12bb45bde6c85daa8e7c960595a56aca0a756187887fa108d84c24282a80,343530,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_pelt_se_tp,4617,units/4617.bc.gz,True,False,False,retained,07d8914fbf358d8568c7dada6f9e87299e5021195b89d9f8dba48df03a869034,257557,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_cpu_capacity_tp,4501,units/4501.bc.gz,True,False,False,retained,82be1ffb3055f381264ff7b32c1f055042e0681f155ec554e07485309ebe6041,342686,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_dl_replenish_tp,4648,units/4648.bc.gz,True,False,False,retained,763a80c4da688a45fe1fcc41406c301f2d8c4da75d9a20cf3150d7e91a27bc42,341042,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_dl_server_start_tp,4685,units/4685.bc.gz,True,False,False,retained,cc4bbf0e7f6cd3ead19d75e81f34677d0d096a108f8d923cc189386737fdb327,340995,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_dl_server_stop_tp,4664,units/4664.bc.gz,True,False,False,retained,889ac98df8af44322ed0a397da55f81101ef217f12329c7cea7c060f8f8ecc6e,341038,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_dl_throttle_tp,4650,units/4650.bc.gz,True,False,False,retained,1582b59cfb2da261fb37e5669ec01e902b89fe5ad0bf82045b6cfc14d4abd4d9,340976,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_dl_update_tp,4654,units/4654.bc.gz,True,False,False,retained,dda5e316f63b709579a0ffd1f7769c8528707a6a86e7131fce72d5d402404c81,340969,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_entry_tp,4321,units/4321.bc.gz,True,False,False,retained,bdc5d35a5d1380040aff931ed5e61114d34aa061302bb6e21701e5e49f1a0607,171087,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_exit_tp,4327,units/4327.bc.gz,True,False,False,retained,f7c55316b7c35d4a177ce3aacddcd425273263f7861fbd7b3a348d6932ffcb1e,171152,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_migrate_task,4301,units/4301.bc.gz,True,False,False,retained,bdc2016c9404b14a6ca8321415388e32b21c315679933d798b28be4db930f623,274879,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_pi_setprio,4414,units/4414.bc.gz,True,False,False,retained,2c8aa1293b3543bed21fab679c66a2168debc256d9bec0b7da0f2f81049128c5,274934,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_set_need_resched_tp,4307,units/4307.bc.gz,True,False,False,retained,34989bd8c13ee65ab384b03e580ab443b7875336e1d48cb656f7c81a627e0682,274900,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_set_state_tp,4342,units/4342.bc.gz,True,False,False,retained,9908e5d4a07302926ff4c4d0c2fb410e009d1c1aa329330858d4fd5d27550878,275936,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_stat_runtime,4475,units/4475.bc.gz,True,False,False,retained,14c42b1f2de15e84d562dbbab7257b419f6d34de9a50cf10b0db67e9baa2f8d3,346161,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_switch,4325,units/4325.bc.gz,True,False,False,retained,03ff40b72d58d846b662988c75c9ff9b15e4df01eafb9359d5d97553bf099c53,275020,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_update_nr_running_tp,4435,units/4435.bc.gz,True,False,False,retained,98cf59b26491f056c4132975b505d6582c665d9d0e2184b76c5be5dfe373c8c3,271228,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_util_est_cfs_tp,4505,units/4505.bc.gz,True,False,False,retained,eaf047e8ad78cd1a0c4b8b994921fc9a8a69b27f1f6e011a2528a28b0cc74569,258253,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_util_est_se_tp,4486,units/4486.bc.gz,True,False,False,retained,71038932c9794a644a9dc9555ad1d88b980862f5c7d4bc0593c3caedc10867cb,257306,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_wait_task,4365,units/4365.bc.gz,True,False,False,retained,329be5cf586c6e1e934d511c30bfa9fbcdef71c2a50099be1d602179f127d461,274646,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_wake_idle_without_ipi,4309,units/4309.bc.gz,True,False,False,retained,1a3a062665fb0bce53e32d3b393bc6ea45aebe131f3b29fdeb869e06f9ef3e55,171187,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_wakeup,4292,units/4292.bc.gz,True,False,False,retained,061848a1a6894b263dff988a59f576e11d22a383361384f60ec9cc8af9c4e630,274608,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_wakeup_new,4389,units/4389.bc.gz,True,False,False,retained,b6e0c105afdde8ce618849872aaa52d8410aee2f2b769c015422ab5adc962aec,274624,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__do_trace_sched_waking,4291,units/4291.bc.gz,True,False,False,retained,6114e76145212abc9e924c50bc6370ba8de03d5ce96ba686a88058a11e9e64de,274613,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+__enqueue_entity,4478,units/4478.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+__finish_swait,4760,units/4760.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__getparam_dl,4695,units/4695.bc.gz,True,False,False,retained,f16061140caecf5745fd363621613175d80c4c0eaa79f25be3899cac2ce46531,611255,dependency not compiled
+__init_swait_queue_head,4851,units/4851.bc.gz,True,True,False,retained,36a1c51d1eca38d3af437f965758e234ea95d18c35db8d81c0a7d6b8fb28f0aa,8411,admitted
+__init_waitqueue_head,4850,units/4850.bc.gz,True,True,False,retained,83d1a131ca693d6efc59f6016b357ef1d72c83abcf92655a83fce6c0f3ce1f7f,8603,admitted
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,4553,units/4553.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,4552,units/4552.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,4848,units/4848.bc.gz,True,False,False,retained,2dd50364f62c2264b8b1f3ba422deb75490e013975559485abe7f3b9a13eb9fd,6131,dependency not compiled
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,4828,units/4828.bc.gz,True,True,False,retained,23ac7c2d4a9bc4acf7fcea109fb8e41b05fe4fc76a52ad35ec24620e35758fd4,210051,admitted
+__initstub__kmod_build_utility__844_641_sched_init_debug7,4825,units/4825.bc.gz,True,False,False,retained,dc03c4467b4e55bcb8364555744dac324265501d54e08278625955dca0c343e9,6112,dependency not compiled
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,4344,units/4344.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__initstub__kmod_core__1269_8858_migration_initearly,4343,units/4343.bc.gz,True,True,False,retained,d1e54b8d758a119cc5b340260238149ddddd7b6a0102879461ac601ffa4cf7c7,158053,admitted
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,4437,units/4437.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__migrate_task,4328,units/4328.bc.gz,True,False,False,retained,4a970581e3f234afd2adb254f3002b2bd57f311dafec6a36e00f4dd91a192e02,481018,dependency not compiled
+__pick_first_entity,4443,units/4443.bc.gz,True,True,False,retained,e49a0d094c384f02052bc0206f802d37b3dbafaba170569bef257d5f6a23a896,11424,admitted
+__pick_last_entity,4444,units/4444.bc.gz,True,True,False,retained,10a2545401aa892a1b26bd9a5211ff93b91d78582c0692a6a189045e991428d8,13475,admitted
+__pick_root_entity,4442,units/4442.bc.gz,True,True,False,retained,d346856f8e989c99d60074f2fd612cfcf157c3aa8cc0b0cbd3e5d30908fc7451,11412,admitted
+__prepare_to_swait,4878,units/4878.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__probestub_ipi_send_cpu,4247,units/4247.bc.gz,True,True,True,retained,00381cdf445f1038fd9d435935a3adfa9f773d1650d148d50c3f08b53d7892c5,6181,admitted
+__probestub_ipi_send_cpumask,4245,units/4245.bc.gz,True,True,True,retained,b5fb65e6712f79bc8c147f0ffdc30d6944fab67dd2e93598669241d656de7137,6360,admitted
+__probestub_pelt_cfs_tp,4243,units/4243.bc.gz,True,True,True,retained,c7532327cb96968e7e144635aecec53f83cc8840991d5c20a59a0d791df80bfd,9459,admitted
+__probestub_pelt_dl_tp,4241,units/4241.bc.gz,True,True,True,retained,753ff6370ae7b640942a07c4b76c10232ef3a10334e88f334665c25861780c6c,248177,admitted
+__probestub_pelt_hw_tp,4239,units/4239.bc.gz,True,True,True,retained,ac6b6ac50847f77923648034c81acc024d600ab349b836fbfd403fd223c8670c,248176,admitted
+__probestub_pelt_irq_tp,4237,units/4237.bc.gz,True,True,True,retained,bc85c723adaf5c0304f81035ff1dacd3e3e3b7a955f471a84f85257e97a6b94c,248181,admitted
+__probestub_pelt_rt_tp,4235,units/4235.bc.gz,True,True,True,retained,c2fb88723c867a241691398fbb1da91ccf7e928af59293d9fdef70903c19ce99,248175,admitted
+__probestub_pelt_se_tp,4233,units/4233.bc.gz,True,True,True,retained,fcc1608ff39b634bf3cb1efa86ae3beeec6a0dc4e086eaf543ee185a1fb32058,7990,admitted
+__probestub_sched_compute_energy_tp,4231,units/4231.bc.gz,True,True,False,retained,e846e6f16454542ae4ac8fc8fc906fca7b8fe353c01ea4b98d1aed29509a3e8f,249563,admitted
+__probestub_sched_cpu_capacity_tp,4229,units/4229.bc.gz,True,True,True,retained,3c3fb793095743b2d5f77874503c89c9c15d0b74d1d562cc3a29e20ec9eb5fe6,248203,admitted
+__probestub_sched_dl_replenish_tp,4227,units/4227.bc.gz,True,True,True,retained,207d7ec09f63f51ec18cf5aef97dd5df897d4e48c939925fd18ee16b3079ff6b,248471,admitted
+__probestub_sched_dl_server_start_tp,4225,units/4225.bc.gz,True,True,True,retained,c3115751ac4ae479e0779c1bdb475113e9fd6abd1a3fa630b3bc0fa95fdd62ff,248479,admitted
+__probestub_sched_dl_server_stop_tp,4223,units/4223.bc.gz,True,True,True,retained,0b68b820bdb4fa2687056b4c82651c6b66521331ccaa5edb62ec3a0ce63d7dbc,248480,admitted
+__probestub_sched_dl_throttle_tp,4221,units/4221.bc.gz,True,True,True,retained,3a2acfba1d41309d8e4e1c3c60fa59aec26c63e8f0ded139ab2a8dd6b3120f2d,248465,admitted
+__probestub_sched_dl_update_tp,4219,units/4219.bc.gz,True,True,True,retained,42bb238ede56b50321f7646319ccc5ce81ff75806eec4d93000c847bacca8f15,248469,admitted
+__probestub_sched_entry_tp,4217,units/4217.bc.gz,True,True,True,retained,b069691e8f6dffd69f401809846fdb0cd48039d9be43ef74096f0894b6cce0b7,6107,admitted
+__probestub_sched_exit_tp,4215,units/4215.bc.gz,True,True,True,retained,53957b8f7a4c83031c50cac1865e754aaef49f89a0e31b1cab31da74f4f62318,6109,admitted
+__probestub_sched_kthread_stop,4213,units/4213.bc.gz,True,True,True,retained,4994c060450274f8468590d19399efedcce85b0c9af5d51d1c2334272adc1d75,248263,admitted
+__probestub_sched_kthread_stop_ret,4211,units/4211.bc.gz,True,True,True,retained,b8a4bf6d144dd38b1ab83d469a385a3ceac899f08c35284f7a0ce31c62282f74,6034,admitted
+__probestub_sched_kthread_work_execute_end,4209,units/4209.bc.gz,True,True,True,retained,6166ea7bdb23442ae5251cbd3ca8975da73a59cb4fcc37f89e60a87a41af609e,249140,admitted
+__probestub_sched_kthread_work_execute_start,4207,units/4207.bc.gz,True,True,True,retained,08fab89c3e415158a3862af777cf5ec834371c0dcd6d542cc0b705a959923f84,249043,admitted
+__probestub_sched_kthread_work_queue_work,4205,units/4205.bc.gz,True,True,True,retained,93d46e884250453658f858d5cf5fbf4a01c14595afd7c8772489fea90a471043,249025,admitted
+__probestub_sched_migrate_task,4203,units/4203.bc.gz,True,True,True,retained,bc2b4ddbc9b53e963e426eef7376ef8dc6e52d92fc025f08cdb9d5856c38fd95,245022,admitted
+__probestub_sched_overutilized_tp,4201,units/4201.bc.gz,True,True,True,retained,68bbaa2fa3bcd142996cdf16e8f4668313e06a7ed54622c264e448800eb1b5cc,248670,admitted
+__probestub_sched_pi_setprio,4199,units/4199.bc.gz,True,True,True,retained,bf6bd397f17faf727cb0ba27451c4a14fe8818614a4276929908affa840dfba1,245057,admitted
+__probestub_sched_prepare_exec,4197,units/4197.bc.gz,True,True,True,retained,c92cb9074c9ef28c2e8beefac5ca71d910282fc67acda859297ab5cc47be835a,247974,admitted
+__probestub_sched_process_exec,4195,units/4195.bc.gz,True,True,True,retained,ed7c0dbc7ba5d5c79925c54ff9d70d050432db097a8afcd5c65f7ab18b96e5fb,247964,admitted
+__probestub_sched_process_exit,4193,units/4193.bc.gz,True,True,True,retained,88c88808d5a25d05e5eb9ae202d8b4e79d2053a6f2260c8c97060d14b4473b1d,245138,admitted
+__probestub_sched_process_fork,4191,units/4191.bc.gz,True,True,True,retained,0c7b3697fdd5cf4b05d54a35bc72cb82ee586657c3d8230d4732dd8c24a9c184,245160,admitted
+__probestub_sched_process_free,4189,units/4189.bc.gz,True,True,True,retained,64bdb7d9de4862efa024699717b51ea517f938cc5e60feaab2c289eb1b8ef822,244758,admitted
+__probestub_sched_process_wait,4187,units/4187.bc.gz,True,True,True,retained,bf88931a9bde6a379a6def965bba2faa96616cb489a1444a9ef00a6c641b3cce,247806,admitted
+__probestub_sched_set_need_resched_tp,4185,units/4185.bc.gz,True,True,True,retained,aaac208902ed422b8807d951982b67952588948cae07f0b1f8d3527676dcd306,245226,admitted
+__probestub_sched_set_state_tp,4183,units/4183.bc.gz,True,True,True,retained,ab58be48af2881c9bb815b4ee9a877ae9d671d574a627e41e9b1dd48bdc5ba84,245082,admitted
+__probestub_sched_stat_runtime,4181,units/4181.bc.gz,True,True,True,retained,9fbf4beb9c42e89398f87856e60e31e051e9cd3ae5376f4af5df9007859ecbc2,245095,admitted
+__probestub_sched_switch,4179,units/4179.bc.gz,True,True,True,retained,56015c1298ce46d4dd6de7f0438d3477755297461969a3f3500e7f7b2500189b,245172,admitted
+__probestub_sched_update_nr_running_tp,4177,units/4177.bc.gz,True,True,True,retained,581553feb56fb1d874d280c5f72dbda2de30971f2e87042cc36b9cd01d0318fa,248306,admitted
+__probestub_sched_util_est_cfs_tp,4175,units/4175.bc.gz,True,True,True,retained,8605a85a1cf8452292bfc9cf2a0cff71f6ce56dc966e623a8633d304efca1824,9473,admitted
+__probestub_sched_util_est_se_tp,4173,units/4173.bc.gz,True,True,True,retained,11c150f026ddb7b9847903126e64cc20263a0f5cd0e4ea2a26aeeee95f2ab33e,7998,admitted
+__probestub_sched_wait_task,4171,units/4171.bc.gz,True,True,True,retained,b35666dba357e7b4ffca48f98d56137d7e3e7553c7f9e2aef2766f548e31260b,244759,admitted
+__probestub_sched_wake_idle_without_ipi,4169,units/4169.bc.gz,True,True,True,retained,8e8a15c7c7ec81cf35560b818ef92aade24cd6453c6669817bbc0588c38755c1,6048,admitted
+__probestub_sched_wakeup,4167,units/4167.bc.gz,True,True,True,retained,0e4b53120ed8b999e99e4b403c44f3ad269bbe31889c1048d5d6bc5ec894a983,244748,admitted
+__probestub_sched_wakeup_new,4165,units/4165.bc.gz,True,True,True,retained,af0c60fc9fdac8d13454dcd5279632c27894370907d056564142f9a5595d772b,244758,admitted
+__probestub_sched_waking,4163,units/4163.bc.gz,True,True,True,retained,8f95d8143e62dacc3db47dfa12ad7b150268c83a5977a7fe960507b0e5ad9986,244750,admitted
+__resched_curr,4306,units/4306.bc.gz,True,False,False,retained,09c3336920ca376633d03c0b7c2e804189d41fe8649423339a2ac60838a723ff,509762,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)"
+__sched_balance_update_blocked_averages,4493,units/4493.bc.gz,True,False,False,retained,4f06d29acc12d5bb63b56178e3a71e093bf12142611f14b37ecc1aae8c2e1c81,492091,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+__sched_clock_gtod_offset,4856,units/4856.bc.gz,True,True,False,retained,c4bc2e717b6398b5b4cc3212701c03788c3ebaf76f6cc4559f7439f53ef1dd09,8823,admitted
+__sched_clock_work,4854,units/4854.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__sched_fork,4383,units/4383.bc.gz,True,False,False,retained,b9c7803470089e678250abc1760f1754ac5dbb3dbaa326b475e78f5966b8cc9a,517682,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+__sched_setaffinity,4726,units/4726.bc.gz,True,False,False,retained,182850518880d7f01c15e045ad7567ff0e285cc6485b11bf0e79cb5d97309968,503925,dependency not compiled
+__sched_setscheduler,4530,units/4530.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__schedule,4320,units/4320.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__schedule_bug,4322,units/4322.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__set_cpus_allowed_ptr,4312,units/4312.bc.gz,True,False,False,retained,062f4ba68cc47607ab6bea704160d284434c3e95dbeacae8c42b6654a1b94aad,248950,dependency not compiled
+__set_cpus_allowed_ptr_locked,4314,units/4314.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__setparam_dl,4535,units/4535.bc.gz,True,True,False,retained,39c1b0d1a908f716e85983cdd7f632064191cfd57de41e48c19ddd27ecb1884f,221176,admitted
+__setparam_fair,4509,units/4509.bc.gz,True,True,False,retained,1eadce030d0081f41219adefb66dff7f7ea30d0c3197af28fc6eb5f88f3e0a5a,216602,admitted
+__setscheduler_class,4409,units/4409.bc.gz,True,False,False,retained,493d13adfa17481a6953a5cb6471415e9164a34718c290b8fc5ca1dbd36a0e0a,412038,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+__trace_set_current_state,4341,units/4341.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__trace_set_need_resched,4340,units/4340.bc.gz,True,True,False,retained,202cbe0467334e27598947fde1341024a641aeac33589325bd8c3ef5bea43c66,426091,admitted
+__traceiter_ipi_send_cpu,4246,units/4246.bc.gz,True,False,False,retained,4dbb3cfcd27f642918a2f2de0de08d05395b8b269640a3d4257578970e8fe341,151884,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_ipi_send_cpumask,4244,units/4244.bc.gz,True,False,False,retained,33bc1a6486f99f51e8d646490b33252f22b1c675fe0151adfe2c3c19ede39233,152313,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_pelt_cfs_tp,4242,units/4242.bc.gz,True,False,False,retained,379438c9f207fe096493185bbefa77167b5fd6fc5ec734b69d1a2cdbcce5eecb,154441,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_dl_tp,4240,units/4240.bc.gz,True,False,False,retained,e9d0aade81a4dffbd203819705251ec95dc9b0bf648c907afb0acb0a4ff1f04d,251665,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_hw_tp,4238,units/4238.bc.gz,True,False,False,retained,d979cc79587d6181803355679607e349635cecea119dd142cbcc3a8334d6552b,251676,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_irq_tp,4236,units/4236.bc.gz,True,False,False,retained,493507433dd859853ad3a55ef87f4fbcba8e4168a41d565f3acd3298bcb80a5c,251662,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_rt_tp,4234,units/4234.bc.gz,True,False,False,retained,b7aab41247281fb7ca7dfa81b0a9752a68dac06078d393525444a0331327adf3,251664,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_se_tp,4232,units/4232.bc.gz,True,False,False,retained,c8da0a5a42377ed83483d07a9018cd4117e0055db60c9eb1e3a7d3af354becf5,153388,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_compute_energy_tp,4230,units/4230.bc.gz,True,False,False,retained,c0fbc6e51f8edec8203cfc0aa038d951c0dcf65bbb0ad597505051c168e80485,256762,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_cpu_capacity_tp,4228,units/4228.bc.gz,True,False,False,retained,9f30dba31d65c4d75da3440fcb11b6f3abcff7644e80c7034cc6eea5a8022662,251690,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_replenish_tp,4226,units/4226.bc.gz,True,False,False,retained,a76a64b51bd839d4f7ea660d7e75f89ef541cfb68d4a334df6e87fee891ffb37,249443,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_server_start_tp,4224,units/4224.bc.gz,True,False,False,retained,16ee8b0149a605bd43afb5a844129d613d300e3bb8b48d261670ebb2c83954cd,249444,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_server_stop_tp,4222,units/4222.bc.gz,True,False,False,retained,4e00bc8c1aaa41c18777325ac6ae9031cbcbbb6f4e45b80afbe62d39fd2a0713,249449,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_throttle_tp,4220,units/4220.bc.gz,True,False,False,retained,7f22b3c504e415cffccdf444cb22b8bd8729e8d78411dd885d3c30dabc312b2c,249441,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_update_tp,4218,units/4218.bc.gz,True,False,False,retained,085fbcb7bc061e946e412b28a822491e4e81b242728fa030cc844d2ad3746f24,249430,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_entry_tp,4216,units/4216.bc.gz,True,False,False,retained,efe364ed7d3dacdc97ff692eee9bb53c62ad0b00dd8395a380b1f2fba21a5e56,151883,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_exit_tp,4214,units/4214.bc.gz,True,False,False,retained,8792a28a34081cc7ba3b0cb27c895683d6e7034dac55e14748d3571829941fab,151885,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_stop,4212,units/4212.bc.gz,True,False,False,retained,e4e5e72035cfb870d9dd72449d8451e3af2562b1c6c2bb413e09771e0fe1e08c,255655,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_stop_ret,4210,units/4210.bc.gz,True,False,False,retained,e8a62eb091db32b60065135c52f3478f8931ee577238b13785a028a48823be11,151892,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_work_execute_end,4208,units/4208.bc.gz,True,False,False,retained,d5a3fcb2d50ed1341f2736746b367d904c733044b579afaf23bf33e1b644e416,249416,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_sched_kthread_work_execute_start,4206,units/4206.bc.gz,True,False,False,retained,d0409e1e53ba8effa366c9af3c00a813865cfe838bf1b476566dea9fcdfdfdf9,249160,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_work_queue_work,4204,units/4204.bc.gz,True,False,False,retained,f22643eaaea1dfd58728e0cfbe7bd20ed1436a2592ec9e9beb643c88ac841be5,249896,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_migrate_task,4202,units/4202.bc.gz,True,False,False,retained,2210e79a17b23c560d2995c99bca08298e20fd8c27de989e5ac1af0062cd8ef7,255864,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_overutilized_tp,4200,units/4200.bc.gz,True,False,False,retained,7a872bff163fd81d7f70db0735357d3571d234e4c49b0eabb9b1abe4e6df5eff,250087,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_pi_setprio,4198,units/4198.bc.gz,True,False,False,retained,149d18e8a86de51ba9fffa096f7b9e30b5f3181a8788a734cb142192f1bb9d23,255780,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_prepare_exec,4196,units/4196.bc.gz,True,False,False,retained,2a886b97eed747e19c88b4f16c9610a6cc57f8675f4c0a65472eb412c05be103,256156,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_exec,4194,units/4194.bc.gz,True,False,False,retained,865dcdf81de679343de4797db28b35b099c0d5e26fda43309145ed5a76e460df,256203,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_exit,4192,units/4192.bc.gz,True,False,False,retained,686c7772f660fb346d6a6aca28e6321dc7602feaeda3eb05d286acdc48e2032a,255899,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_fork,4190,units/4190.bc.gz,True,False,False,retained,5b93bfb8c5e3d92fa616a8ccbcb82770d0bf4cd7fb6442639501dd3ebeb5a36e,255891,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_free,4188,units/4188.bc.gz,True,False,False,retained,614eb331cfcf1bfbd60d5a5fd16c2efc0e95ee59d209a24966cea03fc4ff6f7c,255859,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_wait,4186,units/4186.bc.gz,True,False,False,retained,7a888368950b0f6297e909ed75508ebf00a27d9e710a8970c84d88aacb12321d,249327,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_set_need_resched_tp,4184,units/4184.bc.gz,True,False,False,retained,bd1a9ac419009c093b1a1fe49fc375ab82d5dc277a0cb1fcd5f1d265e304f626,255775,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_set_state_tp,4182,units/4182.bc.gz,True,False,False,retained,120b8a816d07217cae5cef0bf0dec7b319d213fd5221892022ad93ae0e0236f7,255721,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_stat_runtime,4180,units/4180.bc.gz,True,False,False,retained,cd76f39ec9293f68164d63c3d7d52e30d8dbc0ae45a351a2ef35a3bf8f3e2c0f,255729,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_switch,4178,units/4178.bc.gz,True,False,False,retained,19983a5c8a350b1d512943e3c3158a980802ba38b41bf753242fa491ebfedab4,255952,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_update_nr_running_tp,4176,units/4176.bc.gz,True,False,False,retained,70aa14df5ffa3bf5677958a9f9c4c45923b7995676e287e09abfc8cec3369fc1,251755,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_util_est_cfs_tp,4174,units/4174.bc.gz,True,False,False,retained,685756aa54c1217abc98e1dce8d4b3c2d2a5cc46cc1d0fe0cdf7c691dac8baf1,154466,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_util_est_se_tp,4172,units/4172.bc.gz,True,False,False,retained,d3536d697f0d10e830957990f71f10aa7acc1ab76950777f02770694eb65dd07,153418,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wait_task,4170,units/4170.bc.gz,True,False,False,retained,fe6c30847b0cbf90d60f6ce6bd2c61283f386d144d58ed24116b746e41dcdada,255839,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wake_idle_without_ipi,4168,units/4168.bc.gz,True,False,False,retained,f0c3d08af1e85492cb27822375c2d5fc4e981550c738673f52c57799fd0ee79e,151931,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wakeup,4166,units/4166.bc.gz,True,False,False,retained,280d763ede20a8f99960909f05cc9644f854d3217fd77d08c7900c8e1e643ce7,255833,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wakeup_new,4164,units/4164.bc.gz,True,False,False,retained,53a863284edc23533763bed211a0ea5f020a3d9fad36de6318e73020729cd5d9,255848,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_waking,4162,units/4162.bc.gz,True,False,False,retained,b0587f650d7602edaefdda699494302db15ed6d2f1078e96d09e73d5d6344317,255837,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__update_idle_core,4510,units/4510.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__update_load_avg_blocked_se,4616,units/4616.bc.gz,True,False,False,retained,d98d16cf37e25f8c946fceb23fe70a34f848ec3733583f24f094f719799be84e,158796,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)"
+__update_load_avg_cfs_rq,4619,units/4619.bc.gz,True,False,False,retained,c16cc307f91145de1b2b16253a8294c868c8fb9f8863bac56cc2baf30d045974,161175,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)"
+__update_load_avg_se,4618,units/4618.bc.gz,True,False,False,retained,e0d71ddb03ff9f44ccaf87a60e83d1ef7ec1f1d528d32a6ded3d70edc68528fe,162118,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)"
+__var_waitqueue,4824,units/4824.bc.gz,True,False,False,retained,95f24a3be145f00417564682762bc3e819b41a379fc80d669582128108b52bba,9861,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+__wait_on_bit,4785,units/4785.bc.gz,True,False,False,retained,854336068e402250d4f9ed96375478af96b7d2cf50fc7746a895da9796a9c816,12876,dependency not compiled
+__wait_on_bit_lock,4788,units/4788.bc.gz,True,False,False,retained,c19f1bbf3b6e94fd1ceb2b8e9b62a482d946e129e1fb1d186ab276da6362ff17,13331,dependency not compiled
+__wake_up,4823,units/4823.bc.gz,True,False,False,retained,da47f6a5621909b7d1e6fd230a959f5c298436e8caa5b20c790dc7c423dd964f,7965,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_bit,4752,units/4752.bc.gz,True,False,False,retained,dfc6d7b305cb32f601d01d60a2e426d0495ed4de8b9cffa5715b0231c0969d93,10660,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_common,4754,units/4754.bc.gz,True,False,False,retained,d1b2477c52c351a98316d6e0b0331bcb848d65d5deb8f3f9a9ebf86e4db84962,10873,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_common_lock,4753,units/4753.bc.gz,True,False,False,retained,42287476d4e143cb4871d0e557e1f739d6ac1bce5a02c05f390f5b9eb22281b3,10345,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked,4822,units/4822.bc.gz,True,False,False,retained,18d31b723b6fb6e021fc72ce1f6d17b01d9d92abf75a515fa32e80a954ce6bb7,7926,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked_key,4821,units/4821.bc.gz,True,False,False,retained,b1ba5510abbe611954b7bd2cabc6933463af8bbf47b87704d083b7bdc1409c12,7955,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked_sync_key,4820,units/4820.bc.gz,True,False,False,retained,77118e389c1f68e6a865677547605a2c946240aaab14bf7767654613d28e45cc,7973,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_on_current_cpu,4880,units/4880.bc.gz,True,False,False,retained,0e7bf4f570a64a7203c285733da1e95fcc72e36ec330cbb620d7ac8636bf27d2,7962,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_pollfree,4881,units/4881.bc.gz,True,False,False,retained,220660c13e2e8a8c0ab43d4f8d5a6c886a232a7b680d8dd9cae9304d03f66c31,9134,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_sync,4819,units/4819.bc.gz,True,False,False,retained,36d39c21d441f2d42949283a616a713e8f99a054a74127eef9fef283bba75b55,8138,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_sync_key,4818,units/4818.bc.gz,True,False,False,retained,0286fd9ab1884b5a106f142abb0c6b515863c722d73c006a0affcf0f5c0477c0,8046,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__x64_sys_nice,4708,units/4708.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__x64_sys_sched_get_priority_max,4732,units/4732.bc.gz,True,True,False,retained,f9eb3c86c94d469b33aaaa031057634c42235e4037fcb302acf481c1eb199554,8730,admitted
+__x64_sys_sched_get_priority_min,4733,units/4733.bc.gz,True,True,False,retained,e74506f503e10469a6f692a79d8917148ae48a93c3db9eb2a53321d30430655d,8700,admitted
+__x64_sys_sched_getaffinity,4730,units/4730.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getattr,4724,units/4724.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getparam,4723,units/4723.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getscheduler,4722,units/4722.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__x64_sys_sched_rr_get_interval,4734,units/4734.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__x64_sys_sched_setaffinity,4728,units/4728.bc.gz,True,False,False,retained,8ce4f29da38f402fe90698cc27a87c113d9753b9739ad15764a9e0c881a48378,11063,dependency not compiled
+__x64_sys_sched_setattr,4720,units/4720.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+__x64_sys_sched_setparam,4719,units/4719.bc.gz,True,False,False,retained,b52a4eec8f3186eab7f1cf77f4f215fe6f90d2c2d356fd18b36b0013b2cec5fe,9249,dependency not compiled
+__x64_sys_sched_setscheduler,4716,units/4716.bc.gz,True,False,False,retained,d003658113b51280926ed686a2f8f9ac777177d3d6142ab5e9f2623613ee7f51,9546,dependency not compiled
+__x64_sys_sched_yield,4731,units/4731.bc.gz,True,False,False,retained,d1594e7a7ab7858e55bc6c619f1969e2e6dd0bc9ba76fa852fdb9ec49b0d9899,8041,dependency not compiled
+_raw_spin_rq_lock_irqsave,4395,units/4395.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+_sched_setscheduler,4539,units/4539.bc.gz,True,False,False,retained,bed163512b03645e0947e3dace1a3e546a07e16fde45db15cfb9e152ba08f0b2,218216,dependency not compiled
+_task_rq_lock,4313,units/4313.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+account_guest_time,4670,units/4670.bc.gz,True,True,False,retained,cf29aedef80560b1637117f39106927256a88b7e6aa847789aa29baca3a45b1f,221332,admitted
+account_idle_ticks,4677,units/4677.bc.gz,True,True,False,retained,4c17f5704f337bbaf16f5a32f1c718dcbdecd2eada6fa9bc9e74cb7fd80021dc,136362,admitted
+account_idle_time,4674,units/4674.bc.gz,True,True,False,retained,aa92bb264fb4c9792ebf0533ce5eedaae654e123f4f7aae0e31c769eff51c1fc,136062,admitted
+account_process_tick,4676,units/4676.bc.gz,True,True,False,retained,646a976adf220905737879aeead13050450dd41c89db91f26ff15084ac3dca79,406699,admitted
+account_steal_time,4673,units/4673.bc.gz,True,True,False,retained,c7cde818966f94f4e6b4be3cc229359d4167c6e829423bb824baf52af9d2f6fa,7360,admitted
+account_system_index_time,4671,units/4671.bc.gz,True,False,False,retained,782de1fd8993b70d6ae63d917fc93dc434a8304c652aa816223f9f2f98f6de04,220613,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+account_system_time,4672,units/4672.bc.gz,True,True,False,retained,b286f8d564ccb44b61b1b303f663ffb7e40e5957c435dcec1860e113e2d410b2,405640,admitted
+account_user_time,4669,units/4669.bc.gz,True,True,False,retained,6a37cb508e33fc09d729c07660b50ca02fc6676e5040616dd934fcd3723ba050,220978,admitted
+activate_task,4300,units/4300.bc.gz,True,False,False,retained,41bcdd92896282cd8e2e43f67a7e4d8786306b777673c7822723f470d2ce084c,439475,dependency not compiled
+active_load_balance_cpu_stop,4500,units/4500.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+add_wait_queue,4817,units/4817.bc.gz,True,False,False,retained,7fe135e7aad402022ba414e6777598aa33c47da78399e6fb413cec344d415f80,12488,other: pointer store: destination is not writable
+add_wait_queue_exclusive,4816,units/4816.bc.gz,True,False,False,retained,190e1ecb7189837a32a00d39435750240e1922960b66b029ea1d7ab727318f63,11121,other: pointer store: stored value is untrusted or expired
+add_wait_queue_priority,4815,units/4815.bc.gz,True,False,False,retained,36e127106c9845a7a4ec68299883e7d1bc9981eb891c89e82db98ba111dda296,12542,other: pointer store: destination is not writable
+add_wait_queue_priority_exclusive,4814,units/4814.bc.gz,True,False,False,retained,bc4d2c986179926834eb38595152bf411716c5c5b30a1ba42224dd3177ae88db,12502,other: pointer store: destination is not writable
+alloc_rt_sched_group,4568,units/4568.bc.gz,True,True,True,retained,9f9686fe0082fb882963b58e81b4aad7b1d071bd2f79de1f98d61305428629ef,6047,admitted
+alloc_sched_domains,4905,units/4905.bc.gz,True,False,False,retained,5c9a5f853008ab7852d51a8b595af80528b2046458b181709b1c75c185d48424,8489,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null)
+arch_cpu_idle_exit,4547,units/4547.bc.gz,True,True,True,retained,7616b1f5d65ed92514663a65b3af69f4f5b52fd296eaa009be19a5611c329cd6,5760,admitted
+arch_cpu_idle_prepare,4561,units/4561.bc.gz,True,True,True,retained,6271201561f306217952f770db03a5ff45d07b4d121c36c889138eeda6d2930d,5772,admitted
+asym_cpu_capacity_scan,4908,units/4908.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+attach_entity_load_avg,4481,units/4481.bc.gz,True,False,False,retained,6f2520f37511c020f7b02519c24f948912dfcc6b526dfd9d0105b4cd101c32c0,243434,memory_bounds: access beyond BTF type bounds
+autoremove_wake_function,4795,units/4795.bc.gz,True,False,False,retained,f72f4c434e8bacbe4edf566185390c8a8eb9da2184b1e59fa7b4d82a9a98b7a4,330736,dependency not compiled
+avg_vruntime,4439,units/4439.bc.gz,True,True,False,retained,53016615ae4250811ae7127b4c1a6f3f0b4ccdbb1a2fc06ef251791f6d90eb83,12594,admitted
+balance_callbacks,4394,units/4394.bc.gz,True,False,False,retained,b5cd0fea96205dfc465d7fe267d2e1691e2d8d07e21797e2d929965fc3e202e3,251955,dependency not compiled
+balance_dl,4628,units/4628.bc.gz,True,False,False,retained,d699bcd71c405c672dfecbf6a7136f38d90eb184f0716d534dc1b76dc39767b2,406763,dependency not compiled
+balance_idle,4737,units/4737.bc.gz,True,True,True,retained,46f1ef51e3cfef202334abc6a223136bcea99e7354bd17b9d09640853af5eaab,217685,admitted
+balance_push,4391,units/4391.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+balance_push_set,4425,units/4425.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+balance_rt,4581,units/4581.bc.gz,True,False,False,retained,1512af49b801914c42ffaf4577d0720c67fd94e7db489670045eaf7985b8b20f,404338,dependency not compiled
+balance_stop,4923,units/4923.bc.gz,True,True,False,retained,01ba81dd53a54ea71578bf37e276994ca107d92517405685db7d33c1d4cf10ca,216569,admitted
+bit_wait,4813,units/4813.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+bit_wait_io,4812,units/4812.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+bit_wait_timeout,4811,units/4811.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+bit_waitqueue,4810,units/4810.bc.gz,True,False,False,retained,a09bbf882234cebb986c744586d619eee0e8b553295d46813a0b1fa6e7fbee0a,9932,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+build_sched_domains,4909,units/4909.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+calc_global_load,4874,units/4874.bc.gz,True,True,True,retained,ad75d16f618748178131db232afddd841109c658c4976d6f563e4f7df2c2754c,8626,admitted
+calc_global_load_tick,4875,units/4875.bc.gz,True,True,False,retained,555f1516dd00797e942f510ca75120ed45b94fd1f3dc2104e935698ac9df7801,218084,admitted
+calc_load_fold_active,4872,units/4872.bc.gz,True,True,False,retained,3b56b59b5737f697595df48567a9bfa38d244ce4b426c92f541db63bbafc23ea,216741,admitted
+calc_load_n,4873,units/4873.bc.gz,True,True,True,retained,6634f804966e4f61d9300342c5f0dd77c57d9b6bfb7b67ec4c302826a15eee01,7268,admitted
+call_cpuidle,4545,units/4545.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+call_function_single_prep_ipi,4374,units/4374.bc.gz,True,False,False,retained,39a6c0faf159951009fcd6688e7770cb0afc9e118a1bdf0a4838e2d9129f9045,157293,other: pointer store: destination is not writable
+call_trace_sched_update_nr_running,4434,units/4434.bc.gz,True,True,False,retained,135138168e8c697635d78c6013a53c4db1a85965b7e64f9abcc4552232c35890,424746,admitted
+can_migrate_task,4497,units/4497.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+can_nice,4707,units/4707.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+check_same_owner,4532,units/4532.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+choose_idle_cpu,4490,units/4490.bc.gz,True,True,False,retained,6e0c627b79836c986d42f227236bc0c8cff434551eb6a5076849f4643f16c733,322057,admitted
+clear_sched_clock_stable,4853,units/4853.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+complete,4808,units/4808.bc.gz,True,False,False,retained,69d77255cc4183575575995e48ac0fb4becb5d6d6fc5f5b3ff12721eef864562,7743,dependency not compiled
+complete_all,4807,units/4807.bc.gz,True,False,False,retained,93dd11cb6f53a67df5f4d9c96cefe04fc9047f120e01be51998a6bf299ec057f,10773,dependency not compiled
+complete_on_current_cpu,4876,units/4876.bc.gz,True,False,False,retained,f31f291d19e99d67abe66a24ced60b446393e054e1d3edc3e32784f4fb76db5f,7787,dependency not compiled
+complete_with_flags,4809,units/4809.bc.gz,True,False,False,retained,cc44ea1ad13196447bc12c59d22cec015e620a37b3e81eb6231837e3901a7040,10208,dependency not compiled
+completion_done,4806,units/4806.bc.gz,True,True,False,retained,064d617e3b4b2230c462dd143a5ecb79203204a2830297cb60849dd6dde2c2bc,9715,admitted
+cond_tick_broadcast_enter,4550,units/4550.bc.gz,True,True,True,retained,95c1d801af7d6ba5ae6182adb59e42f7355fdb99de3a06d88aba96612358c9b8,128584,admitted
+cond_tick_broadcast_exit,4551,units/4551.bc.gz,True,True,True,retained,6f26106fdcbfd2eeec11efbc117d03a38bdb78d27d37fce4bcbe8d88235197a0,128576,admitted
+cpu_attach_domain,4910,units/4910.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpu_cluster_flags,4899,units/4899.bc.gz,True,True,True,retained,c6b8a953e63971f108056bf6cdc619873307d0e91c86eb3e44d768d9d8dcd85c,5806,admitted
+cpu_core_flags,4901,units/4901.bc.gz,True,True,True,retained,0f84c12946d01989b87bfadda8440021483b38c1412f33e5ae02995b699b332e,5794,admitted
+cpu_curr_snapshot,4380,units/4380.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpu_idle_poll,4546,units/4546.bc.gz,True,True,False,retained,dd2a9ad1fecf1e552589868787e247623dcc42a2915bb1b9720c5cf2df162cf7,89495,admitted
+cpu_idle_poll_ctrl,4560,units/4560.bc.gz,True,True,True,retained,46bbe629b0dee009bc2c2c5a2d1bde387e982c892c773831e372774f80c95286,6483,admitted
+cpu_in_idle,4562,units/4562.bc.gz,True,True,True,retained,fc396bdf8e9453cbc15187010dadd26e2eaf269d9c6e077dfef72f656463bd30,6311,admitted
+cpu_smt_flags,4897,units/4897.bc.gz,True,True,True,retained,5620aab72c78ff46a8bc4bb1d56947a2f75c3a289df8f8d1af6ce241efd2e017,5793,admitted
+cpu_startup_entry,4563,units/4563.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpu_util,4492,units/4492.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpu_util_cfs,4511,units/4511.bc.gz,True,False,False,retained,800876adbebb6728dca082997b46d8c8cca72062bd16240a09f4cec42faae0ec,131885,dependency not compiled
+cpu_util_cfs_boost,4512,units/4512.bc.gz,True,False,False,retained,c83c2190c2c976162c87d9cb368ceb2586056da95d84d342bad82a08e2a87bd9,131897,dependency not compiled
+cpudl_cleanup,4615,units/4615.bc.gz,True,False,False,retained,01cab26c90758dd3102ea91487760f6858789a3967f1c232b91e7553c3a41299,8664,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+cpudl_clear,4610,units/4610.bc.gz,True,False,False,retained,25c5faae57fb5d2d4bedda6c71ae023e2d81dab9824dfed948032c813804daeb,13576,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+cpudl_find,4609,units/4609.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpudl_heapify,4611,units/4611.bc.gz,True,False,False,retained,97b7d15ee1ca9fda81da89a127ef6315944fc4d662b673657582a8ad171c7fae,11434,"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)"
+cpudl_heapify_up,4612,units/4612.bc.gz,True,False,False,retained,f61da7d3789a1d07c5b7b3c89fcb153ad765f436959e8b70610d7c3b1f28db30,9834,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpudl_init,4614,units/4614.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpudl_set,4613,units/4613.bc.gz,True,False,False,retained,bf2e96a00e593ea0cfb979c73743e0732028c7cf80bfd36aa15047d2ab01df7f,13318,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+cpufreq_add_update_util_hook,4805,units/4805.bc.gz,True,False,False,retained,72f118c95e7fed4af8d8dec220b8e2d4e402603f284d2255a0aec106dd828010,8972,btf_metadata: pointer store: stored value is not a BTF pointer
+cpufreq_default_governor,4861,units/4861.bc.gz,True,False,False,retained,fa1bb961cfeccf3d9dbfdb3695b0038ab6b2b38bec954708decf482764fedc5f,216388,global_linkage: load succeeded without independent global-root prototype verification
+cpufreq_remove_update_util_hook,4804,units/4804.bc.gz,True,True,False,retained,33adb262e6df40f29d948fb36190ee43e48f62a65b6c81b19b6e7c24d9b5639b,7465,admitted
+cpufreq_this_cpu_can_update,4859,units/4859.bc.gz,True,True,False,retained,82232771bb2c847c0ddb09115c985de37e74337595f1d62b8fd353fa1756911f,223114,admitted
+cpupri_cleanup,4886,units/4886.bc.gz,True,False,False,retained,9cd8a719ae512ab289371141ab30999558a068e8981dadf32e373cd2a4ea0c9f,7954,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+cpupri_find,4882,units/4882.bc.gz,True,True,False,retained,17d33747bfbdc7058be0a76c49db87bc48868b761f3777be3d5b0cb9711eb7fe,219823,admitted
+cpupri_find_fitness,4883,units/4883.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpupri_init,4885,units/4885.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpupri_set,4884,units/4884.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+cpus_equal_capacity,4376,units/4376.bc.gz,True,True,False,retained,ca9561d1be04c6caebfc17ddaf86deef79c4142afe4f2b22be6729a5af17ec4e,9454,admitted
+cpus_share_cache,4377,units/4377.bc.gz,True,True,False,retained,9753f1658c92efec2e3fd6b9c8657bd18d37d6c0cafc11fbf7d9d5973067c9e0,7603,admitted
+cpus_share_resources,4378,units/4378.bc.gz,True,True,False,retained,a957574aad522fa8d7182bf5f983158561a4cd102a882b558a22d14c9a7ab031,7609,admitted
+cpuset_cpumask_can_shrink,4420,units/4420.bc.gz,True,False,False,retained,7b9084b9a86ca85f6e4f6bdb99a448c487be242dcbe30e6b92032876feb8b9e5,7959,dependency not compiled
+cputime_adjust,4527,units/4527.bc.gz,True,True,False,retained,4bf70856979317761e259d7d38e60c69cc01c7e703af49eec2cf1ae707d45279,12001,admitted
+dattrs_equal,4916,units/4916.bc.gz,True,False,False,retained,adf3c6db645479e5d768a34afb5af042b152f759dfbc649105f0250e2b98ccc6,9308,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+deactivate_task,4362,units/4362.bc.gz,True,False,False,retained,650d3208037832760699a3de56012ba375643db65cf2eb6e468d771d143fd172,439213,dependency not compiled
+default_idle_call,4544,units/4544.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+default_wake_function,4339,units/4339.bc.gz,True,False,False,retained,325550ef2ed222e14bbe96bc61945e46d37ad6fbbd9833aa42229a7718259120,329095,dependency not compiled
+dequeue_dl_entity,4651,units/4651.bc.gz,True,False,False,retained,3c88cfcccda773723dfa9023576950b77b2dc5719aab400469c09c5fd6f4fec5,612963,dependency not compiled
+dequeue_entities,4487,units/4487.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dequeue_pushable_dl_task,4652,units/4652.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dequeue_pushable_task,4603,units/4603.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dequeue_rt_stack,4605,units/4605.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dequeue_task,4361,units/4361.bc.gz,True,False,False,retained,bfebb4a59b0c0eb6022dee8902a3563d92f8a5bbbe8347efd5fa25924327ecb6,438665,dependency not compiled
+dequeue_task_dl,4625,units/4625.bc.gz,True,False,False,retained,4c9e31321e5314e68851f914c0d246b60b697b10615e1c2b3bb0bd5dc3828078,402672,dependency not compiled
+dequeue_task_fair,4449,units/4449.bc.gz,True,False,False,retained,1f9e73dd89d9971f2fa8f2bf7f35fb6ce6f7d01365dbc1868d612af28370ed2f,502419,dependency not compiled
+dequeue_task_idle,4735,units/4735.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dequeue_task_rt,4578,units/4578.bc.gz,True,False,False,retained,dd24dc6917409338e827481287670d29c8468366269157c6e1da5f7f43f53c18,675750,dependency not compiled
+dequeue_task_stop,4920,units/4920.bc.gz,True,True,False,retained,6a038199e4b6e64163b2f6ec4027739d895b4c3e3725d681705f561da3ad2c17,600125,admitted
+destroy_sched_domain,4912,units/4912.bc.gz,True,False,False,retained,3757418bc4c6c1316d2290ff90cf64a0a14c225e59b33aedc321cbd0c44f8ac4,12297,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+destroy_sched_domains_rcu,4913,units/4913.bc.gz,True,False,False,retained,8a3a641f684d5e569122239a60ec63aea717ff1b5185c4704d47abb79a3f2e36,10980,other: # is ptr_callback_head invalid negative access: off=-#
+detach_entity_load_avg,4485,units/4485.bc.gz,True,False,False,retained,ef901bdde0ed611e1980efa3f35a572e7b1b4ecd69fbc7a8f16a70b081806d56,245583,memory_bounds: access beyond BTF type bounds
+detach_task,4498,units/4498.bc.gz,True,False,False,retained,edb167ee175c577e1fbccff387d9a02b1a65fc66c208e40ddc8c78adac4eb645,613978,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+dirty_sched_domain_sysctl,4863,units/4863.bc.gz,True,False,False,retained,46d75d0d40017c7ca429efee3a7fe61cb4f3eb5abc63ef295ea6b6303faf87d4,7690,"other: # is ptr___btf_global_storage_1651 invalid variable offset: off=#, var_off=(#; #)"
+dl_add_task_root_domain,4692,units/4692.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_bw_alloc,4704,units/4704.bc.gz,True,False,False,retained,634261c99f6fc85c3747059c13f42b8b91bfffa617c1861867905a38e4cb94ac,6540,dependency not compiled
+dl_bw_deactivate,4702,units/4702.bc.gz,True,False,False,retained,86c26075c324be4741886538ef3629bc3a96d531c1917a3fabceec17877288da,6505,dependency not compiled
+dl_bw_free,4705,units/4705.bc.gz,True,False,False,retained,f257970a4ef7c9fb1486718c9bfe8f885e38539e7935da0f63dac846967c886e,6540,dependency not compiled
+dl_bw_manage,4703,units/4703.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_bw_visited,4679,units/4679.bc.gz,True,False,False,retained,069f87777458b8da0a273f8aba554a5a915d12a3ec3e06ddf8eede6b2abb8d21,240450,other: pointer store: destination is not writable
+dl_clear_root_domain,4693,units/4693.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_clear_root_domain_cpu,4694,units/4694.bc.gz,True,False,False,retained,2c8bdc29b847866a50d16990435c819ba7fc39ca3826542b8f652042caac808a,421780,dependency not compiled
+dl_cpuset_cpumask_can_shrink,4701,units/4701.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_param_changed,4700,units/4700.bc.gz,True,True,False,retained,34ce3ffac616b0ec75b408c6cc7b7effbbf57f6654b5b31ce1eb1d6d91b56b1a,220211,admitted
+dl_rq_change_utilization,4536,units/4536.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_scaled_delta_exec,4647,units/4647.bc.gz,True,True,False,retained,f1f8bb9f87b322c98b28730a5182eaa17db8d5ab2990b38d69998f2bd04555d5,223484,admitted
+dl_server_apply_params,4688,units/4688.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_server_init,4686,units/4686.bc.gz,True,False,False,retained,6fb0e361ba479e4e6af938eb95943f0b969af1be5fa912c424cc30e14552055c,218705,btf_metadata: pointer store: stored value is not a BTF pointer
+dl_server_start,4684,units/4684.bc.gz,True,False,False,retained,4e32818dfc699eab73e78ab2270042c80a56ccdfd609efce702d75927460e65c,606300,dependency not compiled
+dl_server_stop,4663,units/4663.bc.gz,True,False,False,retained,a9adb620299ae31b8b09c5730552d6ae288d6a21cee59b4c8c9de8ada67c4cac,505889,dependency not compiled
+dl_server_update,4683,units/4683.bc.gz,True,False,False,retained,bd264a976c9adffb12f8c0d093210deea9000462f94374325ef1aa53db3f0e5a,401356,dependency not compiled
+dl_server_update_idle,4682,units/4682.bc.gz,True,False,False,retained,1a032ff90ca7d398d7da68970f016483a69c65b9bfb9bdd3ac792afa403ebbe1,401381,dependency not compiled
+dl_task_check_affinity,4725,units/4725.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_task_needs_bw_move,4690,units/4690.bc.gz,True,True,False,retained,d36c8de31070496b7f4e1de3874a1fae1c78708caf43a951961f6470ed6d7302,326744,admitted
+dl_task_offline_migration,4699,units/4699.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dl_task_timer,4697,units/4697.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+do_idle,4543,units/4543.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+do_sched_setscheduler,4717,units/4717.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+do_sched_yield,4525,units/4525.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+do_set_cpus_allowed,4323,units/4323.bc.gz,True,False,False,retained,62d47663dd815521ec79d1ad1c58e1d6daed2fca2e568afbfa49a378ededf56c,438638,dependency not compiled
+do_task_dead,4405,units/4405.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+do_wait_intr,4803,units/4803.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+do_wait_intr_irq,4802,units/4802.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+double_rq_lock,4350,units/4350.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+dump_cpu_task,4433,units/4433.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+dup_user_cpus_ptr,4367,units/4367.bc.gz,True,False,False,retained,5633497459c58bfc29a79056b62fc993076c666a238d4370f9a4e073bf502f85,306713,ownership: # must be referenced or trusted
+effective_cpu_util,4513,units/4513.bc.gz,True,True,False,retained,94813d08064a6cb3eca929404399e641f5574db5e88637f8b9ae67d71919c49d,243141,admitted
+enqueue_dl_entity,4665,units/4665.bc.gz,True,False,False,retained,ab05a90f741dbe8c3c9bf1fe88761b4586184da4dfeef2e03cf7f07279a573e5,623041,dependency not compiled
+enqueue_pushable_dl_task,4662,units/4662.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+enqueue_pushable_task,4604,units/4604.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+enqueue_task,4360,units/4360.bc.gz,True,False,False,retained,6cb088674f480f10108d60c26152285031c4627380c7ebfae9a1cc70a1082abe,438920,dependency not compiled
+enqueue_task_dl,4624,units/4624.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+enqueue_task_fair,4448,units/4448.bc.gz,True,False,False,retained,9e73f48f063ca2d1e8e8be8aa5872be2d3fc79f7ae0760f732622f2e429fd00e,701786,dependency not compiled
+enqueue_task_rt,4577,units/4577.bc.gz,True,False,False,retained,adc5ef04ebfa9c84d7811cc378529f63cfc282fd26c626831965cac0bbdd187e,515841,dependency not compiled
+enqueue_task_stop,4919,units/4919.bc.gz,True,False,False,retained,4bcefe46a3b8404eba5e6bdd7d28945bd663ed5a0f741e862200331673dd1a3e,601375,other: pointer store: destination is not writable
+enqueue_top_rt_rq,4606,units/4606.bc.gz,True,False,False,retained,aa600d4bc690bcbf3725944a6489597966c0a829afef0cbea94664a810d61abc,606998,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+entity_eligible,4440,units/4440.bc.gz,True,True,False,retained,55236939885efe009c2ebe86d36f30a319bb677dcc2707f9abf7aa89ac83570c,11197,admitted
+entity_lag,4476,units/4476.bc.gz,True,True,False,retained,a51222c7ecad70fc1d1db450a07ffc7da7b8ea6a0a1c10569604c2e3b6b0b1d6,13211,admitted
+fair_server_init,4515,units/4515.bc.gz,True,False,False,retained,3e234832530eb09c78105bd88a8f2be6d306b043e8870c56c3a8ddb71f09c846,571981,dependency not compiled
+fair_server_pick_task,4516,units/4516.bc.gz,True,False,False,retained,6994ae87e61d07899db0a4b40c3aa0489adb85a4ad839101f0862da9192d16da,213710,dependency not compiled
+find_get_task,4718,units/4718.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+find_later_rq,4661,units/4661.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+find_lock_later_rq,4638,units/4638.bc.gz,True,False,False,retained,05bb105c4eaf06a70635404683b16137cc4f47c9545ab2c76e66e90e3ac58a12,611150,dependency not compiled
+find_lock_lowest_rq,4575,units/4575.bc.gz,True,False,False,retained,0dddd4fc45f76a34e4dedd3f5412ade482ed6dbe03f0cb09aa1223d4e94e2258,609633,dependency not compiled
+find_lowest_rq,4573,units/4573.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+finish_swait,4801,units/4801.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+finish_task_switch,4326,units/4326.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+finish_wait,4786,units/4786.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+force_compatible_cpus_allowed_ptr,4369,units/4369.bc.gz,True,False,False,retained,026a2f88875da619e3d481259d39850c3b40abcbfdbfdfb4e18fe835f2daca4e,441500,dependency not compiled
+free_asym_cap_entry,4914,units/4914.bc.gz,True,False,False,retained,2188b9974ca8917eecd5966d898285092075a68765ac7042bb3eb360a6f13753,7785,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+free_rootdomain,4890,units/4890.bc.gz,True,False,False,retained,4a1bba9abd48c565bfa9dda199fbc5bc0487059ba8a3c5c7aab06a175b046631,217310,memory_bounds: access beyond BTF type bounds
+free_rt_sched_group,4567,units/4567.bc.gz,True,True,True,retained,05b2dd514d7f9cf1ebfdd358e7e49d0494d5cd95b268b508340e4ca002ce4a3f,5951,admitted
+free_sched_domains,4906,units/4906.bc.gz,True,False,False,retained,d2698bf37d426299bed11bd9c88547279dd92e7ff5d885edad0a293fc4d6fd46,7291,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+get_avenrun,4871,units/4871.bc.gz,True,True,True,retained,71580c5e8e176aee762e648a586d36568b654cd91112bd34b0e0d1a33de9d317,6788,admitted
+get_next_freq,4841,units/4841.bc.gz,True,False,False,retained,ed4803d49e30c487b0f1786bcd07028cf2bb46f6129819533d8d1227ee165544,381668,ownership: # must be referenced or trusted
+get_params,4721,units/4721.bc.gz,True,False,False,retained,f67314b84a809805b4cd4ccde5141a6e81665e12697c6f424ae48f2ed62d0c6d,218378,dependency not compiled
+get_prio_dl,4643,units/4643.bc.gz,True,False,False,retained,80b56d6466ea64529a0e73bc71d158b2e5c4dc4e8dc5e04e43c7da3f28bce413,402719,dependency not compiled
+get_push_task,4574,units/4574.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+get_rr_interval_fair,4470,units/4470.bc.gz,True,True,False,retained,76cb8f672a84c8e41c88d13f4fed97a8879015b5a5f995b5fae5a818f6224a2d,218826,admitted
+get_rr_interval_rt,4593,units/4593.bc.gz,True,True,False,retained,26828044e54eb91df18fb0d243f359ddba1c0f2dd5668793e16218f46dc81f64,219325,admitted
+get_wchan,4359,units/4359.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+group_balance_cpu,4895,units/4895.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+housekeeping_affine,4800,units/4800.bc.gz,True,False,False,retained,6f3af6ff418d6e0f7684e5eba47b62535f60f2e26a911d9672b5e3328d562c25,601879,dependency not compiled
+housekeeping_any_cpu,4799,units/4799.bc.gz,True,False,False,retained,4926d3ba2c6730d9a57b9db41828ad34aaf81de7ee2a1e2b68792e0855599a45,11109,"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)"
+housekeeping_cpumask,4798,units/4798.bc.gz,True,False,False,retained,d0757d53a2d469f3cf8676ffcfe9ab688b11247fb55b475c87f81a60fd8d7ff1,8352,"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)"
+housekeeping_enabled,4797,units/4797.bc.gz,True,True,True,retained,fe889505a280e7b771984e08ad1c2dde882b44c2cbe39461718c897052ac9e42,6812,admitted
+housekeeping_init,4918,units/4918.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+housekeeping_isolcpus_setup,4749,units/4749.bc.gz,True,False,False,retained,31a42c4a53ec7840517dd528e7c17855768acb80086f7bba0d1d8802950ae6bc,14901,dependency not compiled
+housekeeping_nohz_full_setup,4747,units/4747.bc.gz,True,False,False,retained,89872dad3f1b71cbb39c842e98f71dbdc5fbc92ec1e88624b5c4b0d37aa3a435,6339,dependency not compiled
+housekeeping_setup,4748,units/4748.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+housekeeping_test_cpu,4796,units/4796.bc.gz,True,False,False,retained,19c66b6164e396f63f1e611984205d3c12fd6f490d31a140cbc2e5335d621db5,9621,"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)"
+housekeeping_update,4917,units/4917.bc.gz,True,False,False,retained,af9834b411b94fd77e9a9b622a6b4ba97ee919f3f48f7d4506c86db85410cda8,185495,ownership: # must be referenced or trusted
+idle_cpu,4710,units/4710.bc.gz,True,True,False,retained,93da0f946d0eab175ec110008e657e9a30fc017b7be282b7994284b9989881d1,240744,admitted
+idle_inject_timer_fn,4542,units/4542.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+idle_task,4711,units/4711.bc.gz,True,False,False,retained,562ca8defb1dcac57cab600fb8c0d0ee0c658bc936ed5ec981c6da771cb021cc,323091,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+in_sched_functions,4431,units/4431.bc.gz,True,True,True,retained,2f45c49d6e1a5d49733a0cb23c313d33669cf42a47827e2379e34726aef26249,6519,admitted
+inactive_task_timer,4698,units/4698.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+init_cfs_rq,4519,units/4519.bc.gz,True,True,False,retained,527be6deac8a954d8df36f19d0e0fc91d115fd045d79ceb0329dbc38f77a1de4,10451,admitted
+init_defrootdomain,4893,units/4893.bc.gz,True,False,False,retained,0606a15026352d8e962033b7d811b416742c45e3ac59345933a0c5221baae0ac,397518,dependency not compiled
+init_dl_bw,4680,units/4680.bc.gz,True,True,True,retained,a624a19e5b27c1354e578ff17cb95b2fab1841fa2f7bf8678aa0c077c05e27a3,8844,admitted
+init_dl_entity,4696,units/4696.bc.gz,True,False,False,retained,56c424d45dab1eac2b0b7d336731e99bc1dfbc8ba8dd6682577d3cdb7ff4c71a,221724,other: arg1 expected pointer to func
+init_dl_rq,4681,units/4681.bc.gz,True,True,False,retained,c1c676ab39f63b95b08036ec51ad1a33de4af742e806b6b7e62a001fba61e8aa,8278,admitted
+init_dl_rq_bw_ratio,4558,units/4558.bc.gz,True,True,False,retained,b51a96777667f61c888e107b868525bc13bfe82f4bce228374ed8f1c5910b146,9869,admitted
+init_entity_runnable_average,4446,units/4446.bc.gz,True,False,False,retained,490db4391f6a4929cb4ebe96f38c7637d101d1d3205d418b3d39f17a7efe3975,9101,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #
+init_idle,4419,units/4419.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+init_rootdomain,4894,units/4894.bc.gz,True,False,False,retained,cdcd58e4fad978f856bb1620d77c58bdae61943b0ead407945d2ebbe58587b78,492119,dependency not compiled
+init_rt_rq,4565,units/4565.bc.gz,True,True,False,retained,c8a0be7e59de86051b6cfc275ca71fa91fefb0192821e90b96d06291d7396e6d,9860,admitted
+init_sched_dl_class,4691,units/4691.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+init_sched_fair_class,4521,units/4521.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+init_sched_rt_class,4607,units/4607.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+init_wait_entry,4794,units/4794.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+init_wait_var_entry,4792,units/4792.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+io_schedule,4338,units/4338.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+io_schedule_finish,4417,units/4417.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+io_schedule_prepare,4416,units/4416.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+io_schedule_timeout,4337,units/4337.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+kick_process,4336,units/4336.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+local_clock,4790,units/4790.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+local_clock_noinstr,4791,units/4791.bc.gz,True,True,False,retained,e646d1fe0a62f00543a25cf874e54f33bfec3e0f4e630934714f520c7144d800,11188,admitted
+migrate_disable,4335,units/4335.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+migrate_enable,4333,units/4333.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+migrate_task_rq_dl,4633,units/4633.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+migrate_task_rq_fair,4458,units/4458.bc.gz,True,False,False,retained,f1aa22c4203a11d3e1a4a2fd62b607488cd31e3b0e15a45f9fc9838f57874ce3,217914,btf_prototype: arg## fixed memory cannot erase typed write authority
+migration_cpu_stop,4316,units/4316.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+min_vruntime_cb_rotate,4479,units/4479.bc.gz,True,True,False,retained,9cbf10e8ff5960aa9a16a511becd1ae332c465b2ac6e055faaa13e65f6966bf5,10917,admitted
+move_queued_task,4317,units/4317.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+move_queued_task_locked,4597,units/4597.bc.gz,True,False,False,retained,a19dc78068f664af6e32b89b6296b65f5157193e69d880f8efb35661223a955f,613986,dependency not compiled
+need_active_balance,4499,units/4499.bc.gz,True,False,False,retained,345aea323e81241834d4d8b1ca9373d0131a98df8f70546563609ea4d6ef2cd3,330271,dependency not compiled
+nr_context_switches,4399,units/4399.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+nr_context_switches_cpu,4398,units/4398.bc.gz,True,True,False,retained,9c739b31bc40af67dfd6b62cf5340c186f56450f4996a47b4cd9ba848ba7eac5,156309,admitted
+nr_iowait,4401,units/4401.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+nr_iowait_cpu,4400,units/4400.bc.gz,True,True,False,retained,3e8bc11f3a30770fc4bf0fba62ac9cd8a07b3f7cd71b989c247ca2beed023c0b,156695,admitted
+nr_running,4397,units/4397.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+out_of_line_wait_on_bit,4789,units/4789.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+out_of_line_wait_on_bit_lock,4787,units/4787.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+out_of_line_wait_on_bit_timeout,4784,units/4784.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+partition_sched_domains,4915,units/4915.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_ipi_send_cpu,4161,units/4161.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_ipi_send_cpumask,4159,units/4159.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_kthread_stop,4157,units/4157.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_kthread_stop_ret,4155,units/4155.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_kthread_work_execute_end,4153,units/4153.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_kthread_work_execute_start,4151,units/4151.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_kthread_work_queue_work,4149,units/4149.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_migrate_task,4147,units/4147.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_pi_setprio,4145,units/4145.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_prepare_exec,4143,units/4143.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_process_exec,4141,units/4141.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_process_exit,4139,units/4139.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_process_fork,4137,units/4137.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_process_template,4135,units/4135.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_process_wait,4133,units/4133.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_stat_runtime,4131,units/4131.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_switch,4129,units/4129.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_wake_idle_without_ipi,4127,units/4127.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_trace_sched_wakeup_template,4125,units/4125.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+pick_earliest_pushable_dl_task,4657,units/4657.bc.gz,True,True,False,retained,5e18d7a4bd80dfd88e54f781edbb0600eb9a0d10a805449d0119b2ac976bf3c8,223359,admitted
+pick_next_entity,4502,units/4502.bc.gz,True,False,False,retained,c034b88b85d79d990632afe06c5b9ca63b89ee218291f6057812f1e4dd06839c,407344,dependency not compiled
+pick_next_pushable_dl_task,4660,units/4660.bc.gz,True,True,False,retained,84a7595805541a36cfb1a56df4531e0220baf2921e9702928eece94b9a5f1836,222735,admitted
+pick_next_pushable_task,4572,units/4572.bc.gz,True,True,False,retained,7591269c8dbcf75edd7ea5f3884ecbe53a1c45b5d4a5254e968f541d9aed0201,222754,admitted
+pick_next_task_fair,4454,units/4454.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+pick_task_dl,4629,units/4629.bc.gz,True,False,False,retained,dc195e5cb16b3d67b11a47a953c113ea1c6a86baf90c7d46ad2c0eccad85fb66,419615,dependency not compiled
+pick_task_fair,4453,units/4453.bc.gz,True,False,False,retained,af619542b4b2e88be25418e494f045d038fee559d481ad010b01e100c558f163,404513,dependency not compiled
+pick_task_idle,4564,units/4564.bc.gz,True,True,False,retained,85ffb14198587f45dd7c97762e1e53c3cbe65b4994ebcf4296bfb66b9e9a2b18,220166,admitted
+pick_task_rt,4582,units/4582.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+pick_task_stop,4924,units/4924.bc.gz,True,True,False,retained,beab9c6860633cc2a80957511033bcfa2ecea7bfc73a4d2234f60f17ac8705a2,218325,admitted
+place_entity,4507,units/4507.bc.gz,True,True,False,retained,b16442af06545a26712381ce118ef8a319f02cc7eb83d84ca63cb02c14d28a97,15043,admitted
+play_idle_precise,4541,units/4541.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+post_init_entity_util_avg,4447,units/4447.bc.gz,True,True,False,retained,4244b50cc390825a524fdf2aaae7650ffd3b11e5e90a232d46355cfddda2d9d1,327476,admitted
+preempt_model_str,4415,units/4415.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+preempt_schedule,4331,units/4331.bc.gz,True,False,False,retained,abdaba2ec93f4266df35455d8047be3e48a416b3b8266e0e3377ff8a9ca2a22c,8103,dependency not compiled
+preempt_schedule_common,4332,units/4332.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+preempt_schedule_irq,4408,units/4408.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+preempt_schedule_notrace,4330,units/4330.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+prepare_to_swait_event,4783,units/4783.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+prepare_to_swait_exclusive,4782,units/4782.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+prepare_to_wait,4781,units/4781.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+prepare_to_wait_event,4780,units/4780.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+prepare_to_wait_exclusive,4779,units/4779.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+print_cfs_rq,4864,units/4864.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+print_cfs_stats,4520,units/4520.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+print_dl_rq,4866,units/4866.bc.gz,True,False,False,retained,1ee768f875fcad5dd752870537b684d5726087d1592e748036cb62e1628a1245,403164,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+print_dl_stats,4706,units/4706.bc.gz,True,True,False,retained,041adc2cbf010b855a886694389fca0ea2b64f250e8abf1d65f4c17e82565ab2,593073,admitted
+print_rt_rq,4865,units/4865.bc.gz,True,False,False,retained,242b021e9f8de2d3047acf2f3fe4860ffb2fd7449b6cfd8863d29fc585e721db,292587,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+print_rt_stats,4608,units/4608.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+prio_changed_dl,4644,units/4644.bc.gz,True,False,False,retained,6135b96bcad8721c98000767cdbdda9cb4abff00a02648807c242fb4d4eef1fd,600839,dependency not compiled
+prio_changed_fair,4468,units/4468.bc.gz,True,False,False,retained,35070d473f7ccd88933b9b8997492f10f072cfa4e5fe15770a28e8de0679d200,602834,btf_prototype: arg## fixed memory cannot erase typed write authority
+prio_changed_idle,4743,units/4743.bc.gz,True,True,False,retained,4a822cb773700ec43cd85e8458cc7b14d41161faf0910b5609136a6e7a9550e4,219320,admitted
+prio_changed_rt,4592,units/4592.bc.gz,True,False,False,retained,f3f340f306115499b0fae3a86c0f560725f72688e096167fa570707e761a601b,600364,dependency not compiled
+prio_changed_stop,4930,units/4930.bc.gz,True,True,False,retained,69e9f486b11c87ab82f04f60ec5dc3d6f238bb7be82dc82363e6189019f1041f,214034,admitted
+proc_sched_set_task,4869,units/4869.bc.gz,True,True,True,retained,dcc9d761ed780a4097f2b16a441c767418175ab717913cb714959861bcfde987,215108,admitted
+proc_sched_show_task,4868,units/4868.bc.gz,True,False,False,retained,752ea2c1cb4410126f98d9a535d75ccf2ba384500e2c196fa75da696e279cfd6,439641,dependency not compiled
+pull_dl_task,4656,units/4656.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+pull_rt_task,4595,units/4595.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+push_cpu_stop,4315,units/4315.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+push_dl_task,4659,units/4659.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+push_dl_tasks,4658,units/4658.bc.gz,True,False,False,retained,0b388974785f498c56fb12654e8d2bf35fcca707f51c3df7cf9bbb258003c7aa,401863,dependency not compiled
+push_rt_task,4570,units/4570.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+push_rt_tasks,4599,units/4599.bc.gz,True,False,False,retained,4c26728d7a3fb4cc128b0077111231b1255f3cef196fd8a0dbcb10832145dd35,401914,dependency not compiled
+put_prev_set_next_task,4324,units/4324.bc.gz,True,False,False,retained,1f435fb53c539071c7f8766588fb064ee643da9615d6ddf620b6b5f6784d1433,261217,other: pointer store: stored value is untrusted or expired
+put_prev_task_dl,4630,units/4630.bc.gz,True,False,False,retained,1661e41731242e6d7e43b7ec8bedde927fe9746eb41a606d3b213329aa111f45,404340,dependency not compiled
+put_prev_task_fair,4455,units/4455.bc.gz,True,False,False,retained,5386fb6d3833020030fdece1b49525654e7507f0c793f75c8b48556149d4cd1f,330843,dependency not compiled
+put_prev_task_idle,4738,units/4738.bc.gz,True,False,False,retained,799dc0937a78f3876e6441e5b443b15c781273480056e39e822a201f4584301a,507472,dependency not compiled
+put_prev_task_rt,4583,units/4583.bc.gz,True,False,False,retained,a46bb91a7eb501014d9c6f8682f5169697cb806504bc4d70218c1c2660a0f032,569193,dependency not compiled
+put_prev_task_stop,4925,units/4925.bc.gz,True,False,False,retained,8865d012dacaa65f4f2aa4d8ed65f8973f07e662a407ac1c6407ca5a35779d32,574508,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+rate_limit_us_show,4846,units/4846.bc.gz,True,False,False,retained,a2c510bb1dfc1663ef6ec41313ec41cc6fd9f4f153ceb071c84ed0a5220add63,220457,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+rate_limit_us_store,4847,units/4847.bc.gz,True,False,False,retained,554d6d24348b8391911a7544936d364c0fbcd4a70ac0af25a6c997216253f638,220800,other: # type=scalar expected=fp
+raw_spin_rq_lock_nested,4348,units/4348.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+raw_spin_rq_trylock,4349,units/4349.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+relax_compatible_cpus_allowed_ptr,4370,units/4370.bc.gz,True,False,False,retained,b216291123db1c952b8a5c8f0f42537f6b824fc3ae38e963a875e4aff0648427,517325,dependency not compiled
+release_user_cpus_ptr,4368,units/4368.bc.gz,True,False,False,retained,5e6fb36216dcc82b80526ac60fa3c35a9b72435c63299ff17621c26ce4982c1e,250140,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+remove_entity_load_avg,4488,units/4488.bc.gz,True,False,False,retained,d8ccef9d20b2e2e3f04d3e377f74ecd413027101b71e63c31d8d231dd9d0b1bc,243975,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#"
+remove_wait_queue,4778,units/4778.bc.gz,True,False,False,retained,e554ef08152c4b34f0586c911d27a7b0debb93bd0c9db5064a4f4ebc04fb1b4d,11032,other: pointer store: destination is not writable
+replenish_dl_entity,4667,units/4667.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+replenish_dl_new_period,4653,units/4653.bc.gz,True,False,False,retained,7a6e5cfd1661f7e6eca991785e043aa1586dfb27b96736cc0b3cdd5fef3a4602,502923,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+requeue_delayed_entity,4506,units/4506.bc.gz,True,False,False,retained,f47bc7c7d100626f76540d65578336df943909a3605e0462ce5b8085c0a9c4bf,252778,dependency not compiled
+requeue_task_rt,4602,units/4602.bc.gz,True,False,False,retained,626e78ecb8dd6b2e40d43b25cfed8cae56aee0bb50c6d65ec5b565b4a43a3e94,325720,pointer_provenance: # invalid mem access 'scalar'
+resched_cpu,4356,units/4356.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+resched_curr,4354,units/4354.bc.gz,True,False,False,retained,c2701aeb15082d1f6d3ef7cb0cbf64b9b7a85741f4eab6080e1f3b8e8144079c,427391,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+resched_curr_lazy,4355,units/4355.bc.gz,True,False,False,retained,386ed20c163d3eb0457d50a5235d248c33c2f20a83b186881d0df86d3a8bc7b3,427400,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+resched_latency_warn,4870,units/4870.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+reweight_task_fair,4469,units/4469.bc.gz,True,False,False,retained,0714e2a06210bb1092b27a7bed0ce364d2903f615e7fabd54522eb9a65e591f8,333693,dependency not compiled
+rq_attach_root,4889,units/4889.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rq_offline_dl,4637,units/4637.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rq_offline_fair,4461,units/4461.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rq_offline_rt,4588,units/4588.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rq_online_dl,4636,units/4636.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rq_online_fair,4460,units/4460.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rq_online_rt,4587,units/4587.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rt_mutex_post_schedule,4412,units/4412.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rt_mutex_pre_schedule,4410,units/4410.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rt_mutex_schedule,4411,units/4411.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rt_mutex_setprio,4413,units/4413.bc.gz,True,False,False,retained,e5173838108b8c7bb1cdfe1dc7a453ec5c8289475ba45c557175e0e1376b35a3,607866,dependency not compiled
+rt_task_fits_capacity,4576,units/4576.bc.gz,True,True,True,retained,482bed72c18b9ffed93030d79033e65bb243405137cd1af043a65f4a9de2a871,217660,admitted
+rto_next_cpu,4571,units/4571.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+rto_push_irq_work_func,4569,units/4569.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+running_clock,4858,units/4858.bc.gz,True,False,False,retained,2f0b98d0383d383f5ce9638ef2c8b25114776cb50dc46fbd03a4ecbac21f4c9e,6135,dependency not compiled
+sched_balance_find_dst_cpu,4489,units/4489.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_balance_rq,4494,units/4494.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_balance_softirq,4522,units/4522.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_balance_trigger,4518,units/4518.bc.gz,True,False,False,retained,0411aeeb2c4e760b9ad857b9cb1bd70e4856b4d9c28265205a4270c1d20d87f9,217128,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+sched_cancel_fork,4385,units/4385.bc.gz,True,True,True,retained,6abbf3dbc4315930075110a3f75055ca670490f84bec260ae45196ee482cf0ba,248332,admitted
+sched_cgroup_fork,4384,units/4384.bc.gz,True,True,False,retained,3d7ac15abf57057ddbdf078824eb8172d4115a78a2285662e878e3452d826a82,260568,admitted
+sched_change_begin,4304,units/4304.bc.gz,True,False,False,retained,a64bd71461a6885442342579cae7ef1453fc9c7879cd6246e8dacb5e6ec4f67a,444458,dependency not compiled
+sched_change_end,4305,units/4305.bc.gz,True,False,False,retained,19528bfd53c111b37067749f42528b6e66d09dee13971a1cfddf00ed1246de25,444239,dependency not compiled
+sched_clock_cpu,4777,units/4777.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_clock_idle_sleep_event,4776,units/4776.bc.gz,True,False,False,retained,86450f635201ae4dc974ec929ab993eb84b2bde97913afb3880b86f97ce187fe,7413,dependency not compiled
+sched_clock_idle_wakeup_event,4774,units/4774.bc.gz,True,True,False,retained,2e18b5291167b06d7781b0f0a857653687360b0180f773b52f461448233cf2ad,9033,admitted
+sched_clock_init,4855,units/4855.bc.gz,True,True,False,retained,3b81f043ef32084577533980948059edce5580b75f18062bcec30c736e936e0b,9832,admitted
+sched_clock_init_late,4849,units/4849.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_clock_stable,4852,units/4852.bc.gz,True,True,True,retained,9f364c5d72ba4c9f5e464b074ad11e45fa05f0745d76f50a374c6559890ef700,6806,admitted
+sched_clock_tick,4775,units/4775.bc.gz,True,True,False,retained,f90363b53e599d589cd7bc1cba30ce58ac0d3bed3665d325a94293682f1be025,11664,admitted
+sched_clock_tick_stable,4857,units/4857.bc.gz,True,True,False,retained,057277b79820eaac9dc28df633e634273a1500cbd9fb2b7e53e37aecea199fc4,7646,admitted
+sched_cpu_activate,4424,units/4424.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_cpu_deactivate,4426,units/4426.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_cpu_dying,4429,units/4429.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_cpu_starting,4427,units/4427.bc.gz,True,True,False,retained,6406c66f18c3f56780bdea64cf5e942d412fc3169bc8a3247a7598f7cebfa7cf,157455,admitted
+sched_cpu_util,4514,units/4514.bc.gz,True,False,False,retained,450ed47bf0844c862a673b06ce43f550331ba223bbeb4673437ef11fd0987b7a,325091,dependency not compiled
+sched_cpu_wait_empty,4428,units/4428.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_debug_setup,4746,units/4746.bc.gz,True,True,True,retained,7533bfd0967bdac08260ed4a90891a7c53115646843222aba526f431420e45ae,6407,admitted
+sched_dl_do_global,4557,units/4557.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_dl_global_validate,4556,units/4556.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_dl_overflow,4534,units/4534.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_domains_mutex_lock,4887,units/4887.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_domains_mutex_unlock,4888,units/4888.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_exec,4402,units/4402.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_fork,4382,units/4382.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_get_rd,4891,units/4891.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_getaffinity,4729,units/4729.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_idle_set_state,4559,units/4559.bc.gz,True,False,False,retained,86bc26ec808e42ebb8bc5728a7f2b599b935bde2bf3cd546f5cafc39817fbe12,219407,btf_prototype: arg## fixed memory cannot erase typed write authority
+sched_init,4432,units/4432.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_init_debug,4826,units/4826.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_init_dl_servers,4687,units/4687.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_init_domains,4907,units/4907.bc.gz,True,False,False,retained,ed5381ea07f70d4f598716494b7b8765265c07234d05f2b45135398d3619e1ea,90397,dependency not compiled
+sched_init_granularity,4438,units/4438.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_init_smp,4430,units/4430.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_post_fork,4386,units/4386.bc.gz,True,True,True,retained,700715f3cd83fcdec367d62a4ddd2277a6edb2717630feb36dea65e0ab3975cd,248328,admitted
+sched_put_rd,4892,units/4892.bc.gz,True,False,False,retained,35c86b14c1b3e399a4e992547d158401bf954b6ac780075df992d16ab472c1ae,217730,pointer_provenance: # invalid mem access '<symbol>'
+sched_rr_handler,4555,units/4555.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_rt_handler,4554,units/4554.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_set_fifo,4540,units/4540.bc.gz,True,False,False,retained,3b49276dc18026b071b6d26a6923caa2697bc4cbf6266b02a3555ddfe1d55241,215395,dependency not compiled
+sched_set_fifo_low,4538,units/4538.bc.gz,True,False,False,retained,edd1f1d4d7ed9d3e2d89d09215306b50c9a30d850c81930663f3c371e5bfd2b7,215480,dependency not compiled
+sched_set_fifo_secondary,4715,units/4715.bc.gz,True,False,False,retained,88847c587f5060e5cfc905fa85c72f1cd8f47f49c2a5531cedd0b6d21edd6851,215414,dependency not compiled
+sched_set_normal,4537,units/4537.bc.gz,True,False,False,retained,0c9ccac8fe9285883c92ad6e786619f591efa9879ee39abf3ed012a0bd811f4f,216660,dependency not compiled
+sched_set_stop_task,4371,units/4371.bc.gz,True,False,False,retained,f87d0cfbde16d6fde9387b732a842086cfd8ab923e8736f9d4d3fa87f3d762b0,501123,dependency not compiled
+sched_setaffinity,4727,units/4727.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_setattr,4713,units/4713.bc.gz,True,False,False,retained,7f76ce0e77677e9793a3b72c35e1cf2b1408c5eaadbfe1259f232d5ad45214fa,216182,dependency not compiled
+sched_setattr_nocheck,4529,units/4529.bc.gz,True,False,False,retained,5885fdd0da2051515d38619edf9f8e469bd8cfc5a4f680fb894acd540b9af588,216205,dependency not compiled
+sched_setscheduler,4712,units/4712.bc.gz,True,False,False,retained,fe421b7d2040482a17ac87a12370ea6134d3374dda1d61b8c707b66aa94f7277,215586,dependency not compiled
+sched_setscheduler_nocheck,4714,units/4714.bc.gz,True,False,False,retained,bb9cdf6fe727ea2b6b91bce0de6e123ff5e3c61711c21ead46fbce482edf3e43,215603,dependency not compiled
+sched_show_task,4329,units/4329.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_task_on_rq,4358,units/4358.bc.gz,True,True,False,retained,98130f6a601158152592507b57316b2d39afb3a599e1b25b6968ae9376e5ff3c,249821,admitted
+sched_tick,4404,units/4404.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_ttwu_pending,4373,units/4373.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_update_asym_prefer_cpu,4896,units/4896.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_update_scaling,4445,units/4445.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sched_use_asym_prio,4496,units/4496.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+schedule,4319,units/4319.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+schedule_idle,4406,units/4406.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+schedule_preempt_disabled,4407,units/4407.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+schedule_tail,4396,units/4396.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sd_degenerate,4911,units/4911.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_fallback_rq,4302,units/4302.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_idle_core,4491,units/4491.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_task_rq,4297,units/4297.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_task_rq_dl,4632,units/4632.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_task_rq_fair,4457,units/4457.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_task_rq_idle,4740,units/4740.bc.gz,True,True,False,retained,1b8cce631fc996e40f9291b29f5c931a72e75f6b19ebc36e26ad5ad659bd97bb,218621,admitted
+select_task_rq_rt,4585,units/4585.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+select_task_rq_stop,4927,units/4927.bc.gz,True,True,False,retained,82a45452ae39dcc48e75a044117b8fadf00b71463144d02a9e05524290b6ac8a,215939,admitted
+set_cpus_allowed_common,4366,units/4366.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+set_cpus_allowed_dl,4635,units/4635.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+set_cpus_allowed_fair,4459,units/4459.bc.gz,True,False,False,retained,e440040b199727881fc91b585975b2085b1a9149da07971c63cb23c8f971c730,498310,dependency not compiled
+set_cpus_allowed_force,4303,units/4303.bc.gz,True,False,False,retained,57f380d0439f45a637164f4fe7af73805b83081efec40f2507cc0cb59b704a2c,444934,dependency not compiled
+set_cpus_allowed_ptr,4311,units/4311.bc.gz,True,False,False,retained,b7712f1e04f2fc8f751b2d687d10a7fd0df1d133077f839dd7f221644583839e,429727,dependency not compiled
+set_load_weight,4357,units/4357.bc.gz,True,False,False,retained,83c7d2d8d1fdb49d3452722004317c1fcf98626c779c7bd846e6bea4fa90a248,262317,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed
+set_next_task_dl,4631,units/4631.bc.gz,True,False,False,retained,a91888e9e5e20ae376b34241598ed7459f791a3d276f6562e1262587531b9222,501839,dependency not compiled
+set_next_task_fair,4456,units/4456.bc.gz,True,False,False,retained,4b52065d35191e486fc15aaef86e6742503972969e2850f2b2e60dbec4963ba7,342028,dependency not compiled
+set_next_task_idle,4739,units/4739.bc.gz,True,False,False,retained,24926cb0ff5d89e49694809bad863649a8f319614f188390b77dbc35cd9a6b19,491985,dependency not compiled
+set_next_task_rt,4584,units/4584.bc.gz,True,False,False,retained,814773378104fd16e36ba9fd707eb41b2004027f3e28c33fc459ec5fee29e813,502155,dependency not compiled
+set_next_task_stop,4926,units/4926.bc.gz,True,True,False,retained,ee052386c1af8284b8e7c87e5741f3e9ca0cc9baf6955313ea271a4ca58d43bc,217303,admitted
+set_preempt_buddy,4503,units/4503.bc.gz,True,False,False,retained,5ede56fa0f5e552c7513c0c113125f727f24173206e49064f68a314bae2d3adc,243457,"memory_bounds: invalid access to memory, mem_size=# off=# size=#"
+set_rq_offline,4423,units/4423.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_rq_online,4422,units/4422.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_sched_topology,4904,units/4904.bc.gz,True,True,True,retained,d190eb03a7cb407eaf98cbe9625098093ecf8ce6b1057d11a4b61212a42c959d,10065,admitted
+set_task_cpu,4298,units/4298.bc.gz,True,False,False,retained,d51f67c2f569e2f21c25669c9125acd5285389fb390985b4ae83b4c714ad89a8,521735,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+set_task_max_allowed_capacity,4482,units/4482.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+set_user_nice,4528,units/4528.bc.gz,True,False,False,retained,691ee630d7736b7472cd0c4efe95ee8452b271762e48fd494f85f64347266198,511029,dependency not compiled
+setup_new_dl_entity,4668,units/4668.bc.gz,True,False,False,retained,bfd6ae03061868ed22468dc58b5a7b051bcbd46aa1f9fe934561ea5890133fa7,508435,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#"
+setup_proxy_exec,4249,units/4249.bc.gz,True,False,False,retained,53fab92284f5050d0b5600c28f61cbea99bb6dea14b8bd60a1426b7563a073a5,9129,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+setup_relax_domain_level,4745,units/4745.bc.gz,True,False,False,retained,217e029d1767a3ca33f70567af9c0e279d48fd68b4d3d5b3c5a7906981252fa5,10432,other: # type=scalar expected=fp
+setup_resched_latency_warn_ms,4248,units/4248.bc.gz,True,False,False,retained,5b8fe81581b6f56fdb2dd28ec2474d1f6a82ea64da93a1098ccb8315dff1b917,10856,other: # type=scalar expected=fp
+setup_sched_thermal_decay_shift,4436,units/4436.bc.gz,True,False,False,retained,ace6b096903dad760316d2c3deb601da9b8e33474641878004a4fa9ff0ee48eb,9123,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+show_state_filter,4418,units/4418.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+single_task_running,4310,units/4310.bc.gz,True,True,False,retained,01e741599d87458af8fd5c521e8ad17f221ea75287541a7aa1604e5523b4fc1f,7346,admitted
+splice_balance_callbacks,4390,units/4390.bc.gz,True,False,False,retained,8ade220cc8b7c3000bd84e74e8a01d6bde663ef1e41759c7bbb791f39ee2ca67,247571,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_)
+start_dl_timer,4649,units/4649.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_effective_cpu_perf,4860,units/4860.bc.gz,True,True,True,retained,5679b5342edfa12185d549d75924e5645218b2fb56dbcb508b26de3a626717cf,6587,admitted
+sugov_exit,4830,units/4830.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_get_util,4840,units/4840.bc.gz,True,False,False,retained,14a9c00e8a978ea054abbf290749b9ca7bd16e5fd9c3916600b132eeac142722,303684,dependency not compiled
+sugov_init,4829,units/4829.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_iowait_apply,4839,units/4839.bc.gz,True,True,False,retained,9d13ed48f05c065e821989a8d0914ab14bc7166eab5895687a441b546ffa6ae0,221801,admitted
+sugov_iowait_boost,4837,units/4837.bc.gz,True,True,False,retained,b4494c31a14f8aa4c7882e98360a28f3f42511fb9b89eee840f25d7068b20617,218388,admitted
+sugov_irq_work,4844,units/4844.bc.gz,True,False,False,retained,cac1567793f29fa9991928b593fe62e500e12328b5a386f640bf3ab228bf0dc8,260782,ownership: # must be referenced or trusted
+sugov_is_governor,4862,units/4862.bc.gz,True,True,False,retained,e69e5758cf272d774637f6d6b221ddba39c4d8587a0b62ccb06c53e0f0cefdc8,217464,admitted
+sugov_kthread_stop,4842,units/4842.bc.gz,True,False,False,retained,2b63b6993feb33f062c9db1b9c709b45e2b54fd1733b19462ea0e2d2492fa5ba,272409,ownership: # must be referenced or trusted
+sugov_limits,4833,units/4833.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_should_update_freq,4838,units/4838.bc.gz,True,False,False,retained,28dd1a2a83065f74ed774fce858a6ace5e8a9fdf3346c5cbf975ef0c3472a25c,224282,"other: # is ptr_cpufreq_policy invalid variable offset: off=#, var_off=(#; #)"
+sugov_start,4831,units/4831.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_stop,4832,units/4832.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_tunables_free,4845,units/4845.bc.gz,True,False,False,retained,45ea3f547fdb167863d60d5013ad990cbda21d07574568c8a9ed0e6353611aca,216164,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+sugov_update_shared,4835,units/4835.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sugov_update_single_freq,4834,units/4834.bc.gz,True,False,False,retained,2be42895320e6755c405a26032b2259ed9b772b7ef2d19963eb65e22bd0c1a56,616751,dependency not compiled
+sugov_update_single_perf,4836,units/4836.bc.gz,True,False,False,retained,45b20bbc61b70cb0c16b821c9bbfa893468214188ed8168f0986da06e56c92e7,602568,dependency not compiled
+sugov_work,4843,units/4843.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+swake_up_all,4773,units/4773.bc.gz,True,False,False,retained,39e434a9347b4504cde1f36c2e88971ff7e21225793c2e0be8b92ce186ab9625,518609,dependency not compiled
+swake_up_all_locked,4877,units/4877.bc.gz,True,False,False,retained,7d8c62b9da8795f92cd6e52d81f5db7ae867c09c16048fe4927dad505a378aae,8758,dependency not compiled
+swake_up_locked,4772,units/4772.bc.gz,True,False,False,retained,e4df9fab99f5b94bdd6675916cb6e805f65be42971b71dc12c8f9f6765d1b6fa,416755,dependency not compiled
+swake_up_one,4771,units/4771.bc.gz,True,False,False,retained,c0b9516d42867eb92425ec971d82827e2b468832da7a79d974abf0f09ce2dd98,9669,dependency not compiled
+switched_from_dl,4641,units/4641.bc.gz,True,False,False,retained,8c867300525e771a8fd11c3280a497adf578312273eeb73c926529618ebd2ba2,507464,dependency not compiled
+switched_from_fair,4466,units/4466.bc.gz,True,False,False,retained,5d780c393bfa23656c48d2f2bb89377ea3d6bb9da572e3c3446e29369d71c39b,331404,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+switched_from_rt,4590,units/4590.bc.gz,True,False,False,retained,8747b633aa09c3c88ab593a9950af80fa58f9525d5637d75cff31826a6c6a58a,506068,dependency not compiled
+switched_to_dl,4642,units/4642.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+switched_to_fair,4467,units/4467.bc.gz,True,False,False,retained,320ebea0203a8c57d80d3f2180eb8876174a7b931427222364e40e81b94744bc,605489,dependency not compiled
+switched_to_rt,4591,units/4591.bc.gz,True,False,False,retained,8e7bbf7c6c8cacd45deba271261864583dda5f6b9c9258a7c52e2f3a68908a78,603773,dependency not compiled
+switching_from_fair,4465,units/4465.bc.gz,True,False,False,retained,b6813ed873a9498451b05073e99afd86c578294c842f90c142d9f6888d023133,330853,pointer_provenance: # invalid mem access 'scalar'
+switching_to_idle,4742,units/4742.bc.gz,True,True,False,retained,2922decd4b1c0621e407e3a775679ae0681cb1fa38dd78fed7abf24dddeda23a,218184,admitted
+switching_to_stop,4929,units/4929.bc.gz,True,True,False,retained,79763e540c96860c69e34bee43f74b5e7a766e3476eb5852c2503f8eb5c462c0,212825,admitted
+sysrq_sched_debug_show,4867,units/4867.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+task_call_func,4379,units/4379.bc.gz,True,False,False,retained,7d43639817f3f2559f5186d4e91abf4473a1fd2237e527b136ffce03d80aa806,441703,dependency not compiled
+task_can_attach,4421,units/4421.bc.gz,True,True,False,retained,84945c5aae24b1f23e03412cc3a1d0051f63e10610fc530f9fbe1c116a0544a9,249747,admitted
+task_contending,4666,units/4666.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+task_cputime_adjusted,4526,units/4526.bc.gz,True,False,False,retained,94ff901bd0d3f16f90bbbd6d77da7a64becd5cf1cf1d48cee96035bf2ab09cc5,220364,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+task_curr,4363,units/4363.bc.gz,True,True,False,retained,d42695a66c284d8e8f80b44bf94adb5825e36fd6c78d1693ec5215af2800ce29,253487,admitted
+task_dead_fair,4464,units/4464.bc.gz,True,False,False,retained,212a5546f1c317e8ef381e9b285a163e8727e2cf25c2aacd77613b96e643384b,502144,dependency not compiled
+task_fork_dl,4640,units/4640.bc.gz,True,True,True,retained,4be58901d8eaa4eec476f72cd2f26dcdfbddc0fbe037df57103c5623a4409c03,217566,admitted
+task_fork_fair,4463,units/4463.bc.gz,True,False,False,retained,ed10010c07cde0e27b8e524b0220db3b91a6c78d585b4f6e602a531a249a55c8,400085,dependency not compiled
+task_non_contending,4655,units/4655.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+task_prio,4709,units/4709.bc.gz,True,True,False,retained,c551939e1ff55895b45f12d34b22541581cacbf2a3948faade0df8afcad20f90,219110,admitted
+task_rq_unlock,4318,units/4318.bc.gz,True,False,False,retained,4488cf41e693eccb2c50ec845da7d775ea8f20676088f94833884179893b4a00,251230,ownership: # must be referenced or trusted
+task_rq_unlock.4934,4533,units/4533.bc.gz,True,False,False,retained,3800c43d5657aca191064687cc33cb8935605b0968308d8476c30758fa41c17e,221223,ownership: # must be referenced or trusted
+task_sched_runtime,4403,units/4403.bc.gz,True,False,False,retained,4ba4a134ce4535f002849348bac739ac9a05fdc3423a908c6981fc26ed136adf,438462,dependency not compiled
+task_tick_dl,4639,units/4639.bc.gz,True,False,False,retained,d3621c9889f1e9df0d85ca95c4d95356486795529cbb41652c3d846f0ecb321e,403300,dependency not compiled
+task_tick_fair,4462,units/4462.bc.gz,True,False,False,retained,f01813911a690472297f381b8de30dfa890d762e47420836b315c1c8299bf7d6,333800,dependency not compiled
+task_tick_idle,4741,units/4741.bc.gz,True,False,False,retained,9f589f1042937d2e599a6bb69a1ac0bace3a0004a4da28771af089316bdd860a,404359,dependency not compiled
+task_tick_rt,4589,units/4589.bc.gz,True,False,False,retained,602c79ac6d4cc29d75e295d2fd5e820c78fe3da4d1a8be12a9f5a457cd1db977,766181,pointer_provenance: # invalid mem access 'scalar'
+task_tick_stop,4928,units/4928.bc.gz,True,True,True,retained,12f87932cd1feec3a51c5fc017cd3223c0eef0c218495c040636a1c69561b13b,212402,admitted
+task_woken_dl,4634,units/4634.bc.gz,True,False,False,retained,f44384edfda073265fed0f580dd9dc2e5983832b5d8a913f9bcdcce8f8e394e9,405635,dependency not compiled
+task_woken_rt,4586,units/4586.bc.gz,True,False,False,retained,d6328dbffedafbf0ea2bff8556036e6d6e8aa41cdd762f6121db5237e0010fb4,405017,dependency not compiled
+tell_cpu_to_push,4596,units/4596.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+thread_group_cputime,4675,units/4675.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+thread_group_cputime_adjusted,4678,units/4678.bc.gz,True,False,False,retained,cb26f5008581205896678cdd550ebd16cd4934dcd37855ccec41b75127ae3067,404016,dependency not compiled
+tl_cls_mask,4900,units/4900.bc.gz,True,False,False,retained,222e3f4f3d5962fb05210b235cc59e1f55e6997c649e420c26974353159d39b8,10886,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+tl_mc_mask,4902,units/4902.bc.gz,True,False,False,retained,979ef00f6b9786be297af4e2ed365fa01591f1eb9ca3f1f9e04a961ebf6b53a8,10879,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+tl_pkg_mask,4903,units/4903.bc.gz,True,False,False,retained,4e4fd8d7625d157f760aa40997a920ed254941ddc8fed51993e937af17e78e71,9517,global_linkage: load succeeded without independent global-root prototype verification
+tl_smt_mask,4898,units/4898.bc.gz,True,False,False,retained,03bd5105c356e60a55431614e538cab8e329ef45c08ec7e049bcf157c8d5460f,10696,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+to_ratio,4387,units/4387.bc.gz,True,True,True,retained,e85bbe689ac1002042be58ed5beb768d6a7c85528a6be83bd1c54336a58678a1,6354,admitted
+trace_cpu_idle,4548,units/4548.bc.gz,True,True,False,retained,1642b86eedce07e4b7509e602eda6376741858fa297e85d3ebbc17cedf1dbcbb,124516,admitted
+trace_event_raw_event_ipi_send_cpu,4160,units/4160.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_ipi_send_cpumask,4158,units/4158.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_kthread_stop,4156,units/4156.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_kthread_stop_ret,4154,units/4154.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_kthread_work_execute_end,4152,units/4152.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_kthread_work_execute_start,4150,units/4150.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_kthread_work_queue_work,4148,units/4148.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_migrate_task,4146,units/4146.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_pi_setprio,4144,units/4144.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_prepare_exec,4142,units/4142.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_process_exec,4140,units/4140.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_process_exit,4138,units/4138.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_process_fork,4136,units/4136.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_process_template,4134,units/4134.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_process_wait,4132,units/4132.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_stat_runtime,4130,units/4130.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_switch,4128,units/4128.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_wake_idle_without_ipi,4126,units/4126.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_event_raw_event_sched_wakeup_template,4124,units/4124.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+trace_raw_output_ipi_send_cpu,4123,units/4123.bc.gz,True,False,False,retained,1e1a4585eb6a284afd3d8b0ae0de1e52fc1d8b7ea981ed5fa4e9117532ceb1ae,494867,memory_bounds: access beyond BTF type bounds
+trace_raw_output_ipi_send_cpumask,4122,units/4122.bc.gz,True,False,False,retained,d0a18869f27b5e7764ea4a6689a95e663e49e1110f5827b44fb394388ad2044f,494726,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported
+trace_raw_output_sched_kthread_stop,4121,units/4121.bc.gz,True,False,False,retained,14d2e39faae701d7dd2f466d0f26dbd7bc54a8cf259cd574d5f3b28a58068c4f,494812,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_kthread_stop_ret,4120,units/4120.bc.gz,True,False,False,retained,0d15d8b3de51ab15166b541be211366397161a2dbaf260efcc32180732a49ec4,494895,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_kthread_work_execute_end,4119,units/4119.bc.gz,True,False,False,retained,e0f22beacdcd145e689fbab043bf3c3f88485e8cbac219b591a364ce8fe785af,494182,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_kthread_work_execute_start,4118,units/4118.bc.gz,True,False,False,retained,cb114377218fd454f40bdff724197d5f35d118f9f338d2fb294844596ce300f7,494189,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_kthread_work_queue_work,4117,units/4117.bc.gz,True,False,False,retained,13b99ed0527d184a3e3acbae354c48c7f7d4824311227840ff496f8efc919203,494272,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_migrate_task,4116,units/4116.bc.gz,True,False,False,retained,aec2a783531d8bfd01d44f06bb73751da643848b3066434c341f883d783b567a,495015,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_pi_setprio,4115,units/4115.bc.gz,True,False,False,retained,c5f10427fcd09e851be0dd75464f3fac8bb3378f0b1be707edae5bd627bc0850,495038,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_prepare_exec,4114,units/4114.bc.gz,True,False,False,retained,69ef56428fdf01480a23aa1e42375ca6e5f1bae54f49d9bca928fad36f6fb4b0,495028,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_exec,4113,units/4113.bc.gz,True,False,False,retained,e7a900c45527043f43b5072848cd0790d62b377b0bd11f1a5fb1b2c7c9dee094,494751,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_exit,4112,units/4112.bc.gz,True,False,False,retained,cae47e59d8ec319b1d710235662e4f423792c0c5e470b4429bcb95bf51291daa,495842,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_fork,4111,units/4111.bc.gz,True,False,False,retained,508b03a4c412dfc659dba28540d44230f31e192dcbbe29992156c7a7b23e8a18,495179,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_template,4107,units/4107.bc.gz,True,False,False,retained,d474ed4bee8c1cbaa5f4edf448df2cec7bfbf3b0a49e5b4b782e6541c9b7be63,494852,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_wait,4110,units/4110.bc.gz,True,False,False,retained,5419dc6301c9355f2da2af5b102dc83de26fdcfb264a6792d6b67b38e4c7e4f1,494842,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_stat_runtime,4109,units/4109.bc.gz,True,False,False,retained,92a6e18586a2e367486a4348ecfebc4b36f019141cf3d5f18a9c1a69b6da9e00,495047,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_switch,4108,units/4108.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+trace_raw_output_sched_wake_idle_without_ipi,4106,units/4106.bc.gz,True,False,False,retained,530baa213f7263030f2ec7ba7cfe9d722bcce1ba0a49506d6726cd28b688b532,494995,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_wakeup_template,4105,units/4105.bc.gz,True,False,False,retained,3b9c4acca9e3b537fe24301b4a389941f2412dbf3fe056e006f8357bb1075c53,495045,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+try_to_wake_up,4290,units/4290.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+try_wait_for_completion,4770,units/4770.bc.gz,True,True,False,retained,55a6bdc9f1c98551ac67e3a5c5027967f3343d0643d908bd8071541cb8813ab2,9951,admitted
+ttwu_do_activate,4299,units/4299.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+ttwu_queue_wakelist,4296,units/4296.bc.gz,True,False,False,retained,0ed1e545c9571f5923eac60b6d533d32dc6ad8f89727635d9ea8a69f0e869cff,337784,dependency not compiled
+unregister_rt_sched_group,4566,units/4566.bc.gz,True,True,True,retained,2d24db6ccd29a06c481f62398d49d0ffefbddc93da6978903e51439d97f0f28b,5969,admitted
+update_cfs_rq_load_avg,4484,units/4484.bc.gz,True,True,False,retained,194554c0b8e2c031eda9240473048b6ab8a26e76b0b3f0f164f8ba5ac9cf1731,17351,admitted
+update_curr,4472,units/4472.bc.gz,True,False,False,retained,05cd85e71725c25cc397b797a9848b2fb9872b15f15699a47be628f944423ffa,775109,dependency not compiled
+update_curr_common,4508,units/4508.bc.gz,True,False,False,retained,ff5a9611662b11d26601a1534f7b55242affaa06fb654f868cf7208968b6e6a5,401728,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+update_curr_dl,4645,units/4645.bc.gz,True,False,False,retained,bd93150d1317f492920f7ee3dd76b9cdf16130c33b3c05358b6790c4216a304f,573353,dependency not compiled
+update_curr_dl_se,4646,units/4646.bc.gz,True,False,False,retained,0149831a8076ad00a941b8c9e815469f61fab7d99ee6531b6480ae4b6f2e18e3,609354,dependency not compiled
+update_curr_fair,4471,units/4471.bc.gz,True,False,False,retained,0cf7f988f4fc3d4377643630b2c97fa5477eb1421f96cd1c007903e1fb2b4109,326403,dependency not compiled
+update_curr_idle,4744,units/4744.bc.gz,True,False,False,retained,0a6eb4eeefb9590668252d378ee96e6fca5a08a2a0f23bee307b8f984b74ca82,403748,dependency not compiled
+update_curr_rt,4594,units/4594.bc.gz,True,False,False,retained,373b235873dbae07b9d2766de508c2350d6477b715925fc6fbb507bd2c23b4b2,574723,pointer_provenance: # invalid mem access 'scalar'
+update_curr_stop,4931,units/4931.bc.gz,True,True,True,retained,803bb532e721f5b03173c426f75c7ed167ec9bfb2a3f91ba7a0116431891e7b3,215015,admitted
+update_deadline,4474,units/4474.bc.gz,True,False,False,retained,c0431f975289d50c4fe842f55d5792a436ba355de85d75a66008d003e8ceaf83,12209,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+update_dl_rq_load_avg,4621,units/4621.bc.gz,True,False,False,retained,475774ba8807a2da7d1883910ddb41599a15506d049db355422a4fe5e3c1f44f,507272,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)"
+update_group_capacity,4495,units/4495.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+update_load_avg,4480,units/4480.bc.gz,True,False,False,retained,0903faf090bde844c138d559b3256a722f03439c78de02f8f02bf98527aa0dce,245881,memory_bounds: access beyond BTF type bounds
+update_max_interval,4517,units/4517.bc.gz,True,True,True,retained,8a2b7f2e10d411dca8c0558054c83a8a60e51bf561d1ffceddf8dfa3a2ea2bce,6896,admitted
+update_other_load_avgs,4623,units/4623.bc.gz,True,False,False,retained,c1002016f30d2e5b8a7dc1b5ebe304e4a196af33a345bad474f6890d2f774dac,399934,pointer_provenance: # invalid mem access 'scalar'
+update_protect_slice,4504,units/4504.bc.gz,True,True,False,retained,96ab60cdab242fbcdd2a8bd1291da053164849317a09caf22f34a6040e680fee,13077,admitted
+update_rq_avg_idle,4372,units/4372.bc.gz,True,True,False,retained,52e26c615c562049bc29a8f80ed01f6f2882b425d13c09c2a3f009833b611be8,246505,admitted
+update_rq_clock,4294,units/4294.bc.gz,True,False,False,retained,79f744b2dd0a6446be85fc39d8bb57ba84debaa48a8ea24c7998ffe7c6ae8996,253332,dependency not compiled
+update_rt_rq_load_avg,4598,units/4598.bc.gz,True,False,False,retained,8dc4e86d77aac1044d172f0e44198ba040057ec85474a3413f803866afe2f5ae,507275,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)"
+update_sched_domain_debugfs,4827,units/4827.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+update_se,4473,units/4473.bc.gz,True,False,False,retained,ef1116c573782eccba9aeabd88527fe3125c10355ccee03228e94a6ddcf4c34f,502397,other: pointer store: destination is not writable
+var_wake_function,4793,units/4793.bc.gz,True,False,False,retained,285638e1f536815d1fcaa91181213c17410ac8d9758c4dc210124c3017a48d7e,332534,dependency not compiled
+vruntime_eligible,4441,units/4441.bc.gz,True,True,False,retained,b88be080b4da1a7abf653f9e8fc16abdd899a2c765ef9b6b66669403b6275203,12037,admitted
+wait_bit_init,4879,units/4879.bc.gz,True,True,False,retained,348665d77b84dd2566ca58f42d4d1c8dc10844a3d630fd533885ccfcd3084587,9246,admitted
+wait_for_common,4759,units/4759.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+wait_for_common_io,4765,units/4765.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+wait_for_completion,4769,units/4769.bc.gz,True,False,False,retained,dc456d653de5a7ea4ece830f957e60a1debf596f2b223e2eb4b655b3aa0f6caa,7818,dependency not compiled
+wait_for_completion_interruptible,4768,units/4768.bc.gz,True,False,False,retained,d4b8c51c11db1ebf5d7c19a4eaf6c7b0aad18a779b2657256358b9dd5c3a8b11,7961,dependency not compiled
+wait_for_completion_interruptible_timeout,4767,units/4767.bc.gz,True,False,False,retained,b9e5bf75caa83f0deee08454d33e553d6335d627760d50a2da4422b24568d31f,7915,dependency not compiled
+wait_for_completion_io,4766,units/4766.bc.gz,True,False,False,retained,e69442d5902793b35b26f644b3a9bc22ef752c8017cbd3340eff736c04a737ee,7953,dependency not compiled
+wait_for_completion_io_timeout,4764,units/4764.bc.gz,True,False,False,retained,6a21b3534badd7a31515f6b1afa51063d17ee1b38b406578cff4083c6a9cb7d2,7996,dependency not compiled
+wait_for_completion_killable,4763,units/4763.bc.gz,True,False,False,retained,c8ac3b66e550077c32e7755ad5e541fcbe8224e2665adef84b474152910a2398,7942,dependency not compiled
+wait_for_completion_killable_timeout,4762,units/4762.bc.gz,True,False,False,retained,504ca6f9b5e3d540b199ed43005ccbe514745d4402ff33bc99d4145f1175ad0c,7915,dependency not compiled
+wait_for_completion_state,4761,units/4761.bc.gz,True,False,False,retained,54342f83efad4a21634672b2eee3122c2ca812e1a3732a4d3dd39b52bea9572d,7975,dependency not compiled
+wait_for_completion_timeout,4758,units/4758.bc.gz,True,False,False,retained,f5bfcd9724f1dcec124faf47bbf75740eba78f8fe1ecfaa5159c38730e66138a,7893,dependency not compiled
+wait_task_inactive,4364,units/4364.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+wait_woken,4757,units/4757.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+wake_bit_function,4756,units/4756.bc.gz,True,False,False,retained,0090ee96763faf0cdd7daad164c7bfb43a30c64421716a9da3f1fa640f78b0cd,333235,dependency not compiled
+wake_q_add,4351,units/4351.bc.gz,False,False,False,not_compiled,,0,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_q_add_safe,4352,units/4352.bc.gz,False,False,False,not_compiled,,0,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_up_bit,4755,units/4755.bc.gz,True,False,False,retained,45b019814ffe2636c2c091e38d1562c36e49fd845c55c2e7fbe6769cd5188789,10110,pointer_provenance: # pointer arithmetic with <<= operator prohibited
+wake_up_if_idle,4375,units/4375.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+wake_up_new_task,4388,units/4388.bc.gz,True,False,False,retained,921a11c37ac4f7a965c18b50b60c9f6ea0b67d8be70db3c706a44a89d202b8fa,524752,dependency not compiled
+wake_up_process,4289,units/4289.bc.gz,True,False,False,retained,2de0060db63be7027a7e9ede326671ae01a43af22966efa10da5b5b856a2477d,427443,dependency not compiled
+wake_up_q,4353,units/4353.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+wake_up_state,4381,units/4381.bc.gz,True,False,False,retained,d93bc0479962cb38f0e9828640f96d8c2b645eac23cb658ecc6851b3a9e4723f,427482,dependency not compiled
+wake_up_var,4751,units/4751.bc.gz,True,False,False,retained,dad65c25f0b912a3b6f430d93a4d67e01fd5203087ca17805bd7e1847768a978,10108,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+wakeup_preempt,4295,units/4295.bc.gz,True,False,False,retained,6d524ad6011baeeefcdeb00dac77608f8901cf105b24932415aaf38537646c63,441698,pointer_provenance: # invalid mem access 'scalar'
+wakeup_preempt_dl,4627,units/4627.bc.gz,True,False,False,retained,31b68e0763d8ba20d6db94a1c3f0e27ad4c5ec96fa63c7c5452466311a4fba84,609146,btf_prototype: arg## fixed memory cannot erase typed write authority
+wakeup_preempt_fair,4452,units/4452.bc.gz,True,False,False,retained,a7c4be310929fad2e2771907e2988639ba896822316a81e1fcf5834556bf2005,610172,dependency not compiled
+wakeup_preempt_idle,4736,units/4736.bc.gz,True,False,False,retained,9d865e8ca1b6b7624c7840771638de6d9f575c61db81c77dbfe69c73a17b4aad,602863,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wakeup_preempt_rt,4580,units/4580.bc.gz,True,False,False,retained,36856ccbcbe19cbb2a90d4ac3c457132b4ad6948651d1a83c69b0ff3643aa017,500468,pointer_provenance: # invalid mem access 'scalar'
+wakeup_preempt_stop,4922,units/4922.bc.gz,True,True,True,retained,b2744d1269a0deba31f539c4267e61426c1631fdddc010e0e36e89f5fa23f038,215434,admitted
+woken_wake_function,4750,units/4750.bc.gz,True,False,False,retained,bb2bc29874441dab818d43ed2b17620d05e16edd200b276f1103e16724e6850d,329784,dependency not compiled
+yield,4524,units/4524.bc.gz,False,False,False,not_compiled,,0,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+yield_task_dl,4626,units/4626.bc.gz,True,False,False,retained,6e3bb2b3e0cad111ca3d9be396be2387515d7eca9dc335e4ac01a88f813eb7c6,500646,dependency not compiled
+yield_task_fair,4450,units/4450.bc.gz,True,False,False,retained,3bd892d4f55a6e4da2ef311ad2adf940d6e3a4357c46c0852bd15297e9307e6a,606180,dependency not compiled
+yield_task_rt,4579,units/4579.bc.gz,True,False,False,retained,ec0c1c054a844193f79545a74af1936c74a87a24c12bab651e6bc438e066b180,215561,other: # type=scalar expected=fp
+yield_task_stop,4921,units/4921.bc.gz,True,True,False,retained,53ac67e8d4335058efcc92864d7194053817afa1bf43006de48e280b46d7cf94,215633,admitted
+yield_to,4523,units/4523.bc.gz,True,False,False,retained,f65057d1c21cad48175ac6997fa72f7c66ae26cd54bf23e80ca9d0ee394cff23,618913,dependency not compiled
+yield_to_task_fair,4451,units/4451.bc.gz,True,False,False,retained,3aebb037d6b478b792e15a7adc3b9716d837f5ebb230eaabf7709aa3273adc80,508853,dependency not compiled

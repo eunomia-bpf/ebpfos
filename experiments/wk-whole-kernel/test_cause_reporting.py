@@ -28,6 +28,13 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_native_frame_setup_and_kernel_storage_have_their_actual_owners(self):
+        self.assertEqual(owner('native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR', []), 'WK')
+        self.assertEqual(owner('native-reconcile: LLVM ERROR: native inline template target differs from source module', []), 'SC')
+        self.assertEqual(owner('kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage', []), 'U')
+        self.assertEqual(owner('native-boundary: outside module function lacks a checked native binding', []), 'P')
+        self.assertEqual(owner('btf_prototype: native argument pointee must be scalar or a scalar-only struct', []), 'V')
+
     def test_compiled_dependency_error_survives_later_import_progress(self):
         rows=[]
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,15 @@
+metric,value
+required,827
+compiled,562
+own_body_admitted,209
+closure_complete,75
+retained,562
+missing_compiled_inputs,0
+not_compiled,265
+complete_input_set,False
+archive_bytes,139119641
+whole_module_link_attempted,False
+whole_module_verification_attempted,False
+compiler_calls,0
+kvm_calls,0
+new_real_entries,0

@@ -1,0 +1,43 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+kernel/sched,cpupri_set,23,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__getparam_dl;dequeue_dl_entity;dl_server_stop;dl_server_update;dl_server_update_idle
+kernel/sched,try_to_wake_up,13,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,autoremove_wake_function;complete;complete_all;complete_on_current_cpu;complete_with_flags
+kernel/sched,sched_clock_cpu,12,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,activate_task;deactivate_task;dequeue_task;do_set_cpus_allowed;enqueue_task
+kernel/sched,__sched_setscheduler,7,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,_sched_setscheduler;sched_set_fifo;sched_set_fifo_low;sched_set_fifo_secondary;sched_set_stop_task
+kernel/sched,_task_rq_lock,7,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__set_cpus_allowed_ptr;force_compatible_cpus_allowed_ptr;housekeeping_affine;set_cpus_allowed_ptr;set_user_nice
+kernel/sched,cpu_util,4,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,sched_cpu_util;sugov_get_util;sugov_update_single_freq;sugov_update_single_perf
+kernel/sched,___task_rq_lock,3,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,rt_mutex_setprio;set_cpus_allowed_force;task_call_func
+kernel/sched,__dequeue_entity,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,requeue_delayed_entity;reweight_task_fair;set_next_task_fair
+kernel/sched,pull_rt_task,3,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,balance_rt;prio_changed_rt;switched_from_rt
+kernel/sched,push_rt_task,3,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,push_rt_tasks;switched_to_rt;task_woken_rt
+kernel/sched,__enqueue_entity,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,enqueue_task_fair;put_prev_task_fair
+kernel/sched,dequeue_entities,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,dequeue_task_fair;pick_next_entity
+kernel/sched,dequeue_pushable_dl_task,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,set_next_task_dl;update_curr_dl_se
+kernel/sched,dequeue_rt_stack,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,dequeue_task_rt;enqueue_task_rt
+kernel/sched,dl_task_check_affinity,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__sched_setaffinity;relax_compatible_cpus_allowed_ptr
+kernel/sched,do_sched_setscheduler,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__x64_sys_sched_setparam;__x64_sys_sched_setscheduler
+kernel/sched,pull_dl_task,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,balance_dl;prio_changed_dl
+kernel/sched,push_dl_task,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,push_dl_tasks;task_woken_dl
+kernel/sched,rto_push_irq_work_func,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,init_defrootdomain;init_rootdomain
+kernel/sched,start_dl_timer,2,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,dl_server_start;enqueue_dl_entity
+kernel/sched,__update_idle_core,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,set_next_task_idle
+kernel/sched,_raw_spin_rq_lock_irqsave,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,balance_callbacks
+kernel/sched,asym_cpu_capacity_scan,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,sched_init_domains
+kernel/sched,dequeue_pushable_task,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,set_next_task_rt
+kernel/sched,dl_clear_root_domain,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,dl_clear_root_domain_cpu
+kernel/sched,dl_cpuset_cpumask_can_shrink,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,cpuset_cpumask_can_shrink
+kernel/sched,double_rq_lock,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,yield_to
+kernel/sched,enqueue_pushable_dl_task,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,put_prev_task_dl
+kernel/sched,enqueue_pushable_task,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,put_prev_task_rt
+kernel/sched,find_later_rq,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,find_lock_later_rq
+kernel/sched,find_lowest_rq,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,find_lock_lowest_rq
+kernel/sched,housekeeping_setup,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,housekeeping_isolcpus_setup
+kernel/sched,move_queued_task,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__migrate_task
+kernel/sched,preempt_schedule_common,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,preempt_schedule
+kernel/sched,prepare_to_wait,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__wait_on_bit
+kernel/sched,prepare_to_wait_exclusive,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__wait_on_bit_lock
+kernel/sched,sched_setaffinity,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,__x64_sys_sched_setaffinity
+kernel/sched,sched_use_asym_prio,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,need_active_balance
+kernel/sched,select_task_rq,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,wake_up_new_task
+kernel/sched,set_task_max_allowed_capacity,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,switched_to_fair
+kernel/sched,task_non_contending,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,switched_from_dl
+kernel/sched,thread_group_cputime,1,internal BPF linkage,False,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,thread_group_cputime_adjusted

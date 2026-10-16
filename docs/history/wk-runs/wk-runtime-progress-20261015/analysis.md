@@ -1,5 +1,9 @@
 # Real-entry execution and per-call cost
 
+Latest tested on-demand growth: **139/827 linked (97 logic/42 instrumentation),8/1,012 canonical BusyBox names**. Logic gains/losses4/0; instrumentation0/0. All139 stay active together across the next wave. All11 source/KVM tables reproduce; current individual hits, per-call costs and per-function differentials remain unmeasured. [139-entry growth readback and cause/closure handoff](refresh-readback.md).
+
+The preceding135-entry wave and older shared objects below are historical.
+
 Latest **independent on-demand** RT wave:135/827 scheduler functions (93 logic/42 probe stubs), including7/1,012 canonical BusyBox names. Four names enter/four leave; scheduler net0, BusyBox10→7. All8 extractor tables reproduce byte-for-byte. Current individual hits, per-call costs and per-function differentials remain unmeasured. Missing-callee preparation outcomes stay native even where the callee is linked in a separate object. [Matched current readback, named losses and real callee handoff](ondemand-readback.md).
 
 The following shared-object measurements are historical and are not pooled with these independent objects.

@@ -1,6 +1,6 @@
 metric,value
 selected,234
-scheduler_logic,196
+scheduler_logic,195
 instrumentation,38
 advanced_past_missing_inline,234
 BPF_objects_emitted,0
@@ -12,3 +12,7 @@ previous_compiled_affected,209
 previous_own_admitted_affected,35
 host_controls_passed,81
 source_order_diagnostic_emitted,0
+retired_focused_work_trees,2
+retired_tree_allocated_bytes,8192
+raw_outputs_removed,0
+trace_forwarding_wrappers,1

@@ -203,6 +203,9 @@ def owner(cause, candidates):
     if category == 'assembly_decode': return 'P'
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
+    if 'native inline frames require EBPFOS_NATIVE_INLINE_IR' in cause: return 'WK'
+    if 'native inline template target differs from source module' in cause: return 'SC'
+    if category == 'kernel-globals' and 'live Linux allocation lacks real kernel storage' in cause: return 'U'
     if 'LLVM crash during DWARF finalization' in cause: return 'WK'
     if 'LLVM crash in finite-memory loop edge splitting' in cause: return 'U'
     if 'missing direct-call debug location' in cause:
@@ -212,6 +215,7 @@ def owner(cause, candidates):
     # Callable values/closed indirect targets stay with SC, pointer proofs V.
     if category == 'unresolved_symbol': return 'P'
     if cause == 'native-boundary: source ABI differs from matching-image FUNC_PROTO': return 'P'
+    if cause == 'native-boundary: outside module function lacks a checked native binding': return 'P'
     if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
     if category == 'instruction' and 'last insn is not an exit or jmp' in cause: return 'U'
