@@ -1,0 +1,12 @@
+check,count,result,publication_states
+registry-ordinary,3,pass,0
+registry-opaque,3,pass,0
+registry-chain,3,pass,0
+registry-untyped,3,pass,0
+registry-publish,3,pass,6
+registry-null-publications,4,pass,6
+three publication body comparisons,21,zero differences across seven functions per round,6
+native-host differential,8,16 outputs match; diagnostic only,0
+legacy pointer-state publication,1,pass,2
+native object registry code relocations,6,6 to 0; all five real source code relocations preserved,0
+KVM,0,not run; WK owns admission and closure,0

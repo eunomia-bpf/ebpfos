@@ -2860,6 +2860,7 @@ struct Lower:PassInfoMixin<Lower> {
     // Build dependency references after replacing trampoline values: a
     // candidate can itself denote another binding and must name that entry.
     targetReferences.replaceTargetArrays(candidateTables,[&](Function *target){return a.prototype(target);});
+    targetReferences.replaceBindingStates(*global,[&](Function *target){return a.prototype(target);});
     targetReferences.publish();
     if(const char *report=std::getenv("EBPFOS_STATIC_BINDINGS_OUT")) {
       json::Array storage;
@@ -2921,7 +2922,11 @@ struct Bind:PassInfoMixin<Bind> {
             selects=reference==ConstantStruct::get(reference->getType(),{
               ConstantInt::get(Type::getInt64Ty(m.getContext()),ebpfos::sourceFunctionIdentity(*entry)),
               fields[4]});
-          if(selects)fields[3]=target;
+          if(selects) {
+            if(auto *type=dyn_cast<StructType>(fields[3]->getType()))
+              fields[3]=ebpfos::StaticTargetReferences::publishedReference(m,*target,type);
+            else fields[3]=target; // Previously serialized pointer states.
+          }
           rows.push_back(ConstantStruct::get(cast<StructType>(record->getType()),fields));
         }
         table->setInitializer(ConstantArray::get(cast<ArrayType>(array->getType()),rows));

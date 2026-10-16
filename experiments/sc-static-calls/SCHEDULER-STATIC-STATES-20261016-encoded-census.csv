@@ -1,0 +1,24 @@
+function,instruction,value,targets,action
+bpf_do_misc_fixups,962,"trunc (i64 sub (i64 ptrtoint (ptr @arch_bpf_timed_may_goto to i64), i64 ptrtoint (ptr @__bpf_call_base to i64)) to i32)",__bpf_call_base;arch_bpf_timed_may_goto,no rewrite; no new permission
+bpf_do_misc_fixups,1282,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1289,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1296,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1303,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1310,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1317,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1324,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1331,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1338,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1723,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,1849,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+bpf_do_misc_fixups,2128,ptrtoint (ptr @__bpf_call_base to i64),__bpf_call_base,no rewrite; no new permission
+bpf_jit_subprogs,679,ptrtoint (ptr @__bpf_call_base to i32),__bpf_call_base,no rewrite; no new permission
+ftrace_return_to_handler,315,ptrtoint (ptr @panic to i64),panic,no rewrite; no new permission
+ftrace_return_to_handler,315,ptrtoint (ptr @panic to i64),panic,no rewrite; no new permission
+function_no_repeats_trace_call,91,ptrtoint (ptr @return_to_handler to i64),return_to_handler,no rewrite; no new permission
+function_no_repeats_trace_call,102,ptrtoint (ptr @return_to_handler to i64),return_to_handler,no rewrite; no new permission
+function_no_repeats_trace_call,105,ptrtoint (ptr @return_to_handler to i64),return_to_handler,no rewrite; no new permission
+function_stack_no_repeats_trace_call,34,ptrtoint (ptr @return_to_handler to i64),return_to_handler,no rewrite; no new permission
+function_stack_no_repeats_trace_call,49,ptrtoint (ptr @return_to_handler to i64),return_to_handler,no rewrite; no new permission
+function_stack_no_repeats_trace_call,52,ptrtoint (ptr @return_to_handler to i64),return_to_handler,no rewrite; no new permission
+native_kick_ap,89,ptrtoint (ptr @start_secondary to i64),start_secondary,no rewrite; no new permission

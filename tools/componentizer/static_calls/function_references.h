@@ -54,6 +54,55 @@ struct StaticTargetReferences {
       old->replaceAllUsesWith(replacement);old->eraseFromParent();
     }
   }
+  // The initial/selected state is publication metadata too. Convert it only
+  // after trampoline replacement, so a binding used as another binding's
+  // initial target retains that binding's identity rather than its old stub.
+  template<class Prototype>
+  void replaceBindingStates(llvm::GlobalVariable &old,Prototype prototype) {
+    using namespace llvm;
+    auto *array=cast<ArrayType>(old.getValueType());
+    auto *record=cast<StructType>(array->getElementType());
+    SmallVector<Type *> fields(record->elements());fields[2]=type;fields[3]=type;
+    auto *replacementRecord=StructType::get(module.getContext(),fields);
+    SmallVector<Constant *> rows;
+    for(unsigned index=0;index<array->getNumElements();++index) {
+      auto *row=cast<ConstantStruct>(old.getInitializer()->getAggregateElement(index));
+      SmallVector<Constant *> values;
+      for(auto &field:row->operands())values.push_back(cast<Constant>(field));
+      auto identity=cast<ConstantInt>(cast<ConstantStruct>(values[0])->getOperand(0))->getZExtValue();
+      auto *entry=identities.at(identity);
+      // Keep the exact source state, including an unrepresentable literal,
+      // without emitting another stored code address. Unresolved states have
+      // an open binding and cannot be published by the normal binding pass.
+      entry->setMetadata("ebpfos.binding.initial",MDNode::get(module.getContext(),
+        ConstantAsMetadata::get(values[2])));
+      for(unsigned state:{2u,3u}) {
+        if(auto *target=dyn_cast<Function>(values[state]->stripPointerCastsAndAliases()))
+          values[state]=reference(*target,prototype(target));
+        else if(isa<ConstantPointerNull>(values[state]))
+          values[state]=ConstantStruct::get(type,{ConstantInt::get(Type::getInt64Ty(module.getContext()),0),values[4]});
+        else values[state]=ConstantAggregateZero::get(type);
+      }
+      rows.push_back(ConstantStruct::get(replacementRecord,values));
+    }
+    auto *replacementType=ArrayType::get(replacementRecord,rows.size());
+    auto *replacement=new GlobalVariable(module,replacementType,true,old.getLinkage(),
+      ConstantArray::get(replacementType,rows));
+    replacement->takeName(&old);replacement->setSection(old.getSection());
+    old.replaceAllUsesWith(replacement);old.eraseFromParent();
+  }
+  static llvm::Constant *publishedReference(llvm::Module &module,llvm::Function &target,
+                                            llvm::StructType *type) {
+    using namespace llvm;
+    if(auto *references=module.getNamedMetadata("ebpfos.static.function.references"))
+      for(auto *row:references->operands()) {
+        auto *function=row->getNumOperands()==3 ? dyn_cast_or_null<ValueAsMetadata>(row->getOperand(2)) : nullptr;
+        if(!function || function->getValue()!=&target)continue;
+        return ConstantStruct::get(type,{cast<ConstantAsMetadata>(row->getOperand(0))->getValue(),
+          cast<ConstantAsMetadata>(row->getOperand(1))->getValue()});
+      }
+    report_fatal_error("selected binding target has no typed publication reference");
+  }
   void publish() {
     using namespace llvm;
     auto &context=module.getContext();auto *word=Type::getInt64Ty(context),*integer=Type::getInt32Ty(context);

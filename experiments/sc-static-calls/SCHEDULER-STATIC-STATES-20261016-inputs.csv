@@ -1,0 +1,9 @@
+path,bytes,sha256
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+/workspaces/repository/.build/sc-binding-states-20261016/source/tools/componentizer/static_calls/pass.cpp,175333,7751eb625392aa19a760ba695660b4775cb36d1054ff85860206a11186e07493
+/workspaces/repository/.build/sc-binding-states-20261016/source/tools/componentizer/static_calls/function_references.h,7278,bcea7ab61e57bc7f0ab092068212005fa084b062741bd206596e1e706bb76d92
+/workspaces/repository/.build/sc-binding-states-20261016/source/tools/componentizer/static_calls/test_registry_references.cpp,8678,7f705a8c2529b3e13e70661d054404ffe40c7096de9796b306ca7dcf6470f138
+/workspaces/repository/.build/sc-binding-states-20261016/source/tools/componentizer/static_calls/README.md,13385,44b74a808ebebee05c4267962e2ab4664cb62c2936c0a592b68ca47857267115
+/workspaces/repository/.build/sc-binding-states-20261016/bindings.so,9721296,63cdf24005d377067670ba34a1c6cea50cb6aa8fbba0adf99167ed61ad224c25
+/workspaces/repository/.build/sc-binding-states-20261016/baseline-bindings.so,9706296,a95626de3b03f3fa87421925bf1a6c1cc508560aca3e5f3c6d361691ac016d3d
