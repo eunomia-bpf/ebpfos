@@ -269,3 +269,12 @@ the failed descriptor-starved setup and archived-controller replay remain in
 packaged component/manifest members and 116 guest tools; each member
 was byte-checked before deletion. No borrowed image, SDK, runtime input,
 earlier EV evidence or other lane's build was removed.
+
+After result commit `c999d6064` was pushed, the owned
+`ev-eval-20261016-10` build tree was removed: 186 files,
+161,682,187 logical bytes and 162,136,064 allocated
+bytes. [Cleanup extract](state-cleanup.csv). The raw directory retains all
+KVM outputs, commands, executed sources, 64 actually packaged
+component/manifest members and 88 guest tools. Each archived member
+was byte-checked before deletion. Borrowed image/SDK/runtime inputs,
+earlier evidence and other lanes' builds remain.
