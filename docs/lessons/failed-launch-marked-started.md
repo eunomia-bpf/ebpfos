@@ -4,6 +4,18 @@ The successor launch routine changed its launch state and reset diagnostics befo
 
 ## What happened
 
+The October16 [RT missing-export repair/CSVs](../../experiments/rt-live/missing-export-analysis.md)
+repeats the unperformed-operation state error during cold linking. A failed BTF
+lookup skips resolver acquisition, but the zero-initial request descriptor looks
+like an acquired lease and aborts another accepted update. Before KVM reproduces
+errors1/applied0 while restoring278 entries. Only an issued resolver request can
+acquire that lease; preserving the existing uncertainty handling for actual
+requests lets the corrected batch retain the refused resident and publish its
+valid arrival. Native/normal/forced-failure KVM passes4,448 entry checks and
+restores278; no per-function differential, timing or full retirement proof.
+This repairs actual progress state, rather than accepting a missing export or
+changing the source-call path.
+
 On 2026-09-24 [ddffdc54](https://github.com/eunomia-bpf/ebpfos/commit/ddffdc54b9aec82d04f478d539fc1977fa1b727f) moved the check for both `__ebpfos_successor_launch_jit_entry` and `__ebpfos_successor_launch_jit_insnsi` ahead of `launch_state = 1`, trace resets and the fuel assignment. Failure returned `BAD_EXEC`. The patch contains no new regression fixture, raw run or KVM outcome; this lesson records the source-order defect and its repair.
 
 The [whole launch routine at that revision](https://github.com/eunomia-bpf/ebpfos/blob/ddffdc54b9aec82d04f478d539fc1977fa1b727f/tools/component-gen/target_successor_executor.py) returns `OK` early whenever launch state is already nonzero, invokes the JIT only after setting state 1, and sets state 2 after an invocation completes. Inference from that control flow: the old missing-JIT return could make a subsequent attempt skip the entry and could leave error-trace state misleading. No retained execution is claimed to have demonstrated either consequence.

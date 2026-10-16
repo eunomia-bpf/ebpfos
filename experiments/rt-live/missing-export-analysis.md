@@ -105,3 +105,13 @@ there. Promoted controller/manager use
 will need finished scratch after publication. Before/final full KVM outputs
 and failure controls remain. Cleanup follows pushed analysis/extracts and a
 complete deletion inventory; two RT roots remain.
+
+After featuree0d2a2b83 and its extracts were pushed, retired finished missing-
+export scratch:2,320 files/346,019,729 logical bytes, plus prior ready279 main-arm
+superseded verifier/transport bulk:1,116 files/7,699,559 logical bytes. The
+[inventory summary](missing-export-data/retirement.csv) totals3,436 files/
+353,719,288 logical bytes; complete per-file inventory preceded deletion.
+All278 canonical triples, promoted corrected controller/manager, actual image,
+source/control archives and this run's complete before/after KVM outputs remain.
+The prior update_deadline negative verifier logs are explicitly excluded from
+pruning. Two RT build roots remain; no execution, count or cost result changes.

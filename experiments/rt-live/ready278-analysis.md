@@ -106,3 +106,10 @@ All278 selected triples, promoted capacity279 tools, actual image, frozen
 source/graphs, latest complete KVM output and update_deadline failure logs
 remain. Prior WK intake/negative diagnostics remain. Two RT roots remain;
 no execution, count or cost result changes.
+
+After the [missing-export repair](missing-export-analysis.md) featuree0d2a2b83
+and extracts were pushed, its prior-inventory cleanup removed this run's
+superseded main-arm verifier/transport bulk:1,116 files/7,699,559 logical bytes.
+All update_deadline negative verifier logs, selected graphs and source/code/input
+archives remain; the successor retains the latest complete KVM output. No result
+changes.
