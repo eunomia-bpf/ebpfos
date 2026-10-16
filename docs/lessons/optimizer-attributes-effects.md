@@ -84,3 +84,18 @@ genuine facts. Both fresh KVM guests pass; all three BPF objects and every
 native output are byte-identical to `-04`. No observed wrong result or new
 admission gain is attributed to the correction. Instrumentation has effects
 of its own; dropping only readonly does not validate the remaining promises.
+
+## A late bounds failure did not restore a folded return, October16
+
+The [atomic-word hedge](../../experiments/proto/sched-atomic-word-checks/analysis.md)
+adds an error return after Clang has folded its fixture worker's original
+constant-zero return into the caller. Valid timed windows execute, but the
+executed out-of-range control observes the caller's old constant instead of
+the new error. Clearing function/call effect attributes cannot reconstruct
+eliminated return dataflow. The successful timing diagnostic uses a dynamic
+atomic old-word result and checks six error calls as well as all valid full
+word/sum observations; that is not a product propagation repair. Insert new
+failure semantics before interprocedural result folding, or use a failure
+mechanism already represented by the caller. Integer result width alone does
+not reserve or propagate an error. The failed source, IR, guest outputs and
+corrected diagnostic remain separately scoped in the cited raw run.

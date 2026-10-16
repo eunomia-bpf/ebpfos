@@ -134,3 +134,14 @@ compiled guest was not launched. The corrected observer uses its actual channel;
 raw output retains the failed guest separately from the later counterexample.
 
 The October15 [NULL-use PoC/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) admits the actual generic_fillattr object, then BPF_PROG_TEST_RUN returns EPERM before invocation. This image explicitly excludes programs with prog->aux->kop_terminal_effect; an inserted UD2 failure edge sets that property even when the intended input is non-NULL. The separate native boot completes128 cases, but compiled executions remain0. Preserve the operation and refusal; use the permitted component-entry route for a future differential. Raw: results/v-null-use-poc-20261015/differential-bpf-*.gz.
+
+## Atomic bounds diagnostic, October16
+
+The [scheduler atomic-word prototype](../../experiments/proto/sched-atomic-word-checks/analysis.md)
+first loads six two-function programs and then receives EPERM before its
+first timing window. The configured `bpf_prog_test_run` refuses a program with
+`kop_terminal_effect`; none of those invocations is execution evidence.
+Its later integer-result fixture uses the same bounds check with an explicit
+error return and completes the separately recorded calls. This changes the
+diagnostic failure policy, not the kernel restriction or original void
+scheduler body's execution status. Both attempts stay in the cited raw run.

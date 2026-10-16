@@ -1,0 +1,6 @@
+id,root,failure,function,global,line,operand,operation
+4349,cpu_attach_domain,existing terminal operation,cpu_attach_domain,sd_sysctl_cpus,68,0,original lowered memory instruction
+4302,dirty_sched_domain_sysctl,existing terminal operation,dirty_sched_domain_sysctl,sd_sysctl_cpus,68,0,original lowered memory instruction
+3863,sched_cpu_activate,integer -ERANGE bits,sched_cpu_activate,__cpu_active_mask,60,0,original LLVM atomic
+4266,update_sched_domain_debugfs,existing terminal operation,update_sched_domain_debugfs,sd_sysctl_cpus,94,0,original lowered memory instruction
+3865,sched_cpu_deactivate,integer -ERANGE bits,sched_cpu_deactivate,__cpu_active_mask,79,0,original LLVM atomic

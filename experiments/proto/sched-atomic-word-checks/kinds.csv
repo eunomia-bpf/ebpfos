@@ -1,0 +1,5 @@
+kind,originals,before,after,gains,losses
+trace-forwarding wrappers,42,42,42,0,0
+tracepoint/perf instrumentation,173,44,44,0,0
+boot initstub wrappers,8,3,3,0,0
+scheduler logic and initialization,604,182,183,1,0

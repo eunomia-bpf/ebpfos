@@ -1,0 +1,4 @@
+bit,pairs,proof_median_ns,proof_p95_ns,checked_median_ns,checked_p95_ns,paired_added_median_ns,paired_added_p95_ns,copy_added_min_ns,copy_added_max_ns
+0,189,5.9375,5.9375,5.9375,5.9453125,0.0,0.078125,0.0,0.0
+31,189,5.859375,5.9375,5.9375,6.015625,0.078125,0.15625,0.0,0.15625
+63,189,5.859375,5.859375,5.9375,6.015625,0.078125,0.15625,0.078125,0.15625
