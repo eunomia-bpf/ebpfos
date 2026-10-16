@@ -63,3 +63,6 @@ capability. Keep setup stderr beside the corrected negative control.
 ## Empty value records in a boundary census
 
 The October16 [native pointer-field census/diagnostics](../../experiments/p-asm-files/native-pointer-fields-20261016/diagnostics.csv) aborts when `dyn_cast<Argument>` receives an empty `dbg.value` location. A one-location debug intrinsic can still have no value. `dyn_cast_or_null` retains a missing witness and its refusal; the valid empty-location control now completes. A separate conditional-load control initially had stale PHI predecessor labels and is corrected before its semantic refusal is counted. Raw failures and final controls are retained by the [analysis](../../experiments/p-asm-files/native-pointer-fields-20261016/analysis.md).
+
+
+The October16 [public-record control/diagnostics](../../experiments/p-asm-files/native-public-records-20261016/diagnostics.csv) initially appends new debug metadata after a textual LTO summary. LLVM reports a parser error before the intended unaligned-member refusal. A normal LLVM verify/write round trip removes the summary before constructing the control; the valid final module then reaches and fails the ABI classifier. The failed parse is retained separately and supplies no semantic refusal credit.

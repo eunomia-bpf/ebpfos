@@ -31,3 +31,6 @@ Inspect every allocation and append failure before treating an empty or short ou
 ## Related lessons
 
 [Tail-call dependencies](jit-tailcall-dependency-closure.md), [fault-fixup placement](jit-fault-fixup-placement.md), [source versus emitted dependencies](jit-return-thunk-closure.md).
+
+
+The October16 [native word-record comparison/CSVs](../../experiments/p-asm-files/native-public-records-20261016/analysis.md) has a diagnostic recurrence: `objdump -r -j` with the target code-section selector returns no rows even though `-dr` shows relocations. That empty selection cannot establish zero dependencies. The corrected ELF RELA reader retains19 actual code relocations per body, all equal, alongside equal808-byte code. This is a read-only native comparison, with no JIT movement, runtime or verifier change. The empty-reader attempt stays in its [diagnostics](../../experiments/p-asm-files/native-public-records-20261016/diagnostics.csv).

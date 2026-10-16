@@ -1,0 +1,16 @@
+role,path,sha256
+exporter,/tmp/p-public-record-20261016/export-final,a4e5a216bc9123f50db00a05fff250a3814fe639a66525e87a918f7774a19866
+frozen native importer,/tmp/p-public-record-20261016/types.so,5326e8e8c6f7cff604bbdff8a0e23366cefbb3f1f16e5e9c50d584a416d87dbe
+prior native IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-fields/native.bc,2ed6b6397ac72ece50735073c7bcd40c5f6881d10a7565a27cee617004d26bcd
+new native IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/public-record-formals/native.bc,0c7aa2b225b1e669065eff879d0ff8b23207b76b8d4bec1124fcc18ac8c97fc3
+linked image,/workspaces/repository/.build/p-native-binding-bulk-20261014/public-record-formals/image/arch/x86/boot/bzImage,002fb71a8b9d08f3fc20882af25c31b62911a53d088ba0686a439b3ea9b8a647
+native ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/public-record-formals/image/vmlinux,9bd3bb7d5fb67d91531f155efa352604ad40de505e5045e7e7bbeca6ff9d82db
+compiler catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/public-record-formals/compiler.def,88ce7ece4b622edb1f2fe3cd552638e14e41e3ba6ed5b784f1b47b2c147a8c53
+registration catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/public-record-formals/registration.def,a5dc53b42b66da61185fbc3734532fdd36bd906eafecafba4f7e5893a6c02c55
+family executable,/tmp/p-public-record-20261016/final-family/family,68f9f86659baf3f92b3ed2186e0f67b9a250c67603e2161d2be88142a85b1294
+source caller __x64_sys_brk,/tmp/p-public-record-20261016/units/12067.bc,ab94c667aa8f757531fc0a5eb5f94bc35df4dc699860c8d2894693834933a9cd
+source caller vm_brk_flags,/tmp/p-public-record-20261016/units/12088.bc,1fe9d8b55c2b056928d2ce2492b57ac7ee32ae2ad5076e8e9ae2b4a3dba847bc
+pahole1.31,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole.bin,fd3e5d6cc48cd5fc998cf4a24964731a2be0f3c99876a044be7518b34c513d15
+generator source,/workspaces/repository/tools/componentizer/native_set/export_body_abi.cpp,83ecd7732a089986fac992aad540728fe0244598dd31c05ee884438c60645821
+family source,/workspaces/repository/tools/componentizer/native_set/test_public_record_formals.py,3eae21e8fc139b22a5c06595978ea75f232b47bcbce3dd57cc8530ac14169137
+frozen source base,git,e913fddc49b1183a4f7897d0df003dce1bd00b7a

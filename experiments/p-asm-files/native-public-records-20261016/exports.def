@@ -1,0 +1,1 @@
+NATIVE_FUNCTION(do_brk_flags, __ebpfos_native_abi_do_brk_flags, KF_DESTRUCTIVE)

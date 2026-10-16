@@ -1,0 +1,75 @@
+family,control,status
+public word record,ordinary-two-records,exported
+public word record,typedef-array-element,exported
+public word record,modified-stack-contents,exported
+public word record,private-linkage,refused
+public word record,local-source-interface,refused
+public word record,fastcc,refused
+public word record,other-C-ABI,refused
+public word record,other-language,refused
+public word record,big-endian,refused
+public word record,missing-formal-home,refused
+public word record,partial-address-description,refused
+public word record,caller-owned-address,refused
+public word record,oversized-home,refused
+public word record,multiple-homes,refused
+public word record,position-conflict,refused
+public word record,record-width-mismatch,refused
+public word record,record-contract,refused
+public word record,record-union,refused
+public word record,varargs,refused
+public word record,special-parameter-convention,refused
+public word record,unaligned-integer-member,refused
+existing exporter,C export of actual optimized one-argument body,PASS
+existing exporter,bulk aliases select one physical export,PASS
+existing exporter,bulk matching ABI and original body remain unchanged,PASS
+existing exporter,bulk declared exports are idempotent,PASS
+existing exporter,bulk removed-argument contracts still refuse,PASS
+existing exporter,original native body instructions unchanged,PASS
+existing exporter,4096 generic host result-and-store comparisons,PASS
+existing exporter,existing provider name with the same source-formal proof,PASS
+existing exporter,existing provider name collision refuses,PASS
+existing exporter,killed erased debug value is not an argument value,PASS
+existing exporter,killed live debug value cannot establish a formal map,PASS
+existing exporter,live source argument contract remapped,PASS
+existing exporter,erased contracted formal refuses,PASS
+existing exporter,undeclared request refuses,PASS
+existing exporter,missing member body refuses,PASS
+existing exporter,missing debug formal refuses,PASS
+existing exporter,ambiguous formal refuses,PASS
+existing exporter,C body without optimized signature refuses,PASS
+existing exporter,retained integer width must match physical return,PASS
+existing exporter,symbol collision refuses,PASS
+existing exporter,explicit erased uncontracted pointer exports,PASS
+existing exporter,unknown erased pointer refuses,PASS
+existing exporter,missing erased pointer witness refuses,PASS
+existing exporter,late erased pointer witness refuses,PASS
+existing exporter,erased pointer contract refuses,PASS
+existing exporter,erased pointer acquire interface refuses,PASS
+existing exporter,erased pointer release interface refuses,PASS
+existing exporter,live context expression survives source-formal projection,PASS
+existing exporter,context expression referring to erased formal refuses,PASS
+existing exporter,unknown function contract refuses,PASS
+existing exporter,escaped context identifier refuses,PASS
+existing exporter,exact Boolean debug value maps beside erased source pointer,PASS
+existing exporter,different Boolean conversion width refuses,PASS
+existing exporter,signed Boolean conversion refuses,PASS
+existing exporter,erased pointer variable annotation refuses,PASS
+existing exporter,erased pointer type annotation refuses,PASS
+existing exporter,erased pointer pointee qualifier annotation refuses,PASS
+existing exporter,complete ordinary C scalar record register ABI,PASS
+existing exporter,scalar-only record argument and result C registers,PASS
+existing exporter,"4096 scalar-record argument, result and store host comparisons",PASS
+existing exporter,scalar record parameter contract refuses,PASS
+existing exporter,scalar record physical width mismatch refuses,PASS
+existing exporter,incomplete physical register fragments refuse,PASS
+existing exporter,shifted physical register fragment refuses,PASS
+existing exporter,bounded signed/unsigned bitfield result registers,PASS
+existing exporter,original bitfield bodies and callers remain unchanged,PASS
+existing exporter,overlapping bitfields refuse,PASS
+existing exporter,zero-width described bitfield refuses,PASS
+existing exporter,bitfield exceeds underlying integer width refuses,PASS
+existing exporter,bitfield result width mismatch refuses,PASS
+existing exporter,unmoved pointer argument contracts remain,PASS
+existing exporter,32768 signed/unsigned bitfield results and complete store host pairs,PASS
+existing exporter,pointer-bearing value record preserves its pointer,PASS

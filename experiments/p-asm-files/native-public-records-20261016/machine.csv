@@ -1,0 +1,3 @@
+function,bytes,sha256,code_relocations,instructions,metadata_relocations
+do_brk_flags,808,11a6e97d14f4cfd1c16cafc23f80e4a727603f739d7c1f2e06d443b5aec13500,19,187,0
+__ebpfos_native_abi_do_brk_flags,808,11a6e97d14f4cfd1c16cafc23f80e4a727603f739d7c1f2e06d443b5aec13500,19,187,0

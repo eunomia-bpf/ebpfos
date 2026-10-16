@@ -1,0 +1,7 @@
+function,id,arm,rc,diagnostic
+__x64_sys_brk,12067,before,-6,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+vm_brk_flags,12088,before,-6,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_brk,12067,after,0,"native inline get_current in __x64_sys_brk: refused frame: non-scalar, computational or multi-block boundary uses existing lowering
+native inline get_current in __x64_sys_brk: refused frame: non-scala"
+vm_brk_flags,12088,after,0,"native inline get_current in vm_brk_flags: refused frame: non-scalar, computational or multi-block boundary uses existing lowering
+"

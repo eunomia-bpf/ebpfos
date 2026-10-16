@@ -1,0 +1,2 @@
+function,native_body,native_symbol,physical_arguments,pointer_record_registers,scalar_record_registers,source_arguments,status
+do_brk_flags,do_brk_flags,__ebpfos_native_abi_do_brk_flags,5,0,True,5,exported

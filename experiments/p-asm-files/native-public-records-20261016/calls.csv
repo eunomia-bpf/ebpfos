@@ -1,0 +1,3 @@
+function,real_body,native_root,calls,call
+__x64_sys_brk,True,False,1,"%119 = call i32 @__ebpfos_native_abi_do_brk_flags(ptr noundef nonnull %3, ptr noundef %118, i64 noundef %56, i64 noundef %89, i64 0) #20, !dbg !63705, !range !63707, !ebpfos.native.entry !56715"
+vm_brk_flags,True,False,1,"%52 = call i32 @__ebpfos_native_abi_do_brk_flags(ptr noundef nonnull %5, ptr noundef %51, i64 noundef %0, i64 noundef %17, i64 %6) #17, !dbg !63350, !range !63351, !ebpfos.native.entry !56712"

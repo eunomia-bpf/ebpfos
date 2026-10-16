@@ -4,6 +4,8 @@
 #include "declarations.h"
 #include "debug_scalar_arguments.h"
 #include "source_formal_annotations.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/TargetParser/Triple.h"
 
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -268,6 +270,107 @@ static bool scalarRecord(DIType *source, std::set<DIType *> &seen) {
   return memberSeen;
 }
 
+// The supported SysV INTEGER subset has ordinary integer leaves, naturally
+// aligned at every offset. Packed/bitfield, floating, enum and pointer records
+// need their explicit existing value witnesses rather than this ABI fallback.
+static bool publicIntegerWord(DIType *type,uint64_t offset=0) {
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(type)) {
+    auto tag=alias->getTag();
+    if(!alias->getAnnotations().empty() || (tag!=dwarf::DW_TAG_typedef &&
+        tag!=dwarf::DW_TAG_const_type && tag!=dwarf::DW_TAG_volatile_type))return false;
+    type=alias->getBaseType();
+  }
+  if(auto *basic=dyn_cast_or_null<DIBasicType>(type)) {
+    unsigned bits=basic->getSizeInBits();
+    return (bits==8 || bits==16 || bits==32 || bits==64) && !(offset%bits) &&
+        (basic->getEncoding()==dwarf::DW_ATE_signed || basic->getEncoding()==dwarf::DW_ATE_unsigned ||
+         basic->getEncoding()==dwarf::DW_ATE_signed_char || basic->getEncoding()==dwarf::DW_ATE_unsigned_char);
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(type);if(!record)return false;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=record->getBaseType();DIType *storage=element;
+    while(auto *alias=dyn_cast_or_null<DIDerivedType>(storage))storage=alias->getBaseType();
+    if(!storage || !storage->getSizeInBits())return false;
+    for(uint64_t at=0;at<record->getSizeInBits();at+=storage->getSizeInBits())
+      if(!publicIntegerWord(element,offset+at))return false;
+    return true;
+  }
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  for(DINode *node:record->getElements()) {
+    auto *field=dyn_cast<DIDerivedType>(node);
+    if(!field || field->getTag()!=dwarf::DW_TAG_member || field->isBitField() ||
+        !publicIntegerWord(field->getBaseType(),offset+field->getOffsetInBits()))return false;
+  }
+  return true;
+}
+
+// A public SysV C interface fixes the source argument order even when Clang
+// describes a by-value word only through its stack home. That home may already
+// contain a modified value; it is not evidence for the incoming SSA bits.
+// Recover only the C ABI's unchanged one-word scalar record, with a complete
+// source formal and no hidden/special parameter convention. Private/IPO
+// interfaces still require their existing value/fragment witnesses.
+static void publicRecordFormals(Function &body,
+    SmallVectorImpl<DILocalVariable *> &variables, SmallVectorImpl<uint64_t> &fragments) {
+  auto *scope=body.getSubprogram();
+  if(!scope || !scope->getType() || scope->isLocalToUnit() || !scope->getUnit() ||
+      !body.hasExternalLinkage() || body.getCallingConv()!=CallingConv::C || body.isVarArg() ||
+      body.getAddressSpace() || body.hasFnAttribute(Attribute::Naked))return;
+  Triple target(body.getParent()->getTargetTriple());
+  const auto &layout=body.getParent()->getDataLayout();
+  if(target.getArch()!=Triple::x86_64 || !target.isOSLinux() ||
+      !layout.isLittleEndian() || layout.getPointerSizeInBits(0)!=64 ||
+      layout.isNonIntegralAddressSpace(0) ||
+      (scope->getType()->getCC() && scope->getType()->getCC()!=dwarf::DW_CC_normal))return;
+  switch(scope->getUnit()->getSourceLanguage()) {
+  case dwarf::DW_LANG_C: case dwarf::DW_LANG_C89: case dwarf::DW_LANG_C99:
+  case dwarf::DW_LANG_C11: case dwarf::DW_LANG_C17: break;
+  default:return;
+  }
+  auto signature=scope->getType()->getTypeArray();
+  if(signature.size()!=body.arg_size()+1)return;
+  for(Argument &a:body.args()) {
+    if(variables[a.getArgNo()] && variables[a.getArgNo()]->getArg()!=a.getArgNo()+1)return;
+    for(Attribute attr:body.getAttributes().getParamAttrs(a.getArgNo()))
+      if(attr.hasAttribute(Attribute::ByVal) || attr.hasAttribute(Attribute::ByRef) ||
+          attr.hasAttribute(Attribute::StructRet) || attr.hasAttribute(Attribute::InAlloca) ||
+          attr.hasAttribute(Attribute::Preallocated) || attr.hasAttribute(Attribute::InReg) ||
+          attr.hasAttribute(Attribute::Nest) || attr.hasAttribute(Attribute::SwiftSelf) ||
+          attr.hasAttribute(Attribute::SwiftError))return;
+  }
+  for(Argument &a:body.args()) {
+    unsigned index=a.getArgNo();if(variables[index] || !a.getType()->isIntegerTy())continue;
+    unsigned bits=a.getType()->getIntegerBitWidth();
+    if(bits!=8 && bits!=16 && bits!=32 && bits!=64)continue;
+    auto *type=dyn_cast_or_null<DIType>(signature[index+1]);
+    std::set<DIType *> seen;
+    if(!type || registerType(type,a.getType()) || !scalarRecord(type,seen))continue;
+    DIType *record=type;while(auto *alias=dyn_cast<DIDerivedType>(record))record=alias->getBaseType();
+    if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->getSizeInBits()!=bits ||
+        record->getAlignInBits()>64 || !publicIntegerWord(type))continue;
+    DILocalVariable *formal=nullptr;bool valid=true;
+    for(Instruction &instruction:body.getEntryBlock()) {
+      auto *declare=dyn_cast<DbgDeclareInst>(&instruction);if(!declare)continue;
+      auto *variable=declare->getVariable();
+      if(variable->getScope()!=scope || variable->getArg()!=index+1)continue;
+      int64_t offset=0;
+      auto *storage=dyn_cast_or_null<AllocaInst>(GetPointerBaseWithConstantOffset(declare->getAddress(),offset,layout));
+      auto *count=storage?dyn_cast<ConstantInt>(storage->getArraySize()):nullptr;
+      if(variable->getType()!=type || !variable->getAnnotations().empty() ||
+          declare->getExpression()->getNumElements() || !storage || offset ||
+          storage->getAddressSpace() || !count || !count->isOne() ||
+          !storage->getAllocatedType()->isSized() ||
+          layout.getTypeAllocSize(storage->getAllocatedType()).isScalable() ||
+          layout.getTypeAllocSize(storage->getAllocatedType()).getFixedValue()*8!=bits ||
+          (formal && formal!=variable)){valid=false;break;}
+      formal=variable;
+    }
+    if(valid && formal) {
+      variables[index]=formal;fragments[index]=bits==64?~uint64_t(0):(uint64_t(1)<<bits)-1;
+    }
+  }
+}
+
 static DIType *physicalDescription(DIBuilder &debug, DIType *source, Type *physical, bool &adapted,
                                    bool pointerArgument = false) {
   if (registerType(source, physical)) return source;
@@ -411,6 +514,7 @@ int main(int argc, char **argv) {
         previous = variable;
         fragments[argument->getArgNo()] |= mask;
       }
+    if(mapping)publicRecordFormals(*body,variables,fragments);
     auto signature = mapping ? scope->getType()->getTypeArray() : DITypeRefArray();
     std::set<unsigned> live;
     std::map<unsigned, SmallVector<unsigned, 4>> split;

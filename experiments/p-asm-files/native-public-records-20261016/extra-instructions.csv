@@ -1,0 +1,8 @@
+kind,added,removed,evidence
+entry glue,0,0,identical full 808-byte code and 19 populated relocations
+argument copies,0,0,identical full 808-byte code and 19 populated relocations
+spills,0,0,identical full 808-byte code and 19 populated relocations
+checks,0,0,identical full 808-byte code and 19 populated relocations
+boundary calls,0,0,identical full 808-byte code and 19 populated relocations
+global loads,0,0,identical full 808-byte code and 19 populated relocations
+forwarding wrappers,0,0,identical full 808-byte code and 19 populated relocations

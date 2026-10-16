@@ -1,0 +1,6 @@
+attempt,result,reason
+first unaligned-member control,parse failure; no semantic refusal credited,text appended metadata after LTO summary; LLVM verify/write round trip removes summary before constructing control
+first relocation selector,zero selected rows withdrawn,objdump -r -j target-code-section returned no rows; -dr records and direct ELF RELA reader retain all 19 relocations in each body
+completed WK build,retired input not reused or copied,borrow active113039 prepared source in place; paired imports use the same two named extracted units
+native inline frame messages,import exit0 with retained diagnostics,get_current computational boundary stays on existing lowering; no claim that inline assembly or full compilation is solved
+native build warnings,image links and registers,configured header and objtool .eh_frame warnings retained; no BPF load or verifier-budget change
