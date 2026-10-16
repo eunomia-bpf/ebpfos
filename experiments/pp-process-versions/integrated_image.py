@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Append PP support to RT's retained native aggregate, preserving its BTF IDs."""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+import traceback
+import zipfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ['work', 'out', 'rt-image', 'rt-inputs', 'rt-commands', 'machine', 'native-set', 'source']:
+        p.add_argument('--'+name, type=Path, required=True)
+    a = p.parse_args()
+    work, out = a.work.resolve(), a.out.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+
+    def pack(name, body):
+        (out/(name+'.gz')).write_bytes(gzip.compress(body))
+
+    def run(label, args, **kw):
+        args = list(map(str, args))
+        r = subprocess.run(args, capture_output=True, **kw)
+        pack(label+'.log', json.dumps(dict(argv=args, rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr)
+        print(label, r.returncode, flush=True)
+        if r.returncode:
+            raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-1800:])
+        return r.stdout
+
+    try:
+        pack('integrated_image.py', Path(__file__).read_bytes())
+        native = work/'native'
+        native.mkdir()
+        for name in ['function_entries.c', 'function_contract.h', 'function_binding.h', 'syscall_kfuncs.h', 'function_views.c', 'function_views.h']:
+            data = (ROOT/'kernel/kernel/ebpfos'/name).read_bytes()
+            (native/name).write_bytes(data)
+            pack(name, data)
+        for name in ['probe.c', 'abi.h', 'append_function_types.cpp']:
+            data = (HERE/name).read_bytes()
+            (native/name).write_bytes(data)
+            pack(name, data)
+        pahole = work/'pahole'
+        pahole.mkdir()
+        with tarfile.open(ROOT/'results/pp-aligned-image-20261016-01/pahole-tools.tar.gz') as archive:
+            archive.extractall(pahole, filter='data')
+        env = dict(os.environ, LD_LIBRARY_PATH=str(pahole))
+        commands = json.loads(gzip.decompress(a.rt_commands.read_bytes()))
+        saved = next(r['argv'] for r in commands if r['label'] == 'compile-entry')
+        flags = saved[:saved.index('-c')]
+        flags[1] = '-I'+str(native)
+        for name in ['function_entries', 'function_views', 'probe']:
+            args = [*flags, '-MD', '-MF', native/(name+'.d'), '-c', native/(name+'.c'), '-o', native/(name+'.o')]
+            if name == 'probe':
+                args[1:1] = ['-DPP_BUILTIN', '-DPP_PROCESS_VIEWS']
+            run(name+'-build', args)
+            pack(name+'.o', (native/(name+'.o')).read_bytes())
+            pack(name+'.d', (native/(name+'.d')).read_bytes())
+        run('view-btf', [pahole/'pahole', '-j1', '--btf_encode_detached='+str(native/'views.btf'),
+                        '--btf_features=decl_tag,decl_tag_kfuncs,type_tag', native/'function_views.o'], env=env)
+        pack('views.btf', (native/'views.btf').read_bytes())
+        run('append-tool-build', ['clang++-18', '-O2', '-std=c++17', '-I', ROOT/'kernel/tools/lib',
+                                 native/'append_function_types.cpp',
+                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
+                                 '-lelf', '-lz', '-lzstd', '-o', native/'append-function-types'])
+        run('append-function-types', [native/'append-function-types', a.rt_image, native/'views.btf',
+                                     native/'seed.btf', 'bpf_ebpfos_function_view_open_pure'])
+        pack('seed.btf', (native/'seed.btf').read_bytes())
+        archive = work/'extra.a'
+        run('extra-archive', ['llvm-ar-18', 'cDPrST', archive, *[native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]])
+        order = run('extra-initcalls', ['perl', a.source/'scripts/generate_initcall_order.pl', 'extra.a'],
+                    cwd=work, env=dict(os.environ, NM='llvm-nm-18', objtree=str(work), PARALLELISM='1')).decode()
+        order = re.sub(r'(\.initcall[0-9a-z]+\.init\s*:\s*\{)',
+                       lambda m: m[0]+'\n *('+m[0].split(':')[0].strip()+');', order)
+        script = work/'extra.lds'
+        script.write_text(order)
+        pack('extra.lds', order.encode())
+        run('append-machine', ['ld.lld-18', '--threads=1', '-m', 'elf_x86_64', '-mllvm', '-import-instr-limit=5',
+                               '-z', 'noexecstack', '-r', '-T', script, '-o', work/'vmlinux.o', a.machine,
+                               *[native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]])
+        frozen = work/'frozen'
+        with zipfile.ZipFile(a.rt_inputs) as archive:
+            for name in archive.namelist():
+                if name.startswith('frozen/'):
+                    archive.extract(name, work)
+        run('native-link', ['python3', frozen/'tools/componentizer/native_set/relink_registered_image.py',
+                            '--base', '/var/tmp/sc-native-inline-cr4-20261012/image', '--source', a.source,
+                            '--native-set', a.native_set, '--machine-object', work/'vmlinux.o',
+                            '--btf-source', native/'seed.btf', '--output', work/'image', '--raw', out/'image'])
+        for name, path in [('bzImage', work/'image/arch/x86/boot/bzImage'), ('vmlinux', work/'image/vmlinux')]:
+            pack(name, path.read_bytes())
+        pack('inputs.json', json.dumps(vars(a), default=str, indent=2).encode())
+        print('PP/RT image ready', flush=True)
+    except BaseException:
+        pack('failure.log', traceback.format_exc().encode())
+        raise
+
+
+if __name__ == '__main__':
+    main()

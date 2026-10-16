@@ -65,3 +65,15 @@ retained; no guest is run and no missing record is synthesized.
 [Analysis/CSV](../../experiments/sc-static-calls/CPU-SELECTION-20261011.md), raw
 `results/sc-percpu-selection-20261011.tar.gz` (`callback-controls.jsonl`,
 `callback-controls.log`, exact command).
+
+## Parent/child record ordering, 2026-10-16
+
+The [PP/RT integration and CSVs](../../experiments/pp-process-versions/integrated-analysis.md)
+passes both native/compiled KVM arms, but its new C++ parent prints before
+configuring stdout buffering. Parent records reach the shared output file
+after child records, so the collector correctly refuses a claimed ordering
+between courier exit and new-policy use. No record is sorted into place.
+Configure line buffering before the first parent output and rerun both guests
+with the unchanged272 rebased objects. Final ordered output passes; the
+earlier complete pair and collector failure stay in
+`results/pp-integrated-20261016-04/`, final pair in `-05/`.

@@ -1,0 +1,5 @@
+arm,group,before_batches,after_batches,minimum_whole_policy_calls
+native,0,2,6,3072
+native,1,33,37,3072
+compiled,0,99,532,442368
+compiled,1,33,459,435200

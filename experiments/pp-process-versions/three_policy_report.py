@@ -16,9 +16,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--standalone', action='store_true', help='extract only the concurrent workload, without prior regression tables')
     a = p.parse_args()
-    subprocess.run([sys.executable, str(Path(__file__).with_name('delegated_report.py')),
-                    '--run', str(a.run), '--out', str(a.out)], check=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    if not a.standalone:
+        subprocess.run([sys.executable, str(Path(__file__).with_name('delegated_report.py')),
+                        '--run', str(a.run), '--out', str(a.out)], check=True)
     calls, callers, updates, outcomes = [], [], [], []
     for arm in ['native', 'compiled']:
         data = rows(a.run/arm, 'aligned.csv')

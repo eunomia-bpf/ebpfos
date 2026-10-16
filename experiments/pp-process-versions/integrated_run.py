@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Rebase RT's selected ready set and run PP inside its final BusyBox block."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import traceback
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ['work', 'out', 'image', 'vmlinux', 'baseline-image', 'manifest', 'rt-controller',
+                 'rt-manager', 'scheduler-load', 'tools', 'runtime']:
+        p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--prepared', action='store_true', help='reuse a manifest already rebased to this image')
+    a = p.parse_args()
+    work, out = a.work.resolve(), a.out.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+
+    def pack(name, body):
+        (out/(name+'.gz')).write_bytes(gzip.compress(body))
+
+    def run(label, args):
+        args = list(map(str, args))
+        r = subprocess.run(args, capture_output=True)
+        target = out/(label+'.log.gz')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(gzip.compress(json.dumps(dict(argv=args, rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
+        if r.returncode:
+            raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-1800:])
+        return r.stdout
+
+    try:
+        names = ['integrated_run.py', 'integrated_control.cpp', 'aligned_control.cpp', 'aligned_worker.c',
+                 'three_policy_callers.h', 'aligned.h', 'late_view.h', 'delegated_view.h', 'view_courier.c',
+                 'abi.h', 'channels.h', 'manager_client.h', 'view_manager.h', 'view_manager.bpf.c']
+        for name in names:
+            pack(name, (HERE/name).read_bytes())
+        tools = work/'tools'
+        tools.mkdir()
+        for name in ['image-link-allocated', 'field-relocate-allocated', 'entry-abi', 'entry-points-emitted']:
+            shutil.copyfile(a.tools/name, tools/name)
+            (tools/name).chmod(0o755)
+            pack(name, (tools/name).read_bytes())
+        selected = json.loads(gzip.decompress(a.manifest.read_bytes()))
+        assert all(r['status'] == 'emitted' for r in selected)
+        pack('baseline.json', json.dumps(selected).encode())
+
+        def prepare(row):
+            row = dict(row)
+            name = row['function']
+            unit = work/'units'/name
+            unit.mkdir(parents=True)
+            source = Path(row['object']).with_name('component-final.bc')
+            run('prepare/'+name+'/image', [tools/'image-link-allocated', source, a.baseline_image, a.vmlinux, unit/'component-final.bc'])
+            run('prepare/'+name+'/fields', [tools/'field-relocate-allocated', a.baseline_image, a.vmlinux, row['fields'],
+                                          unit/'fields.tsv', unit/'types.csv', '--percpu-symbols'])
+            (unit/'entries').write_text(name+'\n')
+            run('prepare/'+name+'/abi', [tools/'entry-abi', unit/'component-final.bc', a.vmlinux, unit/'entries', unit/'abi.json'])
+            run('prepare/'+name+'/emit', ['llc-18', '-march=bpf', '-mcpu=v4', '-filetype=obj', unit/'component-final.bc', '-o', unit/'component.o'])
+            sites = json.loads(run('prepare/'+name+'/sites', [tools/'entry-points-emitted', a.vmlinux, unit/'abi.json', unit/'component.o']))
+            row.update(object=str(unit/'component.o'), fields=str(unit/'fields.tsv'),
+                       site=next(r for r in sites['entries'] if r['function'] == name))
+            row.pop('next_object', None)
+            row.pop('next_fields', None)
+            if row['site']['status'] != 'prepared':
+                raise RuntimeError(name+': '+row['site']['status'])
+            artifact = out/'artifacts'/name
+            artifact.mkdir(parents=True)
+            for file in ['component.o', 'component-final.bc', 'fields.tsv']:
+                shutil.copyfile(unit/file, artifact/file)
+            row['object'] = str(artifact/'component.o')
+            row['fields'] = str(artifact/'fields.tsv')
+            return row
+
+        if a.prepared:
+            prepared = []
+            for row in selected:
+                row = dict(row)
+                source = Path(row['object']).parent
+                artifact = out/'artifacts'/row['function']
+                artifact.mkdir(parents=True)
+                for name in ['component.o', 'component-final.bc', 'fields.tsv']:
+                    shutil.copyfile(source/name, artifact/name)
+                row.update(object=str(artifact/'component.o'), fields=str(artifact/'fields.tsv'))
+                prepared.append(row)
+        else:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                prepared = list(pool.map(prepare, selected))
+        pack('current-functions.json', json.dumps(prepared).encode())
+        print('Rebased selected RT functions', len(prepared), flush=True)
+        includes = ['-I', ROOT/'kernel/include/uapi', '-I', ROOT/'kernel/tools/lib',
+                    '-I', ROOT/'kernel/tools/include', '-I', '/usr/include/x86_64-linux-gnu']
+        flags = ['-DPP_RT_MANAGER', '-DPP_PIPE_CHANNELS', '-DPP_LATE_VIEWS', '-DPP_DELEGATED_VIEWS', '-DPP_THREE_VIEWS']
+        run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
+                                HERE/'integrated_control.cpp', HERE/'aligned_control.cpp',
+                                '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
+                                '-lelf', '-lz', '-lzstd', '-o', work/'pp-control'])
+        run('worker-build', ['gcc', '-O2', '-static', '-pthread', *flags, HERE/'aligned_worker.c', '-o', work/'aligned-worker'])
+        run('courier-build', ['gcc', '-O2', '-static', HERE/'view_courier.c', '-o', work/'view-courier'])
+        run('view-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *includes,
+                                   '-c', HERE/'view_manager.bpf.c', '-o', work/'pp-manager.o'])
+        files = {'controller': a.rt_controller.resolve(), 'manager.o': a.rt_manager.resolve(),
+                 'scheduler-load': a.scheduler_load.resolve()}
+        for name in ['pp-control', 'aligned-worker', 'view-courier', 'pp-manager.o']:
+            files[name] = work/name
+        for name in ['deny.o', 'allow.o', 'aligned.o']:
+            (work/name).write_bytes(gzip.decompress((a.runtime/(name+'.gz')).read_bytes()))
+            files[name] = work/name
+        for label, path in list(files.items()):
+            pack(label, path.read_bytes())
+        # Only the already selected, rebased ready set is loaded. No whole-image
+        # compiler batch or new function admission search is performed here.
+        for i, row in enumerate(prepared):
+            for key, suffix in [('object', '.o'), ('fields', '.tsv')]:
+                name = str(i)+suffix
+                files[name] = Path(row[key])
+                row[key] = '/'+name
+        manifest = work/'functions.json'
+        manifest.write_text(json.dumps(prepared))
+        files['functions.json'] = manifest
+        workload = work/'rt-workload'
+        workload.write_bytes((ROOT/'experiments/rt-live/workload.sh').read_bytes())
+        files['rt-workload'] = workload
+        sys.path.insert(0, str(ROOT/'experiments/rt-live'))
+        from component_run import guest
+        for arm in ['native', 'compiled']:
+            expected = 1 if arm == 'native' else len(prepared)
+            wrapper = work/(arm+'-workload')
+            wrapper.write_text('#!/bin/busybox sh\nset -e\n/bin/busybox sh /rt-workload\n'
+                               f'if [ ! -e /tmp/pp-once ] && [ "$(cat /tmp/rt-active)" = {expected} ]; then\n'
+                               ' touch /tmp/pp-once\n mkdir /file-store\n mount -t ramfs ramfs /file-store\n'
+                               f' PP_SHARED_COUNT={len(prepared)} /pp-control {arm} > /output/aligned.csv 2> /output/pp-control.log\n'
+                               ' echo $? > /output/aligned.rc\nfi\n')
+            files['workload'] = wrapper
+            launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
+                      f'RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /functions.json /manager.o {arm} > /output/controller.log 2>&1\n'
+                      'echo $? > /output/controller.rc\n')
+            pack(arm+'-workload.sh', wrapper.read_bytes())
+            pack(arm+'-launch.sh', launch.encode())
+            guest(work/'guests', out, a.image.resolve(), files, launch, arm)
+            for name in ['controller.rc', 'aligned.rc']:
+                rc = gzip.decompress((out/arm/(name+'.gz')).read_bytes()).strip()
+                if rc != b'0':
+                    raise RuntimeError(arm+' '+name+' '+repr(rc))
+            print(arm+' integrated KVM passed', flush=True)
+        pack('inputs.json', json.dumps(vars(a), default=str, indent=2).encode())
+    except BaseException:
+        pack('failure.log', traceback.format_exc().encode())
+        raise
+
+
+if __name__ == '__main__':
+    main()

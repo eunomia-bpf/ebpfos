@@ -39,3 +39,17 @@ The [computed scalar storage comparison/CSVs](../../experiments/u-imports/comput
 The [bounded linker-array comparison/CSVs](../../experiments/u-imports/kernel-linker-arrays-20261015/analysis.md) keeps zero-sized linker labels distinct from allocations while reconstructing a complete persistent sequence from exact native ELF/BTF objects. Lower the pointer induction to a proven integer count selecting each real typed object; never fabricate one large boundary allocation. All three scheduler-class walks lose the label representation, two advance to checked-dispatch obligations, and no admission is invented. O2 removes both original loops; a separate whole-loop reader admits at121 instructions with register state, while its one-byte overrun rejects. ELF write flags are not an immutable-value proof and are unnecessary for this address-only selection; current contents and ordinary store checks remain.
 
 The [October16 scheduler regression repair/CSVs](../../experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) reproduces the older uniqueness-guard trap: a compiler-only candidate changes eight failures to ambiguous kernel references and is withdrawn. Ordinary libbpf deduplication must run after the final generated descriptions, before resolving IDs. The repaired L1 encoding removes42 duplicates and retains all24325 native prototypes, tags and parameter names. The complete54-function writer-boundary class advances41/admitted7/lost0; an additional sched_cgroup_fork control admits, recovering all8 lost scheduler admissions. Exact source-write permissions still matter: removing one rq field declaration rejects at the actual store. These are scoped admission results, with no in-place execution or cost measurement.
+
+The [PP/RT integration and CSVs](../../experiments/pp-process-versions/integrated-analysis.md)
+repeats the ambiguity when appending one service's original prototype to a
+retained image. Copying its 13-type closure preserves old numeric IDs but
+duplicates common type names; the unchanged ABI checker refuses an existing
+scheduler argument layout before KVM. The final C++ tool builds split BTF,
+uses libbpf deduplication against an immutable base, then appends only six
+new records. All74,648 old records stay identical in the seed; after native
+linking only four DATASEC records change coordinates/extents. All24,678 old
+FUNC records, qualifiers and contracts remain unchanged. Recursive types,
+arrays, parameter tags, common-type reuse and no-output refusals have host
+controls; the complete272-function rebase and subsequent KVM integration pass.
+The repair preserves nominal uniqueness and the retained base's IDs. Raw
+failed image/preparation and final seed remain retained.

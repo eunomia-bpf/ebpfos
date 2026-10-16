@@ -1,0 +1,10 @@
+raw,stage,kvm_arms,observed_result,scope_or_correction
+results/pp-integrated-image-20261016-01,native image only,0,build0;13 appended records,duplicated common type names later refuse ABI
+results/pp-integrated-20261016-01,host only,0,missing retired ready273 tools,recover exact tools from published SCH compiler archive
+results/pp-integrated-20261016-02,host only,0,ABI6 logical_argument_layout,actual refusal; no guest starts
+results/pp-integrated-20261016-03,host only,0,ABI6; no emitted compatible entry,unchanged layout check still refuses
+results/pp-btf-controls-20261016-01,host only,0,controls0,recursive graph/qualifiers/array/argument tag and two no-output refusals
+results/pp-btf-controls-20261016-02,host only,0,controls0,also verifies existing common-type reuse and original IDs
+results/pp-integrated-image-20261016-02,native image only,0,build0;6 appended records,split BTF deduplicates against immutable base
+results/pp-integrated-20261016-04,native and compiled KVM,2,both controller0/aligned0; collector refusal,parent buffered records out of execution order
+results/pp-integrated-20261016-05,native and compiled KVM,2,both controller0/aligned0; final extraction0,configure parent buffering before its first output
