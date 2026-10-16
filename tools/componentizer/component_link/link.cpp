@@ -165,7 +165,14 @@ public:
     if (!sameUnitType(left, right, seen)) return false;
     for (auto [source, destination] : seen) {
       auto [found, inserted] = mapped.emplace(source, destination);
-      if (!inserted && found->second != destination) return false;
+      if (!inserted && found->second != destination) {
+        // LLVM may retain several identified types with the same complete
+        // physical shape in an already-linked destination. Keep the first
+        // remapping representative; each global still needs its exact shape
+        // and the existing mapped-initializer equality below.
+        std::set<std::pair<Type *,Type *>> equivalent;
+        if (!sameUnitType(found->second,destination,equivalent)) return false;
+      }
     }
     return true;
   }

@@ -1,0 +1,4 @@
+suite,result,host_observations,scope
+compiled_unit_helpers,pass,2049,paired returns; mutable-state refusal
+aggregate_constants,pass,20,expected returns; layout/value/GEP/symbol/writability refusals
+source_pointees,pass,24,expected returns; member/recursive/array/source-contract refusals

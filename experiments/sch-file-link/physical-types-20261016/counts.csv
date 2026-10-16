@@ -1,0 +1,8 @@
+metric,value
+physical_type_refusals_before,20
+physical_type_refusals_after,0
+caller_objects_before,2
+caller_objects_after,22
+new_links_attributable_to_this_rule,0
+last_actual_scheduler_linked,238
+scheduler_total,827

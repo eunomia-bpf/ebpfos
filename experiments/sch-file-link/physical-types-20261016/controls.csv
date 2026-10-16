@@ -1,0 +1,9 @@
+case,accepted,previous_accepted,host_pairs
+scalar,1,0,4097
+array,1,0,4097
+nested,1,0,4097
+tail-padding,1,0,4097
+field-width,0,0,0
+array-length,0,0,0
+array-element-width,0,0,0
+packed-refusal,0,0,0
