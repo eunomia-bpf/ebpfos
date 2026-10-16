@@ -1,5 +1,13 @@
 # Generic live function updates
 
+The current [needed-provider closure step](provider-analysis.md) links184
+entries together (scheduler143 plus41 others), including51 canonical BusyBox
+members. `component.py` and `ondemand_prepare.py --provider-manifest CURRENT`
+resolve missing compiled definitions using ordinary LLVM linking. Existing
+owner tables stay with their imported definitions; all normal ABI/closure
+audits and kernel checks remain. Incompatible packet/convention imports still
+refuse. The call path gains no adapter or runtime lookup.
+
 The current [on-demand scheduler arrival and distinct-version step](arrivals-analysis.md)
 links182 entries together (scheduler141 plus41 others). Manifest rows may carry
 `next_object` and `next_fields` together to prepare a distinct second version;

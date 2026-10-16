@@ -22,6 +22,7 @@ def main():
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--register-entry',type=Path,help='restore packet roots to checked native registers before C export')
     p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
+    p.add_argument('--provider-manifest',type=Path,help='resolve needed compiled definitions from existing emitted artifacts')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
     p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
@@ -53,6 +54,14 @@ def main():
     if len({r['function'] for r in rows})!=len(rows):
         raise ValueError('duplicate component member')
     env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.btf.resolve()))
+    providers={}
+    if a.provider_manifest:
+        data=a.provider_manifest.read_bytes()
+        for row in json.loads(gzip.decompress(data)if a.provider_manifest.suffix=='.gz'else data):
+            if row.get('status')!='emitted':continue
+            name=row['function']
+            if name in providers:raise ValueError('duplicate compiled provider: '+name)
+            providers[name]=dict(ir=str(Path(row['object']).with_name('component-final.bc')),fields=row['fields'])
     commands=[]
     def command(label,args,accepted=(0,)):
         args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env)
@@ -94,6 +103,21 @@ def main():
             # Keep the compiler's checked loop gates intact. simplifycfg can
             # merge their continuation blocks, defeating the structural audit.
             command('c-library'+suffix,['opt-18','-passes=globaldce,verify',exported,'-o',library])
+        # Providers already have their checked C ABI. Let the ordinary LLVM
+        # linker import only needed definitions, including their real callees;
+        # do not generate an adapter, native fallback or substitute body.
+        imported={}
+        if providers:
+            if not a.c_export:raise ValueError('compiled providers require C exports')
+            while True:
+                ordinal=str(len(imported))
+                undefined=set(command('provider-needs'+suffix+'-'+ordinal,['llvm-nm-18','--undefined-only',library]).decode().split())
+                needed=sorted(undefined&providers.keys()-imported.keys())
+                if not needed:break
+                source=library;library=w/('provider-library'+suffix+'-'+ordinal+'.bc')
+                command('providers'+suffix+'-'+ordinal,['llvm-link-18','--only-needed',source,*[providers[name]['ir']for name in needed],'-o',library])
+                imported.update({name:providers[name]for name in needed})
+            (o/('providers'+suffix+'.json.gz')).write_bytes(gzip.compress(json.dumps(imported).encode()))
         if a.private_arguments:
             members=w/('private-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
             source=library;library=w/('private-library'+suffix+'.bc')
@@ -169,6 +193,13 @@ def main():
         selected={row['function'] for row in rows}
         columns=['function','btf_id','offset','size']
         supplied={tuple(row[key] for key in columns) for row in csv.DictReader(io.StringIO(text),delimiter='\t') if row['function'] in selected}
+        if imported:
+            defined=set(command('provider-definitions',['llvm-nm-18','--defined-only',library]).decode().split())
+            for provider in imported.values():
+                # These tables are already in the execution image's coordinates.
+                # Retain existing owner rows only for definitions actually linked.
+                with Path(provider['fields']).open()as stream:
+                    supplied.update(tuple(row[key]for key in columns)for row in csv.DictReader(stream,delimiter='\t')if row['function']in defined)
         supplied.update(tuple(row[key] for key in columns) for row in csv.DictReader(io.StringIO(generated),delimiter='\t'))
         with (w/'fields.tsv').open('w') as stream:
             writer=csv.writer(stream,delimiter='\t',lineterminator='\n');writer.writerow(columns);writer.writerows(sorted(supplied))
