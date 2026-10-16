@@ -42,6 +42,15 @@ Extract with `python3 experiments/eval/native_policy_report.py --raw
 results/ev-eval-20261016-17`. Code counts also reproduce directly from the
 archived compressed native ELFs using `source_code.py --prefix native-oracle`.
 
+After result commit `b4f5a0007` reached origin/main, cleanup archived and
+byte-checked6,050 component/manifest files plus2,185 other inputs/tools and
+native intermediates. Only `.build/ev-eval-20261016-17` was removed:
+8,257 regular files,1.830GB logical/1.831GB allocated, plus31 symlinks unlinked
+without following their targets. Raw logs, both native images, full C/IR,
+executed inputs, frozen tools and report dependencies remain. Result/code
+readers and analyses reproduce after cleanup. Borrowed native/RT images,
+objects and SDK remain untouched. [Cleanup counts](native-oracle-cleanup.csv).
+
 ## Previous complete-source experiment
 
 The [five paper questions](../../docs/paper/STATUS.md) now include a complete
