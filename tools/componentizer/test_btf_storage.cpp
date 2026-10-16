@@ -16,7 +16,7 @@ int main(int argc,char **argv){
   if(argc==4 && StringRef(argv[1])=="--padded-unions") {
     ImageTypes types(argv[3],m->getDataLayout());
     for (auto entry:{std::pair<StringRef,bool>{"scalar_union",true},
-                    {"record_union",true},{"pointer_union",false},
+                    {"record_union",true},{"pointer_union",true},
                     {"hidden_pointer_union",true}}) {
       auto *global=m->getGlobalVariable(entry.first);
       auto ids=types.image.find(BTF_KIND_VAR,entry.first);
@@ -39,7 +39,7 @@ int main(int argc,char **argv){
                       StructType::get(c,{word,byte,ArrayType::get(byte,23)}),
                       StructType::get(c,{PointerType::get(c,0),ArrayType::get(byte,24)})})
       if(matchesStorage(types,invalid,id))return 1;
-    outs()<<"padded union storage: 2 scalar layouts, existing precise pointer array, 7 refusals\n";
+    outs()<<"padded union storage: 2 scalar layouts, precise pointer head/tail and pointer array, 6 refusals\n";
     return 0;
   }
   if(argc==5 && StringRef(argv[1])=="--debug-roots") {

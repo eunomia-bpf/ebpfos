@@ -1,0 +1,15 @@
+arm,status,count
+before,bounded native linker arrays,1
+before,missing or ambiguous image VAR,661
+before,no persistent allocation,36
+before,original per-CPU storage,1
+before,physical layout mismatch,5
+before,source layout mismatch,3
+before,typed kernel symbol,491
+after,bounded native linker arrays,1
+after,missing or ambiguous image VAR,661
+after,no persistent allocation,36
+after,original per-CPU storage,1
+after,physical layout mismatch,2
+after,source layout mismatch,3
+after,typed kernel symbol,494

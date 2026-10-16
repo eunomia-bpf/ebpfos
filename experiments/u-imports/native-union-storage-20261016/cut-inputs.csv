@@ -1,0 +1,5 @@
+path,bytes,sha256
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+.build/u-global-descriptions-20261016/source.bc,72533504,0d3066a91371c008e2e81791c97fc298e8d1cc60a2cbe267d34e05a6106e87ff
+.build/u-global-descriptions-20261016/cut-before.bc,73273272,9aff7b6af3972c0ea6f0dcc07f3985ef3f5fa1e76399cdacf0764a1454e4223b
+.build/u-global-descriptions-20261016/cut-after.bc,73273264,e363cb6b6d0f7ae505c1ed3e224909e61a3480f836d135b14b6d75fd870ad347

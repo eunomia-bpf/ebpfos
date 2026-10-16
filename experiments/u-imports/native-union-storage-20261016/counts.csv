@@ -1,0 +1,12 @@
+metric,before,after
+BusyBox storage roots,91,91
+root allocation failures,149,109
+roots passing storage stage,0,21
+roots with fewer failures,0,24
+lost storage bindings,0,0
+load-time write declarations,769,769
+equal imported-body appearances,177,177
+whole source-cut typed bindings,491,494
+equal source-cut bodies,917,917
+representative global bindings,1,7
+new measured admissions,0,0

@@ -1,0 +1,4 @@
+symbol,before,after
+init_fpstate,physical layout mismatch,typed kernel symbol
+invalid_mnt_idmap,physical layout mismatch,typed kernel symbol
+nop_mnt_idmap,physical layout mismatch,typed kernel symbol

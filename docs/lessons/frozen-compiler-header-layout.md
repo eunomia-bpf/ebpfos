@@ -888,3 +888,5 @@ symlink whose `include/linux/pci_ids.h` target had not been archived. Include
 that target from the same frozen kernel commit and preserve header symlinks
 when copying source-only compiler snapshots. This preparation failure is
 retained; no canonical IR, BTF or image is copied.
+
+The [October16 native union-storage inspection/CSVs](../../experiments/u-imports/native-union-storage-20261016/analysis.md) first includes libdw (and its system elf.h macros) before LLVM's ELFObjectFile.h, so macros such as ET_LOOS expand inside LLVM's enum declarations and Clang rejects the diagnostic helper. The product tools' frozen dependency order was unaffected. Removing the helper's unused native-allocation include completes the same inspection. Retain the failed build separately from the successful source/native type comparison; this header-order failure says nothing about a storage binding or verifier result.

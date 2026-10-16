@@ -2,6 +2,49 @@
 // Internal helpers for the LLVM matching-image BTF analysis.
 #ifndef EBPFOS_BTF_STORAGE_TYPES_H
 #define EBPFOS_BTF_STORAGE_TYPES_H
+// Check only a physical union's byte tail. Pointer fields before the tail
+// remain represented by the selected native alternative; no alternative
+// may hide a pointer in the byte array. This describes layout, not write
+// authority, pointer provenance or a value's active union alternative.
+static bool scalarStorageTail(const ebpfos::BTF &image,unsigned id,uint64_t start,
+                              std::set<unsigned> &active) {
+  id=image.strip(id);auto *type=image.type(id);
+  int64_t bytes=id?btf__resolve_size(image.data,id):-1;
+  if(!type || bytes<0 || start>uint64_t(bytes))return false;
+  if(start==uint64_t(bytes))return true;
+  if(!active.insert(id).second)return false;
+  bool result=false;
+  if(btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))result=true;
+  else if(btf_is_array(type)) {
+    auto *array=btf_array(type);int64_t element=btf__resolve_size(image.data,array->type);
+    if(element>0 && array->nelems && uint64_t(element)<=UINT64_MAX/array->nelems &&
+        uint64_t(element)*array->nelems==uint64_t(bytes)) {
+      uint64_t first=start/element;
+      result=scalarStorageTail(image,array->type,start%element,active) &&
+          (first+1==array->nelems || image.scalarStorage(array->type,active));
+    }
+  } else if(btf_is_struct(type) || btf_is_union(type)) {
+    result=btf_vlen(type)!=0;
+    for(unsigned i=0;i<btf_vlen(type) && result;++i) {
+      auto member=btf_members(type)[i];uint64_t bit=btf_member_bit_offset(type,i);
+      unsigned width=btf_member_bitfield_size(type,i);
+      auto *leaf=image.type(image.strip(member.type));
+      int64_t extent=btf__resolve_size(image.data,member.type);
+      if(width) {
+        result=leaf && (btf_is_int(leaf) || btf_is_enum(leaf) || btf_is_enum64(leaf)) &&
+            width<=uint64_t(leaf->size)*8 && bit<=uint64_t(bytes)*8 &&
+            width<=uint64_t(bytes)*8-bit;
+        continue;
+      }
+      if(bit%8 || extent<0 || bit/8>uint64_t(bytes) ||
+          uint64_t(extent)>uint64_t(bytes)-bit/8) {result=false;break;}
+      uint64_t offset=bit/8;
+      if(offset+uint64_t(extent)<=start)continue;
+      result=scalarStorageTail(image,member.type,start>offset?start-offset:0,active);
+    }
+  }
+  active.erase(id);return result;
+}
 static bool matches(ImageTypes &types, Type *value, unsigned id) {
   if (!id) return value->isVoidTy();
   auto *type=types.image.type(types.image.strip(id));
@@ -56,8 +99,8 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
     if (!record->getNumElements() || layout->getElementOffset(0)!=0)return false;
     if (record->getNumElements()!=1) {
       // Keep the exact native extent and one actual alternative at offset
-      // zero. Only its contiguous byte tail may stand for larger scalar
-      // alternatives. Pointer-bearing unions retain the existing refusal.
+      // zero. Its contiguous byte tail may cover scalar storage or padding
+      // in every alternative, never another pointer representation.
       if (record->getNumElements()!=2)return false;
       auto *tail=dyn_cast<ArrayType>(record->getElementType(1));
       auto head=types.layout.getTypeAllocSize(record->getElementType(0));
@@ -65,7 +108,7 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
           layout->getElementOffset(1)!=head.getFixedValue() ||
           head.getFixedValue()+tail->getNumElements()!=uint64_t(bytes))return false;
       std::set<unsigned> seen;
-      if (!types.image.scalarStorage(id,seen))return false;
+      if (!scalarStorageTail(types.image,id,head.getFixedValue(),seen))return false;
     }
     for (unsigned i=0;i<btf_vlen(native);++i)
       if (!btf_member_bitfield_size(native,i) &&
