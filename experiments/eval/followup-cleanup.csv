@@ -1,2 +1,2 @@
-path,files_removed,logical_bytes_removed,allocated_bytes_removed,published_result_commit,retained_raw,retained_candidate
-.build/ev-eval-20261016-02,5863,822432246,839737344,d633b45093d0b1021724f068897b12ec7a77dfdd,results/ev-eval-20261016-02,results/ev-eval-20261016-02/candidate/functions.json
+build,files,logical_bytes,allocated_bytes,tools_archived,component_members_archived,remaining_build,published_analysis_commit
+.build/ev-eval-20261016-06,2889,484009863,492515328,39,2726,0,43dc44657
