@@ -1,0 +1,5 @@
+case,process_rc,loaded,executed_pairs,message
+valid-before,5,0,0,R8 bitwise operator &= on pointer prohibited
+valid-after,0,1,2048,Func#3 ('nullable_owner') is safe for any args that match its prototype
+scalar-before,5,0,0,Caller passes invalid args into func#2 ('nullable_outer')
+scalar-after,5,0,0,Caller passes invalid args into func#2 ('nullable_outer')

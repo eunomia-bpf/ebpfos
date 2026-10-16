@@ -1,0 +1,21 @@
+metric,value,scope
+class_members,80,WK201949 pointee class
+logic_members,11,WK201949 pointee class
+instrumentation_members,69,WK201949 pointee class
+new_input_contracts,4,logic;nullable/trusted source object
+unchanged_complete_ir,76,remaining entire modules byte-identical
+source_instruction_pairs_equal,80,whole source modules
+real_provider_bodies,2,avg_vruntime and sched_clock_cpu
+advanced,4,paired coherent KVM first stops
+newly_admitted,0,original scheduler bodies
+lost,0,80 selected rejected originals;76 unchanged inputs
+linked_in_place_before,237,WK published headline;no RT offer
+linked_in_place_after,237,unchanged;no newly eligible body
+new_closures,0,no source root admitted
+host_controls_per_profile,97,normal and early-native-argument profiles
+kvm_differential_pairs,2048,saved nullable address family
+differential_mismatches,0,saved nullable address family
+fresh_final_original_loads,8,4 pairs with real providers
+timing_measurements,0,none
+native_binding_changes,0,none
+verifier_changes,0,none

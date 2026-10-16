@@ -1,0 +1,8 @@
+attempt,result,credit
+static libbpf in shared plugin,R_X86_64_TPOFF32 at link;use shared libbpf,0
+family executable without authority objects,host unresolved authority functions;link matching WK objects,0
+family executable with old canonical libbpf,4 loader EOPNOTSUPP;use matching L1 archive,0
+saved-address comparison in incomplete source type,retained pointee refusal;representative frame keeps original saved-only use,0
+replaying early stages on final units,2 spurious ADD32mr refusals;retain final unit stage,0
+original roots without their compiled providers,avg_vruntime and sched_clock_cpu unresolved;join actual bodies in both arms,0
+compressing scratch while adding publisher script,tar directory mtime warning;2939 archived regular-file hashes all match,0

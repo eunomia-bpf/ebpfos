@@ -1,0 +1,2 @@
+archive,bytes,sha256,regular_files_verified,different,missing,diagnostic
+results/p-native-pointee-20261016/compiler-and-scope.tar.gz,325934507,037fc458e28dfc3674e8065009397c4068d24eb717c971550d9e406102cc79d9,2939,0,0,tar root-directory mtime warning;all archived regular-file hashes match

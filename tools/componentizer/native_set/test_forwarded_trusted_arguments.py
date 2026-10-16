@@ -95,6 +95,9 @@ long guarded_displaced_explicit(struct displaced *p __attribute__((btf_decl_tag(
 long guarded_displaced_wrong_edge(struct displaced *p,int flag) { if(!p && flag)return 3;return consume(&p->item); }
 long unguarded_member_read(struct enclosing *p,int flag) { return flag ? enclosing_consume(p) : p->first.value; }
 long guarded_value_escape(struct item *p,struct item **out) { if(!p)return 3;*out=p;return consume(p); }
+long guarded_local_frame(struct item *p) { struct item *volatile saved=p; if(!p)return 3;return consume(p)+(saved!=0); }
+long other_guard_local_frame(struct item *p,struct item *q) { struct item *volatile saved=p; if(!q)return 3;return consume(p)+(saved!=0); }
+long explicit_local_frame(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { struct item *volatile saved=p; if(!p)return 3;return consume(p)+(saved!=0); }
 long guarded_void_input(struct item *p) { if(!p)return 3;return p->value+consume(p)+void_input(p,p); }
 long guarded_user_void_input(struct item *p) { if(!p)return 3;return p->value+consume(p)+user_void_input(p,p); }
 long guarded_zero(struct item *p) { if(!p)return 3;__builtin_memset(p,0,sizeof(*p));return consume(p); }
@@ -206,6 +209,11 @@ def main():
  positive.add('guarded_displaced_compare')
  positive.update({'compiled_direct','compiled_member'})
  negative.update({'compiled_loaded','compiled_explicit','compiled_wrong_member'})
+ # Saving an input does not discharge or invalidate its native consumer's
+ # nominal object obligation. Actual stores keep their verifier checks.
+ positive.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
+ negative.difference_update({'guarded_value_escape','guarded_escape'})
+ negative.update({'other_guard_local_frame','explicit_local_frame'})
  negative.update({'guarded_displaced_bad','guarded_displaced_loaded','guarded_displaced_explicit','guarded_displaced_wrong_edge'})
  positive.update({'scalar_union_forward','scalar_union_alias_forward'})
  positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer','inferred_direct','closed_direct'})
@@ -230,6 +238,7 @@ def main():
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  nullable.add('guarded_displaced_compare')
  nullable.update({'compiled_direct','compiled_member'})
+ nullable.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  assert 'ebpfos.inferred.read.object' in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]

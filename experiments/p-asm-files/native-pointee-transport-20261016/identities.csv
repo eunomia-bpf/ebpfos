@@ -1,0 +1,14 @@
+role,path,sha256
+before compiler,/tmp/p-pointee-20261016/before.so,a090f4aacc6ac60c1ffc0759ec6913c3b999b5763f8a4e31a2fb9e459a90907b
+after compiler,/tmp/p-pointee-20261016/after-v2.so,b22e99464a5e09230221ab2deca05dd92063558bac93d36c89af6a3ac2de7cda
+frozen source archive,/tmp/p-pointee-20261016/source.tar.gz,fa3bf9239608edbb28cb23609ad8fc16cdd325624bf4ac42d8c9cc346fe8a927
+before rule,/tmp/p-pointee-20261016/header-before,0fec21ba55e7344141f59bcaa2b25748b5011b507731fef25d89637761db8df0
+after rule,/tmp/p-pointee-20261016/header-after,510fb8d876473c4121dc4ff6d2a1912854194a549cb25a7dd90197d1c35b9010
+native ELF,/workspaces/repository/.build/sc-l1-refresh-20261016/image/vmlinux,2c41a879a1ea063c693a4de2819b9d394c4aabe5834df1647a4d521d021302f5
+L1 boot image,/workspaces/repository/.build/sc-l1-refresh-20261016/image/arch/x86/boot/bzImage,56dee84a9d8147e31129335ea659d3472e8e0a6143559146fe6a426eab214237
+native oracle image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+matching static libbpf,/workspaces/repository/.build/sc-l1-refresh-20261016/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+generic loader,/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T211428Z/sched/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+family executable,/tmp/p-pointee-20261016/family/execute,dc55a124888d661960f0b172f7e886ea06ad873ade9733a26f350053c17754c5
+native oracle executable,/tmp/p-pointee-20261016/guests/native-fs/execute,a54a44bbaf95801f1876e9e2c36df0d5f70c24a3c96c508604fe63a2407a3aec
+retained source units,/workspaces/repository/results/wk-sched-compiler-refresh-20261016T201949Z/sched/module-sources.zip,8ab272b764545d0bbdd7b5f10d0035d0c60207fccd026fa1f50d8b998c7afa02

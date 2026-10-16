@@ -1,0 +1,2 @@
+family,pairs,null_cases,object_cases,differences,native_image,compiled_image,cpus,memory_mb,native_raw,compiled_raw
+nullable object argument saved in local ABI storage,2048,1024,1024,0,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,.build/sc-l1-refresh-20261016/image/arch/x86/boot/bzImage,4,4096,results/p-native-pointee-20261016/native.csv.gz,results/p-native-pointee-20261016/final-valid-after.csv.gz

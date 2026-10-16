@@ -7,6 +7,9 @@ extern void task_dump_owner(struct task_struct *,umode_t,kuid_t *,kgid_t *);
 struct NullableContext {unsigned long input,present;};
 __attribute__((noinline)) unsigned long nullable_owner(struct task_struct *task,unsigned long input)
 {
+#ifdef NULLABLE_SAVED_ADDRESS
+ struct task_struct *volatile saved=task;
+#endif
  if(!task)return input^0x51;
  kuid_t uid={0};kgid_t gid={0};task_dump_owner(task,0,&uid,&gid);
  return input^((unsigned long)uid.val<<32)^gid.val;

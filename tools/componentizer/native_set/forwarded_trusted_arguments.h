@@ -372,7 +372,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       // A nullable object may have ordinary source accesses as well as native
       // forwarding. Every access and required non-null call must follow the
       // source's non-null edge. This describes the incoming object only;
-      // loaded pointers gain no capability and escaping the input refuses.
+      // loaded pointers gain no capability; saved values keep store checks.
       for(Argument &argument:function.args()) {
         if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
             selected.count(argument.getArgNo()))continue;
@@ -408,6 +408,11 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             valid=false;break;
           }
           if(auto *store=dyn_cast<StoreInst>(user)) {
+            // Saving the address imposes no pointee access or non-NULL
+            // requirement. Native consumers below still need the source's
+            // non-NULL edge; the ordinary verifier independently checks this
+            // store's destination, value, address space and lifetime.
+            if(store->getValueOperand()==value && store->getPointerOperand()!=value)continue;
             if(store->getPointerOperand()==value && store->getValueOperand()!=value && guarded(store))continue;
             valid=false;break;
           }
@@ -475,6 +480,12 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         bool addressOnly=all_of(function.getArg(index)->users(),[&](User *user) {
           if(isa<DbgInfoIntrinsic>(user))return true;
           if(nullComparison(user,function.getArg(index)))return true;
+          // Saving the address embeds no offsets from its incomplete source
+          // pointee. The store itself still checks its destination, stored
+          // value, address space and lifetime in the ordinary verifier.
+          if(auto *store=dyn_cast<StoreInst>(user))
+            return store->getValueOperand()==function.getArg(index) &&
+                store->getPointerOperand()!=function.getArg(index);
           auto *call=dyn_cast<CallInst>(user);
           auto *callee=call ? call->getCalledFunction() : nullptr;
           auto contract=required.find(callee);
