@@ -1,0 +1,9 @@
+function,entry,source_instructions,entry_instructions,instruction_relocation_sequence_identical,original_unchanged,extra_forwarders
+kvasprintf,__ebpfos_native_string_1_kvasprintf,50,50,True,True,0
+seq_buf_bprintf,__ebpfos_native_string_1_seq_buf_bprintf,24,24,True,True,0
+seq_buf_vprintf,__ebpfos_native_string_1_seq_buf_vprintf,24,24,True,True,0
+seq_vprintf,__ebpfos_native_string_1_seq_vprintf,21,21,True,True,0
+trace_seq_bprintf,__ebpfos_native_string_1_trace_seq_bprintf,30,30,True,True,0
+trace_seq_vprintf,__ebpfos_native_string_1_trace_seq_vprintf,30,30,True,True,0
+vprintk_emit,__ebpfos_native_string_3_vprintk_emit,125,125,True,True,0
+vsnprintf,__ebpfos_native_string_2_vsnprintf,266,266,True,True,0
