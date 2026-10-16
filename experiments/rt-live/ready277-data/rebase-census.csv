@@ -1,0 +1,2 @@
+function,module,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+wake_up_if_idle,kernel/sched,504,504,False,False

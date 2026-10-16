@@ -1,0 +1,3 @@
+stage,scope,cause,resolution
+post-rebase equality assertion,host only;0 guests,assumed byte-identical IDs across different images,retain changed12 ID encodings; all actual BTF symbols equal; no instruction deletion
+first code readback tool,host reader only,bpftool absent,read actual ELF BTF with system libbpf

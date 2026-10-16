@@ -1,0 +1,13 @@
+instruction,kind,old_id,new_id,symbol,same_symbol
+6,kfunc,38988,38974,12:bpf_ebpfos_kop_percpu_area_inc32,True
+8,descriptor,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+9,kfunc,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+12,descriptor,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+13,kfunc,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+17,descriptor,39059,39045,12:bpf_ebpfos_kop_pushf64,True
+18,kfunc,39059,39045,12:bpf_ebpfos_kop_pushf64,True
+25,kfunc,38988,38974,12:bpf_ebpfos_kop_percpu_area_inc32,True
+34,kfunc,38984,38970,12:bpf_ebpfos_kop_percpu_area_dec32,True
+40,descriptor,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+41,kfunc,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+58,kfunc,38984,38970,12:bpf_ebpfos_kop_percpu_area_dec32,True
