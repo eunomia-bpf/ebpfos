@@ -1,0 +1,143 @@
+scope,function,status,symbol
+sched,sched_show_task,missing or ambiguous image VAR,task_index_to_char.state_char.7835
+sched,sched_show_task,missing or ambiguous image VAR,.str.10.4824
+sched,sched_show_task,missing or ambiguous image VAR,.str.11.4825
+sched,sched_show_task,missing or ambiguous image VAR,.str.12.4826
+sched,sched_show_task,missing or ambiguous image VAR,.str.26.22401
+sched,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,missing or ambiguous image VAR,.str.10.25234
+sched,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,missing or ambiguous image VAR,sched_core_sysctls
+sched,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,missing or ambiguous image VAR,.str.95.4837
+sched,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,missing or ambiguous image VAR,.str.10.25234
+sched,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,missing or ambiguous image VAR,sched_fair_sysctls
+sched,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,missing or ambiguous image VAR,.str.2.4901
+sched,do_idle,uncomposed variable contract,initialized
+sched,do_idle,missing or ambiguous image VAR,init_stack
+sched,do_idle,missing or ambiguous image VAR,__top_init_kernel_stack
+sched,do_idle,missing or ambiguous image VAR,init_top_pgt
+sched,__x64_sys_sched_getparam,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+sched,__x64_sys_sched_getparam,missing or ambiguous image VAR,init_stack
+sched,__x64_sys_sched_getparam,missing or ambiguous image VAR,__top_init_kernel_stack
+sched,__x64_sys_sched_getparam,missing or ambiguous image VAR,init_top_pgt
+sched,__x64_sys_sched_getattr,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+sched,__x64_sys_sched_getattr,missing or ambiguous image VAR,init_stack
+sched,__x64_sys_sched_getattr,missing or ambiguous image VAR,__top_init_kernel_stack
+sched,__x64_sys_sched_getattr,missing or ambiguous image VAR,init_top_pgt
+sched,__x64_sys_sched_getaffinity,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+sched,sched_clock_init_late,uncomposed variable contract,__sched_clock_stable_early
+sched,sched_clock_init_late,missing or ambiguous image VAR,.str.101.5120
+sched,clear_sched_clock_stable,uncomposed variable contract,__sched_clock_stable_early
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.3.24830
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.179.5222
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.182.5225
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.181.5224
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.183.5226
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.184.5227
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.187.5238
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.1.6960
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.188.5230
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.8.13678
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.190.5239
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.193.5240
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.192.5233
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.196.5241
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.195.5235
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.199.5242
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.198.5237
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.204.5197
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.27.5173
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.205.5193
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.207.5198
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.65.5195
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.208.5196
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.10.5143
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.209.5199
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.33.5174
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.210.5200
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.211.5201
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.212.5202
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.213.5203
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.214.5204
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.216.5208
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.218.5209
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.220.5210
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.222.5212
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,task_index_to_char.state_char.7835
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.224.5215
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.226.5218
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.228.5219
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.16.23037
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.201.5244
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,.str.7.12484
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,init_stack
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,__top_init_kernel_stack
+sched,sysrq_sched_debug_show,missing or ambiguous image VAR,init_top_pgt
+sched,sysrq_sched_debug_show,source initializer only,.str.16.23037
+sched,sysrq_sched_debug_show,source initializer only,.str.201.5244
+sched,sysrq_sched_debug_show,source initializer only,.str.7.12484
+busybox,x64_setup_rt_frame,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,x64_setup_rt_frame,missing or ambiguous image VAR,init_stack
+busybox,x64_setup_rt_frame,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,x64_setup_rt_frame,missing or ambiguous image VAR,init_top_pgt
+busybox,__x64_sys_rt_sigreturn,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_rt_sigreturn,missing or ambiguous image VAR,.str.813
+busybox,__x64_sys_rt_sigreturn,missing or ambiguous image VAR,init_stack
+busybox,__x64_sys_rt_sigreturn,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,__x64_sys_rt_sigreturn,missing or ambiguous image VAR,init_top_pgt
+busybox,copy_fpstate_to_sigframe,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,copy_fpstate_to_sigframe,missing or ambiguous image VAR,init_stack
+busybox,copy_fpstate_to_sigframe,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,copy_fpstate_to_sigframe,missing or ambiguous image VAR,init_top_pgt
+busybox,fpu__restore_sig,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,fpu__restore_sig,missing or ambiguous image VAR,init_stack
+busybox,fpu__restore_sig,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,fpu__restore_sig,missing or ambiguous image VAR,init_top_pgt
+busybox,__x64_sys_wait4,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_rt_sigaction,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_newuname,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_newuname,missing or ambiguous image VAR,.str.4.3916
+busybox,__x64_sys_newuname,missing or ambiguous image VAR,init_stack
+busybox,__x64_sys_newuname,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,__x64_sys_newuname,missing or ambiguous image VAR,init_top_pgt
+busybox,override_release,missing or ambiguous image VAR,.str.5.3917
+busybox,override_release,missing or ambiguous image VAR,.str.6.3918
+busybox,override_release,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,override_release,missing or ambiguous image VAR,init_stack
+busybox,override_release,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,override_release,missing or ambiguous image VAR,init_top_pgt
+busybox,__x64_sys_prlimit64,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_prlimit64,missing or ambiguous image VAR,init_stack
+busybox,__x64_sys_prlimit64,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,__x64_sys_prlimit64,missing or ambiguous image VAR,init_top_pgt
+busybox,__x64_sys_prctl,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_prctl,missing or ambiguous image VAR,init_stack
+busybox,__x64_sys_prctl,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,__x64_sys_prctl,missing or ambiguous image VAR,init_top_pgt
+busybox,vfs_read,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,vfs_read,missing or ambiguous image VAR,init_stack
+busybox,vfs_read,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,vfs_read,missing or ambiguous image VAR,init_top_pgt
+busybox,vfs_write,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,vfs_write,missing or ambiguous image VAR,init_stack
+busybox,vfs_write,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,vfs_write,missing or ambiguous image VAR,init_top_pgt
+busybox,cp_new_stat,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,do_pipe2,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,vfs_readlink,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_fcntl,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,___d_drop,unproved runtime capture,__ebpfos_captured_runtime_shift_d_hash_shift
+busybox,__d_rehash,unproved runtime capture,__ebpfos_captured_runtime_shift_d_hash_shift
+busybox,__d_lookup,unproved runtime capture,__ebpfos_captured_runtime_shift_d_hash_shift
+busybox,__d_lookup_rcu,unproved runtime capture,__ebpfos_captured_runtime_shift_d_hash_shift
+busybox,simple_read_from_buffer,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,elf_load,missing or ambiguous image VAR,.str.2.15427
+busybox,elf_load,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,elf_load,missing or ambiguous image VAR,init_stack
+busybox,elf_load,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,elf_load,missing or ambiguous image VAR,init_top_pgt
+busybox,create_elf_tables,missing or ambiguous image VAR,.str.3.15426
+busybox,create_elf_tables,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,create_elf_tables,missing or ambiguous image VAR,init_stack
+busybox,create_elf_tables,missing or ambiguous image VAR,__top_init_kernel_stack
+busybox,create_elf_tables,missing or ambiguous image VAR,init_top_pgt
+busybox,proc_pid_readlink,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+busybox,__x64_sys_getrandom,runtime capture is not immutable after boot,__ebpfos_captured_runtime_ptr_USER_PTR_MAX

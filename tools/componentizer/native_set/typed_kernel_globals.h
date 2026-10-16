@@ -265,7 +265,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       if(!name || !ready || ready->getString()!="bound" ||
           global.getName()!=(Twine("__ebpfos_captured_")+group).str() ||
           !group.consume_front("runtime_ptr_") || group.empty() ||
-          !global.getValueType()->isPointerTy())refusal="unproved runtime capture";
+          (!global.getValueType()->isPointerTy() &&
+           !global.getValueType()->isIntegerTy(64)))refusal="unproved runtime capture";
       else {symbol=group.str();capture=true;}
       if(capture)for(auto *user:global.users()) {
         if(isa<DbgInfoIntrinsic>(user))continue;

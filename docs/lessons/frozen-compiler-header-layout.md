@@ -919,3 +919,5 @@ The October16 [WK bitfield-image preparation/CSV](../history/wk-runs/wk-btf-fina
 
 
 The October16 [erased callback check](../../experiments/p-asm-files/native-erased-callbacks-20261016/analysis.md) also needs the runtime helper's top-level `tools/kvm_guest.py`, beyond the complete componentizer subtree. Its absence causes an import failure before any guest. Capturing that companion repairs the launch; final KVM output remains distinct from this setup failure.
+
+The [word-capture comparison/CSVs](../../experiments/u-imports/runtime-word-storage-20261016/analysis.md) repeats mixed snapshot content: copying the live header after archiving dependencies captured an unrelated concurrent block with an intermediate C++ type error. Reconstruct the owned edit on the archived header itself and compare its exact hunk before building. The failed compiler stderr is retained separately; the corrected before/after sources differ only in the capture guard. All35 real-source LLVM modules remain byte-identical; no failed build supplies measurement credit.

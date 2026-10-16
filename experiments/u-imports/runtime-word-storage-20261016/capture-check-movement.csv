@@ -1,0 +1,25 @@
+scope,function,symbol,before,after
+sched,__x64_sys_sched_getparam,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+sched,__x64_sys_sched_getattr,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+sched,__x64_sys_sched_getaffinity,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,x64_setup_rt_frame,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_rt_sigreturn,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,copy_fpstate_to_sigframe,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,fpu__restore_sig,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_wait4,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_rt_sigaction,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_newuname,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,override_release,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_prlimit64,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_prctl,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,vfs_read,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,vfs_write,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,cp_new_stat,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,do_pipe2,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,vfs_readlink,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_fcntl,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,simple_read_from_buffer,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,elf_load,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,create_elf_tables,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,proc_pid_readlink,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot
+busybox,__x64_sys_getrandom,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,runtime capture is not immutable after boot

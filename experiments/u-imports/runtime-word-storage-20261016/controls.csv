@@ -1,0 +1,67 @@
+group,case,arm,capture_bound,reason,body_equal,executed,objects,transformed,host_comparisons,kvm_admitted
+runtime-capture,zero,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,zero,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,one,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,one,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,high,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,high,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,max,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,max,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,signed,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,signed,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,alias,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,alias,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,qualified,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,qualified,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,pointer,before,True,typed kernel symbol,True,False,,,,
+runtime-capture,pointer,after,True,typed kernel symbol,True,False,,,,
+runtime-capture,mutable,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,mutable,after,False,runtime capture is not immutable after boot,True,False,,,,
+runtime-capture,unbound,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,unbound,after,False,unproved runtime capture,True,False,,,,
+runtime-capture,store,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,store,after,False,runtime capture has non-read uses,True,False,,,,
+runtime-capture,escape,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,escape,after,False,runtime capture has non-read uses,True,False,,,,
+runtime-capture,atomic,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,atomic,after,False,runtime capture has non-read uses,True,False,,,,
+runtime-capture,width,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,width,after,False,unproved runtime capture,True,False,,,,
+runtime-capture,sign,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,sign,after,False,source layout mismatch,True,False,,,,
+runtime-capture,second-allocation,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,second-allocation,after,False,runtime capture has a second source allocation,True,False,,,,
+runtime-capture,wrong-group,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,wrong-group,after,False,unproved runtime capture,True,False,,,,
+runtime-capture,contract,before,False,unproved runtime capture,True,False,,,,
+runtime-capture,contract,after,False,uncomposed variable contract,True,False,,,,
+linker-array,count-1,,,,,,1,True,64,False
+linker-array,count-2,,,,,,2,True,64,False
+linker-array,count-3,,,,,,3,True,64,False
+linker-array,count-5,,,,,,5,True,64,False
+linker-array,count-7,,,,,,7,True,64,False
+linker-array,count-9,,,,,,9,True,64,False
+linker-array,writable,,,,,,3,True,64,False
+linker-array,defined-objects,,,,,,3,True,64,False
+linker-array,defined-missing-var,,,,,,3,False,0,False
+linker-array,mixed-defined-2,,,,,,2,True,64,False
+linker-array,mixed-defined-3,,,,,,3,True,64,False
+linker-array,mixed-defined-5,,,,,,5,True,64,False
+linker-array,mixed-defined-7,,,,,,7,True,64,False
+linker-array,mixed-defined-9,,,,,,9,True,64,False
+linker-array,mixed-writable,,,,,,3,True,64,False
+linker-array,mixed-missing-var,,,,,,3,False,0,False
+linker-array,gap,,,,,,3,False,0,False
+linker-array,alias,,,,,,3,False,0,False
+linker-array,executable,,,,,,3,False,0,False
+linker-array,wrong-size,,,,,,3,False,0,False
+linker-array,wrong-offset,,,,,,3,False,0,False
+linker-array,missing-var,,,,,,3,False,0,False
+linker-array,different-type,,,,,,3,False,0,False
+linker-array,variable-contract,,,,,,3,False,0,False
+linker-array,source-contract,,,,,,3,False,0,False
+linker-array,source-layout,,,,,,3,False,0,False
+linker-array,step-two,,,,,,3,False,0,False
+linker-array,extra-step-use,,,,,,3,False,0,False
+linker-array,signed-bound,,,,,,3,False,0,False
+linker-array,nonempty-boundary,,,,,,3,False,0,False
