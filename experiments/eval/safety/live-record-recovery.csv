@@ -1,0 +1,7 @@
+group,arm,before_code_action_vmas,after_code_action_vmas,after_native_commit_vmas,native_commit_transaction_ns,native_commit_wait_ns,final_vmas,final_transactions,final_snapshots
+coverage,compiled-counted,5,5,3,34356501,34319110,0,1163271,119
+coverage,native-counted,5,5,3,44481,26780,0,1163271,119
+ordinary/repeat-00,compiled-plain,5,5,3,40372683,40331952,0,1163271,119
+ordinary/repeat-00,native-plain,5,5,3,352188,298157,0,1163271,119
+ordinary/repeat-01,compiled-plain,5,5,3,29026691,28997731,0,1163271,119
+ordinary/repeat-01,native-plain,5,5,3,139643,121232,0,1163271,119

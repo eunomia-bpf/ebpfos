@@ -1,5 +1,50 @@
 # Evaluation, 2026-10-16
 
+[Five paper questions](../../docs/paper/STATUS.md) now include a **single retained
+record process across live updates and native rollback**. Six KVM guests pass
+192 fixed jobs,6,979,626 transactions,714 fork/COW snapshots and1,659 matching
+entry-byte snapshots. All36 loaded requests are spanned by record streams:33 version changes and
+three unchanged-version controls.
+Raw: `results/ev-eval-20261016-15/`. The same272 objects/image and earlier
+ordinary no-hook memory policy are reused; no whole-image batch runs.
+
+| Question | New evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | Stable-batch windows observe47 compiled entries;98,304 memory calls per version; both BPF memory counters stay unchanged after native rollback | [Scope](coverage/live-record-analysis.md), [entries](coverage/live-record-entries.csv), [batch calls](coverage/live-record-calls.csv) |
+| Overhead | Retained-table stable batches3040→1022/2951→1002ns per transaction; BusyBox1.006–1.144x native/accounting1.091–1.957x | [Costs](overhead/live-record-analysis.md), [batch medians](usefulness/live-record-benefit.csv), [standard ratios](overhead/live-record-ratios.csv) |
+| Switching | Streams span36/36 requests; ordinary changed-request medians32.02/16.01ms; controlled transaction pauses remain visible | [Disruption and scope](switching/live-record-analysis.md), [requests](switching/live-record-requests.csv), [transaction overlap](switching/live-record-overlap.csv) |
+| Safety | Six real faulty active admissions refuse; same PID/arena/data persist, COW checks pass, native entries restore | [Safety](safety/live-record-analysis.md), [refusals](safety/live-record-refusals.csv), [recovery states](safety/live-record-recovery.csv) |
+| Usefulness | Same table survives six mid-transaction updates and rollback; stable revised batches retain66.1–66.4% benefit with two extra closed-table VMAs | [Usefulness and limits](usefulness/live-record-analysis.md), [all states](usefulness/live-record-events.csv), [batches](usefulness/live-record-batches.csv) |
+
+The stream measures one systematic transaction sample and each block's exact
+maximum per64 transactions. Timestamps/logging perturb this measured stream;
+no observer cost is subtracted. Native streams also show long scheduling gaps.
+Overlapping samples/peaks do not assign a causal cost to publication. Stable
+batch timing includes data validation and16 fork snapshots, excludes controlled
+pauses and allocation/teardown, and remains separate from EV14 lifetime costs.
+
+Controlled updates occur while the client waits in userspace after opening a
+page writable, before commit/protect-read. Whole-transaction medians14.48/3.29ms
+include deliberate pipe/control pauses; native protocol medians37.5/33.5us.
+The client retains its PID, address, data and transaction sequence. This is
+bounded continuity evidence, not proof of kernel-frame drain or arbitrary state
+migration. After faulty refusal the controller next publishes healthy code
+before resuming the client, so no old-version after-refusal call claim is added.
+
+Five arena VMAs around rollback are expected in both native and compiled
+controls because the middle page is writable. Closing the transaction restores
+matching data-page permissions and native code merges to three. This is not a
+new fragmentation failure; the earlier late-limit ENOMEM counterexample stays.
+General state recovery, physical retirement, full-subsystem execution, all-entry
+per-call costs, native changed-policy comparison and full modified-source
+compilation remain open. This is a synthetic table on partial native Linux,
+with the inherited2,048-subprogram cap versus upstream256 and unchanged million-
+instruction limit. Executed inputs, compiler identities, commands, verifier
+logs and reader's initial startup failure are retained. Extract with
+`python3 experiments/eval/live_records_report.py --raw results/ev-eval-20261016-15`.
+
+## Previous protected-record lifetime work
+
 [Five paper questions](../../docs/paper/STATUS.md) now include a protected-record
 workload: data updates, optional fork snapshots, validation, allocation and
 teardown. Six KVM guests pass240 fixed jobs,288 cases,2,304 fork/COW snapshots,

@@ -26,6 +26,19 @@ still include setup, validation, snapshots and teardown; the two extra VMAs
 remain a resource cost even when they improve update throughput. Raw:
 `results/ev-eval-20261016-14/`.
 
+The [live record continuation](../../experiments/eval/usefulness/live-record-analysis.md)
+holds a transaction open with its middle page writable while code is restored.
+Both native and compiled controls have five arena VMAs at this point because
+permissions differ. Closing the transaction restores matching data-page
+permissions and native merges leave three VMAs including guards. Compare
+protection state as well as address range before calling a VMA count a rollback
+failure or policy leak. This case is bounded data continuity, not a general
+inverse for memory state; the earlier late-limit ENOMEM counterexample stays.
+The warm-start also makes the first stream request1→1: retain36 loaded
+requests but only33 version changes. An unchanged request must not supply
+the reported minimum of a version change.
+Raw: `results/ev-eval-20261016-15/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

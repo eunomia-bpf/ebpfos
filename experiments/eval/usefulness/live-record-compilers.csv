@@ -1,0 +1,3 @@
+role,compiler,version,target,options
+record client,GCC,13.3.0,x86_64,-static -O2 -Wall -Wextra
+evaluation controller,Clang,18.1.3,x86_64,-static -O2 -std=c++17

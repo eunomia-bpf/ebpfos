@@ -8,17 +8,17 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: six KVM guests run a protected-record workload with the
-existing ordinary memory policy and272 selected entries.240 fixed jobs,288
-record cases,2,304 fork/COW snapshots and4.7million transactions pass; all1,632
-entry-byte snapshots match. Per-case allocation-lifetime benefit is52.9–72.0%
-against original compiled decisions; the256-word snapshot case retains52.9/
-54.6%. The policy holds two extra VMAs until teardown. Record-job windows
-observe55 compiled entries; prior full-workload coverage stays88. BusyBox
-cost is1.002–1.051x native, accounting1.405–1.839x. Switch medians13.93/10.78ms
-are under BusyBox; record processes start after selecting a version. Earlier
-fragmentation/ENOMEM after code rollback remains. This synthetic workload
-adds data/snapshot/lifetime costs but no production-application claim. Native
-changed-policy comparison, full modified-source compilation, all-entry per-
-call costs, full-subsystem execution and general state recovery remain open.
-The partial native-Linux image retains its inherited2,048-subprogram cap.
+Latest EV evidence: one retained record process now spans live memory-policy
+updates and native rollback. Six KVM guests pass192 fixed jobs,6,979,626
+transactions,714 fork/COW snapshots and1,659 entry-byte checks. Streams span
+36/36 loaded requests(33 changes/3 controls); six active invalid-memory admissions refuse. Same-table
+stable batches retain66.1–66.4% benefit with two extra VMAs. Controlled whole-
+transaction medians14.48/3.29ms include deliberate waits and control work;
+changed-request medians are32.02/16.01ms. Native controls also have long stream
+tails. Stable-batch windows observe47 compiled entries; prior88 full-workload
+coverage keeps its scope. BusyBox1.006–1.144x/accounting1.091–1.957x native
+remain mixed costs. Earlier late-limit ENOMEM after code rollback remains.
+The synthetic table establishes bounded continuity, not stack drain, state
+migration or production benefit. Native changed-policy comparison, full
+modified-source compilation, all-entry per-call costs, full-subsystem execution
+and general state recovery remain open on the inherited2,048-subprogram image.

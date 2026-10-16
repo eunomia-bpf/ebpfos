@@ -23,6 +23,7 @@ def main():
  p.add_argument('--lifecycle-workload',action='store_true',help='retain a process address space across a resource-triggered rollback')
  p.add_argument('--resource-workload',action='store_true',help='measure VMA count, churn and guest mapping-limit costs')
  p.add_argument('--records-workload',action='store_true',help='measure protected record updates, fork snapshots and complete allocation lifetime')
+ p.add_argument('--live-records-workload',action='store_true',help='retain one record process across streaming, mid-transaction updates and native rollback')
  p.add_argument('--merge-observer',action='store_true',help='observe shared anon_vma cases separately from ordinary timing')
  p.add_argument('--observe-function',help='select one original entry for removable span observation')
  p.add_argument('--repeat',type=int,default=1,help='independent serial guest repetitions; reverse arm order on alternate repetitions')
@@ -69,6 +70,8 @@ def main():
   build('resource-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_resources.c','-o',w/'resource-bench']);files['resource-bench']=w/'resource-bench'
  if a.records_workload:
   build('records-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/protected_records.c','-o',w/'records-bench']);files['records-bench']=w/'records-bench'
+ if a.live_records_workload:
+  build('live-records-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/live_records.c','-o',w/'live-records-bench']);files['live-records-bench']=w/'live-records-bench'
  if a.lifecycle_workload:
   build('lifecycle-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_lifecycle.c','-o',w/'lifecycle-bench']);files['lifecycle-bench']=w/'lifecycle-bench'
  observer=HERE/'overhead/memory_states.bpf.c'if a.memory_state_spans else HERE/'overhead/reservoir.bpf.c'if a.reservoir_observer else ROOT/'experiments/rt-live/function_entries_observe.bpf.c'

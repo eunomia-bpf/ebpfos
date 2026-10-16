@@ -6,6 +6,7 @@
 #include "../rt-live/function_entries_observe.h"
 #include "usefulness/merge_observe.h"
 #include "usefulness/lifecycle.h"
+#include "usefulness/live_records.h"
 #include "overhead/memory_states.h"
 #include <time.h>
 #include <algorithm>
@@ -88,6 +89,7 @@ static int run_work(const char *command,const std::string &path) {
  int status=0;pid_t result;do{result=waitpid(child,&status,0);}while(result<0&&errno==EINTR);
  return result==child&&WIFEXITED(status)?WEXITSTATUS(status):-1;
 }
+#include "usefulness/live_records_control.h"
 int main(int argc,char **argv) {
  if(argc!=6)return 2;bool native=!strcmp(argv[4],"native"),observed=!strcmp(argv[5],"observed"),counted=!strcmp(argv[5],"counted");int errors=0;
  rlimit limit{};if(getrlimit(RLIMIT_NOFILE,&limit))return 2;
@@ -170,11 +172,18 @@ int main(int argc,char **argv) {
  count_phase(1);
  pid_t heartbeat=fork();if(!heartbeat){execl("/bench","bench","heartbeat",(char*)nullptr);_exit(127);}
  pid_t busy=fork();if(!busy){setpgid(0,0);freopen("/output/concurrent-workload.log","w",stdout);dup2(1,2);execl("/bin/busybox","busybox","sh","-c","i=0; while [ ! -e /tmp/concurrent-stop ]; do if [ -x /extra-bench ]; then /extra-bench /output/concurrent-extra-$i || exit $?; fi; /bin/busybox sh /workload || exit $?; echo EV_BLOCK_OK $i; i=$((i+1)); done",(char*)nullptr);_exit(127);}setpgid(busy,busy);
+ std::unique_ptr<EvLiveRecords> live_records;
+ if(exists("/live-records-bench")){
+  switch_to(1,"live-record-start");live_records=std::make_unique<EvLiveRecords>(native,counted,ready,check);
+  if(!live_records->start(native?0:r.state))return 8;
+  live_records->send(EV_LR_STREAM,0,1048576);live_records->receive(EV_LR_STREAM_BEGIN,1,native?0:r.state,"stream-begin");
+ }
  usleep(100000);
  for(unsigned i=0;i<12;++i){switch_to(i%2+1,"loaded-switch-"+std::to_string(i));usleep(20000);}
  inspect(2,"after-loaded-switches");
  if(!native){r.operation=1;r.from=0;r.to=1;check("stale-update",measured_request(manager,r,timing,"stale-update"),-ESTALE);check("stale-preserves-second",r.state,2);}
  marker("/tmp/concurrent-stop",1);int status=0;waitpid(busy,&status,0);check("concurrent-workload",status,0);count_phase(0);
+ if(live_records){live_records->receive(EV_LR_STREAM_DONE,2,native?0:r.state,"stream-done");live_records->controlled(manager,r,timing,journal,bytes,faulty_name,faulty_object,faulty_fields,switch_to);}
  // Refuse a new body while normal callers continue using an active resident.
  if(!native&&getenv("EV_LIVE_REFUSAL")&&!faulty_name.empty()) {
   auto resident=std::find_if(ready.begin(),ready.end(),[&](const Candidate &c){return c.name==faulty_name;});

@@ -1,0 +1,7 @@
+group,arm,transactions,duration_ns,ns_per_transaction,sampled_transactions,maximum_transaction_ns,loaded_requests,version_changes,fully_spanned_requests
+coverage,compiled-counted,1048576,1734808847,1654.4426412582397,16384,28116034,12,11,12
+coverage,native-counted,1048576,3052276150,2910.8773708343506,16384,24200459,0,0,0
+ordinary/repeat-00,compiled-plain,1048576,2077999398,1981.734655380249,16384,32950921,12,11,12
+ordinary/repeat-00,native-plain,1048576,3364422233,3208.563073158264,16384,36157471,0,0,0
+ordinary/repeat-01,compiled-plain,1048576,1669045400,1591.725730895996,16384,24066368,12,11,12
+ordinary/repeat-01,native-plain,1048576,3061047926,2919.2427883148193,16384,28088919,0,0,0
