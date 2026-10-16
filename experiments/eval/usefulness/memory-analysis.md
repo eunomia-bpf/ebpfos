@@ -57,9 +57,9 @@ Two hundred entries are installed together. Twelve switches run alongside
 memory/BusyBox work and a heartbeat. Ordinary policy switch medians are
 12.74/16.20/13.83 ms, including request update, publication and readback.
 [Requests](memory-switches.csv), [heartbeat gaps](memory-disruption.csv).
-Across new compiled arms, 2,400 live-target/restored-byte checks pass. Four
-faulty versions of the real memory function reject a scalar-address read
-before publication. Stale updates reject; forced workload termination restores
+Across new compiled arms, 2,400 live-target/restored-byte checks pass. A faulty
+version of the real memory function rejects a scalar-address read before
+publication in four guests. Stale updates reject; forced workload termination restores
 native bindings and recovery BusyBox passes. This does not undo completed
 memory effects. [Safety checks](memory-checks.csv).
 
@@ -87,5 +87,9 @@ inputs and KVM logs remain in raw. [Extractor](memory_report.py) accepts
 `--early results/ev-eval-20261016-04 --policy results/ev-eval-20261016-05`.
 The equality-only build was removed after analysis commit `3ecd5aca9` was
 pushed; [cleanup](memory-cleanup.csv). Tools were archived and byte-checked.
-The policy build retires after this completed report is pushed. Raw guests
-and both candidates remain; borrowed inputs and other lanes' trees remain.
+The policy build was removed after completed-report commit `721444fd3`
+was pushed. Its tools and original component inputs were archived and
+byte-checked; raw guests and both candidates remain. The input-archive
+readback initially used an absolute member name; retrying with tar’s stored
+relative name passes all 400 byte checks (raw `input-archive-readback.json.gz`).
+Borrowed inputs and other lanes’ trees remain.
