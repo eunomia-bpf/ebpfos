@@ -6,6 +6,15 @@ versions are refused. Dependency cycles form publication groups; there is
 no native fallback, native entry or route binding.
 
 Build: `build.sh OUTPUT_LINKER [OUTPUT_SUBPROGRAM_PLUGIN]`.
+
+Before BPF emission, `ebpfos-component-elf` expresses a strong 32/64-bit
+cmpxchg success used only by branches as equality between the returned old
+value and the expected operand. It runs after scalar cleanup to avoid BPF's
+intermediate Boolean materialization. The original atomic operation, memory
+ordering, volatility, alignment and metadata remain. Weak operations and
+non-branch consumers stay unchanged. `ebpfos-strong-atomic-branches` exposes
+the same rule for scoped comparisons. [Paired live-switch evidence](../../../experiments/rt-live/atomic-branch-analysis.md).
+
 `export-abi INPUT.bc OUTPUT.bc` gives selected externally visible LLVM `fastcc`
 definitions a C export that directly calls the unchanged internal implementation
 with its original calling convention. Ordinary C definitions remain unchanged;

@@ -1,0 +1,4 @@
+function,module,changed_sites,before_instructions,after_instructions,native_instructions,instructions_removed,before_bytes,after_bytes,native_bytes,bytes_removed,per_call_cost_ns
+deactivate_super,fs,1,54,51,17,3,174,164,57,10,unmeasured
+sched_domains_mutex_lock,kernel/sched,1,22,17,9,5,80,66,44,14,unmeasured
+sched_domains_mutex_unlock,kernel/sched,1,22,17,9,5,80,66,44,14,unmeasured

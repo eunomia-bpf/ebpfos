@@ -45,6 +45,20 @@ def main():
              if r['linked'] == '1'}
     assert old <= links.keys()
     total, new = len(links), links.keys() - old
+    prior_rows = {r['function']: r for r in baseline}
+    # Version two can replace an existing binding without adding a name.
+    # Retain the tested second artifact, rather than silently exporting the
+    # resident first version again after a successful paired update.
+    updated = set()
+    for row in prepared:
+        name = row['function']
+        if row['status'] != 'emitted' or name not in old or name not in links:
+            continue
+        for key in ['object', 'fields']:
+            selected = Path(row.get('next_' + key, row[key]))
+            prior = Path(prior_rows[name][key])
+            if selected.resolve() != prior.resolve() and selected.read_bytes() != prior.read_bytes():
+                updated.add(name)
     oracle = None
     arms, workload, patches, journals, progress = [], [], [], [], []
     for arm in ['native', 'compiled', 'failure']:
@@ -116,6 +130,7 @@ def main():
 
     members = {r['function'] for r in records(args.busybox)}
     write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,
+        updated=name in updated, jit_version=2 if name in updated else 1,
         canonical_BusyBox_member=name in members, execution_hits='not measured',
         per_function_differential='not measured', per_call_median_ns='',
         per_call_tail_ns='', binding_jump_instructions=1)
@@ -123,7 +138,8 @@ def main():
     modules = Counter(r['module'] for r in links.values())
     prior = Counter(r['module'] for r in baseline)
     write(args.out / 'modules.csv', [dict(module=m, prior_linked=prior[m],
-        linked_in_place=n, newly_linked=n-prior[m], new_timing_samples=0)
+        linked_in_place=n, newly_linked=n-prior[m],
+        updated=sum(links[name]['module'] == m for name in updated), new_timing_samples=0)
         for m, n in sorted(modules.items())])
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
     outcomes = []
@@ -131,7 +147,7 @@ def main():
         name = row['function']
         load = loads.get(name, {})
         reason = row.get('reason', '')
-        directory = args.run / 'prepare' / str(candidates[name]['id'])
+        directory = args.run / 'prepare' / str(candidates[name].get('id', name))
         if row['status'] != 'emitted':
             sites = directory / 'component/entry-sites.json.gz'
             closure = directory / 'component/closure-selection.json.gz'
@@ -151,31 +167,38 @@ def main():
             if log.is_file():
                 reason = ' | '.join(read(log).decode(errors='replace').strip().splitlines()[-6:])
         outcomes.append(dict(function=name, source_file=candidates[name].get('source_file', ''),
-            emitted=row['status'] == 'emitted', linked=name in new,
+            emitted=row['status'] == 'emitted', linked=name in links,
+            newly_linked=name in new, updated=name in updated,
             stage=row.get('stage', ''), load_first=load.get('load_first', ''),
             load_second=load.get('load_second', ''), reason=reason))
     write(args.out / 'candidates.csv', outcomes)
-    current = list(baseline)
+    current = {r['function']: r for r in baseline}
     for row in prepared:
-        if row['function'] not in new:
+        if row['function'] not in new | updated:
             continue
-        source = Path(row['object']).parent
+        source = Path(row.get('next_object', row['object'])).parent
         target = args.run.resolve() / 'artifacts' / row['function']
         target.mkdir(parents=True, exist_ok=True)
-        for name in ['component.o', 'fields.tsv', 'component-final.bc']:
-            shutil.copyfile(source / name, target / name)
+        inputs = {'component.o': Path(row.get('next_object', row['object'])),
+                  'fields.tsv': Path(row.get('next_fields', row['fields'])),
+                  'component-final.bc': source / 'component-final.bc'}
+        for name, artifact in inputs.items():
+            shutil.copyfile(artifact, target / name)
         # Completed producers retain the executable/authority/IR triple. The
         # consumed entry site is already in the ready row; old diagnostic
         # reports may have retired and are not needed by the cold linker.
         for name in ['native-abi.json', 'entry-sites.json']:
             if (source / name).is_file():
                 shutil.copyfile(source / name, target / name)
-        current.append(dict(row, object=str(target / 'component.o'),
-                            fields=str(target / 'fields.tsv')))
-    assert {r['function'] for r in current} == links.keys()
+        selected = dict(row, object=str(target / 'component.o'),
+                        fields=str(target / 'fields.tsv'))
+        selected.pop('next_object', None)
+        selected.pop('next_fields', None)
+        current[row['function']] = selected
+    assert current.keys() == links.keys()
     (args.run / 'current-functions.json.gz').write_bytes(
-        gzip.compress(json.dumps(current).encode(), mtime=0))
-    print(json.dumps(dict(linked=total, new=sorted(new), modules=modules,
+        gzip.compress(json.dumps(list(current.values())).encode(), mtime=0))
+    print(json.dumps(dict(linked=total, new=sorted(new), updated=sorted(updated), modules=modules,
         BusyBox=len(links.keys() & members), entry_checks=len(patches), workload=workload)))
 
 

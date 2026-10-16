@@ -20,8 +20,8 @@ def main():
     code = args.run / 'code'
     code.mkdir(exist_ok=True)
     with (args.out / 'functions.csv').open() as stream:
-        roots = {r['function'] for r in csv.DictReader(stream)
-                 if r['newly_linked'] == 'True'}
+        roots = {r['function']: r.get('jit_version', '1') for r in csv.DictReader(stream)
+                 if r['newly_linked'] == 'True' or r.get('updated') == 'True'}
     native_symbols = {}
     for line in subprocess.check_output(
             ['llvm-nm-18', '-n', '--defined-only', str(args.native)], text=True).splitlines():
@@ -51,27 +51,29 @@ def main():
                 offset=address-base, bytes=raw, instruction=instruction, target=target))
 
     for root in sorted(roots):
-        prefix = args.run / 'kvm/compiled' / (root + '-first')
-        exports = list(csv.DictReader(io.StringIO(
-            gzip.decompress(Path(str(prefix) + '.exports.csv.gz').read_bytes()).decode())))
-        jit = gzip.decompress(Path(str(prefix) + '.jit.gz').read_bytes())
-        addresses = {int(r['address']): r['function'] for r in exports}
         names = set()
-        for row in exports:
-            name = row['function']
-            if name == '__wk_load_component':
-                continue
-            names.add(name)
-            offset, size = int(row['jit_offset']), int(row['jit_bytes'])
-            binary = code / (root + '-jit-' + name + '.bin')
-            binary.write_bytes(jit[offset:offset+size])
-            text = subprocess.check_output(['objdump', '-D', '-b', 'binary',
-                '-m', 'i386:x86-64', '--insn-width=16',
-                '--adjust-vma=' + row['address'], str(binary)], text=True)
-            binary.with_suffix('.asm.gz').write_bytes(gzip.compress(text.encode()))
-            record(root, name, 'jit', text, size, addresses)
+        versions = [('first', 'jit-before'), ('second', 'jit')] if roots[root] == '2' else [('first', 'jit')]
+        for version, form in versions:
+            prefix = args.run / 'kvm/compiled' / (root + '-' + version)
+            exports = list(csv.DictReader(io.StringIO(
+                gzip.decompress(Path(str(prefix) + '.exports.csv.gz').read_bytes()).decode())))
+            jit = gzip.decompress(Path(str(prefix) + '.jit.gz').read_bytes())
+            addresses = {int(r['address']): r['function'] for r in exports}
+            for row in exports:
+                name = row['function']
+                if name == '__wk_load_component':
+                    continue
+                names.add(name)
+                offset, size = int(row['jit_offset']), int(row['jit_bytes'])
+                binary = code / (root + '-' + form + '-' + name + '.bin')
+                binary.write_bytes(jit[offset:offset+size])
+                text = subprocess.check_output(['objdump', '-D', '-b', 'binary',
+                    '-m', 'i386:x86-64', '--insn-width=16',
+                    '--adjust-vma=' + row['address'], str(binary)], text=True)
+                binary.with_suffix('.asm.gz').write_bytes(gzip.compress(text.encode()))
+                record(root, name, form, text, size, addresses)
         names.update(r['target'] for r in calls if r['root'] == root and
-                     r['form'] == 'jit' and r['target'] in native_symbols.values())
+                     r['form'] in ['jit', 'jit-before'] and r['target'] in native_symbols.values())
         for name in sorted(names):
             text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
                 '--disassemble=' + name, str(args.native)], text=True)
@@ -108,7 +110,7 @@ def main():
             writer.writerows(data)
         assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000
     register_mentions(args, roots, rows)
-    print('New roots', len(roots), 'instructions', len(rows), 'aligned callers', len(callers))
+    print('Selected roots', len(roots), 'instructions', len(rows), 'aligned callers', len(callers))
 
 
 def register_mentions(args, roots, machine):

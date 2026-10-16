@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **188/827**:144 logic/42 instrumentation/2 forwarders | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Target kernel/sched | **188/827** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | VFS core fs/*.c | **5/1,684** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | Whole image (same scoped RT switch) | **230/20,965**;188 scheduler/42 other modules | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | BusyBox paths | **60/1,012** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 
-Latest RT switch:230 together;188 scheduler/42 other modules,60 BusyBox and5 VFS members. All RT224 names retained;6 logic arrivals/0 wrapper gains/0 losses. Individual hits/per-call costs unmeasured; one entry JMP. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest RT switch:230 together in one journal, with all3 strong-atomic branch sites optimized automatically over the retained set. Mutex roots22→17 instructions each, deactivate_super54→51;13 instructions/38B removed. Normal/forced rollback restores230;2,300 entry checks, zero load/cold/controller failures, complete BusyBox output equal to separate native.10 controls/21,730 host pairs match; actual full-product ELF reproduces candidates. The collector retains tested second artifacts and dumps both generations. Individual hits/differentials/costs remain unmeasured; zero timing studies. [Scoped runtime/code evidence](../rt-live/atomic-branch-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

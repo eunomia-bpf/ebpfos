@@ -38,6 +38,19 @@ Raw `results/p-frozen-stack-20261012/` retains the real input and closed graph.
 
 ## What happened
 
+The [October16 RT strong-atomic branch step/CSVs](../../experiments/rt-live/atomic-branch-analysis.md)
+removes intermediate success-Boolean materialization without changing the
+atomic operation. Only strong32/64-bit cmpxchg with branch-only success uses
+can compare its returned old value to the expected operand. Weak operations
+can fail spuriously and stay unchanged, as do mixed/value consumers. Ordering,
+volatility, alignment and metadata remain; ten controls/21,730 bounded host
+return/state pairs match. All230 entries load and switch in KVM, with three
+smaller bodies, full rollback and matching complete native BusyBox output.
+Loaded JITs lose13 instructions, not a measured number of nanoseconds; actual
+source hits and per-function differentials remain unmeasured. A32-bit backend
+fallthrough compare/branch and existing forwarding/guard costs remain visible.
+
+
 The 2026-10-10 random-instruction work has separate records for [independent hardware observations](random-instruction-differential.md) and [zero failure-path coverage](random-failure-unobserved.md). Its MC rules bind data and carry, retain condition outputs and stock memory bounds, and keep matched-image compilation distinct from admission.
 
 The 2026-10-10 XArray failures have separate records:

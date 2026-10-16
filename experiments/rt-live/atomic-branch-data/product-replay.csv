@@ -1,0 +1,4 @@
+function,full_product_elf_identical,full_product_executable_sections_equal,fields_unchanged
+deactivate_super,True,True,True
+sched_domains_mutex_lock,True,True,True
+sched_domains_mutex_unlock,True,True,True

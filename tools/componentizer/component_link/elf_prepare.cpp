@@ -5,6 +5,7 @@
 #include "../idioms/parallel_pointer_selects.h"
 #include "../idioms/finite_effect_loops.h"
 #include "../idioms/binary_call_results.h"
+#include "../idioms/atomic_success_branches.h"
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "llvm/Transforms/Scalar/SimplifyCFG.h"
 #include "llvm/IR/Module.h"
@@ -109,6 +110,7 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
    }
   }
   changed |= ebpfos::lowerBinaryCallResults(module)!=0;
+  changed |= ebpfos::lowerAtomicSuccessBranches(module)!=0;
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even
@@ -140,12 +142,21 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
   return changed ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
  }
 };
+struct AtomicSuccessBranches : llvm::PassInfoMixin<AtomicSuccessBranches> {
+ llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
+  return ebpfos::lowerAtomicSuccessBranches(module)
+      ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+ }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo() {
  return {LLVM_PLUGIN_API_VERSION, "component-elf-preparation", LLVM_VERSION_STRING,
   [](llvm::PassBuilder &builder) {
    builder.registerPipelineParsingCallback([](llvm::StringRef name, llvm::ModulePassManager &passes,
     llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
+     if (name == "ebpfos-strong-atomic-branches") {
+      passes.addPass(AtomicSuccessBranches()); return true;
+     }
      if (name != "ebpfos-component-elf") return false;
      passes.addPass(ElfPrepare()); return true;
    });

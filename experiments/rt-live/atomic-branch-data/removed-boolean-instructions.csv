@@ -1,0 +1,11 @@
+function,before_offset,bytes,instruction,origin,removed
+sched_domains_mutex_lock,47,bf01000000,"mov    $0x1,%edi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_lock,55,7402,je     0xffffffffa0028a5f,materialized cmpxchg success Boolean,True
+sched_domains_mutex_lock,57,31ff,"xor    %edi,%edi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_lock,59,83e701,"and    $0x1,%edi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_lock,62,85ff,"test   %edi,%edi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_unlock,47,be01000000,"mov    $0x1,%esi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_unlock,55,7402,je     0xffffffffa0028c57,materialized cmpxchg success Boolean,True
+sched_domains_mutex_unlock,57,31f6,"xor    %esi,%esi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_unlock,59,83e601,"and    $0x1,%esi",materialized cmpxchg success Boolean,True
+sched_domains_mutex_unlock,62,85f6,"test   %esi,%esi",materialized cmpxchg success Boolean,True

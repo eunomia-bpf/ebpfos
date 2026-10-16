@@ -1,0 +1,11 @@
+case,host_pairs,return_differences,memory_differences
+strong32,2173,0,0
+strong64,2173,0,0
+volatile,2173,0,0
+acquire-release,2173,0,0
+weak,2173,0,0
+weak-volatile,2173,0,0
+value-result,2173,0,0
+mixed-users,2173,0,0
+native,2173,0,0
+narrow,2173,0,0
