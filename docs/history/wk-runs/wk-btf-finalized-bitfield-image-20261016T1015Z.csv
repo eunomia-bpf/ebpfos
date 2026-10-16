@@ -1,0 +1,33 @@
+metric,value
+BPF_compiler_calls,0
+KVM_calls,1
+canonical_inputs_copied,0
+compiler_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/compiler.def
+header_repair,complete tools/componentizer archive from019a98d3d; initial failure retained
+host_rc,0
+image,/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image
+image_sha256,7aca315121eae642761e4bcb3995ab52d0bd2c7b808748731f203e98bac8e208
+kernel_metadata_source_pin,c863c7c01d700bc3bbb44de3354cec7c730fb950
+machine_object,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/vmlinux.o
+registration_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/registration.def
+state,KVM registry/native-contract readback complete; serial scoped handoff queued
+tool_source_revision,019a98d3dafed919c320e74481b2073523e90166
+vmlinux_sha256,0318881493fa41da89bc18425be89fee1dd9078279fe8440e3fe69b8ef7b1926
+registered_ids,7370
+registration_rc,0
+replacement_rc,0
+guest_BTF_matches,True
+config_input_identical,True
+native_FUNC_graphs_tags_preserved,24616
+registration_initializer_renamed,1
+ordinary_parameter_label_differences,3
+unexpected_FUNC_mismatches,0
+guest_cpus,4
+guest_memory_mb,4096
+historical_subprogram_cap,2048
+upstream_subprogram_cap,256
+prototype_diagnostic_rc,8
+new_original_entry_executions,0
+new_scoped_runs_started,0
+next_scoped_definition,/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/inputs/compiler.def
+next_guest_image_sha256,7aca315121eae642761e4bcb3995ab52d0bd2c7b808748731f203e98bac8e208
