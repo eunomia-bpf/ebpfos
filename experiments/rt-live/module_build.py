@@ -71,5 +71,7 @@ def main():
     a=p.parse_args()
     for name,value in vars(a).items():
         if isinstance(value,Path):setattr(a,name,value.resolve())
-    print(json.dumps(build(a)),flush=True)
-if __name__=='__main__':main()
+    status=build(a)
+    print(json.dumps(status),flush=True)
+    return 0 if status['compiled'] else 1
+if __name__=='__main__':sys.exit(main())

@@ -10,3 +10,6 @@ same_run_receipt_recovery,pass
 ambiguous_receipt_not_selected,pass
 uncompiled_row_preserved,pass
 source_archive_unchanged,pass
+build_failure_exit,1
+build_failure_stage,source-link
+build_failure_object_emitted,False

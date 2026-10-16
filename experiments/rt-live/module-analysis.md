@@ -113,3 +113,32 @@ The exact real compiler arguments are in `whole-catalog-command.json.gz` and
 `whole-catalog/commands.json.gz` under the raw run; the successful stage commands
 and failing storage command also survive in the committed commands CSV. Keep
 the matching source, compiler, catalog and BTF together when resuming the build.
+
+Code review of the actual storage pass separates the
+[328 terminal storage rows](module-data/storage-causes.csv): 285 have a missing
+or ambiguous image VAR, 37 have no persistent allocation, three are not handled
+by the ordinary binding loop, and one each fails flexible-access, source-layout
+and runtime-capture checks. These rows still include conservatively live data.
+The pass sets opaque liveness for nonempty unrecognized inline assembly; the
+module has no file-level assembly, but retains two source locked pointer
+compare/exchanges in `wake_q_add`/`wake_q_add_safe` and four generated protected
+callbr sequences in scheduler syscalls. Their [six exact IR sites](module-data/assembly-sites.csv)
+are distinct from the 948 existing bound KOperation sites. The MC inventory
+decodes 1,014 of 1,018 other inline sites (including empty barriers); its four
+constraint refusals are generated protected calls, not four new source
+instruction failures. The initial inventory invocation omitted its required
+report environment variable and refused; the corrected read-only invocation
+and both logs remain under the raw run. No assembly, storage or verifier check
+is weakened to make deadness assumptions here.
+
+The build CLI now returns a failure exit status whenever compilation stops;
+the first command had reported the failed stage in JSON but exited zero.
+A real source-scope failure control checks that a missing original produces
+exit1, a recorded source-link stop and no module object. The compile-status
+exit is independent of the later, still-unimplemented admission/activation.
+
+After publication of `377ada2df`, [retirement records](module-data/retired.csv)
+record removal of 13 outputs/436,107,050 bytes: the recovered archive and
+superseded selector/incorrect-boundary intermediates. The final complete source,
+boundary, idiom and assembly IR remain in the second RT build root for the
+active U/P handoff; the older root retains borrowed native-provider inputs.
