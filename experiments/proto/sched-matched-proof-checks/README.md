@@ -74,3 +74,8 @@ python3 experiments/proto/sched-matched-proof-checks/report.py --raw results/<fr
 The runner reads retained WK source archives and its existing offline compiler
 cache. Canonical IR/BTF/images stay in place. Compilation may reuse exact cached
 pass outputs; every verifier load in this comparison is fresh.
+
+
+After analysis and CSV push `d9327a3c9`, the completed raw tree was retired
+(25,499 files; 1,192,960,000 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

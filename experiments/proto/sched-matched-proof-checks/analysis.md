@@ -125,3 +125,8 @@ not a pristine-upstream whole-kernel result. Its historical subprogram cap is
 2,048; every object here has at most 58 functions, below upstream's 256.
 Verifier/JIT semantics and every limit are unchanged by this experiment.
 Canonical IR/BTF/images and borrowed build trees stay in place.
+
+
+After analysis and CSV push `d9327a3c9`, the completed raw tree was retired
+(25,499 files; 1,192,960,000 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
