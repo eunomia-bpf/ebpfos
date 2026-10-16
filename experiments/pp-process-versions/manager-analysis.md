@@ -84,3 +84,5 @@ batch runs. This gives RT a verified publication path over its common pure
 function contract. Integration into RT's multi-entry controller, ordinary
 anonymous mappings and general process-specific direct kernel calls remain
 open; the executed policies still govern diagnostic memory objects.
+
+After evidence commit1a3d9404c is pushed, retire the completed build tree: 385273856 allocated bytes ([receipt](manager-data/retirement.csv)). No live command, working directory or open file uses it. Compressed raw attempts and borrowed inputs remain; zero PP build trees remain.
