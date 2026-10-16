@@ -1,0 +1,5 @@
+# VFS compiler-only internal dependency frontier
+
+All1,684 roots have terminal compile receipts: **1,518 compile,166 fail**. [Counts](counts.csv), [cause-first classes](causes.csv), [every root](functions-01.csv). Own-body admission and closure are pending; no unchecked body is a rejection and no native body substitutes for an original inside this cut.
+
+[Internal uncompiled callees by compiled roots blocked](internal-uncompiled-callees.csv) follows the recorded lowered source-call graph only while both caller and callee remain in the1,684-function VFS selection. Checked native edges are satisfied; unavailable outside boundaries remain separate source obligations. Counts overlap and describe source closure reach, not observed own-body rejections or predicted admission gains. The ranking neither crosses an outside function's native body nor treats indirect obligations as resolved. Raw complete compiler checkpoint and graph: `results/wk-vfs-core-once-20261016T063735Z/vfs/root-compile-checkpoint.json.gz` and `functions.tsv.gz`. This report-only reverse reachability adds zero compiler/KVM calls and no source change.

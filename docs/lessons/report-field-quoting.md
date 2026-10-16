@@ -35,3 +35,7 @@ Round-trip fields containing delimiters and embedded quotes. Compare recovered b
 ## Retained CSV comparison
 
 The [static-field correction record](../history/data/m2-static-field-correction-20261007.tar.gz.md) also exposed a readback error: feeding `blob.splitlines()` to `csv.reader` stripped embedded newlines from the quoted `compiler_diagnostic` value in `closure-compilation-attempts.json`. The comparison reported lost observations even though the extract retained them. Reading the complete blob through `io.StringIO` preserves those characters and confirms all original observations remain. This was a reporting comparison failure, not a compiler or experiment failure.
+
+## CSV/TSV membership boundary (October16)
+
+WK's [RT200 replay](../history/wk-runs/wk-runtime-progress-20261015/utility-readback.md) initially gives RT's generic CSV collector the committed tab-separated BusyBox trace. Its default-comma `DictReader` treats the whole header as one field and raises `KeyError: function`; this is a host schema error, not a missing canonical member or a failed KVM run. `results/wk-sched-compiler-refresh-20261016T074400Z/rt-utility-readback/initial-schema-replay.log.gz` and the failed command preserve it. Parsing the original with tabs, then writing a one-column CSV of exactly1,012 unique names, reproduces all eight primary tables byte-for-byte. Preserve the declared delimiter as well as quoting when crossing report formats; filenames and matching-looking headers do not select a reader's schema. No guest or compiler reruns.

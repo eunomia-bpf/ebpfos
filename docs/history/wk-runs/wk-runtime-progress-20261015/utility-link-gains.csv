@@ -1,0 +1,5 @@
+kind,linked_total,newly_linked,lost
+scheduler logic and initialization,114,13,0
+trace-forwarding wrappers,2,2,0
+tracepoint/perf instrumentation,42,0,0
+boot initstub wrappers,0,0,0

@@ -1,3 +1,5 @@
+Latest tested retained switch: **200 linked together;158 scheduler/42 other modules,56 BusyBox and5 VFS-core members**. Gains13 logic/2 trace-forwarders,0 losses versus RT185. Hits/per-call costs unmeasured. [Independent table and instruction readback](utility-readback.md). Earlier waves below are historical.
+
 Latest reported switch: **185 linked together;143 scheduler/42 other modules,52 canonical BusyBox and5 VFS-core members**. Current hits/per-call costs unmeasured. [Latest source-table readback](c-import-readback.md); [independently replayed184 predecessor](provider-readback.md). Earlier arrival waves below are historical.
 
 # Real-entry execution and per-call cost

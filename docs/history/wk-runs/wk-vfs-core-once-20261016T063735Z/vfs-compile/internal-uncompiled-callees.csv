@@ -1,0 +1,69 @@
+callee,compiled_functions_blocked,compiler_cause,owner
+___d_drop,437,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+free_vfsmnt,378,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+alloc_vfsmnt,181,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+__d_lookup,179,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+__d_lookup_rcu,165,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+__d_lookup_rcu_op_compare,165,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+__vfs_removexattr,71,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+__vfs_getxattr,70,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+alloc_empty_file,50,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+inode_init_always_gfp,38,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+do_dentry_open,37,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+__filename_parentat,34,codegen: unsupported argument ABI,V
+get_next_ino,18,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+__d_rehash,17,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+alloc_file_pseudo,15,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+warn_unsupported,14,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+alloc_anon_inode,13,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+stash_dentry,13,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+shrink_dcache_sb,12,native-boundary: outside module function lacks a checked native binding,P
+__vfs_setxattr_noperm,10,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+copy_splice_read,9,native-boundary: source ABI differs from matching-image FUNC_PROTO,P
+do_getxattr,7,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+alloc_mnt_ns,6,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+do_open_execat,6,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+listxattr,5,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+vfs_readv,5,codegen: unsupported argument ABI,V
+vfs_writev,5,codegen: unsupported argument ABI,V
+cp_new_stat,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+show_sb_opts,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+show_vfsmnt_opts,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+vfs_read,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+vfs_rename,4,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+vfs_write,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+cp_old_stat,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+cp_statx,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+do_sys_poll,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+path_mount,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+prune_dcache_sb,3,native-boundary: outside module function lacks a checked native binding,P
+prune_icache_sb,3,native-boundary: outside module function lacks a checked native binding,P
+vfs_readlink,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+alloc_super,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+cdev_add,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+d_splice_alias_ops,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+do_execveat_common,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+do_pipe2,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+poll_select_finish,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+simple_read_from_buffer,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+simple_xattr_set,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+core_sys_select,1,native-boundary: outside module function lacks a checked native binding,P
+dcache_init,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+dcache_init_early,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+dirtytime_interval_handler,1,native-boundary: source ABI differs from matching-image FUNC_PROTO,P
+do_select,1,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+elf_load,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+filename_init,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+files_init,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+filldir,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+filldir64,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+fillonedir,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+init_fs_dcache_sysctls,1,native-boundary: outside module function lacks a checked native binding,P
+init_mount_tree,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+init_pipe_fs,1,native-boundary: outside module function lacks a checked native binding,P
+inode_init_early,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+mnt_init,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+proc_dopipe_max_size,1,native-boundary: outside module function lacks a checked native binding,P
+seq_read_iter,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+simple_xattr_get,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+start_dirtytime_writeback,1,native-boundary: outside module function lacks a checked native binding,P

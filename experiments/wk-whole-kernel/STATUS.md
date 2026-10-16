@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **158/827** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Target kernel/sched | **158/827**:114 logic/42 instrumentation/2 forwarders | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | VFS core fs/*.c | **5/1,684** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | Whole image (same scoped RT switch) | **200/20,965**;158 scheduler/42 other modules | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | BusyBox paths | **56/1,012** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 
-Latest RT switch:200 active together in two waves, retaining every prior RT185 binding plus ten SCH arrivals and five new scheduler entries; normal/forced restoration and3,170 byte checks pass. Complete BusyBox blocks match separate native Linux. Individual hits/differentials/per-call costs unmeasured; zero new timing samples. [Scoped execution and code](../rt-live/utility-analysis.md).
+Latest RT switch:200 together;158 scheduler/42 other modules,56 BusyBox and5 VFS-core members. Gains13 logic/2 forwarders,0 losses versus RT185. Individual hits/per-call costs unmeasured; one entry JMP. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
@@ -43,4 +43,4 @@ Uncompiled `__traceiter_mmap_lock_released` blocks15,492 functions; missing `__e
 **Verifier limit caveat:** these WK images retain historical2,048 subprograms versus upstream256; counts do not establish upstream-budget admission. [Readback](../../docs/history/wk-runs/wk-subprogram-limit-readback-20261016T0033Z.md). No limits changed.
 Active BusyBox `20261016T055349Z`: compiler `523bda0f7`, image `4523b5a21be1`; own-body/closure pending. [Launch/CSV](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T055349Z.md). Preceding admitted eBPF support retained; configuration/limits unchanged. Serial queue: committed3637ae62a follows audited publication/retirement. [Request/CSV](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T055349Z-followup.md). Root compilation: **877/1012**; 346 gains/7 losses. [Compile worklist/CSVs](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T055349Z-compile/analysis.md).
 
-VFS core **fs/*.c (1,684 originals)**: one cached scoped run active on compiler `c6d99311d`, image `4523b5a21be1`; compiled/own-body/closure pending. [Setup/CSV](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/setup.md).
+VFS core **fs/*.c (1,684 originals)**: **1,518 compiled /166 compiler failures**; own-body/closure pending. Compiler `c6d99311d`, image `4523b5a21be1`. Causes:storage98, outside binding24, inline C-call/DF22, indirect10, argument ABI5, native ABI4, typed pointer exchange3. [Counts/classes](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/vfs-compile/analysis.md), [internal blockers](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/vfs-compile/internal-frontier.md). One-shot verifier phase continues.

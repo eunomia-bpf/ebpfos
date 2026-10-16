@@ -1,0 +1,11 @@
+root,function,form,offset,bytes,instruction,target,origin
+swake_up_one,swake_up_one,jit,9,0f1f00,nopl   (%rax),,JIT entry padding
+swake_up_one,swake_up_one,jit,12,55,push   %rbp,,JIT frame
+swake_up_one,swake_up_one,jit,13,4889e5,"mov    %rsp,%rbp",,JIT frame
+swake_up_one,swake_up_one,jit,16,f30f1efa,endbr64,,JIT second entry marker
+swake_up_one,swake_up_one,jit,26,4885db,"test   %rbx,%rbx",,checked nullable native argument
+swake_up_one,swake_up_one,jit,29,7502,jne    0xffffffffa0023d7d,,checked nullable native argument
+swake_up_one,swake_up_one,jit,31,0f0b,ud2,,checked terminal failure
+swake_up_one,swake_up_one,jit,33,4889df,"mov    %rbx,%rdi",,BPF argument register copy
+swake_up_one,swake_up_one,jit,68,c9,leave,,JIT frame / non-tail return
+swake_up_one,swake_up_one,jit,69,c3,ret,,non-tail return

@@ -1,0 +1,5 @@
+root,caller,offset,target
+account_process_tick,account_process_tick,242,account_system_time
+account_process_tick,account_system_time,75,account_guest_time
+cpufreq_this_cpu_can_update,cpufreq_this_cpu_can_update,72,__ebpfos_read_64_a1_volatile
+cpufreq_this_cpu_can_update,cpufreq_this_cpu_can_update,113,__ebpfos_read_8_a8

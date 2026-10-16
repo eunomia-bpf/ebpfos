@@ -1,0 +1,9 @@
+table,rows,byte_identical
+arms.csv,3,True
+candidates.csv,41,True
+entry-bytes.csv,3170,True
+functions.csv,200,True
+journals.csv,4394,True
+modules.csv,12,True
+progress.csv,4,True
+workload.csv,3,True
