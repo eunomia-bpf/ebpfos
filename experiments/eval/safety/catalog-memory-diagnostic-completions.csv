@@ -1,0 +1,2 @@
+group,arm,controller_rc,controller_errors,workers,updates,warm_updates,cow_checks,access_probes,fixed_jobs,scope
+diagnostic/ordinary/repeat-00,identical-plain,1,2,4,445696,16384,454,24,8,stale faulty test object; healthy application/switch checks pass; not primary benefit evidence

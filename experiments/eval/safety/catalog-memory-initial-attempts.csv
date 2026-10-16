@@ -1,0 +1,3 @@
+group,arm,trial,active_version,admission_rc,begin_ns,end_ns,entry_matched,reported_state,work_begin_ns,work_end_ns,active_calls_before,active_calls_after,inactive_calls_before,inactive_calls_after,kfunc_btf_id,processed_instructions,stage,memory_fault_rejection_credit
+diagnostic/ordinary/repeat-00,identical-plain,4,1,-2,2422721265,3564400530,1,1,3564424171,3588058670,,,,,39085,0,before body; stale image-local operation ID,0
+diagnostic/ordinary/repeat-00,identical-plain,6,2,-2,3614071477,3636348823,1,2,3636371124,3660050744,,,,,39085,0,before body; stale image-local operation ID,0

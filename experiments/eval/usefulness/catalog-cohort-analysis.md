@@ -19,7 +19,9 @@ post-rollback state limits stay on their original image.
 [corrected per-call costs](../overhead/exec-call-analysis.md).
 Those numbers are not transferred to this catalog image. This step supplies
 fresh coverage, overhead, switching and bounded safety evidence; porting and
-remeasuring the changed memory body on this image remains open. No scheduler
+remeasuring the changed memory body on this image was open in this run. The
+later [memory experiment](catalog-memory-analysis.md) measures that body
+separately on the same image; this cohort's table still describes unchanged code. No scheduler
 policy or existing extension hook is used for usefulness.
 
 Raw: `results/ev-eval-20261016-34/`, eight real KVM boots.

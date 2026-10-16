@@ -1,0 +1,4 @@
+version,changed_descriptors,changed_geps,instructions,materialized_instructions,C_recompiled_in_this_run,body_isa,source
+original,5,0,129,0,0,BPFv4,EV16 complete C translation unit
+revised,7,0,170,0,0,BPFv4,EV16 complete C translation unit
+faulty,5,0,127,0,0,BPFv4,EV13 faulty prepared IR

@@ -1,0 +1,10 @@
+group,arm,native,counted,workers,updates,warm_updates,cow_checks,entry_checks,errors
+coverage,native-counted,1,1,4,173632,16384,188,0,0
+coverage,policy-counted,0,1,4,1354368,16384,1341,37,0
+locked,policy-counted,0,1,4,5400000,16384,5292,37,0
+ordinary/repeat-00,identical-plain,0,0,4,275584,16384,287,37,0
+ordinary/repeat-00,native-plain,1,0,4,233024,16384,245,0,0
+ordinary/repeat-00,policy-plain,0,0,4,1586112,16384,1567,37,0
+ordinary/repeat-01,identical-plain,0,0,4,382400,16384,392,37,0
+ordinary/repeat-01,native-plain,1,0,4,199104,16384,213,0,0
+ordinary/repeat-01,policy-plain,0,0,4,2024064,16384,1994,37,0

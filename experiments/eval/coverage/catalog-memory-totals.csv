@@ -1,0 +1,4 @@
+group,arm,entries,exits,decode_errors
+coverage,native-counted,353026,353026,0
+coverage,policy-counted,2695582,2695582,0
+locked,policy-counted,0,0,0

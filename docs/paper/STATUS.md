@@ -8,7 +8,24 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest current-image evidence: eight KVM boots pass 256 fixed jobs with 282
+Latest ordinary-memory usefulness evidence: the existing C-source proposal is
+relocated, freshly verified and switched live on the coherent catalog8459
+image. Nine primary KVM boots pass 72 jobs, 11,628,288 updates,
+11,519 COW checks and 216 access probes; all 36 allocations are freed.
+Resident-window rate-ratio bounds are 13.62–14.80x and 14.07–15.35x,
+with unchanged-copy bounds including 1. They cover block-edge uncertainty,
+not statistical confidence. Both bodies execute on CPUs 0/1/2/3; default locked
+control zero calls. All 192 trial requests intersect work blocks; 12 actual
+faulty-body refusals leave at least 405,760 updates before next retarget and
+444,096 updates pass on the same allocations after actual native restoration.
+One initial diagnostic boot retains two stale-operation-ID refusals before
+body verification; generic relocation repairs the test input, not the verifier.
+Five analyses/26 CSVs: `experiments/eval/*/catalog-memory-*`; raw
+`results/ev-eval-20261016-35/`. Only one ordinary entry is replaced. No new
+memory per-call price, scheduler policy, state inverse or whole-image batch;
+earlier negative/resource-limit cases remain.
+
+Prior current-cohort evidence: eight KVM boots pass 256 fixed jobs with 282
 installed entries; 93 execute in fixed windows, including 60 canonical BusyBox
 members and 32 non-scheduler entries. The new set_task_cpu binding executes;
 no scheduler policy is used for usefulness. BusyBox costs 0.979–1.098x native,
@@ -18,8 +35,8 @@ ordinary retarget medians are 16.483–26.159 ms; all heartbeat tails remain.
 All 2,256 healthy admissions and 2,256 entry observations pass, with bounded
 scalar-probe refusal/stale preservation/restoration checks. Analyses/26 CSVs:
 `experiments/eval/*/catalog-cohort-*`; raw `results/ev-eval-20261016-34/`.
-The changed ordinary-memory policy is not remeasured on this image; its earlier
-benefit, negatives and code-versus-state recovery limits remain below.
+That cohort used unchanged bodies; the later current-image policy measurement
+appears above. Earlier negative cases and state-recovery limits remain below.
 
 Prior continuous-stream evidence: four persistent callers span all 192 actual trial requests
 (96 retargets/96 unchanged selections), 12 faulty admissions and six native

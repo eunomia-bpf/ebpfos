@@ -1,5 +1,36 @@
 # Evaluation, 2026-10-16
 
+<!-- catalog-memory-begin -->
+The existing agent change to ordinary mm/vma.c now has fresh verified live-
+switch evidence and measured benefit on the coherent catalog8459 image.
+Nine primary KVM boots pass 72 jobs, 11,628,288 stream updates,
+147,456 warm-up updates, 11,519 COW checks and
+216 access probes. All 36 persistent allocations are freed. One additional
+diagnostic boot remains, with two failed expected-rejection checks caused by
+a stale faulty-object operation ID; it is not counted as a passing primary run.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Both bodies execute on CPUs 0/1/2/3; 192 trial requests intersect work blocks; locked control zero calls | [Scope](coverage/catalog-memory-analysis.md), [hits](coverage/catalog-memory-hits.csv), [returns](coverage/catalog-memory-decisions.csv) |
+| Overhead | Current-image BusyBox/simple jobs and complete-stream operation maxima; no new memory per-call price | [Method/costs](overhead/catalog-memory-analysis.md), [ratios](overhead/catalog-memory-job-ratios.csv), [operation maxima](switching/catalog-memory-worker-latency.csv) |
+| Switching | 96 retargets/96 unchanged selections across four persistent caller lifetimes; all latency/outliers retained | [Limits](switching/catalog-memory-analysis.md), [requests](switching/catalog-memory-requests.csv), [summaries](switching/catalog-memory-request-summary.csv) |
+| Safety | 12 actual scalar-memory refusals, 405,760 updates before next retarget, 444,096 same-allocation updates after real native restoration | [Scope/initial failure](safety/catalog-memory-analysis.md), [refusals](safety/catalog-memory-refusals.csv), [initial attempts](safety/catalog-memory-initial-attempts.csv) |
+| Usefulness | Revised/original resident-window rate bounds 13.62–14.80x and 14.07–15.35x; unchanged-copy bounds include 1 | [Benefit/limits](usefulness/catalog-memory-analysis.md), [exact bounds](usefulness/catalog-memory-benefit.csv), [relocation](usefulness/catalog-memory-relocation.csv) |
+
+Raw: `results/ev-eval-20261016-35/`. All 26 result CSVs are at most
+40,494 bytes. Rate bounds cover block-edge uncertainty, not statistical
+confidence or future speedup. Only one ordinary-memory entry is replaced;
+this is separate from the 282-entry installation/counting experiment on the
+same image. The existing C change is carried through generic C++ relocation;
+C is not recompiled here. Default locked, fork-worker, shared-mm and larger-
+pool negatives plus ENOMEM after code rollback remain. Initial stale faulty
+ELF refusals are before-body ENOENT, not scalar-memory rejection; generic
+relocation reaches the latter without verifier/budget changes. No executing-
+fault recovery, state inverse, new policy or whole-image batch.
+[Runner](catalog_memory_run.py), [reader](catalog_memory_report.py).
+The five RQs remain unchanged.
+<!-- catalog-memory-end -->
+
 <!-- catalog-cohort-begin -->
 The current catalog image now has fresh execution counts and costs: eight KVM
 boots pass 256 fixed jobs with all 282 entries installed in each compiled boot.
