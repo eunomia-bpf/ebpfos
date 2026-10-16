@@ -26,6 +26,14 @@ Earlier memory-policy benefits and negative/state-recovery cases stay
 separate. No new policy, kernel/product-runtime/verifier/JIT/authority/budget
 change or whole-image batch. [Runner](catalog_cohort_run.py),
 [reader](catalog_cohort_report.py). The five RQs remain unchanged.
+
+After result commit `0dc6ce839` reached origin/main, cleanup archived and
+byte-checked 5,199 exact component/tool files from eight guest trees,
+then removed only `.build/ev-eval-20261016-34` (5,215 regular files,
+748,389,616 logical bytes and one owned symlink). Raw output, build
+sources, component/tool archives and borrowed images/SDKs remain. All 26 result
+CSVs and the JSON summary reproduce exactly after cleanup.
+[Cleanup extract](catalog-cohort-cleanup.csv).
 <!-- catalog-cohort-end -->
 
 <!-- stream-begin -->
