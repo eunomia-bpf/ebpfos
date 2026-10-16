@@ -91,3 +91,5 @@ Already-seen names in later snapshots remain deduplicated; this repair covers
 paired preparation, not a general later-snapshot version-update protocol.
 
 After the result/CSV push, removed352159929 logical bytes across3309 files: finished cold-refusal scratch and pushed prior ready267 verifier/transport bulk. All267 selected triples, exact offered inputs/source/controllers, actual JIT/export/code and the latest complete KVM output remain. Operational controller:`.build/rt-whole-scheduler-20261016-01/arrivals/controller-cold-resident`; selected manifest:`results/rt-cold-resident-20261016-01/current-functions.json.gz`. Two RT roots remain. [Inventory](cold-resident-data/retirement.csv).
+
+After the [independent-export successor](export-symbol-analysis.md) pushed, its [inventory](export-symbol-data/retirement.csv) retires superseded verifier/transport bulk here. Actual JIT/export/code, exact source/controls, every artifact triple and original mutex loaded/refused logs remain; the successor retains the latest complete KVM output. An interrupted inventory leaves exact prior deletion totals unknown.

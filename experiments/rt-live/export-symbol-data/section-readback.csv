@@ -1,0 +1,5 @@
+fixture,mode,source_bytes,result_bytes,input_unchanged,section_bytes,same_section
+native BTF,implicit output on scratch copy,74406072,74406064,False,3057739,True
+native BTF,explicit distinct output,74406072,74406072,True,3057739,True
+active BPF text,implicit output on scratch copy,228168,228168,True,112,True
+active BPF text,explicit distinct output,228168,228168,True,112,True

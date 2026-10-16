@@ -1,0 +1,5 @@
+action,path,files,logical_bytes,reason
+removed before receipt stop,.build/rt-whole-scheduler-20261016-01/export-symbol,,,pushed finished scratch; exact totals unavailable because receipt failed later
+removed before receipt stop,"results/rt-cold-resident-20261016-01/**/{*.verifier.gz,*-output.tar.gz,*-serial.log.gz} except retained mutex pairs",,,pushed superseded log bulk; exact totals unavailable because receipt failed later
+removed,.build/rt-whole-scheduler-20261016-01/section-readback,6,152326323,completed read-only diagnostic fixtures; source inputs unchanged and receipts retained
+retain,.build/rt-whole-scheduler-20261016-01/native-complete-image,2,77819056,ELF-container equality assertion stopped deletion; allocated/BTF/symbol contents equal; old files retained

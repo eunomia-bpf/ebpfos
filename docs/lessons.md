@@ -1239,6 +1239,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A section dump rewrote its input ELF](lessons/objcopy-dump-rewrites-input.md) — Implicit objcopy output changed container bytes during a diagnostic; explicit distinct output preserves canonical inputs.
 - [A generated BTF header was included twice](lessons/btf-fixture-header-repeat-inclusion.md) — A missing include guard stopped actual consumer compilation before KVM; the C++ generator now emits the guard.
 - [A controller timeout did not own its KVM guest](lessons/orphaned-kvm-guests.md) — Controller death orphaned QEMU; independently timed, parent-owned guests and bounded shutdown reclaim them.
 - [A present guest runner still needed its ELF interpreter](lessons/guest-runner-library-dependencies.md) — BusyBox-only initramfs needed a static runner and libelf's actual zstd dependency; setup failure ran zero cases.
