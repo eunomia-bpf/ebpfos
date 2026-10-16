@@ -80,3 +80,10 @@ The unchanged matching SDK is retained at
 [lifetime](file-data/lifetime.csv), [refusals](file-data/refusals.csv),
 [RT journal](file-data/rt-integration.csv), [requests](file-data/requests.csv)
 and [attempts](file-data/attempts.csv) are reproduced by `file_report.py`.
+
+After evidence commit `c2ef8505e` reached origin/main, the owned build tree was
+removed with no live cwd/file/mapping references. The
+[retirement extract](file-data/build-retirement.csv) records 504,147,968
+allocated bytes of removed outputs. Exact image/raw evidence and borrowed
+inputs remain; there are no `.build/pp-*` trees. Raw retirement record:
+`results/pp-file-views-20261016-02/build-retirement.json.gz`.
