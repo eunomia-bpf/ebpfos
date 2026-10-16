@@ -120,3 +120,6 @@ A final extraction correction accounts for the controller appending two
 extractor incorrectly expected one table; request-specific diagnostics now
 supply each load's count and retain both successful-copy receipts. No program,
 load, source execution or verifier result was rerun to fix this report.
+
+The cited raw tree was retired after its analysis and extracts were pushed;
+[cleanup receipt](cleanup.md) retains its exact path and byte count.
