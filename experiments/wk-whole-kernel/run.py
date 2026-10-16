@@ -20,6 +20,7 @@ import sys
 import tarfile
 import threading
 import time
+import tempfile
 from contextlib import nullcontext
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -106,7 +107,22 @@ def native_inline_ir(build=None):
     if frozen is not None and frozen.is_file():
         return frozen
     emitted = KERNEL_BUILD/'kernel/ebpfos/native_inline.o'
-    return emitted if emitted.is_file() else None
+    if not emitted.is_file():
+        return None
+    if frozen is None:
+        return emitted
+    # This derived compiler input may be borrowed through a lane's build
+    # symlink. Keep its actual bytes before that lane retires its scratch.
+    data = emitted.read_bytes()
+    frozen.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=frozen.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(data)
+    try:
+        temporary.replace(frozen)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return frozen
 
 
 def libbpf_archive():

@@ -84,6 +84,33 @@ class ImageSelection(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'original inline bodies'):
                     run.configure_image(SimpleNamespace(kernel_build=image, native_set=native), identity)
 
+    def test_native_inline_capture_survives_borrowed_target_retirement(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            run.KERNEL_BUILD = root/'image'
+            run.NATIVE_SET = root/'native.def'
+            emitted = run.KERNEL_BUILD/'kernel/ebpfos/native_inline.o'
+            emitted.parent.mkdir(parents=True)
+            borrowed = root/'other-lane.o'
+            borrowed.write_bytes(b'actual derived inline body')
+            emitted.symlink_to(borrowed)
+            build = root/'build'
+            frozen = run.native_inline_ir(build)
+            self.assertEqual(frozen, build/'inputs/native-inline.bc')
+            self.assertFalse(frozen.is_symlink())
+            borrowed.unlink()
+            captured = []
+            with patch.object(run, 'cached_command', side_effect=lambda *a, **k:
+                              (captured.append(a) or (0, ''))):
+                run.prepare_native_set(build, root/'raw', root/'source.bc')
+            self.assertEqual(captured[0][3]['native-inline'], frozen)
+            self.assertEqual(captured[0][5]['EBPFOS_NATIVE_INLINE_IR'], str(frozen))
+            self.assertEqual(frozen.read_bytes(), b'actual derived inline body')
+            # A later image rebuild cannot silently change this run's input.
+            borrowed.write_bytes(b'different next image body')
+            self.assertEqual(run.native_inline_ir(build).read_bytes(),
+                             b'actual derived inline body')
+
     def test_fresh_round_follows_default_pin(self):
         run.configure_image(SimpleNamespace(kernel_build=None))
         self.assertEqual(run.image_btf(), run.CANONICAL/'vmlinux.btf')
