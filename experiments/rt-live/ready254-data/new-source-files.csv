@@ -1,0 +1,7 @@
+source_file,new_entries
+kernel/sched/core.c,11
+kernel/sched/fair.c,1
+kernel/sched/swait.c,5
+kernel/sched/syscalls.c,1
+kernel/sched/wait.c,4
+kernel/sched/wait_bit.c,2

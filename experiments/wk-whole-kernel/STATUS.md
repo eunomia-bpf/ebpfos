@@ -10,6 +10,7 @@
 | BusyBox paths | **65/1,012** | 47 observed (224-entry cohort) | Unmeasured per function |
 
 Latest:SCH254;12 logic/0 wrapper arrivals versus242. The NULL-template rule adds0 links. EV observes70 total/40 scheduler logic/47 BusyBox/4 VFS in224;254-cohort hits/costs unmeasured. Separate call observer; source states unpaired. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Current RT linked set:254 together (+24),212 scheduler/42 other source modules;65 canonical BusyBox members. All ready arrivals publish in one journal over230 retained residents, preserving optimized atomic bodies and corrected IR. Fresh native/positive/forced-failure KVM restores254, passes3,920 entry checks and matches every complete native BusyBox block, with zero load/cold/controller failures. Actual code3,124 instructions/209 static native caller edges; no new hits/state differentials/costs or timing study. The EV observations above remain scoped to224; the new24 are not reclassified here. [Latest RT run](../rt-live/ready254-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
