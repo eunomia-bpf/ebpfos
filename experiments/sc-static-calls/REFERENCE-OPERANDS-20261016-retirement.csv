@@ -1,0 +1,2 @@
+path,files,allocated_bytes,archive,archive_bytes,archive_sha256,feature_commit,protected_records,all_hashes_preserved
+.build/sc-l1-refresh-20261016/reference-operands,2997,37003264,results/sc-reference-operands-20261016/diagnostics.tar.gz,8180103,19cb857080f05011612c358d69dc751ea013c769d6eeefa00694f7f1b528afec,704b3ea9ddc9cb3b22545479e77b003f2c416eb1,28,1
