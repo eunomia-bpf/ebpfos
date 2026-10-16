@@ -91,3 +91,9 @@ Native VMA attachment/rebinding and general task-entry/direct-call routing
 remain open, as do larger process-private components, layout migration and
 general suspended-stack retirement. Matching metadata does not prove all
 native callers' lifetime or functional-correctness obligations.
+
+After evidence commit `962a60ad0` was pushed, all nine owned build trees
+were removed: 2,155,782,144 allocated bytes (2055.9MiB), with no
+live process references. [Retirement](argument-data/build-retirement.csv) retains
+the record. Raw images, source/type inputs and failed runs remain; borrowed
+builds and concurrent source edits were untouched.
