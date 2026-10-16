@@ -15,3 +15,5 @@ The largest current scheduler writer group is58 functions. This run's image stil
 BusyBox's `pcpu_next_md_free_region` last admits; `pcpu_chunk_refresh_hint` last scoped-admits including compiled `pcpu_block_update`. Neither is rerun here. Zone remains last observed at a fixed-memory caller boundary; ring remains native/not rerun. Allocation and callback stored-value typing remain checked and open. No new KOperation, loop splitting, whole-image batch or new runtime framework is introduced.
 
 Raw commands, original/candidate sources, exact objects, host controls and KVM receipts: `results/u-compiler-kfuncs-20261016/`. All CSVs are below1MB. This raw directory and `.build/u-writer-frontier-20261016/` remain only until their analysis/extract push and retirement; borrowed P/WK inputs are not removed.
+
+Removed 98377728 allocated bytes of pushed U compiler-kfunc raw outputs and its completed build; zero U build trees remain, with no active reader or borrowed input removed. [Receipt](retirement.csv).

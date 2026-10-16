@@ -1,0 +1,3 @@
+path,allocated_bytes,files,analysis,pushed_analysis_commit,active_readers
+results/u-compiler-kfuncs-20261016,5062656,182,experiments/u-imports/compiler-kfunc-imports-20261016/analysis.md,c74512aca0d249c20bfeee6e3b33474d4e80c4db,0
+.build/u-writer-frontier-20261016,93315072,2793,experiments/u-imports/compiler-kfunc-imports-20261016/analysis.md,c74512aca0d249c20bfeee6e3b33474d4e80c4db,0
