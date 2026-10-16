@@ -364,3 +364,13 @@ threaded trial. Archives retain 4,855 actually packaged component/
 manifest members and 145 guest tools from all14 guests; every member
 was byte-checked before deletion. Borrowed images, SDK, runtime inputs,
 earlier EV evidence and other lanes' builds remain.
+
+After result commit `be5ccca56` was pushed, the owned
+`ev-eval-20261016-12` build tree was removed: 202 files,
+178,025,177 logical bytes and 178,532,352 allocated
+bytes. [Cleanup extract](single-user-cleanup.csv). Raw KVM outputs, sources,
+56 actually packaged component/manifest members, 91 guest
+tools and 10 compiler-input/tool members remain. Each archived
+member was byte-checked before deletion. The reusable candidate remains
+under `results/ev-eval-20261016-12/candidate/`; borrowed images, SDK, runtime
+inputs, earlier evidence and other lanes' builds remain.
