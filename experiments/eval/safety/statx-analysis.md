@@ -4,8 +4,10 @@ Eight real KVM guests pass 320 fixed jobs, 12,800,000 timed statx operations
 and 256 calibration calls. Every call validates returned metadata for the
 private regular file, including both mount-ID forms and descriptor/pathname
 routes. Data remains readable after unlink, and bad descriptor/missing path
-calls preserve EBADF/ENOENT. All statx job logs agree with separate native
-Linux. These are bounded application checks, not equivalence for every
+calls preserve EBADF/ENOENT. Per-call mount-ID checks require the requested mask and a nonzero ID;
+they are not a second native oracle on each call. Final case CSV values are
+2 for ordinary IDs and 2,147,483,651 for unique IDs in every native/compiled
+job. All statx job logs agree with separate native Linux. These are bounded application checks, not equivalence for every
 filesystem object, flag, request mask, interruption or input.
 [All checks](statx-checks.csv), [guest outcomes](statx-completions.csv),
 [metadata case rows](../overhead/statx-loops.csv).

@@ -23,6 +23,8 @@ inherited subprogram cap, earlier ENOMEM and lack of general state recovery
 remain. No whole-image batch or product/kernel/verifier change.
 [Runner](statx_run.py), [reader](statx_report.py). The five paper RQs stay unchanged.
 
+After result commit `25ab83167` reached origin/main, cleanup byte-checked 153 exact input files and removed only `.build/ev-eval-20261016-21` (169 regular files, 148,881,197 logical bytes). Components, tools and all eight guest inputs remain archived under raw; selected input bitcode is retained too. The reader reproduces every CSV and its full JSON output after removal. [Cleanup extract](statx-cleanup.csv).
+
 ## Earlier: SQLite application control
 
 <!-- statx-end -->
