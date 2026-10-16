@@ -122,3 +122,14 @@ Actual image is raw execution-image/{vmlinux,bzImage}; promoted controller and
 manager are `.build/rt-whole-scheduler-20261016-01/arrivals/rebind/`.
 Finished scratch and superseded pushed transport bulk retire only after this
 analysis and its extracts are pushed, with a complete prior deletion inventory.
+
+After featuref5a9a0363 and its extracts were pushed, retired finished rebind
+scratch (7,211 files/2,883,863,847 logical bytes) and superseded pushed packet-
+cleanup verifier/guest-transport bulk (1,106 files/7,421,100 logical bytes).
+The complete per-file inventory preceded deletion; the
+[summary](rebind-data/retirement.csv) totals8,317 files/2,891,284,947 logical
+bytes, not measured filesystem reclamation. All276 selected triples, promoted
+tools, current full KVM output, source/control archives and both final/failed
+execution images remain. The failed image is retained under raw
+missing-api-execution-image/. Only two RT build roots remain. No execution,
+count or cost result changes.

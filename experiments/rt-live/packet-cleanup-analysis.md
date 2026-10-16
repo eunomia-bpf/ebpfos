@@ -140,3 +140,9 @@ logical bytes, not measured filesystem reclamation. The complete per-file
 plan preceded deletion. All276 selected triples, the unchanged promoted
 controller/manager, actual image, frozen source/code/control archives and this
 latest complete KVM output remain; two RT build roots. No result changes.
+
+After the [resident-rebind successor](rebind-analysis.md) and its extracts were
+pushed in f5a9a0363, its prior-inventory cleanup removed this run's superseded
+verifier/guest-transport bulk:1,106 files/7,421,100 logical bytes. Selected
+artifacts, source/code/control archives and key CSVs remain. The successor
+keeps the latest full KVM output. No result changes.
