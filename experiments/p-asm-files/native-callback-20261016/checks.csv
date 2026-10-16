@@ -1,0 +1,13 @@
+check,result
+family complete effects,16384 host and 16384 KVM pairs; 0 differences
+family refusals,"11 controls; wrong callback/type, noncallback slot, contracts, special callback ABI, dynamic and NULL calls unchanged"
+idempotence,0 repeat rewrites
+final family machine code,515168 .text bytes identical to executed binary
+module cut,17 tests; inside-module API or callback excluded
+native replay,final exporter output bit-identical to booted image input
+original native IR,llvm-diff unchanged do_proc_dointvec and do_proc_int_conv_minmax
+original machine code,213 and 46 instructions unchanged except four _ctype relocation operands; _ctype moves +128 bytes
+source importer,same frozen compiler baseline: unbound 6 args; candidate: checked 5 args
+initial standalone link,no unversioned -lbpf linker name; corrected with retained executable archive
+initial shared baseline link,non-PIC archive TLS relocation rejected; existing shared libbpf succeeds
+initial ELF diagnostic,pyelftools absent; used installed readelf and libbpf without installing dependencies

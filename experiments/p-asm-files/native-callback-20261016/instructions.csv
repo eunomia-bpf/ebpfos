@@ -1,0 +1,455 @@
+function,ordinal,address,instruction,origin
+do_proc_dointvec,0,ffffffff81474d10,endbr64,IBT entry
+do_proc_dointvec,1,ffffffff81474d14,"nopl   0x0(%rax,%rax,1)",patch slot
+do_proc_dointvec,2,ffffffff81474d19,push   %rbp,native frame
+do_proc_dointvec,3,ffffffff81474d1a,push   %r15,native frame
+do_proc_dointvec,4,ffffffff81474d1c,push   %r14,native frame
+do_proc_dointvec,5,ffffffff81474d1e,push   %r13,native frame
+do_proc_dointvec,6,ffffffff81474d20,push   %r12,native frame
+do_proc_dointvec,7,ffffffff81474d22,push   %rbx,native frame
+do_proc_dointvec,8,ffffffff81474d23,"sub    $0x40,%rsp",native frame
+do_proc_dointvec,9,ffffffff81474d27,"mov    %rdx,0x28(%rsp)",native body
+do_proc_dointvec,10,ffffffff81474d2c,"mov    0x8(%rdi),%r13",native body
+do_proc_dointvec,11,ffffffff81474d30,"test   %r13,%r13",native body
+do_proc_dointvec,12,ffffffff81474d33,je     ffffffff81474d57 <do_proc_dointvec+0x47>,native body
+do_proc_dointvec,13,ffffffff81474d35,"mov    %rdi,%r12",native body
+do_proc_dointvec,14,ffffffff81474d38,"mov    0x10(%rdi),%ebp",native body
+do_proc_dointvec,15,ffffffff81474d3b,"test   %ebp,%ebp",native body
+do_proc_dointvec,16,ffffffff81474d3d,je     ffffffff81474d57 <do_proc_dointvec+0x47>,native body
+do_proc_dointvec,17,ffffffff81474d3f,"mov    (%rcx),%rbx",native body
+do_proc_dointvec,18,ffffffff81474d42,"test   %rbx,%rbx",native body
+do_proc_dointvec,19,ffffffff81474d45,je     ffffffff81474d57 <do_proc_dointvec+0x47>,native body
+do_proc_dointvec,20,ffffffff81474d47,"mov    %r8,%r14",native body
+do_proc_dointvec,21,ffffffff81474d4a,"mov    %rdx,%r15",native body
+do_proc_dointvec,22,ffffffff81474d4d,"test   %esi,%esi",native body
+do_proc_dointvec,23,ffffffff81474d4f,jne    ffffffff81474d73 <do_proc_dointvec+0x63>,native body
+do_proc_dointvec,24,ffffffff81474d51,"cmpq   $0x0,(%r14)",native body
+do_proc_dointvec,25,ffffffff81474d55,je     ffffffff81474d73 <do_proc_dointvec+0x63>,native body
+do_proc_dointvec,26,ffffffff81474d57,"movq   $0x0,(%rcx)",native body
+do_proc_dointvec,27,ffffffff81474d5e,"xor    %r15d,%r15d",native body
+do_proc_dointvec,28,ffffffff81474d61,"mov    %r15d,%eax",native body
+do_proc_dointvec,29,ffffffff81474d64,"add    $0x40,%rsp",native frame
+do_proc_dointvec,30,ffffffff81474d68,pop    %rbx,native frame
+do_proc_dointvec,31,ffffffff81474d69,pop    %r12,native frame
+do_proc_dointvec,32,ffffffff81474d6b,pop    %r13,native frame
+do_proc_dointvec,33,ffffffff81474d6d,pop    %r14,native frame
+do_proc_dointvec,34,ffffffff81474d6f,pop    %r15,native frame
+do_proc_dointvec,35,ffffffff81474d71,pop    %rbp,native frame
+do_proc_dointvec,36,ffffffff81474d72,ret,native body
+do_proc_dointvec,37,ffffffff81474d73,"test   %r9,%r9",native body
+do_proc_dointvec,38,ffffffff81474d76,"mov    $0xffffffff8137ac10,%rax",native body
+do_proc_dointvec,39,ffffffff81474d7d,"cmovne %r9,%rax",native body
+do_proc_dointvec,40,ffffffff81474d81,"mov    %rax,0x38(%rsp)",native body
+do_proc_dointvec,41,ffffffff81474d86,"movq   $0x0,0x20(%rsp)",native body
+do_proc_dointvec,42,ffffffff81474d8f,"mov    %rbx,0x8(%rsp)",native body
+do_proc_dointvec,43,ffffffff81474d94,"test   %esi,%esi",native body
+do_proc_dointvec,44,ffffffff81474d96,"mov    %r14,0x10(%rsp)",native body
+do_proc_dointvec,45,ffffffff81474d9b,"mov    %rcx,0x18(%rsp)",native body
+do_proc_dointvec,46,ffffffff81474da0,"mov    %esi,0x4(%rsp)",native body
+do_proc_dointvec,47,ffffffff81474da4,je     ffffffff81474dea <do_proc_dointvec+0xda>,native body
+do_proc_dointvec,48,ffffffff81474da6,"mov    %r14,%rdi",native body
+do_proc_dointvec,49,ffffffff81474da9,"mov    %r12,%rsi",native body
+do_proc_dointvec,50,ffffffff81474dac,call   ffffffff8137a760 <proc_first_pos_non_zero_ignore>,native direct boundary
+do_proc_dointvec,51,ffffffff81474db1,"test   %al,%al",native body
+do_proc_dointvec,52,ffffffff81474db3,je     ffffffff81474dc5 <do_proc_dointvec+0xb5>,native body
+do_proc_dointvec,53,ffffffff81474db5,"mov    0x18(%rsp),%rax",native body
+do_proc_dointvec,54,ffffffff81474dba,"mov    (%rax),%rax",native body
+do_proc_dointvec,55,ffffffff81474dbd,"xor    %r15d,%r15d",native body
+do_proc_dointvec,56,ffffffff81474dc0,jmp    ffffffff81474fee <do_proc_dointvec+0x2de>,native body
+do_proc_dointvec,57,ffffffff81474dc5,"cmp    $0x1000,%rbx",native body
+do_proc_dointvec,58,ffffffff81474dcc,"mov    0x18(%rsp),%rcx",native body
+do_proc_dointvec,59,ffffffff81474dd1,jb     ffffffff81474de1 <do_proc_dointvec+0xd1>,native body
+do_proc_dointvec,60,ffffffff81474dd3,"movq   $0xfff,0x8(%rsp)",native body
+do_proc_dointvec,61,ffffffff81474ddc,"mov    $0xfff,%ebx",native body
+do_proc_dointvec,62,ffffffff81474de1,"mov    %r15,0x20(%rsp)",native body
+do_proc_dointvec,63,ffffffff81474de6,"mov    0x4(%rsp),%esi",native body
+do_proc_dointvec,64,ffffffff81474dea,"sar    $0x2,%ebp",native body
+do_proc_dointvec,65,ffffffff81474ded,"mov    $0x1,%r15b",native body
+do_proc_dointvec,66,ffffffff81474df0,"lea    0x3(%rsp),%r9",native body
+do_proc_dointvec,67,ffffffff81474df5,"xor    %r14d,%r14d",native body
+do_proc_dointvec,68,ffffffff81474df8,"sub    $0x1,%ebp",native body
+do_proc_dointvec,69,ffffffff81474dfb,jb     ffffffff81474fa2 <do_proc_dointvec+0x292>,native body
+do_proc_dointvec,70,ffffffff81474e01,"movq   $0x0,0x30(%rsp)",native body
+do_proc_dointvec,71,ffffffff81474e0a,"movb   $0x0,0x3(%rsp)",native body
+do_proc_dointvec,72,ffffffff81474e0f,"test   %esi,%esi",native body
+do_proc_dointvec,73,ffffffff81474e11,je     ffffffff81474eb1 <do_proc_dointvec+0x1a1>,native body
+do_proc_dointvec,74,ffffffff81474e17,"mov    0x20(%rsp),%rax",native body
+do_proc_dointvec,75,ffffffff81474e1c,"movzbl (%rax),%edx",native body
+do_proc_dointvec,76,ffffffff81474e1f,"testb  $0x20,-0x7e662710(%rdx)",native body
+do_proc_dointvec,77,ffffffff81474e26,"mov    %rbx,%rdx",native body
+do_proc_dointvec,78,ffffffff81474e29,"mov    %rax,%rdi",native body
+do_proc_dointvec,79,ffffffff81474e2c,"mov    0x10(%rsp),%r14",native body
+do_proc_dointvec,80,ffffffff81474e31,jne    ffffffff81474e3b <do_proc_dointvec+0x12b>,native body
+do_proc_dointvec,81,ffffffff81474e33,"mov    %rax,%rdi",native body
+do_proc_dointvec,82,ffffffff81474e36,"mov    %rbx,%rdx",native body
+do_proc_dointvec,83,ffffffff81474e39,jmp    ffffffff81474e5a <do_proc_dointvec+0x14a>,native body
+do_proc_dointvec,84,ffffffff81474e3b,"cmp    $0x1,%rdx",native body
+do_proc_dointvec,85,ffffffff81474e3f,je     ffffffff81474f36 <do_proc_dointvec+0x226>,native body
+do_proc_dointvec,86,ffffffff81474e45,"movzbl 0x1(%rdi),%r8d",native body
+do_proc_dointvec,87,ffffffff81474e4a,inc    %rdi,native body
+do_proc_dointvec,88,ffffffff81474e4d,dec    %rdx,native body
+do_proc_dointvec,89,ffffffff81474e50,"testb  $0x20,-0x7e662710(%r8)",native body
+do_proc_dointvec,90,ffffffff81474e58,jne    ffffffff81474e3b <do_proc_dointvec+0x12b>,native body
+do_proc_dointvec,91,ffffffff81474e5a,"mov    %rdx,0x8(%rsp)",native body
+do_proc_dointvec,92,ffffffff81474e5f,"mov    %rdi,0x20(%rsp)",native body
+do_proc_dointvec,93,ffffffff81474e64,"lea    0x20(%rsp),%rdi",native body
+do_proc_dointvec,94,ffffffff81474e69,"lea    0x8(%rsp),%rsi",native body
+do_proc_dointvec,95,ffffffff81474e6e,"lea    0x30(%rsp),%rbx",native body
+do_proc_dointvec,96,ffffffff81474e73,"mov    %rbx,%rdx",native body
+do_proc_dointvec,97,ffffffff81474e76,"mov    %r9,%rcx",native body
+do_proc_dointvec,98,ffffffff81474e79,"mov    $0xffffffff81955c28,%r8",native body
+do_proc_dointvec,99,ffffffff81474e80,"mov    %r9,%r14",native body
+do_proc_dointvec,100,ffffffff81474e83,"xor    %r9d,%r9d",native body
+do_proc_dointvec,101,ffffffff81474e86,call   ffffffff8137a7c0 <proc_get_long>,native direct boundary
+do_proc_dointvec,102,ffffffff81474e8b,"test   %eax,%eax",native body
+do_proc_dointvec,103,ffffffff81474e8d,jne    ffffffff81474ff6 <do_proc_dointvec+0x2e6>,native body
+do_proc_dointvec,104,ffffffff81474e93,"mov    %r14,%rdi",native body
+do_proc_dointvec,105,ffffffff81474e96,"mov    %rbx,%rsi",native body
+do_proc_dointvec,106,ffffffff81474e99,"mov    %r13,%rdx",native body
+do_proc_dointvec,107,ffffffff81474e9c,"mov    $0x1,%ecx",native body
+do_proc_dointvec,108,ffffffff81474ea1,"mov    %r12,%r8",native body
+do_proc_dointvec,109,ffffffff81474ea4,call   *0x38(%rsp),native indirect callback
+do_proc_dointvec,110,ffffffff81474ea8,"test   %eax,%eax",native body
+do_proc_dointvec,111,ffffffff81474eaa,je     ffffffff81474f04 <do_proc_dointvec+0x1f4>,native body
+do_proc_dointvec,112,ffffffff81474eac,jmp    ffffffff81474fa9 <do_proc_dointvec+0x299>,native body
+do_proc_dointvec,113,ffffffff81474eb1,"mov    %r9,%rdi",native body
+do_proc_dointvec,114,ffffffff81474eb4,"lea    0x30(%rsp),%rsi",native body
+do_proc_dointvec,115,ffffffff81474eb9,"mov    %r13,%rdx",native body
+do_proc_dointvec,116,ffffffff81474ebc,"xor    %ecx,%ecx",native body
+do_proc_dointvec,117,ffffffff81474ebe,"mov    %r12,%r8",native body
+do_proc_dointvec,118,ffffffff81474ec1,call   *0x38(%rsp),native indirect callback
+do_proc_dointvec,119,ffffffff81474ec5,"test   %eax,%eax",native body
+do_proc_dointvec,120,ffffffff81474ec7,jne    ffffffff81474fa9 <do_proc_dointvec+0x299>,native body
+do_proc_dointvec,121,ffffffff81474ecd,"test   $0x1,%r14b",native body
+do_proc_dointvec,122,ffffffff81474ed1,je     ffffffff81474eeb <do_proc_dointvec+0x1db>,native body
+do_proc_dointvec,123,ffffffff81474ed3,"mov    0x28(%rsp),%rax",native body
+do_proc_dointvec,124,ffffffff81474ed8,"movb   $0x9,(%rax)",native body
+do_proc_dointvec,125,ffffffff81474edb,dec    %rbx,native body
+do_proc_dointvec,126,ffffffff81474ede,"mov    %rbx,0x8(%rsp)",native body
+do_proc_dointvec,127,ffffffff81474ee3,inc    %rax,native body
+do_proc_dointvec,128,ffffffff81474ee6,"mov    %rax,0x28(%rsp)",native body
+do_proc_dointvec,129,ffffffff81474eeb,"mov    0x30(%rsp),%rdx",native body
+do_proc_dointvec,130,ffffffff81474ef0,"movzbl 0x3(%rsp),%ecx",native body
+do_proc_dointvec,131,ffffffff81474ef5,"lea    0x28(%rsp),%rdi",native body
+do_proc_dointvec,132,ffffffff81474efa,"lea    0x8(%rsp),%rsi",native body
+do_proc_dointvec,133,ffffffff81474eff,call   ffffffff8137a920 <proc_put_long>,native direct boundary
+do_proc_dointvec,134,ffffffff81474f04,"add    $0x4,%r13",native body
+do_proc_dointvec,135,ffffffff81474f08,"mov    0x8(%rsp),%rbx",native body
+do_proc_dointvec,136,ffffffff81474f0d,"mov    $0x1,%r14b",native body
+do_proc_dointvec,137,ffffffff81474f10,"xor    %r15d,%r15d",native body
+do_proc_dointvec,138,ffffffff81474f13,"test   %rbx,%rbx",native body
+do_proc_dointvec,139,ffffffff81474f16,"mov    0x18(%rsp),%rcx",native body
+do_proc_dointvec,140,ffffffff81474f1b,"mov    0x4(%rsp),%esi",native body
+do_proc_dointvec,141,ffffffff81474f1f,"lea    0x3(%rsp),%r9",native body
+do_proc_dointvec,142,ffffffff81474f24,jne    ffffffff81474df8 <do_proc_dointvec+0xe8>,native body
+do_proc_dointvec,143,ffffffff81474f2a,"xor    %ebx,%ebx",native body
+do_proc_dointvec,144,ffffffff81474f2c,"mov    0x10(%rsp),%r14",native body
+do_proc_dointvec,145,ffffffff81474f31,jmp    ffffffff81474fe5 <do_proc_dointvec+0x2d5>,native body
+do_proc_dointvec,146,ffffffff81474f36,"add    %rbx,%rax",native body
+do_proc_dointvec,147,ffffffff81474f39,"mov    %rax,0x20(%rsp)",native body
+do_proc_dointvec,148,ffffffff81474f3e,"xor    %ebx,%ebx",native body
+do_proc_dointvec,149,ffffffff81474f40,"xor    %edi,%edi",native body
+do_proc_dointvec,150,ffffffff81474f42,"test   %esi,%esi",native body
+do_proc_dointvec,151,ffffffff81474f44,setne  %al,native body
+do_proc_dointvec,152,ffffffff81474f47,"test   %edi,%edi",native body
+do_proc_dointvec,153,ffffffff81474f49,jne    ffffffff81474f67 <do_proc_dointvec+0x257>,native body
+do_proc_dointvec,154,ffffffff81474f4b,"or     %r15b,%al",native body
+do_proc_dointvec,155,ffffffff81474f4e,"test   $0x1,%al",native body
+do_proc_dointvec,156,ffffffff81474f50,jne    ffffffff81474f67 <do_proc_dointvec+0x257>,native body
+do_proc_dointvec,157,ffffffff81474f52,"test   %rbx,%rbx",native body
+do_proc_dointvec,158,ffffffff81474f55,je     ffffffff81474f67 <do_proc_dointvec+0x257>,native body
+do_proc_dointvec,159,ffffffff81474f57,"mov    0x28(%rsp),%rax",native body
+do_proc_dointvec,160,ffffffff81474f5c,"movb   $0xa,(%rax)",native body
+do_proc_dointvec,161,ffffffff81474f5f,dec    %rbx,native body
+do_proc_dointvec,162,ffffffff81474f62,"xor    %r15d,%r15d",native body
+do_proc_dointvec,163,ffffffff81474f65,jmp    ffffffff81474fe5 <do_proc_dointvec+0x2d5>,native body
+do_proc_dointvec,164,ffffffff81474f67,"test   %esi,%esi",native body
+do_proc_dointvec,165,ffffffff81474f69,je     ffffffff81474fc0 <do_proc_dointvec+0x2b0>,native body
+do_proc_dointvec,166,ffffffff81474f6b,"test   %edi,%edi",native body
+do_proc_dointvec,167,ffffffff81474f6d,jne    ffffffff81474fc0 <do_proc_dointvec+0x2b0>,native body
+do_proc_dointvec,168,ffffffff81474f6f,"test   %rbx,%rbx",native body
+do_proc_dointvec,169,ffffffff81474f72,je     ffffffff81474fc0 <do_proc_dointvec+0x2b0>,native body
+do_proc_dointvec,170,ffffffff81474f74,"mov    0x20(%rsp),%rax",native body
+do_proc_dointvec,171,ffffffff81474f79,"movzbl (%rax),%edx",native body
+do_proc_dointvec,172,ffffffff81474f7c,"testb  $0x20,-0x7e662710(%rdx)",native body
+do_proc_dointvec,173,ffffffff81474f83,je     ffffffff81474fc0 <do_proc_dointvec+0x2b0>,native body
+do_proc_dointvec,174,ffffffff81474f85,inc    %rax,native body
+do_proc_dointvec,175,ffffffff81474f88,"cmp    $0x1,%rbx",native body
+do_proc_dointvec,176,ffffffff81474f8c,je     ffffffff81474fbe <do_proc_dointvec+0x2ae>,native body
+do_proc_dointvec,177,ffffffff81474f8e,"movzbl (%rax),%edx",native body
+do_proc_dointvec,178,ffffffff81474f91,inc    %rax,native body
+do_proc_dointvec,179,ffffffff81474f94,dec    %rbx,native body
+do_proc_dointvec,180,ffffffff81474f97,"testb  $0x20,-0x7e662710(%rdx)",native body
+do_proc_dointvec,181,ffffffff81474f9e,jne    ffffffff81474f88 <do_proc_dointvec+0x278>,native body
+do_proc_dointvec,182,ffffffff81474fa0,jmp    ffffffff81474fc0 <do_proc_dointvec+0x2b0>,native body
+do_proc_dointvec,183,ffffffff81474fa2,"mov    0x10(%rsp),%r14",native body
+do_proc_dointvec,184,ffffffff81474fa7,jmp    ffffffff81474f40 <do_proc_dointvec+0x230>,native body
+do_proc_dointvec,185,ffffffff81474fa9,"mov    $0xffffffea,%edi",native body
+do_proc_dointvec,186,ffffffff81474fae,"mov    0x10(%rsp),%r14",native body
+do_proc_dointvec,187,ffffffff81474fb3,"mov    0x18(%rsp),%rcx",native body
+do_proc_dointvec,188,ffffffff81474fb8,"mov    0x4(%rsp),%esi",native body
+do_proc_dointvec,189,ffffffff81474fbc,jmp    ffffffff81475006 <do_proc_dointvec+0x2f6>,native body
+do_proc_dointvec,190,ffffffff81474fbe,"xor    %ebx,%ebx",native body
+do_proc_dointvec,191,ffffffff81474fc0,"test   %esi,%esi",native body
+do_proc_dointvec,192,ffffffff81474fc2,sete   %al,native body
+do_proc_dointvec,193,ffffffff81474fc5,not    %r15b,native body
+do_proc_dointvec,194,ffffffff81474fc8,"or     %al,%r15b",native body
+do_proc_dointvec,195,ffffffff81474fcb,"test   $0x1,%r15b",native body
+do_proc_dointvec,196,ffffffff81474fcf,jne    ffffffff81474fe2 <do_proc_dointvec+0x2d2>,native body
+do_proc_dointvec,197,ffffffff81474fd1,"test   %edi,%edi",native body
+do_proc_dointvec,198,ffffffff81474fd3,"mov    $0xffffffea,%r15d",native body
+do_proc_dointvec,199,ffffffff81474fd9,"cmovne %edi,%r15d",native body
+do_proc_dointvec,200,ffffffff81474fdd,jmp    ffffffff81474d61 <do_proc_dointvec+0x51>,native body
+do_proc_dointvec,201,ffffffff81474fe2,"mov    %edi,%r15d",native body
+do_proc_dointvec,202,ffffffff81474fe5,"mov    (%rcx),%rax",native body
+do_proc_dointvec,203,ffffffff81474fe8,"sub    %rbx,%rax",native body
+do_proc_dointvec,204,ffffffff81474feb,"mov    %rax,(%rcx)",native body
+do_proc_dointvec,205,ffffffff81474fee,"add    %rax,(%r14)",native body
+do_proc_dointvec,206,ffffffff81474ff1,jmp    ffffffff81474d61 <do_proc_dointvec+0x51>,native body
+do_proc_dointvec,207,ffffffff81474ff6,"mov    %eax,%edi",native body
+do_proc_dointvec,208,ffffffff81474ff8,"mov    0x18(%rsp),%rcx",native body
+do_proc_dointvec,209,ffffffff81474ffd,"mov    0x4(%rsp),%esi",native body
+do_proc_dointvec,210,ffffffff81475001,"mov    0x10(%rsp),%r14",native body
+do_proc_dointvec,211,ffffffff81475006,"mov    0x8(%rsp),%rbx",native body
+do_proc_dointvec,212,ffffffff8147500b,jmp    ffffffff81474f42 <do_proc_dointvec+0x232>,native body
+do_proc_int_conv_minmax,0,ffffffff8137a6d0,endbr64,IBT entry
+do_proc_int_conv_minmax,1,ffffffff8137a6d4,"nopl   0x0(%rax,%rax,1)",patch slot
+do_proc_int_conv_minmax,2,ffffffff8137a6d9,"test   %ecx,%ecx",native body
+do_proc_int_conv_minmax,3,ffffffff8137a6db,je     ffffffff8137a6fc <do_proc_int_conv_minmax+0x2c>,native body
+do_proc_int_conv_minmax,4,ffffffff8137a6dd,"sub    $0x4,%rsp",native frame
+do_proc_int_conv_minmax,5,ffffffff8137a6e1,"test   %r8,%r8",native body
+do_proc_int_conv_minmax,6,ffffffff8137a6e4,je     ffffffff8137a743 <do_proc_int_conv_minmax+0x73>,native body
+do_proc_int_conv_minmax,7,ffffffff8137a6e6,"mov    (%rsi),%rax",native body
+do_proc_int_conv_minmax,8,ffffffff8137a6e9,"cmpb   $0x0,(%rdi)",native body
+do_proc_int_conv_minmax,9,ffffffff8137a6ec,je     ffffffff8137a71e <do_proc_int_conv_minmax+0x4e>,native body
+do_proc_int_conv_minmax,10,ffffffff8137a6ee,"mov    $0x80000000,%ecx",native body
+do_proc_int_conv_minmax,11,ffffffff8137a6f3,"cmp    %rcx,%rax",native body
+do_proc_int_conv_minmax,12,ffffffff8137a6f6,ja     ffffffff8137a743 <do_proc_int_conv_minmax+0x73>,native body
+do_proc_int_conv_minmax,13,ffffffff8137a6f8,neg    %eax,native body
+do_proc_int_conv_minmax,14,ffffffff8137a6fa,jmp    ffffffff8137a726 <do_proc_int_conv_minmax+0x56>,native body
+do_proc_int_conv_minmax,15,ffffffff8137a6fc,"movslq (%rdx),%rax",native body
+do_proc_int_conv_minmax,16,ffffffff8137a6ff,"mov    %rax,%rcx",native body
+do_proc_int_conv_minmax,17,ffffffff8137a702,neg    %rcx,native body
+do_proc_int_conv_minmax,18,ffffffff8137a705,"mov    %eax,%edx",native body
+do_proc_int_conv_minmax,19,ffffffff8137a707,"mov    %eax,%r8d",native body
+do_proc_int_conv_minmax,20,ffffffff8137a70a,"shr    $0x1f,%r8d",native body
+do_proc_int_conv_minmax,21,ffffffff8137a70e,"test   %rax,%rax",native body
+do_proc_int_conv_minmax,22,ffffffff8137a711,"cmovs  %rcx,%rdx",native body
+do_proc_int_conv_minmax,23,ffffffff8137a715,"mov    %r8b,(%rdi)",native body
+do_proc_int_conv_minmax,24,ffffffff8137a718,"mov    %rdx,(%rsi)",native body
+do_proc_int_conv_minmax,25,ffffffff8137a71b,"xor    %eax,%eax",native body
+do_proc_int_conv_minmax,26,ffffffff8137a71d,ret,native body
+do_proc_int_conv_minmax,27,ffffffff8137a71e,"cmp    $0x7fffffff,%rax",native body
+do_proc_int_conv_minmax,28,ffffffff8137a724,ja     ffffffff8137a743 <do_proc_int_conv_minmax+0x73>,native body
+do_proc_int_conv_minmax,29,ffffffff8137a726,"mov    %eax,(%rsp)",native body
+do_proc_int_conv_minmax,30,ffffffff8137a729,"mov    0x28(%r8),%rcx",native body
+do_proc_int_conv_minmax,31,ffffffff8137a72d,"test   %rcx,%rcx",native body
+do_proc_int_conv_minmax,32,ffffffff8137a730,je     ffffffff8137a736 <do_proc_int_conv_minmax+0x66>,native body
+do_proc_int_conv_minmax,33,ffffffff8137a732,"cmp    %eax,(%rcx)",native body
+do_proc_int_conv_minmax,34,ffffffff8137a734,jg     ffffffff8137a743 <do_proc_int_conv_minmax+0x73>,native body
+do_proc_int_conv_minmax,35,ffffffff8137a736,"mov    0x30(%r8),%rcx",native body
+do_proc_int_conv_minmax,36,ffffffff8137a73a,"test   %rcx,%rcx",native body
+do_proc_int_conv_minmax,37,ffffffff8137a73d,je     ffffffff8137a74d <do_proc_int_conv_minmax+0x7d>,native body
+do_proc_int_conv_minmax,38,ffffffff8137a73f,"cmp    %eax,(%rcx)",native body
+do_proc_int_conv_minmax,39,ffffffff8137a741,jge    ffffffff8137a74d <do_proc_int_conv_minmax+0x7d>,native body
+do_proc_int_conv_minmax,40,ffffffff8137a743,"mov    $0xffffffea,%eax",native body
+do_proc_int_conv_minmax,41,ffffffff8137a748,"add    $0x4,%rsp",native frame
+do_proc_int_conv_minmax,42,ffffffff8137a74c,ret,native body
+do_proc_int_conv_minmax,43,ffffffff8137a74d,"mov    %eax,(%rdx)",native body
+do_proc_int_conv_minmax,44,ffffffff8137a74f,"xor    %eax,%eax",native body
+do_proc_int_conv_minmax,45,ffffffff8137a751,jmp    ffffffff8137a748 <do_proc_int_conv_minmax+0x78>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,0,ffffffff8137a41a,endbr64,IBT entry
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,1,ffffffff8137a41e,"nopl   0x0(%rax,%rax,1)",patch slot
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,2,ffffffff8137a423,push   %rbp,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,3,ffffffff8137a424,push   %r15,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,4,ffffffff8137a426,push   %r14,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,5,ffffffff8137a428,push   %r13,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,6,ffffffff8137a42a,push   %r12,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,7,ffffffff8137a42c,push   %rbx,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,8,ffffffff8137a42d,"sub    $0x38,%rsp",native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,9,ffffffff8137a431,"mov    %rdx,0x18(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,10,ffffffff8137a436,"mov    0x8(%rdi),%r13",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,11,ffffffff8137a43a,"test   %r13,%r13",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,12,ffffffff8137a43d,je     ffffffff8137a45e <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x44>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,13,ffffffff8137a43f,"mov    %rdi,%r12",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,14,ffffffff8137a442,"mov    0x10(%rdi),%ebp",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,15,ffffffff8137a445,"test   %ebp,%ebp",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,16,ffffffff8137a447,je     ffffffff8137a45e <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x44>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,17,ffffffff8137a449,"mov    (%rcx),%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,18,ffffffff8137a44c,"test   %rbx,%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,19,ffffffff8137a44f,je     ffffffff8137a45e <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x44>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,20,ffffffff8137a451,"mov    %rdx,%r15",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,21,ffffffff8137a454,"test   %esi,%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,22,ffffffff8137a456,jne    ffffffff8137a47a <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x60>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,23,ffffffff8137a458,"cmpq   $0x0,(%r8)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,24,ffffffff8137a45c,je     ffffffff8137a47a <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x60>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,25,ffffffff8137a45e,"movq   $0x0,(%rcx)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,26,ffffffff8137a465,"xor    %r15d,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,27,ffffffff8137a468,"mov    %r15d,%eax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,28,ffffffff8137a46b,"add    $0x38,%rsp",native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,29,ffffffff8137a46f,pop    %rbx,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,30,ffffffff8137a470,pop    %r12,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,31,ffffffff8137a472,pop    %r13,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,32,ffffffff8137a474,pop    %r14,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,33,ffffffff8137a476,pop    %r15,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,34,ffffffff8137a478,pop    %rbp,native frame
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,35,ffffffff8137a479,ret,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,36,ffffffff8137a47a,"movq   $0x0,0x10(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,37,ffffffff8137a483,"mov    %rbx,0x8(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,38,ffffffff8137a488,"test   %esi,%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,39,ffffffff8137a48a,"mov    %esi,0x4(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,40,ffffffff8137a48e,"mov    %r8,0x28(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,41,ffffffff8137a493,"mov    %rcx,0x20(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,42,ffffffff8137a498,je     ffffffff8137a4d9 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0xbf>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,43,ffffffff8137a49a,"mov    %r8,%rdi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,44,ffffffff8137a49d,"mov    %r12,%rsi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,45,ffffffff8137a4a0,call   ffffffff8137a760 <proc_first_pos_non_zero_ignore>,native direct boundary
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,46,ffffffff8137a4a5,"test   %al,%al",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,47,ffffffff8137a4a7,je     ffffffff8137a4b9 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x9f>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,48,ffffffff8137a4a9,"mov    0x20(%rsp),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,49,ffffffff8137a4ae,"mov    (%rax),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,50,ffffffff8137a4b1,"xor    %r15d,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,51,ffffffff8137a4b4,jmp    ffffffff8137a6b4 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x29a>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,52,ffffffff8137a4b9,"cmp    $0x1000,%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,53,ffffffff8137a4c0,jb     ffffffff8137a4d0 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0xb6>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,54,ffffffff8137a4c2,"movq   $0xfff,0x8(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,55,ffffffff8137a4cb,"mov    $0xfff,%ebx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,56,ffffffff8137a4d0,"mov    %r15,0x10(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,57,ffffffff8137a4d5,"mov    0x4(%rsp),%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,58,ffffffff8137a4d9,"sar    $0x2,%ebp",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,59,ffffffff8137a4dc,"mov    $0x1,%r15b",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,60,ffffffff8137a4df,"lea    0x3(%rsp),%rcx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,61,ffffffff8137a4e4,"xor    %eax,%eax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,62,ffffffff8137a4e6,"sub    $0x1,%ebp",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,63,ffffffff8137a4e9,jb     ffffffff8137a609 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x1ef>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,64,ffffffff8137a4ef,"movq   $0x0,0x30(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,65,ffffffff8137a4f8,"movb   $0x0,0x3(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,66,ffffffff8137a4fd,"test   %esi,%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,67,ffffffff8137a4ff,je     ffffffff8137a597 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x17d>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,68,ffffffff8137a505,"mov    0x10(%rsp),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,69,ffffffff8137a50a,"movzbl (%rax),%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,70,ffffffff8137a50d,"testb  $0x20,-0x7e662710(%rdx)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,71,ffffffff8137a514,"mov    %rbx,%rdx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,72,ffffffff8137a517,"mov    %rax,%r8",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,73,ffffffff8137a51a,jne    ffffffff8137a524 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x10a>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,74,ffffffff8137a51c,"mov    %rax,%r8",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,75,ffffffff8137a51f,"mov    %rbx,%rdx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,76,ffffffff8137a522,jmp    ffffffff8137a542 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x128>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,77,ffffffff8137a524,"cmp    $0x1,%rdx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,78,ffffffff8137a528,je     ffffffff8137a5ff <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x1e5>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,79,ffffffff8137a52e,"movzbl 0x1(%r8),%edi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,80,ffffffff8137a533,inc    %r8,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,81,ffffffff8137a536,dec    %rdx,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,82,ffffffff8137a539,"testb  $0x20,-0x7e662710(%rdi)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,83,ffffffff8137a540,jne    ffffffff8137a524 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x10a>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,84,ffffffff8137a542,"mov    %rdx,0x8(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,85,ffffffff8137a547,"mov    %r8,0x10(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,86,ffffffff8137a54c,"lea    0x10(%rsp),%rdi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,87,ffffffff8137a551,"lea    0x8(%rsp),%rsi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,88,ffffffff8137a556,"lea    0x30(%rsp),%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,89,ffffffff8137a55b,"mov    %rbx,%rdx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,90,ffffffff8137a55e,"mov    %rcx,%r14",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,91,ffffffff8137a561,"mov    $0xffffffff81955c28,%r8",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,92,ffffffff8137a568,"xor    %r9d,%r9d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,93,ffffffff8137a56b,call   ffffffff8137a7c0 <proc_get_long>,native direct boundary
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,94,ffffffff8137a570,"test   %eax,%eax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,95,ffffffff8137a572,jne    ffffffff8137a66b <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x251>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,96,ffffffff8137a578,"mov    %r14,%rdi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,97,ffffffff8137a57b,"mov    %rbx,%rsi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,98,ffffffff8137a57e,"mov    %r13,%rdx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,99,ffffffff8137a581,"mov    $0x1,%ecx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,100,ffffffff8137a586,"mov    %r12,%r8",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,101,ffffffff8137a589,call   ffffffff8137a6d0 <do_proc_int_conv_minmax>,native direct boundary
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,102,ffffffff8137a58e,"test   %eax,%eax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,103,ffffffff8137a590,je     ffffffff8137a5d8 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x1be>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,104,ffffffff8137a592,jmp    ffffffff8137a66f <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x255>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,105,ffffffff8137a597,"movslq 0x0(%r13),%rcx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,106,ffffffff8137a59b,"mov    %rcx,%rsi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,107,ffffffff8137a59e,neg    %rsi,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,108,ffffffff8137a5a1,"test   %rcx,%rcx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,109,ffffffff8137a5a4,"mov    %ecx,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,110,ffffffff8137a5a6,"cmovs  %rsi,%rdx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,111,ffffffff8137a5aa,"test   $0x1,%al",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,112,ffffffff8137a5ac,je     ffffffff8137a5c6 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x1ac>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,113,ffffffff8137a5ae,"mov    0x18(%rsp),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,114,ffffffff8137a5b3,"movb   $0x9,(%rax)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,115,ffffffff8137a5b6,dec    %rbx,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,116,ffffffff8137a5b9,"mov    %rbx,0x8(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,117,ffffffff8137a5be,inc    %rax,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,118,ffffffff8137a5c1,"mov    %rax,0x18(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,119,ffffffff8137a5c6,"shr    $0x1f,%ecx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,120,ffffffff8137a5c9,"lea    0x18(%rsp),%rdi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,121,ffffffff8137a5ce,"lea    0x8(%rsp),%rsi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,122,ffffffff8137a5d3,call   ffffffff8137a920 <proc_put_long>,native direct boundary
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,123,ffffffff8137a5d8,"add    $0x4,%r13",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,124,ffffffff8137a5dc,"mov    0x8(%rsp),%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,125,ffffffff8137a5e1,"mov    $0x1,%al",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,126,ffffffff8137a5e3,"xor    %r15d,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,127,ffffffff8137a5e6,"test   %rbx,%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,128,ffffffff8137a5e9,"mov    0x4(%rsp),%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,129,ffffffff8137a5ed,"lea    0x3(%rsp),%rcx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,130,ffffffff8137a5f2,jne    ffffffff8137a4e6 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0xcc>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,131,ffffffff8137a5f8,"xor    %ebx,%ebx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,132,ffffffff8137a5fa,jmp    ffffffff8137a6a6 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x28c>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,133,ffffffff8137a5ff,"add    %rbx,%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,134,ffffffff8137a602,"mov    %rax,0x10(%rsp)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,135,ffffffff8137a607,"xor    %ebx,%ebx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,136,ffffffff8137a609,"xor    %edx,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,137,ffffffff8137a60b,"test   %esi,%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,138,ffffffff8137a60d,setne  %al,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,139,ffffffff8137a610,"test   %edx,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,140,ffffffff8137a612,jne    ffffffff8137a630 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x216>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,141,ffffffff8137a614,"or     %r15b,%al",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,142,ffffffff8137a617,"test   $0x1,%al",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,143,ffffffff8137a619,jne    ffffffff8137a630 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x216>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,144,ffffffff8137a61b,"test   %rbx,%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,145,ffffffff8137a61e,je     ffffffff8137a630 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x216>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,146,ffffffff8137a620,"mov    0x18(%rsp),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,147,ffffffff8137a625,"movb   $0xa,(%rax)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,148,ffffffff8137a628,dec    %rbx,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,149,ffffffff8137a62b,"xor    %r15d,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,150,ffffffff8137a62e,jmp    ffffffff8137a6a6 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x28c>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,151,ffffffff8137a630,"test   %esi,%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,152,ffffffff8137a632,je     ffffffff8137a681 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x267>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,153,ffffffff8137a634,"test   %edx,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,154,ffffffff8137a636,jne    ffffffff8137a681 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x267>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,155,ffffffff8137a638,"test   %rbx,%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,156,ffffffff8137a63b,je     ffffffff8137a681 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x267>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,157,ffffffff8137a63d,"mov    0x10(%rsp),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,158,ffffffff8137a642,"movzbl (%rax),%ecx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,159,ffffffff8137a645,"testb  $0x20,-0x7e662710(%rcx)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,160,ffffffff8137a64c,je     ffffffff8137a681 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x267>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,161,ffffffff8137a64e,inc    %rax,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,162,ffffffff8137a651,"cmp    $0x1,%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,163,ffffffff8137a655,je     ffffffff8137a67f <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x265>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,164,ffffffff8137a657,"movzbl (%rax),%ecx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,165,ffffffff8137a65a,inc    %rax,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,166,ffffffff8137a65d,dec    %rbx,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,167,ffffffff8137a660,"testb  $0x20,-0x7e662710(%rcx)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,168,ffffffff8137a667,jne    ffffffff8137a651 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x237>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,169,ffffffff8137a669,jmp    ffffffff8137a681 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x267>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,170,ffffffff8137a66b,"mov    %eax,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,171,ffffffff8137a66d,jmp    ffffffff8137a674 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x25a>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,172,ffffffff8137a66f,"mov    $0xffffffea,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,173,ffffffff8137a674,"mov    0x4(%rsp),%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,174,ffffffff8137a678,"mov    0x8(%rsp),%rbx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,175,ffffffff8137a67d,jmp    ffffffff8137a60b <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x1f1>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,176,ffffffff8137a67f,"xor    %ebx,%ebx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,177,ffffffff8137a681,"test   %esi,%esi",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,178,ffffffff8137a683,sete   %al,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,179,ffffffff8137a686,not    %r15b,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,180,ffffffff8137a689,"or     %al,%r15b",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,181,ffffffff8137a68c,"test   $0x1,%r15b",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,182,ffffffff8137a690,jne    ffffffff8137a6a3 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x289>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,183,ffffffff8137a692,"test   %edx,%edx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,184,ffffffff8137a694,"mov    $0xffffffea,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,185,ffffffff8137a69a,"cmovne %edx,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,186,ffffffff8137a69e,jmp    ffffffff8137a468 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x4e>,native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,187,ffffffff8137a6a3,"mov    %edx,%r15d",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,188,ffffffff8137a6a6,"mov    0x20(%rsp),%rcx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,189,ffffffff8137a6ab,"mov    (%rcx),%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,190,ffffffff8137a6ae,"sub    %rbx,%rax",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,191,ffffffff8137a6b1,"mov    %rax,(%rcx)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,192,ffffffff8137a6b4,"mov    0x28(%rsp),%rcx",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,193,ffffffff8137a6b9,"add    %rax,(%rcx)",native body
+__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax,194,ffffffff8137a6bc,jmp    ffffffff8137a468 <__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax+0x4e>,native body

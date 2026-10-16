@@ -1,0 +1,2 @@
+function,owner,old_run,new_run,old_ir_sha256,new_ir_sha256,old_read,new_read,new_failure,recovered,next
+pick_task_idle,P / V,wk-sched-compiler-refresh-20261016T032528Z,wk-sched-compiler-refresh-20261016T062409Z,85ffb14198587f45dd7c97762e1e53c3cbe65b4994ebcf4296bfb66b9e9a2b18,9b2c441b6c2384e4870af5835f2134ade937a104156a7afe658e359115375af7,scalar read helpers and inttoptr,guarded typed rq->idle load,return_abi untrusted_ptr_or_null at 12,0,typed result ABI must preserve caller provenance

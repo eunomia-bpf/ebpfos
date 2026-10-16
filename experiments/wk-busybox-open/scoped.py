@@ -99,6 +99,21 @@ def definition_line(row):
     return row['macro']+'('+', '.join(args)+')'
 
 
+def native_callback_dependencies(target):
+    """A fixed native callback must not hide an original required as eBPF."""
+    prefix='__ebpfos_native_callback_'
+    if not target.startswith(prefix):
+        return set()
+    import re
+    match=re.fullmatch(r'(0|[1-9][0-9]*)_([1-9][0-9]*)_([A-Za-z0-9_]+)',target[len(prefix):])
+    if not match or int(match[1])>=16:
+        raise ValueError('invalid fixed native callback boundary: '+target)
+    length=int(match[2]);tail=match[3]
+    if len(tail)<=length+1 or tail[length]!='_':
+        raise ValueError('invalid fixed native callback names: '+target)
+    return {tail[:length],tail[length+1:]}
+
+
 def definition(data, path, excluded=(), allowed=None):
     """Keep original entries/contracts; exempt definitions tested as eBPF."""
     excluded=set(excluded)
@@ -113,7 +128,8 @@ def definition(data, path, excluded=(), allowed=None):
                     '__ebpfos_checked_p', '__ebpfos_checked_status_p',
                     '__ebpfos_function_ref_')):
                 allowed.add(native)
-    entries=[r for r in data['entries'] if not excluded.intersection(r['arguments'][:2])
+    entries=[r for r in data['entries'] if not excluded.intersection(
+                 set(r['arguments'][:2])|native_callback_dependencies(r['arguments'][1]))
              and (allowed is None or r['arguments'][1] in allowed)]
     selected={r['arguments'][1] for r in entries}
     primary={r['arguments'][0] for r in entries}

@@ -552,3 +552,6 @@ without retained-use globals rewrites0 calls and earns no source credit.
 BTF FUNC records contain image-local type IDs; compare their prototype graphs
 and function annotations, not numeric FUNC payloads. The initial diagnostic
 reports7,323 false mismatches; the corrected graph audit matches all7,323.
+
+
+The October16 [fixed native callback family](../../experiments/p-asm-files/native-callback-20261016/analysis.md) projects a sixth formal only when its actual outside-module native callback identity and complete BTF prototype match. The full scheduler inventory finds one source call; dynamic/NULL/mismatched callbacks remain unchanged. A module-cut catalog must exclude an encoded entry when either its original API or fixed callback belongs to the eBPF cut, otherwise a native callback could hide inside-module policy. Seventeen cut controls pass; one KVM userspace family compares 16,384 complete return/store pairs with zero differences. This supplies no scheduler admission or activation claim.

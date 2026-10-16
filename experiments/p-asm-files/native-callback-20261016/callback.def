@@ -1,0 +1,1 @@
+NATIVE_FUNCTION("__ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax.source-callback", __ebpfos_native_callback_5_16_do_proc_dointvec_do_proc_int_conv_minmax, KF_DESTRUCTIVE)

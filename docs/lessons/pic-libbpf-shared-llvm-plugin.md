@@ -128,3 +128,6 @@ The standalone control can use the static archive, while the shared plugin
 uses the retained shared library and its runtime path. Keep that failed host
 link separate from the matched compiler replay:328→12 storage refusals, with
 no KVM, module admission or execution claim.
+
+
+The October16 [fixed callback replay](../../experiments/p-asm-files/native-callback-20261016/analysis.md) repeats the non-PIC archive failure for its matched baseline plugin (`R_X86_64_TPOFF32` against `buf.0`). Linking the existing `/lib/x86_64-linux-gnu/libbpf.so.1` succeeds; the standalone tools may use an executable archive. Failed/corrected commands and logs remain in `results/p-native-callback-20261016/`; neither failed link receives source-call or admission credit.

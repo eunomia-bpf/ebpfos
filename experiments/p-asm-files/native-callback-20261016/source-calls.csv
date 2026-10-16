@@ -1,0 +1,2 @@
+caller,original,callback,fixed_index,before_arguments,after_arguments,checked_native_entry,first_other_stop
+sched_rt_handler,do_proc_dointvec,do_proc_int_conv_minmax,5,6,5,1,proc_first_pos_non_zero_ignore source ABI

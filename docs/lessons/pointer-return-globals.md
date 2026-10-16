@@ -64,3 +64,6 @@ rather than inventing native arguments. The generic differential needs its own
 named global observer: export linkage alone did not establish an independent
 check. Its first 32 MiB verbose log overflow executed no BPF cases; retaining
 64 MiB repaired diagnostic storage without changing verifier limits.
+
+
+The October16 [retained scheduler regression pair](../../experiments/p-asm-files/native-callback-20261016/regressions.csv) shows `pick_task_idle` changing from scalar read helpers plus `inttoptr` to a guarded typed `rq->idle` load. WK062409 rejects its `untrusted_ptr_or_null_` return at instruction12; the earlier retained body was admitted. Merely labeling the result ABI scalar does not change the verifier register kind. Reverting the typed read to scalarized bits would discard the newly preserved fact, so this audit leaves the typed-result ABI unresolved. Exact old/new IR hashes, compressed bodies and WK verdict are cited in that analysis; no new load or recovery is claimed.

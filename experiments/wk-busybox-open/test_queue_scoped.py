@@ -13,6 +13,21 @@ import scoped
 
 
 class SerializedRerun(unittest.TestCase):
+    def test_fixed_native_callback_cannot_hide_an_inside_original(self):
+        def target(original,callback):
+            return '__ebpfos_native_callback_5_'+str(len(original))+'_'+original+'_'+callback
+        keep=target('outside_api','outside_callback')
+        drop_api=target('inside','outside_callback')
+        drop_callback=target('outside_api','inside')
+        data={'entries':[dict(macro='NATIVE_FUNCTION',arguments=[n+'.source-callback',n,'0'])
+                         for n in [keep,drop_api,drop_callback]],'sources':[],'contracts':[]}
+        with tempfile.TemporaryDirectory() as directory:
+            selected=scoped.definition(data,Path(directory)/'native.def',excluded={'inside'})
+        self.assertEqual(selected,{keep})
+        for bad in ['__ebpfos_native_callback_16_1_a_b','__ebpfos_native_callback_5_9_a_b']:
+            with self.assertRaises(ValueError):
+                scoped.native_callback_dependencies(bad)
+
     def test_module_preparation_uses_complete_boundary_before_specialization(self):
         data={'entries':[
             dict(macro='NATIVE_FUNCTION',arguments=[n,n,'KF_DESTRUCTIVE'])

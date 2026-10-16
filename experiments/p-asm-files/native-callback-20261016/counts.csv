@@ -1,0 +1,2 @@
+rule,module_members,requests,source_calls_advanced,new_admissions,prior_graphs_same,lost_graphs,native_ids,registration,replacement,host_pairs,KVM_userspace_pairs,differences,family_controls,module_controls,unchanged_percpu_symbols,percpu_bytes,original_instructions,new_instructions,forwarding_calls,new_SIMD,old_stack_bytes,new_stack_bytes,unresolved_return_regressions
+fixed outside native callback formal,827,1,1,WK pending,7355,0,7356,0,0,16384,16384,0,11,17,241,159040,213,195,0,0,64,56,1

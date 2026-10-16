@@ -53,6 +53,7 @@
 #include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
 #include "native_set/constant_formal_calls.h"
+#include "native_set/callback_formal_calls.h"
 #include "native_set/null_formal_calls.h"
 #include "native_set/nullable_result_calls.h"
 #include "native_set/initializer_references.h"
@@ -696,6 +697,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned nativeDataDescriptions=ebpfos::native_set::materializeImageDataDescriptions<DebugTypes>(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     if(nativeDataDescriptions)outs()<<"{\"native_data_descriptions\":"<<nativeDataDescriptions<<"}\n";
+    unsigned nativeCallbacks=ebpfos::native_set::bindCallbackFormalCalls(module,list,types,
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+    if(nativeCallbacks)outs()<<"{\"native_callback_formals\":"<<nativeCallbacks<<"}\n";
     unsigned nativeConstantFormals=ebpfos::native_set::bindConstantFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeConstantFormals)outs()<<"{\"native_constant_formals\":"<<nativeConstantFormals<<"}\n";
