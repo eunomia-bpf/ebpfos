@@ -1,0 +1,2 @@
+raw,stage,result,correction
+results/pp-three-policy-20261016-01,native and compiled KVM,all rc0,capability-free workers import from same-UID courier; privileged operations refuse

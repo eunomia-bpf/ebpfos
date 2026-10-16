@@ -1,0 +1,3 @@
+arm,running_process_groups,initial_versions,late_versions,successful_imports,failed_imports,preserved_policy_batch_checks,minimum_policy_calls_during_load_publication,version_updates,noops,changed_vma_bindings,policy_checks,shared_alias_bytes_checked,prior_policy_checks,errors
+native,2,2,1,2,4,4,20480,9,3,79,28,25165824,1130,0
+compiled,2,2,1,2,4,4,565248,9,3,79,28,25165824,1130,0

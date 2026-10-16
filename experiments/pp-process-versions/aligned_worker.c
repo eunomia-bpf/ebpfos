@@ -10,6 +10,9 @@
 #include <stdlib.h>
 #include "abi.h"
 #include "aligned.h"
+#ifdef PP_THREE_VIEWS
+#include "three_policy_callers.h"
+#endif
 #ifdef PP_DELEGATED_VIEWS
 #include "delegated_view.h"
 #endif
@@ -164,6 +167,9 @@ int main(int argc,char **argv)
 #endif
   if(write(output,"d",1)!=1)return 11;
  }
+#ifdef PP_THREE_VIEWS
+ if(three_rebind(device,views,group,previous,vmas))return 20;
+#endif
  for(unsigned i=0;i<3;i++)close(views[i]);close(PP_PROCESS_VIEW_FD);
  if(rendezvous(input,output,'m'))return 12;
  for(unsigned offset=0;offset<=18;offset+=18)if(policy(pages,previous,64*(PP_ALIGNED_PHASES+1)+offset))return 13;

@@ -1,0 +1,5 @@
+arm,group,before_batches,after_batches,completed_batches,calls_per_batch,minimum_whole_batches_during_load_publication,minimum_policy_calls_during_load_publication
+native,0,44,55,11,1024,10,10240
+native,1,54,65,11,1024,10,10240
+compiled,0,44,323,279,1024,278,284672
+compiled,1,65,340,275,1024,274,280576

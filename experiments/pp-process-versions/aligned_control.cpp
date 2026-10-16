@@ -67,6 +67,10 @@ int pp_aligned_control_main(int argc,char **argv)
  if(fchown(backing,1000,1000))return 31;
 #endif
  if(close(backing))return 3;
+#ifdef PP_THREE_VIEWS
+ int stress=open("/file-store/three-policy",O_CREAT|O_TRUNC|O_RDWR,0600);
+ if(stress<0||ftruncate(stress,32UL*1024*1024)||fchown(stress,1000,1000)||close(stress))return 39;
+#endif
  int device=open("/dev/pp-versions",O_RDWR);auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
  if(device<0||libbpf_get_error(types))return 4;
  unsigned native=btf__find_by_name_kind(types,"special_mapping_split",BTF_KIND_FUNC);if(!native)return 5;

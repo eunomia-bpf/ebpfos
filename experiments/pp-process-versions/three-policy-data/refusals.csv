@@ -1,0 +1,9 @@
+arm,group,case,result,old_policy_checks,passed
+native,0,missing-view,-9,2,1
+native,0,unrelated-view,-22,2,1
+native,1,missing-view,-9,2,1
+native,1,unrelated-view,-22,2,1
+compiled,0,missing-view,-9,2,1
+compiled,0,unrelated-view,-22,2,1
+compiled,1,missing-view,-9,2,1
+compiled,1,unrelated-view,-22,2,1
