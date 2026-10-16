@@ -1,0 +1,9 @@
+observation,repetition,arm,function,version,root_jit_bytes,processed_instructions,instruction_limit
+observed,repeat-00,compiled-observed,vfs_statx_path,1,222,74,1000000
+observed,repeat-00,compiled-observed,vfs_statx_path,2,222,74,1000000
+observed,repeat-01,compiled-observed,vfs_statx_path,1,222,74,1000000
+observed,repeat-01,compiled-observed,vfs_statx_path,2,222,74,1000000
+ordinary,repeat-00,compiled-plain,vfs_statx_path,1,222,74,1000000
+ordinary,repeat-00,compiled-plain,vfs_statx_path,2,222,74,1000000
+ordinary,repeat-01,compiled-plain,vfs_statx_path,1,222,74,1000000
+ordinary,repeat-01,compiled-plain,vfs_statx_path,2,222,74,1000000

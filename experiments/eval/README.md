@@ -1,5 +1,31 @@
 # Evaluation, 2026-10-16
 
+<!-- statx-begin -->
+A focused filesystem experiment measures the already linked `vfs_statx_path`
+through normal statx callers. Eight same-image KVM guests pass 320 jobs and
+12.8 million timed statx calls. One entry is installed; two unchanged copies
+alternate. This adds overhead evidence without claiming a new policy.
+Raw: `results/ev-eval-20261016-21/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | One ordinary fs entry, both lookup routes and mount-ID forms; 6,400,128 observed calls | [Scope](coverage/statx-analysis.md), [counts](coverage/statx-calls.csv) |
+| Overhead | Native/compiled medians 50/60 ns; ordinary validated-loop ratios 1.019–1.111x | [Method and costs](overhead/statx-analysis.md), [call comparisons](overhead/statx-comparisons.csv), [loop ratios](overhead/statx-ratios.csv) |
+| Switching | 44 loaded retargets; ordinary medians 14.170/14.069 ms | [Limits](switching/statx-analysis.md), [summary](switching/statx-summary.csv) |
+| Safety | Metadata/error/data checks pass; stale updates refuse; native restoration and all eight entry-byte checks pass | [Scope](safety/statx-analysis.md), [outcomes](safety/statx-completions.csv) |
+| Usefulness | No new policy in this experiment; prior ordinary memory benefit and SQLite control remain | [Existing positive](usefulness/refusal-analysis.md), [SQLite control](usefulness/sqlite-analysis.md) |
+
+Entry spans retain tracing effects and exclude 226 task-switch crossings;
+other loss/migration counts and recursion misses are zero. Separate ordinary
+loops include metadata validation and getuid/getgid calls; they are not bare
+syscall latency. Ordinary one-entry BusyBox costs 1.002–1.077x native. The
+inherited subprogram cap, earlier ENOMEM and lack of general state recovery
+remain. No whole-image batch or product/kernel/verifier change.
+[Runner](statx_run.py), [reader](statx_report.py). The five paper RQs stay unchanged.
+
+## Earlier: SQLite application control
+
+<!-- statx-end -->
 <!-- sqlite-begin -->
 A new SQLite control tests the existing ordinary memory-policy proposal on a
 different workload. The default/WAL setup refuses in native Linux because the

@@ -8,18 +8,20 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: default SQLite/WAL setup fails in native Linux because
-FILE_LOCKING is disabled. Six explicit private-connection controls using
-SQLite's built-in unix-none VFS and DELETE journal on tmpfs pass 192 jobs,
-6,979,626 row updates in 27,306 explicit SQL transactions, integrity/reopen
-checks and 1,659 entry-byte comparisons. 272 entries are installed; 30
-compiled entries are observed in worker-only batches. The changed memory
-predicate has 0 compiled batch calls; revised/original SQLite batch cost is
-0.984–1.002x. Earlier protection-record gains remain workload-specific.
-Ordinary BusyBox is 0.967–0.984x/accounting 1.270–1.820x native.
-Three cold/six active faulty admissions refuse; SQL transactions span the
-combined refusal/publication protocol. Prior EV19 post-refusal work and EV18
-per-call spans retain their scope. Normal/concurrent SQLite, full-subsystem
-execution, all-entry per-call costs and state recovery remain open. Prior
-ENOMEM after rollback and the inherited 2,048-subprogram cap remain. Latest
-analyses/CSVs: `sqlite-*`; raw `results/ev-eval-20261016-20/`.
+Latest EV evidence: eight same-image filesystem KVM guests pass 320 jobs,
+12.8 million timed statx calls and all metadata/error/data checks. One ordinary
+fs entry is installed, with unchanged copies. Native/compiled per-call
+medians are 50/60 ns across both routes and mount-ID forms; ordinary validated
+loop cost is 1.019–1.111x native. Observation remains separate. 44 loaded
+retargets pass; ordinary medians are 14.170/14.069 ms. Eight entry-byte checks
+match; stale requests refuse and native restoration passes BusyBox. Analyses
+and CSVs: `experiments/eval/{coverage,overhead,switching,safety}/statx-*`;
+raw `results/ev-eval-20261016-21/`.
+
+Usefulness remains the ordinary memory-policy change: protection-record batch
+cost falls 62.0–65.8% in EV19, including measured work after active rejection.
+SQLite does not exercise that policy in timed batches and shows no benefit;
+its default native WAL setup fails with FILE_LOCKING disabled. Full-subsystem
+execution, normal/concurrent SQLite, all-entry per-call costs and state
+recovery remain open. Earlier ENOMEM after code rollback and the inherited
+2,048-subprogram cap remain. No scheduler policy is used for usefulness.

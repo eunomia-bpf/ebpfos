@@ -1,0 +1,9 @@
+observation,repetition,arm,observer_programs,recursion_misses
+observed,repeat-00,compiled-observed,4,0
+observed,repeat-00,native-observed,2,0
+observed,repeat-01,compiled-observed,4,0
+observed,repeat-01,native-observed,2,0
+ordinary,repeat-00,compiled-plain,0,0
+ordinary,repeat-00,native-plain,0,0
+ordinary,repeat-01,compiled-plain,0,0
+ordinary,repeat-01,native-plain,0,0

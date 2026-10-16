@@ -1,0 +1,9 @@
+observation,repetition,arm,function,version,rc,duration_ns
+observed,repeat-00,compiled-observed,vfs_statx_path,1,0,194254797
+observed,repeat-00,compiled-observed,vfs_statx_path,2,0,9946889
+observed,repeat-01,compiled-observed,vfs_statx_path,1,0,157678897
+observed,repeat-01,compiled-observed,vfs_statx_path,2,0,11683706
+ordinary,repeat-00,compiled-plain,vfs_statx_path,1,0,21825576
+ordinary,repeat-00,compiled-plain,vfs_statx_path,2,0,9164334
+ordinary,repeat-01,compiled-plain,vfs_statx_path,1,0,25433296
+ordinary,repeat-01,compiled-plain,vfs_statx_path,2,0,12199925
