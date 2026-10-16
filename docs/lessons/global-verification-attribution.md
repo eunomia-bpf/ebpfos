@@ -287,3 +287,6 @@ The [31-caller provider readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20
 
 
 The [seven C-import readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md) attributes28 refused graph loads:20 already admit the requested root and fail their real _sched_setscheduler callee at check_same_owner's typed write authority;4 reject the named sched_set_stop_task root;4 refuse do_sched_setscheduler's entry context before named validation. Five refused graphs therefore do not mean five own-body rejections. Those five roots already passed the separate frozen WK census;only their later runtime closure obligations advance. Keep actual per-subprogram attribution and both context diagnostics.
+
+
+The [211428 complete gap/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md) moves force_compatible_cpus_allowed_ptr past duplicate-storage linking to guest libbpf missing extern __schedule. Its new graph is one of37 fresh KVM load attempts,but named validation has not run. Count dependency37→38 and duplicate-symbol1→0,not a root rejection or admission gain;separate the prior SCH graph's trust refusal. Thirty-six changed ELFs plus1 newly prepared graph require fresh attempts;770 unchanged object/protocols reuse receipts.

@@ -1,8 +1,8 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:237/827. Compiled but unlinked:572.** Largest coherent switch:281 functions total,237 scheduler/72 BusyBox. Latest complete WK201949 census:809 compiled/307 own-body admitted/81 closure-complete. All827 first stops match151203;806 exact verdicts reused,0 fresh KVM checks. The coordinator's807/234 is an earlier checkpoint. Current211428 measurement remains pending;no later result is inferred.
+**Linked in place:237/827. Compiled but unlinked:572.** Largest coherent switch:281 functions total,237 scheduler/72 BusyBox. Latest complete WK211428 census:809 compiled/307 own-body admitted/81 closure-complete. 826 first stops unchanged;1 unordered cause change.770 verdicts reused/37 changed-or-new KVM load attempts. The coordinator's807/234 is an earlier checkpoint. The queued next measurement adopts the verified final-storage guest;no later admission delta is inferred.
 
-The572 names partition **333 actual named WK verifier rejections,121 unchecked WK bodies,118 WK-own-admitted bodies with separate runtime obligations**. Images/provider graphs/entry contracts differ between WK and runtime;48 already linked names lack own admission under this WK recipe. These cohorts are not one sequential funnel. R/U/A below means named rejected/unchecked/own-admitted with runtime obligation. Rank is normalized cause alone;scope and idioms/function kinds are breakdowns. [Complete CSV](scheduler-frontier.csv),[every function/PC/witness/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/functions.csv).
+The572 names partition **333 actual named WK verifier rejections,121 unchecked WK bodies,118 WK-own-admitted bodies with separate runtime obligations**. Images/provider graphs/entry contracts differ between WK and runtime;48 already linked names lack own admission under this WK recipe. These cohorts are not one sequential funnel. R/U/A below means named rejected/unchecked/own-admitted with runtime obligation. Rank is normalized cause alone;scope and idioms/function kinds are breakdowns. [Complete CSV](scheduler-frontier.csv),[every function/PC/witness/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/functions.csv).
 
 ## One generic class per lane
 
@@ -12,7 +12,7 @@ The572 names partition **333 actual named WK verifier rejections,121 unchecked W
 | V | Reference type/extent at arguments |66|4 named rejects/62 unchecked;retain actual allocation/type/nullable extent |
 | SC | Native entry argument/context transport |42|38 trace forwarders/4 logic;U/V retain the4 logic contracts |
 | U | Referenced/trusted pointer provenance and lifetime |26|26 logic;25 current WK rejects/1 prior runtime obligation |
-| SCH | Real-callee closure/provider joining |37|36 logic/1 init;coordinate actual callee compiler owners;no placeholders |
+| SCH | Real-callee closure/provider joining |38|37 logic/1 init;coordinate actual callee compiler owners;no placeholders |
 
 SC's diagnostic replay finds **all38 trace callbacks in the42-entry class also lack a native entry trace site**. Context repair alone supplies0 publications through that interface;SC/P need context transport and RT needs callback publication without that site. The4 logic members have sites and retain U/V type/extent stops. [Independent132-output readback/CSVs](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/entry-obligations-readback.md). Primary cause counts below stay disjoint;these38 secondary obligations overlap the42 rows.
 
@@ -20,7 +20,7 @@ P's generic pointee transport now advances4/11 logic bodies in the80-member clas
 
 Assignments identify the first generic rule to work on,not predicted admission gains. After each rule publish **linked in place before→after**,named admissions and real closure delta;split logic from tracing wrappers. RT offers every newly eligible function at its next switch point. Do not wait for module-wide admission. A compiler-only advance or a successful helper-body compile receives0 link credit.
 
-Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potential source closures among the572(overlap);actual current preparation stops name __schedule30/set_rq_offline9. [Callee ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/internal-blocking-callees.csv),[direct preparation failures](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/call-binding-blockers.csv). These are not execution frequency or promised gains. SC's storage fix recovers the same3 host compilations,0 original admissions measured. Its8459-interface image has now passed WK4CPU/4GiB registration/guard readback and is queued after active211428/205113. Current linked-in-place remains237;post-image admission/link delta is pending. [Verified queue](../../docs/history/wk-runs/wk-final-storage-catalog-20261016T213741Z/handoff.md). SCH's latest27 source-boundary advances/10 more providers lead to11 runtime offers,all refused:U/V10 stops,P/SC missing sugov_work BTF1. [Every actual next stop](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md). SCH's next7 C-import emissions yield5 admitted roots blocked in a real callee(U/V),1 root pointer-store reject(U/P),1 unchecked entry-context refusal(RT/P);0 new links. [Actual subprogram attribution](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md).
+Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potential source closures among the572(overlap);actual current preparation stops name __schedule30/set_rq_offline9. [Callee ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/internal-blocking-callees.csv),[direct preparation failures](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/call-binding-blockers.csv). These are not execution frequency or promised gains. SC's storage fix recovers the same3 host compilations,0 original admissions measured. Its8459-interface image has now passed WK4CPU/4GiB registration/guard readback and is queued after completed211428/active205113. Current linked-in-place remains237;post-image admission/link delta is pending. [Verified queue](../../docs/history/wk-runs/wk-final-storage-catalog-20261016T213741Z/handoff.md). SCH's latest27 source-boundary advances/10 more providers lead to11 runtime offers,all refused:U/V10 stops,P/SC missing sugov_work BTF1. [Every actual next stop](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md). SCH's next7 C-import emissions yield5 admitted roots blocked in a real callee(U/V),1 root pointer-store reject(U/P),1 unchecked entry-context refusal(RT/P);0 new links. [Actual subprogram attribution](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md).
 
 ## Every class,including explicit assembly/opcode/dependency rows
 
@@ -29,7 +29,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 80 | 80/0/0 | P / V |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 66 | 4/62/0 | P / V |
 | link: native entry argument contract | 42 | 0/0/42 | P / SC / RT; U / V |
-| dependency not compiled | 37 | 0/37/0 | P / U / V / SC |
+| dependency not compiled | 38 | 0/38/0 | P / U / V / SC |
 | ownership: # must be referenced or trusted | 26 | 25/0/1 | U / V |
 | btf_prototype: arg## fixed memory cannot erase typed write authority | 21 | 11/10/0 | U / V |
 | other: pointer store: destination is not writable | 21 | 21/0/0 | U / V |
@@ -77,7 +77,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | other: pointer store: immediate is not a nullable null pointer | 2 | 2/0/0 | U / V |
 | other: pointer store: stored value is untrusted or expired | 2 | 2/0/0 | U / V |
 | btf_metadata: pointer store: incompatible BTF pointee | 1 | 1/0/0 | U / V |
-| component_link: error: Linking globals named '<symbol>': symbol multiply defined! | 1 | 0/1/0 | U / SCH |
 | link: compiled call source ABI mismatch | 1 | 0/0/1 | SCH / P / V |
 | link: emit refused (rc 1; retained detail unavailable) | 1 | 0/0/1 | WK / RT |
 | link: image binding refused (diagnostic rc 7) | 1 | 0/0/1 | P / SC / RT |
@@ -105,4 +104,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | inline assembly | 0 | 0/0/0 | P |
 | unimplemented opcode | 0 | 0/0/0 | U |
 
-The full table sums572;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T201949Z/sched/` is already cited by its pushed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The full table sums572;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T211428Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+
+211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).

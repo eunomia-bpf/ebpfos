@@ -2,7 +2,7 @@ rank,normalized_cause,functions,WK_named_rejected,WK_unchecked,WK_own_admitted_r
 1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,0,0,11,0,69,0,P / V,"__do_trace_cpu_idle, __do_trace_ipi_send_cpu, __do_trace_pelt_cfs_tp"
 2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,66,4,62,0,25,0,41,0,P / V,"__balance_push_cpu_stop, __traceiter_ipi_send_cpu, __traceiter_ipi_send_cpumask"
 3,link: native entry argument contract,42,0,0,42,4,38,0,0,P / SC / RT; U / V,"__bpf_trace_ipi_send_cpu, __bpf_trace_ipi_send_cpumask, __bpf_trace_pelt_cfs_tp"
-4,dependency not compiled,37,0,37,0,36,0,0,1,P / U / V / SC,"___migrate_enable, __initstub__kmod_build_utility__808_247_sched_clock_init_late7, __sched_setaffinity"
+4,dependency not compiled,38,0,38,0,37,0,0,1,P / U / V / SC,"___migrate_enable, __initstub__kmod_build_utility__808_247_sched_clock_init_late7, __sched_setaffinity"
 5,ownership: # must be referenced or trusted,26,25,0,1,26,0,0,0,U / V,"__dl_server_attach_root, __sched_setscheduler, __x64_sys_nice"
 6,btf_prototype: arg## fixed memory cannot erase typed write authority,21,11,10,0,21,0,0,0,U / V,"__getparam_dl, __migrate_task, __sched_balance_update_blocked_averages"
 7,other: pointer store: destination is not writable,21,21,0,0,21,0,0,0,U / V,"__balance_callbacks, add_wait_queue, add_wait_queue_priority"
@@ -50,30 +50,29 @@ rank,normalized_cause,functions,WK_named_rejected,WK_unchecked,WK_own_admitted_r
 49,other: pointer store: immediate is not a nullable null pointer,2,2,0,0,2,0,0,0,U / V,"sched_init_debug, update_sched_domain_debugfs"
 50,other: pointer store: stored value is untrusted or expired,2,2,0,0,2,0,0,0,U / V,"__dequeue_entity, put_prev_set_next_task"
 51,btf_metadata: pointer store: incompatible BTF pointee,1,1,0,0,1,0,0,0,U / V,init_wait_entry
-52,component_link: error: Linking globals named '<symbol>': symbol multiply defined!,1,0,1,0,1,0,0,0,U / SCH,force_compatible_cpus_allowed_ptr
-53,link: compiled call source ABI mismatch,1,0,0,1,0,0,0,1,SCH / P / V,__initstub__kmod_build_utility__844_641_sched_init_debug7
-54,link: emit refused (rc 1; retained detail unavailable),1,0,0,1,1,0,0,0,WK / RT,cpupri_find
-55,link: image binding refused (diagnostic rc 7),1,0,0,1,1,0,0,0,P / SC / RT,set_task_cpu
-56,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,1,0,0,1,0,0,0,U / V,init_entity_runnable_average
-57,no_diagnostic,1,1,0,0,1,0,0,0,WK,sched_init_dl_servers
-58,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,1,0,0,1,0,0,0,U / V,enqueue_task_rt
-59,"other: # is ptr___btf_global_storage_1651 invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,dirty_sched_domain_sysctl
-60,other: # is ptr_callback_head invalid negative access: off=-#,1,1,0,0,1,0,0,0,U / V,destroy_sched_domains_rcu
-61,"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,cpudl_heapify
-62,"other: # is ptr_cpufreq_policy invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,sugov_should_update_freq
-63,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,select_task_rq_fair
-64,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,cpupri_set
-65,other: # is ptr_sched_entity invalid negative access: off=-#,1,1,0,0,1,0,0,0,U / V,requeue_delayed_entity
-66,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,__resched_curr
-67,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,0,0,1,0,0,0,V,dl_clear_root_domain_cpu
-68,other: arg2 expected pointer to func,1,1,0,0,1,0,0,0,U / V,__enqueue_entity
-69,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,1,0,0,1,0,0,0,WK,sched_set_stop_task
-70,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,1,0,0,0,0,1,0,U / V,trace_raw_output_ipi_send_cpumask
-71,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,1,0,0,1,0,0,0,U / V,update_curr
-72,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1,0,0,1,0,0,0,V,cpupri_init
-73,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,1,0,0,1,0,0,0,U / V,wake_up_bit
-74,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,1,0,0,1,0,0,0,P / V,alloc_sched_domains
-75,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,1,0,0,1,0,0,0,P / V,splice_balance_callbacks
-76,verifier_limit: BPF program is too large. Processed # insn,1,1,0,0,1,0,0,0,U,sched_balance_find_dst_cpu
-77,inline assembly,0,0,0,0,0,0,0,0,P,
-78,unimplemented opcode,0,0,0,0,0,0,0,0,U,
+52,link: compiled call source ABI mismatch,1,0,0,1,0,0,0,1,SCH / P / V,__initstub__kmod_build_utility__844_641_sched_init_debug7
+53,link: emit refused (rc 1; retained detail unavailable),1,0,0,1,1,0,0,0,WK / RT,cpupri_find
+54,link: image binding refused (diagnostic rc 7),1,0,0,1,1,0,0,0,P / SC / RT,set_task_cpu
+55,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,1,0,0,1,0,0,0,U / V,init_entity_runnable_average
+56,no_diagnostic,1,1,0,0,1,0,0,0,WK,sched_init_dl_servers
+57,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,1,0,0,1,0,0,0,U / V,enqueue_task_rt
+58,"other: # is ptr___btf_global_storage_1651 invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,dirty_sched_domain_sysctl
+59,other: # is ptr_callback_head invalid negative access: off=-#,1,1,0,0,1,0,0,0,U / V,destroy_sched_domains_rcu
+60,"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,cpudl_heapify
+61,"other: # is ptr_cpufreq_policy invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,sugov_should_update_freq
+62,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,select_task_rq_fair
+63,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,cpupri_set
+64,other: # is ptr_sched_entity invalid negative access: off=-#,1,1,0,0,1,0,0,0,U / V,requeue_delayed_entity
+65,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)",1,1,0,0,1,0,0,0,U / V,__resched_curr
+66,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,0,0,1,0,0,0,V,dl_clear_root_domain_cpu
+67,other: arg2 expected pointer to func,1,1,0,0,1,0,0,0,U / V,__enqueue_entity
+68,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,1,0,0,1,0,0,0,WK,sched_set_stop_task
+69,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,1,0,0,0,0,1,0,U / V,trace_raw_output_ipi_send_cpumask
+70,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,1,0,0,1,0,0,0,U / V,update_curr
+71,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1,0,0,1,0,0,0,V,cpupri_init
+72,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,1,0,0,1,0,0,0,U / V,wake_up_bit
+73,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,1,0,0,1,0,0,0,P / V,alloc_sched_domains
+74,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,1,0,0,1,0,0,0,P / V,splice_balance_callbacks
+75,verifier_limit: BPF program is too large. Processed # insn,1,1,0,0,1,0,0,0,U,sched_balance_find_dst_cpu
+76,inline assembly,0,0,0,0,0,0,0,0,P,
+77,unimplemented opcode,0,0,0,0,0,0,0,0,U,
