@@ -6,7 +6,8 @@
 #include <cstdio>
 #include <cstring>
 int main(int argc,char **argv) {
- if(argc!=3)return 2;
+ bool constant=argc==4 && !strcmp(argv[3],"--const-anchor");
+ if(argc!=3 && !constant)return 2;
  btf *b=btf__new_empty();
  unsigned integer=btf__add_int(b,"int",4,BTF_INT_SIGNED);
  btf__add_int(b,"unsigned char",1,BTF_INT_CHAR);
@@ -17,7 +18,8 @@ int main(int argc,char **argv) {
  unsigned prototype=btf__add_func_proto(b,integer);btf__add_func_param(b,"x",integer);
  unsigned function=btf__add_func(b,"retained_entry",BTF_FUNC_GLOBAL,prototype);
  btf__add_decl_tag(b,"bpf_kfunc",function,-1);
- unsigned variable=btf__add_var(b,"retained_anchor",BTF_VAR_GLOBAL_ALLOCATED,cell);
+ unsigned anchorType=constant?btf__add_const(b,cell):cell;
+ unsigned variable=btf__add_var(b,"retained_anchor",BTF_VAR_GLOBAL_ALLOCATED,anchorType);
  elf_version(EV_CURRENT);int fd=open(argv[1],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);size_t names;
  if(!elf||elf_getshdrstrndx(elf,&names))return 3;
  GElf_Sym anchor{};bool found=false;

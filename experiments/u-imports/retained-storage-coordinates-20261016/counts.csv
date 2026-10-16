@@ -1,0 +1,2 @@
+group,roots,advanced,admitted_observed,valid_bindings_lost,before_errors,after_errors,before_storage_complete,after_storage_complete,new_bindings,body_appearances,changed_body_pairs
+current scheduler storage compiler stops,13,3,0,0,16,10,0,3,13,18,3

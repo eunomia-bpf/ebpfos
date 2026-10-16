@@ -1,0 +1,11 @@
+arm,symbol,section,var,btf_offset,btf_size,elf_offset,elf_size,matches
+before,stop_sched_class,.rodata,68865,807840,232,1831328,232,offset mismatch
+before,dl_sched_class,.rodata,51983,808072,232,1831560,232,offset mismatch
+before,rt_sched_class,.rodata,66954,808304,232,1831792,232,offset mismatch
+before,fair_sched_class,.rodata,54721,808536,232,1832024,232,offset mismatch
+before,idle_sched_class,.rodata,57356,808768,232,1832256,232,offset mismatch
+after,stop_sched_class,.rodata,68865,1831328,232,1831328,232,exact
+after,dl_sched_class,.rodata,51983,1831560,232,1831560,232,exact
+after,rt_sched_class,.rodata,66954,1831792,232,1831792,232,exact
+after,fair_sched_class,.rodata,54721,1832024,232,1832024,232,exact
+after,idle_sched_class,.rodata,57356,1832256,232,1832256,232,exact

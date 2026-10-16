@@ -17,7 +17,7 @@ class StaticDataIdentities {
   std::map<std::string,Area> areas;
   struct Interval { std::string name; uint64_t address,bytes; };
   std::vector<Interval> intervals;
-  bool valid=false;
+  bool valid=false,staticSymbols=false;
 public:
   explicit StaticDataIdentities(const char *path) {
     using namespace llvm;
@@ -31,6 +31,8 @@ public:
       if(!name){consumeError(name.takeError());return;}
       auto &area=areas[name->str()];++area.count;area.bytes=section.getSize();
       auto flags=object::ELFSectionRef(section).getFlags();
+      if(object::ELFSectionRef(section).getType()==ELF::SHT_SYMTAB && section.getSize())
+        staticSymbols=true;
       area.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR));
     }
     for(auto symbol:elf->symbols()) {
@@ -64,6 +66,11 @@ public:
     auto found=symbols.find(name.str());
     return valid && bytes && found!=symbols.end() && found->second.count==1 &&
         found->second.valid && found->second.bytes==bytes;
+  }
+  // A stripped image supplies no usable inventory of local names. Keep an
+  // absent name distinct from a present but ambiguous or changed allocation.
+  bool absent(llvm::StringRef name)const {
+    return valid && staticSymbols && !name.empty() && symbols.find(name.str())==symbols.end();
   }
   bool matches(llvm::StringRef name,llvm::StringRef section,uint64_t offset,uint64_t bytes)const {
     auto found=symbols.find(name.str());

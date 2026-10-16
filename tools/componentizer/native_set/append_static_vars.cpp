@@ -64,8 +64,18 @@ int main(int argc,char **argv) {
     std::vector<btf_var_secinfo> live;bool valid=true;
     for(unsigned k=0;k<btf_vlen(oldArea);++k) {
       auto c=btf_var_secinfos(oldArea)[k];auto *var=old.type(c.type);uint64_t offset;
-      if(!var || !btf_is_var(var) || !native_set::allocatedStorageExtent(old,var->type,c.size) ||
-          !locals.location(old.name(c.type),section,c.size,offset) ||
+      if(!var || !btf_is_var(var) || !native_set::allocatedStorageExtent(old,var->type,c.size)) {
+        valid=false;break;
+      }
+      // Linking or symbol stripping can leave a BTF VAR without ELF identity.
+      // Remove only its allocation description, preserving nominal/function IDs.
+      // An orphan VAR grants no persistent storage binding. Never infer absence
+      // from stripped symbols, ambiguity, a changed extent or another section.
+      if(retainedStorage && locals.absent(old.name(c.type))) {
+        fprintf(stderr,"retired absent allocation %s in section %s\n",
+            old.name(c.type).c_str(),section.c_str());continue;
+      }
+      if(!locals.location(old.name(c.type),section,c.size,offset) ||
           offset>=extent || c.size>extent-offset) {valid=false;break;}
       c.offset=offset;live.push_back(c);
     }

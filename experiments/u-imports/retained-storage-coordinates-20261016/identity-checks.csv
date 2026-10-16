@@ -1,0 +1,6 @@
+check,instances,equal
+original non-DATASEC type records and IDs,74688,True
+original FUNC records and IDs,24668,True
+other allocated machine sections/addresses/flags/extents,41,True
+"absent allocation cells retired, VAR IDs retained",15,True
+all surviving storage coordinates match actual ELF,9557,True

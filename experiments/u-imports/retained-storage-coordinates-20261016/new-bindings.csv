@@ -1,0 +1,14 @@
+function,status,storage,storage_view,symbol,value,var
+__schedule,typed kernel symbol,269,False,dl_sched_class,269,51983
+__schedule,typed kernel symbol,269,False,rt_sched_class,269,66954
+__schedule,typed kernel symbol,269,False,stop_sched_class,269,68865
+set_rq_online,typed kernel symbol,269,False,dl_sched_class,269,51983
+set_rq_online,typed kernel symbol,269,False,fair_sched_class,269,54721
+set_rq_online,typed kernel symbol,269,False,idle_sched_class,269,57356
+set_rq_online,typed kernel symbol,269,False,rt_sched_class,269,66954
+set_rq_online,typed kernel symbol,269,False,stop_sched_class,269,68865
+set_rq_offline,typed kernel symbol,269,False,dl_sched_class,269,51983
+set_rq_offline,typed kernel symbol,269,False,fair_sched_class,269,54721
+set_rq_offline,typed kernel symbol,269,False,idle_sched_class,269,57356
+set_rq_offline,typed kernel symbol,269,False,rt_sched_class,269,66954
+set_rq_offline,typed kernel symbol,269,False,stop_sched_class,269,68865

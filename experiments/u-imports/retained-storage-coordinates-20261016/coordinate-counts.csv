@@ -1,0 +1,5 @@
+arm,status,instances
+before,exact,6115
+before,missing symbol,15
+before,offset mismatch,3442
+after,exact,9557
