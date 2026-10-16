@@ -1,5 +1,30 @@
 # Evaluation, 2026-10-16
 
+<!-- exec-begin -->
+Independent exec-started clients extend the existing ordinary-memory proposal
+to single-user address spaces on all four CPUs. Eight KVM guests pass 80 jobs,
+11,304,960 measured updates, 2,826,240 warm-up updates, 14,490 COW checks and
+4,140 access probes. All 690 allocations are freed.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Both bodies execute on CPUs 0/1/2/3 with one mm user; revised false/original true returns; locked cases zero calls | [Scope](coverage/exec-analysis.md), [cases](coverage/exec-cases.csv), [snapshots](coverage/exec-decisions.csv) |
+| Overhead | Reverse guest/source-slot order, unchanged-copy controls, whole BusyBox/simple costs and all variation retained | [Method/costs](overhead/exec-analysis.md), [job ratios](overhead/exec-job-ratios.csv) |
+| Switching | 60 requests, 55 retargets; only 22 intersect measured loops; heartbeat tails include large gaps outside switching | [Limits](switching/exec-analysis.md), [intersections](switching/exec-overlap.csv), [heartbeat](switching/exec-heartbeat.csv) |
+| Safety | 30 active and five cold actual faulty-body refusals; post-refusal work and 50 entry-byte checks pass | [Scope](safety/exec-analysis.md), [refusals](safety/exec-refusals.csv), [work ordering](switching/exec-refusal-work-order.csv) |
+| Usefulness | Unlocked one-worker batches cost 60.5–61.6% less; four-worker aggregate-update cost 92.8–93.7% less; no demonstrated locked benefit | [Result/resources/limits](usefulness/exec-analysis.md), [all comparisons](usefulness/exec-ratios.csv) |
+
+Raw: `results/ev-eval-20261016-31/`. Only two ordinary triples and one fixed
+sample per body/case/boot; the unusually large four-worker gain is descriptive,
+with variable unchanged-copy controls. Existing fork-worker zero hits, threaded
+guard exclusion, larger-pool regressions and ENOMEM after code rollback remain.
+Fresh fixed/refusal/recovery worker allocations do not supply same-allocation
+state recovery. One selected ordinary-memory entry, other code native, same
+earlier image/frozen bodies/runtime; no scheduler, new source policy,
+kernel/product-runtime/verifier/JIT/authority/budget change or whole-image batch.
+[Runner](exec_run.py), [reader](exec_report.py). The five RQs remain unchanged.
+<!-- exec-end -->
+
 <!-- concurrency-begin -->
 Concurrent-client controls narrow the existing ordinary-memory usefulness claim.
 Six KVM guests pass 60 fixed jobs, 6,881,280 updates, 840 buffer COW checks and

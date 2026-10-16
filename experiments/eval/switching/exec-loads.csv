@@ -1,0 +1,11 @@
+group,arm,function,version,rc,duration_ns
+coverage,policy-counted,is_mergeable_anon_vma,1,0,11772581
+coverage,policy-counted,is_mergeable_anon_vma,2,0,11758011
+ordinary/repeat-00,identical-plain,is_mergeable_anon_vma,1,0,13492907
+ordinary/repeat-00,identical-plain,is_mergeable_anon_vma,2,0,8633344
+ordinary/repeat-00,policy-plain,is_mergeable_anon_vma,1,0,10302206
+ordinary/repeat-00,policy-plain,is_mergeable_anon_vma,2,0,10318645
+ordinary/repeat-01,identical-plain,is_mergeable_anon_vma,1,0,13866644
+ordinary/repeat-01,identical-plain,is_mergeable_anon_vma,2,0,14098808
+ordinary/repeat-01,policy-plain,is_mergeable_anon_vma,1,0,13991519
+ordinary/repeat-01,policy-plain,is_mergeable_anon_vma,2,0,8175954

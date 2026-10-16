@@ -1,0 +1,4 @@
+group,arm,function,version,slot,rc
+coverage,native-counted,is_mergeable_anon_vma,0,0,0
+coverage,policy-counted,is_mergeable_anon_vma,1,0,0
+coverage,policy-counted,is_mergeable_anon_vma,2,272,0

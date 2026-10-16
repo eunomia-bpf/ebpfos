@@ -8,7 +8,21 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: six KVM guests pass 60 jobs, 6,881,280 guarded updates,
+Latest EV evidence: independent exec-started guarded-memory clients reach the
+existing ordinary-memory proposal on CPUs 0/1/2/3 with one mm user. Eight KVM
+guests pass 80 jobs, 11,304,960 measured updates, 2,826,240 warm-up updates,
+14,490 COW checks and 4,140 access probes. Unlocked measured batch cost falls
+60.5–61.6% for one worker and 92.8–93.7% per aggregate update for four workers.
+Only two ordinary triples, one fixed sample/body/case/boot and variable
+unchanged-copy controls; the large four-worker result is workload-specific.
+Locked cases still have zero target calls. Thirty active plus five cold actual
+faulty-body refusals leave healthy work passing before next publication.
+Only 22 of 60 requests intersect measured loops; heartbeat tails remain.
+Analyses/21 CSVs: `experiments/eval/*/exec-*`; raw
+`results/ev-eval-20261016-31/`. Fresh worker groups do not establish recovery
+of old state. Same earlier image/full-source proposal; no new policy or whole-image batch.
+
+Prior concurrent-client controls: six KVM guests pass 60 jobs, 6,881,280 guarded updates,
 840 buffer COW checks and 1,260 access probes under one/four fork workers and
 one/four worker threads. There is no demonstrated new concurrent-client benefit.
 Locked cases and unlocked fork workers make zero selected-entry calls;
