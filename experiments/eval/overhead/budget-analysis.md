@@ -12,7 +12,10 @@ speedup. An identical-code control differs by +2.2%.
 A separate observed pair samples 2,048 completed source spans per version
 across each run: native median/p99 90/130 ns; unchanged compiled 100/160 ns;
 revised compiled 110/160 ns. Completed-call sampling omits millions of spans;
-198/118/101 calls cross an update boundary and receive no completed span.
+198/118/101 spans fail the scheduling-epoch/clock check and receive no
+completed span. This raw `switched` counter groups a changed task context-switch
+count, an epoch read failure or a backwards timestamp; it does not count live
+code updates.
 No unpaired, migrated or lost-entry exclusions occur. Source states are
 unpaired across guests, and the decision differs in revised code. These
 instrumented spans include observer cost and cannot establish a pure
