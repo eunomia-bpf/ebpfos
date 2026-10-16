@@ -1,0 +1,17 @@
+metric,before,after
+BusyBox storage roots,113,113
+missing VAR failure instances,64,64
+live allocation failures,111,111
+storage-complete roots,38,38
+advanced roots,0,0
+advanced failure instances,0,0
+new admissions observed,0,0
+lost bindings,0,0
+class body appearances equal,213,213
+class typed-store declarations,963,963
+scheduler bodies equal,827,827
+scheduler typed global bindings,408,408
+scheduler live allocation failures,281,281
+scheduler typed-store declarations,3778,3778
+native variable descriptions,10875,10876
+PoC typed variable bindings,0,7

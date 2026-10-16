@@ -1,0 +1,3 @@
+function,sha256,observed_stop,new_kvm
+pick_task_idle,9b2c441b6c2384e4870af5835f2134ade937a104156a7afe658e359115375af7,nullable pointer return ABI,False
+print_dl_stats,1fdfa61aee09d583add7adb6d22e170d6bc45d0e7e4c43675ef14476ffbdbd01,typed argument write authority,False

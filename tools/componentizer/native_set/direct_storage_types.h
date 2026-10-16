@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 #include <elfutils/libdw.h>
 #include <dwarf.h>
 #include <cstdint>
@@ -117,16 +118,36 @@ class DirectStorageTypes {
       unsigned expected=tag==DW_TAG_typedef?BTF_KIND_TYPEDEF:
           tag==DW_TAG_const_type?BTF_KIND_CONST:tag==DW_TAG_volatile_type?BTF_KIND_VOLATILE:
           tag==DW_TAG_restrict_type?BTF_KIND_RESTRICT:BTF_KIND_PTR;
-      if(kind!=expected || dwarf_haschildren(&die) ||
+      if(kind!=expected || (tag!=DW_TAG_pointer_type && dwarf_haschildren(&die)) ||
           (tag==DW_TAG_typedef && name!=image.name(id)))return false;
+      unsigned target=type->type;
       if(tag==DW_TAG_pointer_type) {
+        // Clang represents pointer type tags as annotation children. Match
+        // the complete ordered native chain; a missing or unknown annotation
+        // cannot erase a storage contract, including on a void pointer.
+        Dwarf_Die annotation;
+        if(!dwarf_child(&die,&annotation))do {
+          Dwarf_Attribute value;
+          const char *kind=dwarf_diename(&annotation);
+          const char *text=dwarf_attr(&annotation,DW_AT_const_value,&value) ?
+              dwarf_formstring(&value):nullptr;
+          auto *qualifier=image.type(target);
+          if(dwarf_tag(&annotation)!=llvm::dwarf::DW_TAG_LLVM_annotation ||
+              dwarf_haschildren(&annotation) || !kind ||
+              llvm::StringRef(kind)!="btf_type_tag" || !text || !*text ||
+              !qualifier || !btf_is_type_tag(qualifier) ||
+              image.storageDeclTags.count(target) || image.name(target)!=text)return false;
+          target=qualifier->type;
+        } while(!dwarf_siblingof(&annotation,&annotation));
+        if(auto *remaining=image.type(target);remaining && btf_is_type_tag(remaining))return false;
         Dwarf_Die unit;uint8_t addressSize=0;Dwarf_Attribute addressClass;
         if(!dwarf_diecu(&die,&unit,&addressSize,nullptr) || addressSize!=8 ||
             dwarf_attr(&die,DW_AT_address_class,&addressClass) ||
             (number(die,DW_AT_byte_size,bytes) && bytes!=8))return false;
       }
-      auto child=referenced(die);
-      return child ? matches(*child,type->type,depth+1,anchored) : tag==DW_TAG_pointer_type && !type->type;
+      auto child=referenced(die);Dwarf_Attribute declared;
+      if(dwarf_attr(&die,DW_AT_type,&declared) && !child)return false;
+      return child ? matches(*child,target,depth+1,anchored) : tag==DW_TAG_pointer_type && !target;
     }
     if(tag==DW_TAG_array_type) {
       if(!btf_is_array(type))return false;
