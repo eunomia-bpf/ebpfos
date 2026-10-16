@@ -72,3 +72,8 @@ python3 experiments/proto/sched-record-array-checks/cost.py --out results/<cost>
 python3 experiments/proto/sched-record-array-checks/cost-report.py --raw results/<cost>
 python3 experiments/proto/sched-record-array-checks/report.py --raw results/<main>
 ```
+
+
+After analysis and CSV push `2e164d1ec`, both completed raw trees were
+retired (7,937 files; 978,735,104 allocated bytes). Source and extracts
+remain. [Removed paths and reader checks](retirement.md).

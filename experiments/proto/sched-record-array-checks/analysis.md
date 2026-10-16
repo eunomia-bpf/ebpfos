@@ -121,3 +121,8 @@ and writable-destination obligations. P needs no new checker rule. WK gets
 two frozen diagnostic advances, zero admissions. The full 827-body verdict
 and aggregate cost remain incomplete. Canonical inputs/borrowed builds stay
 in place; both runs create zero own `.build` trees.
+
+
+After analysis and CSV push `2e164d1ec`, both completed raw trees were
+retired (7,937 files; 978,735,104 allocated bytes). Source and extracts
+remain. [Removed paths and reader checks](retirement.md).
