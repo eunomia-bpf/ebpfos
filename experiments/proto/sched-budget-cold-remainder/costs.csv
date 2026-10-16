@@ -1,0 +1,6 @@
+iterations,checked_minus_proof_copy_min_ns,checked_minus_proof_copy_max_ns,cold_minus_proof_copy_min_ns,cold_minus_proof_copy_max_ns,cold_minus_checked_copy_min_ns,cold_minus_checked_copy_max_ns,sunk_minus_proof_copy_min_ns,sunk_minus_proof_copy_max_ns,sunk_minus_checked_copy_min_ns,sunk_minus_checked_copy_max_ns,sunk_minus_cold_copy_min_ns,sunk_minus_cold_copy_max_ns,twin_minus_proof_copy_min_ns,twin_minus_proof_copy_max_ns
+0,0.0,0.3125,0.0,0.3125,-0.3125,0.3125,-0.3125,0.625,-0.3125,0.3125,-0.625,0.625,-0.3125,0.0
+1,0.3125,0.625,-0.3125,0.3125,-0.8984375,-0.3125,0.0,0.5859375,-0.625,0.0,0.0,0.3125,0.0,0.3125
+2,1.8359375,1.8359375,2.421875,2.734375,0.625,0.8984375,2.4609375,2.734375,0.625,0.8984375,0.0,0.3125,0.0,0.3125
+8,8.8671875,9.453125,9.453125,10.078125,0.0,1.2109375,9.4921875,10.390625,0.625,0.8984375,-0.625,0.8984375,-0.3125,0.3125
+64,32.02734375,47.8515625,48.203125,49.6875,1.20703125,17.109375,48.828125,57.65625,1.24609375,17.5390625,-0.5859375,0.625,0.0,7.45703125

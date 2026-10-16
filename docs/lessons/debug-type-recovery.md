@@ -184,3 +184,6 @@ captures the actual type error before later program logs replace it. A valid
 LLVM module does not establish that binary BTF or independently checked
 function contracts survived emission. No pointer fact comes from the debug
 layout; the positive caller still uses a real task-pointer producer.
+
+
+The October16 [budgeted-remainder prototype/CSVs](../../experiments/proto/sched-budget-cold-remainder/analysis.md) first leaves the original loop debug scope on an extracted helper and fails LLVM verification. Rebuilding its real primitive ABI fixes scope ownership. A later clone incorrectly marks an external worker local in BTF: the64-iteration timed caller refuses at1,000,001 instructions in caller context, then a diagnostic exclusion exposes specialized function-count changes. Preserving actual IR global/static linkage restores all original callers; the final five-form KVM admits153 programs with unchanged limits. Neither failed transport has valid timing or establishes an inherent cost of sinking a store. Inspect consumed binary linkage as well as return/parameter descriptions after extraction; a correct-looking IR call graph does not establish the verifier's checking context. Raw `results/proto-sched-budget-cold-remainder-20261016-01/` retains failed sources, objects and logs. No new pointer authority or verifier rule.

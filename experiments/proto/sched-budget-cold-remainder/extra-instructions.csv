@@ -1,0 +1,8 @@
+origin,added_static_x86_instructions,note
+stock budget frame/setup,3,allocate16B and initialize counter/timestamp
+stock counter back edge,7,"load,test,branch,decrement,test,branch,store"
+rare clock refresh,2,offset argument and direct timer call
+compiler branch trampoline,2,normal and failure branches around near escape
+additional loop-control branch,1,conditional exit plus explicit repeat versus bound branch
+shifted-index correction,1,additional add -1 at checked worker0x54
+budget error return,2,error value and jump to shared return

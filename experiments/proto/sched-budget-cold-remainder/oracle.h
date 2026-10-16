@@ -1,0 +1,6 @@
+// Test input/output constants, checked independently by the C++ controller.
+#define EXPECTED_0 1337ULL
+#define EXPECTED_1 3533053997891ULL
+#define EXPECTED_2 16839711349666578070ULL
+#define EXPECTED_8 15646888253700504616ULL
+#define EXPECTED_64 18014364729318130283ULL

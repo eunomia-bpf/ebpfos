@@ -1,0 +1,2 @@
+stage,failure,fix,execution
+shape verification,outlined helper loop metadata retained former debug subprogram,"strip helper debug descriptions, then describe actual status ABI and all scalar/output parameters",none; host verifyModule stopped

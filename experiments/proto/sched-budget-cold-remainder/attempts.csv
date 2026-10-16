@@ -1,0 +1,4 @@
+stage,failure,fix,execution
+shape verification,outlined helper loop metadata retained former debug subprogram,"strip helper debug descriptions, then describe actual status ABI and all scalar/output parameters",none; host verifyModule stopped
+sunk output-store candidate,worker debug description incorrectly marked external function local; sunk_64 refuses at1000001 instructions in caller context,preserve actual IR global/static linkage in BTF; check consumed linkage before load,no valid timing; failed KVM transport retained
+candidate diagnostic reader,sunk_64 excluded to examine other callers; sunk_0 function-count assertion exposes static specialization,"repair actual linkage and restore all original callers, rather than dropping the refusing case",no timed windows

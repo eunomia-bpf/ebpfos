@@ -1,0 +1,373 @@
+program,function,offset,bytes,instruction,origin,note
+proof_0,proof_0,0,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,9,0f1f00,nopl   (%rax),measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,12,55,push   %rbp,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,13,4889e5,"mov    %rsp,%rbp",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,16,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,20,53,push   %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,21,4155,push   %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,23,4156,push   %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,25,4157,push   %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,27,31ff,"xor    %edi,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,29,e892000000,call   0xb4,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,34,4889c3,"mov    %rax,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,37,4531ff,"xor    %r15d,%r15d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,40,41be00010000,"mov    $0x100,%r14d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,46,e849643ce1,call   0xffffffffe13c647c,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+proof_0,proof_0,51,4989c5,"mov    %rax,%r13",timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,54,31ff,"xor    %edi,%edi",timed argument setup,pass constant zero to worker; common to all forms
+proof_0,proof_0,56,e877000000,call   0xb4,timed direct worker call,one direct BPF E8 call per iteration; common to all forms
+proof_0,proof_0,61,4c01f8,"add    %r15,%rax",timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,64,4183c6ff,"add    $0xffffffff,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,68,4989c7,"mov    %rax,%r15",timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,71,4585f6,"test   %r14d,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,74,7402,je     0x4e,timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,76,ebe8,jmp    0x36,timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,78,4989c6,"mov    %rax,%r14",timed measurement loop,"checksum, count, branches and two per-window register saves"
+proof_0,proof_0,81,e826643ce1,call   0xffffffffe13c647c,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+proof_0,proof_0,86,4c29e8,"sub    %r13,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,89,bf00000080,"mov    $0x80000000,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,94,4839f8,"cmp    %rdi,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,97,7205,jb     0x68,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,99,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,104,4981fe00390500,"cmp    $0x53900,%r14",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,111,7405,je     0x76,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,113,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,118,4881fb39050000,"cmp    $0x539,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,125,7405,je     0x84,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,127,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,132,415f,pop    %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,134,415e,pop    %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,136,415d,pop    %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,138,5b,pop    %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,139,c9,leave,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,proof_0,140,c3,ret,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+proof_0,loop_before,0,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,9,0f1f00,nopl   (%rax),ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,12,55,push   %rbp,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,13,4889e5,"mov    %rsp,%rbp",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,16,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,20,b839050000,"mov    $0x539,%eax",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,25,85ff,"test   %edi,%edi",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,27,7426,je     0x43,source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,29,31f6,"xor    %esi,%esi",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,31,89ff,"mov    %edi,%edi",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,33,bab179379e,"mov    $0x9e3779b1,%edx",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,38,4889c1,"mov    %rax,%rcx",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,41,48c1e907,"shr    $0x7,%rcx",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,45,4831c1,"xor    %rax,%rcx",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,48,480fafca,"imul   %rdx,%rcx",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,52,4889f0,"mov    %rsi,%rax",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,55,4801c8,"add    %rcx,%rax",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,58,4883c601,"add    $0x1,%rsi",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,62,4839fe,"cmp    %rdi,%rsi",source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,65,72e3,jb     0x26,source register loop,"seed, input conversion, recurrence or source loop condition"
+proof_0,loop_before,67,c9,leave,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+proof_0,loop_before,68,c3,ret,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,checked_0,0,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,9,0f1f00,nopl   (%rax),measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,12,55,push   %rbp,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,13,4889e5,"mov    %rsp,%rbp",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,16,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,20,53,push   %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,21,4155,push   %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,23,4156,push   %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,25,4157,push   %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,27,31ff,"xor    %edi,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,29,e89e000000,call   0xc0,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,34,4889c3,"mov    %rax,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,37,4531ff,"xor    %r15d,%r15d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,40,41be00010000,"mov    $0x100,%r14d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,46,e865843ce1,call   0xffffffffe13c8498,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+checked_0,checked_0,51,4989c5,"mov    %rax,%r13",timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,54,31ff,"xor    %edi,%edi",timed argument setup,pass constant zero to worker; common to all forms
+checked_0,checked_0,56,e883000000,call   0xc0,timed direct worker call,one direct BPF E8 call per iteration; common to all forms
+checked_0,checked_0,61,4c01f8,"add    %r15,%rax",timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,64,4183c6ff,"add    $0xffffffff,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,68,4989c7,"mov    %rax,%r15",timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,71,4585f6,"test   %r14d,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,74,7402,je     0x4e,timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,76,ebe8,jmp    0x36,timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,78,4989c6,"mov    %rax,%r14",timed measurement loop,"checksum, count, branches and two per-window register saves"
+checked_0,checked_0,81,e842843ce1,call   0xffffffffe13c8498,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+checked_0,checked_0,86,4c29e8,"sub    %r13,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,89,bf00000080,"mov    $0x80000000,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,94,4839f8,"cmp    %rdi,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,97,7205,jb     0x68,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,99,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,104,4981fe00390500,"cmp    $0x53900,%r14",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,111,7405,je     0x76,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,113,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,118,4881fb39050000,"cmp    $0x539,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,125,7405,je     0x84,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,127,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,132,415f,pop    %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,134,415e,pop    %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,136,415d,pop    %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,138,5b,pop    %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,139,c9,leave,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,checked_0,140,c3,ret,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+checked_0,loop_checked,0,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,9,0f1f00,nopl   (%rax),ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,12,55,push   %rbp,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,13,4889e5,"mov    %rsp,%rbp",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,16,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,20,4881ec10000000,"sub    $0x10,%rsp",stock budget frame/setup,16-byte private frame; counter65535 and deferred timestamp0
+checked_0,loop_checked,27,48c745f0ffff0000,"movq   $0xffff,-0x10(%rbp)",stock budget frame/setup,16-byte private frame; counter65535 and deferred timestamp0
+checked_0,loop_checked,35,48c745f800000000,"movq   $0x0,-0x8(%rbp)",stock budget frame/setup,16-byte private frame; counter65535 and deferred timestamp0
+checked_0,loop_checked,43,b839050000,"mov    $0x539,%eax",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,48,85ff,"test   %edi,%edi",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,50,7455,je     0x89,source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,52,be01000000,"mov    $0x1,%esi",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,57,89ff,"mov    %edi,%edi",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,59,bab179379e,"mov    $0x9e3779b1,%edx",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,64,4889c1,"mov    %rax,%rcx",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,67,48c1e907,"shr    $0x7,%rcx",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,71,4831c1,"xor    %rax,%rcx",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,74,480fafca,"imul   %rdx,%rcx",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,78,4889f0,"mov    %rsi,%rax",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,81,4801c8,"add    %rcx,%rax",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,84,4883c0ff,"add    $0xffffffffffffffff,%rax",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,88,4839fe,"cmp    %rdi,%rsi",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,91,732c,jae    0x89,source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,93,4c8b55f0,"mov    -0x10(%rbp),%r10",stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,97,4d85d2,"test   %r10,%r10",stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,100,741b,je     0x81,stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,102,4983ea01,"sub    $0x1,%r10",stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,106,4d85d2,"test   %r10,%r10",stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,109,750c,jne    0x7b,stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,111,49c7c2f0ffffff,"mov    $0xfffffffffffffff0,%r10",stock budget rare clock refresh,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,118,e85d2120e1,call   0xffffffffe12021d8,stock budget rare clock refresh,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,123,4c8955f0,"mov    %r10,-0x10(%rbp)",stock budget back edge,rare call is not executed by normal inputs below65535 back edges
+checked_0,loop_checked,127,eb02,jmp    0x83,compiler budget branch trampoline,keeps MAY_GOTO near conditional target
+checked_0,loop_checked,129,eb08,jmp    0x8b,compiler budget branch trampoline,keeps MAY_GOTO near conditional target
+checked_0,loop_checked,131,4883c601,"add    $0x1,%rsi",source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,135,ebb7,jmp    0x40,source register loop,includes shifted induction value and extra add -1 at0x54
+checked_0,loop_checked,137,c9,leave,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,138,c3,ret,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+checked_0,loop_checked,139,48c7c092ffffff,"mov    $0xffffffffffffff92,%rax",budget error return,return full-width -ETIMEDOUT
+checked_0,loop_checked,146,ebf5,jmp    0x89,budget error return,return full-width -ETIMEDOUT
+cold_0,cold_0,0,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,9,0f1f00,nopl   (%rax),measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,12,55,push   %rbp,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,13,4889e5,"mov    %rsp,%rbp",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,16,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,20,53,push   %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,21,4155,push   %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,23,4156,push   %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,25,4157,push   %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,27,31ff,"xor    %edi,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,29,e8aa000000,call   0xcc,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,34,4889c3,"mov    %rax,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,37,4531ff,"xor    %r15d,%r15d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,40,41be00010000,"mov    $0x100,%r14d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,46,e821773ce1,call   0xffffffffe13c7754,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+cold_0,cold_0,51,4989c5,"mov    %rax,%r13",timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,54,31ff,"xor    %edi,%edi",timed argument setup,pass constant zero to worker; common to all forms
+cold_0,cold_0,56,e88f000000,call   0xcc,timed direct worker call,one direct BPF E8 call per iteration; common to all forms
+cold_0,cold_0,61,4c01f8,"add    %r15,%rax",timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,64,4183c6ff,"add    $0xffffffff,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,68,4989c7,"mov    %rax,%r15",timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,71,4585f6,"test   %r14d,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,74,7402,je     0x4e,timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,76,ebe8,jmp    0x36,timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,78,4989c6,"mov    %rax,%r14",timed measurement loop,"checksum, count, branches and two per-window register saves"
+cold_0,cold_0,81,e8fe763ce1,call   0xffffffffe13c7754,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+cold_0,cold_0,86,4c29e8,"sub    %r13,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,89,bf00000080,"mov    $0x80000000,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,94,4839f8,"cmp    %rdi,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,97,7205,jb     0x68,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,99,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,104,4981fe00390500,"cmp    $0x53900,%r14",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,111,7405,je     0x76,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,113,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,118,4881fb39050000,"cmp    $0x539,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,125,7405,je     0x84,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,127,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,132,415f,pop    %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,134,415e,pop    %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,136,415d,pop    %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,138,5b,pop    %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,139,c9,leave,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,cold_0,140,c3,ret,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+cold_0,loop_cold,0,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,9,0f1f00,nopl   (%rax),ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,12,55,push   %rbp,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,13,4889e5,"mov    %rsp,%rbp",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,16,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,20,4881ec08000000,"sub    $0x8,%rsp",outlined result frame,8-byte caller-private output cell; no input-state stores
+cold_0,loop_cold,27,b839050000,"mov    $0x539,%eax",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_cold,32,85ff,"test   %edi,%edi",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_cold,34,7438,je     0x5c,peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_cold,36,48b843b36d9a36030000,"movabs $0x3369a6db343,%rax",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_cold,46,83ff02,"cmp    $0x2,%edi",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_cold,49,7229,jb     0x5c,peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_cold,51,89fa,"mov    %edi,%edx",outlined call arguments,"index, current result, limit and output address; one direct call"
+cold_0,loop_cold,53,4889e9,"mov    %rbp,%rcx",outlined call arguments,"index, current result, limit and output address; one direct call"
+cold_0,loop_cold,56,4883c1f8,"add    $0xfffffffffffffff8,%rcx",outlined call arguments,"index, current result, limit and output address; one direct call"
+cold_0,loop_cold,60,bf01000000,"mov    $0x1,%edi",outlined call arguments,"index, current result, limit and output address; one direct call"
+cold_0,loop_cold,65,4889c6,"mov    %rax,%rsi",outlined call arguments,"index, current result, limit and output address; one direct call"
+cold_0,loop_cold,68,e847000000,call   0x90,outlined call arguments,"index, current result, limit and output address; one direct call"
+cold_0,loop_cold,73,85c0,"test   %eax,%eax",outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+cold_0,loop_cold,75,7502,jne    0x4f,outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+cold_0,loop_cold,77,eb09,jmp    0x58,outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+cold_0,loop_cold,79,48c7c092ffffff,"mov    $0xffffffffffffff92,%rax",outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+cold_0,loop_cold,86,c9,leave,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,87,c3,ret,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_cold,88,488b45f8,"mov    -0x8(%rbp),%rax",outlined result read,read initialized cell only on success
+cold_0,loop_cold,92,ebf8,jmp    0x56,peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+cold_0,loop_remainder,0,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,9,0f1f00,nopl   (%rax),ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,12,55,push   %rbp,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,13,4889e5,"mov    %rsp,%rbp",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,16,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,20,4881ec10000000,"sub    $0x10,%rsp",stock budget frame/setup,identical ordinary budget setup in remaining-loop helper
+cold_0,loop_remainder,27,48c745f0ffff0000,"movq   $0xffff,-0x10(%rbp)",stock budget frame/setup,identical ordinary budget setup in remaining-loop helper
+cold_0,loop_remainder,35,48c745f800000000,"movq   $0x0,-0x8(%rbp)",stock budget frame/setup,identical ordinary budget setup in remaining-loop helper
+cold_0,loop_remainder,43,41b8b179379e,"mov    $0x9e3779b1,%r8d",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,49,4889f0,"mov    %rsi,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,52,48c1e807,"shr    $0x7,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,56,4831f0,"xor    %rsi,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,59,490fafc0,"imul   %r8,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,63,4889fe,"mov    %rdi,%rsi",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,66,4801c6,"add    %rax,%rsi",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,69,48897100,"mov    %rsi,0x0(%rcx)",compiler output store,every remaining iteration
+cold_0,loop_remainder,73,4889f8,"mov    %rdi,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,76,4883c001,"add    $0x1,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,80,4839d0,"cmp    %rdx,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,83,732c,jae    0x81,remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,85,4c8b55f0,"mov    -0x10(%rbp),%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,89,4d85d2,"test   %r10,%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,92,741b,je     0x79,stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,94,4983ea01,"sub    $0x1,%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,98,4d85d2,"test   %r10,%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,101,750c,jne    0x73,stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,103,49c7c2f0ffffff,"mov    $0xfffffffffffffff0,%r10",stock budget rare clock refresh,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,110,e8851320e1,call   0xffffffffe12013f8,stock budget rare clock refresh,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,115,4c8955f0,"mov    %r10,-0x10(%rbp)",stock budget back edge,same counter and timeout as whole-loop checked form
+cold_0,loop_remainder,119,eb02,jmp    0x7b,compiler budget branch trampoline,unchanged timeout path
+cold_0,loop_remainder,121,eb0a,jmp    0x85,compiler budget branch trampoline,unchanged timeout path
+cold_0,loop_remainder,123,4883c701,"add    $0x1,%rdi",remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,127,ebb0,jmp    0x31,remaining source loop,same recurrence and induction; scalar inputs in registers
+cold_0,loop_remainder,129,31c0,"xor    %eax,%eax",outlined success status,return zero after initialized output
+cold_0,loop_remainder,131,c9,leave,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,132,c3,ret,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+cold_0,loop_remainder,133,b892ffffff,"mov    $0xffffff92,%eax",budget error return,separate32-bit status; output not observed on failure
+cold_0,loop_remainder,138,ebf7,jmp    0x83,budget error return,separate32-bit status; output not observed on failure
+sunk_0,sunk_0,0,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,9,0f1f00,nopl   (%rax),measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,12,55,push   %rbp,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,13,4889e5,"mov    %rsp,%rbp",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,16,f30f1efa,endbr64,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,20,53,push   %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,21,4155,push   %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,23,4156,push   %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,25,4157,push   %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,27,31ff,"xor    %edi,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,29,e892000000,call   0xb4,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,34,4889c3,"mov    %rax,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,37,4531ff,"xor    %r15d,%r15d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,40,41be00010000,"mov    $0x100,%r14d",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,46,e819593ce1,call   0xffffffffe13c594c,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+sunk_0,sunk_0,51,4989c5,"mov    %rax,%r13",timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,54,31ff,"xor    %edi,%edi",timed argument setup,pass constant zero to worker; common to all forms
+sunk_0,sunk_0,56,e877000000,call   0xb4,timed direct worker call,one direct BPF E8 call per iteration; common to all forms
+sunk_0,sunk_0,61,4c01f8,"add    %r15,%rax",timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,64,4183c6ff,"add    $0xffffffff,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,68,4989c7,"mov    %rax,%r15",timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,71,4585f6,"test   %r14d,%r14d",timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,74,7402,je     0x4e,timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,76,ebe8,jmp    0x36,timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,78,4989c6,"mov    %rax,%r14",timed measurement loop,"checksum, count, branches and two per-window register saves"
+sunk_0,sunk_0,81,e8f6583ce1,call   0xffffffffe13c594c,measurement clock boundary,"two native clock-helper calls per256-call window, outside worker"
+sunk_0,sunk_0,86,4c29e8,"sub    %r13,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,89,bf00000080,"mov    $0x80000000,%edi",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,94,4839f8,"cmp    %rdi,%rax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,97,7205,jb     0x68,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,99,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,104,4981fe00390500,"cmp    $0x53900,%r14",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,111,7405,je     0x76,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,113,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,118,4881fb39050000,"cmp    $0x539,%rbx",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,125,7405,je     0x84,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,127,b8ffffffff,"mov    $0xffffffff,%eax",measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,132,415f,pop    %r15,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,134,415e,pop    %r14,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,136,415d,pop    %r13,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,138,5b,pop    %rbx,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,139,c9,leave,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,sunk_0,140,c3,ret,measurement caller outside interval,"ordinary entry/return, saves, validation call or result check"
+sunk_0,loop_cold_sunk,0,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,9,0f1f00,nopl   (%rax),ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,12,55,push   %rbp,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,13,4889e5,"mov    %rsp,%rbp",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,16,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,20,4881ec08000000,"sub    $0x8,%rsp",outlined result frame,8-byte caller-private output cell; no input-state stores
+sunk_0,loop_cold_sunk,27,b839050000,"mov    $0x539,%eax",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_cold_sunk,32,85ff,"test   %edi,%edi",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_cold_sunk,34,7438,je     0x5c,peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_cold_sunk,36,48b843b36d9a36030000,"movabs $0x3369a6db343,%rax",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_cold_sunk,46,83ff02,"cmp    $0x2,%edi",peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_cold_sunk,49,7229,jb     0x5c,peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_cold_sunk,51,89fa,"mov    %edi,%edx",outlined call arguments,"index, current result, limit and output address; one direct call"
+sunk_0,loop_cold_sunk,53,4889e9,"mov    %rbp,%rcx",outlined call arguments,"index, current result, limit and output address; one direct call"
+sunk_0,loop_cold_sunk,56,4883c1f8,"add    $0xfffffffffffffff8,%rcx",outlined call arguments,"index, current result, limit and output address; one direct call"
+sunk_0,loop_cold_sunk,60,bf01000000,"mov    $0x1,%edi",outlined call arguments,"index, current result, limit and output address; one direct call"
+sunk_0,loop_cold_sunk,65,4889c6,"mov    %rax,%rsi",outlined call arguments,"index, current result, limit and output address; one direct call"
+sunk_0,loop_cold_sunk,68,e85b000000,call   0xa4,outlined call arguments,"index, current result, limit and output address; one direct call"
+sunk_0,loop_cold_sunk,73,85c0,"test   %eax,%eax",outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+sunk_0,loop_cold_sunk,75,7502,jne    0x4f,outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+sunk_0,loop_cold_sunk,77,eb09,jmp    0x58,outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+sunk_0,loop_cold_sunk,79,48c7c092ffffff,"mov    $0xffffffffffffff92,%rax",outlined status/error,test status before reading output; return -ETIMEDOUT on failure
+sunk_0,loop_cold_sunk,86,c9,leave,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,87,c3,ret,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_cold_sunk,88,488b45f8,"mov    -0x8(%rbp),%rax",outlined result read,read initialized cell only on success
+sunk_0,loop_cold_sunk,92,ebf8,jmp    0x56,peeled source/branch,zero- and one-iteration branches plus constant first recurrence
+sunk_0,loop_remainder_sunk,0,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,9,0f1f00,nopl   (%rax),ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,12,55,push   %rbp,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,13,4889e5,"mov    %rsp,%rbp",ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,16,f30f1efa,endbr64,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,20,4881ec10000000,"sub    $0x10,%rsp",stock budget frame/setup,identical ordinary budget setup in remaining-loop helper
+sunk_0,loop_remainder_sunk,27,48c745f0ffff0000,"movq   $0xffff,-0x10(%rbp)",stock budget frame/setup,identical ordinary budget setup in remaining-loop helper
+sunk_0,loop_remainder_sunk,35,48c745f800000000,"movq   $0x0,-0x8(%rbp)",stock budget frame/setup,identical ordinary budget setup in remaining-loop helper
+sunk_0,loop_remainder_sunk,43,41b8b179379e,"mov    $0x9e3779b1,%r8d",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,49,4889f0,"mov    %rsi,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,52,48c1e807,"shr    $0x7,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,56,4831f0,"xor    %rsi,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,59,490fafc0,"imul   %r8,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,63,4889fe,"mov    %rdi,%rsi",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,66,4801c6,"add    %rax,%rsi",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,69,4889f8,"mov    %rdi,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,72,4883c001,"add    $0x1,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,76,4839d0,"cmp    %rdx,%rax",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,79,732c,jae    0x7d,remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,81,4c8b55f0,"mov    -0x10(%rbp),%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,85,4d85d2,"test   %r10,%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,88,741b,je     0x75,stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,90,4983ea01,"sub    $0x1,%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,94,4d85d2,"test   %r10,%r10",stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,97,750c,jne    0x6f,stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,99,49c7c2f0ffffff,"mov    $0xfffffffffffffff0,%r10",stock budget rare clock refresh,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,106,e885f51fe1,call   0xffffffffe11ff5f4,stock budget rare clock refresh,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,111,4c8955f0,"mov    %r10,-0x10(%rbp)",stock budget back edge,same counter and timeout as whole-loop checked form
+sunk_0,loop_remainder_sunk,115,eb02,jmp    0x77,compiler budget branch trampoline,unchanged timeout path
+sunk_0,loop_remainder_sunk,117,eb0e,jmp    0x85,compiler budget branch trampoline,unchanged timeout path
+sunk_0,loop_remainder_sunk,119,4883c701,"add    $0x1,%rdi",remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,123,ebb4,jmp    0x31,remaining source loop,same recurrence and induction; scalar inputs in registers
+sunk_0,loop_remainder_sunk,125,48897100,"mov    %rsi,0x0(%rcx)",compiler output store,once on success
+sunk_0,loop_remainder_sunk,129,31c0,"xor    %eax,%eax",outlined success status,return zero after initialized output
+sunk_0,loop_remainder_sunk,131,c9,leave,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,132,c3,ret,ordinary JIT entry/return,"IBT, patchable entry and frame; also present in unchecked worker"
+sunk_0,loop_remainder_sunk,133,b892ffffff,"mov    $0xffffff92,%eax",budget error return,separate32-bit status; output not observed on failure
+sunk_0,loop_remainder_sunk,138,ebf7,jmp    0x83,budget error return,separate32-bit status; output not observed on failure
