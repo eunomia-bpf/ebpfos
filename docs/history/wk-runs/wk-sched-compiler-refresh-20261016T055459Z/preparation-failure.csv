@@ -1,0 +1,9 @@
+metric,value
+selected_originals,827
+selected_compile_attempts,0
+KVM_calls,0
+native_preparation_rc,0
+assembly_rc,0
+binding_rc,-6
+binding_symbol,SEQ_printf
+binding_reason,source ABI differs from matching-image FUNC_PROTO
