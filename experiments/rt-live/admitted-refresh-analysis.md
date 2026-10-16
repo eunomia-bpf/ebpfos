@@ -149,3 +149,11 @@ retaining the actual load result and diagnostic. The failed script/error are
 preserved; no input or guest rerun changed. [Diagnostic](admitted-refresh-data/diagnostics.csv).
 Finished scratch retires only after this analysis/extracts are pushed; all
 canonical triples, actual image, reusable runtime and complete evidence remain.
+
+After feature `3d8c71a54` and its analysis/extracts were pushed, removed the
+finished admitted-refresh scratch:2,108 files/477,381,552
+logical bytes. The complete per-file inventory preceded deletion and both input
+archives passed full readback. All282 canonical triples, shared actual image,
+reusable controller/manager,17 source units/preparation graphs, three KVM
+outputs,64 refusal logs and machine-code readback remain. Two RT build roots
+remain. [Retirement](admitted-refresh-data/retirement.csv).
