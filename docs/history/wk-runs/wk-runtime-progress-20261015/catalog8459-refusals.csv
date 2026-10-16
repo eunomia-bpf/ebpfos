@@ -1,0 +1,21 @@
+arm,function,copy,root_own_admitted,actual_last_validated,load_instruction,failed_call,normalized_cause,owner,actual_L1_cold_requests,new_links
+compiled,sched_set_fifo,first,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_set_fifo,second,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_set_fifo_low,first,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_set_fifo_low,second,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_set_fifo_secondary,first,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_set_fifo_secondary,second,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_setscheduler,first,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_setscheduler,second,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_setscheduler_nocheck,first,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+compiled,sched_setscheduler_nocheck,second,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_set_fifo,first,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_set_fifo,second,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_set_fifo_low,first,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_set_fifo_low,second,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_set_fifo_secondary,first,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_set_fifo_secondary,second,True,_sched_setscheduler,121,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_setscheduler,first,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_setscheduler,second,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_setscheduler_nocheck,first,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0
+failure,sched_setscheduler_nocheck,second,True,_sched_setscheduler,127,check_same_owner,fixed memory cannot erase typed write authority,U / V,0,0

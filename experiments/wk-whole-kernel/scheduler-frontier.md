@@ -20,6 +20,8 @@ P's generic pointee transport now advances4/11 logic bodies in the80-member clas
 
 SCH's corrected-storage37-caller run joins3 recovered real providers:28 actual missing-dependency open stops(22 sched_balance_rq,SCH/U),8 named-root rejects,1 unchecked entry refusal;0 admissions/links. These37 exclude the newly reclassified38th dependency name. [Complete actual next-stop rank](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/callee-closure-readback.md).
 
+RT now retains the same281/237 names on coherent8459 image1f87687bce82. All10 former rc−6 runtime boundary cases advance:5 root-admitted graphs stop at callee typed-write authority(U/V),4 logical provider ABI(SCH/U),1 result ABI(P/V);0 new links. The runtime obligation rows are refreshed,WK own verdicts preserved. Typed-write21→26,provider ABI1→5,native-entry ABI11→12;old boundary10→0. Current-image hits and per-call prices are unmeasured;older EV281 observations remain separate. [Raw twenty-copy readback/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/catalog8459-readback.md).
+
 Assignments identify the first generic rule to work on,not predicted admission gains. After each rule publish **linked in place before→after**,named admissions and real closure delta;split logic from tracing wrappers. RT offers every newly eligible function at its next switch point. Do not wait for module-wide admission. A compiler-only advance or a successful helper-body compile receives0 link credit.
 
 Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potential source closures among the572(overlap);actual current preparation stops name __schedule30/set_rq_offline9. [Callee ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/internal-blocking-callees.csv),[direct preparation failures](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/call-binding-blockers.csv). These are not execution frequency or promised gains. SC's storage fix recovers the same3 host compilations,0 original admissions measured. Its8459-interface image has now passed WK4CPU/4GiB registration/guard readback and is active in scheduler221501 and queued after BusyBox205113. Current linked-in-place remains237;post-image admission/link delta is pending. [Verified queue](../../docs/history/wk-runs/wk-final-storage-catalog-20261016T213741Z/handoff.md). SCH's latest27 source-boundary advances/10 more providers lead to11 runtime offers,all refused:U/V10 stops,P/SC missing sugov_work BTF1. [Every actual next stop](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md). SCH's next7 C-import emissions yield5 admitted roots blocked in a real callee(U/V),1 root pointer-store reject(U/P),1 unchecked entry-context refusal(RT/P);0 new links. [Actual subprogram attribution](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/c-input-readback.md).
@@ -32,16 +34,15 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 66 | 4/62/0 | P / V |
 | link: native entry argument contract | 42 | 0/0/42 | P / SC / RT; U / V |
 | dependency not compiled | 38 | 0/38/0 | P / U / V / SC |
+| btf_prototype: arg## fixed memory cannot erase typed write authority | 26 | 11/10/5 | U / V |
 | ownership: # must be referenced or trusted | 26 | 25/0/1 | U / V |
-| btf_prototype: arg## fixed memory cannot erase typed write authority | 21 | 11/10/0 | U / V |
 | other: pointer store: destination is not writable | 21 | 21/0/0 | U / V |
 | pointer_provenance: # invalid mem access 'scalar' | 20 | 20/0/0 | U / V |
 | link: no native entry trace site | 18 | 0/0/18 | RT; SCH / RT |
 | memory_write_authority: write into map forbidden, value_size=# off=# size=# | 16 | 16/0/0 | U / V |
 | memory_bounds: access beyond BTF type bounds | 13 | 12/0/1 | U / V |
 | other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_ | 13 | 13/0/0 | U / V |
-| link: native entry ABI selection refused | 11 | 0/0/11 | SCH / RT / P |
-| link: native boundary refused (diagnostic rc -6) | 10 | 0/0/10 | P / V |
+| link: native entry ABI selection refused | 12 | 0/0/12 | P / V; SCH / RT / P |
 | link: outside live core text | 10 | 0/0/10 | RT |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 9 | 7/0/2 | U / V |
 | global_linkage: callback function not static | 9 | 9/0/0 | U / V |
@@ -52,6 +53,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | link: dependency not compiled in runtime offer | 6 | 0/0/6 | SCH / RT |
 | other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #) | 6 | 6/0/0 | U / V |
 | return_abi: At subprogram exit the register # is not a scalar value (ptr_) | 6 | 6/0/0 | P / V |
+| link: compiled call source ABI mismatch | 5 | 0/0/5 | SCH / P / V; SCH / U |
 | other: # is ptr_sched_dl_entity invalid negative access: off=-# | 5 | 5/0/0 | U / V |
 | other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_ | 5 | 4/0/1 | U / V |
 | memory_alignment: misaligned access off (#; #)+# size # | 4 | 4/0/0 | U / V |
@@ -79,7 +81,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block545 potenti
 | other: pointer store: immediate is not a nullable null pointer | 2 | 2/0/0 | U / V |
 | other: pointer store: stored value is untrusted or expired | 2 | 2/0/0 | U / V |
 | btf_metadata: pointer store: incompatible BTF pointee | 1 | 1/0/0 | U / V |
-| link: compiled call source ABI mismatch | 1 | 0/0/1 | SCH / P / V |
 | link: emit refused (rc 1; retained detail unavailable) | 1 | 0/0/1 | WK / RT |
 | link: image binding refused (diagnostic rc 7) | 1 | 0/0/1 | P / SC / RT |
 | memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size # | 1 | 1/0/0 | U / V |

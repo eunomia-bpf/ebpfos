@@ -1,0 +1,11 @@
+function,old_class,current_stage,emitted,linked,reason,validation_scope,executing_subprogram,instruction,called_subprogram,processed,owner
+cpu_util_cfs,native boundary refused rc -6,provider source ABI,False,False,incompatible logical source prototype: cpu_util physical=1 discarded=0 registers=1 complete=1 source=0,,,,,,SCH/U
+cpu_util_cfs_boost,native boundary refused rc -6,provider source ABI,False,False,incompatible logical source prototype: cpu_util physical=1 discarded=0 registers=1 complete=1 source=0,,,,,,SCH/U
+fair_server_pick_task,native boundary refused rc -6,native-entry ABI,False,False,native-entry: emitted_native_contract_result,,,,,,P/V
+sched_cpu_util,native boundary refused rc -6,provider source ABI,False,False,incompatible logical source prototype: cpu_util physical=1 discarded=0 registers=1 complete=1 source=0,,,,,,SCH/U
+sched_set_fifo,native boundary refused rc -6,whole-object verification,True,False,arg#0 fixed memory cannot erase typed write authority,_sched_setscheduler() func#2...,__sched_setscheduler,121,check_same_owner,147,U/V
+sched_set_fifo_low,native boundary refused rc -6,whole-object verification,True,False,arg#0 fixed memory cannot erase typed write authority,_sched_setscheduler() func#2...,__sched_setscheduler,121,check_same_owner,147,U/V
+sched_set_fifo_secondary,native boundary refused rc -6,whole-object verification,True,False,arg#0 fixed memory cannot erase typed write authority,_sched_setscheduler() func#2...,__sched_setscheduler,121,check_same_owner,147,U/V
+sched_setscheduler,native boundary refused rc -6,whole-object verification,True,False,arg#0 fixed memory cannot erase typed write authority,_sched_setscheduler() func#2...,__sched_setscheduler,127,check_same_owner,151,U/V
+sched_setscheduler_nocheck,native boundary refused rc -6,whole-object verification,True,False,arg#0 fixed memory cannot erase typed write authority,_sched_setscheduler() func#2...,__sched_setscheduler,127,check_same_owner,151,U/V
+sugov_get_util,native boundary refused rc -6,provider source ABI,False,False,incompatible logical source prototype: cpu_util physical=1 discarded=0 registers=1 complete=1 source=0,,,,,,SCH/U

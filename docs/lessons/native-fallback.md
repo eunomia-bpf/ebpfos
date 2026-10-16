@@ -110,3 +110,6 @@ and recording both actual hashes changes neither files nor guest evidence.
 
 
 The [37-caller corrected-storage readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/callee-closure-readback.md) repeats the full-catalog trap:an initial llc0 replaced __schedule/set_rq_online/set_rq_offline bodies with native declarations. Corrected cut and actual definitions recover3 real unverified providers,not3 admissions. Actual37 attempts then give28 missing-real-dependency libbpf stops,8 named-root rejects,1 unchecked entry failure;0 new links. The22 observed sched_balance_rq first stops and545 overlapping source closures measure different scopes.
+
+
+The [coherent8459 runtime readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/catalog8459-readback.md) retains the same281 names on new boot image1f87687bce82/ELF5ed9d92306ca. Its2810 entry-byte receipts prove selected targets,not the older EV28192 hit observations or two prices;current hit/cost cells stay unmeasured. Five simple FIFO/setter roots admit,but their real _sched_setscheduler caller cannot erase typed task_struct write authority at independently linked check_same_owner. A linked callee and equal2368-byte size do not close its caller contract;20 load refusals issue0 cold requests and add0 links.
