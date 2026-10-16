@@ -17,3 +17,5 @@ Compressed raw `results/p-native-strings-20261016/` retains exact sources,comman
 The superseded7165-ID P build was retired after its evidence was pushed:240,791,552 allocated bytes,0 open readers/0 incoming symlinks. Keep register-direct and string-contracts build roots. [Prior receipt](build-retirement.csv).
 
 After the analysis/CSVs were pushed in77a337c9f,the verified compressed archive retained the owned scratch inputs. Retired 1732325376 allocated bytes from temporary scratch and three superseded diagnostic images;0 open readers/0 incoming build symlinks. Keep both current build roots and the matching image-sc handoff. Compressed execution evidence remains retained. [Final receipt](final-retirement.csv).
+
+The cleanup inventory initially hashed its still-open publication log before output (0 bytes);the corrected inventory names the closed compressed log. This changes no execution result or retirement count.

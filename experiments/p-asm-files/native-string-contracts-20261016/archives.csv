@@ -145,7 +145,7 @@ results/p-native-strings-20261016/family/execution.rc.gz,22,22a45e8f9f1698af34fa
 results/p-native-strings-20261016/family/kernel.log.gz,5566,62265baa379ee88ce8c04007b8677a668bbd90e5b543ce4f2c268a06b440a1be
 results/p-native-strings-20261016/family/version.gz,98,2b4f793d6f128ad9ff4eb78b9a416baffb006f53e5fb8c796f0bcb83d4ff0b1c
 results/p-native-strings-20261016/final-archive-readback.json.gz,886,deceb0be30793ae793d69d93fa11c9f6dbb93a249f6c5ffe7490096f795d9016
-results/p-native-strings-20261016/final-cleanup-publication.log,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+results/p-native-strings-20261016/final-cleanup-publication.log.gz,245,e8edd356993d41dfced56043883961eae2897aa433f519f930cdbf0e0ebd60e8
 results/p-native-strings-20261016/final-diagnostics.tar.gz,488624914,833a0533cce76e93a741e9e98728f95a3624552789f6a5d5e72b1d401990afb1
 results/p-native-strings-20261016/final-family.command.json.gz,381,8cffc162106f11521266222dbd088354aba335e8aea21ee08bed235b675e67f1
 results/p-native-strings-20261016/final-family.guest.json.gz,124,59eb9666b1256f2bd01e530d4de204ddfb120e14a0e2387c2231ce14bdb72779
