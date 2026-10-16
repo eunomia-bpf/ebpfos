@@ -1,3 +1,5 @@
+Current retained switch: **276 linked/234 scheduler/69 BusyBox/5 VFS**;2 logic arrivals since274,0 wrappers/0 losses. Current276 hits/costs unmeasured; EV272 remains88 observed/58 scheduler/56 BusyBox/4 VFS. [Current RT276 consistency](rt276-readback.md), [EV full-workload replay](ev13-readback.md). Earlier records retain their cohorts below.
+
 Current retained switch: **274 linked/232 scheduler/69 BusyBox/5 VFS**;one new logic affinity root,0 wrappers. Current hits/costs unmeasured; EV272 remains88 observed/58 scheduler/56 BusyBox/4 VFS. [Current RT274 consistency](rt274-readback.md), [EV raw replay/cost context](ev13-readback.md). Earlier records retain their cohorts below.
 
 Current retained switch: **273 linked/231 scheduler/69 BusyBox/5 VFS**; sole new logic initializer,0 wrappers. Latest independent EV272 readback: **88 observed/58 scheduler/56 BusyBox/4 VFS**, all18 tables reproduce. Current273 hits/costs unmeasured. [RT273 consistency](rt273-readback.md), [EV272 raw replay/cost scopes](ev13-readback.md). Earlier records retain their cohorts below.
