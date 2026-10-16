@@ -1,0 +1,241 @@
+variant,arm,offset,encoding,instruction
+landed,before,0,f3 0f 1e fa,endbr64
+landed,before,4,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+landed,before,9,0f 1f 00,nopl   (%rax)
+landed,before,12,55,push   %rbp
+landed,before,13,48 89 e5,"mov    %rsp,%rbp"
+landed,before,16,f3 0f 1e fa,endbr64
+landed,before,20,53,push   %rbx
+landed,before,21,41 55,push   %r13
+landed,before,23,41 56,push   %r14
+landed,before,25,41 57,push   %r15
+landed,before,27,4c 8b 6f 08,"mov    0x8(%rdi),%r13"
+landed,before,31,48 8b 5f 00,"mov    0x0(%rdi),%rbx"
+landed,before,35,48 89 df,"mov    %rbx,%rdi"
+landed,before,38,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,43,49 bf 00 60 08 00 00 c9 ff ff,"movabs $0xffffc90000086000,%r15"
+landed,before,53,49 89 47 00,"mov    %rax,0x0(%r15)"
+landed,before,57,49 89 5f 08,"mov    %rbx,0x8(%r15)"
+landed,before,61,4d 89 ee,"mov    %r13,%r14"
+landed,before,64,49 31 de,"xor    %rbx,%r14"
+landed,before,67,4c 89 f7,"mov    %r14,%rdi"
+landed,before,70,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,75,49 89 47 10,"mov    %rax,0x10(%r15)"
+landed,before,79,4d 89 77 18,"mov    %r14,0x18(%r15)"
+landed,before,83,4c 89 ef,"mov    %r13,%rdi"
+landed,before,86,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,91,49 89 47 20,"mov    %rax,0x20(%r15)"
+landed,before,95,4d 89 6f 28,"mov    %r13,0x28(%r15)"
+landed,before,99,48 89 df,"mov    %rbx,%rdi"
+landed,before,102,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,107,49 89 47 30,"mov    %rax,0x30(%r15)"
+landed,before,111,49 8b 7f 30,"mov    0x30(%r15),%rdi"
+landed,before,115,48 01 df,"add    %rbx,%rdi"
+landed,before,118,49 89 7f 38,"mov    %rdi,0x38(%r15)"
+landed,before,122,49 89 de,"mov    %rbx,%r14"
+landed,before,125,49 81 e6 ff 00 00 00,"and    $0xff,%r14"
+landed,before,132,4c 89 f7,"mov    %r14,%rdi"
+landed,before,135,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,140,49 89 47 40,"mov    %rax,0x40(%r15)"
+landed,before,144,4d 89 77 48,"mov    %r14,0x48(%r15)"
+landed,before,148,49 89 de,"mov    %rbx,%r14"
+landed,before,151,49 83 ce 01,"or     $0x1,%r14"
+landed,before,155,4c 89 f7,"mov    %r14,%rdi"
+landed,before,158,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,163,49 89 47 50,"mov    %rax,0x50(%r15)"
+landed,before,167,4d 89 77 58,"mov    %r14,0x58(%r15)"
+landed,before,171,49 83 f5 ff,"xor    $0xffffffffffffffff,%r13"
+landed,before,175,49 89 de,"mov    %rbx,%r14"
+landed,before,178,4d 21 ee,"and    %r13,%r14"
+landed,before,181,4c 89 f7,"mov    %r14,%rdi"
+landed,before,184,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,189,49 89 47 60,"mov    %rax,0x60(%r15)"
+landed,before,193,4d 89 77 68,"mov    %r14,0x68(%r15)"
+landed,before,197,48 83 f3 ff,"xor    $0xffffffffffffffff,%rbx"
+landed,before,201,48 89 df,"mov    %rbx,%rdi"
+landed,before,204,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,before,209,49 89 47 70,"mov    %rax,0x70(%r15)"
+landed,before,213,49 89 5f 78,"mov    %rbx,0x78(%r15)"
+landed,before,217,31 c0,"xor    %eax,%eax"
+landed,before,219,41 5f,pop    %r15
+landed,before,221,41 5e,pop    %r14
+landed,before,223,41 5d,pop    %r13
+landed,before,225,5b,pop    %rbx
+landed,before,226,c9,leave
+landed,before,227,c3,ret
+landed,after,0,f3 0f 1e fa,endbr64
+landed,after,4,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+landed,after,9,0f 1f 00,nopl   (%rax)
+landed,after,12,55,push   %rbp
+landed,after,13,48 89 e5,"mov    %rsp,%rbp"
+landed,after,16,f3 0f 1e fa,endbr64
+landed,after,20,53,push   %rbx
+landed,after,21,41 55,push   %r13
+landed,after,23,41 56,push   %r14
+landed,after,25,4c 8b 6f 08,"mov    0x8(%rdi),%r13"
+landed,after,29,48 8b 5f 00,"mov    0x0(%rdi),%rbx"
+landed,after,33,48 89 df,"mov    %rbx,%rdi"
+landed,after,36,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,41,49 be 00 60 0c 00 00 c9 ff ff,"movabs $0xffffc900000c6000,%r14"
+landed,after,51,49 89 46 00,"mov    %rax,0x0(%r14)"
+landed,after,55,49 89 5e 08,"mov    %rbx,0x8(%r14)"
+landed,after,59,4c 89 ef,"mov    %r13,%rdi"
+landed,after,62,48 31 df,"xor    %rbx,%rdi"
+landed,after,65,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,70,49 89 46 10,"mov    %rax,0x10(%r14)"
+landed,after,74,49 89 7e 18,"mov    %rdi,0x18(%r14)"
+landed,after,78,4c 89 ef,"mov    %r13,%rdi"
+landed,after,81,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,86,49 89 46 20,"mov    %rax,0x20(%r14)"
+landed,after,90,4d 89 6e 28,"mov    %r13,0x28(%r14)"
+landed,after,94,48 89 df,"mov    %rbx,%rdi"
+landed,after,97,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,102,49 89 46 30,"mov    %rax,0x30(%r14)"
+landed,after,106,49 8b 7e 30,"mov    0x30(%r14),%rdi"
+landed,after,110,48 01 df,"add    %rbx,%rdi"
+landed,after,113,49 89 7e 38,"mov    %rdi,0x38(%r14)"
+landed,after,117,48 89 df,"mov    %rbx,%rdi"
+landed,after,120,48 81 e7 ff 00 00 00,"and    $0xff,%rdi"
+landed,after,127,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,132,49 89 46 40,"mov    %rax,0x40(%r14)"
+landed,after,136,49 89 7e 48,"mov    %rdi,0x48(%r14)"
+landed,after,140,48 89 df,"mov    %rbx,%rdi"
+landed,after,143,48 83 cf 01,"or     $0x1,%rdi"
+landed,after,147,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,152,49 89 46 50,"mov    %rax,0x50(%r14)"
+landed,after,156,49 89 7e 58,"mov    %rdi,0x58(%r14)"
+landed,after,160,49 83 f5 ff,"xor    $0xffffffffffffffff,%r13"
+landed,after,164,48 89 df,"mov    %rbx,%rdi"
+landed,after,167,4c 21 ef,"and    %r13,%rdi"
+landed,after,170,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,175,49 89 46 60,"mov    %rax,0x60(%r14)"
+landed,after,179,49 89 7e 68,"mov    %rdi,0x68(%r14)"
+landed,after,183,48 83 f3 ff,"xor    $0xffffffffffffffff,%rbx"
+landed,after,187,48 89 df,"mov    %rbx,%rdi"
+landed,after,190,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+landed,after,195,49 89 46 70,"mov    %rax,0x70(%r14)"
+landed,after,199,49 89 5e 78,"mov    %rbx,0x78(%r14)"
+landed,after,203,31 c0,"xor    %eax,%eax"
+landed,after,205,41 5e,pop    %r14
+landed,after,207,41 5d,pop    %r13
+landed,after,209,5b,pop    %rbx
+landed,after,210,c9,leave
+landed,after,211,c3,ret
+scratch-candidate,before,0,f3 0f 1e fa,endbr64
+scratch-candidate,before,4,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+scratch-candidate,before,9,0f 1f 00,nopl   (%rax)
+scratch-candidate,before,12,55,push   %rbp
+scratch-candidate,before,13,48 89 e5,"mov    %rsp,%rbp"
+scratch-candidate,before,16,f3 0f 1e fa,endbr64
+scratch-candidate,before,20,53,push   %rbx
+scratch-candidate,before,21,41 55,push   %r13
+scratch-candidate,before,23,41 56,push   %r14
+scratch-candidate,before,25,41 57,push   %r15
+scratch-candidate,before,27,4c 8b 6f 08,"mov    0x8(%rdi),%r13"
+scratch-candidate,before,31,48 8b 5f 00,"mov    0x0(%rdi),%rbx"
+scratch-candidate,before,35,48 89 df,"mov    %rbx,%rdi"
+scratch-candidate,before,38,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,43,49 bf 00 e0 08 00 00 c9 ff ff,"movabs $0xffffc9000008e000,%r15"
+scratch-candidate,before,53,49 89 47 00,"mov    %rax,0x0(%r15)"
+scratch-candidate,before,57,49 89 5f 08,"mov    %rbx,0x8(%r15)"
+scratch-candidate,before,61,4d 89 ee,"mov    %r13,%r14"
+scratch-candidate,before,64,49 31 de,"xor    %rbx,%r14"
+scratch-candidate,before,67,4c 89 f7,"mov    %r14,%rdi"
+scratch-candidate,before,70,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,75,49 89 47 10,"mov    %rax,0x10(%r15)"
+scratch-candidate,before,79,4d 89 77 18,"mov    %r14,0x18(%r15)"
+scratch-candidate,before,83,4c 89 ef,"mov    %r13,%rdi"
+scratch-candidate,before,86,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,91,49 89 47 20,"mov    %rax,0x20(%r15)"
+scratch-candidate,before,95,4d 89 6f 28,"mov    %r13,0x28(%r15)"
+scratch-candidate,before,99,48 89 df,"mov    %rbx,%rdi"
+scratch-candidate,before,102,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,107,49 89 47 30,"mov    %rax,0x30(%r15)"
+scratch-candidate,before,111,49 8b 7f 30,"mov    0x30(%r15),%rdi"
+scratch-candidate,before,115,48 01 df,"add    %rbx,%rdi"
+scratch-candidate,before,118,49 89 7f 38,"mov    %rdi,0x38(%r15)"
+scratch-candidate,before,122,49 89 de,"mov    %rbx,%r14"
+scratch-candidate,before,125,49 81 e6 ff 00 00 00,"and    $0xff,%r14"
+scratch-candidate,before,132,4c 89 f7,"mov    %r14,%rdi"
+scratch-candidate,before,135,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,140,49 89 47 40,"mov    %rax,0x40(%r15)"
+scratch-candidate,before,144,4d 89 77 48,"mov    %r14,0x48(%r15)"
+scratch-candidate,before,148,49 89 de,"mov    %rbx,%r14"
+scratch-candidate,before,151,49 83 ce 01,"or     $0x1,%r14"
+scratch-candidate,before,155,4c 89 f7,"mov    %r14,%rdi"
+scratch-candidate,before,158,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,163,49 89 47 50,"mov    %rax,0x50(%r15)"
+scratch-candidate,before,167,4d 89 77 58,"mov    %r14,0x58(%r15)"
+scratch-candidate,before,171,49 83 f5 ff,"xor    $0xffffffffffffffff,%r13"
+scratch-candidate,before,175,49 89 de,"mov    %rbx,%r14"
+scratch-candidate,before,178,4d 21 ee,"and    %r13,%r14"
+scratch-candidate,before,181,4c 89 f7,"mov    %r14,%rdi"
+scratch-candidate,before,184,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,189,49 89 47 60,"mov    %rax,0x60(%r15)"
+scratch-candidate,before,193,4d 89 77 68,"mov    %r14,0x68(%r15)"
+scratch-candidate,before,197,48 83 f3 ff,"xor    $0xffffffffffffffff,%rbx"
+scratch-candidate,before,201,48 89 df,"mov    %rbx,%rdi"
+scratch-candidate,before,204,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,before,209,49 89 47 70,"mov    %rax,0x70(%r15)"
+scratch-candidate,before,213,49 89 5f 78,"mov    %rbx,0x78(%r15)"
+scratch-candidate,before,217,31 c0,"xor    %eax,%eax"
+scratch-candidate,before,219,41 5f,pop    %r15
+scratch-candidate,before,221,41 5e,pop    %r14
+scratch-candidate,before,223,41 5d,pop    %r13
+scratch-candidate,before,225,5b,pop    %rbx
+scratch-candidate,before,226,c9,leave
+scratch-candidate,before,227,c3,ret
+scratch-candidate,after,0,f3 0f 1e fa,endbr64
+scratch-candidate,after,4,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+scratch-candidate,after,9,0f 1f 00,nopl   (%rax)
+scratch-candidate,after,12,55,push   %rbp
+scratch-candidate,after,13,48 89 e5,"mov    %rsp,%rbp"
+scratch-candidate,after,16,f3 0f 1e fa,endbr64
+scratch-candidate,after,20,53,push   %rbx
+scratch-candidate,after,21,4c 8b 47 08,"mov    0x8(%rdi),%r8"
+scratch-candidate,after,25,48 8b 4f 00,"mov    0x0(%rdi),%rcx"
+scratch-candidate,after,29,48 89 cf,"mov    %rcx,%rdi"
+scratch-candidate,after,32,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,37,48 bb 00 e0 09 00 00 c9 ff ff,"movabs $0xffffc9000009e000,%rbx"
+scratch-candidate,after,47,48 89 43 00,"mov    %rax,0x0(%rbx)"
+scratch-candidate,after,51,48 89 4b 08,"mov    %rcx,0x8(%rbx)"
+scratch-candidate,after,55,4c 89 c7,"mov    %r8,%rdi"
+scratch-candidate,after,58,48 31 cf,"xor    %rcx,%rdi"
+scratch-candidate,after,61,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,66,48 89 43 10,"mov    %rax,0x10(%rbx)"
+scratch-candidate,after,70,48 89 7b 18,"mov    %rdi,0x18(%rbx)"
+scratch-candidate,after,74,4c 89 c7,"mov    %r8,%rdi"
+scratch-candidate,after,77,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,82,48 89 43 20,"mov    %rax,0x20(%rbx)"
+scratch-candidate,after,86,4c 89 43 28,"mov    %r8,0x28(%rbx)"
+scratch-candidate,after,90,48 89 cf,"mov    %rcx,%rdi"
+scratch-candidate,after,93,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,98,48 89 43 30,"mov    %rax,0x30(%rbx)"
+scratch-candidate,after,102,48 8b 7b 30,"mov    0x30(%rbx),%rdi"
+scratch-candidate,after,106,48 01 cf,"add    %rcx,%rdi"
+scratch-candidate,after,109,48 89 7b 38,"mov    %rdi,0x38(%rbx)"
+scratch-candidate,after,113,48 89 cf,"mov    %rcx,%rdi"
+scratch-candidate,after,116,48 81 e7 ff 00 00 00,"and    $0xff,%rdi"
+scratch-candidate,after,123,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,128,48 89 43 40,"mov    %rax,0x40(%rbx)"
+scratch-candidate,after,132,48 89 7b 48,"mov    %rdi,0x48(%rbx)"
+scratch-candidate,after,136,48 89 cf,"mov    %rcx,%rdi"
+scratch-candidate,after,139,48 83 cf 01,"or     $0x1,%rdi"
+scratch-candidate,after,143,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,148,48 89 43 50,"mov    %rax,0x50(%rbx)"
+scratch-candidate,after,152,48 89 7b 58,"mov    %rdi,0x58(%rbx)"
+scratch-candidate,after,156,49 83 f0 ff,"xor    $0xffffffffffffffff,%r8"
+scratch-candidate,after,160,48 89 cf,"mov    %rcx,%rdi"
+scratch-candidate,after,163,4c 21 c7,"and    %r8,%rdi"
+scratch-candidate,after,166,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,171,48 89 43 60,"mov    %rax,0x60(%rbx)"
+scratch-candidate,after,175,48 89 7b 68,"mov    %rdi,0x68(%rbx)"
+scratch-candidate,after,179,48 83 f1 ff,"xor    $0xffffffffffffffff,%rcx"
+scratch-candidate,after,183,48 89 cf,"mov    %rcx,%rdi"
+scratch-candidate,after,186,f3 48 0f bc c7,"tzcnt  %rdi,%rax"
+scratch-candidate,after,191,48 89 43 70,"mov    %rax,0x70(%rbx)"
+scratch-candidate,after,195,48 89 4b 78,"mov    %rcx,0x78(%rbx)"
+scratch-candidate,after,199,31 c0,"xor    %eax,%eax"
+scratch-candidate,after,201,5b,pop    %rbx
+scratch-candidate,after,202,c9,leave
+scratch-candidate,after,203,c3,ret

@@ -1,0 +1,7 @@
+check,cases,result,scope
+R1 KVM/native full results,32780,"pass, zero differences",family execution
+R4/R5 candidate KVM/native full results,32780,"pass, candidate withdrawn for code growth",family execution
+TZCNT binding/width/constants/missing descriptor,12,pass,host
+unbound cttz/ctlz explicit/late lowering values,279152,pass,host
+unchanged bit write/register contracts,984,pass,host
+R1 scoped scheduler codegen pairs,50,"1 smaller, 49 same size, 0 larger","host, not admission"

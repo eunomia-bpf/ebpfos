@@ -1,0 +1,5 @@
+role,path,sha256
+before pass,/tmp/p-tzcnt-input-20261016/before.so,803c330321a561f45bfeae4a8d7bd1bd34a15470eda4100623a8095d8b4058ae
+landed pass,/tmp/p-tzcnt-input-20261016/r1-only.so,6deb4921e00f1acd28cbf9371fccfdff89df09b325401b415f86e1deae88cf56
+scratch candidate,/tmp/p-tzcnt-input-20261016/scratch-candidate.so,e057bbdfab33a178e383e14bd3c5456037833e889d16dc2c2115305bb9fee08b
+kernel image,.build/p-native-binding-bulk-20261014/cpu-instances/image-04/arch/x86/boot/bzImage,7619d6a242d96d7714c7bff569360591f9687fe688aec89c3f639da0813d6c7e

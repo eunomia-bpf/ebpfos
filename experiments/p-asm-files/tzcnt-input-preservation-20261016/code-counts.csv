@@ -1,0 +1,5 @@
+scope,variant,arm,bytes,instructions,tzcnt,calls,frame_operands
+KVM family,landed,before,228,64,8,0,0
+KVM family,landed,after,212,58,8,0,0
+KVM family,scratch-candidate,before,228,64,8,0,0
+KVM family,scratch-candidate,after,204,54,8,0,0

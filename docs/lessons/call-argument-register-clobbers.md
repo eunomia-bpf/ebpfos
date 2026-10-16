@@ -34,6 +34,18 @@ survives neither LLVM cleanup nor paired codegen, so that candidate is
 removed. Raw `results/p-loop-counter-reuse-20261016/` retains both diagnoses;
 original scheduler admission remains WK's measurement.
 
+The [TZCNT input check/CSVs](../../experiments/p-asm-files/tzcnt-input-preservation-20261016/analysis.md)
+extends input preservation to the existing unary TZCNT proof/native pair.
+R1 remains untouched; all scratch clobbers remain. One family matches32,780
+KVM/native results and removes four copies plus a save/restore (64→58 JIT
+instructions). All50 retained touched scheduler originals emit, with one
+slot removed and no size increase; all11 previously admitted bodies retain
+identical text. Allowing the also-preserved R4/R5 instead grows eight bodies
+and six aggregate slots through allocation changes, so that candidate is
+withdrawn. A more exact clobber set alone does not establish better machine
+code. Whole-image admission and original execution stay unclaimed. Raw
+`results/p-tzcnt-input-20261016/` retains both variants.
+
 ## Root cause
 
 The record directly identifies an incomplete inline-assembly register contract. Inference: LLVM allocation obeyed the declared read-only inputs while the actual call invalidated those registers.

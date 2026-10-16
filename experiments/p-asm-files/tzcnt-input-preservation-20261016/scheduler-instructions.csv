@@ -1,0 +1,1914 @@
+function,arm,slot,encoding,instruction,category
+cpu_attach_domain,before,0,bc 38 00 00 00 00 00 00,w8 = w3,operand/ALU
+cpu_attach_domain,before,1,7b 2a 48 ff 00 00 00 00,*(u64 *)(r10 - 0xb8) = r2,spill/restore
+cpu_attach_domain,before,2,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,before,3,63 8a 78 ff 00 00 00 00,*(u32 *)(r10 - 0x88) = r8,spill/restore
+cpu_attach_domain,before,4,15 01 5b 00 00 00 00 00,if r1 == 0x0 goto +0x5b <LBB0_29>,branch
+cpu_attach_domain,before,5,7b 1a 98 ff 00 00 00 00,*(u64 *)(r10 - 0x68) = r1,spill/restore
+cpu_attach_domain,before,6,bf 18 00 00 00 00 00 00,r8 = r1,operand/ALU
+cpu_attach_domain,before,7,79 87 00 00 00 00 00 00,r7 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,before,8,15 07 3e 00 00 00 00 00,if r7 == 0x0 goto +0x3e <LBB0_22>,branch
+cpu_attach_domain,before,9,61 86 3c 00 00 00 00 00,r6 = *(u32 *)(r8 + 0x3c),load/store
+cpu_attach_domain,before,10,81 79 3c 00 00 00 00 00,r9 = *(s32 *)(r7 + 0x3c),load/store
+cpu_attach_domain,before,11,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,12,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,13,56 00 17 00 00 00 00 00,if w0 != 0x0 goto +0x17 <LBB0_8>,branch
+cpu_attach_domain,before,14,79 81 a8 00 00 00 00 00,r1 = *(u64 *)(r8 + 0xa8),load/store
+cpu_attach_domain,before,15,79 72 a8 00 00 00 00 00,r2 = *(u64 *)(r7 + 0xa8),load/store
+cpu_attach_domain,before,16,ac 12 00 00 00 00 00 00,w2 ^= w1,operand/ALU
+cpu_attach_domain,before,17,57 02 00 00 ff 00 00 00,r2 &= 0xff,operand/ALU
+cpu_attach_domain,before,18,55 02 2e 00 00 00 00 00,if r2 != 0x0 goto +0x2e <LBB0_19>,branch
+cpu_attach_domain,before,19,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,before,20,7b 1a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r1,spill/restore
+cpu_attach_domain,before,21,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,before,22,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,23,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,before,24,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,before,25,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,26,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,before,27,18 02 00 00 10 c0 ff ff 00 00 00 00 00 00 00 00,r2 = 0xffffc010 ll,operand/ALU
+cpu_attach_domain,before,29,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,before,30,79 a2 a0 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,31,1d 02 01 00 00 00 00 00,if r2 == r0 goto +0x1 <LBB0_7>,branch
+cpu_attach_domain,before,32,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,before,33,a4 06 00 00 ff ff ff ff,w6 ^= -0x1,operand/ALU
+cpu_attach_domain,before,34,bf 62 20 00 00 00 00 00,r2 = (s32)r6,operand/ALU
+cpu_attach_domain,before,35,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,before,36,55 01 1c 00 00 00 00 00,if r1 != 0x0 goto +0x1c <LBB0_19>,branch
+cpu_attach_domain,before,37,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,before,38,7b 18 00 00 00 00 00 00,*(u64 *)(r8 + 0x0) = r1,load/store
+cpu_attach_domain,before,39,79 72 98 00 00 00 00 00,r2 = *(u64 *)(r7 + 0x98),load/store
+cpu_attach_domain,before,40,15 02 03 00 00 00 00 00,if r2 == 0x0 goto +0x3 <LBB0_10>,branch
+cpu_attach_domain,before,41,7b 28 98 00 00 00 00 00,*(u64 *)(r8 + 0x98) = r2,load/store
+cpu_attach_domain,before,42,7a 07 98 00 00 00 00 00,*(u64 *)(r7 + 0x98) = 0x0,load/store
+cpu_attach_domain,before,43,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,before,44,15 01 0b 00 00 00 00 00,if r1 == 0x0 goto +0xb <LBB0_16>,branch
+cpu_attach_domain,before,45,7b 81 08 00 00 00 00 00,*(u64 *)(r1 + 0x8) = r8,load/store
+cpu_attach_domain,before,46,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,before,47,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_13>,branch
+cpu_attach_domain,before,48,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,49,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,50,79 11 10 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x10),load/store
+cpu_attach_domain,before,51,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_15>,branch
+cpu_attach_domain,before,52,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,53,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,54,61 82 3c 00 00 00 00 00,r2 = *(u32 *)(r8 + 0x3c),load/store
+cpu_attach_domain,before,55,63 21 24 00 00 00 00 00,*(u32 *)(r1 + 0x24) = r2,load/store
+cpu_attach_domain,before,56,61 71 3c 00 00 00 00 00,r1 = *(u32 *)(r7 + 0x3c),load/store
+cpu_attach_domain,before,57,54 01 00 00 00 10 00 00,w1 &= 0x1000,operand/ALU
+cpu_attach_domain,before,58,16 01 03 00 00 00 00 00,if w1 == 0x0 goto +0x3 <LBB0_18>,branch
+cpu_attach_domain,before,59,61 81 3c 00 00 00 00 00,r1 = *(u32 *)(r8 + 0x3c),load/store
+cpu_attach_domain,before,60,44 01 00 00 00 10 00 00,w1 |= 0x1000,operand/ALU
+cpu_attach_domain,before,61,63 18 3c 00 00 00 00 00,*(u32 *)(r8 + 0x3c) = r1,load/store
+cpu_attach_domain,before,62,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,63,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,64,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_20>,branch
+cpu_attach_domain,before,65,79 88 00 00 00 00 00 00,r8 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,before,66,15 08 04 00 00 00 00 00,if r8 == 0x0 goto +0x4 <LBB0_22>,branch
+cpu_attach_domain,before,67,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,68,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_20+0x20>,branch
+cpu_attach_domain,before,69,06 00 00 00 b8 03 00 00,gotol +0x3b8 <LBB0_145>,branch
+cpu_attach_domain,before,70,05 00 c0 ff 00 00 00 00,goto -0x40 <LBB0_2>,branch
+cpu_attach_domain,before,71,79 a7 98 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x68),spill/restore
+cpu_attach_domain,before,72,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,73,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,74,bf 72 00 00 00 00 00 00,r2 = r7,operand/ALU
+cpu_attach_domain,before,75,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,76,16 00 13 00 00 00 00 00,if w0 == 0x0 goto +0x13 <LBB0_29>,branch
+cpu_attach_domain,before,77,79 76 00 00 00 00 00 00,r6 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,before,78,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,79,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,80,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,before,81,15 06 0e 00 00 00 00 00,if r6 == 0x0 goto +0xe <LBB0_29>,branch
+cpu_attach_domain,before,82,79 61 10 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x10),load/store
+cpu_attach_domain,before,83,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_26>,branch
+cpu_attach_domain,before,84,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,85,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,86,62 01 24 00 00 00 00 00,*(u32 *)(r1 + 0x24) = 0x0,load/store
+cpu_attach_domain,before,87,79 62 10 00 00 00 00 00,r2 = *(u64 *)(r6 + 0x10),load/store
+cpu_attach_domain,before,88,1d 21 04 00 00 00 00 00,if r1 == r2 goto +0x4 <LBB0_28>,branch
+cpu_attach_domain,before,89,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,90,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_26+0x30>,branch
+cpu_attach_domain,before,91,06 00 00 00 a2 03 00 00,gotol +0x3a2 <LBB0_145>,branch
+cpu_attach_domain,before,92,05 00 f9 ff 00 00 00 00,goto -0x7 <LBB0_26>,branch
+cpu_attach_domain,before,93,7a 06 08 00 00 00 00 00,*(u64 *)(r6 + 0x8) = 0x0,load/store
+cpu_attach_domain,before,94,bf 62 00 00 00 00 00 00,r2 = r6,operand/ALU
+cpu_attach_domain,before,95,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,96,7b 2a 50 ff 00 00 00 00,*(u64 *)(r10 - 0xb0) = r2,spill/restore
+cpu_attach_domain,before,97,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,before,98,7b 1a 58 ff 00 00 00 00,*(u64 *)(r10 - 0xa8) = r1,spill/restore
+cpu_attach_domain,before,99,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,before,100,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,101,7b 0a 40 ff 00 00 00 00,*(u64 *)(r10 - 0xc0) = r0,spill/restore
+cpu_attach_domain,before,102,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,104,71 11 00 00 00 00 00 00,r1 = *(u8 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,105,16 01 18 00 00 00 00 00,if w1 == 0x0 goto +0x18 <LBB0_32>,branch
+cpu_attach_domain,before,106,79 a6 50 ff 00 00 00 00,r6 = *(u64 *)(r10 - 0xb0),spill/restore
+cpu_attach_domain,before,107,55 06 56 00 00 00 00 00,if r6 != 0x0 goto +0x56 <LBB0_33>,branch
+cpu_attach_domain,before,108,79 a1 58 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,before,109,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,110,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,112,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,113,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,114,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,115,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,116,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,117,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,118,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,119,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,121,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,122,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,123,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,124,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,125,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,126,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,127,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,129,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,130,79 a6 40 ff 00 00 00 00,r6 = *(u64 *)(r10 - 0xc0),spill/restore
+cpu_attach_domain,before,131,bf 61 00 00 00 00 00 00,r1 = r6,operand/ALU
+cpu_attach_domain,before,132,79 a2 48 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xb8),spill/restore
+cpu_attach_domain,before,133,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,134,55 06 01 00 00 00 00 00,if r6 != 0x0 goto +0x1 <LBB0_84>,branch
+cpu_attach_domain,before,135,05 00 82 03 00 00 00 00,goto +0x382 <LBB0_83>,branch
+cpu_attach_domain,before,136,79 67 10 0a 00 00 00 00,r7 = *(u64 *)(r6 + 0xa10),load/store
+cpu_attach_domain,before,137,79 a1 50 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xb0),spill/restore
+cpu_attach_domain,before,138,7b 16 10 0a 00 00 00 00,*(u64 *)(r6 + 0xa10) = r1,load/store
+cpu_attach_domain,before,139,79 a2 58 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,before,140,bf 23 00 00 00 00 00 00,r3 = r2,operand/ALU
+cpu_attach_domain,before,141,77 03 00 00 03 00 00 00,r3 >>= 0x3,operand/ALU
+cpu_attach_domain,before,142,57 03 00 00 f8 ff ff 1f,r3 &= 0x1ffffff8,operand/ALU
+cpu_attach_domain,before,143,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,145,0f 31 00 00 00 00 00 00,r1 += r3,operand/ALU
+cpu_attach_domain,before,146,57 02 00 00 3f 00 00 00,r2 &= 0x3f,operand/ALU
+cpu_attach_domain,before,147,b7 35 40 52 09 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,148,85 40 00 00 24 95 00 00,call 0x9524,boundary call
+cpu_attach_domain,before,149,15 07 08 00 00 00 00 00,if r7 == 0x0 goto +0x8 <LBB0_88>,branch
+cpu_attach_domain,before,150,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,151,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_87>,branch
+cpu_attach_domain,before,152,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,153,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,154,07 07 00 00 88 00 00 00,r7 += 0x88,operand/ALU
+cpu_attach_domain,before,155,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,156,bf 02 00 00 00 00 00 00,r2 = r0,operand/ALU
+cpu_attach_domain,before,157,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,158,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,before,159,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,160,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_90>,branch
+cpu_attach_domain,before,161,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,162,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,163,b4 09 00 00 01 00 00 00,w9 = 0x1,operand/ALU
+cpu_attach_domain,before,164,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,before,165,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,before,166,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,before,167,7b 2a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r2,spill/restore
+cpu_attach_domain,before,168,b7 07 00 00 00 00 00 00,r7 = 0x0,operand/ALU
+cpu_attach_domain,before,169,15 01 c0 02 00 00 00 00,if r1 == 0x0 goto +0x2c0 <LBB0_99>,branch
+cpu_attach_domain,before,170,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,171,54 02 00 00 00 02 00 00,w2 &= 0x200,operand/ALU
+cpu_attach_domain,before,172,bc 83 00 00 00 00 00 00,w3 = w8,operand/ALU
+cpu_attach_domain,before,173,7b 3a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r3,spill/restore
+cpu_attach_domain,before,174,16 02 bb 02 00 00 00 00,if w2 == 0x0 goto +0x2bb <LBB0_99>,branch
+cpu_attach_domain,before,175,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,176,79 61 00 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,before,177,55 01 08 00 00 00 00 00,if r1 != 0x0 goto +0x8 <LBB0_93>,branch
+cpu_attach_domain,before,178,b4 00 00 00 08 00 00 00,w0 = 0x8,operand/ALU
+cpu_attach_domain,before,179,79 68 a8 00 00 00 00 00,r8 = *(u64 *)(r6 + 0xa8),load/store
+cpu_attach_domain,before,180,57 08 00 00 ff 00 00 00,r8 &= 0xff,operand/ALU
+cpu_attach_domain,before,181,15 08 9c 02 00 00 00 00,if r8 == 0x0 goto +0x29c <LBB0_98>,branch
+cpu_attach_domain,before,182,bf 81 00 00 00 00 00 00,r1 = r8,operand/ALU
+cpu_attach_domain,before,183,b7 30 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,184,85 40 00 00 f0 95 00 00,call 0x95f0,boundary call
+cpu_attach_domain,before,185,05 00 98 02 00 00 00 00,goto +0x298 <LBB0_98>,branch
+cpu_attach_domain,before,186,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,187,54 02 00 00 00 02 00 00,w2 &= 0x200,operand/ALU
+cpu_attach_domain,before,188,16 02 f5 ff 00 00 00 00,if w2 == 0x0 goto -0xb <LBB0_96>,branch
+cpu_attach_domain,before,189,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,190,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_93+0x30>,branch
+cpu_attach_domain,before,191,06 00 00 00 3e 03 00 00,gotol +0x33e <LBB0_145>,branch
+cpu_attach_domain,before,192,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,193,05 00 ee ff 00 00 00 00,goto -0x12 <LBB0_95>,branch
+cpu_attach_domain,before,194,79 a7 58 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,before,195,7b 7a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r7,spill/restore
+cpu_attach_domain,before,196,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,198,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,199,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,200,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,201,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,202,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,203,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,204,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,205,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,207,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,208,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,209,7b 1a 90 ff 00 00 00 00,*(u64 *)(r10 - 0x70) = r1,spill/restore
+cpu_attach_domain,before,210,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,211,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,212,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,213,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,214,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,215,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,217,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,218,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,219,57 01 00 00 3f 00 00 00,r1 &= 0x3f,operand/ALU
+cpu_attach_domain,before,220,b7 02 00 00 01 00 00 00,r2 = 0x1,operand/ALU
+cpu_attach_domain,before,221,6f 12 00 00 00 00 00 00,r2 <<= r1,operand/ALU
+cpu_attach_domain,before,222,7b 2a 68 ff 00 00 00 00,*(u64 *)(r10 - 0x98) = r2,spill/restore
+cpu_attach_domain,before,223,77 07 00 00 06 00 00 00,r7 >>= 0x6,operand/ALU
+cpu_attach_domain,before,224,7b 7a 60 ff 00 00 00 00,*(u64 *)(r10 - 0xa0) = r7,spill/restore
+cpu_attach_domain,before,225,18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r9 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,227,7b 6a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r6,spill/restore
+cpu_attach_domain,before,228,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,229,61 71 3c 00 00 00 00 00,r1 = *(u32 *)(r7 + 0x3c),load/store
+cpu_attach_domain,before,230,7b 1a 98 ff 00 00 00 00,*(u64 *)(r10 - 0x68) = r1,spill/restore
+cpu_attach_domain,before,231,18 06 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r6 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,233,79 78 10 00 00 00 00 00,r8 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,before,234,7a 09 00 00 00 00 00 00,*(u64 *)(r9 + 0x0) = 0x0,load/store
+cpu_attach_domain,before,235,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,237,7b 1a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r1,spill/restore
+cpu_attach_domain,before,238,79 a1 90 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x70),spill/restore
+cpu_attach_domain,before,239,7b 1a c8 ff 00 00 00 00,*(u64 *)(r10 - 0x38) = r1,spill/restore
+cpu_attach_domain,before,240,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,241,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,243,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,244,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,245,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,246,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,247,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,248,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,249,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,250,7b 6a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r6,spill/restore
+cpu_attach_domain,before,251,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,252,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,253,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,254,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,255,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,256,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,258,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,259,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,261,61 11 00 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,262,79 72 80 00 00 00 00 00,r2 = *(u64 *)(r7 + 0x80),load/store
+cpu_attach_domain,before,263,7b 2a c8 ff 00 00 00 00,*(u64 *)(r10 - 0x38) = r2,spill/restore
+cpu_attach_domain,before,264,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,265,07 07 00 00 a8 00 00 00,r7 += 0xa8,operand/ALU
+cpu_attach_domain,before,266,7b 7a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r7,spill/restore
+cpu_attach_domain,before,267,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,269,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,270,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,271,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,272,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,273,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,274,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,275,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,276,18 09 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r9 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,278,7b 6a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r6,spill/restore
+cpu_attach_domain,before,279,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,280,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,281,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,282,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,283,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,284,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,286,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,287,79 a2 60 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xa0),spill/restore
+cpu_attach_domain,before,288,67 02 00 00 03 00 00 00,r2 <<= 0x3,operand/ALU
+cpu_attach_domain,before,289,7b 7a 80 ff 00 00 00 00,*(u64 *)(r10 - 0x80) = r7,spill/restore
+cpu_attach_domain,before,290,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,291,0f 21 00 00 00 00 00 00,r1 += r2,operand/ALU
+cpu_attach_domain,before,292,71 12 00 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,293,71 13 01 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x1),load/store
+cpu_attach_domain,before,294,67 03 00 00 08 00 00 00,r3 <<= 0x8,operand/ALU
+cpu_attach_domain,before,295,4f 23 00 00 00 00 00 00,r3 |= r2,operand/ALU
+cpu_attach_domain,before,296,71 14 02 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x2),load/store
+cpu_attach_domain,before,297,67 04 00 00 10 00 00 00,r4 <<= 0x10,operand/ALU
+cpu_attach_domain,before,298,71 12 03 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x3),load/store
+cpu_attach_domain,before,299,67 02 00 00 18 00 00 00,r2 <<= 0x18,operand/ALU
+cpu_attach_domain,before,300,4f 42 00 00 00 00 00 00,r2 |= r4,operand/ALU
+cpu_attach_domain,before,301,4f 32 00 00 00 00 00 00,r2 |= r3,operand/ALU
+cpu_attach_domain,before,302,71 13 04 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x4),load/store
+cpu_attach_domain,before,303,71 14 05 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x5),load/store
+cpu_attach_domain,before,304,64 04 00 00 08 00 00 00,w4 <<= 0x8,operand/ALU
+cpu_attach_domain,before,305,4c 34 00 00 00 00 00 00,w4 |= w3,operand/ALU
+cpu_attach_domain,before,306,71 13 06 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x6),load/store
+cpu_attach_domain,before,307,64 03 00 00 10 00 00 00,w3 <<= 0x10,operand/ALU
+cpu_attach_domain,before,308,71 11 07 00 00 00 00 00,r1 = *(u8 *)(r1 + 0x7),load/store
+cpu_attach_domain,before,309,64 01 00 00 18 00 00 00,w1 <<= 0x18,operand/ALU
+cpu_attach_domain,before,310,4c 31 00 00 00 00 00 00,w1 |= w3,operand/ALU
+cpu_attach_domain,before,311,4c 41 00 00 00 00 00 00,w1 |= w4,operand/ALU
+cpu_attach_domain,before,312,67 01 00 00 20 00 00 00,r1 <<= 0x20,operand/ALU
+cpu_attach_domain,before,313,4f 21 00 00 00 00 00 00,r1 |= r2,operand/ALU
+cpu_attach_domain,before,314,79 a2 68 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x98),spill/restore
+cpu_attach_domain,before,315,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,before,316,55 01 14 00 00 00 00 00,if r1 != 0x0 goto +0x14 <LBB0_36>,branch
+cpu_attach_domain,before,317,79 a1 58 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,before,318,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,319,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,321,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,322,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,323,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,324,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,325,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,326,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,327,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,328,7b 9a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r9,spill/restore
+cpu_attach_domain,before,329,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,330,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,331,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,332,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,333,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,334,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,336,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,337,15 08 31 00 00 00 00 00,if r8 == 0x0 goto +0x31 <LBB0_39>,branch
+cpu_attach_domain,before,338,79 a2 60 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xa0),spill/restore
+cpu_attach_domain,before,339,67 02 00 00 03 00 00 00,r2 <<= 0x3,operand/ALU
+cpu_attach_domain,before,340,bf 81 00 00 00 00 00 00,r1 = r8,operand/ALU
+cpu_attach_domain,before,341,0f 21 00 00 00 00 00 00,r1 += r2,operand/ALU
+cpu_attach_domain,before,342,71 12 28 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x28),load/store
+cpu_attach_domain,before,343,71 13 29 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x29),load/store
+cpu_attach_domain,before,344,67 03 00 00 08 00 00 00,r3 <<= 0x8,operand/ALU
+cpu_attach_domain,before,345,4f 23 00 00 00 00 00 00,r3 |= r2,operand/ALU
+cpu_attach_domain,before,346,71 14 2a 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x2a),load/store
+cpu_attach_domain,before,347,67 04 00 00 10 00 00 00,r4 <<= 0x10,operand/ALU
+cpu_attach_domain,before,348,71 12 2b 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x2b),load/store
+cpu_attach_domain,before,349,67 02 00 00 18 00 00 00,r2 <<= 0x18,operand/ALU
+cpu_attach_domain,before,350,4f 42 00 00 00 00 00 00,r2 |= r4,operand/ALU
+cpu_attach_domain,before,351,4f 32 00 00 00 00 00 00,r2 |= r3,operand/ALU
+cpu_attach_domain,before,352,71 13 2c 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x2c),load/store
+cpu_attach_domain,before,353,71 14 2d 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x2d),load/store
+cpu_attach_domain,before,354,64 04 00 00 08 00 00 00,w4 <<= 0x8,operand/ALU
+cpu_attach_domain,before,355,4c 34 00 00 00 00 00 00,w4 |= w3,operand/ALU
+cpu_attach_domain,before,356,71 13 2e 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x2e),load/store
+cpu_attach_domain,before,357,64 03 00 00 10 00 00 00,w3 <<= 0x10,operand/ALU
+cpu_attach_domain,before,358,71 11 2f 00 00 00 00 00,r1 = *(u8 *)(r1 + 0x2f),load/store
+cpu_attach_domain,before,359,64 01 00 00 18 00 00 00,w1 <<= 0x18,operand/ALU
+cpu_attach_domain,before,360,4c 31 00 00 00 00 00 00,w1 |= w3,operand/ALU
+cpu_attach_domain,before,361,4c 41 00 00 00 00 00 00,w1 |= w4,operand/ALU
+cpu_attach_domain,before,362,67 01 00 00 20 00 00 00,r1 <<= 0x20,operand/ALU
+cpu_attach_domain,before,363,4f 21 00 00 00 00 00 00,r1 |= r2,operand/ALU
+cpu_attach_domain,before,364,79 a2 68 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x98),spill/restore
+cpu_attach_domain,before,365,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,before,366,55 01 14 00 00 00 00 00,if r1 != 0x0 goto +0x14 <LBB0_39>,branch
+cpu_attach_domain,before,367,79 a1 58 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,before,368,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,369,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,371,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,372,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,373,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,374,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,375,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,376,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,377,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,378,7b 9a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r9,spill/restore
+cpu_attach_domain,before,379,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,380,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,381,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,382,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,383,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,384,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,386,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,387,7b 8a 88 ff 00 00 00 00,*(u64 *)(r10 - 0x78) = r8,spill/restore
+cpu_attach_domain,before,388,b7 07 00 00 00 00 00 00,r7 = 0x0,operand/ALU
+cpu_attach_domain,before,389,b7 08 00 00 ff ff ff ff,r8 = -0x1,operand/ALU
+cpu_attach_domain,before,390,79 a1 98 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x68),spill/restore
+cpu_attach_domain,before,391,54 01 00 00 ff 3f 00 00,w1 &= 0x3fff,operand/ALU
+cpu_attach_domain,before,392,7b 1a 98 ff 00 00 00 00,*(u64 *)(r10 - 0x68) = r1,spill/restore
+cpu_attach_domain,before,393,b7 01 00 00 ff ff ff ff,r1 = -0x1,operand/ALU
+cpu_attach_domain,before,394,6f 71 00 00 00 00 00 00,r1 <<= r7,operand/ALU
+cpu_attach_domain,before,395,79 a2 98 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x68),spill/restore
+cpu_attach_domain,before,396,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,before,397,15 01 5b 00 00 00 00 00,if r1 == 0x0 goto +0x5b <LBB0_52>,branch
+cpu_attach_domain,before,398,b7 30 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,399,85 40 00 00 f0 95 00 00,call 0x95f0,boundary call
+cpu_attach_domain,before,400,bf 07 00 00 00 00 00 00,r7 = r0,operand/ALU
+cpu_attach_domain,before,401,26 07 57 00 0d 00 00 00,if w7 > 0xd goto +0x57 <LBB0_52>,branch
+cpu_attach_domain,before,402,bf 79 00 00 00 00 00 00,r9 = r7,operand/ALU
+cpu_attach_domain,before,403,67 09 00 00 20 00 00 00,r9 <<= 0x20,operand/ALU
+cpu_attach_domain,before,404,77 09 00 00 20 00 00 00,r9 >>= 0x20,operand/ALU
+cpu_attach_domain,before,405,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,before,406,67 01 00 00 04 00 00 00,r1 <<= 0x4,operand/ALU
+cpu_attach_domain,before,407,18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r2 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,409,0f 12 00 00 00 00 00 00,r2 += r1,operand/ALU
+cpu_attach_domain,before,410,b7 03 00 00 01 00 00 00,r3 = 0x1,operand/ALU
+cpu_attach_domain,before,411,6f 93 00 00 00 00 00 00,r3 <<= r9,operand/ALU
+cpu_attach_domain,before,412,61 26 00 00 00 00 00 00,r6 = *(u32 *)(r2 + 0x0),load/store
+cpu_attach_domain,before,413,bc 61 00 00 00 00 00 00,w1 = w6,operand/ALU
+cpu_attach_domain,before,414,54 01 00 00 01 00 00 00,w1 &= 0x1,operand/ALU
+cpu_attach_domain,before,415,16 01 23 00 00 00 00 00,if w1 == 0x0 goto +0x23 <LBB0_46>,branch
+cpu_attach_domain,before,416,79 a1 a0 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,417,79 11 08 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x8),load/store
+cpu_attach_domain,before,418,15 01 20 00 00 00 00 00,if r1 == 0x0 goto +0x20 <LBB0_46>,branch
+cpu_attach_domain,before,419,61 11 3c 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,420,5c 31 00 00 00 00 00 00,w1 &= w3,operand/ALU
+cpu_attach_domain,before,421,56 01 1d 00 00 00 00 00,if w1 != 0x0 goto +0x1d <LBB0_46>,branch
+cpu_attach_domain,before,422,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,before,423,67 01 00 00 04 00 00 00,r1 <<= 0x4,operand/ALU
+cpu_attach_domain,before,424,18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r2 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,426,0f 12 00 00 00 00 00 00,r2 += r1,operand/ALU
+cpu_attach_domain,before,427,79 21 08 00 00 00 00 00,r1 = *(u64 *)(r2 + 0x8),load/store
+cpu_attach_domain,before,428,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,429,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,431,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,432,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,433,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,434,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,435,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,436,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,437,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,438,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,440,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,441,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,442,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,443,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,444,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,445,7b 3a 70 ff 00 00 00 00,*(u64 *)(r10 - 0x90) = r3,spill/restore
+cpu_attach_domain,before,446,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,447,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,449,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,450,79 a3 70 ff 00 00 00 00,r3 = *(u64 *)(r10 - 0x90),spill/restore
+cpu_attach_domain,before,451,54 06 00 00 02 00 00 00,w6 &= 0x2,operand/ALU
+cpu_attach_domain,before,452,16 06 20 00 00 00 00 00,if w6 == 0x0 goto +0x20 <LBB0_50>,branch
+cpu_attach_domain,before,453,79 a1 a0 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,454,79 11 00 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,455,15 01 1d 00 00 00 00 00,if r1 == 0x0 goto +0x1d <LBB0_50>,branch
+cpu_attach_domain,before,456,61 11 3c 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,457,5c 31 00 00 00 00 00 00,w1 &= w3,operand/ALU
+cpu_attach_domain,before,458,56 01 1a 00 00 00 00 00,if w1 != 0x0 goto +0x1a <LBB0_50>,branch
+cpu_attach_domain,before,459,67 09 00 00 04 00 00 00,r9 <<= 0x4,operand/ALU
+cpu_attach_domain,before,460,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,462,0f 91 00 00 00 00 00 00,r1 += r9,operand/ALU
+cpu_attach_domain,before,463,79 11 08 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x8),load/store
+cpu_attach_domain,before,464,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,465,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,467,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,468,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,469,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,470,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,471,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,472,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,473,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,474,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,476,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,477,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,478,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,479,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,480,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,481,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,482,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,484,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,485,07 08 00 00 01 00 00 00,r8 += 0x1,operand/ALU
+cpu_attach_domain,before,486,25 08 02 00 0c 00 00 00,if r8 > 0xc goto +0x2 <LBB0_52>,branch
+cpu_attach_domain,before,487,04 07 00 00 01 00 00 00,w7 += 0x1,operand/ALU
+cpu_attach_domain,before,488,a5 07 a0 ff 0e 00 00 00,if r7 < 0xe goto -0x60 <LBB0_40>,branch
+cpu_attach_domain,before,489,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,491,7b 1a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r1,spill/restore
+cpu_attach_domain,before,492,79 a1 90 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x70),spill/restore
+cpu_attach_domain,before,493,04 01 00 00 01 00 00 00,w1 += 0x1,operand/ALU
+cpu_attach_domain,before,494,7b 1a 90 ff 00 00 00 00,*(u64 *)(r10 - 0x70) = r1,spill/restore
+cpu_attach_domain,before,495,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,496,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,498,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,499,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,500,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,501,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,502,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,503,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,504,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,505,18 08 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r8 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,507,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,508,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,509,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,510,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,511,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,512,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,513,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,515,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,516,18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r9 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,518,79 a6 88 ff 00 00 00 00,r6 = *(u64 *)(r10 - 0x78),spill/restore
+cpu_attach_domain,before,519,18 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r7 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,521,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,523,15 06 da 00 00 00 00 00,if r6 == 0x0 goto +0xda <LBB0_75>,branch
+cpu_attach_domain,before,524,18 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r7 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,526,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,528,79 61 28 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x28),load/store
+cpu_attach_domain,before,529,bf 13 00 00 00 00 00 00,r3 = r1,operand/ALU
+cpu_attach_domain,before,530,57 03 00 00 ff 00 00 00,r3 &= 0xff,operand/ALU
+cpu_attach_domain,before,531,15 03 d2 00 00 00 00 00,if r3 == 0x0 goto +0xd2 <LBB0_75>,branch
+cpu_attach_domain,before,532,79 92 00 00 00 00 00 00,r2 = *(u64 *)(r9 + 0x0),load/store
+cpu_attach_domain,before,533,79 a5 a0 ff 00 00 00 00,r5 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,534,61 55 3c 00 00 00 00 00,r5 = *(u32 *)(r5 + 0x3c),load/store
+cpu_attach_domain,before,535,54 05 00 00 00 20 00 00,w5 &= 0x2000,operand/ALU
+cpu_attach_domain,before,536,56 05 05 00 00 00 00 00,if w5 != 0x0 goto +0x5 <LBB0_57>,branch
+cpu_attach_domain,before,537,18 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r7 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,539,bf 25 00 00 00 00 00 00,r5 = r2,operand/ALU
+cpu_attach_domain,before,540,5f 35 00 00 00 00 00 00,r5 &= r3,operand/ALU
+cpu_attach_domain,before,541,55 05 c8 00 00 00 00 00,if r5 != 0x0 goto +0xc8 <LBB0_75>,branch
+cpu_attach_domain,before,542,4f 12 00 00 00 00 00 00,r2 |= r1,operand/ALU
+cpu_attach_domain,before,543,7b 29 00 00 00 00 00 00,*(u64 *)(r9 + 0x0) = r2,load/store
+cpu_attach_domain,before,544,79 61 18 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x18),load/store
+cpu_attach_domain,before,545,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_59>,branch
+cpu_attach_domain,before,546,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,547,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,548,bf 67 00 00 00 00 00 00,r7 = r6,operand/ALU
+cpu_attach_domain,before,549,bf 78 00 00 00 00 00 00,r8 = r7,operand/ALU
+cpu_attach_domain,before,550,07 08 00 00 28 00 00 00,r8 += 0x28,operand/ALU
+cpu_attach_domain,before,551,07 01 00 00 2c 00 00 00,r1 += 0x2c,operand/ALU
+cpu_attach_domain,before,552,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,before,553,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,554,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,before,555,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,before,556,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,557,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,559,61 11 00 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,560,7b 8a c8 ff 00 00 00 00,*(u64 *)(r10 - 0x38) = r8,spill/restore
+cpu_attach_domain,before,561,7b 1a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r1,spill/restore
+cpu_attach_domain,before,562,67 00 00 00 20 00 00 00,r0 <<= 0x20,operand/ALU
+cpu_attach_domain,before,563,77 00 00 00 20 00 00 00,r0 >>= 0x20,operand/ALU
+cpu_attach_domain,before,564,7b 0a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r0,spill/restore
+cpu_attach_domain,before,565,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,567,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,568,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,569,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,570,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,571,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,572,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,573,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,574,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,576,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,577,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,578,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,579,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,580,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,581,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,582,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,584,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,585,79 77 18 00 00 00 00 00,r7 = *(u64 *)(r7 + 0x18),load/store
+cpu_attach_domain,before,586,79 a1 a0 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,587,61 11 3c 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,588,54 01 00 00 00 20 00 00,w1 &= 0x2000,operand/ALU
+cpu_attach_domain,before,589,16 01 29 00 00 00 00 00,if w1 == 0x0 goto +0x29 <LBB0_64>,branch
+cpu_attach_domain,before,590,55 07 02 00 00 00 00 00,if r7 != 0x0 goto +0x2 <LBB0_62>,branch
+cpu_attach_domain,before,591,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,592,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,593,bf 79 00 00 00 00 00 00,r9 = r7,operand/ALU
+cpu_attach_domain,before,594,07 09 00 00 30 00 00 00,r9 += 0x30,operand/ALU
+cpu_attach_domain,before,595,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,before,596,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,before,597,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,598,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,before,599,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,before,600,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,601,79 81 00 00 00 00 00 00,r1 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,before,602,ac 01 00 00 00 00 00 00,w1 ^= w0,operand/ALU
+cpu_attach_domain,before,603,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,before,604,15 01 1a 00 00 00 00 00,if r1 == 0x0 goto +0x1a <LBB0_64>,branch
+cpu_attach_domain,before,605,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,607,61 11 00 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,608,7b 9a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r9,spill/restore
+cpu_attach_domain,before,609,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,before,610,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,612,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,613,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,614,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,615,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,616,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,617,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,618,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,619,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,621,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,622,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,623,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,624,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,625,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,626,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,627,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,629,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,630,79 67 18 00 00 00 00 00,r7 = *(u64 *)(r6 + 0x18),load/store
+cpu_attach_domain,before,631,55 07 02 00 00 00 00 00,if r7 != 0x0 goto +0x2 <LBB0_66>,branch
+cpu_attach_domain,before,632,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,633,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,634,07 07 00 00 08 00 00 00,r7 += 0x8,operand/ALU
+cpu_attach_domain,before,635,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,before,636,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,before,637,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,638,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,before,639,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,before,640,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,641,15 00 15 00 00 04 00 00,if r0 == 0x400 goto +0x15 <LBB0_68>,branch
+cpu_attach_domain,before,642,7b 0a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r0,spill/restore
+cpu_attach_domain,before,643,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,645,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,646,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,647,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,648,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,649,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,650,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,651,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,652,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,654,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,655,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,656,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,657,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,658,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,659,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,660,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,662,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,663,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,664,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,before,665,18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r9 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,667,5d 16 1b 00 00 00 00 00,if r6 != r1 goto +0x1b <LBB0_72>,branch
+cpu_attach_domain,before,668,79 71 08 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x8),load/store
+cpu_attach_domain,before,669,15 01 19 00 00 00 00 00,if r1 == 0x0 goto +0x19 <LBB0_72>,branch
+cpu_attach_domain,before,670,79 11 a8 00 00 00 00 00,r1 = *(u64 *)(r1 + 0xa8),load/store
+cpu_attach_domain,before,671,79 82 00 00 00 00 00 00,r2 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,before,672,ac 12 00 00 00 00 00 00,w2 ^= w1,operand/ALU
+cpu_attach_domain,before,673,57 02 00 00 ff 00 00 00,r2 &= 0xff,operand/ALU
+cpu_attach_domain,before,674,15 02 14 00 00 00 00 00,if r2 == 0x0 goto +0x14 <LBB0_72>,branch
+cpu_attach_domain,before,675,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,677,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,678,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,679,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,680,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,681,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,682,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,683,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,684,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,686,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,before,687,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,688,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,689,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,690,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,691,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,692,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,694,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,695,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,697,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,698,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,699,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,700,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,701,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,702,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,703,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,704,18 08 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r8 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,706,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,707,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,708,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,709,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,710,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,711,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,712,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,714,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,715,79 66 00 00 00 00 00 00,r6 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,before,716,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,before,717,1d 16 36 00 00 00 00 00,if r6 == r1 goto +0x36 <LBB0_76>,branch
+cpu_attach_domain,before,718,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,720,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,721,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,722,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,723,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,724,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,725,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,726,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,727,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,728,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,729,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,730,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,731,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,732,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,733,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,735,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,736,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,before,737,1d 16 22 00 00 00 00 00,if r6 == r1 goto +0x22 <LBB0_76>,branch
+cpu_attach_domain,before,738,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,739,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_72+0x170>,branch
+cpu_attach_domain,before,740,06 00 00 00 19 01 00 00,gotol +0x119 <LBB0_145>,branch
+cpu_attach_domain,before,741,05 00 21 ff 00 00 00 00,goto -0xdf <LBB0_53>,branch
+cpu_attach_domain,before,742,7b 4a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r4,spill/restore
+cpu_attach_domain,before,743,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,744,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,745,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,746,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,747,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,748,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,749,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,750,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,751,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,752,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,753,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,754,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,755,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,756,7b 7a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r7,spill/restore
+cpu_attach_domain,before,757,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,758,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,759,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,760,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,761,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,762,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,763,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,764,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,765,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,766,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,767,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,768,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,769,bf 74 00 00 00 00 00 00,r4 = r7,operand/ALU
+cpu_attach_domain,before,770,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,771,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,772,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,774,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,775,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,776,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,777,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,778,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,779,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,780,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,781,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,782,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,783,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,784,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,785,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,786,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,787,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,789,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,790,79 91 00 00 00 00 00 00,r1 = *(u64 *)(r9 + 0x0),load/store
+cpu_attach_domain,before,791,79 a2 80 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x80),spill/restore
+cpu_attach_domain,before,792,79 22 00 00 00 00 00 00,r2 = *(u64 *)(r2 + 0x0),load/store
+cpu_attach_domain,before,793,ac 21 00 00 00 00 00 00,w1 ^= w2,operand/ALU
+cpu_attach_domain,before,794,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,before,795,15 01 12 00 00 00 00 00,if r1 == 0x0 goto +0x12 <LBB0_78>,branch
+cpu_attach_domain,before,796,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,798,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,799,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,800,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,801,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,802,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,803,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,804,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,805,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,before,806,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,807,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,808,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,809,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,810,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,811,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,813,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,814,18 04 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r4 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,before,816,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,before,817,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,818,15 01 4f fd 00 00 00 00,if r1 == 0x0 goto -0x2b1 <LBB0_32>,branch
+cpu_attach_domain,before,819,79 92 00 00 00 00 00 00,r2 = *(u64 *)(r9 + 0x0),load/store
+cpu_attach_domain,before,820,79 13 a8 00 00 00 00 00,r3 = *(u64 *)(r1 + 0xa8),load/store
+cpu_attach_domain,before,821,a4 03 00 00 ff ff ff ff,w3 ^= -0x1,operand/ALU
+cpu_attach_domain,before,822,5c 32 00 00 00 00 00 00,w2 &= w3,operand/ALU
+cpu_attach_domain,before,823,57 02 00 00 ff 00 00 00,r2 &= 0xff,operand/ALU
+cpu_attach_domain,before,824,15 02 13 00 00 00 00 00,if r2 == 0x0 goto +0x13 <LBB0_81>,branch
+cpu_attach_domain,before,825,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,827,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,before,828,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,829,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,before,830,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,before,831,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,before,832,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,before,833,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,before,834,7b 4a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r4,spill/restore
+cpu_attach_domain,before,835,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,before,836,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,before,837,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,before,838,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,before,839,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,before,840,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,842,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,843,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,before,844,15 01 35 fd 00 00 00 00,if r1 == 0x0 goto -0x2cb <LBB0_32>,branch
+cpu_attach_domain,before,845,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,846,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_81+0x20>,branch
+cpu_attach_domain,before,847,06 00 00 00 ae 00 00 00,gotol +0xae <LBB0_145>,branch
+cpu_attach_domain,before,848,7b 1a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r1,spill/restore
+cpu_attach_domain,before,849,05 00 92 fd 00 00 00 00,goto -0x26e <LBB0_34>,branch
+cpu_attach_domain,before,850,7b 0a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r0,spill/restore
+cpu_attach_domain,before,851,bf 81 00 00 00 00 00 00,r1 = r8,operand/ALU
+cpu_attach_domain,before,852,77 01 00 00 01 00 00 00,r1 >>= 0x1,operand/ALU
+cpu_attach_domain,before,853,57 01 00 00 55 00 00 00,r1 &= 0x55,operand/ALU
+cpu_attach_domain,before,854,1f 18 00 00 00 00 00 00,r8 -= r1,operand/ALU
+cpu_attach_domain,before,855,18 01 00 00 33 33 33 33 00 00 00 00 33 33 33 33,r1 = 0x3333333333333333 ll,operand/ALU
+cpu_attach_domain,before,857,bf 89 00 00 00 00 00 00,r9 = r8,operand/ALU
+cpu_attach_domain,before,858,5f 19 00 00 00 00 00 00,r9 &= r1,operand/ALU
+cpu_attach_domain,before,859,77 08 00 00 02 00 00 00,r8 >>= 0x2,operand/ALU
+cpu_attach_domain,before,860,5f 18 00 00 00 00 00 00,r8 &= r1,operand/ALU
+cpu_attach_domain,before,861,0f 89 00 00 00 00 00 00,r9 += r8,operand/ALU
+cpu_attach_domain,before,862,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,before,863,77 01 00 00 04 00 00 00,r1 >>= 0x4,operand/ALU
+cpu_attach_domain,before,864,0f 19 00 00 00 00 00 00,r9 += r1,operand/ALU
+cpu_attach_domain,before,865,18 01 00 00 0f 0f 0f 0f 00 00 00 00 0f 0f 0f 0f,r1 = 0xf0f0f0f0f0f0f0f ll,operand/ALU
+cpu_attach_domain,before,867,5f 19 00 00 00 00 00 00,r9 &= r1,operand/ALU
+cpu_attach_domain,before,868,18 01 00 00 01 01 01 01 00 00 00 00 01 01 01 01,r1 = 0x101010101010101 ll,operand/ALU
+cpu_attach_domain,before,870,2f 19 00 00 00 00 00 00,r9 *= r1,load/store
+cpu_attach_domain,before,871,79 67 98 00 00 00 00 00,r7 = *(u64 *)(r6 + 0x98),load/store
+cpu_attach_domain,before,872,77 09 00 00 38 00 00 00,r9 >>= 0x38,operand/ALU
+cpu_attach_domain,before,873,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,874,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,876,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,before,877,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,878,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_101>,branch
+cpu_attach_domain,before,879,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,880,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,881,07 00 00 00 50 6c 01 00,r0 += 0x16c50,operand/ALU
+cpu_attach_domain,before,882,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,before,883,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,885,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,before,886,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,887,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_103>,branch
+cpu_attach_domain,before,888,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,889,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,890,07 00 00 00 58 6c 01 00,r0 += 0x16c58,operand/ALU
+cpu_attach_domain,before,891,63 90 00 00 00 00 00 00,*(u32 *)(r0 + 0x0) = r9,load/store
+cpu_attach_domain,before,892,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,894,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,before,895,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,896,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_105>,branch
+cpu_attach_domain,before,897,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,898,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,899,07 00 00 00 5c 6c 01 00,r0 += 0x16c5c,operand/ALU
+cpu_attach_domain,before,900,79 a9 a0 ff 00 00 00 00,r9 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,before,901,63 90 00 00 00 00 00 00,*(u32 *)(r0 + 0x0) = r9,load/store
+cpu_attach_domain,before,902,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,904,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,before,905,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,906,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_107>,branch
+cpu_attach_domain,before,907,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,908,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,909,07 00 00 00 68 6c 01 00,r0 += 0x16c68,operand/ALU
+cpu_attach_domain,before,910,7b 70 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r7,load/store
+cpu_attach_domain,before,911,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,before,912,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,913,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_109>,branch
+cpu_attach_domain,before,914,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,915,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,916,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,before,917,15 01 10 00 00 00 00 00,if r1 == 0x0 goto +0x10 <LBB0_115>,branch
+cpu_attach_domain,before,918,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,919,54 02 00 00 00 01 00 00,w2 &= 0x100,operand/ALU
+cpu_attach_domain,before,920,56 02 06 00 00 00 00 00,if w2 != 0x0 goto +0x6 <LBB0_113>,branch
+cpu_attach_domain,before,921,79 11 00 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,922,15 01 0b 00 00 00 00 00,if r1 == 0x0 goto +0xb <LBB0_115>,branch
+cpu_attach_domain,before,923,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,924,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_110+0x40>,branch
+cpu_attach_domain,before,925,06 00 00 00 60 00 00 00,gotol +0x60 <LBB0_145>,branch
+cpu_attach_domain,before,926,05 00 f7 ff 00 00 00 00,goto -0x9 <LBB0_110>,branch
+cpu_attach_domain,before,927,b4 09 00 00 08 00 00 00,w9 = 0x8,operand/ALU
+cpu_attach_domain,before,928,79 11 a8 00 00 00 00 00,r1 = *(u64 *)(r1 + 0xa8),load/store
+cpu_attach_domain,before,929,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,before,930,15 01 03 00 00 00 00 00,if r1 == 0x0 goto +0x3 <LBB0_115>,branch
+cpu_attach_domain,before,931,b7 30 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,932,85 40 00 00 f0 95 00 00,call 0x95f0,boundary call
+cpu_attach_domain,before,933,bf 09 00 00 00 00 00 00,r9 = r0,operand/ALU
+cpu_attach_domain,before,934,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,936,61 a6 78 ff 00 00 00 00,r6 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,937,bc 62 00 00 00 00 00 00,w2 = w6,operand/ALU
+cpu_attach_domain,before,938,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,939,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_117>,branch
+cpu_attach_domain,before,940,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,941,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,942,07 00 00 00 60 6c 01 00,r0 += 0x16c60,operand/ALU
+cpu_attach_domain,before,943,63 90 00 00 00 00 00 00,*(u32 *)(r0 + 0x0) = r9,load/store
+cpu_attach_domain,before,944,bc 61 00 00 00 00 00 00,w1 = w6,operand/ALU
+cpu_attach_domain,before,945,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,946,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_119>,branch
+cpu_attach_domain,before,947,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,948,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,949,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,before,950,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,before,951,15 01 0c 00 00 00 00 00,if r1 == 0x0 goto +0xc <LBB0_124>,branch
+cpu_attach_domain,before,952,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,953,61 61 3c 00 00 00 00 00,r1 = *(u32 *)(r6 + 0x3c),load/store
+cpu_attach_domain,before,954,54 01 00 00 00 20 00 00,w1 &= 0x2000,operand/ALU
+cpu_attach_domain,before,955,56 01 08 00 00 00 00 00,if w1 != 0x0 goto +0x8 <LBB0_124>,branch
+cpu_attach_domain,before,956,79 61 00 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,before,957,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,before,958,15 01 05 00 00 00 00 00,if r1 == 0x0 goto +0x5 <LBB0_124>,branch
+cpu_attach_domain,before,959,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,960,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_121+0x48>,branch
+cpu_attach_domain,before,961,06 00 00 00 3c 00 00 00,gotol +0x3c <LBB0_145>,branch
+cpu_attach_domain,before,962,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,963,05 00 f5 ff 00 00 00 00,goto -0xb <LBB0_121>,branch
+cpu_attach_domain,before,964,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,966,61 a7 78 ff 00 00 00 00,r7 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,967,bc 72 00 00 00 00 00 00,w2 = w7,operand/ALU
+cpu_attach_domain,before,968,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,969,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_126>,branch
+cpu_attach_domain,before,970,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,971,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,972,07 00 00 00 70 6c 01 00,r0 += 0x16c70,operand/ALU
+cpu_attach_domain,before,973,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,before,974,bc 71 00 00 00 00 00 00,w1 = w7,operand/ALU
+cpu_attach_domain,before,975,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,976,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_128>,branch
+cpu_attach_domain,before,977,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,978,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,979,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,before,980,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,before,981,15 01 0a 00 00 00 00 00,if r1 == 0x0 goto +0xa <LBB0_133>,branch
+cpu_attach_domain,before,982,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,before,983,54 02 00 00 00 08 00 00,w2 &= 0x800,operand/ALU
+cpu_attach_domain,before,984,16 02 01 00 00 00 00 00,if w2 == 0x0 goto +0x1 <LBB0_131>,branch
+cpu_attach_domain,before,985,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,986,79 11 00 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x0),load/store
+cpu_attach_domain,before,987,15 01 04 00 00 00 00 00,if r1 == 0x0 goto +0x4 <LBB0_133>,branch
+cpu_attach_domain,before,988,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,989,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_131+0x28>,branch
+cpu_attach_domain,before,990,06 00 00 00 1f 00 00 00,gotol +0x1f <LBB0_145>,branch
+cpu_attach_domain,before,991,05 00 f6 ff 00 00 00 00,goto -0xa <LBB0_129>,branch
+cpu_attach_domain,before,992,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,994,61 a7 78 ff 00 00 00 00,r7 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,995,bc 72 00 00 00 00 00 00,w2 = w7,operand/ALU
+cpu_attach_domain,before,996,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,997,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_135>,branch
+cpu_attach_domain,before,998,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,999,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,1000,07 00 00 00 78 6c 01 00,r0 += 0x16c78,operand/ALU
+cpu_attach_domain,before,1001,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,before,1002,bc 71 00 00 00 00 00 00,w1 = w7,operand/ALU
+cpu_attach_domain,before,1003,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,before,1004,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_137>,branch
+cpu_attach_domain,before,1005,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,1006,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,1007,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,before,1008,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,before,1009,15 01 0e 00 00 00 00 00,if r1 == 0x0 goto +0xe <LBB0_142>,branch
+cpu_attach_domain,before,1010,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,1011,61 61 3c 00 00 00 00 00,r1 = *(u32 *)(r6 + 0x3c),load/store
+cpu_attach_domain,before,1012,54 01 00 00 40 00 00 00,w1 &= 0x40,operand/ALU
+cpu_attach_domain,before,1013,56 01 0a 00 00 00 00 00,if w1 != 0x0 goto +0xa <LBB0_142>,branch
+cpu_attach_domain,before,1014,79 61 00 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,before,1015,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,before,1016,15 01 07 00 00 00 00 00,if r1 == 0x0 goto +0x7 <LBB0_142>,branch
+cpu_attach_domain,before,1017,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,1018,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_139+0x48>,branch
+cpu_attach_domain,before,1019,06 00 00 00 02 00 00 00,gotol +0x2 <LBB0_145>,branch
+cpu_attach_domain,before,1020,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,before,1021,05 00 f5 ff 00 00 00 00,goto -0xb <LBB0_139>,branch
+cpu_attach_domain,before,1022,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,1023,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,1024,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,before,1026,61 a2 78 ff 00 00 00 00,r2 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,before,1027,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,before,1028,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_144>,branch
+cpu_attach_domain,before,1029,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,1030,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,before,1031,07 00 00 00 80 6c 01 00,r0 += 0x16c80,operand/ALU
+cpu_attach_domain,before,1032,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,before,1033,95 00 00 00 00 00 00 00,exit,operand/ALU
+cpu_attach_domain,before,1034,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,before,1035,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,0,bc 38 00 00 00 00 00 00,w8 = w3,operand/ALU
+cpu_attach_domain,after,1,7b 2a 48 ff 00 00 00 00,*(u64 *)(r10 - 0xb8) = r2,spill/restore
+cpu_attach_domain,after,2,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,after,3,63 8a 78 ff 00 00 00 00,*(u32 *)(r10 - 0x88) = r8,spill/restore
+cpu_attach_domain,after,4,15 01 5b 00 00 00 00 00,if r1 == 0x0 goto +0x5b <LBB0_29>,branch
+cpu_attach_domain,after,5,7b 1a 98 ff 00 00 00 00,*(u64 *)(r10 - 0x68) = r1,spill/restore
+cpu_attach_domain,after,6,bf 18 00 00 00 00 00 00,r8 = r1,operand/ALU
+cpu_attach_domain,after,7,79 87 00 00 00 00 00 00,r7 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,after,8,15 07 3e 00 00 00 00 00,if r7 == 0x0 goto +0x3e <LBB0_22>,branch
+cpu_attach_domain,after,9,61 86 3c 00 00 00 00 00,r6 = *(u32 *)(r8 + 0x3c),load/store
+cpu_attach_domain,after,10,81 79 3c 00 00 00 00 00,r9 = *(s32 *)(r7 + 0x3c),load/store
+cpu_attach_domain,after,11,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,12,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,13,56 00 17 00 00 00 00 00,if w0 != 0x0 goto +0x17 <LBB0_8>,branch
+cpu_attach_domain,after,14,79 81 a8 00 00 00 00 00,r1 = *(u64 *)(r8 + 0xa8),load/store
+cpu_attach_domain,after,15,79 72 a8 00 00 00 00 00,r2 = *(u64 *)(r7 + 0xa8),load/store
+cpu_attach_domain,after,16,ac 12 00 00 00 00 00 00,w2 ^= w1,operand/ALU
+cpu_attach_domain,after,17,57 02 00 00 ff 00 00 00,r2 &= 0xff,operand/ALU
+cpu_attach_domain,after,18,55 02 2e 00 00 00 00 00,if r2 != 0x0 goto +0x2e <LBB0_19>,branch
+cpu_attach_domain,after,19,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,after,20,7b 1a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r1,spill/restore
+cpu_attach_domain,after,21,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,after,22,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,23,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,after,24,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,after,25,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,26,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,after,27,18 02 00 00 10 c0 ff ff 00 00 00 00 00 00 00 00,r2 = 0xffffc010 ll,operand/ALU
+cpu_attach_domain,after,29,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,after,30,79 a2 a0 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,31,1d 02 01 00 00 00 00 00,if r2 == r0 goto +0x1 <LBB0_7>,branch
+cpu_attach_domain,after,32,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,after,33,a4 06 00 00 ff ff ff ff,w6 ^= -0x1,operand/ALU
+cpu_attach_domain,after,34,bf 62 20 00 00 00 00 00,r2 = (s32)r6,operand/ALU
+cpu_attach_domain,after,35,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,after,36,55 01 1c 00 00 00 00 00,if r1 != 0x0 goto +0x1c <LBB0_19>,branch
+cpu_attach_domain,after,37,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,after,38,7b 18 00 00 00 00 00 00,*(u64 *)(r8 + 0x0) = r1,load/store
+cpu_attach_domain,after,39,79 72 98 00 00 00 00 00,r2 = *(u64 *)(r7 + 0x98),load/store
+cpu_attach_domain,after,40,15 02 03 00 00 00 00 00,if r2 == 0x0 goto +0x3 <LBB0_10>,branch
+cpu_attach_domain,after,41,7b 28 98 00 00 00 00 00,*(u64 *)(r8 + 0x98) = r2,load/store
+cpu_attach_domain,after,42,7a 07 98 00 00 00 00 00,*(u64 *)(r7 + 0x98) = 0x0,load/store
+cpu_attach_domain,after,43,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,after,44,15 01 0b 00 00 00 00 00,if r1 == 0x0 goto +0xb <LBB0_16>,branch
+cpu_attach_domain,after,45,7b 81 08 00 00 00 00 00,*(u64 *)(r1 + 0x8) = r8,load/store
+cpu_attach_domain,after,46,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,after,47,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_13>,branch
+cpu_attach_domain,after,48,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,49,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,50,79 11 10 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x10),load/store
+cpu_attach_domain,after,51,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_15>,branch
+cpu_attach_domain,after,52,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,53,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,54,61 82 3c 00 00 00 00 00,r2 = *(u32 *)(r8 + 0x3c),load/store
+cpu_attach_domain,after,55,63 21 24 00 00 00 00 00,*(u32 *)(r1 + 0x24) = r2,load/store
+cpu_attach_domain,after,56,61 71 3c 00 00 00 00 00,r1 = *(u32 *)(r7 + 0x3c),load/store
+cpu_attach_domain,after,57,54 01 00 00 00 10 00 00,w1 &= 0x1000,operand/ALU
+cpu_attach_domain,after,58,16 01 03 00 00 00 00 00,if w1 == 0x0 goto +0x3 <LBB0_18>,branch
+cpu_attach_domain,after,59,61 81 3c 00 00 00 00 00,r1 = *(u32 *)(r8 + 0x3c),load/store
+cpu_attach_domain,after,60,44 01 00 00 00 10 00 00,w1 |= 0x1000,operand/ALU
+cpu_attach_domain,after,61,63 18 3c 00 00 00 00 00,*(u32 *)(r8 + 0x3c) = r1,load/store
+cpu_attach_domain,after,62,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,63,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,64,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_20>,branch
+cpu_attach_domain,after,65,79 88 00 00 00 00 00 00,r8 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,after,66,15 08 04 00 00 00 00 00,if r8 == 0x0 goto +0x4 <LBB0_22>,branch
+cpu_attach_domain,after,67,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,68,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_20+0x20>,branch
+cpu_attach_domain,after,69,06 00 00 00 b7 03 00 00,gotol +0x3b7 <LBB0_145>,branch
+cpu_attach_domain,after,70,05 00 c0 ff 00 00 00 00,goto -0x40 <LBB0_2>,branch
+cpu_attach_domain,after,71,79 a7 98 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x68),spill/restore
+cpu_attach_domain,after,72,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,73,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,74,bf 72 00 00 00 00 00 00,r2 = r7,operand/ALU
+cpu_attach_domain,after,75,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,76,16 00 13 00 00 00 00 00,if w0 == 0x0 goto +0x13 <LBB0_29>,branch
+cpu_attach_domain,after,77,79 76 00 00 00 00 00 00,r6 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,after,78,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,79,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,80,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,after,81,15 06 0e 00 00 00 00 00,if r6 == 0x0 goto +0xe <LBB0_29>,branch
+cpu_attach_domain,after,82,79 61 10 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x10),load/store
+cpu_attach_domain,after,83,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_26>,branch
+cpu_attach_domain,after,84,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,85,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,86,62 01 24 00 00 00 00 00,*(u32 *)(r1 + 0x24) = 0x0,load/store
+cpu_attach_domain,after,87,79 62 10 00 00 00 00 00,r2 = *(u64 *)(r6 + 0x10),load/store
+cpu_attach_domain,after,88,1d 21 04 00 00 00 00 00,if r1 == r2 goto +0x4 <LBB0_28>,branch
+cpu_attach_domain,after,89,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,90,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_26+0x30>,branch
+cpu_attach_domain,after,91,06 00 00 00 a1 03 00 00,gotol +0x3a1 <LBB0_145>,branch
+cpu_attach_domain,after,92,05 00 f9 ff 00 00 00 00,goto -0x7 <LBB0_26>,branch
+cpu_attach_domain,after,93,7a 06 08 00 00 00 00 00,*(u64 *)(r6 + 0x8) = 0x0,load/store
+cpu_attach_domain,after,94,bf 62 00 00 00 00 00 00,r2 = r6,operand/ALU
+cpu_attach_domain,after,95,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,96,7b 2a 50 ff 00 00 00 00,*(u64 *)(r10 - 0xb0) = r2,spill/restore
+cpu_attach_domain,after,97,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,after,98,7b 1a 58 ff 00 00 00 00,*(u64 *)(r10 - 0xa8) = r1,spill/restore
+cpu_attach_domain,after,99,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,after,100,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,101,7b 0a 40 ff 00 00 00 00,*(u64 *)(r10 - 0xc0) = r0,spill/restore
+cpu_attach_domain,after,102,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,104,71 11 00 00 00 00 00 00,r1 = *(u8 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,105,16 01 18 00 00 00 00 00,if w1 == 0x0 goto +0x18 <LBB0_32>,branch
+cpu_attach_domain,after,106,79 a6 50 ff 00 00 00 00,r6 = *(u64 *)(r10 - 0xb0),spill/restore
+cpu_attach_domain,after,107,55 06 55 00 00 00 00 00,if r6 != 0x0 goto +0x55 <LBB0_33>,branch
+cpu_attach_domain,after,108,79 a1 58 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,after,109,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,110,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,112,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,113,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,114,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,115,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,116,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,117,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,118,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,119,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,121,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,122,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,123,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,124,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,125,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,126,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,127,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,129,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,130,79 a6 40 ff 00 00 00 00,r6 = *(u64 *)(r10 - 0xc0),spill/restore
+cpu_attach_domain,after,131,bf 61 00 00 00 00 00 00,r1 = r6,operand/ALU
+cpu_attach_domain,after,132,79 a2 48 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xb8),spill/restore
+cpu_attach_domain,after,133,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,134,55 06 01 00 00 00 00 00,if r6 != 0x0 goto +0x1 <LBB0_84>,branch
+cpu_attach_domain,after,135,05 00 81 03 00 00 00 00,goto +0x381 <LBB0_83>,branch
+cpu_attach_domain,after,136,79 67 10 0a 00 00 00 00,r7 = *(u64 *)(r6 + 0xa10),load/store
+cpu_attach_domain,after,137,79 a1 50 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xb0),spill/restore
+cpu_attach_domain,after,138,7b 16 10 0a 00 00 00 00,*(u64 *)(r6 + 0xa10) = r1,load/store
+cpu_attach_domain,after,139,79 a2 58 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,after,140,bf 23 00 00 00 00 00 00,r3 = r2,operand/ALU
+cpu_attach_domain,after,141,77 03 00 00 03 00 00 00,r3 >>= 0x3,operand/ALU
+cpu_attach_domain,after,142,57 03 00 00 f8 ff ff 1f,r3 &= 0x1ffffff8,operand/ALU
+cpu_attach_domain,after,143,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,145,0f 31 00 00 00 00 00 00,r1 += r3,operand/ALU
+cpu_attach_domain,after,146,57 02 00 00 3f 00 00 00,r2 &= 0x3f,operand/ALU
+cpu_attach_domain,after,147,b7 35 40 52 09 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,148,85 40 00 00 24 95 00 00,call 0x9524,boundary call
+cpu_attach_domain,after,149,15 07 08 00 00 00 00 00,if r7 == 0x0 goto +0x8 <LBB0_88>,branch
+cpu_attach_domain,after,150,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,151,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_87>,branch
+cpu_attach_domain,after,152,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,153,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,154,07 07 00 00 88 00 00 00,r7 += 0x88,operand/ALU
+cpu_attach_domain,after,155,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,156,bf 02 00 00 00 00 00 00,r2 = r0,operand/ALU
+cpu_attach_domain,after,157,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,158,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,after,159,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,160,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_90>,branch
+cpu_attach_domain,after,161,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,162,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,163,b4 07 00 00 01 00 00 00,w7 = 0x1,operand/ALU
+cpu_attach_domain,after,164,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,after,165,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,after,166,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,after,167,7b 2a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r2,spill/restore
+cpu_attach_domain,after,168,b7 09 00 00 00 00 00 00,r9 = 0x0,operand/ALU
+cpu_attach_domain,after,169,15 01 bf 02 00 00 00 00,if r1 == 0x0 goto +0x2bf <LBB0_99>,branch
+cpu_attach_domain,after,170,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,171,54 02 00 00 00 02 00 00,w2 &= 0x200,operand/ALU
+cpu_attach_domain,after,172,bc 83 00 00 00 00 00 00,w3 = w8,operand/ALU
+cpu_attach_domain,after,173,7b 3a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r3,spill/restore
+cpu_attach_domain,after,174,16 02 ba 02 00 00 00 00,if w2 == 0x0 goto +0x2ba <LBB0_99>,branch
+cpu_attach_domain,after,175,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,176,79 61 00 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,after,177,55 01 07 00 00 00 00 00,if r1 != 0x0 goto +0x7 <LBB0_93>,branch
+cpu_attach_domain,after,178,b4 00 00 00 08 00 00 00,w0 = 0x8,operand/ALU
+cpu_attach_domain,after,179,79 61 a8 00 00 00 00 00,r1 = *(u64 *)(r6 + 0xa8),load/store
+cpu_attach_domain,after,180,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,after,181,15 01 9b 02 00 00 00 00,if r1 == 0x0 goto +0x29b <LBB0_98>,branch
+cpu_attach_domain,after,182,b7 30 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,183,85 40 00 00 f0 95 00 00,call 0x95f0,boundary call
+cpu_attach_domain,after,184,05 00 98 02 00 00 00 00,goto +0x298 <LBB0_98>,branch
+cpu_attach_domain,after,185,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,186,54 02 00 00 00 02 00 00,w2 &= 0x200,operand/ALU
+cpu_attach_domain,after,187,16 02 f6 ff 00 00 00 00,if w2 == 0x0 goto -0xa <LBB0_96>,branch
+cpu_attach_domain,after,188,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,189,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_93+0x30>,branch
+cpu_attach_domain,after,190,06 00 00 00 3e 03 00 00,gotol +0x33e <LBB0_145>,branch
+cpu_attach_domain,after,191,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,192,05 00 ef ff 00 00 00 00,goto -0x11 <LBB0_95>,branch
+cpu_attach_domain,after,193,79 a7 58 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,after,194,7b 7a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r7,spill/restore
+cpu_attach_domain,after,195,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,197,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,198,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,199,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,200,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,201,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,202,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,203,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,204,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,206,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,207,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,208,7b 1a 90 ff 00 00 00 00,*(u64 *)(r10 - 0x70) = r1,spill/restore
+cpu_attach_domain,after,209,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,210,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,211,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,212,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,213,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,214,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,216,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,217,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,218,57 01 00 00 3f 00 00 00,r1 &= 0x3f,operand/ALU
+cpu_attach_domain,after,219,b7 02 00 00 01 00 00 00,r2 = 0x1,operand/ALU
+cpu_attach_domain,after,220,6f 12 00 00 00 00 00 00,r2 <<= r1,operand/ALU
+cpu_attach_domain,after,221,7b 2a 68 ff 00 00 00 00,*(u64 *)(r10 - 0x98) = r2,spill/restore
+cpu_attach_domain,after,222,77 07 00 00 06 00 00 00,r7 >>= 0x6,operand/ALU
+cpu_attach_domain,after,223,7b 7a 60 ff 00 00 00 00,*(u64 *)(r10 - 0xa0) = r7,spill/restore
+cpu_attach_domain,after,224,18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r9 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,226,7b 6a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r6,spill/restore
+cpu_attach_domain,after,227,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,228,61 71 3c 00 00 00 00 00,r1 = *(u32 *)(r7 + 0x3c),load/store
+cpu_attach_domain,after,229,7b 1a 98 ff 00 00 00 00,*(u64 *)(r10 - 0x68) = r1,spill/restore
+cpu_attach_domain,after,230,18 06 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r6 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,232,79 78 10 00 00 00 00 00,r8 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,after,233,7a 09 00 00 00 00 00 00,*(u64 *)(r9 + 0x0) = 0x0,load/store
+cpu_attach_domain,after,234,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,236,7b 1a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r1,spill/restore
+cpu_attach_domain,after,237,79 a1 90 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x70),spill/restore
+cpu_attach_domain,after,238,7b 1a c8 ff 00 00 00 00,*(u64 *)(r10 - 0x38) = r1,spill/restore
+cpu_attach_domain,after,239,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,240,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,242,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,243,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,244,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,245,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,246,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,247,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,248,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,249,7b 6a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r6,spill/restore
+cpu_attach_domain,after,250,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,251,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,252,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,253,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,254,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,255,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,257,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,258,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,260,61 11 00 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,261,79 72 80 00 00 00 00 00,r2 = *(u64 *)(r7 + 0x80),load/store
+cpu_attach_domain,after,262,7b 2a c8 ff 00 00 00 00,*(u64 *)(r10 - 0x38) = r2,spill/restore
+cpu_attach_domain,after,263,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,264,07 07 00 00 a8 00 00 00,r7 += 0xa8,operand/ALU
+cpu_attach_domain,after,265,7b 7a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r7,spill/restore
+cpu_attach_domain,after,266,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,268,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,269,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,270,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,271,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,272,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,273,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,274,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,275,18 09 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r9 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,277,7b 6a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r6,spill/restore
+cpu_attach_domain,after,278,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,279,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,280,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,281,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,282,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,283,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,285,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,286,79 a2 60 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xa0),spill/restore
+cpu_attach_domain,after,287,67 02 00 00 03 00 00 00,r2 <<= 0x3,operand/ALU
+cpu_attach_domain,after,288,7b 7a 80 ff 00 00 00 00,*(u64 *)(r10 - 0x80) = r7,spill/restore
+cpu_attach_domain,after,289,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,290,0f 21 00 00 00 00 00 00,r1 += r2,operand/ALU
+cpu_attach_domain,after,291,71 12 00 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,292,71 13 01 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x1),load/store
+cpu_attach_domain,after,293,67 03 00 00 08 00 00 00,r3 <<= 0x8,operand/ALU
+cpu_attach_domain,after,294,4f 23 00 00 00 00 00 00,r3 |= r2,operand/ALU
+cpu_attach_domain,after,295,71 14 02 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x2),load/store
+cpu_attach_domain,after,296,67 04 00 00 10 00 00 00,r4 <<= 0x10,operand/ALU
+cpu_attach_domain,after,297,71 12 03 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x3),load/store
+cpu_attach_domain,after,298,67 02 00 00 18 00 00 00,r2 <<= 0x18,operand/ALU
+cpu_attach_domain,after,299,4f 42 00 00 00 00 00 00,r2 |= r4,operand/ALU
+cpu_attach_domain,after,300,4f 32 00 00 00 00 00 00,r2 |= r3,operand/ALU
+cpu_attach_domain,after,301,71 13 04 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x4),load/store
+cpu_attach_domain,after,302,71 14 05 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x5),load/store
+cpu_attach_domain,after,303,64 04 00 00 08 00 00 00,w4 <<= 0x8,operand/ALU
+cpu_attach_domain,after,304,4c 34 00 00 00 00 00 00,w4 |= w3,operand/ALU
+cpu_attach_domain,after,305,71 13 06 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x6),load/store
+cpu_attach_domain,after,306,64 03 00 00 10 00 00 00,w3 <<= 0x10,operand/ALU
+cpu_attach_domain,after,307,71 11 07 00 00 00 00 00,r1 = *(u8 *)(r1 + 0x7),load/store
+cpu_attach_domain,after,308,64 01 00 00 18 00 00 00,w1 <<= 0x18,operand/ALU
+cpu_attach_domain,after,309,4c 31 00 00 00 00 00 00,w1 |= w3,operand/ALU
+cpu_attach_domain,after,310,4c 41 00 00 00 00 00 00,w1 |= w4,operand/ALU
+cpu_attach_domain,after,311,67 01 00 00 20 00 00 00,r1 <<= 0x20,operand/ALU
+cpu_attach_domain,after,312,4f 21 00 00 00 00 00 00,r1 |= r2,operand/ALU
+cpu_attach_domain,after,313,79 a2 68 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x98),spill/restore
+cpu_attach_domain,after,314,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,after,315,55 01 14 00 00 00 00 00,if r1 != 0x0 goto +0x14 <LBB0_36>,branch
+cpu_attach_domain,after,316,79 a1 58 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,after,317,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,318,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,320,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,321,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,322,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,323,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,324,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,325,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,326,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,327,7b 9a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r9,spill/restore
+cpu_attach_domain,after,328,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,329,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,330,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,331,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,332,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,333,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,335,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,336,15 08 31 00 00 00 00 00,if r8 == 0x0 goto +0x31 <LBB0_39>,branch
+cpu_attach_domain,after,337,79 a2 60 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0xa0),spill/restore
+cpu_attach_domain,after,338,67 02 00 00 03 00 00 00,r2 <<= 0x3,operand/ALU
+cpu_attach_domain,after,339,bf 81 00 00 00 00 00 00,r1 = r8,operand/ALU
+cpu_attach_domain,after,340,0f 21 00 00 00 00 00 00,r1 += r2,operand/ALU
+cpu_attach_domain,after,341,71 12 28 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x28),load/store
+cpu_attach_domain,after,342,71 13 29 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x29),load/store
+cpu_attach_domain,after,343,67 03 00 00 08 00 00 00,r3 <<= 0x8,operand/ALU
+cpu_attach_domain,after,344,4f 23 00 00 00 00 00 00,r3 |= r2,operand/ALU
+cpu_attach_domain,after,345,71 14 2a 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x2a),load/store
+cpu_attach_domain,after,346,67 04 00 00 10 00 00 00,r4 <<= 0x10,operand/ALU
+cpu_attach_domain,after,347,71 12 2b 00 00 00 00 00,r2 = *(u8 *)(r1 + 0x2b),load/store
+cpu_attach_domain,after,348,67 02 00 00 18 00 00 00,r2 <<= 0x18,operand/ALU
+cpu_attach_domain,after,349,4f 42 00 00 00 00 00 00,r2 |= r4,operand/ALU
+cpu_attach_domain,after,350,4f 32 00 00 00 00 00 00,r2 |= r3,operand/ALU
+cpu_attach_domain,after,351,71 13 2c 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x2c),load/store
+cpu_attach_domain,after,352,71 14 2d 00 00 00 00 00,r4 = *(u8 *)(r1 + 0x2d),load/store
+cpu_attach_domain,after,353,64 04 00 00 08 00 00 00,w4 <<= 0x8,operand/ALU
+cpu_attach_domain,after,354,4c 34 00 00 00 00 00 00,w4 |= w3,operand/ALU
+cpu_attach_domain,after,355,71 13 2e 00 00 00 00 00,r3 = *(u8 *)(r1 + 0x2e),load/store
+cpu_attach_domain,after,356,64 03 00 00 10 00 00 00,w3 <<= 0x10,operand/ALU
+cpu_attach_domain,after,357,71 11 2f 00 00 00 00 00,r1 = *(u8 *)(r1 + 0x2f),load/store
+cpu_attach_domain,after,358,64 01 00 00 18 00 00 00,w1 <<= 0x18,operand/ALU
+cpu_attach_domain,after,359,4c 31 00 00 00 00 00 00,w1 |= w3,operand/ALU
+cpu_attach_domain,after,360,4c 41 00 00 00 00 00 00,w1 |= w4,operand/ALU
+cpu_attach_domain,after,361,67 01 00 00 20 00 00 00,r1 <<= 0x20,operand/ALU
+cpu_attach_domain,after,362,4f 21 00 00 00 00 00 00,r1 |= r2,operand/ALU
+cpu_attach_domain,after,363,79 a2 68 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x98),spill/restore
+cpu_attach_domain,after,364,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,after,365,55 01 14 00 00 00 00 00,if r1 != 0x0 goto +0x14 <LBB0_39>,branch
+cpu_attach_domain,after,366,79 a1 58 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0xa8),spill/restore
+cpu_attach_domain,after,367,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,368,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,370,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,371,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,372,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,373,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,374,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,375,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,376,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,377,7b 9a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r9,spill/restore
+cpu_attach_domain,after,378,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,379,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,380,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,381,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,382,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,383,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,385,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,386,7b 8a 88 ff 00 00 00 00,*(u64 *)(r10 - 0x78) = r8,spill/restore
+cpu_attach_domain,after,387,b7 07 00 00 00 00 00 00,r7 = 0x0,operand/ALU
+cpu_attach_domain,after,388,b7 08 00 00 ff ff ff ff,r8 = -0x1,operand/ALU
+cpu_attach_domain,after,389,79 a1 98 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x68),spill/restore
+cpu_attach_domain,after,390,54 01 00 00 ff 3f 00 00,w1 &= 0x3fff,operand/ALU
+cpu_attach_domain,after,391,7b 1a 98 ff 00 00 00 00,*(u64 *)(r10 - 0x68) = r1,spill/restore
+cpu_attach_domain,after,392,b7 01 00 00 ff ff ff ff,r1 = -0x1,operand/ALU
+cpu_attach_domain,after,393,6f 71 00 00 00 00 00 00,r1 <<= r7,operand/ALU
+cpu_attach_domain,after,394,79 a2 98 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x68),spill/restore
+cpu_attach_domain,after,395,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,after,396,15 01 5b 00 00 00 00 00,if r1 == 0x0 goto +0x5b <LBB0_52>,branch
+cpu_attach_domain,after,397,b7 30 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,398,85 40 00 00 f0 95 00 00,call 0x95f0,boundary call
+cpu_attach_domain,after,399,bf 07 00 00 00 00 00 00,r7 = r0,operand/ALU
+cpu_attach_domain,after,400,26 07 57 00 0d 00 00 00,if w7 > 0xd goto +0x57 <LBB0_52>,branch
+cpu_attach_domain,after,401,bf 79 00 00 00 00 00 00,r9 = r7,operand/ALU
+cpu_attach_domain,after,402,67 09 00 00 20 00 00 00,r9 <<= 0x20,operand/ALU
+cpu_attach_domain,after,403,77 09 00 00 20 00 00 00,r9 >>= 0x20,operand/ALU
+cpu_attach_domain,after,404,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,after,405,67 01 00 00 04 00 00 00,r1 <<= 0x4,operand/ALU
+cpu_attach_domain,after,406,18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r2 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,408,0f 12 00 00 00 00 00 00,r2 += r1,operand/ALU
+cpu_attach_domain,after,409,b7 03 00 00 01 00 00 00,r3 = 0x1,operand/ALU
+cpu_attach_domain,after,410,6f 93 00 00 00 00 00 00,r3 <<= r9,operand/ALU
+cpu_attach_domain,after,411,61 26 00 00 00 00 00 00,r6 = *(u32 *)(r2 + 0x0),load/store
+cpu_attach_domain,after,412,bc 61 00 00 00 00 00 00,w1 = w6,operand/ALU
+cpu_attach_domain,after,413,54 01 00 00 01 00 00 00,w1 &= 0x1,operand/ALU
+cpu_attach_domain,after,414,16 01 23 00 00 00 00 00,if w1 == 0x0 goto +0x23 <LBB0_46>,branch
+cpu_attach_domain,after,415,79 a1 a0 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,416,79 11 08 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x8),load/store
+cpu_attach_domain,after,417,15 01 20 00 00 00 00 00,if r1 == 0x0 goto +0x20 <LBB0_46>,branch
+cpu_attach_domain,after,418,61 11 3c 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,419,5c 31 00 00 00 00 00 00,w1 &= w3,operand/ALU
+cpu_attach_domain,after,420,56 01 1d 00 00 00 00 00,if w1 != 0x0 goto +0x1d <LBB0_46>,branch
+cpu_attach_domain,after,421,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,after,422,67 01 00 00 04 00 00 00,r1 <<= 0x4,operand/ALU
+cpu_attach_domain,after,423,18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r2 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,425,0f 12 00 00 00 00 00 00,r2 += r1,operand/ALU
+cpu_attach_domain,after,426,79 21 08 00 00 00 00 00,r1 = *(u64 *)(r2 + 0x8),load/store
+cpu_attach_domain,after,427,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,428,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,430,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,431,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,432,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,433,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,434,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,435,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,436,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,437,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,439,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,440,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,441,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,442,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,443,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,444,7b 3a 70 ff 00 00 00 00,*(u64 *)(r10 - 0x90) = r3,spill/restore
+cpu_attach_domain,after,445,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,446,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,448,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,449,79 a3 70 ff 00 00 00 00,r3 = *(u64 *)(r10 - 0x90),spill/restore
+cpu_attach_domain,after,450,54 06 00 00 02 00 00 00,w6 &= 0x2,operand/ALU
+cpu_attach_domain,after,451,16 06 20 00 00 00 00 00,if w6 == 0x0 goto +0x20 <LBB0_50>,branch
+cpu_attach_domain,after,452,79 a1 a0 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,453,79 11 00 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,454,15 01 1d 00 00 00 00 00,if r1 == 0x0 goto +0x1d <LBB0_50>,branch
+cpu_attach_domain,after,455,61 11 3c 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,456,5c 31 00 00 00 00 00 00,w1 &= w3,operand/ALU
+cpu_attach_domain,after,457,56 01 1a 00 00 00 00 00,if w1 != 0x0 goto +0x1a <LBB0_50>,branch
+cpu_attach_domain,after,458,67 09 00 00 04 00 00 00,r9 <<= 0x4,operand/ALU
+cpu_attach_domain,after,459,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,461,0f 91 00 00 00 00 00 00,r1 += r9,operand/ALU
+cpu_attach_domain,after,462,79 11 08 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x8),load/store
+cpu_attach_domain,after,463,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,464,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,466,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,467,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,468,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,469,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,470,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,471,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,472,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,473,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,475,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,476,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,477,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,478,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,479,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,480,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,481,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,483,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,484,07 08 00 00 01 00 00 00,r8 += 0x1,operand/ALU
+cpu_attach_domain,after,485,25 08 02 00 0c 00 00 00,if r8 > 0xc goto +0x2 <LBB0_52>,branch
+cpu_attach_domain,after,486,04 07 00 00 01 00 00 00,w7 += 0x1,operand/ALU
+cpu_attach_domain,after,487,a5 07 a0 ff 0e 00 00 00,if r7 < 0xe goto -0x60 <LBB0_40>,branch
+cpu_attach_domain,after,488,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,490,7b 1a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r1,spill/restore
+cpu_attach_domain,after,491,79 a1 90 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x70),spill/restore
+cpu_attach_domain,after,492,04 01 00 00 01 00 00 00,w1 += 0x1,operand/ALU
+cpu_attach_domain,after,493,7b 1a 90 ff 00 00 00 00,*(u64 *)(r10 - 0x70) = r1,spill/restore
+cpu_attach_domain,after,494,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,495,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,497,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,498,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,499,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,500,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,501,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,502,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,503,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,504,18 08 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r8 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,506,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,507,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,508,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,509,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,510,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,511,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,512,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,514,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,515,18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r9 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,517,79 a6 88 ff 00 00 00 00,r6 = *(u64 *)(r10 - 0x78),spill/restore
+cpu_attach_domain,after,518,18 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r7 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,520,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,522,15 06 da 00 00 00 00 00,if r6 == 0x0 goto +0xda <LBB0_75>,branch
+cpu_attach_domain,after,523,18 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r7 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,525,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,527,79 61 28 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x28),load/store
+cpu_attach_domain,after,528,bf 13 00 00 00 00 00 00,r3 = r1,operand/ALU
+cpu_attach_domain,after,529,57 03 00 00 ff 00 00 00,r3 &= 0xff,operand/ALU
+cpu_attach_domain,after,530,15 03 d2 00 00 00 00 00,if r3 == 0x0 goto +0xd2 <LBB0_75>,branch
+cpu_attach_domain,after,531,79 92 00 00 00 00 00 00,r2 = *(u64 *)(r9 + 0x0),load/store
+cpu_attach_domain,after,532,79 a5 a0 ff 00 00 00 00,r5 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,533,61 55 3c 00 00 00 00 00,r5 = *(u32 *)(r5 + 0x3c),load/store
+cpu_attach_domain,after,534,54 05 00 00 00 20 00 00,w5 &= 0x2000,operand/ALU
+cpu_attach_domain,after,535,56 05 05 00 00 00 00 00,if w5 != 0x0 goto +0x5 <LBB0_57>,branch
+cpu_attach_domain,after,536,18 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r7 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,538,bf 25 00 00 00 00 00 00,r5 = r2,operand/ALU
+cpu_attach_domain,after,539,5f 35 00 00 00 00 00 00,r5 &= r3,operand/ALU
+cpu_attach_domain,after,540,55 05 c8 00 00 00 00 00,if r5 != 0x0 goto +0xc8 <LBB0_75>,branch
+cpu_attach_domain,after,541,4f 12 00 00 00 00 00 00,r2 |= r1,operand/ALU
+cpu_attach_domain,after,542,7b 29 00 00 00 00 00 00,*(u64 *)(r9 + 0x0) = r2,load/store
+cpu_attach_domain,after,543,79 61 18 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x18),load/store
+cpu_attach_domain,after,544,55 01 02 00 00 00 00 00,if r1 != 0x0 goto +0x2 <LBB0_59>,branch
+cpu_attach_domain,after,545,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,546,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,547,bf 67 00 00 00 00 00 00,r7 = r6,operand/ALU
+cpu_attach_domain,after,548,bf 78 00 00 00 00 00 00,r8 = r7,operand/ALU
+cpu_attach_domain,after,549,07 08 00 00 28 00 00 00,r8 += 0x28,operand/ALU
+cpu_attach_domain,after,550,07 01 00 00 2c 00 00 00,r1 += 0x2c,operand/ALU
+cpu_attach_domain,after,551,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,after,552,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,553,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,after,554,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,after,555,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,556,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,558,61 11 00 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,559,7b 8a c8 ff 00 00 00 00,*(u64 *)(r10 - 0x38) = r8,spill/restore
+cpu_attach_domain,after,560,7b 1a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r1,spill/restore
+cpu_attach_domain,after,561,67 00 00 00 20 00 00 00,r0 <<= 0x20,operand/ALU
+cpu_attach_domain,after,562,77 00 00 00 20 00 00 00,r0 >>= 0x20,operand/ALU
+cpu_attach_domain,after,563,7b 0a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r0,spill/restore
+cpu_attach_domain,after,564,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,566,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,567,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,568,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,569,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,570,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,571,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,572,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,573,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,575,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,576,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,577,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,578,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,579,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,580,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,581,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,583,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,584,79 77 18 00 00 00 00 00,r7 = *(u64 *)(r7 + 0x18),load/store
+cpu_attach_domain,after,585,79 a1 a0 ff 00 00 00 00,r1 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,586,61 11 3c 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,587,54 01 00 00 00 20 00 00,w1 &= 0x2000,operand/ALU
+cpu_attach_domain,after,588,16 01 29 00 00 00 00 00,if w1 == 0x0 goto +0x29 <LBB0_64>,branch
+cpu_attach_domain,after,589,55 07 02 00 00 00 00 00,if r7 != 0x0 goto +0x2 <LBB0_62>,branch
+cpu_attach_domain,after,590,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,591,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,592,bf 79 00 00 00 00 00 00,r9 = r7,operand/ALU
+cpu_attach_domain,after,593,07 09 00 00 30 00 00 00,r9 += 0x30,operand/ALU
+cpu_attach_domain,after,594,bf 91 00 00 00 00 00 00,r1 = r9,operand/ALU
+cpu_attach_domain,after,595,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,after,596,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,597,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,after,598,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,after,599,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,600,79 81 00 00 00 00 00 00,r1 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,after,601,ac 01 00 00 00 00 00 00,w1 ^= w0,operand/ALU
+cpu_attach_domain,after,602,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,after,603,15 01 1a 00 00 00 00 00,if r1 == 0x0 goto +0x1a <LBB0_64>,branch
+cpu_attach_domain,after,604,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,606,61 11 00 00 00 00 00 00,r1 = *(u32 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,607,7b 9a c0 ff 00 00 00 00,*(u64 *)(r10 - 0x40) = r9,spill/restore
+cpu_attach_domain,after,608,7b 1a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r1,spill/restore
+cpu_attach_domain,after,609,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,611,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,612,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,613,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,614,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,615,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,616,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,617,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,618,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,620,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,621,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,622,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,623,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,624,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,625,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,626,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,628,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,629,79 67 18 00 00 00 00 00,r7 = *(u64 *)(r6 + 0x18),load/store
+cpu_attach_domain,after,630,55 07 02 00 00 00 00 00,if r7 != 0x0 goto +0x2 <LBB0_66>,branch
+cpu_attach_domain,after,631,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,632,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,633,07 07 00 00 08 00 00 00,r7 += 0x8,operand/ALU
+cpu_attach_domain,after,634,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,635,b7 02 00 00 00 00 00 00,r2 = 0x0,operand/ALU
+cpu_attach_domain,after,636,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,637,b7 04 00 00 00 00 00 00,r4 = 0x0,operand/ALU
+cpu_attach_domain,after,638,b7 05 00 00 00 00 00 00,r5 = 0x0,operand/ALU
+cpu_attach_domain,after,639,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,640,15 00 15 00 00 04 00 00,if r0 == 0x400 goto +0x15 <LBB0_68>,branch
+cpu_attach_domain,after,641,7b 0a b8 ff 00 00 00 00,*(u64 *)(r10 - 0x48) = r0,spill/restore
+cpu_attach_domain,after,642,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,644,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,645,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,646,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,647,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,648,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,649,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,650,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,651,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,653,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,654,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,655,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,656,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,657,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,658,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,659,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,661,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,662,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,663,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,after,664,18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r9 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,666,5d 16 1b 00 00 00 00 00,if r6 != r1 goto +0x1b <LBB0_72>,branch
+cpu_attach_domain,after,667,79 71 08 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x8),load/store
+cpu_attach_domain,after,668,15 01 19 00 00 00 00 00,if r1 == 0x0 goto +0x19 <LBB0_72>,branch
+cpu_attach_domain,after,669,79 11 a8 00 00 00 00 00,r1 = *(u64 *)(r1 + 0xa8),load/store
+cpu_attach_domain,after,670,79 82 00 00 00 00 00 00,r2 = *(u64 *)(r8 + 0x0),load/store
+cpu_attach_domain,after,671,ac 12 00 00 00 00 00 00,w2 ^= w1,operand/ALU
+cpu_attach_domain,after,672,57 02 00 00 ff 00 00 00,r2 &= 0xff,operand/ALU
+cpu_attach_domain,after,673,15 02 14 00 00 00 00 00,if r2 == 0x0 goto +0x14 <LBB0_72>,branch
+cpu_attach_domain,after,674,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,676,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,677,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,678,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,679,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,680,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,681,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,682,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,683,18 01 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r1 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,685,7b 1a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r1,spill/restore
+cpu_attach_domain,after,686,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,687,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,688,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,689,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,690,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,691,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,693,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,694,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,696,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,697,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,698,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,699,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,700,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,701,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,702,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,703,18 08 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r8 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,705,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,706,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,707,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,708,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,709,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,710,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,711,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,713,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,714,79 66 00 00 00 00 00 00,r6 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,after,715,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,after,716,1d 16 36 00 00 00 00 00,if r6 == r1 goto +0x36 <LBB0_76>,branch
+cpu_attach_domain,after,717,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,719,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,720,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,721,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,722,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,723,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,724,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,725,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,726,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,727,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,728,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,729,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,730,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,731,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,732,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,734,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,735,79 71 10 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x10),load/store
+cpu_attach_domain,after,736,1d 16 22 00 00 00 00 00,if r6 == r1 goto +0x22 <LBB0_76>,branch
+cpu_attach_domain,after,737,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,738,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_72+0x170>,branch
+cpu_attach_domain,after,739,06 00 00 00 19 01 00 00,gotol +0x119 <LBB0_145>,branch
+cpu_attach_domain,after,740,05 00 21 ff 00 00 00 00,goto -0xdf <LBB0_53>,branch
+cpu_attach_domain,after,741,7b 4a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r4,spill/restore
+cpu_attach_domain,after,742,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,743,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,744,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,745,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,746,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,747,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,748,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,749,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,750,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,751,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,752,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,753,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,754,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,755,7b 7a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r7,spill/restore
+cpu_attach_domain,after,756,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,757,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,758,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,759,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,760,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,761,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,762,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,763,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,764,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,765,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,766,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,767,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,768,bf 74 00 00 00 00 00 00,r4 = r7,operand/ALU
+cpu_attach_domain,after,769,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,770,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,771,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,773,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,774,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,775,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,776,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,777,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,778,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,779,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,780,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,781,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,782,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,783,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,784,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,785,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,786,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,788,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,789,79 91 00 00 00 00 00 00,r1 = *(u64 *)(r9 + 0x0),load/store
+cpu_attach_domain,after,790,79 a2 80 ff 00 00 00 00,r2 = *(u64 *)(r10 - 0x80),spill/restore
+cpu_attach_domain,after,791,79 22 00 00 00 00 00 00,r2 = *(u64 *)(r2 + 0x0),load/store
+cpu_attach_domain,after,792,ac 21 00 00 00 00 00 00,w1 ^= w2,operand/ALU
+cpu_attach_domain,after,793,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,after,794,15 01 12 00 00 00 00 00,if r1 == 0x0 goto +0x12 <LBB0_78>,branch
+cpu_attach_domain,after,795,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,797,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,798,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,799,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,800,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,801,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,802,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,803,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,804,7b 8a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r8,spill/restore
+cpu_attach_domain,after,805,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,806,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,807,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,808,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,809,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,810,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,812,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,813,18 04 00 00 08 00 00 00 00 00 00 00 30 00 00 00,r4 = 0x3000000008 ll,operand/ALU
+cpu_attach_domain,after,815,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,after,816,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,817,15 01 50 fd 00 00 00 00,if r1 == 0x0 goto -0x2b0 <LBB0_32>,branch
+cpu_attach_domain,after,818,79 92 00 00 00 00 00 00,r2 = *(u64 *)(r9 + 0x0),load/store
+cpu_attach_domain,after,819,79 13 a8 00 00 00 00 00,r3 = *(u64 *)(r1 + 0xa8),load/store
+cpu_attach_domain,after,820,a4 03 00 00 ff ff ff ff,w3 ^= -0x1,operand/ALU
+cpu_attach_domain,after,821,5c 32 00 00 00 00 00 00,w2 &= w3,operand/ALU
+cpu_attach_domain,after,822,57 02 00 00 ff 00 00 00,r2 &= 0xff,operand/ALU
+cpu_attach_domain,after,823,15 02 13 00 00 00 00 00,if r2 == 0x0 goto +0x13 <LBB0_81>,branch
+cpu_attach_domain,after,824,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,826,7b 1a b0 ff 00 00 00 00,*(u64 *)(r10 - 0x50) = r1,spill/restore
+cpu_attach_domain,after,827,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,828,07 01 00 00 b0 ff ff ff,r1 += -0x50,operand/ALU
+cpu_attach_domain,after,829,7b 1a f0 ff 00 00 00 00,*(u64 *)(r10 - 0x10) = r1,spill/restore
+cpu_attach_domain,after,830,bf a1 00 00 00 00 00 00,r1 = r10,operand/ALU
+cpu_attach_domain,after,831,07 01 00 00 a8 ff ff ff,r1 += -0x58,operand/ALU
+cpu_attach_domain,after,832,7b 1a e8 ff 00 00 00 00,*(u64 *)(r10 - 0x18) = r1,spill/restore
+cpu_attach_domain,after,833,7b 4a e0 ff 00 00 00 00,*(u64 *)(r10 - 0x20) = r4,spill/restore
+cpu_attach_domain,after,834,bf a5 00 00 00 00 00 00,r5 = r10,operand/ALU
+cpu_attach_domain,after,835,07 05 00 00 e0 ff ff ff,r5 += -0x20,operand/ALU
+cpu_attach_domain,after,836,b4 01 00 00 00 00 00 00,w1 = 0x0,operand/ALU
+cpu_attach_domain,after,837,b4 02 00 00 ff ff ff ff,w2 = -0x1,operand/ALU
+cpu_attach_domain,after,838,b7 03 00 00 00 00 00 00,r3 = 0x0,operand/ALU
+cpu_attach_domain,after,839,18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r4 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,841,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,842,79 71 00 00 00 00 00 00,r1 = *(u64 *)(r7 + 0x0),load/store
+cpu_attach_domain,after,843,15 01 36 fd 00 00 00 00,if r1 == 0x0 goto -0x2ca <LBB0_32>,branch
+cpu_attach_domain,after,844,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,845,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_81+0x20>,branch
+cpu_attach_domain,after,846,06 00 00 00 ae 00 00 00,gotol +0xae <LBB0_145>,branch
+cpu_attach_domain,after,847,7b 1a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r1,spill/restore
+cpu_attach_domain,after,848,05 00 92 fd 00 00 00 00,goto -0x26e <LBB0_34>,branch
+cpu_attach_domain,after,849,7b 0a a0 ff 00 00 00 00,*(u64 *)(r10 - 0x60) = r0,spill/restore
+cpu_attach_domain,after,850,bf 12 00 00 00 00 00 00,r2 = r1,operand/ALU
+cpu_attach_domain,after,851,77 02 00 00 01 00 00 00,r2 >>= 0x1,operand/ALU
+cpu_attach_domain,after,852,57 02 00 00 55 00 00 00,r2 &= 0x55,operand/ALU
+cpu_attach_domain,after,853,1f 21 00 00 00 00 00 00,r1 -= r2,operand/ALU
+cpu_attach_domain,after,854,18 02 00 00 33 33 33 33 00 00 00 00 33 33 33 33,r2 = 0x3333333333333333 ll,operand/ALU
+cpu_attach_domain,after,856,bf 17 00 00 00 00 00 00,r7 = r1,operand/ALU
+cpu_attach_domain,after,857,5f 27 00 00 00 00 00 00,r7 &= r2,operand/ALU
+cpu_attach_domain,after,858,77 01 00 00 02 00 00 00,r1 >>= 0x2,operand/ALU
+cpu_attach_domain,after,859,5f 21 00 00 00 00 00 00,r1 &= r2,operand/ALU
+cpu_attach_domain,after,860,0f 17 00 00 00 00 00 00,r7 += r1,operand/ALU
+cpu_attach_domain,after,861,bf 71 00 00 00 00 00 00,r1 = r7,operand/ALU
+cpu_attach_domain,after,862,77 01 00 00 04 00 00 00,r1 >>= 0x4,operand/ALU
+cpu_attach_domain,after,863,0f 17 00 00 00 00 00 00,r7 += r1,operand/ALU
+cpu_attach_domain,after,864,18 01 00 00 0f 0f 0f 0f 00 00 00 00 0f 0f 0f 0f,r1 = 0xf0f0f0f0f0f0f0f ll,operand/ALU
+cpu_attach_domain,after,866,5f 17 00 00 00 00 00 00,r7 &= r1,operand/ALU
+cpu_attach_domain,after,867,18 01 00 00 01 01 01 01 00 00 00 00 01 01 01 01,r1 = 0x101010101010101 ll,operand/ALU
+cpu_attach_domain,after,869,2f 17 00 00 00 00 00 00,r7 *= r1,load/store
+cpu_attach_domain,after,870,79 69 98 00 00 00 00 00,r9 = *(u64 *)(r6 + 0x98),load/store
+cpu_attach_domain,after,871,77 07 00 00 38 00 00 00,r7 >>= 0x38,operand/ALU
+cpu_attach_domain,after,872,61 a8 78 ff 00 00 00 00,r8 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,873,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,875,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,after,876,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,877,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_101>,branch
+cpu_attach_domain,after,878,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,879,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,880,07 00 00 00 50 6c 01 00,r0 += 0x16c50,operand/ALU
+cpu_attach_domain,after,881,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,after,882,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,884,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,after,885,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,886,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_103>,branch
+cpu_attach_domain,after,887,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,888,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,889,07 00 00 00 58 6c 01 00,r0 += 0x16c58,operand/ALU
+cpu_attach_domain,after,890,63 70 00 00 00 00 00 00,*(u32 *)(r0 + 0x0) = r7,load/store
+cpu_attach_domain,after,891,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,893,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,after,894,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,895,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_105>,branch
+cpu_attach_domain,after,896,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,897,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,898,07 00 00 00 5c 6c 01 00,r0 += 0x16c5c,operand/ALU
+cpu_attach_domain,after,899,79 a7 a0 ff 00 00 00 00,r7 = *(u64 *)(r10 - 0x60),spill/restore
+cpu_attach_domain,after,900,63 70 00 00 00 00 00 00,*(u32 *)(r0 + 0x0) = r7,load/store
+cpu_attach_domain,after,901,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,903,bc 82 00 00 00 00 00 00,w2 = w8,operand/ALU
+cpu_attach_domain,after,904,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,905,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_107>,branch
+cpu_attach_domain,after,906,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,907,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,908,07 00 00 00 68 6c 01 00,r0 += 0x16c68,operand/ALU
+cpu_attach_domain,after,909,7b 90 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r9,load/store
+cpu_attach_domain,after,910,bc 81 00 00 00 00 00 00,w1 = w8,operand/ALU
+cpu_attach_domain,after,911,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,912,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_109>,branch
+cpu_attach_domain,after,913,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,914,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,915,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,after,916,15 01 10 00 00 00 00 00,if r1 == 0x0 goto +0x10 <LBB0_115>,branch
+cpu_attach_domain,after,917,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,918,54 02 00 00 00 01 00 00,w2 &= 0x100,operand/ALU
+cpu_attach_domain,after,919,56 02 06 00 00 00 00 00,if w2 != 0x0 goto +0x6 <LBB0_113>,branch
+cpu_attach_domain,after,920,79 11 00 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,921,15 01 0b 00 00 00 00 00,if r1 == 0x0 goto +0xb <LBB0_115>,branch
+cpu_attach_domain,after,922,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,923,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_110+0x40>,branch
+cpu_attach_domain,after,924,06 00 00 00 60 00 00 00,gotol +0x60 <LBB0_145>,branch
+cpu_attach_domain,after,925,05 00 f7 ff 00 00 00 00,goto -0x9 <LBB0_110>,branch
+cpu_attach_domain,after,926,b4 07 00 00 08 00 00 00,w7 = 0x8,operand/ALU
+cpu_attach_domain,after,927,79 11 a8 00 00 00 00 00,r1 = *(u64 *)(r1 + 0xa8),load/store
+cpu_attach_domain,after,928,57 01 00 00 ff 00 00 00,r1 &= 0xff,operand/ALU
+cpu_attach_domain,after,929,15 01 03 00 00 00 00 00,if r1 == 0x0 goto +0x3 <LBB0_115>,branch
+cpu_attach_domain,after,930,b7 30 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,931,85 40 00 00 f0 95 00 00,call 0x95f0,boundary call
+cpu_attach_domain,after,932,bf 07 00 00 00 00 00 00,r7 = r0,operand/ALU
+cpu_attach_domain,after,933,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,935,61 a6 78 ff 00 00 00 00,r6 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,936,bc 62 00 00 00 00 00 00,w2 = w6,operand/ALU
+cpu_attach_domain,after,937,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,938,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_117>,branch
+cpu_attach_domain,after,939,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,940,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,941,07 00 00 00 60 6c 01 00,r0 += 0x16c60,operand/ALU
+cpu_attach_domain,after,942,63 70 00 00 00 00 00 00,*(u32 *)(r0 + 0x0) = r7,load/store
+cpu_attach_domain,after,943,bc 61 00 00 00 00 00 00,w1 = w6,operand/ALU
+cpu_attach_domain,after,944,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,945,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_119>,branch
+cpu_attach_domain,after,946,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,947,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,948,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,after,949,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,after,950,15 01 0c 00 00 00 00 00,if r1 == 0x0 goto +0xc <LBB0_124>,branch
+cpu_attach_domain,after,951,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,952,61 61 3c 00 00 00 00 00,r1 = *(u32 *)(r6 + 0x3c),load/store
+cpu_attach_domain,after,953,54 01 00 00 00 20 00 00,w1 &= 0x2000,operand/ALU
+cpu_attach_domain,after,954,56 01 08 00 00 00 00 00,if w1 != 0x0 goto +0x8 <LBB0_124>,branch
+cpu_attach_domain,after,955,79 61 00 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,after,956,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,after,957,15 01 05 00 00 00 00 00,if r1 == 0x0 goto +0x5 <LBB0_124>,branch
+cpu_attach_domain,after,958,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,959,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_121+0x48>,branch
+cpu_attach_domain,after,960,06 00 00 00 3c 00 00 00,gotol +0x3c <LBB0_145>,branch
+cpu_attach_domain,after,961,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,962,05 00 f5 ff 00 00 00 00,goto -0xb <LBB0_121>,branch
+cpu_attach_domain,after,963,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,965,61 a7 78 ff 00 00 00 00,r7 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,966,bc 72 00 00 00 00 00 00,w2 = w7,operand/ALU
+cpu_attach_domain,after,967,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,968,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_126>,branch
+cpu_attach_domain,after,969,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,970,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,971,07 00 00 00 70 6c 01 00,r0 += 0x16c70,operand/ALU
+cpu_attach_domain,after,972,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,after,973,bc 71 00 00 00 00 00 00,w1 = w7,operand/ALU
+cpu_attach_domain,after,974,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,975,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_128>,branch
+cpu_attach_domain,after,976,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,977,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,978,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,after,979,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,after,980,15 01 0a 00 00 00 00 00,if r1 == 0x0 goto +0xa <LBB0_133>,branch
+cpu_attach_domain,after,981,61 12 3c 00 00 00 00 00,r2 = *(u32 *)(r1 + 0x3c),load/store
+cpu_attach_domain,after,982,54 02 00 00 00 08 00 00,w2 &= 0x800,operand/ALU
+cpu_attach_domain,after,983,16 02 01 00 00 00 00 00,if w2 == 0x0 goto +0x1 <LBB0_131>,branch
+cpu_attach_domain,after,984,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,985,79 11 00 00 00 00 00 00,r1 = *(u64 *)(r1 + 0x0),load/store
+cpu_attach_domain,after,986,15 01 04 00 00 00 00 00,if r1 == 0x0 goto +0x4 <LBB0_133>,branch
+cpu_attach_domain,after,987,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,988,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_131+0x28>,branch
+cpu_attach_domain,after,989,06 00 00 00 1f 00 00 00,gotol +0x1f <LBB0_145>,branch
+cpu_attach_domain,after,990,05 00 f6 ff 00 00 00 00,goto -0xa <LBB0_129>,branch
+cpu_attach_domain,after,991,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,993,61 a7 78 ff 00 00 00 00,r7 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,994,bc 72 00 00 00 00 00 00,w2 = w7,operand/ALU
+cpu_attach_domain,after,995,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,996,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_135>,branch
+cpu_attach_domain,after,997,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,998,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,999,07 00 00 00 78 6c 01 00,r0 += 0x16c78,operand/ALU
+cpu_attach_domain,after,1000,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,after,1001,bc 71 00 00 00 00 00 00,w1 = w7,operand/ALU
+cpu_attach_domain,after,1002,85 10 00 00 ff ff ff ff,call -0x1,boundary call
+cpu_attach_domain,after,1003,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_137>,branch
+cpu_attach_domain,after,1004,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,1005,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,1006,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,after,1007,79 01 10 0a 00 00 00 00,r1 = *(u64 *)(r0 + 0xa10),load/store
+cpu_attach_domain,after,1008,15 01 0e 00 00 00 00 00,if r1 == 0x0 goto +0xe <LBB0_142>,branch
+cpu_attach_domain,after,1009,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,1010,61 61 3c 00 00 00 00 00,r1 = *(u32 *)(r6 + 0x3c),load/store
+cpu_attach_domain,after,1011,54 01 00 00 40 00 00 00,w1 &= 0x40,operand/ALU
+cpu_attach_domain,after,1012,56 01 0a 00 00 00 00 00,if w1 != 0x0 goto +0xa <LBB0_142>,branch
+cpu_attach_domain,after,1013,79 61 00 00 00 00 00 00,r1 = *(u64 *)(r6 + 0x0),load/store
+cpu_attach_domain,after,1014,b7 06 00 00 00 00 00 00,r6 = 0x0,operand/ALU
+cpu_attach_domain,after,1015,15 01 07 00 00 00 00 00,if r1 == 0x0 goto +0x7 <LBB0_142>,branch
+cpu_attach_domain,after,1016,e5 00 01 00 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,1017,05 00 01 00 00 00 00 00,goto +0x1 <LBB0_139+0x48>,branch
+cpu_attach_domain,after,1018,06 00 00 00 02 00 00 00,gotol +0x2 <LBB0_145>,branch
+cpu_attach_domain,after,1019,bf 16 00 00 00 00 00 00,r6 = r1,operand/ALU
+cpu_attach_domain,after,1020,05 00 f5 ff 00 00 00 00,goto -0xb <LBB0_139>,branch
+cpu_attach_domain,after,1021,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,1022,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,1023,18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00,r1 = 0x0 ll,operand/ALU
+cpu_attach_domain,after,1025,61 a2 78 ff 00 00 00 00,r2 = *(u32 *)(r10 - 0x88),spill/restore
+cpu_attach_domain,after,1026,85 00 00 00 99 00 00 00,call 0x99,boundary call
+cpu_attach_domain,after,1027,55 00 02 00 00 00 00 00,if r0 != 0x0 goto +0x2 <LBB0_144>,branch
+cpu_attach_domain,after,1028,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,1029,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call
+cpu_attach_domain,after,1030,07 00 00 00 80 6c 01 00,r0 += 0x16c80,operand/ALU
+cpu_attach_domain,after,1031,7b 60 00 00 00 00 00 00,*(u64 *)(r0 + 0x0) = r6,load/store
+cpu_attach_domain,after,1032,95 00 00 00 00 00 00 00,exit,operand/ALU
+cpu_attach_domain,after,1033,b7 31 5f 09 00 00 00 00,<unknown>,operand/ALU
+cpu_attach_domain,after,1034,85 40 00 00 f1 95 00 00,call 0x95f1,boundary call

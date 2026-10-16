@@ -12,7 +12,14 @@ define i{width} @value(i{width} %x) {{
  %count=call i{width} @llvm.{intrinsic}.i{width}(i{width} %x,i1 false)
  ret i{width} %count
 }}
-''';(out/(name+'.ll')).write_text(source);args=['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-lower-cttz,verify',out/(name+'.ll'),'-o',out/(name+'.bc')];env=dict(os.environ,P_X86_KOP_TZCNT64_BTF_ID='99');q=subprocess.run(list(map(str,args)),capture_output=True,env=env);q.check_returncode();ir=subprocess.check_output(['llvm-dis-18',out/(name+'.bc'),'-o','-'],text=True);want=mode=='bound' and intrinsic=='cttz' and width==64;assert ('!ebpfos.koperation.func' in ir)==want;subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(name+'.bc'),'-o',out/(name+'.o')],check=True,capture_output=True);rows.append(dict(case=name,instruction=want))
+''';(out/(name+'.ll')).write_text(source);args=['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-lower-cttz,verify',out/(name+'.ll'),'-o',out/(name+'.bc')];env=dict(os.environ,P_X86_KOP_TZCNT64_BTF_ID='99');q=subprocess.run(list(map(str,args)),capture_output=True,env=env);q.check_returncode();ir=subprocess.check_output(['llvm-dis-18',out/(name+'.bc'),'-o','-'],text=True);want=mode=='bound' and intrinsic=='cttz' and width==64;assert ('!ebpfos.koperation.func' in ir)==want;
+  if want:
+   # Read-only R1 is specific to the registered TZCNT proof/native pair;
+   # result, source-memory-free marker and scratch clobbers remain intact.
+   assert '\"={r0},{r1},~{r2},~{r3},~{r4},~{r5},~{memory}\"' in ir
+   assert 'ebpfos.koperation.source-memory-free' in ir
+   assert 'ebpfos.asm.preserves-df' in ir
+  subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(name+'.bc'),'-o',out/(name+'.o')],check=True,capture_output=True);rows.append(dict(case=name,instruction=want))
 # Constant zero has the defined full-width count, including when a bound
 # descriptor is available. Verify edge results rather than an opcode pattern.
 for intrinsic,width,value,expected in [('cttz',64,0,64),('cttz',64,1<<63,63),('ctlz',64,0,64),('ctlz',64,1,63),('cttz',32,0,32),('ctlz',32,0,32)]:

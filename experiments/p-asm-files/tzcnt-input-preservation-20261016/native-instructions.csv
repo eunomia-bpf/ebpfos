@@ -1,0 +1,1511 @@
+function,address,encoding,instruction
+cpu_attach_domain,18446744071581473984,f3 0f 1e fa,endbr64
+cpu_attach_domain,18446744071581473988,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+cpu_attach_domain,18446744071581473993,55,push   %rbp
+cpu_attach_domain,18446744071581473994,41 57,push   %r15
+cpu_attach_domain,18446744071581473996,41 56,push   %r14
+cpu_attach_domain,18446744071581473998,41 55,push   %r13
+cpu_attach_domain,18446744071581474000,41 54,push   %r12
+cpu_attach_domain,18446744071581474002,53,push   %rbx
+cpu_attach_domain,18446744071581474003,48 83 ec 40,"sub    $0x40,%rsp"
+cpu_attach_domain,18446744071581474007,41 89 d5,"mov    %edx,%r13d"
+cpu_attach_domain,18446744071581474010,41 89 d6,"mov    %edx,%r14d"
+cpu_attach_domain,18446744071581474013,4a 8b 1c f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rbx"
+cpu_attach_domain,18446744071581474021,48 85 ff,"test   %rdi,%rdi"
+cpu_attach_domain,18446744071581474024,0f 84 17 01 00 00,je     ffffffff81281e05 <cpu_attach_domain+0x145>
+cpu_attach_domain,18446744071581474030,49 89 ff,"mov    %rdi,%r15"
+cpu_attach_domain,18446744071581474033,48 89 34 24,"mov    %rsi,(%rsp)"
+cpu_attach_domain,18446744071581474037,4c 89 6c 24 08,"mov    %r13,0x8(%rsp)"
+cpu_attach_domain,18446744071581474042,4c 89 74 24 10,"mov    %r14,0x10(%rsp)"
+cpu_attach_domain,18446744071581474047,49 89 fe,"mov    %rdi,%r14"
+cpu_attach_domain,18446744071581474050,4d 8b 26,"mov    (%r14),%r12"
+cpu_attach_domain,18446744071581474053,4d 85 e4,"test   %r12,%r12"
+cpu_attach_domain,18446744071581474056,0f 84 af 00 00 00,je     ffffffff81281dbd <cpu_attach_domain+0xfd>
+cpu_attach_domain,18446744071581474062,41 8b 6e 3c,"mov    0x3c(%r14),%ebp"
+cpu_attach_domain,18446744071581474066,4d 63 6c 24 3c,"movslq 0x3c(%r12),%r13"
+cpu_attach_domain,18446744071581474071,4c 89 e7,"mov    %r12,%rdi"
+cpu_attach_domain,18446744071581474074,e8 71 44 00 00,call   ffffffff81286190 <sd_degenerate>
+cpu_attach_domain,18446744071581474079,85 c0,"test   %eax,%eax"
+cpu_attach_domain,18446744071581474081,74 5a,je     ffffffff81281d7d <cpu_attach_domain+0xbd>
+cpu_attach_domain,18446744071581474083,49 8b 04 24,"mov    (%r12),%rax"
+cpu_attach_domain,18446744071581474087,49 89 06,"mov    %rax,(%r14)"
+cpu_attach_domain,18446744071581474090,49 8b 8c 24 98 00 00 00,"mov    0x98(%r12),%rcx"
+cpu_attach_domain,18446744071581474098,48 85 c9,"test   %rcx,%rcx"
+cpu_attach_domain,18446744071581474101,74 17,je     ffffffff81281d4e <cpu_attach_domain+0x8e>
+cpu_attach_domain,18446744071581474103,49 89 8e 98 00 00 00,"mov    %rcx,0x98(%r14)"
+cpu_attach_domain,18446744071581474110,49 c7 84 24 98 00 00 00 00 00 00 00,"movq   $0x0,0x98(%r12)"
+cpu_attach_domain,18446744071581474122,49 8b 04 24,"mov    (%r12),%rax"
+cpu_attach_domain,18446744071581474126,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581474129,74 13,je     ffffffff81281d66 <cpu_attach_domain+0xa6>
+cpu_attach_domain,18446744071581474131,4c 89 70 08,"mov    %r14,0x8(%rax)"
+cpu_attach_domain,18446744071581474135,41 8b 46 3c,"mov    0x3c(%r14),%eax"
+cpu_attach_domain,18446744071581474139,49 8b 0c 24,"mov    (%r12),%rcx"
+cpu_attach_domain,18446744071581474143,48 8b 49 10,"mov    0x10(%rcx),%rcx"
+cpu_attach_domain,18446744071581474147,89 41 24,"mov    %eax,0x24(%rcx)"
+cpu_attach_domain,18446744071581474150,41 f6 44 24 3d 10,"testb  $0x10,0x3d(%r12)"
+cpu_attach_domain,18446744071581474156,74 05,je     ffffffff81281d73 <cpu_attach_domain+0xb3>
+cpu_attach_domain,18446744071581474158,41 80 4e 3d 10,"orb    $0x10,0x3d(%r14)"
+cpu_attach_domain,18446744071581474163,4c 89 e7,"mov    %r12,%rdi"
+cpu_attach_domain,18446744071581474166,e8 65 44 00 00,call   ffffffff812861e0 <destroy_sched_domain>
+cpu_attach_domain,18446744071581474171,eb 37,jmp    ffffffff81281db4 <cpu_attach_domain+0xf4>
+cpu_attach_domain,18446744071581474173,41 8a 84 24 a8 00 00 00,"mov    0xa8(%r12),%al"
+cpu_attach_domain,18446744071581474181,41 32 86 a8 00 00 00,"xor    0xa8(%r14),%al"
+cpu_attach_domain,18446744071581474188,75 23,jne    ffffffff81281db1 <cpu_attach_domain+0xf1>
+cpu_attach_domain,18446744071581474190,49 8b 44 24 10,"mov    0x10(%r12),%rax"
+cpu_attach_domain,18446744071581474195,44 89 e9,"mov    %r13d,%ecx"
+cpu_attach_domain,18446744071581474198,81 e1 10 c0 ff ff,"and    $0xffffc010,%ecx"
+cpu_attach_domain,18446744071581474204,48 3b 00,"cmp    (%rax),%rax"
+cpu_attach_domain,18446744071581474207,49 0f 45 cd,"cmovne %r13,%rcx"
+cpu_attach_domain,18446744071581474211,f7 d5,not    %ebp
+cpu_attach_domain,18446744071581474213,48 63 c5,"movslq %ebp,%rax"
+cpu_attach_domain,18446744071581474216,48 85 c1,"test   %rax,%rcx"
+cpu_attach_domain,18446744071581474219,0f 84 72 ff ff ff,je     ffffffff81281d23 <cpu_attach_domain+0x63>
+cpu_attach_domain,18446744071581474225,4d 8b 36,"mov    (%r14),%r14"
+cpu_attach_domain,18446744071581474228,4d 85 f6,"test   %r14,%r14"
+cpu_attach_domain,18446744071581474231,0f 85 45 ff ff ff,jne    ffffffff81281d02 <cpu_attach_domain+0x42>
+cpu_attach_domain,18446744071581474237,4c 89 ff,"mov    %r15,%rdi"
+cpu_attach_domain,18446744071581474240,e8 cb 43 00 00,call   ffffffff81286190 <sd_degenerate>
+cpu_attach_domain,18446744071581474245,85 c0,"test   %eax,%eax"
+cpu_attach_domain,18446744071581474247,74 41,je     ffffffff81281e0a <cpu_attach_domain+0x14a>
+cpu_attach_domain,18446744071581474249,49 8b 07,"mov    (%r15),%rax"
+cpu_attach_domain,18446744071581474252,4c 89 ff,"mov    %r15,%rdi"
+cpu_attach_domain,18446744071581474255,49 89 c7,"mov    %rax,%r15"
+cpu_attach_domain,18446744071581474258,e8 09 44 00 00,call   ffffffff812861e0 <destroy_sched_domain>
+cpu_attach_domain,18446744071581474263,4d 85 ff,"test   %r15,%r15"
+cpu_attach_domain,18446744071581474266,4c 8b 74 24 10,"mov    0x10(%rsp),%r14"
+cpu_attach_domain,18446744071581474271,4c 8b 6c 24 08,"mov    0x8(%rsp),%r13"
+cpu_attach_domain,18446744071581474276,74 30,je     ffffffff81281e16 <cpu_attach_domain+0x156>
+cpu_attach_domain,18446744071581474278,49 8b 47 10,"mov    0x10(%r15),%rax"
+cpu_attach_domain,18446744071581474282,48 8b 34 24,"mov    (%rsp),%rsi"
+cpu_attach_domain,18446744071581474286,c7 40 24 00 00 00 00,"movl   $0x0,0x24(%rax)"
+cpu_attach_domain,18446744071581474293,49 3b 47 10,"cmp    0x10(%r15),%rax"
+cpu_attach_domain,18446744071581474297,75 f3,jne    ffffffff81281dee <cpu_attach_domain+0x12e>
+cpu_attach_domain,18446744071581474299,49 c7 47 08 00 00 00 00,"movq   $0x0,0x8(%r15)"
+cpu_attach_domain,18446744071581474307,eb 18,jmp    ffffffff81281e1d <cpu_attach_domain+0x15d>
+cpu_attach_domain,18446744071581474309,45 31 ff,"xor    %r15d,%r15d"
+cpu_attach_domain,18446744071581474312,eb 13,jmp    ffffffff81281e1d <cpu_attach_domain+0x15d>
+cpu_attach_domain,18446744071581474314,4c 8b 74 24 10,"mov    0x10(%rsp),%r14"
+cpu_attach_domain,18446744071581474319,4c 8b 6c 24 08,"mov    0x8(%rsp),%r13"
+cpu_attach_domain,18446744071581474324,eb 03,jmp    ffffffff81281e19 <cpu_attach_domain+0x159>
+cpu_attach_domain,18446744071581474326,45 31 ff,"xor    %r15d,%r15d"
+cpu_attach_domain,18446744071581474329,48 8b 34 24,"mov    (%rsp),%rsi"
+cpu_attach_domain,18446744071581474333,48 8d 9b 80 f0 de 81,"lea    -0x7e210f80(%rbx),%rbx"
+cpu_attach_domain,18446744071581474340,80 3d 7d a2 a6 00 00,"cmpb   $0x0,0xa6a27d(%rip)        # ffffffff81cec0a8 <sched_debug_verbose>"
+cpu_attach_domain,18446744071581474347,0f 85 ac 01 00 00,jne    ffffffff81281fdd <cpu_attach_domain+0x31d>
+cpu_attach_domain,18446744071581474353,48 89 df,"mov    %rbx,%rdi"
+cpu_attach_domain,18446744071581474356,e8 27 44 00 00,call   ffffffff81286260 <rq_attach_root>
+cpu_attach_domain,18446744071581474361,48 8b bb 10 0a 00 00,"mov    0xa10(%rbx),%rdi"
+cpu_attach_domain,18446744071581474368,4c 89 bb 10 0a 00 00,"mov    %r15,0xa10(%rbx)"
+cpu_attach_domain,18446744071581474375,4c 0f ab 35 d1 12 b8 00,"bts    %r14,0xb812d1(%rip)        # ffffffff81e03120 <sd_sysctl_cpus>"
+cpu_attach_domain,18446744071581474383,48 85 ff,"test   %rdi,%rdi"
+cpu_attach_domain,18446744071581474386,74 13,je     ffffffff81281e67 <cpu_attach_domain+0x1a7>
+cpu_attach_domain,18446744071581474388,48 81 c7 88 00 00 00,"add    $0x88,%rdi"
+cpu_attach_domain,18446744071581474395,48 c7 c6 70 63 28 81,"mov    $0xffffffff81286370,%rsi"
+cpu_attach_domain,18446744071581474402,e8 39 1d f9 ff,call   ffffffff81213ba0 <call_rcu>
+cpu_attach_domain,18446744071581474407,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474415,48 8b 90 90 fa de 81,"mov    -0x7e210570(%rax),%rdx"
+cpu_attach_domain,18446744071581474422,b8 01 00 00 00,"mov    $0x1,%eax"
+cpu_attach_domain,18446744071581474427,48 85 d2,"test   %rdx,%rdx"
+cpu_attach_domain,18446744071581474430,74 06,je     ffffffff81281e86 <cpu_attach_domain+0x1c6>
+cpu_attach_domain,18446744071581474432,f6 42 3d 02,"testb  $0x2,0x3d(%rdx)"
+cpu_attach_domain,18446744071581474436,75 06,jne    ffffffff81281e8c <cpu_attach_domain+0x1cc>
+cpu_attach_domain,18446744071581474438,31 c9,"xor    %ecx,%ecx"
+cpu_attach_domain,18446744071581474440,31 d2,"xor    %edx,%edx"
+cpu_attach_domain,18446744071581474442,eb 36,jmp    ffffffff81281ec2 <cpu_attach_domain+0x202>
+cpu_attach_domain,18446744071581474444,48 89 d1,"mov    %rdx,%rcx"
+cpu_attach_domain,18446744071581474447,48 8b 12,"mov    (%rdx),%rdx"
+cpu_attach_domain,18446744071581474450,48 85 d2,"test   %rdx,%rdx"
+cpu_attach_domain,18446744071581474453,74 06,je     ffffffff81281e9d <cpu_attach_domain+0x1dd>
+cpu_attach_domain,18446744071581474455,f6 42 3d 02,"testb  $0x2,0x3d(%rdx)"
+cpu_attach_domain,18446744071581474459,75 ef,jne    ffffffff81281e8c <cpu_attach_domain+0x1cc>
+cpu_attach_domain,18446744071581474461,0f b6 b9 a8 00 00 00,"movzbl 0xa8(%rcx),%edi"
+cpu_attach_domain,18446744071581474468,48 85 ff,"test   %rdi,%rdi"
+cpu_attach_domain,18446744071581474471,74 07,je     ffffffff81281eb0 <cpu_attach_domain+0x1f0>
+cpu_attach_domain,18446744071581474473,f3 4c 0f bc ef,"tzcnt  %rdi,%r13"
+cpu_attach_domain,18446744071581474478,eb 06,jmp    ffffffff81281eb6 <cpu_attach_domain+0x1f6>
+cpu_attach_domain,18446744071581474480,41 bd 08 00 00 00,"mov    $0x8,%r13d"
+cpu_attach_domain,18446744071581474486,e8 85 40 f8 ff,call   ffffffff81205f40 <__sw_hweight64>
+cpu_attach_domain,18446744071581474491,48 8b 91 98 00 00 00,"mov    0x98(%rcx),%rdx"
+cpu_attach_domain,18446744071581474498,4a 8b 34 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rsi"
+cpu_attach_domain,18446744071581474506,48 89 8e 50 fc dd 81,"mov    %rcx,-0x7e2203b0(%rsi)"
+cpu_attach_domain,18446744071581474513,4a 8b 0c f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rcx"
+cpu_attach_domain,18446744071581474521,89 81 58 fc dd 81,"mov    %eax,-0x7e2203a8(%rcx)"
+cpu_attach_domain,18446744071581474527,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474535,44 89 a8 5c fc dd 81,"mov    %r13d,-0x7e2203a4(%rax)"
+cpu_attach_domain,18446744071581474542,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474550,48 89 90 68 fc dd 81,"mov    %rdx,-0x7e220398(%rax)"
+cpu_attach_domain,18446744071581474557,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474565,48 8b 88 90 fa de 81,"mov    -0x7e210570(%rax),%rcx"
+cpu_attach_domain,18446744071581474572,48 85 c9,"test   %rcx,%rcx"
+cpu_attach_domain,18446744071581474575,74 24,je     ffffffff81281f35 <cpu_attach_domain+0x275>
+cpu_attach_domain,18446744071581474577,f6 41 3d 01,"testb  $0x1,0x3d(%rcx)"
+cpu_attach_domain,18446744071581474581,75 05,jne    ffffffff81281f1c <cpu_attach_domain+0x25c>
+cpu_attach_domain,18446744071581474583,48 8b 09,"mov    (%rcx),%rcx"
+cpu_attach_domain,18446744071581474586,eb f0,jmp    ffffffff81281f0c <cpu_attach_domain+0x24c>
+cpu_attach_domain,18446744071581474588,0f b6 89 a8 00 00 00,"movzbl 0xa8(%rcx),%ecx"
+cpu_attach_domain,18446744071581474595,48 85 c9,"test   %rcx,%rcx"
+cpu_attach_domain,18446744071581474598,74 07,je     ffffffff81281f2f <cpu_attach_domain+0x26f>
+cpu_attach_domain,18446744071581474600,f3 4c 0f bc e9,"tzcnt  %rcx,%r13"
+cpu_attach_domain,18446744071581474605,eb 06,jmp    ffffffff81281f35 <cpu_attach_domain+0x275>
+cpu_attach_domain,18446744071581474607,41 bd 08 00 00 00,"mov    $0x8,%r13d"
+cpu_attach_domain,18446744071581474613,44 89 a8 60 fc dd 81,"mov    %r13d,-0x7e2203a0(%rax)"
+cpu_attach_domain,18446744071581474620,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474628,48 8b 80 90 fa de 81,"mov    -0x7e210570(%rax),%rax"
+cpu_attach_domain,18446744071581474635,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581474638,74 0b,je     ffffffff81281f5b <cpu_attach_domain+0x29b>
+cpu_attach_domain,18446744071581474640,f6 40 3d 20,"testb  $0x20,0x3d(%rax)"
+cpu_attach_domain,18446744071581474644,75 07,jne    ffffffff81281f5d <cpu_attach_domain+0x29d>
+cpu_attach_domain,18446744071581474646,48 8b 00,"mov    (%rax),%rax"
+cpu_attach_domain,18446744071581474649,eb f0,jmp    ffffffff81281f4b <cpu_attach_domain+0x28b>
+cpu_attach_domain,18446744071581474651,31 c0,"xor    %eax,%eax"
+cpu_attach_domain,18446744071581474653,4a 8b 0c f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rcx"
+cpu_attach_domain,18446744071581474661,48 89 81 70 fc dd 81,"mov    %rax,-0x7e220390(%rcx)"
+cpu_attach_domain,18446744071581474668,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474676,48 8b 88 90 fa de 81,"mov    -0x7e210570(%rax),%rcx"
+cpu_attach_domain,18446744071581474683,31 c0,"xor    %eax,%eax"
+cpu_attach_domain,18446744071581474685,48 85 c9,"test   %rcx,%rcx"
+cpu_attach_domain,18446744071581474688,74 0d,je     ffffffff81281f8f <cpu_attach_domain+0x2cf>
+cpu_attach_domain,18446744071581474690,f6 41 3d 08,"testb  $0x8,0x3d(%rcx)"
+cpu_attach_domain,18446744071581474694,48 0f 45 c1,"cmovne %rcx,%rax"
+cpu_attach_domain,18446744071581474698,48 8b 09,"mov    (%rcx),%rcx"
+cpu_attach_domain,18446744071581474701,eb ee,jmp    ffffffff81281f7d <cpu_attach_domain+0x2bd>
+cpu_attach_domain,18446744071581474703,4a 8b 0c f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rcx"
+cpu_attach_domain,18446744071581474711,48 89 81 78 fc dd 81,"mov    %rax,-0x7e220388(%rcx)"
+cpu_attach_domain,18446744071581474718,4a 8b 04 f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rax"
+cpu_attach_domain,18446744071581474726,48 8b 80 90 fa de 81,"mov    -0x7e210570(%rax),%rax"
+cpu_attach_domain,18446744071581474733,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581474736,74 0b,je     ffffffff81281fbd <cpu_attach_domain+0x2fd>
+cpu_attach_domain,18446744071581474738,f6 40 3c 40,"testb  $0x40,0x3c(%rax)"
+cpu_attach_domain,18446744071581474742,75 07,jne    ffffffff81281fbf <cpu_attach_domain+0x2ff>
+cpu_attach_domain,18446744071581474744,48 8b 00,"mov    (%rax),%rax"
+cpu_attach_domain,18446744071581474747,eb f0,jmp    ffffffff81281fad <cpu_attach_domain+0x2ed>
+cpu_attach_domain,18446744071581474749,31 c0,"xor    %eax,%eax"
+cpu_attach_domain,18446744071581474751,4a 8b 0c f5 e0 bd 7c 81,"mov    -0x7e834220(,%r14,8),%rcx"
+cpu_attach_domain,18446744071581474759,48 89 81 80 fc dd 81,"mov    %rax,-0x7e220380(%rcx)"
+cpu_attach_domain,18446744071581474766,48 83 c4 40,"add    $0x40,%rsp"
+cpu_attach_domain,18446744071581474770,5b,pop    %rbx
+cpu_attach_domain,18446744071581474771,41 5c,pop    %r12
+cpu_attach_domain,18446744071581474773,41 5d,pop    %r13
+cpu_attach_domain,18446744071581474775,41 5e,pop    %r14
+cpu_attach_domain,18446744071581474777,41 5f,pop    %r15
+cpu_attach_domain,18446744071581474779,5d,pop    %rbp
+cpu_attach_domain,18446744071581474780,c3,ret
+cpu_attach_domain,18446744071581474781,48 89 34 24,"mov    %rsi,(%rsp)"
+cpu_attach_domain,18446744071581474785,4d 85 ff,"test   %r15,%r15"
+cpu_attach_domain,18446744071581474788,75 18,jne    ffffffff81281ffe <cpu_attach_domain+0x33e>
+cpu_attach_domain,18446744071581474790,48 c7 c7 5b 32 71 81,"mov    $0xffffffff8171325b,%rdi"
+cpu_attach_domain,18446744071581474797,44 89 ee,"mov    %r13d,%esi"
+cpu_attach_domain,18446744071581474800,e8 0b e0 f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581474805,48 8b 34 24,"mov    (%rsp),%rsi"
+cpu_attach_domain,18446744071581474809,e9 33 fe ff ff,jmp    ffffffff81281e31 <cpu_attach_domain+0x171>
+cpu_attach_domain,18446744071581474814,48 c7 c7 85 93 70 81,"mov    $0xffffffff81709385,%rdi"
+cpu_attach_domain,18446744071581474821,44 89 ee,"mov    %r13d,%esi"
+cpu_attach_domain,18446744071581474824,e8 f3 df f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581474829,31 c0,"xor    %eax,%eax"
+cpu_attach_domain,18446744071581474831,48 89 44 24 18,"mov    %rax,0x18(%rsp)"
+cpu_attach_domain,18446744071581474836,4d 89 fc,"mov    %r15,%r12"
+cpu_attach_domain,18446744071581474839,4c 89 74 24 10,"mov    %r14,0x10(%rsp)"
+cpu_attach_domain,18446744071581474844,4c 89 6c 24 08,"mov    %r13,0x8(%rsp)"
+cpu_attach_domain,18446744071581474849,4c 89 7c 24 30,"mov    %r15,0x30(%rsp)"
+cpu_attach_domain,18446744071581474854,48 89 5c 24 28,"mov    %rbx,0x28(%rsp)"
+cpu_attach_domain,18446744071581474859,49 8b 44 24 10,"mov    0x10(%r12),%rax"
+cpu_attach_domain,18446744071581474864,48 89 44 24 20,"mov    %rax,0x20(%rsp)"
+cpu_attach_domain,18446744071581474869,45 8b 7c 24 3c,"mov    0x3c(%r12),%r15d"
+cpu_attach_domain,18446744071581474874,48 c7 05 4b 18 b8 00 00 00 00 00,"movq   $0x0,0xb8184b(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+cpu_attach_domain,18446744071581474885,48 c7 c7 68 0c 73 81,"mov    $0xffffffff81730c68,%rdi"
+cpu_attach_domain,18446744071581474892,48 8b 4c 24 18,"mov    0x18(%rsp),%rcx"
+cpu_attach_domain,18446744071581474897,89 ce,"mov    %ecx,%esi"
+cpu_attach_domain,18446744071581474899,48 c7 c2 aa ff 70 81,"mov    $0xffffffff8170ffaa,%rdx"
+cpu_attach_domain,18446744071581474906,e8 a1 df f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581474911,8b 35 a3 a6 a6 00,"mov    0xa6a6a3(%rip),%esi        # ffffffff81cec708 <nr_cpu_ids>"
+cpu_attach_domain,18446744071581474917,49 8d 94 24 a8 00 00 00,"lea    0xa8(%r12),%rdx"
+cpu_attach_domain,18446744071581474925,49 8b 8c 24 80 00 00 00,"mov    0x80(%r12),%rcx"
+cpu_attach_domain,18446744071581474933,48 c7 c7 80 ba 72 81,"mov    $0xffffffff8172ba80,%rdi"
+cpu_attach_domain,18446744071581474940,48 89 54 24 38,"mov    %rdx,0x38(%rsp)"
+cpu_attach_domain,18446744071581474945,e8 7a df f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581474950,4d 0f a3 b4 24 a8 00 00 00,"bt     %r14,0xa8(%r12)"
+cpu_attach_domain,18446744071581474959,72 0f,jb     ffffffff812820a0 <cpu_attach_domain+0x3e0>
+cpu_attach_domain,18446744071581474961,48 c7 c7 c1 82 73 81,"mov    $0xffffffff817382c1,%rdi"
+cpu_attach_domain,18446744071581474968,44 89 ee,"mov    %r13d,%esi"
+cpu_attach_domain,18446744071581474971,e8 60 df f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581474976,48 83 7c 24 20 00,"cmpq   $0x0,0x20(%rsp)"
+cpu_attach_domain,18446744071581474982,74 1b,je     ffffffff812820c3 <cpu_attach_domain+0x403>
+cpu_attach_domain,18446744071581474984,48 8b 44 24 20,"mov    0x20(%rsp),%rax"
+cpu_attach_domain,18446744071581474989,4c 0f a3 70 28,"bt     %r14,0x28(%rax)"
+cpu_attach_domain,18446744071581474994,72 0f,jb     ffffffff812820c3 <cpu_attach_domain+0x403>
+cpu_attach_domain,18446744071581474996,48 c7 c7 6c cf 73 81,"mov    $0xffffffff8173cf6c,%rdi"
+cpu_attach_domain,18446744071581475003,44 89 ee,"mov    %r13d,%esi"
+cpu_attach_domain,18446744071581475006,e8 3d df f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475011,41 81 e7 ff 3f 00 00,"and    $0x3fff,%r15d"
+cpu_attach_domain,18446744071581475018,31 ed,"xor    %ebp,%ebp"
+cpu_attach_domain,18446744071581475020,4c 89 f8,"mov    %r15,%rax"
+cpu_attach_domain,18446744071581475023,89 e9,"mov    %ebp,%ecx"
+cpu_attach_domain,18446744071581475025,48 d3 e8,"shr    %cl,%rax"
+cpu_attach_domain,18446744071581475028,48 d3 e0,"shl    %cl,%rax"
+cpu_attach_domain,18446744071581475031,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581475034,74 7f,je     ffffffff8128215b <cpu_attach_domain+0x49b>
+cpu_attach_domain,18446744071581475036,f3 48 0f bc e8,"tzcnt  %rax,%rbp"
+cpu_attach_domain,18446744071581475041,83 fd 0d,"cmp    $0xd,%ebp"
+cpu_attach_domain,18446744071581475044,77 75,ja     ffffffff8128215b <cpu_attach_domain+0x49b>
+cpu_attach_domain,18446744071581475046,41 be 01 00 00 00,"mov    $0x1,%r14d"
+cpu_attach_domain,18446744071581475052,89 e9,"mov    %ebp,%ecx"
+cpu_attach_domain,18446744071581475054,49 d3 e6,"shl    %cl,%r14"
+cpu_attach_domain,18446744071581475057,41 89 ed,"mov    %ebp,%r13d"
+cpu_attach_domain,18446744071581475060,49 c1 e5 04,"shl    $0x4,%r13"
+cpu_attach_domain,18446744071581475064,41 8b 9d 40 58 75 81,"mov    -0x7e8aa7c0(%r13),%ebx"
+cpu_attach_domain,18446744071581475071,f6 c3 01,"test   $0x1,%bl"
+cpu_attach_domain,18446744071581475074,74 10,je     ffffffff81282114 <cpu_attach_domain+0x454>
+cpu_attach_domain,18446744071581475076,49 8b 44 24 08,"mov    0x8(%r12),%rax"
+cpu_attach_domain,18446744071581475081,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581475084,74 06,je     ffffffff81282114 <cpu_attach_domain+0x454>
+cpu_attach_domain,18446744071581475086,44 85 70 3c,"test   %r14d,0x3c(%rax)"
+cpu_attach_domain,18446744071581475090,74 1d,je     ffffffff81282131 <cpu_attach_domain+0x471>
+cpu_attach_domain,18446744071581475092,f6 c3 02,"test   $0x2,%bl"
+cpu_attach_domain,18446744071581475095,74 0f,je     ffffffff81282128 <cpu_attach_domain+0x468>
+cpu_attach_domain,18446744071581475097,49 8b 04 24,"mov    (%r12),%rax"
+cpu_attach_domain,18446744071581475101,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581475104,74 06,je     ffffffff81282128 <cpu_attach_domain+0x468>
+cpu_attach_domain,18446744071581475106,44 85 70 3c,"test   %r14d,0x3c(%rax)"
+cpu_attach_domain,18446744071581475110,74 1e,je     ffffffff81282146 <cpu_attach_domain+0x486>
+cpu_attach_domain,18446744071581475112,ff c5,inc    %ebp
+cpu_attach_domain,18446744071581475114,83 fd 0e,"cmp    $0xe,%ebp"
+cpu_attach_domain,18446744071581475117,72 9d,jb     ffffffff812820cc <cpu_attach_domain+0x40c>
+cpu_attach_domain,18446744071581475119,eb 2a,jmp    ffffffff8128215b <cpu_attach_domain+0x49b>
+cpu_attach_domain,18446744071581475121,49 8b b5 48 58 75 81,"mov    -0x7e8aa7b8(%r13),%rsi"
+cpu_attach_domain,18446744071581475128,48 c7 c7 28 f3 71 81,"mov    $0xffffffff8171f328,%rdi"
+cpu_attach_domain,18446744071581475135,e8 bc de f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475140,eb ce,jmp    ffffffff81282114 <cpu_attach_domain+0x454>
+cpu_attach_domain,18446744071581475142,49 8b b5 48 58 75 81,"mov    -0x7e8aa7b8(%r13),%rsi"
+cpu_attach_domain,18446744071581475149,48 c7 c7 7c 5e 73 81,"mov    $0xffffffff81735e7c,%rdi"
+cpu_attach_domain,18446744071581475156,e8 a7 de f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475161,eb cd,jmp    ffffffff81282128 <cpu_attach_domain+0x468>
+cpu_attach_domain,18446744071581475163,48 8b 74 24 18,"mov    0x18(%rsp),%rsi"
+cpu_attach_domain,18446744071581475168,ff c6,inc    %esi
+cpu_attach_domain,18446744071581475170,48 c7 c7 ef 82 73 81,"mov    $0xffffffff817382ef,%rdi"
+cpu_attach_domain,18446744071581475177,48 89 74 24 18,"mov    %rsi,0x18(%rsp)"
+cpu_attach_domain,18446744071581475182,48 c7 c2 aa ff 70 81,"mov    $0xffffffff8170ffaa,%rdx"
+cpu_attach_domain,18446744071581475189,e8 86 de f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475194,4c 8b 7c 24 30,"mov    0x30(%rsp),%r15"
+cpu_attach_domain,18446744071581475199,48 8b 5c 24 28,"mov    0x28(%rsp),%rbx"
+cpu_attach_domain,18446744071581475204,4c 8b 74 24 20,"mov    0x20(%rsp),%r14"
+cpu_attach_domain,18446744071581475209,4d 85 f6,"test   %r14,%r14"
+cpu_attach_domain,18446744071581475212,0f 84 fa 00 00 00,je     ffffffff8128228c <cpu_attach_domain+0x5cc>
+cpu_attach_domain,18446744071581475218,49 8b 46 28,"mov    0x28(%r14),%rax"
+cpu_attach_domain,18446744071581475222,48 89 c1,"mov    %rax,%rcx"
+cpu_attach_domain,18446744071581475225,48 c7 c7 d5 05 74 81,"mov    $0xffffffff817405d5,%rdi"
+cpu_attach_domain,18446744071581475232,48 81 e1 ff 00 00 00,"and    $0xff,%rcx"
+cpu_attach_domain,18446744071581475239,0f 84 ef 00 00 00,je     ffffffff8128229c <cpu_attach_domain+0x5dc>
+cpu_attach_domain,18446744071581475245,48 8b 15 dc 16 b8 00,"mov    0xb816dc(%rip),%rdx        # ffffffff81e03890 <sched_domains_tmpmask>"
+cpu_attach_domain,18446744071581475252,41 f6 44 24 3d 20,"testb  $0x20,0x3d(%r12)"
+cpu_attach_domain,18446744071581475258,75 08,jne    ffffffff812821c4 <cpu_attach_domain+0x504>
+cpu_attach_domain,18446744071581475260,21 d1,"and    %edx,%ecx"
+cpu_attach_domain,18446744071581475262,0f 85 e1 00 00 00,jne    ffffffff812822a5 <cpu_attach_domain+0x5e5>
+cpu_attach_domain,18446744071581475268,49 8d 6e 28,"lea    0x28(%r14),%rbp"
+cpu_attach_domain,18446744071581475272,48 09 c2,"or     %rax,%rdx"
+cpu_attach_domain,18446744071581475275,48 89 15 be 16 b8 00,"mov    %rdx,0xb816be(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+cpu_attach_domain,18446744071581475282,49 8b 46 18,"mov    0x18(%r14),%rax"
+cpu_attach_domain,18446744071581475286,8b 70 2c,"mov    0x2c(%rax),%esi"
+cpu_attach_domain,18446744071581475289,8b 15 29 a5 a6 00,"mov    0xa6a529(%rip),%edx        # ffffffff81cec708 <nr_cpu_ids>"
+cpu_attach_domain,18446744071581475295,48 c7 c7 75 1a 72 81,"mov    $0xffffffff81721a75,%rdi"
+cpu_attach_domain,18446744071581475302,48 89 e9,"mov    %rbp,%rcx"
+cpu_attach_domain,18446744071581475305,e8 12 de f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475310,41 f6 44 24 3d 20,"testb  $0x20,0x3d(%r12)"
+cpu_attach_domain,18446744071581475316,49 8b 56 18,"mov    0x18(%r14),%rdx"
+cpu_attach_domain,18446744071581475320,74 22,je     ffffffff8128221c <cpu_attach_domain+0x55c>
+cpu_attach_domain,18446744071581475322,8a 45 00,"mov    0x0(%rbp),%al"
+cpu_attach_domain,18446744071581475325,32 42 30,"xor    0x30(%rdx),%al"
+cpu_attach_domain,18446744071581475328,74 1a,je     ffffffff8128221c <cpu_attach_domain+0x55c>
+cpu_attach_domain,18446744071581475330,48 83 c2 30,"add    $0x30,%rdx"
+cpu_attach_domain,18446744071581475334,8b 35 fc a4 a6 00,"mov    0xa6a4fc(%rip),%esi        # ffffffff81cec708 <nr_cpu_ids>"
+cpu_attach_domain,18446744071581475340,48 c7 c7 88 1a 72 81,"mov    $0xffffffff81721a88,%rdi"
+cpu_attach_domain,18446744071581475347,e8 e8 dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475352,49 8b 56 18,"mov    0x18(%r14),%rdx"
+cpu_attach_domain,18446744071581475356,48 8b 72 08,"mov    0x8(%rdx),%rsi"
+cpu_attach_domain,18446744071581475360,48 81 fe 00 04 00 00,"cmp    $0x400,%rsi"
+cpu_attach_domain,18446744071581475367,74 0c,je     ffffffff81282235 <cpu_attach_domain+0x575>
+cpu_attach_domain,18446744071581475369,48 c7 c7 96 1a 72 81,"mov    $0xffffffff81721a96,%rdi"
+cpu_attach_domain,18446744071581475376,e8 cb dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475381,4d 3b 74 24 10,"cmp    0x10(%r12),%r14"
+cpu_attach_domain,18446744071581475386,75 21,jne    ffffffff8128225d <cpu_attach_domain+0x59d>
+cpu_attach_domain,18446744071581475388,49 8b 44 24 08,"mov    0x8(%r12),%rax"
+cpu_attach_domain,18446744071581475393,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581475396,74 17,je     ffffffff8128225d <cpu_attach_domain+0x59d>
+cpu_attach_domain,18446744071581475398,8a 4d 00,"mov    0x0(%rbp),%cl"
+cpu_attach_domain,18446744071581475401,32 88 a8 00 00 00,"xor    0xa8(%rax),%cl"
+cpu_attach_domain,18446744071581475407,74 0c,je     ffffffff8128225d <cpu_attach_domain+0x59d>
+cpu_attach_domain,18446744071581475409,48 c7 c7 a1 1a 72 81,"mov    $0xffffffff81721aa1,%rdi"
+cpu_attach_domain,18446744071581475416,e8 a3 dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475421,48 c7 c7 c2 f3 6f 81,"mov    $0xffffffff816ff3c2,%rdi"
+cpu_attach_domain,18446744071581475428,e8 97 dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475433,4d 8b 36,"mov    (%r14),%r14"
+cpu_attach_domain,18446744071581475436,4d 3b 74 24 10,"cmp    0x10(%r12),%r14"
+cpu_attach_domain,18446744071581475441,74 46,je     ffffffff812822b9 <cpu_attach_domain+0x5f9>
+cpu_attach_domain,18446744071581475443,48 c7 c7 79 bc 70 81,"mov    $0xffffffff8170bc79,%rdi"
+cpu_attach_domain,18446744071581475450,e8 81 dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475455,4d 3b 74 24 10,"cmp    0x10(%r12),%r14"
+cpu_attach_domain,18446744071581475460,0f 85 ff fe ff ff,jne    ffffffff81282189 <cpu_attach_domain+0x4c9>
+cpu_attach_domain,18446744071581475466,eb 2d,jmp    ffffffff812822b9 <cpu_attach_domain+0x5f9>
+cpu_attach_domain,18446744071581475468,48 c7 c5 97 ba 72 81,"mov    $0xffffffff8172ba97,%rbp"
+cpu_attach_domain,18446744071581475475,48 c7 c7 c5 03 73 81,"mov    $0xffffffff817303c5,%rdi"
+cpu_attach_domain,18446744071581475482,eb 10,jmp    ffffffff812822ac <cpu_attach_domain+0x5ec>
+cpu_attach_domain,18446744071581475484,48 c7 c5 fd e6 72 81,"mov    $0xffffffff8172e6fd,%rbp"
+cpu_attach_domain,18446744071581475491,eb 07,jmp    ffffffff812822ac <cpu_attach_domain+0x5ec>
+cpu_attach_domain,18446744071581475493,48 c7 c5 7a 0c 73 81,"mov    $0xffffffff81730c7a,%rbp"
+cpu_attach_domain,18446744071581475500,e8 4f dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475505,48 89 ef,"mov    %rbp,%rdi"
+cpu_attach_domain,18446744071581475508,e8 47 dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475513,48 c7 c7 d5 05 74 81,"mov    $0xffffffff817405d5,%rdi"
+cpu_attach_domain,18446744071581475520,e8 3b dd f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475525,8a 05 c5 15 b8 00,"mov    0xb815c5(%rip),%al        # ffffffff81e03890 <sched_domains_tmpmask>"
+cpu_attach_domain,18446744071581475531,48 8b 4c 24 38,"mov    0x38(%rsp),%rcx"
+cpu_attach_domain,18446744071581475536,32 01,"xor    (%rcx),%al"
+cpu_attach_domain,18446744071581475538,4c 8b 74 24 10,"mov    0x10(%rsp),%r14"
+cpu_attach_domain,18446744071581475543,4c 8b 6c 24 08,"mov    0x8(%rsp),%r13"
+cpu_attach_domain,18446744071581475548,75 32,jne    ffffffff81282310 <cpu_attach_domain+0x650>
+cpu_attach_domain,18446744071581475550,49 8b 04 24,"mov    (%r12),%rax"
+cpu_attach_domain,18446744071581475554,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581475557,48 8b 34 24,"mov    (%rsp),%rsi"
+cpu_attach_domain,18446744071581475561,0f 84 42 fb ff ff,je     ffffffff81281e31 <cpu_attach_domain+0x171>
+cpu_attach_domain,18446744071581475567,8b 88 a8 00 00 00,"mov    0xa8(%rax),%ecx"
+cpu_attach_domain,18446744071581475573,f7 d1,not    %ecx
+cpu_attach_domain,18446744071581475575,84 0d 93 15 b8 00,"test   %cl,0xb81593(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+cpu_attach_domain,18446744071581475581,75 1f,jne    ffffffff8128231e <cpu_attach_domain+0x65e>
+cpu_attach_domain,18446744071581475583,49 89 c4,"mov    %rax,%r12"
+cpu_attach_domain,18446744071581475586,48 85 c0,"test   %rax,%rax"
+cpu_attach_domain,18446744071581475589,0f 85 20 fd ff ff,jne    ffffffff8128202b <cpu_attach_domain+0x36b>
+cpu_attach_domain,18446744071581475595,e9 21 fb ff ff,jmp    ffffffff81281e31 <cpu_attach_domain+0x171>
+cpu_attach_domain,18446744071581475600,48 c7 c7 d7 1a 72 81,"mov    $0xffffffff81721ad7,%rdi"
+cpu_attach_domain,18446744071581475607,e8 e4 dc f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475612,eb c0,jmp    ffffffff812822de <cpu_attach_domain+0x61e>
+cpu_attach_domain,18446744071581475614,48 c7 c7 c7 f3 6f 81,"mov    $0xffffffff816ff3c7,%rdi"
+cpu_attach_domain,18446744071581475621,e8 d6 dc f7 ff,call   ffffffff81200000 <_printk>
+cpu_attach_domain,18446744071581475626,48 8b 34 24,"mov    (%rsp),%rsi"
+cpu_attach_domain,18446744071581475630,49 8b 04 24,"mov    (%r12),%rax"
+cpu_attach_domain,18446744071581475634,eb cb,jmp    ffffffff812822ff <cpu_attach_domain+0x63f>
+build_sched_domains,18446744071581475648,f3 0f 1e fa,endbr64
+build_sched_domains,18446744071581475652,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+build_sched_domains,18446744071581475657,80 3f 00,"cmpb   $0x0,(%rdi)"
+build_sched_domains,18446744071581475660,0f 84 6a 02 00 00,je     ffffffff812825bc <build_sched_domains+0x27c>
+build_sched_domains,18446744071581475666,55,push   %rbp
+build_sched_domains,18446744071581475667,41 57,push   %r15
+build_sched_domains,18446744071581475669,41 56,push   %r14
+build_sched_domains,18446744071581475671,41 55,push   %r13
+build_sched_domains,18446744071581475673,41 54,push   %r12
+build_sched_domains,18446744071581475675,53,push   %rbx
+build_sched_domains,18446744071581475676,48 83 ec 50,"sub    $0x50,%rsp"
+build_sched_domains,18446744071581475680,48 89 fb,"mov    %rdi,%rbx"
+build_sched_domains,18446744071581475683,48 89 74 24 28,"mov    %rsi,0x28(%rsp)"
+build_sched_domains,18446744071581475688,4c 8b 3d e1 73 9a 00,"mov    0x9a73e1(%rip),%r15        # ffffffff81c29750 <sched_domain_topology>"
+build_sched_domains,18446744071581475695,49 83 3f 00,"cmpq   $0x0,(%r15)"
+build_sched_domains,18446744071581475699,48 89 7c 24 38,"mov    %rdi,0x38(%rsp)"
+build_sched_domains,18446744071581475704,0f 84 54 01 00 00,je     ffffffff812824d2 <build_sched_domains+0x192>
+build_sched_domains,18446744071581475710,bf 08 00 00 00,"mov    $0x8,%edi"
+build_sched_domains,18446744071581475715,be 08 00 00 00,"mov    $0x8,%esi"
+build_sched_domains,18446744071581475720,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581475722,b9 c0 0c 00 00,"mov    $0xcc0,%ecx"
+build_sched_domains,18446744071581475727,e8 fc 13 ff ff,call   ffffffff81273790 <pcpu_alloc_noprof>
+build_sched_domains,18446744071581475732,49 89 47 18,"mov    %rax,0x18(%r15)"
+build_sched_domains,18446744071581475736,c7 44 24 08 f4 ff ff ff,"movl   $0xfffffff4,0x8(%rsp)"
+build_sched_domains,18446744071581475744,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581475747,0f 84 ba 0f 00 00,je     ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581475753,bf 08 00 00 00,"mov    $0x8,%edi"
+build_sched_domains,18446744071581475758,be 08 00 00 00,"mov    $0x8,%esi"
+build_sched_domains,18446744071581475763,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581475765,b9 c0 0c 00 00,"mov    $0xcc0,%ecx"
+build_sched_domains,18446744071581475770,e8 d1 13 ff ff,call   ffffffff81273790 <pcpu_alloc_noprof>
+build_sched_domains,18446744071581475775,49 89 47 20,"mov    %rax,0x20(%r15)"
+build_sched_domains,18446744071581475779,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581475782,0f 84 97 0f 00 00,je     ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581475788,bf 08 00 00 00,"mov    $0x8,%edi"
+build_sched_domains,18446744071581475793,be 08 00 00 00,"mov    $0x8,%esi"
+build_sched_domains,18446744071581475798,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581475800,b9 c0 0c 00 00,"mov    $0xcc0,%ecx"
+build_sched_domains,18446744071581475805,e8 ae 13 ff ff,call   ffffffff81273790 <pcpu_alloc_noprof>
+build_sched_domains,18446744071581475810,49 89 47 28,"mov    %rax,0x28(%r15)"
+build_sched_domains,18446744071581475814,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581475817,0f 84 74 0f 00 00,je     ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581475823,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581475826,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581475829,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581475836,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581475839,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581475842,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581475844,0f 84 b9 00 00 00,je     ffffffff812824c3 <build_sched_domains+0x183>
+build_sched_domains,18446744071581475850,f3 4c 0f bc f0,"tzcnt  %rax,%r14"
+build_sched_domains,18446744071581475855,41 83 fe 07,"cmp    $0x7,%r14d"
+build_sched_domains,18446744071581475859,0f 87 aa 00 00 00,ja     ffffffff812824c3 <build_sched_domains+0x183>
+build_sched_domains,18446744071581475865,48 8b 3d 50 99 54 00,"mov    0x549950(%rip),%rdi        # ffffffff817cbd70 <kmalloc_caches+0x10>"
+build_sched_domains,18446744071581475872,b9 b0 00 00 00,"mov    $0xb0,%ecx"
+build_sched_domains,18446744071581475877,be c0 0d 00 00,"mov    $0xdc0,%esi"
+build_sched_domains,18446744071581475882,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581475884,e8 3f 9b fb ff,call   ffffffff8123bf70 <__kmalloc_cache_node_noprof>
+build_sched_domains,18446744071581475889,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581475892,0f 84 29 0f 00 00,je     ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581475898,49 8b 4f 18,"mov    0x18(%r15),%rcx"
+build_sched_domains,18446744071581475902,45 89 f4,"mov    %r14d,%r12d"
+build_sched_domains,18446744071581475905,4a 8b 14 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rdx"
+build_sched_domains,18446744071581475913,48 89 04 0a,"mov    %rax,(%rdx,%rcx,1)"
+build_sched_domains,18446744071581475917,48 8b 3d 3c 99 54 00,"mov    0x54993c(%rip),%rdi        # ffffffff817cbd90 <kmalloc_caches+0x30>"
+build_sched_domains,18446744071581475924,b9 30 00 00 00,"mov    $0x30,%ecx"
+build_sched_domains,18446744071581475929,be c0 0d 00 00,"mov    $0xdc0,%esi"
+build_sched_domains,18446744071581475934,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581475936,e8 0b 9b fb ff,call   ffffffff8123bf70 <__kmalloc_cache_node_noprof>
+build_sched_domains,18446744071581475941,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581475944,0f 84 f5 0e 00 00,je     ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581475950,48 89 00,"mov    %rax,(%rax)"
+build_sched_domains,18446744071581475953,49 8b 4f 20,"mov    0x20(%r15),%rcx"
+build_sched_domains,18446744071581475957,4a 8b 14 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rdx"
+build_sched_domains,18446744071581475965,48 89 04 0a,"mov    %rax,(%rdx,%rcx,1)"
+build_sched_domains,18446744071581475969,48 8b 3d 08 99 54 00,"mov    0x549908(%rip),%rdi        # ffffffff817cbd90 <kmalloc_caches+0x30>"
+build_sched_domains,18446744071581475976,b9 38 00 00 00,"mov    $0x38,%ecx"
+build_sched_domains,18446744071581475981,be c0 0d 00 00,"mov    $0xdc0,%esi"
+build_sched_domains,18446744071581475986,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581475988,e8 d7 9a fb ff,call   ffffffff8123bf70 <__kmalloc_cache_node_noprof>
+build_sched_domains,18446744071581475993,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581475996,0f 84 c1 0e 00 00,je     ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581476002,44 89 70 2c,"mov    %r14d,0x2c(%rax)"
+build_sched_domains,18446744071581476006,49 8b 4f 28,"mov    0x28(%r15),%rcx"
+build_sched_domains,18446744071581476010,4a 8b 14 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rdx"
+build_sched_domains,18446744071581476018,48 89 04 0a,"mov    %rax,(%rdx,%rcx,1)"
+build_sched_domains,18446744071581476022,41 ff c6,inc    %r14d
+build_sched_domains,18446744071581476025,41 83 fe 08,"cmp    $0x8,%r14d"
+build_sched_domains,18446744071581476029,0f 82 2f ff ff ff,jb     ffffffff812823f2 <build_sched_domains+0xb2>
+build_sched_domains,18446744071581476035,49 83 7f 38 00,"cmpq   $0x0,0x38(%r15)"
+build_sched_domains,18446744071581476040,4d 8d 7f 38,"lea    0x38(%r15),%r15"
+build_sched_domains,18446744071581476044,0f 85 ac fe ff ff,jne    ffffffff8128237e <build_sched_domains+0x3e>
+build_sched_domains,18446744071581476050,bf 08 00 00 00,"mov    $0x8,%edi"
+build_sched_domains,18446744071581476055,be 08 00 00 00,"mov    $0x8,%esi"
+build_sched_domains,18446744071581476060,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581476062,b9 c0 0c 00 00,"mov    $0xcc0,%ecx"
+build_sched_domains,18446744071581476067,e8 a8 12 ff ff,call   ffffffff81273790 <pcpu_alloc_noprof>
+build_sched_domains,18446744071581476072,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476075,0f 84 d1 00 00 00,je     ffffffff812825c2 <build_sched_domains+0x282>
+build_sched_domains,18446744071581476081,49 89 c5,"mov    %rax,%r13"
+build_sched_domains,18446744071581476084,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581476087,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581476090,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581476097,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581476100,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581476103,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581476105,74 4e,je     ffffffff81282559 <build_sched_domains+0x219>
+build_sched_domains,18446744071581476107,f3 4c 0f bc f0,"tzcnt  %rax,%r14"
+build_sched_domains,18446744071581476112,41 f7 c6 f8 ff ff ff,"test   $0xfffffff8,%r14d"
+build_sched_domains,18446744071581476119,75 40,jne    ffffffff81282559 <build_sched_domains+0x219>
+build_sched_domains,18446744071581476121,48 8b 3d 60 98 54 00,"mov    0x549860(%rip),%rdi        # ffffffff817cbd80 <kmalloc_caches+0x20>"
+build_sched_domains,18446744071581476128,b9 10 00 00 00,"mov    $0x10,%ecx"
+build_sched_domains,18446744071581476133,be c0 0d 00 00,"mov    $0xdc0,%esi"
+build_sched_domains,18446744071581476138,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581476140,e8 3f 9a fb ff,call   ffffffff8123bf70 <__kmalloc_cache_node_noprof>
+build_sched_domains,18446744071581476145,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476148,0f 84 95 00 00 00,je     ffffffff812825cf <build_sched_domains+0x28f>
+build_sched_domains,18446744071581476154,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581476157,83 e1 07,"and    $0x7,%ecx"
+build_sched_domains,18446744071581476160,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581476168,4a 89 04 29,"mov    %rax,(%rcx,%r13,1)"
+build_sched_domains,18446744071581476172,41 ff c6,inc    %r14d
+build_sched_domains,18446744071581476175,41 83 e6 0f,"and    $0xf,%r14d"
+build_sched_domains,18446744071581476179,41 83 fe 08,"cmp    $0x8,%r14d"
+build_sched_domains,18446744071581476183,72 9e,jb     ffffffff812824f7 <build_sched_domains+0x1b7>
+build_sched_domains,18446744071581476185,bf 08 00 00 00,"mov    $0x8,%edi"
+build_sched_domains,18446744071581476190,be 08 00 00 00,"mov    $0x8,%esi"
+build_sched_domains,18446744071581476195,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581476197,b9 c0 0c 00 00,"mov    $0xcc0,%ecx"
+build_sched_domains,18446744071581476202,e8 21 12 ff ff,call   ffffffff81273790 <pcpu_alloc_noprof>
+build_sched_domains,18446744071581476207,48 89 c1,"mov    %rax,%rcx"
+build_sched_domains,18446744071581476210,48 89 44 24 18,"mov    %rax,0x18(%rsp)"
+build_sched_domains,18446744071581476215,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476218,74 53,je     ffffffff812825cf <build_sched_domains+0x28f>
+build_sched_domains,18446744071581476220,48 8b 3d 35 98 54 00,"mov    0x549835(%rip),%rdi        # ffffffff817cbdb8 <kmalloc_caches+0x58>"
+build_sched_domains,18446744071581476227,ba 18 07 00 00,"mov    $0x718,%edx"
+build_sched_domains,18446744071581476232,be c0 0d 00 00,"mov    $0xdc0,%esi"
+build_sched_domains,18446744071581476237,e8 ce 10 fa ff,call   ffffffff81223660 <__kmalloc_cache_noprof>
+build_sched_domains,18446744071581476242,bd f4 ff ff ff,"mov    $0xfffffff4,%ebp"
+build_sched_domains,18446744071581476247,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476250,0f 84 64 0d 00 00,je     ffffffff81283304 <build_sched_domains+0xfc4>
+build_sched_domains,18446744071581476256,48 89 c7,"mov    %rax,%rdi"
+build_sched_domains,18446744071581476259,49 89 c6,"mov    %rax,%r14"
+build_sched_domains,18446744071581476262,e8 95 10 00 00,call   ffffffff81283640 <init_rootdomain>
+build_sched_domains,18446744071581476267,85 c0,"test   %eax,%eax"
+build_sched_domains,18446744071581476269,74 2a,je     ffffffff812825d9 <build_sched_domains+0x299>
+build_sched_domains,18446744071581476271,4c 89 f7,"mov    %r14,%rdi"
+build_sched_domains,18446744071581476274,e8 e9 30 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581476279,e9 48 0d 00 00,jmp    ffffffff81283304 <build_sched_domains+0xfc4>
+build_sched_domains,18446744071581476284,b8 f4 ff ff ff,"mov    $0xfffffff4,%eax"
+build_sched_domains,18446744071581476289,c3,ret
+build_sched_domains,18446744071581476290,c7 44 24 08 f4 ff ff ff,"movl   $0xfffffff4,0x8(%rsp)"
+build_sched_domains,18446744071581476298,e9 94 0d 00 00,jmp    ffffffff81283363 <build_sched_domains+0x1023>
+build_sched_domains,18446744071581476303,bd f4 ff ff ff,"mov    $0xfffffff4,%ebp"
+build_sched_domains,18446744071581476308,e9 35 0d 00 00,jmp    ffffffff8128330e <build_sched_domains+0xfce>
+build_sched_domains,18446744071581476313,4c 89 74 24 10,"mov    %r14,0x10(%rsp)"
+build_sched_domains,18446744071581476318,4c 89 2c 24,"mov    %r13,(%rsp)"
+build_sched_domains,18446744071581476322,48 8b 03,"mov    (%rbx),%rax"
+build_sched_domains,18446744071581476325,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581476328,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581476330,48 89 4c 24 08,"mov    %rcx,0x8(%rsp)"
+build_sched_domains,18446744071581476335,48 c7 c2 ff ff ff ff,"mov    $0xffffffffffffffff,%rdx"
+build_sched_domains,18446744071581476342,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581476345,48 d3 e2,"shl    %cl,%rdx"
+build_sched_domains,18446744071581476348,89 c1,"mov    %eax,%ecx"
+build_sched_domains,18446744071581476350,21 d1,"and    %edx,%ecx"
+build_sched_domains,18446744071581476352,0f b6 c9,"movzbl %cl,%ecx"
+build_sched_domains,18446744071581476355,85 c9,"test   %ecx,%ecx"
+build_sched_domains,18446744071581476357,0f 84 27 03 00 00,je     ffffffff81282932 <build_sched_domains+0x5f2>
+build_sched_domains,18446744071581476363,f3 4c 0f bc f1,"tzcnt  %rcx,%r14"
+build_sched_domains,18446744071581476368,41 83 fe 07,"cmp    $0x7,%r14d"
+build_sched_domains,18446744071581476372,0f 87 18 03 00 00,ja     ffffffff81282932 <build_sched_domains+0x5f2>
+build_sched_domains,18446744071581476378,48 8b 2d 2f 71 9a 00,"mov    0x9a712f(%rip),%rbp        # ffffffff81c29750 <sched_domain_topology>"
+build_sched_domains,18446744071581476385,48 83 7d 00 00,"cmpq   $0x0,0x0(%rbp)"
+build_sched_domains,18446744071581476390,0f 84 f9 02 00 00,je     ffffffff81282925 <build_sched_domains+0x5e5>
+build_sched_domains,18446744071581476396,44 89 f0,"mov    %r14d,%eax"
+build_sched_domains,18446744071581476399,48 89 44 24 20,"mov    %rax,0x20(%rsp)"
+build_sched_domains,18446744071581476404,45 31 ff,"xor    %r15d,%r15d"
+build_sched_domains,18446744071581476407,4c 89 74 24 30,"mov    %r14,0x30(%rsp)"
+build_sched_domains,18446744071581476412,48 8b 45 18,"mov    0x18(%rbp),%rax"
+build_sched_domains,18446744071581476416,48 8b 4c 24 20,"mov    0x20(%rsp),%rcx"
+build_sched_domains,18446744071581476421,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581476429,4c 8b 24 01,"mov    (%rcx,%rax,1),%r12"
+build_sched_domains,18446744071581476433,e8 aa 94 f8 ff,call   ffffffff8120bb00 <sched_clock>
+build_sched_domains,18446744071581476438,49 89 c5,"mov    %rax,%r13"
+build_sched_domains,18446744071581476441,48 89 ef,"mov    %rbp,%rdi"
+build_sched_domains,18446744071581476444,44 89 f6,"mov    %r14d,%esi"
+build_sched_domains,18446744071581476447,ff 55 00,call   *0x0(%rbp)
+build_sched_domains,18446744071581476450,0f b6 0b,"movzbl (%rbx),%ecx"
+build_sched_domains,18446744071581476453,0f b6 38,"movzbl (%rax),%edi"
+build_sched_domains,18446744071581476456,21 cf,"and    %ecx,%edi"
+build_sched_domains,18446744071581476458,49 89 bc 24 a8 00 00 00,"mov    %rdi,0xa8(%r12)"
+build_sched_domains,18446744071581476466,e8 c9 38 f8 ff,call   ffffffff81205f40 <__sw_hweight64>
+build_sched_domains,18446744071581476471,49 89 c6,"mov    %rax,%r14"
+build_sched_domains,18446744071581476474,41 0f b6 84 24 a8 00 00 00,"movzbl 0xa8(%r12),%eax"
+build_sched_domains,18446744071581476483,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476486,48 8b 45 08,"mov    0x8(%rbp),%rax"
+build_sched_domains,18446744071581476490,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476493,74 0e,je     ffffffff8128269d <build_sched_domains+0x35d>
+build_sched_domains,18446744071581476495,ff d0,call   *%rax
+build_sched_domains,18446744071581476497,25 80 2b 00 00,"and    $0x2b80,%eax"
+build_sched_domains,18446744071581476502,0d 17 10 00 00,"or     $0x1017,%eax"
+build_sched_domains,18446744071581476507,eb 05,jmp    ffffffff812826a2 <build_sched_domains+0x362>
+build_sched_domains,18446744071581476509,b8 17 10 00 00,"mov    $0x1017,%eax"
+build_sched_domains,18446744071581476514,48 8b 0d 97 70 9a 00,"mov    0x9a7097(%rip),%rcx        # ffffffff81c29740 <asym_cap_list>"
+build_sched_domains,18446744071581476521,48 81 f9 40 97 c2 81,"cmp    $0xffffffff81c29740,%rcx"
+build_sched_domains,18446744071581476528,74 4c,je     ffffffff812826fe <build_sched_domains+0x3be>
+build_sched_domains,18446744071581476530,49 8b bc 24 a8 00 00 00,"mov    0xa8(%r12),%rdi"
+build_sched_domains,18446744071581476538,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581476540,31 f6,"xor    %esi,%esi"
+build_sched_domains,18446744071581476542,44 0f b6 41 28,"movzbl 0x28(%rcx),%r8d"
+build_sched_domains,18446744071581476547,41 85 f8,"test   %edi,%r8d"
+build_sched_domains,18446744071581476550,74 04,je     ffffffff812826cc <build_sched_domains+0x38c>
+build_sched_domains,18446744071581476552,ff c2,inc    %edx
+build_sched_domains,18446744071581476554,eb 0a,jmp    ffffffff812826d6 <build_sched_domains+0x396>
+build_sched_domains,18446744071581476556,44 23 03,"and    (%rbx),%r8d"
+build_sched_domains,18446744071581476559,41 83 f8 01,"cmp    $0x1,%r8d"
+build_sched_domains,18446744071581476563,83 de ff,"sbb    $0xffffffff,%esi"
+build_sched_domains,18446744071581476566,48 8b 09,"mov    (%rcx),%rcx"
+build_sched_domains,18446744071581476569,48 81 f9 40 97 c2 81,"cmp    $0xffffffff81c29740,%rcx"
+build_sched_domains,18446744071581476576,75 dc,jne    ffffffff812826be <build_sched_domains+0x37e>
+build_sched_domains,18446744071581476578,85 d2,"test   %edx,%edx"
+build_sched_domains,18446744071581476580,74 18,je     ffffffff812826fe <build_sched_domains+0x3be>
+build_sched_domains,18446744071581476582,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581476584,85 f6,"test   %esi,%esi"
+build_sched_domains,18446744071581476586,40 0f 94 c6,sete   %sil
+build_sched_domains,18446744071581476590,83 fa 01,"cmp    $0x1,%edx"
+build_sched_domains,18446744071581476593,7e 12,jle    ffffffff81282705 <build_sched_domains+0x3c5>
+build_sched_domains,18446744071581476595,40 88 f1,"mov    %sil,%cl"
+build_sched_domains,18446744071581476598,c1 e1 06,"shl    $0x6,%ecx"
+build_sched_domains,18446744071581476601,83 c9 20,"or     $0x20,%ecx"
+build_sched_domains,18446744071581476604,eb 09,jmp    ffffffff81282707 <build_sched_domains+0x3c7>
+build_sched_domains,18446744071581476606,48 8b 0d 3b 70 9a 00,"mov    0x9a703b(%rip),%rcx        # ffffffff81c29740 <asym_cap_list>"
+build_sched_domains,18446744071581476613,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581476615,49 63 d6,"movslq %r14d,%rdx"
+build_sched_domains,18446744071581476618,48 8b 35 2f 53 98 00,"mov    0x98532f(%rip),%rsi        # ffffffff81c07a40 <jiffies>"
+build_sched_domains,18446744071581476625,48 8b 3d 28 53 98 00,"mov    0x985328(%rip),%rdi        # ffffffff81c07a40 <jiffies>"
+build_sched_domains,18446744071581476632,4c 8b 45 30,"mov    0x30(%rbp),%r8"
+build_sched_domains,18446744071581476636,45 31 c9,"xor    %r9d,%r9d"
+build_sched_domains,18446744071581476639,4d 89 0c 24,"mov    %r9,(%r12)"
+build_sched_domains,18446744071581476643,4d 89 7c 24 08,"mov    %r15,0x8(%r12)"
+build_sched_domains,18446744071581476648,4d 89 4c 24 10,"mov    %r9,0x10(%r12)"
+build_sched_domains,18446744071581476653,49 89 54 24 18,"mov    %rdx,0x18(%r12)"
+build_sched_domains,18446744071581476658,43 8d 14 36,"lea    (%r14,%r14,1),%edx"
+build_sched_domains,18446744071581476662,48 63 d2,"movslq %edx,%rdx"
+build_sched_domains,18446744071581476665,49 89 54 24 20,"mov    %rdx,0x20(%r12)"
+build_sched_domains,18446744071581476670,09 c8,"or     %ecx,%eax"
+build_sched_domains,18446744071581476672,48 ba 10 00 00 00 75 00 00 00,"movabs $0x7500000010,%rdx"
+build_sched_domains,18446744071581476682,49 89 54 24 28,"mov    %rdx,0x28(%r12)"
+build_sched_domains,18446744071581476687,4d 89 4c 24 30,"mov    %r9,0x30(%r12)"
+build_sched_domains,18446744071581476692,45 89 4c 24 38,"mov    %r9d,0x38(%r12)"
+build_sched_domains,18446744071581476697,41 89 44 24 3c,"mov    %eax,0x3c(%r12)"
+build_sched_domains,18446744071581476702,45 89 4c 24 40,"mov    %r9d,0x40(%r12)"
+build_sched_domains,18446744071581476707,49 89 74 24 48,"mov    %rsi,0x48(%r12)"
+build_sched_domains,18446744071581476712,45 89 74 24 50,"mov    %r14d,0x50(%r12)"
+build_sched_domains,18446744071581476717,48 ba 00 00 00 00 00 02 00 00,"movabs $0x20000000000,%rdx"
+build_sched_domains,18446744071581476727,49 89 54 24 54,"mov    %rdx,0x54(%r12)"
+build_sched_domains,18446744071581476732,48 ba 00 01 00 00 00 02 00 00,"movabs $0x20000000100,%rdx"
+build_sched_domains,18446744071581476742,49 89 54 24 5c,"mov    %rdx,0x5c(%r12)"
+build_sched_domains,18446744071581476747,4d 89 6c 24 68,"mov    %r13,0x68(%r12)"
+build_sched_domains,18446744071581476752,4d 89 4c 24 70,"mov    %r9,0x70(%r12)"
+build_sched_domains,18446744071581476757,49 89 7c 24 78,"mov    %rdi,0x78(%r12)"
+build_sched_domains,18446744071581476762,4d 89 84 24 80 00 00 00,"mov    %r8,0x80(%r12)"
+build_sched_domains,18446744071581476770,45 89 8c 24 a0 00 00 00,"mov    %r9d,0xa0(%r12)"
+build_sched_domains,18446744071581476778,4d 89 8c 24 98 00 00 00,"mov    %r9,0x98(%r12)"
+build_sched_domains,18446744071581476786,4d 89 8c 24 90 00 00 00,"mov    %r9,0x90(%r12)"
+build_sched_domains,18446744071581476794,4d 89 8c 24 88 00 00 00,"mov    %r9,0x88(%r12)"
+build_sched_domains,18446744071581476802,4d 85 ff,"test   %r15,%r15"
+build_sched_domains,18446744071581476805,74 16,je     ffffffff812827dd <build_sched_domains+0x49d>
+build_sched_domains,18446744071581476807,83 e1 20,"and    $0x20,%ecx"
+build_sched_domains,18446744071581476810,4c 8b 74 24 30,"mov    0x30(%rsp),%r14"
+build_sched_domains,18446744071581476815,74 11,je     ffffffff812827e2 <build_sched_domains+0x4a2>
+build_sched_domains,18446744071581476817,41 80 67 3d ef,"andb   $0xef,0x3d(%r15)"
+build_sched_domains,18446744071581476822,41 8b 44 24 3c,"mov    0x3c(%r12),%eax"
+build_sched_domains,18446744071581476827,eb 05,jmp    ffffffff812827e2 <build_sched_domains+0x4a2>
+build_sched_domains,18446744071581476829,4c 8b 74 24 30,"mov    0x30(%rsp),%r14"
+build_sched_domains,18446744071581476834,84 c0,"test   %al,%al"
+build_sched_domains,18446744071581476836,78 11,js     ffffffff812827f7 <build_sched_domains+0x4b7>
+build_sched_domains,18446744071581476838,0f ba e0 09,"bt     $0x9,%eax"
+build_sched_domains,18446744071581476842,72 16,jb     ffffffff81282802 <build_sched_domains+0x4c2>
+build_sched_domains,18446744071581476844,41 c7 44 24 30 01 00 00 00,"movl   $0x1,0x30(%r12)"
+build_sched_domains,18446744071581476853,eb 1a,jmp    ffffffff81282811 <build_sched_domains+0x4d1>
+build_sched_domains,18446744071581476855,41 c7 44 24 2c 6e 00 00 00,"movl   $0x6e,0x2c(%r12)"
+build_sched_domains,18446744071581476864,eb 0f,jmp    ffffffff81282811 <build_sched_domains+0x4d1>
+build_sched_domains,18446744071581476866,48 b8 75 00 00 00 01 00 00 00,"movabs $0x100000075,%rax"
+build_sched_domains,18446744071581476876,49 89 44 24 2c,"mov    %rax,0x2c(%r12)"
+build_sched_domains,18446744071581476881,48 8d 45 18,"lea    0x18(%rbp),%rax"
+build_sched_domains,18446744071581476885,49 8d 8c 24 88 00 00 00,"lea    0x88(%r12),%rcx"
+build_sched_domains,18446744071581476893,48 89 01,"mov    %rax,(%rcx)"
+build_sched_domains,18446744071581476896,4d 85 ff,"test   %r15,%r15"
+build_sched_domains,18446744071581476899,74 36,je     ffffffff8128285b <build_sched_domains+0x51b>
+build_sched_domains,18446744071581476901,41 8b 47 40,"mov    0x40(%r15),%eax"
+build_sched_domains,18446744071581476905,ff c0,inc    %eax
+build_sched_domains,18446744071581476907,41 89 44 24 40,"mov    %eax,0x40(%r12)"
+build_sched_domains,18446744071581476912,8b 0d b2 10 b8 00,"mov    0xb810b2(%rip),%ecx        # ffffffff81e038e8 <sched_domain_level_max>"
+build_sched_domains,18446744071581476918,39 c1,"cmp    %eax,%ecx"
+build_sched_domains,18446744071581476920,0f 4f c1,"cmovg  %ecx,%eax"
+build_sched_domains,18446744071581476923,89 05 a7 10 b8 00,"mov    %eax,0xb810a7(%rip)        # ffffffff81e038e8 <sched_domain_level_max>"
+build_sched_domains,18446744071581476929,4d 89 27,"mov    %r12,(%r15)"
+build_sched_domains,18446744071581476932,41 8b 84 24 a8 00 00 00,"mov    0xa8(%r12),%eax"
+build_sched_domains,18446744071581476940,f7 d0,not    %eax
+build_sched_domains,18446744071581476942,41 84 87 a8 00 00 00,"test   %al,0xa8(%r15)"
+build_sched_domains,18446744071581476949,0f 85 8f 00 00 00,jne    ffffffff812828ea <build_sched_domains+0x5aa>
+build_sched_domains,18446744071581476955,48 8b 44 24 28,"mov    0x28(%rsp),%rax"
+build_sched_domains,18446744071581476960,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581476963,74 0d,je     ffffffff81282872 <build_sched_domains+0x532>
+build_sched_domains,18446744071581476965,8b 08,"mov    (%rax),%ecx"
+build_sched_domains,18446744071581476967,41 8b 44 24 3c,"mov    0x3c(%r12),%eax"
+build_sched_domains,18446744071581476972,85 c9,"test   %ecx,%ecx"
+build_sched_domains,18446744071581476974,79 11,jns    ffffffff81282881 <build_sched_domains+0x541>
+build_sched_domains,18446744071581476976,eb 05,jmp    ffffffff81282877 <build_sched_domains+0x537>
+build_sched_domains,18446744071581476978,41 8b 44 24 3c,"mov    0x3c(%r12),%eax"
+build_sched_domains,18446744071581476983,8b 0d 4b 6f 9a 00,"mov    0x9a6f4b(%rip),%ecx        # ffffffff81c297c8 <default_relax_domain_level>"
+build_sched_domains,18446744071581476989,85 c9,"test   %ecx,%ecx"
+build_sched_domains,18446744071581476991,78 0f,js     ffffffff81282890 <build_sched_domains+0x550>
+build_sched_domains,18446744071581476993,41 39 4c 24 40,"cmp    %ecx,0x40(%r12)"
+build_sched_domains,18446744071581476998,7c 08,jl     ffffffff81282890 <build_sched_domains+0x550>
+build_sched_domains,18446744071581477000,83 e0 f6,"and    $0xfffffff6,%eax"
+build_sched_domains,18446744071581477003,41 89 44 24 3c,"mov    %eax,0x3c(%r12)"
+build_sched_domains,18446744071581477008,83 e0 20,"and    $0x20,%eax"
+build_sched_domains,18446744071581477011,48 8b 4c 24 08,"mov    0x8(%rsp),%rcx"
+build_sched_domains,18446744071581477016,80 e1 01,"and    $0x1,%cl"
+build_sched_domains,18446744071581477019,0f b6 c9,"movzbl %cl,%ecx"
+build_sched_domains,18446744071581477022,09 c1,"or     %eax,%ecx"
+build_sched_domains,18446744071581477024,0f 95 c0,setne  %al
+build_sched_domains,18446744071581477027,48 89 44 24 08,"mov    %rax,0x8(%rsp)"
+build_sched_domains,18446744071581477032,48 3b 2d a1 6e 9a 00,"cmp    0x9a6ea1(%rip),%rbp        # ffffffff81c29750 <sched_domain_topology>"
+build_sched_domains,18446744071581477039,75 16,jne    ffffffff812828c7 <build_sched_domains+0x587>
+build_sched_domains,18446744071581477041,48 8b 44 24 20,"mov    0x20(%rsp),%rax"
+build_sched_domains,18446744071581477046,48 8b 04 c5 e0 bd 7c 81,"mov    -0x7e834220(,%rax,8),%rax"
+build_sched_domains,18446744071581477054,48 8b 4c 24 18,"mov    0x18(%rsp),%rcx"
+build_sched_domains,18446744071581477059,4c 89 24 08,"mov    %r12,(%rax,%rcx,1)"
+build_sched_domains,18446744071581477063,48 8b 03,"mov    (%rbx),%rax"
+build_sched_domains,18446744071581477066,41 8a 8c 24 a8 00 00 00,"mov    0xa8(%r12),%cl"
+build_sched_domains,18446744071581477074,30 c1,"xor    %al,%cl"
+build_sched_domains,18446744071581477076,74 4f,je     ffffffff81282925 <build_sched_domains+0x5e5>
+build_sched_domains,18446744071581477078,48 83 7d 38 00,"cmpq   $0x0,0x38(%rbp)"
+build_sched_domains,18446744071581477083,48 8d 6d 38,"lea    0x38(%rbp),%rbp"
+build_sched_domains,18446744071581477087,4d 89 e7,"mov    %r12,%r15"
+build_sched_domains,18446744071581477090,0f 85 54 fd ff ff,jne    ffffffff8128263c <build_sched_domains+0x2fc>
+build_sched_domains,18446744071581477096,eb 3b,jmp    ffffffff81282925 <build_sched_domains+0x5e5>
+build_sched_domains,18446744071581477098,48 c7 c7 e0 e6 72 81,"mov    $0xffffffff8172e6e0,%rdi"
+build_sched_domains,18446744071581477105,e8 0a d7 f7 ff,call   ffffffff81200000 <_printk>
+build_sched_domains,18446744071581477110,49 8b b7 80 00 00 00,"mov    0x80(%r15),%rsi"
+build_sched_domains,18446744071581477117,49 8b 94 24 80 00 00 00,"mov    0x80(%r12),%rdx"
+build_sched_domains,18446744071581477125,48 c7 c7 4c ba 72 81,"mov    $0xffffffff8172ba4c,%rdi"
+build_sched_domains,18446744071581477132,e8 ef d6 f7 ff,call   ffffffff81200000 <_printk>
+build_sched_domains,18446744071581477137,49 8b 87 a8 00 00 00,"mov    0xa8(%r15),%rax"
+build_sched_domains,18446744071581477144,49 09 84 24 a8 00 00 00,"or     %rax,0xa8(%r12)"
+build_sched_domains,18446744071581477152,e9 36 ff ff ff,jmp    ffffffff8128285b <build_sched_domains+0x51b>
+build_sched_domains,18446744071581477157,41 ff c6,inc    %r14d
+build_sched_domains,18446744071581477160,41 83 fe 08,"cmp    $0x8,%r14d"
+build_sched_domains,18446744071581477164,0f 82 bd fc ff ff,jb     ffffffff812825ef <build_sched_domains+0x2af>
+build_sched_domains,18446744071581477170,4c 8b 35 17 6e 9a 00,"mov    0x9a6e17(%rip),%r14        # ffffffff81c29750 <sched_domain_topology>"
+build_sched_domains,18446744071581477177,49 83 3e 00,"cmpq   $0x0,(%r14)"
+build_sched_domains,18446744071581477181,0f 84 c9 00 00 00,je     ffffffff81282a0c <build_sched_domains+0x6cc>
+build_sched_domains,18446744071581477187,45 31 ed,"xor    %r13d,%r13d"
+build_sched_domains,18446744071581477190,49 8b 46 08,"mov    0x8(%r14),%rax"
+build_sched_domains,18446744071581477194,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581477197,74 0c,je     ffffffff8128295b <build_sched_domains+0x61b>
+build_sched_domains,18446744071581477199,ff d0,call   *%rax
+build_sched_domains,18446744071581477201,0f ba e0 0d,"bt     $0xd,%eax"
+build_sched_domains,18446744071581477205,0f 82 a2 00 00 00,jb     ffffffff812829fd <build_sched_domains+0x6bd>
+build_sched_domains,18446744071581477211,4c 89 2d 2e 0f b8 00,"mov    %r13,0xb80f2e(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581477218,4c 89 2d 2f 0f b8 00,"mov    %r13,0xb80f2f(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581477225,45 31 ff,"xor    %r15d,%r15d"
+build_sched_domains,18446744071581477228,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581477231,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581477238,44 89 f9,"mov    %r15d,%ecx"
+build_sched_domains,18446744071581477241,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581477244,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581477246,74 7d,je     ffffffff812829fd <build_sched_domains+0x6bd>
+build_sched_domains,18446744071581477248,f3 4c 0f bc f8,"tzcnt  %rax,%r15"
+build_sched_domains,18446744071581477253,41 83 ff 07,"cmp    $0x7,%r15d"
+build_sched_domains,18446744071581477257,77 72,ja     ffffffff812829fd <build_sched_domains+0x6bd>
+build_sched_domains,18446744071581477259,4c 89 f7,"mov    %r14,%rdi"
+build_sched_domains,18446744071581477262,44 89 fe,"mov    %r15d,%esi"
+build_sched_domains,18446744071581477265,41 ff 16,call   *(%r14)
+build_sched_domains,18446744071581477268,49 89 c4,"mov    %rax,%r12"
+build_sched_domains,18446744071581477271,0f b6 00,"movzbl (%rax),%eax"
+build_sched_domains,18446744071581477274,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581477277,74 07,je     ffffffff812829a6 <build_sched_domains+0x666>
+build_sched_domains,18446744071581477279,f3 48 0f bc f0,"tzcnt  %rax,%rsi"
+build_sched_domains,18446744071581477284,eb 05,jmp    ffffffff812829ab <build_sched_domains+0x66b>
+build_sched_domains,18446744071581477286,be 08 00 00 00,"mov    $0x8,%esi"
+build_sched_domains,18446744071581477291,89 f0,"mov    %esi,%eax"
+build_sched_domains,18446744071581477293,48 0f a3 05 e3 0e b8 00,"bt     %rax,0xb80ee3(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581477301,73 13,jae    ffffffff812829ca <build_sched_domains+0x68a>
+build_sched_domains,18446744071581477303,4c 89 f7,"mov    %r14,%rdi"
+build_sched_domains,18446744071581477306,41 ff 16,call   *(%r14)
+build_sched_domains,18446744071581477309,41 8a 0c 24,"mov    (%r12),%cl"
+build_sched_domains,18446744071581477313,32 08,"xor    (%rax),%cl"
+build_sched_domains,18446744071581477315,74 2b,je     ffffffff812829f0 <build_sched_domains+0x6b0>
+build_sched_domains,18446744071581477317,e9 eb 08 00 00,jmp    ffffffff812832b5 <build_sched_domains+0xf75>
+build_sched_domains,18446744071581477322,49 8b 0c 24,"mov    (%r12),%rcx"
+build_sched_domains,18446744071581477326,48 8b 15 bb 0e b8 00,"mov    0xb80ebb(%rip),%rdx        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581477333,84 d1,"test   %dl,%cl"
+build_sched_domains,18446744071581477335,0f 85 d8 08 00 00,jne    ffffffff812832b5 <build_sched_domains+0xf75>
+build_sched_domains,18446744071581477341,48 09 ca,"or     %rcx,%rdx"
+build_sched_domains,18446744071581477344,48 89 15 a9 0e b8 00,"mov    %rdx,0xb80ea9(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581477351,f0 48 0f ab 05 a8 0e b8 00,"lock bts %rax,0xb80ea8(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581477360,41 ff c7,inc    %r15d
+build_sched_domains,18446744071581477363,41 83 ff 08,"cmp    $0x8,%r15d"
+build_sched_domains,18446744071581477367,0f 82 6f ff ff ff,jb     ffffffff8128296c <build_sched_domains+0x62c>
+build_sched_domains,18446744071581477373,49 83 7e 38 00,"cmpq   $0x0,0x38(%r14)"
+build_sched_domains,18446744071581477378,4d 8d 76 38,"lea    0x38(%r14),%r14"
+build_sched_domains,18446744071581477382,0f 85 3a ff ff ff,jne    ffffffff81282946 <build_sched_domains+0x606>
+build_sched_domains,18446744071581477388,31 f6,"xor    %esi,%esi"
+build_sched_domains,18446744071581477390,41 bf 08 00 00 00,"mov    $0x8,%r15d"
+build_sched_domains,18446744071581477396,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581477399,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581477406,89 f1,"mov    %esi,%ecx"
+build_sched_domains,18446744071581477408,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581477411,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581477413,0f 84 36 05 00 00,je     ffffffff81282f61 <build_sched_domains+0xc21>
+build_sched_domains,18446744071581477419,f3 48 0f bc f0,"tzcnt  %rax,%rsi"
+build_sched_domains,18446744071581477424,83 fe 07,"cmp    $0x7,%esi"
+build_sched_domains,18446744071581477427,0f 87 28 05 00 00,ja     ffffffff81282f61 <build_sched_domains+0xc21>
+build_sched_domains,18446744071581477433,41 89 f5,"mov    %esi,%r13d"
+build_sched_domains,18446744071581477436,4a 8b 04 ed e0 bd 7c 81,"mov    -0x7e834220(,%r13,8),%rax"
+build_sched_domains,18446744071581477444,48 8b 4c 24 18,"mov    0x18(%rsp),%rcx"
+build_sched_domains,18446744071581477449,4c 8b 04 08,"mov    (%rax,%rcx,1),%r8"
+build_sched_domains,18446744071581477453,4d 85 c0,"test   %r8,%r8"
+build_sched_domains,18446744071581477456,0f 84 00 05 00 00,je     ffffffff81282f56 <build_sched_domains+0xc16>
+build_sched_domains,18446744071581477462,b8 ff 00 00 00,"mov    $0xff,%eax"
+build_sched_domains,18446744071581477467,44 89 e9,"mov    %r13d,%ecx"
+build_sched_domains,18446744071581477470,48 d3 e8,"shr    %cl,%rax"
+build_sched_domains,18446744071581477473,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581477476,48 89 44 24 48,"mov    %rax,0x48(%rsp)"
+build_sched_domains,18446744071581477481,48 89 74 24 40,"mov    %rsi,0x40(%rsp)"
+build_sched_domains,18446744071581477486,4d 8d a0 a8 00 00 00,"lea    0xa8(%r8),%r12"
+build_sched_domains,18446744071581477493,41 0f b6 b8 a8 00 00 00,"movzbl 0xa8(%r8),%edi"
+build_sched_domains,18446744071581477501,e8 be 34 f8 ff,call   ffffffff81205f40 <__sw_hweight64>
+build_sched_domains,18446744071581477506,41 89 80 a0 00 00 00,"mov    %eax,0xa0(%r8)"
+build_sched_domains,18446744071581477513,41 8b 50 3c,"mov    0x3c(%r8),%edx"
+build_sched_domains,18446744071581477517,49 8b 80 88 00 00 00,"mov    0x88(%r8),%rax"
+build_sched_domains,18446744071581477524,48 89 44 24 20,"mov    %rax,0x20(%rsp)"
+build_sched_domains,18446744071581477529,48 c7 05 ec 0d b8 00 00 00 00 00,"movq   $0x0,0xb80dec(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581477540,49 8b 88 a8 00 00 00,"mov    0xa8(%r8),%rcx"
+build_sched_domains,18446744071581477547,48 8b 44 24 48,"mov    0x48(%rsp),%rax"
+build_sched_domains,18446744071581477552,48 21 c8,"and    %rcx,%rax"
+build_sched_domains,18446744071581477555,0f ba e2 0d,"bt     $0xd,%edx"
+build_sched_domains,18446744071581477559,4c 89 44 24 30,"mov    %r8,0x30(%rsp)"
+build_sched_domains,18446744071581477564,72 0c,jb     ffffffff81282aca <build_sched_domains+0x78a>
+build_sched_domains,18446744071581477566,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581477569,74 13,je     ffffffff81282ad6 <build_sched_domains+0x796>
+build_sched_domains,18446744071581477571,f3 48 0f bc c0,"tzcnt  %rax,%rax"
+build_sched_domains,18446744071581477576,eb 11,jmp    ffffffff81282adb <build_sched_domains+0x79b>
+build_sched_domains,18446744071581477578,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581477581,74 31,je     ffffffff81282b00 <build_sched_domains+0x7c0>
+build_sched_domains,18446744071581477583,f3 48 0f bc e8,"tzcnt  %rax,%rbp"
+build_sched_domains,18446744071581477588,eb 2f,jmp    ffffffff81282b05 <build_sched_domains+0x7c5>
+build_sched_domains,18446744071581477590,b8 08 00 00 00,"mov    $0x8,%eax"
+build_sched_domains,18446744071581477595,85 f6,"test   %esi,%esi"
+build_sched_domains,18446744071581477597,74 67,je     ffffffff81282b46 <build_sched_domains+0x806>
+build_sched_domains,18446744071581477599,48 83 f8 08,"cmp    $0x8,%rax"
+build_sched_domains,18446744071581477603,72 61,jb     ffffffff81282b46 <build_sched_domains+0x806>
+build_sched_domains,18446744071581477605,4d 85 ed,"test   %r13,%r13"
+build_sched_domains,18446744071581477608,74 53,je     ffffffff81282b3d <build_sched_domains+0x7fd>
+build_sched_domains,18446744071581477610,4c 89 e8,"mov    %r13,%rax"
+build_sched_domains,18446744071581477613,48 85 c9,"test   %rcx,%rcx"
+build_sched_domains,18446744071581477616,74 4d,je     ffffffff81282b3f <build_sched_domains+0x7ff>
+build_sched_domains,18446744071581477618,f3 48 0f bc c1,"tzcnt  %rcx,%rax"
+build_sched_domains,18446744071581477623,4c 39 e8,"cmp    %r13,%rax"
+build_sched_domains,18446744071581477626,49 0f 43 c5,"cmovae %r13,%rax"
+build_sched_domains,18446744071581477630,eb 3f,jmp    ffffffff81282b3f <build_sched_domains+0x7ff>
+build_sched_domains,18446744071581477632,bd 08 00 00 00,"mov    $0x8,%ebp"
+build_sched_domains,18446744071581477637,85 f6,"test   %esi,%esi"
+build_sched_domains,18446744071581477639,0f 84 c1 01 00 00,je     ffffffff81282cce <build_sched_domains+0x98e>
+build_sched_domains,18446744071581477645,48 83 fd 08,"cmp    $0x8,%rbp"
+build_sched_domains,18446744071581477649,0f 82 b7 01 00 00,jb     ffffffff81282cce <build_sched_domains+0x98e>
+build_sched_domains,18446744071581477655,4d 85 ed,"test   %r13,%r13"
+build_sched_domains,18446744071581477658,0f 84 a5 01 00 00,je     ffffffff81282cc5 <build_sched_domains+0x985>
+build_sched_domains,18446744071581477664,4c 89 ed,"mov    %r13,%rbp"
+build_sched_domains,18446744071581477667,48 85 c9,"test   %rcx,%rcx"
+build_sched_domains,18446744071581477670,0f 84 9b 01 00 00,je     ffffffff81282cc7 <build_sched_domains+0x987>
+build_sched_domains,18446744071581477676,f3 48 0f bc e9,"tzcnt  %rcx,%rbp"
+build_sched_domains,18446744071581477681,4c 39 ed,"cmp    %r13,%rbp"
+build_sched_domains,18446744071581477684,49 0f 43 ed,"cmovae %r13,%rbp"
+build_sched_domains,18446744071581477688,e9 8a 01 00 00,jmp    ffffffff81282cc7 <build_sched_domains+0x987>
+build_sched_domains,18446744071581477693,31 c0,"xor    %eax,%eax"
+build_sched_domains,18446744071581477695,4c 39 e8,"cmp    %r13,%rax"
+build_sched_domains,18446744071581477698,49 0f 43 c7,"cmovae %r15,%rax"
+build_sched_domains,18446744071581477702,83 f8 07,"cmp    $0x7,%eax"
+build_sched_domains,18446744071581477705,0f 87 68 01 00 00,ja     ffffffff81282cb7 <build_sched_domains+0x977>
+build_sched_domains,18446744071581477711,48 89 c2,"mov    %rax,%rdx"
+build_sched_domains,18446744071581477714,31 ed,"xor    %ebp,%ebp"
+build_sched_domains,18446744071581477716,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581477719,89 d1,"mov    %edx,%ecx"
+build_sched_domains,18446744071581477721,48 0f a3 0d 2f 0d b8 00,"bt     %rcx,0xb80d2f(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581477729,0f 82 00 01 00 00,jb     ffffffff81282c67 <build_sched_domains+0x927>
+build_sched_domains,18446744071581477735,48 8b 74 24 20,"mov    0x20(%rsp),%rsi"
+build_sched_domains,18446744071581477740,48 8b 36,"mov    (%rsi),%rsi"
+build_sched_domains,18446744071581477743,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581477751,48 8b 0c 31,"mov    (%rcx,%rsi,1),%rcx"
+build_sched_domains,18446744071581477755,48 8b 71 08,"mov    0x8(%rcx),%rsi"
+build_sched_domains,18446744071581477759,48 85 f6,"test   %rsi,%rsi"
+build_sched_domains,18446744071581477762,74 18,je     ffffffff81282b9c <build_sched_domains+0x85c>
+build_sched_domains,18446744071581477764,0f b6 86 a8 00 00 00,"movzbl 0xa8(%rsi),%eax"
+build_sched_domains,18446744071581477771,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581477774,74 07,je     ffffffff81282b97 <build_sched_domains+0x857>
+build_sched_domains,18446744071581477776,f3 48 0f bc c0,"tzcnt  %rax,%rax"
+build_sched_domains,18446744071581477781,eb 05,jmp    ffffffff81282b9c <build_sched_domains+0x85c>
+build_sched_domains,18446744071581477783,b8 08 00 00 00,"mov    $0x8,%eax"
+build_sched_domains,18446744071581477788,48 63 c8,"movslq %eax,%rcx"
+build_sched_domains,18446744071581477791,48 8b 3c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rdi"
+build_sched_domains,18446744071581477799,4c 8b 44 24 20,"mov    0x20(%rsp),%r8"
+build_sched_domains,18446744071581477804,49 8b 48 08,"mov    0x8(%r8),%rcx"
+build_sched_domains,18446744071581477808,4d 8b 40 10,"mov    0x10(%r8),%r8"
+build_sched_domains,18446744071581477812,48 8b 0c 0f,"mov    (%rdi,%rcx,1),%rcx"
+build_sched_domains,18446744071581477816,4a 8b 3c 07,"mov    (%rdi,%r8,1),%rdi"
+build_sched_domains,18446744071581477820,48 89 79 18,"mov    %rdi,0x18(%rcx)"
+build_sched_domains,18446744071581477824,bf 01 00 00 00,"mov    $0x1,%edi"
+build_sched_domains,18446744071581477829,f0 0f c1 79 08,"lock xadd %edi,0x8(%rcx)"
+build_sched_domains,18446744071581477834,ff c7,inc    %edi
+build_sched_domains,18446744071581477836,4c 8b 41 18,"mov    0x18(%rcx),%r8"
+build_sched_domains,18446744071581477840,41 b9 01 00 00 00,"mov    $0x1,%r9d"
+build_sched_domains,18446744071581477846,f0 45 0f c1 08,"lock xadd %r9d,(%r8)"
+build_sched_domains,18446744071581477851,83 ff 01,"cmp    $0x1,%edi"
+build_sched_domains,18446744071581477854,7f 69,jg     ffffffff81282c49 <build_sched_domains+0x909>
+build_sched_domains,18446744071581477856,48 85 f6,"test   %rsi,%rsi"
+build_sched_domains,18446744071581477859,74 1b,je     ffffffff81282c00 <build_sched_domains+0x8c0>
+build_sched_domains,18446744071581477861,48 8b 86 a8 00 00 00,"mov    0xa8(%rsi),%rax"
+build_sched_domains,18446744071581477868,48 89 41 28,"mov    %rax,0x28(%rcx)"
+build_sched_domains,18446744071581477872,48 8b 79 18,"mov    0x18(%rcx),%rdi"
+build_sched_domains,18446744071581477876,48 89 47 30,"mov    %rax,0x30(%rdi)"
+build_sched_domains,18446744071581477880,8b 46 3c,"mov    0x3c(%rsi),%eax"
+build_sched_domains,18446744071581477883,89 41 24,"mov    %eax,0x24(%rcx)"
+build_sched_domains,18446744071581477886,eb 12,jmp    ffffffff81282c12 <build_sched_domains+0x8d2>
+build_sched_domains,18446744071581477888,89 c0,"mov    %eax,%eax"
+build_sched_domains,18446744071581477890,f0 48 0f ab 41 28,"lock bts %rax,0x28(%rcx)"
+build_sched_domains,18446744071581477896,48 8b 71 18,"mov    0x18(%rcx),%rsi"
+build_sched_domains,18446744071581477900,f0 48 0f ab 46 30,"lock bts %rax,0x30(%rsi)"
+build_sched_domains,18446744071581477906,0f b6 79 28,"movzbl 0x28(%rcx),%edi"
+build_sched_domains,18446744071581477910,e8 25 33 f8 ff,call   ffffffff81205f40 <__sw_hweight64>
+build_sched_domains,18446744071581477915,48 c1 e0 0a,"shl    $0xa,%rax"
+build_sched_domains,18446744071581477919,48 be 00 fc ff ff ff 03 00 00,"movabs $0x3fffffffc00,%rsi"
+build_sched_domains,18446744071581477929,48 21 f0,"and    %rsi,%rax"
+build_sched_domains,18446744071581477932,48 8b 71 18,"mov    0x18(%rcx),%rsi"
+build_sched_domains,18446744071581477936,48 89 46 08,"mov    %rax,0x8(%rsi)"
+build_sched_domains,18446744071581477940,48 8b 41 18,"mov    0x18(%rcx),%rax"
+build_sched_domains,18446744071581477944,be 00 04 00 00,"mov    $0x400,%esi"
+build_sched_domains,18446744071581477949,48 89 70 10,"mov    %rsi,0x10(%rax)"
+build_sched_domains,18446744071581477953,48 8b 41 18,"mov    0x18(%rcx),%rax"
+build_sched_domains,18446744071581477957,48 89 70 18,"mov    %rsi,0x18(%rax)"
+build_sched_domains,18446744071581477961,48 8b 41 28,"mov    0x28(%rcx),%rax"
+build_sched_domains,18446744071581477965,48 09 05 3c 0c b8 00,"or     %rax,0xb80c3c(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581477972,4d 85 f6,"test   %r14,%r14"
+build_sched_domains,18446744071581477975,4c 0f 44 f1,"cmove  %rcx,%r14"
+build_sched_domains,18446744071581477979,48 85 ed,"test   %rbp,%rbp"
+build_sched_domains,18446744071581477982,74 04,je     ffffffff81282c64 <build_sched_domains+0x924>
+build_sched_domains,18446744071581477984,48 89 4d 00,"mov    %rcx,0x0(%rbp)"
+build_sched_domains,18446744071581477988,48 89 cd,"mov    %rcx,%rbp"
+build_sched_domains,18446744071581477991,ff c2,inc    %edx
+build_sched_domains,18446744071581477993,4c 39 ea,"cmp    %r13,%rdx"
+build_sched_domains,18446744071581477996,76 29,jbe    ffffffff81282c97 <build_sched_domains+0x957>
+build_sched_domains,18446744071581477998,83 fa 07,"cmp    $0x7,%edx"
+build_sched_domains,18446744071581478001,77 22,ja     ffffffff81282c95 <build_sched_domains+0x955>
+build_sched_domains,18446744071581478003,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581478010,89 d1,"mov    %edx,%ecx"
+build_sched_domains,18446744071581478012,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581478015,41 23 04 24,"and    (%r12),%eax"
+build_sched_domains,18446744071581478019,25 fe 00 00 00,"and    $0xfe,%eax"
+build_sched_domains,18446744071581478024,74 0b,je     ffffffff81282c95 <build_sched_domains+0x955>
+build_sched_domains,18446744071581478026,f3 48 0f bc c0,"tzcnt  %rax,%rax"
+build_sched_domains,18446744071581478031,48 83 f8 08,"cmp    $0x8,%rax"
+build_sched_domains,18446744071581478035,72 14,jb     ffffffff81282ca9 <build_sched_domains+0x969>
+build_sched_domains,18446744071581478037,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581478039,4c 89 e7,"mov    %r12,%rdi"
+build_sched_domains,18446744071581478042,4c 89 ee,"mov    %r13,%rsi"
+build_sched_domains,18446744071581478045,e8 ee 97 f9 ff,call   ffffffff8121c490 <_find_next_bit>
+build_sched_domains,18446744071581478050,4c 39 e8,"cmp    %r13,%rax"
+build_sched_domains,18446744071581478053,49 0f 43 c7,"cmovae %r15,%rax"
+build_sched_domains,18446744071581478057,48 89 c2,"mov    %rax,%rdx"
+build_sched_domains,18446744071581478060,83 f8 08,"cmp    $0x8,%eax"
+build_sched_domains,18446744071581478063,0f 82 a2 fe ff ff,jb     ffffffff81282b57 <build_sched_domains+0x817>
+build_sched_domains,18446744071581478069,eb 05,jmp    ffffffff81282cbc <build_sched_domains+0x97c>
+build_sched_domains,18446744071581478071,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581478074,31 ed,"xor    %ebp,%ebp"
+build_sched_domains,18446744071581478076,4c 89 75 00,"mov    %r14,0x0(%rbp)"
+build_sched_domains,18446744071581478080,e9 77 02 00 00,jmp    ffffffff81282f3c <build_sched_domains+0xbfc>
+build_sched_domains,18446744071581478085,31 ed,"xor    %ebp,%ebp"
+build_sched_domains,18446744071581478087,4c 39 ed,"cmp    %r13,%rbp"
+build_sched_domains,18446744071581478090,49 0f 43 ef,"cmovae %r15,%rbp"
+build_sched_domains,18446744071581478094,f7 c5 f8 ff ff ff,"test   $0xfffffff8,%ebp"
+build_sched_domains,18446744071581478100,74 08,je     ffffffff81282cde <build_sched_domains+0x99e>
+build_sched_domains,18446744071581478102,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581478105,e9 5e 02 00 00,jmp    ffffffff81282f3c <build_sched_domains+0xbfc>
+build_sched_domains,18446744071581478110,4c 89 64 24 28,"mov    %r12,0x28(%rsp)"
+build_sched_domains,18446744071581478115,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581478118,45 31 e4,"xor    %r12d,%r12d"
+build_sched_domains,18446744071581478121,89 e8,"mov    %ebp,%eax"
+build_sched_domains,18446744071581478123,83 e0 07,"and    $0x7,%eax"
+build_sched_domains,18446744071581478126,48 0f a3 05 9a 0b b8 00,"bt     %rax,0xb80b9a(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581478134,0f 82 ea 01 00 00,jb     ffffffff81282ee6 <build_sched_domains+0xba6>
+build_sched_domains,18446744071581478140,48 8b 4c 24 20,"mov    0x20(%rsp),%rcx"
+build_sched_domains,18446744071581478145,48 8b 09,"mov    (%rcx),%rcx"
+build_sched_domains,18446744071581478148,48 8b 14 c5 e0 bd 7c 81,"mov    -0x7e834220(,%rax,8),%rdx"
+build_sched_domains,18446744071581478156,4c 8b 3c 0a,"mov    (%rdx,%rcx,1),%r15"
+build_sched_domains,18446744071581478160,49 0f a3 87 a8 00 00 00,"bt     %rax,0xa8(%r15)"
+build_sched_domains,18446744071581478168,0f 83 8f 00 00 00,jae    ffffffff81282dad <build_sched_domains+0xa6d>
+build_sched_domains,18446744071581478174,49 8b 47 08,"mov    0x8(%r15),%rax"
+build_sched_domains,18446744071581478178,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581478181,74 46,je     ffffffff81282d6d <build_sched_domains+0xa2d>
+build_sched_domains,18446744071581478183,48 8b 4c 24 28,"mov    0x28(%rsp),%rcx"
+build_sched_domains,18446744071581478188,0f b6 09,"movzbl (%rcx),%ecx"
+build_sched_domains,18446744071581478191,81 f1 ff 00 00 00,"xor    $0xff,%ecx"
+build_sched_domains,18446744071581478197,85 88 a8 00 00 00,"test   %ecx,0xa8(%rax)"
+build_sched_domains,18446744071581478203,74 30,je     ffffffff81282d6d <build_sched_domains+0xa2d>
+build_sched_domains,18446744071581478205,4c 89 f8,"mov    %r15,%rax"
+build_sched_domains,18446744071581478208,4d 8b 7f 08,"mov    0x8(%r15),%r15"
+build_sched_domains,18446744071581478212,4d 85 ff,"test   %r15,%r15"
+build_sched_domains,18446744071581478215,74 09,je     ffffffff81282d52 <build_sched_domains+0xa12>
+build_sched_domains,18446744071581478217,41 85 8f a8 00 00 00,"test   %ecx,0xa8(%r15)"
+build_sched_domains,18446744071581478224,75 eb,jne    ffffffff81282d3d <build_sched_domains+0x9fd>
+build_sched_domains,18446744071581478226,49 89 c7,"mov    %rax,%r15"
+build_sched_domains,18446744071581478229,48 8b 40 08,"mov    0x8(%rax),%rax"
+build_sched_domains,18446744071581478233,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581478236,74 0f,je     ffffffff81282d6d <build_sched_domains+0xa2d>
+build_sched_domains,18446744071581478238,41 8a 8f a8 00 00 00,"mov    0xa8(%r15),%cl"
+build_sched_domains,18446744071581478245,32 88 a8 00 00 00,"xor    0xa8(%rax),%cl"
+build_sched_domains,18446744071581478251,74 e5,je     ffffffff81282d52 <build_sched_domains+0xa12>
+build_sched_domains,18446744071581478253,48 8b 3d 1c 90 54 00,"mov    0x54901c(%rip),%rdi        # ffffffff817cbd90 <kmalloc_caches+0x30>"
+build_sched_domains,18446744071581478260,b9 30 00 00 00,"mov    $0x30,%ecx"
+build_sched_domains,18446744071581478265,be c0 0d 00 00,"mov    $0xdc0,%esi"
+build_sched_domains,18446744071581478270,31 d2,"xor    %edx,%edx"
+build_sched_domains,18446744071581478272,e8 eb 91 fb ff,call   ffffffff8123bf70 <__kmalloc_cache_node_noprof>
+build_sched_domains,18446744071581478277,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581478280,0f 84 37 05 00 00,je     ffffffff812832c5 <build_sched_domains+0xf85>
+build_sched_domains,18446744071581478286,48 89 c2,"mov    %rax,%rdx"
+build_sched_domains,18446744071581478289,49 8b 47 08,"mov    0x8(%r15),%rax"
+build_sched_domains,18446744071581478293,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581478296,74 1e,je     ffffffff81282db8 <build_sched_domains+0xa78>
+build_sched_domains,18446744071581478298,48 8b 88 a8 00 00 00,"mov    0xa8(%rax),%rcx"
+build_sched_domains,18446744071581478305,48 89 4a 28,"mov    %rcx,0x28(%rdx)"
+build_sched_domains,18446744071581478309,8b 40 3c,"mov    0x3c(%rax),%eax"
+build_sched_domains,18446744071581478312,89 42 24,"mov    %eax,0x24(%rdx)"
+build_sched_domains,18446744071581478315,eb 16,jmp    ffffffff81282dc3 <build_sched_domains+0xa83>
+build_sched_domains,18446744071581478317,41 bf 08 00 00 00,"mov    $0x8,%r15d"
+build_sched_domains,18446744071581478323,e9 2e 01 00 00,jmp    ffffffff81282ee6 <build_sched_domains+0xba6>
+build_sched_domains,18446744071581478328,49 8b 87 a8 00 00 00,"mov    0xa8(%r15),%rax"
+build_sched_domains,18446744071581478335,48 89 42 28,"mov    %rax,0x28(%rdx)"
+build_sched_domains,18446744071581478339,f0 ff 42 08,lock incl 0x8(%rdx)
+build_sched_domains,18446744071581478343,48 8b 42 28,"mov    0x28(%rdx),%rax"
+build_sched_domains,18446744071581478347,48 09 05 be 0a b8 00,"or     %rax,0xb80abe(%rip)        # ffffffff81e03890 <sched_domains_tmpmask>"
+build_sched_domains,18446744071581478354,49 8b 87 88 00 00 00,"mov    0x88(%r15),%rax"
+build_sched_domains,18446744071581478361,48 c7 05 b4 0a b8 00 00 00 00 00,"movq   $0x0,0xb80ab4(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581478372,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581478374,41 bf 08 00 00 00,"mov    $0x8,%r15d"
+build_sched_domains,18446744071581478380,48 8b 72 28,"mov    0x28(%rdx),%rsi"
+build_sched_domains,18446744071581478384,48 c7 c7 ff ff ff ff,"mov    $0xffffffffffffffff,%rdi"
+build_sched_domains,18446744071581478391,48 d3 e7,"shl    %cl,%rdi"
+build_sched_domains,18446744071581478394,89 f1,"mov    %esi,%ecx"
+build_sched_domains,18446744071581478396,21 f9,"and    %edi,%ecx"
+build_sched_domains,18446744071581478398,0f b6 c9,"movzbl %cl,%ecx"
+build_sched_domains,18446744071581478401,85 c9,"test   %ecx,%ecx"
+build_sched_domains,18446744071581478403,74 49,je     ffffffff81282e4e <build_sched_domains+0xb0e>
+build_sched_domains,18446744071581478405,f3 48 0f bc c9,"tzcnt  %rcx,%rcx"
+build_sched_domains,18446744071581478410,f7 c1 f8 ff ff ff,"test   $0xfffffff8,%ecx"
+build_sched_domains,18446744071581478416,75 3c,jne    ffffffff81282e4e <build_sched_domains+0xb0e>
+build_sched_domains,18446744071581478418,4c 8b 00,"mov    (%rax),%r8"
+build_sched_domains,18446744071581478421,89 cf,"mov    %ecx,%edi"
+build_sched_domains,18446744071581478423,83 e7 07,"and    $0x7,%edi"
+build_sched_domains,18446744071581478426,41 89 f9,"mov    %edi,%r9d"
+build_sched_domains,18446744071581478429,4e 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%r9,8),%r9"
+build_sched_domains,18446744071581478437,4f 8b 04 01,"mov    (%r9,%r8,1),%r8"
+build_sched_domains,18446744071581478441,4d 8b 40 08,"mov    0x8(%r8),%r8"
+build_sched_domains,18446744071581478445,4d 85 c0,"test   %r8,%r8"
+build_sched_domains,18446744071581478448,74 12,je     ffffffff81282e44 <build_sched_domains+0xb04>
+build_sched_domains,18446744071581478450,41 32 b0 a8 00 00 00,"xor    0xa8(%r8),%sil"
+build_sched_domains,18446744071581478457,75 09,jne    ffffffff81282e44 <build_sched_domains+0xb04>
+build_sched_domains,18446744071581478459,f0 48 0f ab 3d 54 0a b8 00,"lock bts %rdi,0xb80a54(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581478468,ff c1,inc    %ecx
+build_sched_domains,18446744071581478470,83 e1 0f,"and    $0xf,%ecx"
+build_sched_domains,18446744071581478473,83 f9 08,"cmp    $0x8,%ecx"
+build_sched_domains,18446744071581478476,72 9e,jb     ffffffff81282dec <build_sched_domains+0xaac>
+build_sched_domains,18446744071581478478,0f b6 0d 43 0a b8 00,"movzbl 0xb80a43(%rip),%ecx        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581478485,48 85 c9,"test   %rcx,%rcx"
+build_sched_domains,18446744071581478488,74 07,je     ffffffff81282e61 <build_sched_domains+0xb21>
+build_sched_domains,18446744071581478490,f3 48 0f bc c9,"tzcnt  %rcx,%rcx"
+build_sched_domains,18446744071581478495,eb 05,jmp    ffffffff81282e66 <build_sched_domains+0xb26>
+build_sched_domains,18446744071581478497,b9 08 00 00 00,"mov    $0x8,%ecx"
+build_sched_domains,18446744071581478502,48 8b 40 10,"mov    0x10(%rax),%rax"
+build_sched_domains,18446744071581478506,48 63 c9,"movslq %ecx,%rcx"
+build_sched_domains,18446744071581478509,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581478517,48 8b 04 01,"mov    (%rcx,%rax,1),%rax"
+build_sched_domains,18446744071581478521,48 89 42 18,"mov    %rax,0x18(%rdx)"
+build_sched_domains,18446744071581478525,b9 01 00 00 00,"mov    $0x1,%ecx"
+build_sched_domains,18446744071581478530,f0 0f c1 08,"lock xadd %ecx,(%rax)"
+build_sched_domains,18446744071581478534,85 c9,"test   %ecx,%ecx"
+build_sched_domains,18446744071581478536,75 0f,jne    ffffffff81282e99 <build_sched_domains+0xb59>
+build_sched_domains,18446744071581478538,48 8b 42 18,"mov    0x18(%rdx),%rax"
+build_sched_domains,18446744071581478542,48 8b 0d 03 0a b8 00,"mov    0xb80a03(%rip),%rcx        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581478549,48 89 48 30,"mov    %rcx,0x30(%rax)"
+build_sched_domains,18446744071581478553,0f b6 7a 28,"movzbl 0x28(%rdx),%edi"
+build_sched_domains,18446744071581478557,e8 9e 30 f8 ff,call   ffffffff81205f40 <__sw_hweight64>
+build_sched_domains,18446744071581478562,48 c1 e0 0a,"shl    $0xa,%rax"
+build_sched_domains,18446744071581478566,48 b9 00 fc ff ff ff 03 00 00,"movabs $0x3fffffffc00,%rcx"
+build_sched_domains,18446744071581478576,48 21 c8,"and    %rcx,%rax"
+build_sched_domains,18446744071581478579,48 8b 4a 18,"mov    0x18(%rdx),%rcx"
+build_sched_domains,18446744071581478583,48 89 41 08,"mov    %rax,0x8(%rcx)"
+build_sched_domains,18446744071581478587,48 8b 42 18,"mov    0x18(%rdx),%rax"
+build_sched_domains,18446744071581478591,b9 00 04 00 00,"mov    $0x400,%ecx"
+build_sched_domains,18446744071581478596,48 89 48 10,"mov    %rcx,0x10(%rax)"
+build_sched_domains,18446744071581478600,48 8b 42 18,"mov    0x18(%rdx),%rax"
+build_sched_domains,18446744071581478604,48 89 48 18,"mov    %rcx,0x18(%rax)"
+build_sched_domains,18446744071581478608,4d 85 f6,"test   %r14,%r14"
+build_sched_domains,18446744071581478611,4c 0f 44 f2,"cmove  %rdx,%r14"
+build_sched_domains,18446744071581478615,4d 85 e4,"test   %r12,%r12"
+build_sched_domains,18446744071581478618,74 04,je     ffffffff81282ee0 <build_sched_domains+0xba0>
+build_sched_domains,18446744071581478620,49 89 14 24,"mov    %rdx,(%r12)"
+build_sched_domains,18446744071581478624,4c 89 32,"mov    %r14,(%rdx)"
+build_sched_domains,18446744071581478627,49 89 d4,"mov    %rdx,%r12"
+build_sched_domains,18446744071581478630,ff c5,inc    %ebp
+build_sched_domains,18446744071581478632,83 e5 0f,"and    $0xf,%ebp"
+build_sched_domains,18446744071581478635,4c 39 ed,"cmp    %r13,%rbp"
+build_sched_domains,18446744071581478638,76 26,jbe    ffffffff81282f16 <build_sched_domains+0xbd6>
+build_sched_domains,18446744071581478640,83 fd 07,"cmp    $0x7,%ebp"
+build_sched_domains,18446744071581478643,77 1f,ja     ffffffff81282f14 <build_sched_domains+0xbd4>
+build_sched_domains,18446744071581478645,48 8b 44 24 28,"mov    0x28(%rsp),%rax"
+build_sched_domains,18446744071581478650,8b 00,"mov    (%rax),%eax"
+build_sched_domains,18446744071581478652,89 e9,"mov    %ebp,%ecx"
+build_sched_domains,18446744071581478654,d3 e8,"shr    %cl,%eax"
+build_sched_domains,18446744071581478656,d3 e0,"shl    %cl,%eax"
+build_sched_domains,18446744071581478658,25 fe 00 00 00,"and    $0xfe,%eax"
+build_sched_domains,18446744071581478663,74 0b,je     ffffffff81282f14 <build_sched_domains+0xbd4>
+build_sched_domains,18446744071581478665,f3 48 0f bc e8,"tzcnt  %rax,%rbp"
+build_sched_domains,18446744071581478670,48 83 fd 08,"cmp    $0x8,%rbp"
+build_sched_domains,18446744071581478674,72 1c,jb     ffffffff81282f30 <build_sched_domains+0xbf0>
+build_sched_domains,18446744071581478676,31 ed,"xor    %ebp,%ebp"
+build_sched_domains,18446744071581478678,48 8b 7c 24 28,"mov    0x28(%rsp),%rdi"
+build_sched_domains,18446744071581478683,4c 89 ee,"mov    %r13,%rsi"
+build_sched_domains,18446744071581478686,48 89 ea,"mov    %rbp,%rdx"
+build_sched_domains,18446744071581478689,e8 6a 95 f9 ff,call   ffffffff8121c490 <_find_next_bit>
+build_sched_domains,18446744071581478694,48 89 c5,"mov    %rax,%rbp"
+build_sched_domains,18446744071581478697,4c 39 e8,"cmp    %r13,%rax"
+build_sched_domains,18446744071581478700,49 0f 43 ef,"cmovae %r15,%rbp"
+build_sched_domains,18446744071581478704,f7 c5 f8 ff ff ff,"test   $0xfffffff8,%ebp"
+build_sched_domains,18446744071581478710,0f 84 ad fd ff ff,je     ffffffff81282ce9 <build_sched_domains+0x9a9>
+build_sched_domains,18446744071581478716,4c 8b 44 24 30,"mov    0x30(%rsp),%r8"
+build_sched_domains,18446744071581478721,4d 89 70 10,"mov    %r14,0x10(%r8)"
+build_sched_domains,18446744071581478725,4d 8b 00,"mov    (%r8),%r8"
+build_sched_domains,18446744071581478728,4d 85 c0,"test   %r8,%r8"
+build_sched_domains,18446744071581478731,48 8b 74 24 40,"mov    0x40(%rsp),%rsi"
+build_sched_domains,18446744071581478736,0f 85 18 fb ff ff,jne    ffffffff81282a6e <build_sched_domains+0x72e>
+build_sched_domains,18446744071581478742,ff c6,inc    %esi
+build_sched_domains,18446744071581478744,83 fe 08,"cmp    $0x8,%esi"
+build_sched_domains,18446744071581478747,0f 82 b3 fa ff ff,jb     ffffffff81282a14 <build_sched_domains+0x6d4>
+build_sched_domains,18446744071581478753,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581478755,48 8b 3c 24,"mov    (%rsp),%rdi"
+build_sched_domains,18446744071581478759,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581478762,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581478769,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581478772,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581478774,0f 84 92 00 00 00,je     ffffffff8128300e <build_sched_domains+0xcce>
+build_sched_domains,18446744071581478780,f3 48 0f bc c8,"tzcnt  %rax,%rcx"
+build_sched_domains,18446744071581478785,f7 c1 f8 ff ff ff,"test   $0xfffffff8,%ecx"
+build_sched_domains,18446744071581478791,0f 85 81 00 00 00,jne    ffffffff8128300e <build_sched_domains+0xcce>
+build_sched_domains,18446744071581478797,89 c8,"mov    %ecx,%eax"
+build_sched_domains,18446744071581478799,83 e0 07,"and    $0x7,%eax"
+build_sched_domains,18446744071581478802,48 8b 04 c5 e0 bd 7c 81,"mov    -0x7e834220(,%rax,8),%rax"
+build_sched_domains,18446744071581478810,48 8b 54 24 18,"mov    0x18(%rsp),%rdx"
+build_sched_domains,18446744071581478815,48 8b 14 10,"mov    (%rax,%rdx,1),%rdx"
+build_sched_domains,18446744071581478819,48 85 d2,"test   %rdx,%rdx"
+build_sched_domains,18446744071581478822,74 58,je     ffffffff81283000 <build_sched_domains+0xcc0>
+build_sched_domains,18446744071581478824,48 89 d0,"mov    %rdx,%rax"
+build_sched_domains,18446744071581478827,48 8b 12,"mov    (%rdx),%rdx"
+build_sched_domains,18446744071581478830,48 85 d2,"test   %rdx,%rdx"
+build_sched_domains,18446744071581478833,74 06,je     ffffffff81282fb9 <build_sched_domains+0xc79>
+build_sched_domains,18446744071581478835,f6 42 3d 02,"testb  $0x2,0x3d(%rdx)"
+build_sched_domains,18446744071581478839,75 ef,jne    ffffffff81282fa8 <build_sched_domains+0xc68>
+build_sched_domains,18446744071581478841,f6 40 3d 02,"testb  $0x2,0x3d(%rax)"
+build_sched_domains,18446744071581478845,74 41,je     ffffffff81283000 <build_sched_domains+0xcc0>
+build_sched_domains,18446744071581478847,0f b6 90 a8 00 00 00,"movzbl 0xa8(%rax),%edx"
+build_sched_domains,18446744071581478854,48 85 d2,"test   %rdx,%rdx"
+build_sched_domains,18446744071581478857,74 07,je     ffffffff81282fd2 <build_sched_domains+0xc92>
+build_sched_domains,18446744071581478859,f3 48 0f bc d2,"tzcnt  %rdx,%rdx"
+build_sched_domains,18446744071581478864,eb 05,jmp    ffffffff81282fd7 <build_sched_domains+0xc97>
+build_sched_domains,18446744071581478866,ba 08 00 00 00,"mov    $0x8,%edx"
+build_sched_domains,18446744071581478871,48 63 d2,"movslq %edx,%rdx"
+build_sched_domains,18446744071581478874,48 8b 14 d5 e0 bd 7c 81,"mov    -0x7e834220(,%rdx,8),%rdx"
+build_sched_domains,18446744071581478882,48 8b 14 3a,"mov    (%rdx,%rdi,1),%rdx"
+build_sched_domains,18446744071581478886,48 89 90 98 00 00 00,"mov    %rdx,0x98(%rax)"
+build_sched_domains,18446744071581478893,8b b0 a0 00 00 00,"mov    0xa0(%rax),%esi"
+build_sched_domains,18446744071581478899,89 72 04,"mov    %esi,0x4(%rdx)"
+build_sched_domains,18446744071581478902,48 8b 80 98 00 00 00,"mov    0x98(%rax),%rax"
+build_sched_domains,18446744071581478909,f0 ff 00,lock incl (%rax)
+build_sched_domains,18446744071581478912,ff c1,inc    %ecx
+build_sched_domains,18446744071581478914,83 e1 0f,"and    $0xf,%ecx"
+build_sched_domains,18446744071581478917,83 f9 08,"cmp    $0x8,%ecx"
+build_sched_domains,18446744071581478920,0f 82 59 ff ff ff,jb     ffffffff81282f67 <build_sched_domains+0xc27>
+build_sched_domains,18446744071581478926,8b 05 f4 96 a6 00,"mov    0xa696f4(%rip),%eax        # ffffffff81cec708 <nr_cpu_ids>"
+build_sched_domains,18446744071581478932,ff c8,dec    %eax
+build_sched_domains,18446744071581478934,0f 88 e3 01 00 00,js     ffffffff812831ff <build_sched_domains+0xebf>
+build_sched_domains,18446744071581478940,41 89 c4,"mov    %eax,%r12d"
+build_sched_domains,18446744071581478943,4c 0f a3 23,"bt     %r12,(%rbx)"
+build_sched_domains,18446744071581478947,0f 83 c5 01 00 00,jae    ffffffff812831ee <build_sched_domains+0xeae>
+build_sched_domains,18446744071581478953,4a 8b 04 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rax"
+build_sched_domains,18446744071581478961,48 8b 14 24,"mov    (%rsp),%rdx"
+build_sched_domains,18446744071581478965,48 8b 0c 10,"mov    (%rax,%rdx,1),%rcx"
+build_sched_domains,18446744071581478969,83 39 00,"cmpl   $0x0,(%rcx)"
+build_sched_domains,18446744071581478972,74 10,je     ffffffff8128304e <build_sched_domains+0xd0e>
+build_sched_domains,18446744071581478974,48 c7 04 02 00 00 00 00,"movq   $0x0,(%rdx,%rax,1)"
+build_sched_domains,18446744071581478982,4a 8b 04 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rax"
+build_sched_domains,18446744071581478990,48 8b 4c 24 18,"mov    0x18(%rsp),%rcx"
+build_sched_domains,18446744071581478995,48 8b 04 08,"mov    (%rax,%rcx,1),%rax"
+build_sched_domains,18446744071581478999,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479002,0f 84 8e 01 00 00,je     ffffffff812831ee <build_sched_domains+0xeae>
+build_sched_domains,18446744071581479008,48 8b 88 88 00 00 00,"mov    0x88(%rax),%rcx"
+build_sched_domains,18446744071581479015,48 8b 11,"mov    (%rcx),%rdx"
+build_sched_domains,18446744071581479018,4a 8b 34 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rsi"
+build_sched_domains,18446744071581479026,48 c7 04 16 00 00 00 00,"movq   $0x0,(%rsi,%rdx,1)"
+build_sched_domains,18446744071581479034,48 8b 71 08,"mov    0x8(%rcx),%rsi"
+build_sched_domains,18446744071581479038,4a 8b 14 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rdx"
+build_sched_domains,18446744071581479046,48 8b 3c 32,"mov    (%rdx,%rsi,1),%rdi"
+build_sched_domains,18446744071581479050,83 7f 08 00,"cmpl   $0x0,0x8(%rdi)"
+build_sched_domains,18446744071581479054,74 10,je     ffffffff812830a0 <build_sched_domains+0xd60>
+build_sched_domains,18446744071581479056,48 c7 04 16 00 00 00 00,"movq   $0x0,(%rsi,%rdx,1)"
+build_sched_domains,18446744071581479064,4a 8b 14 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rdx"
+build_sched_domains,18446744071581479072,48 8b 49 10,"mov    0x10(%rcx),%rcx"
+build_sched_domains,18446744071581479076,48 8b 34 0a,"mov    (%rdx,%rcx,1),%rsi"
+build_sched_domains,18446744071581479080,83 3e 00,"cmpl   $0x0,(%rsi)"
+build_sched_domains,18446744071581479083,74 08,je     ffffffff812830b5 <build_sched_domains+0xd75>
+build_sched_domains,18446744071581479085,48 c7 04 11 00 00 00 00,"movq   $0x0,(%rcx,%rdx,1)"
+build_sched_domains,18446744071581479093,48 8b 00,"mov    (%rax),%rax"
+build_sched_domains,18446744071581479096,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479099,75 a3,jne    ffffffff81283060 <build_sched_domains+0xd20>
+build_sched_domains,18446744071581479101,4a 8b 04 e5 e0 bd 7c 81,"mov    -0x7e834220(,%r12,8),%rax"
+build_sched_domains,18446744071581479109,48 8b 4c 24 18,"mov    0x18(%rsp),%rcx"
+build_sched_domains,18446744071581479114,4c 8b 2c 08,"mov    (%rax,%rcx,1),%r13"
+build_sched_domains,18446744071581479118,4d 85 ed,"test   %r13,%r13"
+build_sched_domains,18446744071581479121,0f 84 17 01 00 00,je     ffffffff812831ee <build_sched_domains+0xeae>
+build_sched_domains,18446744071581479127,49 8b 55 10,"mov    0x10(%r13),%rdx"
+build_sched_domains,18446744071581479131,0f b6 7a 28,"movzbl 0x28(%rdx),%edi"
+build_sched_domains,18446744071581479135,e8 5c 2e f8 ff,call   ffffffff81205f40 <__sw_hweight64>
+build_sched_domains,18446744071581479140,48 8b 72 28,"mov    0x28(%rdx),%rsi"
+build_sched_domains,18446744071581479144,89 42 0c,"mov    %eax,0xc(%rdx)"
+build_sched_domains,18446744071581479147,48 89 35 a6 07 b8 00,"mov    %rsi,0xb807a6(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581479154,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581479156,31 c0,"xor    %eax,%eax"
+build_sched_domains,18446744071581479158,48 89 f7,"mov    %rsi,%rdi"
+build_sched_domains,18446744071581479161,40 0f b6 ff,"movzbl %dil,%edi"
+build_sched_domains,18446744071581479165,49 89 f8,"mov    %rdi,%r8"
+build_sched_domains,18446744071581479168,49 d3 e8,"shr    %cl,%r8"
+build_sched_domains,18446744071581479171,49 d3 e0,"shl    %cl,%r8"
+build_sched_domains,18446744071581479174,4d 85 c0,"test   %r8,%r8"
+build_sched_domains,18446744071581479177,74 3c,je     ffffffff81283147 <build_sched_domains+0xe07>
+build_sched_domains,18446744071581479179,f3 49 0f bc c8,"tzcnt  %r8,%rcx"
+build_sched_domains,18446744071581479184,f7 c1 f8 ff ff ff,"test   $0xfffffff8,%ecx"
+build_sched_domains,18446744071581479190,75 2f,jne    ffffffff81283147 <build_sched_domains+0xe07>
+build_sched_domains,18446744071581479192,ff c0,inc    %eax
+build_sched_domains,18446744071581479194,41 89 c8,"mov    %ecx,%r8d"
+build_sched_domains,18446744071581479197,41 83 e0 07,"and    $0x7,%r8d"
+build_sched_domains,18446744071581479201,4e 8b 04 c5 e0 bd 7c 81,"mov    -0x7e834220(,%r8,8),%r8"
+build_sched_domains,18446744071581479209,45 8b 80 88 d0 dd 81,"mov    -0x7e222f78(%r8),%r8d"
+build_sched_domains,18446744071581479216,41 f7 d0,not    %r8d
+build_sched_domains,18446744071581479219,44 21 c7,"and    %r8d,%edi"
+build_sched_domains,18446744071581479222,48 89 3d 5b 07 b8 00,"mov    %rdi,0xb8075b(%rip)        # ffffffff81e03898 <sched_domains_tmpmask2>"
+build_sched_domains,18446744071581479229,ff c1,inc    %ecx
+build_sched_domains,18446744071581479231,83 e1 0f,"and    $0xf,%ecx"
+build_sched_domains,18446744071581479234,83 f9 08,"cmp    $0x8,%ecx"
+build_sched_domains,18446744071581479237,72 b2,jb     ffffffff812830f9 <build_sched_domains+0xdb9>
+build_sched_domains,18446744071581479239,89 42 10,"mov    %eax,0x10(%rdx)"
+build_sched_domains,18446744071581479242,41 f6 45 3d 08,"testb  $0x8,0x3d(%r13)"
+build_sched_domains,18446744071581479247,74 5c,je     ffffffff812831ad <build_sched_domains+0xe6d>
+build_sched_domains,18446744071581479249,b8 ff ff ff ff,"mov    $0xffffffff,%eax"
+build_sched_domains,18446744071581479254,31 c9,"xor    %ecx,%ecx"
+build_sched_domains,18446744071581479256,48 c7 c7 ff ff ff ff,"mov    $0xffffffffffffffff,%rdi"
+build_sched_domains,18446744071581479263,48 d3 e7,"shl    %cl,%rdi"
+build_sched_domains,18446744071581479266,21 f7,"and    %esi,%edi"
+build_sched_domains,18446744071581479268,40 0f b6 cf,"movzbl %dil,%ecx"
+build_sched_domains,18446744071581479272,85 c9,"test   %ecx,%ecx"
+build_sched_domains,18446744071581479274,74 3e,je     ffffffff812831aa <build_sched_domains+0xe6a>
+build_sched_domains,18446744071581479276,f3 48 0f bc c9,"tzcnt  %rcx,%rcx"
+build_sched_domains,18446744071581479281,83 f9 07,"cmp    $0x7,%ecx"
+build_sched_domains,18446744071581479284,77 34,ja     ffffffff812831aa <build_sched_domains+0xe6a>
+build_sched_domains,18446744071581479286,85 c0,"test   %eax,%eax"
+build_sched_domains,18446744071581479288,78 27,js     ffffffff812831a1 <build_sched_domains+0xe61>
+build_sched_domains,18446744071581479290,89 cf,"mov    %ecx,%edi"
+build_sched_domains,18446744071581479292,48 8b 3c fd e0 bd 7c 81,"mov    -0x7e834220(,%rdi,8),%rdi"
+build_sched_domains,18446744071581479300,8b bf 74 d0 dd 81,"mov    -0x7e222f8c(%rdi),%edi"
+build_sched_domains,18446744071581479306,41 89 c0,"mov    %eax,%r8d"
+build_sched_domains,18446744071581479309,4e 8b 04 c5 e0 bd 7c 81,"mov    -0x7e834220(,%r8,8),%r8"
+build_sched_domains,18446744071581479317,41 3b b8 74 d0 dd 81,"cmp    -0x7e222f8c(%r8),%edi"
+build_sched_domains,18446744071581479324,0f 4f c1,"cmovg  %ecx,%eax"
+build_sched_domains,18446744071581479327,eb 02,jmp    ffffffff812831a3 <build_sched_domains+0xe63>
+build_sched_domains,18446744071581479329,89 c8,"mov    %ecx,%eax"
+build_sched_domains,18446744071581479331,ff c1,inc    %ecx
+build_sched_domains,18446744071581479333,83 f9 08,"cmp    $0x8,%ecx"
+build_sched_domains,18446744071581479336,72 ae,jb     ffffffff81283158 <build_sched_domains+0xe18>
+build_sched_domains,18446744071581479338,89 42 20,"mov    %eax,0x20(%rdx)"
+build_sched_domains,18446744071581479341,48 8b 12,"mov    (%rdx),%rdx"
+build_sched_domains,18446744071581479344,49 3b 55 10,"cmp    0x10(%r13),%rdx"
+build_sched_domains,18446744071581479348,0f 85 21 ff ff ff,jne    ffffffff812830db <build_sched_domains+0xd9b>
+build_sched_domains,18446744071581479354,48 8b 42 18,"mov    0x18(%rdx),%rax"
+build_sched_domains,18446744071581479358,0f b6 40 30,"movzbl 0x30(%rax),%eax"
+build_sched_domains,18446744071581479362,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479365,74 07,je     ffffffff812831ce <build_sched_domains+0xe8e>
+build_sched_domains,18446744071581479367,f3 48 0f bc c0,"tzcnt  %rax,%rax"
+build_sched_domains,18446744071581479372,eb 05,jmp    ffffffff812831d3 <build_sched_domains+0xe93>
+build_sched_domains,18446744071581479374,b8 08 00 00 00,"mov    $0x8,%eax"
+build_sched_domains,18446744071581479379,89 c0,"mov    %eax,%eax"
+build_sched_domains,18446744071581479381,49 39 c4,"cmp    %rax,%r12"
+build_sched_domains,18446744071581479384,75 0b,jne    ffffffff812831e5 <build_sched_domains+0xea5>
+build_sched_domains,18446744071581479386,4c 89 ef,"mov    %r13,%rdi"
+build_sched_domains,18446744071581479389,44 89 e6,"mov    %r12d,%esi"
+build_sched_domains,18446744071581479392,e8 5b 05 00 00,call   ffffffff81283740 <update_group_capacity>
+build_sched_domains,18446744071581479397,4d 8b 6d 00,"mov    0x0(%r13),%r13"
+build_sched_domains,18446744071581479401,e9 e0 fe ff ff,jmp    ffffffff812830ce <build_sched_domains+0xd8e>
+build_sched_domains,18446744071581479406,49 8d 44 24 ff,"lea    -0x1(%r12),%rax"
+build_sched_domains,18446744071581479411,4d 85 e4,"test   %r12,%r12"
+build_sched_domains,18446744071581479414,49 89 c4,"mov    %rax,%r12"
+build_sched_domains,18446744071581479417,0f 8f 20 fe ff ff,jg     ffffffff8128301f <build_sched_domains+0xcdf>
+build_sched_domains,18446744071581479423,65 ff 05 26 9e b5 00,incl   %gs:0xb59e26(%rip)        # ffffffff81ddd02c <__preempt_count>
+build_sched_domains,18446744071581479430,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581479433,48 85 d2,"test   %rdx,%rdx"
+build_sched_domains,18446744071581479436,0f 84 98 02 00 00,je     ffffffff812834aa <build_sched_domains+0x116a>
+build_sched_domains,18446744071581479442,45 31 ff,"xor    %r15d,%r15d"
+build_sched_domains,18446744071581479445,31 c0,"xor    %eax,%eax"
+build_sched_domains,18446744071581479447,4c 8b 2c 24,"mov    (%rsp),%r13"
+build_sched_domains,18446744071581479451,f3 4c 0f bc f2,"tzcnt  %rdx,%r14"
+build_sched_domains,18446744071581479456,41 83 fe 07,"cmp    $0x7,%r14d"
+build_sched_domains,18446744071581479460,77 7d,ja     ffffffff812832a3 <build_sched_domains+0xf63>
+build_sched_domains,18446744071581479462,44 89 f3,"mov    %r14d,%ebx"
+build_sched_domains,18446744071581479465,4c 8b 24 dd e0 bd 7c 81,"mov    -0x7e834220(,%rbx,8),%r12"
+build_sched_domains,18446744071581479473,48 8b 44 24 18,"mov    0x18(%rsp),%rax"
+build_sched_domains,18446744071581479478,49 8b 3c 04,"mov    (%r12,%rax,1),%rdi"
+build_sched_domains,18446744071581479482,48 8b 74 24 10,"mov    0x10(%rsp),%rsi"
+build_sched_domains,18446744071581479487,44 89 f2,"mov    %r14d,%edx"
+build_sched_domains,18446744071581479490,e8 79 ea ff ff,call   ffffffff81281cc0 <cpu_attach_domain>
+build_sched_domains,18446744071581479495,48 8b 04 dd e0 bd 7c 81,"mov    -0x7e834220(,%rbx,8),%rax"
+build_sched_domains,18446744071581479503,48 8b 80 90 fa de 81,"mov    -0x7e210570(%rax),%rax"
+build_sched_domains,18446744071581479510,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479513,74 15,je     ffffffff81283270 <build_sched_domains+0xf30>
+build_sched_domains,18446744071581479515,48 8b 5c 24 38,"mov    0x38(%rsp),%rbx"
+build_sched_domains,18446744071581479520,f6 40 3d 01,"testb  $0x1,0x3d(%rax)"
+build_sched_domains,18446744071581479524,75 11,jne    ffffffff81283277 <build_sched_domains+0xf37>
+build_sched_domains,18446744071581479526,48 8b 00,"mov    (%rax),%rax"
+build_sched_domains,18446744071581479529,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479532,75 f2,jne    ffffffff81283260 <build_sched_domains+0xf20>
+build_sched_domains,18446744071581479534,eb 0a,jmp    ffffffff8128327a <build_sched_domains+0xf3a>
+build_sched_domains,18446744071581479536,48 8b 5c 24 38,"mov    0x38(%rsp),%rbx"
+build_sched_domains,18446744071581479541,eb 03,jmp    ffffffff8128327a <build_sched_domains+0xf3a>
+build_sched_domains,18446744071581479543,41 b7 01,"mov    $0x1,%r15b"
+build_sched_domains,18446744071581479546,49 8d 84 24 80 f0 de 81,"lea    -0x7e210f80(%r12),%rax"
+build_sched_domains,18446744071581479554,41 ff c6,inc    %r14d
+build_sched_domains,18446744071581479557,41 83 fe 08,"cmp    $0x8,%r14d"
+build_sched_domains,18446744071581479561,73 18,jae    ffffffff812832a3 <build_sched_domains+0xf63>
+build_sched_domains,18446744071581479563,0f b6 33,"movzbl (%rbx),%esi"
+build_sched_domains,18446744071581479566,48 c7 c2 ff ff ff ff,"mov    $0xffffffffffffffff,%rdx"
+build_sched_domains,18446744071581479573,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581479576,48 d3 e2,"shl    %cl,%rdx"
+build_sched_domains,18446744071581479579,21 f2,"and    %esi,%edx"
+build_sched_domains,18446744071581479581,0f 85 78 ff ff ff,jne    ffffffff8128321b <build_sched_domains+0xedb>
+build_sched_domains,18446744071581479587,41 f6 c7 01,"test   $0x1,%r15b"
+build_sched_domains,18446744071581479591,0f 94 c2,sete   %dl
+build_sched_domains,18446744071581479594,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479597,0f 94 c1,sete   %cl
+build_sched_domains,18446744071581479600,e9 fd 01 00 00,jmp    ffffffff812834b2 <build_sched_domains+0x1172>
+build_sched_domains,18446744071581479605,bd f4 ff ff ff,"mov    $0xfffffff4,%ebp"
+build_sched_domains,18446744071581479610,4c 8b 2c 24,"mov    (%rsp),%r13"
+build_sched_domains,18446744071581479614,48 8b 7c 24 10,"mov    0x10(%rsp),%rdi"
+build_sched_domains,18446744071581479619,eb 31,jmp    ffffffff812832f6 <build_sched_domains+0xfb6>
+build_sched_domains,18446744071581479621,bd f4 ff ff ff,"mov    $0xfffffff4,%ebp"
+build_sched_domains,18446744071581479626,4d 85 f6,"test   %r14,%r14"
+build_sched_domains,18446744071581479629,74 eb,je     ffffffff812832ba <build_sched_domains+0xf7a>
+build_sched_domains,18446744071581479631,4c 89 f7,"mov    %r14,%rdi"
+build_sched_domains,18446744071581479634,4c 8b 2c 24,"mov    (%rsp),%r13"
+build_sched_domains,18446744071581479638,4c 8b 3f,"mov    (%rdi),%r15"
+build_sched_domains,18446744071581479641,f0 ff 4f 08,lock decl 0x8(%rdi)
+build_sched_domains,18446744071581479645,75 05,jne    ffffffff812832e4 <build_sched_domains+0xfa4>
+build_sched_domains,18446744071581479647,e8 bc 23 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581479652,4c 89 ff,"mov    %r15,%rdi"
+build_sched_domains,18446744071581479655,4d 39 f7,"cmp    %r14,%r15"
+build_sched_domains,18446744071581479658,75 ea,jne    ffffffff812832d6 <build_sched_domains+0xf96>
+build_sched_domains,18446744071581479660,48 8b 7c 24 10,"mov    0x10(%rsp),%rdi"
+build_sched_domains,18446744071581479665,bd f4 ff ff ff,"mov    $0xfffffff4,%ebp"
+build_sched_domains,18446744071581479670,83 3f 00,"cmpl   $0x0,(%rdi)"
+build_sched_domains,18446744071581479673,75 09,jne    ffffffff81283304 <build_sched_domains+0xfc4>
+build_sched_domains,18446744071581479675,48 83 c7 08,"add    $0x8,%rdi"
+build_sched_domains,18446744071581479679,e8 1c 06 00 00,call   ffffffff81283920 <free_rootdomain>
+build_sched_domains,18446744071581479684,48 8b 7c 24 18,"mov    0x18(%rsp),%rdi"
+build_sched_domains,18446744071581479689,e8 72 de f9 ff,call   ffffffff81221180 <free_percpu>
+build_sched_domains,18446744071581479694,89 6c 24 08,"mov    %ebp,0x8(%rsp)"
+build_sched_domains,18446744071581479698,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581479701,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581479704,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581479711,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581479714,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581479717,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581479719,74 32,je     ffffffff8128335b <build_sched_domains+0x101b>
+build_sched_domains,18446744071581479721,f3 4c 0f bc f0,"tzcnt  %rax,%r14"
+build_sched_domains,18446744071581479726,41 f7 c6 f8 ff ff ff,"test   $0xfffffff8,%r14d"
+build_sched_domains,18446744071581479733,75 24,jne    ffffffff8128335b <build_sched_domains+0x101b>
+build_sched_domains,18446744071581479735,44 89 f0,"mov    %r14d,%eax"
+build_sched_domains,18446744071581479738,83 e0 07,"and    $0x7,%eax"
+build_sched_domains,18446744071581479741,48 8b 04 c5 e0 bd 7c 81,"mov    -0x7e834220(,%rax,8),%rax"
+build_sched_domains,18446744071581479749,4a 8b 3c 28,"mov    (%rax,%r13,1),%rdi"
+build_sched_domains,18446744071581479753,e8 52 23 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581479758,41 ff c6,inc    %r14d
+build_sched_domains,18446744071581479761,41 83 e6 0f,"and    $0xf,%r14d"
+build_sched_domains,18446744071581479765,41 83 fe 08,"cmp    $0x8,%r14d"
+build_sched_domains,18446744071581479769,72 ba,jb     ffffffff81283315 <build_sched_domains+0xfd5>
+build_sched_domains,18446744071581479771,4c 89 ef,"mov    %r13,%rdi"
+build_sched_domains,18446744071581479774,e8 1d de f9 ff,call   ffffffff81221180 <free_percpu>
+build_sched_domains,18446744071581479779,4c 8b 3d e6 63 9a 00,"mov    0x9a63e6(%rip),%r15        # ffffffff81c29750 <sched_domain_topology>"
+build_sched_domains,18446744071581479786,49 83 3f 00,"cmpq   $0x0,(%r15)"
+build_sched_domains,18446744071581479790,0f 84 23 01 00 00,je     ffffffff81283497 <build_sched_domains+0x1157>
+build_sched_domains,18446744071581479796,45 31 e4,"xor    %r12d,%r12d"
+build_sched_domains,18446744071581479799,45 31 f6,"xor    %r14d,%r14d"
+build_sched_domains,18446744071581479802,0f b6 13,"movzbl (%rbx),%edx"
+build_sched_domains,18446744071581479805,48 c7 c0 ff ff ff ff,"mov    $0xffffffffffffffff,%rax"
+build_sched_domains,18446744071581479812,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581479815,48 d3 e0,"shl    %cl,%rax"
+build_sched_domains,18446744071581479818,21 d0,"and    %edx,%eax"
+build_sched_domains,18446744071581479820,0f 84 cd 00 00 00,je     ffffffff8128345f <build_sched_domains+0x111f>
+build_sched_domains,18446744071581479826,f3 4c 0f bc f0,"tzcnt  %rax,%r14"
+build_sched_domains,18446744071581479831,41 f7 c6 f8 ff ff ff,"test   $0xfffffff8,%r14d"
+build_sched_domains,18446744071581479838,0f 85 bb 00 00 00,jne    ffffffff8128345f <build_sched_domains+0x111f>
+build_sched_domains,18446744071581479844,49 8b 47 18,"mov    0x18(%r15),%rax"
+build_sched_domains,18446744071581479848,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479851,74 61,je     ffffffff8128340e <build_sched_domains+0x10ce>
+build_sched_domains,18446744071581479853,45 89 f5,"mov    %r14d,%r13d"
+build_sched_domains,18446744071581479856,41 83 e5 07,"and    $0x7,%r13d"
+build_sched_domains,18446744071581479860,44 89 e9,"mov    %r13d,%ecx"
+build_sched_domains,18446744071581479863,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581479871,48 8b 3c 01,"mov    (%rcx,%rax,1),%rdi"
+build_sched_domains,18446744071581479875,48 85 ff,"test   %rdi,%rdi"
+build_sched_domains,18446744071581479878,74 3f,je     ffffffff81283407 <build_sched_domains+0x10c7>
+build_sched_domains,18446744071581479880,f6 47 3d 20,"testb  $0x20,0x3d(%rdi)"
+build_sched_domains,18446744071581479884,74 3b,je     ffffffff81283409 <build_sched_domains+0x10c9>
+build_sched_domains,18446744071581479886,48 8b 6f 10,"mov    0x10(%rdi),%rbp"
+build_sched_domains,18446744071581479890,48 85 ed,"test   %rbp,%rbp"
+build_sched_domains,18446744071581479893,74 32,je     ffffffff81283409 <build_sched_domains+0x10c9>
+build_sched_domains,18446744071581479895,48 89 ef,"mov    %rbp,%rdi"
+build_sched_domains,18446744071581479898,48 8b 1f,"mov    (%rdi),%rbx"
+build_sched_domains,18446744071581479901,f0 ff 4f 08,lock decl 0x8(%rdi)
+build_sched_domains,18446744071581479905,75 05,jne    ffffffff812833e8 <build_sched_domains+0x10a8>
+build_sched_domains,18446744071581479907,e8 b8 22 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581479912,48 89 df,"mov    %rbx,%rdi"
+build_sched_domains,18446744071581479915,48 39 eb,"cmp    %rbp,%rbx"
+build_sched_domains,18446744071581479918,75 ea,jne    ffffffff812833da <build_sched_domains+0x109a>
+build_sched_domains,18446744071581479920,49 8b 47 18,"mov    0x18(%r15),%rax"
+build_sched_domains,18446744071581479924,4a 8b 0c ed e0 bd 7c 81,"mov    -0x7e834220(,%r13,8),%rcx"
+build_sched_domains,18446744071581479932,48 8b 3c 01,"mov    (%rcx,%rax,1),%rdi"
+build_sched_domains,18446744071581479936,48 8b 5c 24 38,"mov    0x38(%rsp),%rbx"
+build_sched_domains,18446744071581479941,eb 02,jmp    ffffffff81283409 <build_sched_domains+0x10c9>
+build_sched_domains,18446744071581479943,31 ff,"xor    %edi,%edi"
+build_sched_domains,18446744071581479945,e8 92 22 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581479950,49 8b 47 20,"mov    0x20(%r15),%rax"
+build_sched_domains,18446744071581479954,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479957,74 17,je     ffffffff8128342e <build_sched_domains+0x10ee>
+build_sched_domains,18446744071581479959,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581479962,83 e1 07,"and    $0x7,%ecx"
+build_sched_domains,18446744071581479965,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581479973,48 8b 3c 01,"mov    (%rcx,%rax,1),%rdi"
+build_sched_domains,18446744071581479977,e8 72 22 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581479982,49 8b 47 28,"mov    0x28(%r15),%rax"
+build_sched_domains,18446744071581479986,48 85 c0,"test   %rax,%rax"
+build_sched_domains,18446744071581479989,74 17,je     ffffffff8128344e <build_sched_domains+0x110e>
+build_sched_domains,18446744071581479991,44 89 f1,"mov    %r14d,%ecx"
+build_sched_domains,18446744071581479994,83 e1 07,"and    $0x7,%ecx"
+build_sched_domains,18446744071581479997,48 8b 0c cd e0 bd 7c 81,"mov    -0x7e834220(,%rcx,8),%rcx"
+build_sched_domains,18446744071581480005,48 8b 3c 01,"mov    (%rcx,%rax,1),%rdi"
+build_sched_domains,18446744071581480009,e8 52 22 f9 ff,call   ffffffff812156a0 <kfree>
+build_sched_domains,18446744071581480014,41 ff c6,inc    %r14d
+build_sched_domains,18446744071581480017,41 83 e6 0f,"and    $0xf,%r14d"
+build_sched_domains,18446744071581480021,41 83 fe 08,"cmp    $0x8,%r14d"
+build_sched_domains,18446744071581480025,0f 82 1b ff ff ff,jb     ffffffff8128337a <build_sched_domains+0x103a>
+build_sched_domains,18446744071581480031,49 8b 7f 18,"mov    0x18(%r15),%rdi"
+build_sched_domains,18446744071581480035,e8 18 dd f9 ff,call   ffffffff81221180 <free_percpu>
+build_sched_domains,18446744071581480040,4d 89 67 18,"mov    %r12,0x18(%r15)"
+build_sched_domains,18446744071581480044,49 8b 7f 20,"mov    0x20(%r15),%rdi"
+build_sched_domains,18446744071581480048,e8 0b dd f9 ff,call   ffffffff81221180 <free_percpu>
+build_sched_domains,18446744071581480053,4d 89 67 20,"mov    %r12,0x20(%r15)"
+build_sched_domains,18446744071581480057,49 8b 7f 28,"mov    0x28(%r15),%rdi"
+build_sched_domains,18446744071581480061,e8 fe dc f9 ff,call   ffffffff81221180 <free_percpu>
+build_sched_domains,18446744071581480066,4d 89 67 28,"mov    %r12,0x28(%r15)"
+build_sched_domains,18446744071581480070,49 8d 47 38,"lea    0x38(%r15),%rax"
+build_sched_domains,18446744071581480074,4d 39 67 38,"cmp    %r12,0x38(%r15)"
+build_sched_domains,18446744071581480078,49 89 c7,"mov    %rax,%r15"
+build_sched_domains,18446744071581480081,0f 85 e0 fe ff ff,jne    ffffffff81283377 <build_sched_domains+0x1037>
+build_sched_domains,18446744071581480087,8b 44 24 08,"mov    0x8(%rsp),%eax"
+build_sched_domains,18446744071581480091,48 83 c4 50,"add    $0x50,%rsp"
+build_sched_domains,18446744071581480095,5b,pop    %rbx
+build_sched_domains,18446744071581480096,41 5c,pop    %r12
+build_sched_domains,18446744071581480098,41 5d,pop    %r13
+build_sched_domains,18446744071581480100,41 5e,pop    %r14
+build_sched_domains,18446744071581480102,41 5f,pop    %r15
+build_sched_domains,18446744071581480104,5d,pop    %rbp
+build_sched_domains,18446744071581480105,c3,ret
+build_sched_domains,18446744071581480106,b2 01,"mov    $0x1,%dl"
+build_sched_domains,18446744071581480108,b1 01,"mov    $0x1,%cl"
+build_sched_domains,18446744071581480110,4c 8b 2c 24,"mov    (%rsp),%r13"
+build_sched_domains,18446744071581480114,65 ff 0d 73 9b b5 00,decl   %gs:0xb59b73(%rip)        # ffffffff81ddd02c <__preempt_count>
+build_sched_domains,18446744071581480121,74 6d,je     ffffffff81283528 <build_sched_domains+0x11e8>
+build_sched_domains,18446744071581480123,f6 44 24 08 01,"testb  $0x1,0x8(%rsp)"
+build_sched_domains,18446744071581480128,74 1a,je     ffffffff812834dc <build_sched_domains+0x119c>
+build_sched_domains,18446744071581480130,8b 05 c0 03 b8 00,"mov    0xb803c0(%rip),%eax        # ffffffff81e03888 <sched_asym_cpucapacity>"
+build_sched_domains,18446744071581480136,85 c0,"test   %eax,%eax"
+build_sched_domains,18446744071581480138,78 10,js     ffffffff812834dc <build_sched_domains+0x119c>
+build_sched_domains,18446744071581480140,89 c6,"mov    %eax,%esi"
+build_sched_domains,18446744071581480142,ff c6,inc    %esi
+build_sched_domains,18446744071581480144,78 0a,js     ffffffff812834dc <build_sched_domains+0x119c>
+build_sched_domains,18446744071581480146,f0 0f b1 35 ae 03 b8 00,"lock cmpxchg %esi,0xb803ae(%rip)        # ffffffff81e03888 <sched_asym_cpucapacity>"
+build_sched_domains,18446744071581480154,75 ec,jne    ffffffff812834c8 <build_sched_domains+0x1188>
+build_sched_domains,18446744071581480156,84 d2,"test   %dl,%dl"
+build_sched_domains,18446744071581480158,75 1a,jne    ffffffff812834fa <build_sched_domains+0x11ba>
+build_sched_domains,18446744071581480160,8b 05 a6 03 b8 00,"mov    0xb803a6(%rip),%eax        # ffffffff81e0388c <sched_cluster_active>"
+build_sched_domains,18446744071581480166,85 c0,"test   %eax,%eax"
+build_sched_domains,18446744071581480168,78 10,js     ffffffff812834fa <build_sched_domains+0x11ba>
+build_sched_domains,18446744071581480170,89 c2,"mov    %eax,%edx"
+build_sched_domains,18446744071581480172,ff c2,inc    %edx
+build_sched_domains,18446744071581480174,78 0a,js     ffffffff812834fa <build_sched_domains+0x11ba>
+build_sched_domains,18446744071581480176,f0 0f b1 15 94 03 b8 00,"lock cmpxchg %edx,0xb80394(%rip)        # ffffffff81e0388c <sched_cluster_active>"
+build_sched_domains,18446744071581480184,75 ec,jne    ffffffff812834e6 <build_sched_domains+0x11a6>
+build_sched_domains,18446744071581480186,80 3d a7 8b a6 00 00,"cmpb   $0x0,0xa68ba7(%rip)        # ffffffff81cec0a8 <sched_debug_verbose>"
+build_sched_domains,18446744071581480193,0f 94 c0,sete   %al
+build_sched_domains,18446744071581480196,31 ed,"xor    %ebp,%ebp"
+build_sched_domains,18446744071581480198,08 c1,"or     %al,%cl"
+build_sched_domains,18446744071581480200,0f 85 b0 fd ff ff,jne    ffffffff812832be <build_sched_domains+0xf7e>
+build_sched_domains,18446744071581480206,8b 35 f4 91 a6 00,"mov    0xa691f4(%rip),%esi        # ffffffff81cec708 <nr_cpu_ids>"
+build_sched_domains,18446744071581480212,48 c7 c7 5e bc 70 81,"mov    $0xffffffff8170bc5e,%rdi"
+build_sched_domains,18446744071581480219,48 89 da,"mov    %rbx,%rdx"
+build_sched_domains,18446744071581480222,e8 dd ca f7 ff,call   ffffffff81200000 <_printk>
+build_sched_domains,18446744071581480227,e9 96 fd ff ff,jmp    ffffffff812832be <build_sched_domains+0xf7e>
+build_sched_domains,18446744071581480232,e8 f3 db f7 ff,call   ffffffff81201120 <preempt_schedule_thunk>
+build_sched_domains,18446744071581480237,eb 8c,jmp    ffffffff812834bb <build_sched_domains+0x117b>

@@ -84,9 +84,10 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
 // known to be empty. The proof call and its memory clobber remain intact.
 inline Value *emitSourceMemoryFreeKoperation(IRBuilder<> &builder, unsigned btfId,
     uint64_t payload, ArrayRef<Value *> arguments, unsigned bits,
-    bool preservesSourceDirection=false) {
-  Value *result=emitKoperation(builder,btfId,payload,arguments,bits,preservesSourceDirection);
-  auto *call=arguments.empty() ? cast<CallInst>(result) :
+    bool preservesSourceDirection=false, bool preservesArguments=false) {
+  Value *result=emitKoperation(builder,btfId,payload,arguments,bits,
+      preservesSourceDirection,0,false,false,false,preservesArguments);
+  auto *call=arguments.empty() || preservesArguments ? cast<CallInst>(result) :
       cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
   ebpfos::describeSourceMemoryFreeKoperation(*call);
   return result;

@@ -1,0 +1,7 @@
+scope,offset,instruction,origin,cause
+KVM family JIT,25,push   %r15,callee-saved save/restore,TZCNT input incorrectly declared overwritten
+KVM family JIT,67,"mov    %r14,%rdi",operand copy,TZCNT input incorrectly declared overwritten
+KVM family JIT,132,"mov    %r14,%rdi",operand copy,TZCNT input incorrectly declared overwritten
+KVM family JIT,155,"mov    %r14,%rdi",operand copy,TZCNT input incorrectly declared overwritten
+KVM family JIT,181,"mov    %r14,%rdi",operand copy,TZCNT input incorrectly declared overwritten
+KVM family JIT,219,pop    %r15,callee-saved save/restore,TZCNT input incorrectly declared overwritten
