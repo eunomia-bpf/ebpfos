@@ -111,3 +111,8 @@ The missing set_load_weight aggregate-assignment write declaration and
 per-CPU instance origins remain separate compiler work.
 [Remaining first stops](remaining-stops.csv). Real entries activated0;
 BusyBox execution0; full closure and production integration remain with WK/U/V.
+
+
+After analysis and CSV push `1a7d986bb`, the completed raw tree was retired
+(7,765 files; 1,079,373,824 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

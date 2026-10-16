@@ -95,3 +95,8 @@ python3 experiments/proto/sched-composed-checks/run.py --out results/<fresh> --s
 python3 experiments/proto/sched-composed-checks/run.py --out results/<fresh> --stage load --arm after
 python3 experiments/proto/sched-composed-checks/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `1a7d986bb`, the completed raw tree was retired
+(7,765 files; 1,079,373,824 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
