@@ -29,3 +29,5 @@ two guests at once. `shape` rebuilds only this prototype after the baseline.
 Canonical IR, BTF and images stay in place; owned `.build` trees0.
 The retained image's historical2048-subprogram cap is unchanged; these are
 diagnostic admissions pending coherent upstream256-cap replay.
+
+Finished raw was retired after push and zero readers; [record](cleanup.md).

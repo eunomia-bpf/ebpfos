@@ -83,3 +83,5 @@ loads are diagnostic pending coherent upstream-limit replay. U/P receive the
 algebraic rule and freeze/flag obligations; V retains the pointer/lifetime
 proofs behind all existing checks. RT owns on-demand activation growth and the
 newer typed-global/BPFv4 image path. The remaining native gap is still large.
+
+Finished raw was retired after push and zero readers; [record](cleanup.md).
