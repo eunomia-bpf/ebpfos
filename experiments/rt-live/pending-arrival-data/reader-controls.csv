@@ -1,0 +1,3 @@
+reader,canonical_rows,selected_graph_is_canonical,extra_guests
+corrected collector on prior actual cold-choice guests,281,True,0
+new receipt check on before actual guest,281,False,0

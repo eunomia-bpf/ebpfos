@@ -99,12 +99,12 @@ int main(int argc,char **argv){
  std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second,first_only_cold_link,second_only_cold_link\n";
  std::ofstream versions("/output/versions.csv");versions<<"module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects\n";
  std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
- std::ofstream updates("/output/updates.csv");updates<<"attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied\n";
+ std::ofstream updates("/output/updates.csv");updates<<"attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied,before_publish\n";
  std::ofstream progress("/output/progress.csv");progress<<"wave,new_functions,total_functions,active_waves\n";
  Loaded resolver;rt_entry_request probe{};std::vector<Candidate> ready;std::vector<std::unique_ptr<Wave>> waves;
  std::map<std::string,size_t> resident;std::set<std::tuple<std::string,std::string,std::string,std::string,std::string>> attempted;std::vector<size_t> pending;
  std::vector<Loaded> generations;
- struct Offer {size_t index;Binding binding;unsigned attempt;};std::vector<Offer> offered;
+ struct Offer {size_t index;Binding binding;unsigned attempt;bool before_publish;};std::vector<Offer> offered;
  unsigned update_attempts=0,update_admitted=0,update_load_failures=0,update_cold_failures=0,updates_applied=0;
  unsigned admitted=0,load_failures=0,cold_failures=0,offered_cold_failures=0,duplicates=0;int errors=0;bool child_reaped=false;int status=0;
  unlink("/tmp/rt-stop");unlink("/tmp/rt-final-block");marker("/tmp/rt-active",0);
@@ -177,7 +177,7 @@ int main(int argc,char **argv){
     if(switched)++errors;else updates_applied+=changes.size();
     inspect_old(label+"-all-active");
    }
-   for(auto *offer:changes){auto &c=ready[offer->index];updates<<offer->attempt<<','<<ordinal<<','<<c.name<<','<<offer->binding.object<<','<<offer->binding.table<<",0,0,"<<prepared<<','<<switched<<','<<from<<','<<to<<','<<(!prepared&&!switched)<<'\n';}
+   for(auto *offer:changes){auto &c=ready[offer->index];updates<<offer->attempt<<','<<ordinal<<','<<c.name<<','<<offer->binding.object<<','<<offer->binding.table<<",0,0,"<<prepared<<','<<switched<<','<<from<<','<<to<<','<<(!prepared&&!switched)<<','<<offer->before_publish<<'\n';}
    updates.flush();if(prepared)++errors;
   }
   offered.clear();
@@ -197,11 +197,17 @@ int main(int argc,char **argv){
     auto nextObject=row->getString("next_object"),nextTable=row->getString("next_fields");
     if((row->get("next_object")||row->get("next_fields"))&&(!nextObject||!nextTable)){++errors;break;}
     std::string secondObject=nextObject?nextObject->str():object->str(),secondTable=nextTable?nextTable->str():table->str();
+    // Acknowledge each distinct offer even when its selected graph is
+    // already active. Feeders count offers, not only newly loaded graphs.
+    if(!attempted.insert({name->str(),object->str(),table->str(),secondObject,secondTable}).second)continue;
     auto existing=resident.find(name->str());
     if(existing!=resident.end()){
-     auto &c=ready[existing->second];if(!c.linked){++duplicates;continue;}auto &wave=*waves[c.wave];auto &active=c.bindings[wave.version-1];
+     auto &c=ready[existing->second];bool beforePublish=!c.linked;
+     // A later offer can arrive before its first graph fills the pending
+     // batch. Verify it now; its journal ordinal is assigned at publication.
+     // Skipping it loses both the replacement and the producer's receipt.
+     auto &active=c.bindings[beforePublish?0:waves[c.wave]->version-1];
      if(active.object==secondObject&&active.table==secondTable){++duplicates;continue;}
-     if(!attempted.insert({name->str(),object->str(),table->str(),secondObject,secondTable}).second)continue;
      unsigned attempt=++update_attempts;std::string prefix=c.name+"-arrival"+std::to_string(attempt);
      Loaded update=load(secondObject.c_str(),c.name.c_str(),secondTable.c_str(),"/output/"+prefix);
      int rc=update.rc;unsigned id=0;unsigned long long address=0;
@@ -215,11 +221,10 @@ int main(int argc,char **argv){
       else if(id && probe.descriptor>=0)++errors;
       if(rc)++update_cold_failures;
      }
-     if(rc){updates<<attempt<<','<<c.wave<<','<<c.name<<','<<secondObject<<','<<secondTable<<','<<update.rc<<','<<rc<<",,,,,0\n";updates.flush();close(update);}
-     else{++update_admitted;generations.push_back(update);offered.push_back({existing->second,{unsigned(update.fd),id,address,secondObject,secondTable,prefix},attempt});}
+     if(rc){updates<<attempt<<','<<(beforePublish?-1:int(c.wave))<<','<<c.name<<','<<secondObject<<','<<secondTable<<','<<update.rc<<','<<rc<<",,,,,0,"<<beforePublish<<'\n';updates.flush();close(update);}
+     else{++update_admitted;generations.push_back(update);offered.push_back({existing->second,{unsigned(update.fd),id,address,secondObject,secondTable,prefix},attempt,beforePublish});}
      continue;
     }
-    if(!attempted.insert({name->str(),object->str(),table->str(),secondObject,secondTable}).second)continue;
     Candidate c{};c.name=name->str();c.module=module->str();std::string prefix="/output/"+c.name;
     c.first=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-first");c.second=load(secondObject.c_str(),c.name.c_str(),secondTable.c_str(),prefix+"-second");
     // A rejected offered version must not discard the independently admitted
@@ -286,7 +291,9 @@ int main(int argc,char **argv){
    }
    // This switch point publishes every newly verified completion currently
    // available; it does not wait for the rest of a module or a later snapshot.
-   if(!errors&&alive())publish_updates();if(!errors&&alive())publish();marker("/output/rt-processed",attempted.size());done=finished;
+   // Assign every pending entry to its journal before resolving queued
+   // replacements. This also covers a final batch smaller than capacity.
+   if(!errors&&alive())publish();if(!errors&&alive())publish_updates();marker("/output/rt-processed",attempted.size());done=finished;
    if(!done&&!errors)usleep(10000);
   }
   if(!alive())++errors;if(ready.empty())++errors;

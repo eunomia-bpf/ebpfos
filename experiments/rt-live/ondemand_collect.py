@@ -88,7 +88,12 @@ def main():
             if selected.resolve() != prior.resolve() and selected.read_bytes() != prior.read_bytes():
                 updated.add(name)
     oracle = None
-    arms, workload, patches, journals, progress = [], [], [], [], []
+    arms, workload, patches, journals, progress, receipts = [], [], [], [], [], []
+    snapshots_file = kvm / 'snapshots.json.gz'
+    snapshots = json.loads(read(snapshots_file)) if snapshots_file.exists() else []
+    offered = {(r['function'], r['object'], r['fields'],
+                r.get('next_object', r['object']), r.get('next_fields', r['fields']))
+               for snapshot in snapshots for r in snapshot if r['status'] == 'emitted'}
     for arm in ['native', 'compiled', 'failure']:
         folder = kvm / arm
         summary = json.loads(read(folder / 'summary.json.gz'))
@@ -123,6 +128,23 @@ def main():
         assert not kept & kept_second
         journal = records(folder / 'journal.csv.gz')
         if arm != 'native':
+            # A dropped pending or already-active offer used to leave this
+            # receipt below the feeder's threshold, blocking its successor.
+            if snapshots:
+                processed = int(read(folder / 'rt-processed.gz'))
+                assert processed == len(offered), (arm, processed, len(offered))
+                receipts.append(dict(arm=arm, distinct_offers=len(offered),
+                                     processed_offers=processed))
+            arrivals_file = folder / 'updates.csv.gz'
+            arrivals = records(arrivals_file) if arrivals_file.exists() else []
+            assert summary.get('update_attempts', 0) == len(arrivals)
+            assert {int(r['attempt']) for r in arrivals} == set(range(1, len(arrivals) + 1))
+            assert summary.get('update_load_failures', 0) == sum(r['load_rc'] != '0' for r in arrivals)
+            assert summary.get('update_cold_failures', 0) == sum(
+                r['load_rc'] == '0' and r['cold_rc'] != '0' for r in arrivals)
+            assert summary.get('update_admitted', 0) == sum(
+                r['load_rc'] == r['cold_rc'] == '0' for r in arrivals)
+            assert summary.get('updates_applied', 0) == sum(r['applied'] == '1' for r in arrivals)
             assert own.keys() == links.keys()
             assert kept == retained
             assert kept_second == retained_second
@@ -226,6 +248,8 @@ def main():
                        for row in records(kvm / arm / 'updates.csv.gz')]
         if update_rows:
             write(args.out / 'update-admissions.csv', update_rows)
+    if receipts:
+        write(args.out / 'offer-receipts.csv', receipts)
 
     members = {r['function'] for r in records(args.busybox)}
     write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,

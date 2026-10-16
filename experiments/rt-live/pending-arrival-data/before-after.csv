@@ -1,0 +1,4 @@
+phase,arm,linked,kernel_sched,offered_tuples,processed_tuples,update_attempts,update_admitted,update_cold_refusals,updates_applied,duplicate_observations,journals,entry_checks,restored,controller_errors,selected_entity_object,new_timing_samples
+before,compiled,281,237,283,281,0,0,0,0,2,1,1405,281,0,/workspaces/repository/results/rt-pending-arrival-20261016-01/controls/initial-entity/component.o,0
+corrected,compiled,281,237,284,284,2,1,1,1,1,2,1513,281,0,/workspaces/repository/results/rt-rebind-20261016-01/artifacts/entity_eligible/component.o,0
+corrected,failure,281,237,284,284,2,1,1,1,1,2,1513,281,0,/workspaces/repository/results/rt-rebind-20261016-01/artifacts/entity_eligible/component.o,0

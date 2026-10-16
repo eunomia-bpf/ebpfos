@@ -81,3 +81,15 @@ control's first. No missing-export lookup acquires a lease. Actual no-ftrace
 and pointer-trust negatives stay refused. The code reader follows the actual
 second export/input as jit-unlinked before the fix; a loaded graph or a JIT
 dump still supplies no binding, source equivalence or timing credit by itself.
+
+The [pending-offer successor/CSVs](../../experiments/rt-live/pending-arrival-analysis.md)
+keeps all281 names and reports0 errors before the fix, but drops2 offered
+versions and acknowledges281/283. Installed-name counts and native-equal BusyBox
+output do not prove an offered replacement reached publication. Record every
+distinct offer, including one selecting an already-active graph; verify and
+queue pending replacements, publish their first journal, then apply accepted
+updates. Corrected streamed KVM acknowledges284/284, applies the valid unchanged
+entity graph, preserves unlock after its missing-export refusal and restores281.
+The before final-snapshot control completes; its short receipt establishes a
+false feeder threshold, not an observed infinite wait. No new name, body
+optimization, per-function equivalence, hit or timing credit follows.

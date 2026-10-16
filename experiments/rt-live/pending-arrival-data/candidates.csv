@@ -1,0 +1,3 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+entity_eligible,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_domains_mutex_unlock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,

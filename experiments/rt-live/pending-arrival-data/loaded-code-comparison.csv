@@ -1,0 +1,3 @@
+function,initial_instructions,selected_instructions,initial_bytes,selected_bytes,same_after_transfer_address_normalization,removed_instructions
+entity_eligible,22,22,77,77,True,0
+vruntime_eligible,189,189,707,707,True,0
