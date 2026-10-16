@@ -1,0 +1,4 @@
+attempt,result,resolution
+source-input selection,no compiler call,use both retained manifests from the previous provider archive
+embedded-controls1,baseline tool not executable,restore executable mode on the copied baseline;17 controls pass
+BTF-shapes1,fixture builder rejects unaligned record member,mutate a valid synthetic BTF member to test malformed shapes;18 controls pass

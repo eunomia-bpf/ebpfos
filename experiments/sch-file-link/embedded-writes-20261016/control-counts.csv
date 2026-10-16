@@ -1,0 +1,6 @@
+suite,controls,passed,host_pairs
+embedded call sites,17,17,0
+embedded BTF shapes,18,18,0
+existing field tables before,44,44,0
+existing field tables after,44,44,0
+provider packet joins,24,24,1285

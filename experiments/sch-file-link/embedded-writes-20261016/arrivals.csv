@@ -1,0 +1,6 @@
+function,source_file,preparation,stage,load_first,load_second,linked_in_place,diagnostic
+entity_eligible,kernel/sched/fair.c,emitted,,0,0,True,Func#2 ('vruntime_eligible') is safe for any args that match its prototype
+task_cputime_adjusted,kernel/sched/cputime.c,emitted,,0,0,True,Func#1 ('task_cputime_adjusted') is safe for any args that match its prototype
+yield_task_fair,kernel/sched/fair.c,emitted,,-13,-13,False,pointer store: destination is not writable
+can_migrate_task,kernel/sched/fair.c,emitted,,-13,-13,False,Caller passes invalid args into func#1 ('can_migrate_task')
+pick_next_entity,kernel/sched/fair.c,native,emit,,,False,native-entry: emitted_native_contract_result

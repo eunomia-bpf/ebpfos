@@ -175,3 +175,13 @@ refused originals, with none in272 resident artifacts. The repair advances
 cputime to real field-authority/trust failures, rather than granting those
 facts. Final KVM links/restores273 including one new deadline entry; source
 function hits and return/state equivalence remain unmeasured.
+
+The [embedded helper write check/CSVs](../../experiments/sch-file-link/embedded-writes-20261016/analysis.md)
+then reproduces the cputime refusal with the helper's two relative declarations
+already present. The verifier retains `task_struct` plus the member offset,
+so those declarations alone do not name the actual checked destinations.
+Deriving the same two source stores in the direct caller's proven containing
+coordinates removes that refusal with identical object bytes; both final KVM
+arms link/restore276. Equal-sized nominal overlays, unknown addresses and
+unrelated caller fields remain excluded. The memory-model document records
+the compiler rule; no field permission is treated as pointer or lifetime proof.

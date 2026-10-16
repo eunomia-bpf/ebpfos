@@ -1,0 +1,5 @@
+function,identical_object,before_declarations,after_declarations,added_declarations,lost_declarations
+entity_eligible,True,0,0,0,0
+task_cputime_adjusted,True,2,4,2,0
+yield_task_fair,True,3,3,0,0
+can_migrate_task,True,3,3,0,0

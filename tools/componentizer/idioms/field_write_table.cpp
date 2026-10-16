@@ -17,6 +17,7 @@
 #include "image_global_pointer_cells.h"
 #include "container_argument_contracts.h"
 #include "source_argument_storage.h"
+#include "embedded_writer_fields.h"
 #include "native_returned_storage.h"
 #include "../plan/asm_lifter.h"
 #include "../plan/mc_locked_bit_update.h"
@@ -830,6 +831,39 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
   return loadingBindingsImpl(destination,function,signature,image,bounded,joins);
 }
 
+// Instantiate a helper's actual source write at a direct caller's exact
+// embedded object. The verifier can retain that containing allocation across
+// the local call, so its field check uses parent coordinates. Never union
+// caller authority into the helper: translate only this store's own span.
+static std::vector<Binding> embeddedWriterBindings(Value *destination,Function &function,
+    const btf_type *signature,const ebpfos::BTF &image,unsigned bytes) {
+  const auto &layout=function.getParent()->getDataLayout();
+  int64_t delta=0;auto *base=GetPointerBaseWithConstantOffset(destination,delta,layout);
+  auto *formal=dyn_cast<Argument>(base);
+  if(!formal || formal->getParent()!=&function || delta<0 || function.isVarArg())return {};
+  SmallPtrSet<Value *,32> path;
+  auto source=pointerBinding(formal,function,signature,image,path);
+  auto *record=image.type(source.root);
+  if(!record || !btf_is_struct(record) || source.offset ||
+      uint64_t(delta)>record->size || bytes>record->size-uint64_t(delta))return {};
+  std::vector<Binding> result;
+  for(auto &use:function.uses()) {
+    auto *call=dyn_cast<CallBase>(use.getUser());
+    if(!call || !call->isCallee(&use) || call->getCalledFunction()!=&function ||
+        call->getFunctionType()!=function.getFunctionType() ||
+        call->getCallingConv()!=function.getCallingConv() ||
+        call->arg_size()!=function.arg_size())continue;
+    auto &caller=*call->getFunction();path.clear();
+    auto actual=pointerBinding(call->getArgOperand(formal->getArgNo()),caller,
+        prototype(caller,image),image,path);
+    if(!actual.root || actual.root==source.root || actual.offset<0 ||
+        !ebpfos::embeddedWriterObjectAt(image,actual.root,source.root,actual.offset) ||
+        __builtin_add_overflow(actual.offset,delta,&actual.offset))continue;
+    result.push_back(std::move(actual));
+  }
+  return result;
+}
+
 // Whole-image candidates, never read-side assumptions. A nonzero integer
 // representation (notably Linux's list poison) supplies no pointer proof.
 // Unknown aliases and bulk/assembly writers conservatively affect every
@@ -1405,7 +1439,10 @@ int main(int argc,char **argv) {
       if (loadTable && bytes && (sourceBytes || (value &&
           (value->getType()->isIntegerTy() || value->getType()->isPointerTy()))) &&
           !isa<AllocaInst>(getUnderlyingObject(destination))) {
-        for (auto binding:loadingBindings(destination,function,signature,image)) {
+        auto bindings=loadingBindings(destination,function,signature,image);
+        auto embedded=embeddedWriterBindings(destination,function,signature,image,bytes);
+        bindings.insert(bindings.end(),embedded.begin(),embedded.end());
+        for (auto binding:bindings) {
           if (binding.root && binding.offset>=0 && btf_is_struct(image.type(binding.root))) {
           std::set<unsigned> active;
           auto scalar=scalarLeaf(image,binding.root,binding.offset,bytes,active);

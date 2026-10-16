@@ -352,6 +352,17 @@ space and lifetime checks; no field read is promoted. The
 gains two independent bodies/full loads with unchanged ELFs and2,048 matching
 separate-native records; containing WK acceptance remains pending. Annotations+0.
 
+[Embedded helper writes/CSV](../../experiments/sch-file-link/embedded-writes-20261016/analysis.md)
+also retain the coordinates of a containing object across a direct compiled
+call. The compiler translates only the helper's actual written span when the
+call's constant argument identifies that exact complete embedded BTF record.
+Equal-sized nominal alternatives, unions, overlapping/partial members and
+unknown addresses establish no containing-object declaration. These rows live
+only in the object's load-time write table; ordinary writer facts and source
+instructions remain unchanged. No caller's unrelated writes are transferred,
+and pointer values, trust, bounds, lifetime and writability remain separate
+verifier obligations.
+
 A missing or optimized native function signature does not remove the source
 function's writes. Its physical formal or original return may instead identify
 one complete, matching source record layout. A returned storage root must be
