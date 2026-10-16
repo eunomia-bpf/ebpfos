@@ -23,20 +23,30 @@ for archive in (raw/'kvm').glob('*.tar.gz'):
  for n,b in d.items():
   if n.endswith('.json') and n[:-5].isdigit():
    index=int(n[:-5]);result=json.loads(b);text=d[n[:-5]+'.verifier'].decode(errors='replace');fresh.append(dict(id=index,**result));records.extend(dict(load_id=index,**v) for v in verdicts(text,bool(result['rc']),verifier_failure))
-assert {r['id'] for r in fresh}==affected
+prepared=[read(p) for p in (raw/'preparation').glob('*')]
+expected={r['id'] for r in prepared if not r.get('rc',0)}
+assert {r['id'] for r in fresh}==expected and len(fresh)==len(expected)
 new={r['function']:dict(own='not_checked' if r['compiled'] else 'not_compiled',cause=r.get('verifier_message') or r.get('compiler_message') or '') for r in old}
 for r in records:
  if r['function'] not in new or not by_name[r['function']]['compiled']:continue
  n=new[r['function']]
  if r['verdict']=='admitted':n.update(own='admitted',cause='')
  elif r['verdict']=='rejected' and n['own']!='admitted':n.update(own='rejected',cause=r.get('message',''))
+table('preparation-stops',[dict(id=r['id'],function=r['function'],rc=r['rc'],cause=r['cause']) for r in prepared if r.get('rc')] or [dict(id='',function='',rc=0,cause='none')])
 shapes={int(p.name.split('.')[0]):read(p) for p in (raw/'rows').glob('*')}
 rows=[dict(id=r['id'],function=r['function'],kind=kind(r['function']),compiled=r['compiled'],before=r['own_body_verdict'] if r['compiled'] else 'not_compiled',after=new[r['function']]['own'],checks=shapes.get(r['id'],{}).get('checks',0),fresh_program=r['id'] in affected,cause=new[r['function']]['cause'],gain=new[r['function']]['own']=='admitted' and not r['admitted'],loss=new[r['function']]['own']!='admitted' and r['admitted']) for r in old]
-assert not any(r['loss'] for r in rows)
+# Keep regressions in the extract rather than suppressing a failing result.
 table('functions',rows);table('new-loads',[dict(id=r['id'],rc=r['rc'],stage=r['stage'],loaded_functions=r['global_functions'],instructions=r['load_instructions']) for r in fresh])
 table('counts',[dict(form=label,originals=827,compiled=sum(r['compiled'] for r in rows),**{v:sum(r[key]==v for r in rows) for v in ['admitted','rejected','not_checked','not_compiled']},real_entries=0) for label,key in [('WK062409Z existing checks','before'),('plus atomic word check' if a.arm=='atomic' else 'all four extra check rules','after')]])
 table('kinds',[dict(kind=k,originals=sum(r['kind']==k for r in rows),before=sum(r['kind']==k and r['before']=='admitted' for r in rows),after=sum(r['kind']==k and r['after']=='admitted' for r in rows),gains=sum(r['kind']==k and r['gain'] for r in rows),losses=sum(r['kind']==k and r['loss'] for r in rows)) for k in KINDS])
 table('sites',[dict(id=d['id'],root=d['function'],**s) for d in shapes.values() for s in d['sites']]);table('host-controls',read((raw if a.arm=='atomic' else raw.parent)/'host-controls.json.gz'))
+failure_counts=collections.Counter((r['after'],r['cause']) for r in rows if r['after']!='admitted')
+table('failure-classes',[dict(own=own,cause=cause,functions=n) for (own,cause),n in failure_counts.most_common()])
+if a.arm=='all-checks':
+ table('gains',[r for r in rows if r['gain']])
+ table('rules',[dict(rule=rule,source_units=sum(any(s['rule']==rule for s in d['sites']) for d in shapes.values()),sites=sum(sum(s['rule']==rule for s in d['sites']) for d in shapes.values()),constant_cases=sum(d['rules'][0]['constant_cases'] for d in shapes.values()) if rule=='array' else 0) for rule in ['array','word','operand','atomic']])
+ previous={r['function']:r for r in csv.DictReader((HERE.parent/'sched-percpu-operand-checks/functions.csv').open())}
+ table('checkpoint-comparison',[dict(function=r['function'],old_proof=previous[r['function']]['proof'],old_checked=previous[r['function']]['operand'],current_wk=r['before'],current_checked=r['after'],same_compiler=False) for r in rows])
 (raw/'named-evidence.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()))
 print('admitted before/after',sum(r['before']=='admitted' for r in rows),sum(r['after']=='admitted' for r in rows),'gains',[r['function'] for r in rows if r['gain']])
 cost=raw/'cost/cost'
@@ -57,4 +67,5 @@ if (cost/'control.rc.gz').exists() and gzip.decompress((cost/'control.rc.gz').re
    start=int(f['bpf_offset']);end=int(functions[i+1]['bpf_offset']) if i+1<len(functions) else len(b)//8;ops=[struct.unpack_from('<BBhi',b,j*8) for j in range(start,end)]
    code.append(dict(program=name,function=f['function'],bpf_slots=end-start,conditional_jumps=sum((x[0]&7) in [5,6] and (x[0]&0xf0) not in [0,0x80,0x90] for x in ops),jit_bytes=f['jit_bytes']))
  table('cost-code',code);print('cost',result)
+elif a.arm=='all-checks':print('Combined mode reuses separately measured check fixtures; no set-wide body timing')
 else:print('no successful completed cost result; not credited')

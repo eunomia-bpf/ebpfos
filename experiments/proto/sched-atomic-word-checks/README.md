@@ -1,82 +1,99 @@
-# Check the word address of an atomic instruction
+# Checks on lowered bit and atomic addresses
 
 ## Question
 
-Can a bounds check admit the scheduler's lowered atomic bit update when the
-complete real Linux global contains one64-bit word? The earlier word check
-covered ordinary loads/stores and deliberately excluded atomic consumers.
+Can an explicit word bound admit the scheduler's lowered bit updates and
+atomic accesses without changing the instruction? After the native-frame
+compiler repairs, how many of all827 scheduler originals admit when this
+rule is combined with the three earlier explicit-check prototypes?
 
 ## Setup
 
-Inspect all778 compiled source units among WK062409Z's827 scheduler originals,
-frozen compiler `fab7fa73a`, LLVM18.1.3/BPFv4 and image `4523b5a21be1`.
-[The C++ pass](check.cpp) matches a dynamic64-bit word GEP at byte0 of a real
-`.ksyms` allocation of exactly8 bytes, consumed only by64-bit LLVM atomics or
-existing lowered instruction operands whose descriptor declares an eight-byte
-write. At each actual operation, test `word_index != 0`; on success use the
-constant-zero address. Keep the original operation, bit selection, ordering,
-width, source writer rows and storage. No copied word, saved state or resume.
+Use WK062409Z's completed cut:827 originals,778 compiled, frozen `fab7fa73a`,
+LLVM18.1.3/BPFv4 and image `4523b5a21be1`. Read original source units, canonical
+IR/BTF and images in place. Existing compiler NULL/backedge checks remain.
+The [new C++ rule](check.cpp) checks a dynamic64-bit word index at the actual
+consumer of a real eight-byte `.ksyms` global, then uses constant address0.
+It accepts original64-bit LLVM atomics and existing lowered instructions with
+an eight-byte write footprint. Operation, bit selection, ordering, width,
+source writer rows and original Linux storage stay intact. No state is saved.
 
-The diagnostic failure policy returns -ERANGE bits from a32–64-bit integer
-interface outside callback reachability, otherwise uses the image's existing
-terminal UD2 operation. Neither integer width nor this check establishes error
-propagation, cleanup or Linux equivalence on a taken failure path.
+The combined form also uses the unchanged [array selection](../sched-explicit-checks/shape.cpp),
+[ordinary word bound](../sched-global-word-checks/word.cpp) and
+[per-CPU operand NULL check](../sched-percpu-operand-checks/check.cpp).
+Integer failure returns -ERANGE bits where the prototype permits it; other
+interfaces use the image's existing terminal operation. These policies do
+not establish source cleanup, caller error propagation or failure non-occurrence.
 
 ## Result
 
-**272/827 named original bodies admit, versus271 on the same WK checkpoint:
-one gain,0 losses.** The new body is `dirty_sched_domain_sysctl`. Compilation
-remains778;348 bodies reject,158 are not reached and49 do not compile.
-All778 units are inspected; five change and affect ten linked root programs.
-All ten get fresh ordinary KVM loads. Six retain unavailable native bindings,
-three reject earlier pointer stores, one complete program admits. Old evidence
-is discarded for every affected program; unchanged complete programs retain
-their original named witnesses. [Counts](counts.csv), [all827](functions.csv),
-[sites](sites.csv), [fresh attempts](new-loads.csv).
+**282/827 named bodies admit, versus271 on the same WK checkpoint:11 gains,
+0 losses.** All11 are scheduler logic or initialization, now193/604. Other
+admissions:42 tracing forwarders,44 instrumentation bodies,3 init wrappers.
+The remaining split is338 independently rejected/158 not reached/49 not
+compiled. [All827](all-checks-functions.csv), [counts](all-checks-counts.csv),
+[11 names](all-checks-gains.csv), [remaining failures](all-checks-failure-classes.csv).
 
-Nine [host controls](host-controls.csv) pass, including missing write-footprint,
-private/larger storage, escaping/nonzero addresses, constant indices, repeat
-stability and preservation of an LLVM atomic's operation/order/scope/alignment.
+All778 compiled units are inspected;68 change at164 sites:61 array accesses,
+68 ordinary word accesses,30 per-CPU operands and5 bit/atomic accesses.
+Array selection creates888 constant cases. Their282 linked roots include15
+that retain the control's identical `__sched_setscheduler` ABI refusal.
+The267 prepared programs get fresh ordinary verifier loads in five KVM groups;
+only whole unchanged program witnesses from the496 unaffected compiled roots
+are reused. No original scheduler body is executed or switched by this census.
+[Fresh loads](all-checks-new-loads.csv), [source sites](all-checks-sites.csv).
 
-The same-image timing fixture performs an atomic fetch-OR on the actual
-`sd_sysctl_cpus` word. It compares the new in-function bound with an existing
-checked `arg:max:63` caller contract. The compiler grants the two fixture
-writers only the original exact eight-byte source write. Each timed window
-contains128 calls; all returned old-word sums and full final words match the
-independent model. This prices the check around a fetch-OR, not the source
-BTS instruction or the complete scheduler/native function.
+The new bit/atomic rule alone adds `dirty_sched_domain_sysctl`:271→272,0 losses,
+with ten fresh KVM loads. Its source uses **unlocked BTS**, which remains
+unlocked. LLVM atomic updates elsewhere keep their original ordering/scope.
+Nine [structural controls](host-controls.csv) pass, including nonmatches,
+repeat stability and preservation of an LLVM atomic's order and alignment.
 
-**1,134 windows /145,152 timed calls** pass across three loaded copies, with
-six executed out-of-range controls preserving the entire word and three
-invalid `arg:max:63` callers refused. There are24 successful two-function
-program loads. Paired median additions for bits0/31/63 are0/0.078/0.078ns,
-per-copy medians0–0.156ns, paired p95 at most0.156ns. The loaded worker grows
-11→12 BPF slots and81→87 JIT bytes. This small net difference includes removed
-variable-address work and is close to the window resolution; it is not a
-claim of a free comparison. [Timing](cost-summary.csv), [samples](cost-samples.csv),
-[code extents](cost-code.csv), [loads](cost-loads.csv).
+The older same-compiler proof comparison remains separate:
+
+| Compiler checkpoint | Control | With prototype checks | Compiled originals |
+|---|---:|---:|---:|
+| 1b25d387c |118 without inserted NULL/backedge checks|217|562|
+| fab7fa73a |271 with WK's existing NULL/backedge checks|282|778|
+
+The newer WK control already contains checks; it is not a pure no-check arm.
+The216 additional compiled originals are compiler repairs, not guard gains.
+[Per-function checkpoint comparison](all-checks-checkpoint-comparison.csv).
+
+The new same-image cost diagnostic uses atomic fetch-OR on actual
+`sd_sysctl_cpus`, comparing the inserted bound against a checked maximum63
+caller contract. All1134 windows/145152 timed calls match both the sum of
+returned old words and the complete final word. Six out-of-range calls return
+-ERANGE without changing storage; three invalid bounded callers refuse.
+There are24 successful two-function loads. For bits0/31/63, paired added
+medians are0/0.078/0.078ns, per-copy medians0–0.156ns; the worker grows11→12
+BPF slots and81→87 JIT bytes. The net price includes removed address work and
+is near the window resolution. [Cost](cost-summary.csv), [samples](cost-samples.csv),
+[loaded code](cost-code.csv). These are128-call batch estimates, not individual
+call tails, source BTS timings or native scheduler body costs.
+
+Earlier isolated same-image fixtures give NULL+0.3125ns, ordinary word
++0.625ns and valid array selection+0.625–1.875ns. An older iteration-budget
+fixture gives13.4–24.5ns for16–128 iterations on another image. Their
+[separate scopes](../sched-explicit-checks/handoff.md) remain; no whole-set
+scheduler body timing or BusyBox budget non-exhaustion is claimed.
 
 ## What it teaches
 
-An access-check pass must inspect lowered atomic address operands as well as
-ordinary load/store operands. Check before the operation and make the normal
-address constant without expanding or weakening the atomic instruction.
+An access-check pass must include lowered instruction operands. A numeric
+check cannot create a native type, trusted lifetime, heap extent or write
+permission. These remain refusals. Nor does a late error return restore a
+caller's earlier constant-folded result: an executed negative caught that
+fixture error. Checks introducing returns need an earlier insertion point or
+a failure mechanism already represented by callers.
 
-Adding an error result after whole-function optimization can leave callers
-using the old constant return. An executed negative caught that fixture bug;
-the successful diagnostic retains a dynamic old-word result. The production
-pass needs an earlier insertion point or an error mechanism already represented
-in callers. The original void scheduler body remains load-only here.
-
-[Short analysis and U/V/P/WK handoff](analysis.md). No scheduler source execution,
-BusyBox non-failure, replacement, verifier/JIT/limit change or whole-image run.
-The retained image's historical2048 subprogram cap differs from upstream256;
-new objects do not require it. Raw:
+[Short analysis and compiler handoff](analysis.md). No product, verifier,
+JIT or limit change. The retained image has a historical2048 subprogram cap
+versus upstream256; every new object has at most58 functions and reaches neither cap.
+This is not pristine-upstream kernel coverage. Raw:
 `results/proto-sched-atomic-word-checks-20261016-01/`.
 
 Run `run.py --out results/<fresh> --stage` with `build`, `shape`, `prepare`,
-`load`; run `host-controls.py --raw`, `cost.py --out`, then `report.py --raw`.
-Canonical IR/BTF/images and the WK source archive are read in place. The
-optional `--arm all-checks` combines the three earlier guard rules with this
-new one on the same source archive; its result is reported separately when
-complete, never added to the older compiler's counts.
+`load`; add `--arm all-checks` for the combined form after the initial build.
+Run `host-controls.py --raw`, `cost.py --out`, then `report.py --raw` for the
+atomic form and again with `--arm all-checks` for the complete table.

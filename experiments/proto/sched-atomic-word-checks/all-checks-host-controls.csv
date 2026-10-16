@@ -1,0 +1,10 @@
+control,checks,expected,result
+original-lowered-atomic,1,1,pass
+private-object,0,0,pass
+larger-real-global,0,0,pass
+constant-index,0,0,pass
+nonzero-base-offset,0,0,pass
+escaping-address,0,0,pass
+read-only-footprint,0,0,pass
+llvm-atomic-ordering,1,1,pass
+repeat-pass,0,0,pass

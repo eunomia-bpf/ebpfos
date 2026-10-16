@@ -42,11 +42,14 @@ elif a.stage=='shape':
   if a.arm=='all-checks':
    plugins+=['-load-pass-plugin='+str(w/(n+'.so')) for n in ['array','word','operand']]
    passes='proto-array-checks,proto-global-word-checks,proto-percpu-operand-check,proto-atomic-word-check,verify'
-  logs=command('shape/'+index,['opt-18',*plugins,'-passes='+passes,folder/'before.bc','-o',folder/'after.bc'])
+  argv=['opt-18',*plugins,'-passes='+passes,folder/'before.bc','-o',folder/'after.bc'];receipt=out/'shape'/(index+'.gz')
+  if receipt.exists() and (folder/'after.bc').exists():
+   header,logs=gzip.decompress(receipt.read_bytes()).split(b'\n',1);entry=json.loads(header);assert entry['rc']==0 and entry['argv']==list(map(str,argv))
+  else:logs=command('shape/'+index,argv)
   diagnostics=[json.loads(line) for line in logs.splitlines() if line.startswith(b'{')]
   if a.arm=='all-checks':
    assert len(diagnostics)==4
-   d=dict(checks=diagnostics[0]['checked_arrays']+diagnostics[1]['word_checks']+diagnostics[2]['operand_checks']+diagnostics[3]['checks'],sites=[dict(rule=rule,**site) for rule,diag in zip(['array','word','operand','atomic'],diagnostics) for site in diag['sites']],rules=diagnostics)
+   d=dict(checks=diagnostics[0]['checked_arrays']+diagnostics[1]['word_checks']+diagnostics[2]['operand_checks']+diagnostics[3]['checks'],sites=[dict(rule=rule,**site) for rule,diag in zip(['array','word','operand','atomic'],diagnostics) for site in diag.get('sites',diag.get('accesses',[]))],rules=diagnostics)
   else:assert len(diagnostics)==1;d=diagnostics[0]
   if d['checks']:pack(out/'units'/(index+'.bc.gz'),(folder/'after.bc').read_bytes())
   pack(record,dict(id=row['id'],function=row['function'],**d));__import__('shutil').rmtree(folder)
@@ -63,17 +66,27 @@ elif a.stage=='prepare':
   available=available_compiled_members(row['function'],graph,by_id)
   if changed&available:affected.append((row,available))
  pack(out/'affected.json.gz',dict(changed=sorted(changed),affected=[r['id'] for r,m in affected]))
- for row,available in affected:
-  index=str(row['id']);folder=w/'prepare'/index;folder.mkdir(parents=True,exist_ok=True)
+ def one(pair):
+  row,available=pair
+  index=str(row['id'])
+  if (out/'preparation'/(index+'.json.gz')).exists():return
+  folder=w/'prepare'/index;folder.mkdir(parents=True,exist_ok=True)
   with zipfile.ZipFile(BASE/'module-sources.zip') as z:
    for name in available:
     transformed=out/'units'/(str(ids[name])+'.bc.gz');blob=transformed.read_bytes() if transformed.exists() else z.read('units/'+str(ids[name])+'.bc.gz');(folder/(str(ids[name])+'.bc')).write_bytes(gzip.decompress(blob))
   (folder/'members').write_text('\n'.join(sorted(available))+'\n');(folder/'units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str(folder/(str(ids[n])+'.bc'))+'\n' for n in sorted(available)))
-  command('link/'+index,[w/'linker','--compiled-units','--units',folder/'units.tsv','--members',folder/'members','--entry',row['function'],'--out',folder/'source.bc','--graph',folder/'graph.tsv'])
-  command('driver/'+index,[w/'driver','--input',folder/'source.bc','--entry',row['function'],'--btf',wk.CANONICAL/'vmlinux.btf','--out',folder/'driver.bc'])
-  command('emit/'+index,['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',folder/'driver.bc','-o',folder/'program.o']);pack(out/'load-objects'/(index+'.o.gz'),(folder/'program.o').read_bytes())
-  symbols=subprocess.check_output(['llvm-readelf-18','--symbols','--wide',folder/'program.o'],text=True);count=sum(len(x.split())>=8 and x.split()[3]=='FUNC' and x.split()[6]!='UND' for x in symbols.splitlines());assert count<=256
-  pack(out/'preparation'/(index+'.json.gz'),dict(id=row['id'],function=row['function'],members=sorted(available),elf_functions=count));__import__('shutil').rmtree(folder)
+  try:
+   command('link/'+index,[w/'linker','--compiled-units','--units',folder/'units.tsv','--members',folder/'members','--entry',row['function'],'--out',folder/'source.bc','--graph',folder/'graph.tsv'])
+   command('driver/'+index,[w/'driver','--input',folder/'source.bc','--entry',row['function'],'--btf',wk.CANONICAL/'vmlinux.btf','--out',folder/'driver.bc'])
+   command('emit/'+index,['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',folder/'driver.bc','-o',folder/'program.o']);pack(out/'load-objects'/(index+'.o.gz'),(folder/'program.o').read_bytes())
+   symbols=subprocess.check_output(['llvm-readelf-18','--symbols','--wide',folder/'program.o'],text=True);count=sum(len(x.split())>=8 and x.split()[3]=='FUNC' and x.split()[6]!='UND' for x in symbols.splitlines());assert count<=256
+   pack(out/'preparation'/(index+'.json.gz'),dict(id=row['id'],function=row['function'],members=sorted(available),elf_functions=count,rc=0));__import__('shutil').rmtree(folder)
+  except subprocess.CalledProcessError as error:
+   pack(out/'preparation'/(index+'.json.gz'),dict(id=row['id'],function=row['function'],members=sorted(available),rc=error.returncode,cause=(error.stderr or error.stdout or b'preparation refused').decode(errors='replace').strip().split('\n')[-1]))
+ with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+  for n,f in enumerate(as_completed([pool.submit(one,pair) for pair in affected]),1):
+   f.result()
+   if n%50==0:print('prepared',n,'/',len(affected),flush=True)
  print('changed',len(changed),'affected',len(affected),flush=True)
 elif a.stage=='load':
  (out/'field-authority.tsv.gz').write_bytes((BASE/'field-authority.tsv.gz').read_bytes());ready=[int(p.name.split('.')[0]) for p in (out/'load-objects').glob('*.o.gz')]
