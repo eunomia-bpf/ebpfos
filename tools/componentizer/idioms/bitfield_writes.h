@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/CFG.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/Module.h"
 #include "llvm/Support/KnownBits.h"
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include <bpf/btf.h>
+#include <functional>
 #include <optional>
 #include <vector>
 
@@ -14,22 +19,39 @@ struct BitField { std::string name; uint64_t offset, width; };
 inline llvm::Value *currentStorage(llvm::StoreInst &store) {
   using namespace llvm;
   Value *pointer=store.getPointerOperand()->stripPointerCasts();
-  for (auto it=store.getIterator();it!=store.getParent()->begin();) {
-    Instruction &instruction=*--it;
-    if (auto *load=dyn_cast<LoadInst>(&instruction)) {
-      if (load->getPointerOperand()->stripPointerCasts()==pointer)
-        return !load->isAtomic() && !load->isVolatile() &&
-            load->getType()==store.getValueOperand()->getType()?load:nullptr;
+  DenseMap<BasicBlock *,Value *> resolved;
+  SmallPtrSet<BasicBlock *,16> active;
+  std::function<Value *(BasicBlock *,BasicBlock::iterator)> seek=
+      [&](BasicBlock *block,BasicBlock::iterator before)->Value * {
+    if (!active.insert(block).second)return nullptr;
+    auto finish=[&](Value *value) {active.erase(block);resolved[block]=value;return value;};
+    for (auto it=before;it!=block->begin();) {
+      Instruction &instruction=*--it;
+      if (auto *load=dyn_cast<LoadInst>(&instruction)) {
+        if (load->getPointerOperand()->stripPointerCasts()==pointer)
+          return finish(!load->isAtomic() && !load->isVolatile() &&
+              load->getType()==store.getValueOperand()->getType()?load:nullptr);
+      }
+      if (auto *previous=dyn_cast<StoreInst>(&instruction)) {
+        if (previous->getPointerOperand()->stripPointerCasts()==pointer &&
+            !previous->isAtomic() && !previous->isVolatile() &&
+            previous->getValueOperand()->getType()==store.getValueOperand()->getType())
+          return finish(previous->getValueOperand());
+      }
+      if (instruction.mayWriteToMemory())return finish(nullptr);
     }
-    if (auto *previous=dyn_cast<StoreInst>(&instruction)) {
-      if (previous->getPointerOperand()->stripPointerCasts()==pointer &&
-          !previous->isAtomic() && !previous->isVolatile() &&
-          previous->getValueOperand()->getType()==store.getValueOperand()->getType())
-        return previous->getValueOperand();
+    // Every incoming path must retain this same SSA storage value. Do not
+    // merge separate loads, cross a possible write, or assume a loop is inert.
+    Value *common=nullptr;
+    for (BasicBlock *previous:predecessors(block)) {
+      auto found=resolved.find(previous);
+      Value *value=found!=resolved.end()?found->second:seek(previous,previous->end());
+      if (!value || (common && common!=value))return finish(nullptr);
+      common=value;
     }
-    if (instruction.mayWriteToMemory())return nullptr;
-  }
-  return nullptr;
+    return finish(common);
+  };
+  return seek(store.getParent(),store.getIterator());
 }
 // Declare precisely the complete bitfields changed by (current & keep) | bits.
 // Nothing rewrites the store, widens it, or grants allocation/lock authority.

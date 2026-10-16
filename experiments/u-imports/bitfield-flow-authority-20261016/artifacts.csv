@@ -1,0 +1,30 @@
+role,path,sha256
+3763/typed.bc,.build/u-store-authority-20261016/3763/typed.bc,7470573af06f84916228c61751ae811bd8eed2d043630f491d67cf1c596b079c
+3763/linked.bc,.build/u-store-authority-20261016/3763/linked.bc,d96ecaf568a69ce83293884ab1f0f81c1ab1424b30e985891f7668051f1928b4
+3763/driver.bc,.build/u-store-authority-20261016/3763/driver.bc,200fba6d52891598090c4493a25d7436c1b1915e50bfbe778e1d815d1062e8ae
+3763/program.o,.build/u-store-authority-20261016/3763/program.o,32b775435c00ba7b4a9c90bb726b0a29bf999dab22fb41f611f8ba7c4297c061
+3935/typed.bc,.build/u-store-authority-20261016/3935/typed.bc,ef4fe436e516d13cf2ac18087d3edace29ea06e574e6f4ab4476c1c63f9ce455
+3935/linked.bc,.build/u-store-authority-20261016/3935/linked.bc,cd01f43fb39c129471467bdde7e30d01ffbd6fbef1bae50ef8b481fe42eb901d
+3935/driver.bc,.build/u-store-authority-20261016/3935/driver.bc,fada329e477bc3bc33a1c7b63e296cb40712f4bf6f7e503595a2da33f64a220e
+3935/program.o,.build/u-store-authority-20261016/3935/program.o,6a2978bf42a9a642b4bb3c6342ffea40e4ca7bf17c05055fa6afb72d592c8625
+4090/typed.bc,.build/u-store-authority-20261016/4090/typed.bc,391dce2f7caa46f28f651ddd95379e17a997e19d6c1c8d6d9feef778cbea6145
+4090/linked.bc,.build/u-store-authority-20261016/4090/linked.bc,35a36c03f3096fab261731667445c48d78858c03f6ef438b9f5f7b47739b2bc7
+4090/driver.bc,.build/u-store-authority-20261016/4090/driver.bc,9f12b718783e355af45937c2fda27a307857d7906224219492d035d17cf08fc6
+4090/program.o,.build/u-store-authority-20261016/4090/program.o,f4075c50ac26b5c2f5f85464c4d79d230464aa606a039388401c6685540d3a01
+4345/typed.bc,.build/u-store-authority-20261016/4345/typed.bc,ab6ae07857001519c263d1ab70ba358b2ff87104b3cb13e994b8a26c0c9fccb9
+4345/linked.bc,.build/u-store-authority-20261016/4345/linked.bc,fe9a24ca62ac5026f433d9243010a52dc977fc3a72cf87b2197ee133da45a86c
+4345/driver.bc,.build/u-store-authority-20261016/4345/driver.bc,489635dc4eb27717b1bfb0c49203e04ea57a27998e27ca508f62846e38aedbcd
+4345/program.o,.build/u-store-authority-20261016/4345/program.o,719b21f70c0305e784fd2c8980b55a748f7e163d50f7c614557a242ff6cde98d
+image,.build/u-store-authority-20261016/image,d6662a33dc977ac5103cb8f92d7a23a0607fa9669f9b34b75d654e7c351fd5c8
+image.bzImage,.build/u-store-authority-20261016/image.bzImage,9d510de9c0ebe796bd4a3135349f771dac21a5f476e4802a85653b76935f3368
+loader,.build/u-store-authority-20261016/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+result-codec,.build/u-store-authority-20261016/result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+linker,.build/u-store-authority-20261016/linker,48e64f1349f689b66be999543f4b7257786496e6e899a5be188680485365ee6f
+driver-recorded,.build/u-store-authority-20261016/driver-recorded,e0a6050276948988357d4156ab53f1fc3dea1e82aca5a8c303ddbda05a1384dc
+driver,.build/u-store-authority-20261016/driver,c15773d3aec6d5244d9d1207b816f6b91661892013295a698dd14c699c1da97a
+fields,.build/u-store-authority-20261016/fields,e13c5247b8c93866ced0a3d02292a5338b2c1fa5e045b8f7035839d30e613f31
+candidate-fields,.build/u-store-authority-20261016/candidate-fields,5c82942ee62b96be050b1eb96ae83356a72dd1e31eccfeef72e006866a6e7143
+write-contract,.build/u-store-authority-20261016/write-contract,6e09ceae947e02a5192a97e6092c986689a0d9353a40188e83f7b0d5d0aa7d75
+bitfield-cfg,.build/u-store-authority-20261016/bitfield-cfg,aabca9d3a691fa2800423309e352e2d101792aea5536b4e4cda165c6222e6841
+candidate source,tools/componentizer/idioms/bitfield_writes.h,4b7d391a06af9b05adcf22760f5e7841e9aec0febb4ac5027fb0797a46ac70b2
+candidate source,tools/componentizer/idioms/test_bitfield_cfg.cpp,f8c982f7cfd71c52a345c7d9eebbe997b943b2146376badcda036293a400f460

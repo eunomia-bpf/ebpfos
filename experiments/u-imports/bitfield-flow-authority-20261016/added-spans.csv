@@ -1,0 +1,3 @@
+function,btf_id,offset,size
+detach_task,69599,1028,1
+replenish_dl_new_period,67150,84,2

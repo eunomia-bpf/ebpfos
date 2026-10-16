@@ -1,0 +1,30 @@
+suite,case,expected,observed,passed,count
+CFG preservation,edge,1,1,True,1
+CFG preservation,guard,1,1,True,1
+CFG preservation,diamond,1,1,True,1
+CFG preservation,nested,1,1,True,1
+CFG preservation,readonly-call,1,1,True,1
+CFG preservation,switch,1,1,True,1
+CFG preservation,fresh-loop-load,1,1,True,1
+CFG preservation,branch-clobber,0,0,True,1
+CFG preservation,alias-store,0,0,True,1
+CFG preservation,separate-loads,0,0,True,1
+CFG preservation,loop-without-fresh-load,0,0,True,1
+CFG preservation,volatile,0,0,True,1
+CFG preservation,atomic,0,0,True,1
+CFG preservation,wrong-pointer,0,0,True,1
+CFG preservation,partial-field,0,0,True,1
+source bitfields,one_field,PASS,PASS,True,1
+source bitfields,clear,PASS,PASS,True,1
+source bitfields,set,PASS,PASS,True,1
+source bitfields,alias_reload,PASS,PASS,True,1
+source bitfields,overwrite,PASS,PASS,True,1
+source bitfields,volatile,PASS,PASS,True,1
+source bitfields,partial_field,PASS,PASS,True,1
+source bitfields,inserted_neighbor,PASS,PASS,True,1
+source bitfields,wrong_old_pointer,PASS,PASS,True,1
+source bitfields,clobber,PASS,PASS,True,1
+source bitfields,unchanged,PASS,PASS,True,1
+source bitfields,whole_field,PASS,PASS,True,1
+field table before,existing complete suite,44,44,True,44
+field table after,existing complete suite,44,44,True,44

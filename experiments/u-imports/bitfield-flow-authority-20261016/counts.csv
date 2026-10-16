@@ -1,0 +1,25 @@
+metric,count
+recorded U trusted-argument group,24
+recorded U storage group,13
+storage group already advanced in previous step,3
+"recorded U field-authority group, all selected",4
+recorded V destination-writability group,33
+recorded logs inspected,61
+CFG positive PoCs,7
+CFG negative controls,8
+existing source-bitfield controls,12
+"existing field controls, before",44
+"existing field controls, after",44
+new exact source declarations,2
+lost source declarations,0
+corrected paired KVM boots,2
+corrected paired KVM loads,8
+corrected baseline own bodies admitted,0
+corrected candidate own bodies admitted,1
+corrected own-body advanced,2
+corrected own-body lost,0
+corrected baseline complete objects loaded,0
+corrected candidate complete objects loaded,0
+retained missing-environment diagnostic boots,2
+retained missing-environment diagnostic loads,8
+entry executions or cost measurements,0
