@@ -1,0 +1,7 @@
+function,source_file,arm,load_id,load_rc,own_body_verdict,failed_subprogram,source_cpu_selections,instruction,diagnostic,owner,object_sha256,newly_linked_in_place
+yield_to,kernel/sched/syscalls.c,before,1,-22,rejected,yield_to,0,23,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,SCH,5112124bfc051ba7a4f94b396cdfe304d1c127161228a55f6fa3960813a7c812,0
+yield_to,kernel/sched/syscalls.c,after,2,-22,rejected,yield_to,1,74,R1 must be referenced or trusted,U/P/V,24a89d9e09b338381aa14bc6e07b347e6908eb8634d1a48a4b97de5210ca9b64,0
+find_lowest_rq,kernel/sched/rt.c,before,3,-22,rejected,find_lowest_rq,0,21,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,SCH,a326e51dc4bee390f950c8b4208087941e3ee9ef14c45f11ea66642db096b087,0
+find_lowest_rq,kernel/sched/rt.c,after,4,-22,rejected,find_lowest_rq,1,45,callback function not static,SC/P/U/V,f39ddb7d961de72920575fb486f87f3e50626e62571491953b5b55588a5ca339,0
+find_later_rq,kernel/sched/deadline.c,before,5,-22,rejected,find_later_rq,0,20,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,SCH,780e675ffa20be525ae19c9769289c8faf24ed54728a9e3a09fa90a8e69d57a6,0
+find_later_rq,kernel/sched/deadline.c,after,6,-22,rejected,find_later_rq,1,38,arg#1 fixed memory cannot erase typed write authority,U/V,ab4545d7e767fdce74e73080d7e5dc75a0bfcf8eb308acca46c784c02351a3b8,0

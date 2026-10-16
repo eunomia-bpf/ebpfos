@@ -21,12 +21,15 @@ def main():
  source+='void store(void) { asm volatile("movl $7,%%gs:%0":"=m"(cpu_sample.count)); }\n'
  source+='word source_offset(void) { word p; asm volatile("movq %%gs:%1,%0":"=r"(p):"m"(cpu_sample.full)); return p; }\n'
  source+='word selected(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return ((struct sample *)((word)&cpu_sample+off))->count; }\n'
+ for name,condition in [('selected_zero','bits==0'),('selected_nonzero','bits!=0'),('selected_swapped','0==bits'),('selected_ordered','bits<16'),('selected_other','bits==16')]:
+  source+=f'word {name}(void) {{ word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); word bits=(word)&cpu_sample+off; word result=((volatile struct sample *)bits)->count; return result+({condition}); }}\n'
+ source+='word selected_bits(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); word bits=(word)&cpu_sample+off; return ((volatile struct sample *)bits)->count+bits; }\n'
  source+='word shared_delta(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return ((struct sample *)((word)&cpu_sample+off))->count+((struct sample *)((word)&cpu_other+off))->count; }\n'
  source+='word shared_bits(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return off+((struct sample *)((word)&cpu_sample+off))->count+((struct sample *)((word)&cpu_other+off))->count; }\n'
  source+='extern void migrate(void); word delayed_shared(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); word a=((struct sample *)((word)&cpu_sample+off))->count; migrate(); return a+((struct sample *)((word)&cpu_other+off))->count; }\n'
  source+='word template_address(void) { return (word)&cpu_sample.full; }\n'
  source+='unsigned int template_read(void) { return cpu_sample.count; }\n'
- (a.out/'source.c').write_text(source);run('source',['clang-18','-O2','-g','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
+ (a.out/'source.c').write_text(source);run('source',['clang-18','-O2','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
  env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}
  args=['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-load-pass-plugin='+str(a.assembly.resolve())]
  run('lower',args+['-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/'source.bc','-o',a.out/'lowered.bc'],env)
@@ -40,6 +43,15 @@ def main():
  selected=text.split('@selected(',1)[1].split('\n}',1)[0]
  assert 'inttoptr (i64 154 to ptr)' in selected and '%gs:' not in selected and '.byte' not in selected
  checks.append(dict(case='selection-at-source-read',passed=True))
+ for name in ('selected_zero','selected_nonzero','selected_swapped'):
+  body=text.split('@'+name+'(',1)[1].split('\n}',1)[0]
+  assert body.count('inttoptr (i64 154 to ptr)')==1 and '.byte' not in body and 'inttoptr i64' not in body,name
+  assert 'icmp ' in body and 'ptr ' in body and 'null' in body,name
+  checks.append(dict(case='source-null-test-'+name,passed=True))
+ for name in ('selected_ordered','selected_other','selected_bits'):
+  body=text.split('@'+name+'(',1)[1].split('\n}',1)[0]
+  assert 'inttoptr (i64 154 to ptr)' not in body and 'inttoptr i64' in body,name
+  checks.append(dict(case='numeric-address-use-refused-'+name,passed=True))
  shared=text.split('@shared_delta(',1)[1].split('\n}',1)[0]
  assert 'inttoptr (i64 154 to ptr)' not in shared and shared.count('inttoptr i64')==2
  checks.append(dict(case='shared-delta-not-reselected',passed=True))

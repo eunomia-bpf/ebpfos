@@ -1,0 +1,2 @@
+source_inputs,functions_per_input,bounded_function_pairs,differences,scope
+8192,6,49152,0,native GS source versus bound helper selection diagnostic; no kernel equivalence proof

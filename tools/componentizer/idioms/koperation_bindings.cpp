@@ -149,10 +149,30 @@ unsigned selectCpuObjects(Module &module) {
     // silently reselect another CPU. Fuse only a single template calculation
     // at that original selection point; shared deltas stay unresolved.
     if (!source || !offset || !isa<Constant>(source) ||
-        !offset->hasOneUse() || !sum->hasOneUse())continue;
+        !offset->hasOneUse())continue;
+    // A scoped cleanup may also observe whether the calculated address is
+    // zero. These equality tests describe the same captured pointer. Numeric
+    // observations, ordered comparisons and other conversions keep the
+    // original offset; none can acquire pointer authority from its bits.
+    SmallVector<ICmpInst *,4> nullTests;
+    bool closed=true;
+    for (User *user:sum->users()) {
+      if (user==address)continue;
+      auto *test=dyn_cast<ICmpInst>(user);
+      if (!test || !test->isEquality()) {closed=false;break;}
+      auto *zero=dyn_cast<ConstantInt>(test->getOperand(
+          test->getOperand(0)==sum ? 1 : 0));
+      if (!zero || !zero->isZero()) {closed=false;break;}
+      nullTests.push_back(test);
+    }
+    if (!closed)continue;
     IRBuilder<> builder(offset);builder.SetCurrentDebugLocation(offset->getDebugLoc());
     auto *selected=x86_effects::cpuStorageAddress(builder,source,8,x86_effects::CpuAccess::Read);
     if (!selected)continue;
+    for (auto *test:nullTests) {
+      test->setOperand(0,selected);
+      test->setOperand(1,ConstantPointerNull::get(cast<PointerType>(selected->getType())));
+    }
     address->replaceAllUsesWith(selected);address->eraseFromParent();
     // The checked helper replaces this exact GS read, including its source
     // volatility. Erasing it here prevents a second CPU selection/read.

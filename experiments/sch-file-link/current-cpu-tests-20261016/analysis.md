@@ -1,0 +1,27 @@
+# Preserve NULL tests when selecting the source CPU object
+
+**Linked in place:239/827 scheduler functions; this rule adds0.** Core92/331, fair27/87, rt5/42, deadline17/76. [All23 file ratios](files.csv), [counts](counts.csv). The239 are the independent RT bindings, most recently including `set_next_task_idle`; [RT's KVM evidence](../../rt-live/busybox8459-analysis.md) remains separate. No scheduler file is complete.
+
+One generic C++ rule removes the current-CPU address stop in **all three selected real callers**. The old selector accepted a GS read of `this_cpu_off` added to a matching template only when that sum had one use. Linux also observes whether the same sum is zero, so selection refused and a scalar offset remained in pointer arithmetic. The compiler now accepts those extra uses only when each is equality/inequality against zero. It compares the same selected pointer with NULL, retaining predicates and branches. Numeric escapes, ordered comparisons, nonzero constants and extra pointer conversions refuse. All existing decoded-instruction, source/global layout and typed CPU-selector checks remain.
+
+The existing selector replaces the original GS read **at that read**, before every use. It does not select another CPU at a later dereference, including after migration. The replacement removes neither an independent integer observation nor another source read. It introduces no runtime branch, native function, pointer trust, object extent, field permission, verifier extension or budget change.
+
+One real four-CPU/4GiB KVM boot loads six paired caller graphs:
+
+| Caller | Before | After | Next owner |
+|---|---|---|---|
+| yield_to, syscalls.c | PC23: scalar offset added to per-CPU template | PC74: R1 must be referenced or trusted | U/P/V |
+| find_lowest_rq, rt.c | PC21: scalar offset added to per-CPU template | PC45: callback function not static | SC/P/U/V |
+| find_later_rq, deadline.c | PC20: scalar offset added to per-CPU template | PC38: fixed memory cannot erase typed write authority | U/V |
+
+All six named roots are checked and rejected at the shown instructions. **Three removed first stops, zero complete graph admissions, zero newly linked functions.** RT receives no entry-eligible arrival. [Exact messages, named subprograms and ELF hashes](functions.csv), [every actual loader receipt including capture retries](loader-receipts.csv). Raw serial and complete original loader/verifier records are under `results/sch-current-cpu-20261016-11/kvm-paired/`. No rejected body is executed.
+
+The inputs are the exact three WK221501 source units recovered from the offline cache and checked against their recorded hashes, not rewritten source or an older final function. Matching retained native-inline bodies, native boundary declaration list and source-callsite types are used. Both arms run the same recorded compiler stages and tools; only the newly built KOperation-binding plugin differs. The remaining binaries are explicitly frozen older tools, including the preceding SCH type-pass repair; this is not a clean latest-main compiler claim. The two plugin source/header trees capture the same starting checkout plus shared edits. [Source hashes](source-inputs.csv), [tools](tools.csv).
+
+Every real internal scheduler dependency is retained. The two `yield_to` graphs each join83 additional real providers, `find_lowest_rq`2 and `find_later_rq`1, with zero missing providers. The existing compiled-only `__schedule` and `sched_balance_rq` providers are reused; their availability is not admission credit. All six complete objects emit. Per-object field tables come from each actual driver module. [Preparation](preparation.csv).
+
+All26 compiler controls pass, including zero/nonzero tests and swapped operands, retained numeric/ordered uses, native-layout mismatches, single CPU snapshots and repeat stability. LLVM comparison changes only the three added positive fixture functions. A diagnostic-only C++ adapter replaces the stock selector with a userspace selector oracle; the original source still executes the real GS instruction. Across8,192 inputs and six functions each, **49,152 bounded host function pairs** agree. Integer addresses are normalized to the selected test object. These are host observations, not a kernel/Linux policy differential or a complete semantic proof. The adapter never enters a loaded BPF object. [Controls](controls.csv), [host extract](host-controls.csv).
+
+Actual KVM image: Linux7.1.8 build6, vmlinux SHA256 `77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd`, boot SHA256 `aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced`; LLVM18.1.3/BPFv4. The approved typed-pointer-store/compiled-argument checks remain, as does the historical2048-subprogram ceiling, distinct from upstream256. This admission image has no RT entry substrate; it establishes no activation, function hit or per-call cost. No whole-image batch was run.
+
+Failed preliminary host linking and missing/wrong inline-source attempts remain in raw output and receive no verifier credit; the final paired preparation uses the matching retained WK inline source. Complete frozen source/header/compiler inputs, all six preparation chains, field tables, real providers, controls and orchestration are retained in `results/sch-current-cpu-20261016-11/inputs.zip`. [Archive and full CRC readback](archives.csv). Scratch is removed only after this evidence is pushed and compared with the archive again.

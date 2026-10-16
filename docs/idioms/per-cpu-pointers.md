@@ -38,6 +38,16 @@ source re-selection. Retained pointers keep their original CPU identity after
 migration. Switching preserves Linux's exclusion/lifetime discipline; changed
 layouts require quiescence and migration of all users.
 
+For a source GS offset read added to one matching constant template, the
+compiler can retain additional equality/inequality tests against zero by
+comparing the same selected pointer with NULL. Every other use of the sum
+must be its single pointer conversion. Numeric escapes, ordered comparisons,
+nonzero comparison constants and extra conversions retain the original
+expression. The existing typed selector replaces the GS read at that exact
+point; it never samples the CPU later. No new bounds, permission, lifetime or
+source branch follows from this change. The [paired scheduler replay](../../experiments/sch-file-link/current-cpu-tests-20261016/analysis.md)
+records the actual remaining verifier stops and linked-in-place counts.
+
 [Original-area compiler/KVM control and CSVs](../../experiments/u-imports/percpu-area-effects-20261011.md):
 77 instruction controls pass; five families match 5,120 private record effects
 in separate native/candidate guests. Canonical `bpf_preempt_disable` admits
