@@ -123,3 +123,13 @@ at the native call; the intervening typed compiled boundary had supplied a
 contract. The optimization stays diagnostic. Preserve actual subobject trust
 through inlining before removing such boundaries; matching registers, source
 object addresses and unchanged native call metadata alone do not provide it.
+
+The [October16 whole scheduler source link](../../experiments/rt-live/module-analysis.md)
+retains all827 originals and their owned tables as one source unit, while the
+ordinary compiler still refuses328 unbound real allocations. Filtering unrelated
+LLVM used-list registration roots removes image-wide retention without dropping
+actual module references. Native declarations must exclude the whole inside
+module at once; a per-function or preparation-only catalog does not describe
+that boundary. Check required definitions after successful compiler stages.
+Packaging all source bodies neither grants write authority nor establishes
+real storage, final ABI closure, verifier admission or all-CPU quiescence.

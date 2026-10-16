@@ -1,0 +1,12 @@
+check,value
+required,4
+retained,4
+owned_table_retained,True
+outside_body_definitions,0
+host_return_pairs,768
+differences,0
+missing_body_refused,True
+same_run_receipt_recovery,pass
+ambiguous_receipt_not_selected,pass
+uncompiled_row_preserved,pass
+source_archive_unchanged,pass

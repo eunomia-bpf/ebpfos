@@ -1,5 +1,11 @@
 # Generic live function updates
 
+The current target is [the complete scheduler module](module-analysis.md):
+all827 originals enter one source unit with its owned data/tables. The real
+compiler passes boundary and assembly lowering, then refuses328 unbound live
+allocations in the real-global stage. Whole-module functions active together
+remain0/827; the historical partial group remains135. No new timings ran.
+
 One C++ adapter and one compiled C publication manager consume WK verdicts.
 There are no Linux function names, function-specific drivers, or handwritten
 argument lists in the framework. The first measured scope is the union of

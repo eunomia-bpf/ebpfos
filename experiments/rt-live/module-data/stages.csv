@@ -1,0 +1,9 @@
+stage,returncode,raw_log
+source-link,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/source-link.log.gz
+native-boundary,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/native-boundary.log.gz
+native-boundary-originals,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/native-boundary-originals.log.gz
+idioms,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/idioms.log.gz
+idioms-originals,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/idioms-originals.log.gz
+assembly,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/assembly.log.gz
+assembly-originals,0,results/rt-whole-scheduler-link-20261016-01/whole-catalog/assembly-originals.log.gz
+kernel-globals,-6,results/rt-whole-scheduler-link-20261016-01/whole-catalog/kernel-globals.log.gz

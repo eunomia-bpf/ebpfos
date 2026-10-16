@@ -1,0 +1,8 @@
+artifact,path,sha256
+source_prepared,/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/sched/prepared/linked.bc,6d650aafa68cc3ca97a9b78db9f823a00fe0637b0747e25d7d233cf59aaf52d4
+caller_graph,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+native_catalog,/workspaces/repository/results/wk-sched-compiler-refresh-20261016T000746Z/candidate-definition.json.gz,63c86b799afae0b22283a63e19ac6aa46fdf9a9eb8b52da7ecae86e3e4e6d62f
+image_btf,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux,7e8b1c36b54005bf70ae32abb0fec8da9dc9558c9fe7a76dbb90065b404019db
+module_source,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/whole-catalog/module-source.bc,eed1b9609c629246901e785cd7a5022f546585fce3312a55370b927e4c37212b
+module_scope_tool,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/module-scope,9f047c1639cdccd1b168de230d61e011b9632255886cb81632d54bcbc3965a20
+prior_RT_image,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/vmlinux,d33310104045b143a8927c150c6c0550b5a8178c6c0de56ad44036111f0da524
