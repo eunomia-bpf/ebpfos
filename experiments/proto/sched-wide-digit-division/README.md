@@ -39,3 +39,6 @@ member, closure incomplete; its newer object/image is not replayed here.
 [U/V/P/RT shape](handoff.md), [machine paths](paths.csv),
 [all instructions](instructions.csv), [reproduction](reproduce.md).
 Raw: `results/proto-sched-wide-digit-division-20261016-01/`.
+
+Finished raw output was retired after push and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.

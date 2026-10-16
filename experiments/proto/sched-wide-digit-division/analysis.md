@@ -111,3 +111,7 @@ Raw: `results/proto-sched-wide-digit-division-20261016-01/`, including compresse
 native/JIT/verifier output, arithmetic rows, compiler/recognizer controls and
 switch evidence. Expanded build/work files are packed after readers exit;
 finished raw retirement follows publication of this analysis and extracts.
+
+After publication and zero readers, finished raw output was retired;
+[cleanup.md](cleanup.md) and[cleanup.csv](cleanup.csv) retain exact totals.
+The committed machine-code and result tables remain available.
