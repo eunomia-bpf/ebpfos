@@ -108,3 +108,9 @@ logical bytes, not measured filesystem reclamation. The complete per-file
 plan preceded deletion. All276 selected triples, promoted controller/manager,
 actual image, frozen source/code/control evidence and latest full276 KVM
 output remain; two RT build roots. No execution or cost result changes.
+
+After [packet cleanup](packet-cleanup-analysis.md) feature30321663a and extracts
+were pushed, retired this run's superseded verifier/guest-transport bulk only:
+1,108 files/7,582,336 logical bytes. [Successor inventory](packet-cleanup-data/retirement.csv).
+Both arrivals' original triples, code/JIT/source/control and pointer-boundary
+readbacks remain; successor raw retains the latest full276-entry KVM output.

@@ -1,0 +1,3 @@
+path,kind,files,logical_bytes,status,analysis
+.build/rt-whole-scheduler-20261016-01/packet-cleanup,finished scratch,4341,296749205,removed after publication,packet-cleanup-analysis.md
+results/rt-ready276-20261016-01,superseded verifier/transport,1108,7582336,removed after publication,ready276-analysis.md

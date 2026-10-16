@@ -90,7 +90,10 @@ forged trust, bytecode-hiding rewrite or verifier relaxation is introduced.
 
 Static totals include mutually exclusive branches and cold terminals. They
 are not executed path counts or measured nanoseconds, and hundreds of static
-instructions do not by themselves explain a recorded latency gap. Direct
+instructions do not by themselves explain a recorded latency gap. The installed native entry retains the existing one5-byte direct JMP
+(`binding_jump_instructions=1` in the function extract), outside the JIT body
+extents above. Actual patch bytes and targets are in the entry-byte extract.
+This is still an additional entry transfer, not zero added instructions. Direct
 binding still resolves once on the switch path; the ordinary call path gains
 no manager, program-run wrapper, lock, atomic, lookup, ticket, counter or
 version check. The internal helper is a direct compiled call; native tail-
@@ -128,3 +131,12 @@ selections retain prior paths. The unchanged controller/manager stay under
 compiler source trees/binaries, producer inputs/provider, unchanged pipeline
 tools, both emitted graphs, control/recipe sources and kernel source are in
 inputs.zip. Finished scratch retires only after analysis and extracts are pushed.
+
+After feature30321663a and extracts were pushed, retired finished packet-cleanup
+scratch (4,341 files/296,749,205 logical bytes) and superseded ready276
+verifier/guest-transport bulk (1,108 files/7,582,336 logical bytes). The
+[inventory](packet-cleanup-data/retirement.csv) totals5,449 files/304,331,541
+logical bytes, not measured filesystem reclamation. The complete per-file
+plan preceded deletion. All276 selected triples, the unchanged promoted
+controller/manager, actual image, frozen source/code/control archives and this
+latest complete KVM output remain; two RT build roots. No result changes.
