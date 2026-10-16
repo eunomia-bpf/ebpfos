@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "reference_operands.h"
 // Address bits remain data. Resolve every original function through the normal
 // checked reference importer before expanding a constant expression. No cast
 // here grants a pointer capability or makes an encoded address callable.
@@ -33,7 +34,7 @@ struct EncodedFunctionReference {
   static std::optional<EncodedFunctionReference> get(Use &use) {
     auto *instruction=dyn_cast<Instruction>(use.getUser());
     auto *expression=dyn_cast<ConstantExpr>(use.get());
-    if(!instruction || !expression || !expression->getType()->isIntegerTy())return std::nullopt;
+    if(!ebpfos::functionReferenceDataOperand(use) || !expression || !expression->getType()->isIntegerTy())return std::nullopt;
     auto &layout=instruction->getModule()->getDataLayout();
     if(layout.getPointerSizeInBits(0)!=64 || layout.isNonIntegralAddressSpace(0))return std::nullopt;
     // Repeated switch edges require one identical SSA input per predecessor.
@@ -41,10 +42,6 @@ struct EncodedFunctionReference {
     if(auto *phi=dyn_cast<PHINode>(instruction))for(unsigned i=0;i<use.getOperandNo();++i)
       if(phi->getIncomingBlock(i)==phi->getIncomingBlock(use.getOperandNo()) &&
          phi->getIncomingValue(i)==expression)return std::nullopt;
-    // An assembly immediate has its own instruction contract. A call target
-    // has its own checked-dispatch path; neither is an ordinary data operand.
-    if(auto *call=dyn_cast<CallBase>(instruction))
-      if(call->isInlineAsm() || call->hasOperandBundles() || !call->isArgOperand(&use))return std::nullopt;
     EncodedFunctionReference result{&use,{}};SmallPtrSet<Constant *,16> seen;
     if(!collect(expression,result.targets,seen) || result.targets.empty())return std::nullopt;
     return result;

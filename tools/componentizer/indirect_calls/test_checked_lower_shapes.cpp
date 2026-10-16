@@ -6,8 +6,49 @@
 #include "llvm/IR/Verifier.h"
 #include <fstream>
 int main(int argc,char **argv) {
-  if(argc==3) {
-    if(StringRef(argv[2])=="effect-flags") {
+  if(argc==3 || (argc==4 && StringRef(argv[2])=="reference-boundaries")) {
+    if(StringRef(argv[2])=="reference-boundaries") {
+      LLVMContext c;Module module("reference-operand-boundaries",c);
+      module.setTargetTriple("x86_64-unknown-linux-gnu");
+      module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+      auto *ptr=PointerType::getUnqual(c);auto *word=Type::getInt64Ty(c);
+      auto *target=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,"original",module);
+      target->setDSOLocal(true);
+      auto *getter=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,"getter",module);
+      auto *consumer=Function::Create(FunctionType::get(Type::getVoidTy(c),{ptr},false),GlobalValue::ExternalLinkage,"consume",module);
+      auto *f=Function::Create(FunctionType::get(Type::getVoidTy(c),{ptr},false),GlobalValue::ExternalLinkage,"cases",module);
+      IRBuilder<> b(BasicBlock::Create(c,"entry",f));
+      auto *stored=b.CreateStore(target,f->getArg(0));
+      auto *assembly=InlineAsm::get(consumer->getFunctionType(),"# $0","i",true);
+      auto *immediate=b.CreateCall(assembly,{target});
+      OperandBundleDef metadata("source.control",SmallVector<Value *,1>{b.getInt32(1)});
+      auto *bundledArgument=b.CreateCall(consumer,{target},{metadata});
+      OperandBundleDef address("source.control",SmallVector<Value *,1>{target});
+      auto *bundledControl=b.CreateCall(consumer,{ConstantPointerNull::get(ptr)},{address});
+      auto *direct=b.CreateCall(target);b.CreateRetVoid();
+      SmallVector<Use *,4> excluded{&immediate->getArgOperandUse(0),
+        &bundledArgument->getArgOperandUse(0),&bundledControl->getOperandUse(bundledControl->getBundleOperandsStartIndex()),
+        &direct->getCalledOperandUse()};
+      if(verifyModule(module,&errs()))return 1;
+      Analysis source(module,argv[1],false);CheckedIndirectSites sites(source);
+      unsigned discovered=0,rewritten=0;
+      for(auto *use:excluded) {
+        for(auto &site:sites.references)discovered+=site.use==use;
+        rewritten+=bool(ebpfos::CheckedDispatch::replaceReference(*use,*getter));
+      }
+      bool ordinary=bool(ebpfos::CheckedDispatch::replaceReference(stored->getOperandUse(0),*getter));
+      bool valid=!verifyModule(module,&errs());
+      outs()<<"boundary_controls="<<excluded.size()<<" discovered="<<discovered
+        <<" rewritten="<<rewritten<<" ordinary_rewritten="<<ordinary<<" llvm_valid="<<valid<<'\n';
+      if(argc==4) {
+        // Isolate the actual assembler constraint from bundle/control tests.
+        // Retain the assembly operand produced by the real replacement helper.
+        bundledArgument->eraseFromParent();bundledControl->eraseFromParent();direct->eraseFromParent();
+        std::error_code error;raw_fd_ostream out(argv[3],error);if(error)return 2;
+        WriteBitcodeToFile(module,out);
+      }
+      return discovered || rewritten || !ordinary || !valid;
+    } else if(StringRef(argv[2])=="effect-flags") {
       StringRef name="__ebpfos_checked_destructive_status_p1";
       for(auto flags:{"KF_DESTRUCTIVE","0 | KF_DESTRUCTIVE","KF_DESTRUCTIVE | KF_RET_NULL"})
         if(!checkedEntryFlags(name,flags))return 1;

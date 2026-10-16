@@ -7,6 +7,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "checked_dispatch_abi.h"
+#include "reference_operands.h"
 #include <memory>
 #include "../plan/asm_terminal_trap.h"
 #include "../plan/koperation_binding.h"
@@ -47,7 +48,7 @@ struct CheckedDispatch {
   // one before the incoming terminator also works for a critical edge.
   static CallInst *replaceReference(Use &use,Function &getter) {
     auto *instruction=dyn_cast<Instruction>(use.getUser());
-    if(!instruction || !use->getType()->isPointerTy() || !getter.arg_empty() ||
+    if(!functionReferenceDataOperand(use) || !use->getType()->isPointerTy() || !getter.arg_empty() ||
        !getter.getReturnType()->isIntegerTy(64))return nullptr;
     Instruction *point=instruction;
     if(auto *phi=dyn_cast<PHINode>(instruction)) {

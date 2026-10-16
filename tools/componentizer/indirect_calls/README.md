@@ -572,3 +572,8 @@ prototype. A mismatch leaves the original operand unchanged and records a reason
 `test_checked_reference_imports.cpp SOURCE_IR SOURCE_BTF NATIVE_ELF DEF OUTPUT_JSON
 MODE` checks every published getter; MODE is `baseline`, `arity`, `contract` or
 `layout`. These host diagnostics execute no original function bodies.
+
+Only ordinary address data is rewritten; assembly immediates, operand bundles
+and call targets retain their own contracts. `test_checked_lower_shapes.cpp
+SOURCE_BTF reference-boundaries [OUTPUT_BC]` checks discovery and replacement;
+the optional bitcode isolates the assembler constraint for a backend check.

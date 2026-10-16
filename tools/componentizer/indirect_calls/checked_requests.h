@@ -25,7 +25,7 @@ struct CheckedIndirectSites {
         }
       }
       for(auto &operand:i.operands())if(auto *target=function(operand);target && !target->isIntrinsic()) {
-        if(auto *call=dyn_cast<CallBase>(&i);call && &operand==&call->getCalledOperandUse())continue;
+        if(!ebpfos::functionReferenceDataOperand(operand))continue;
         references.push_back({&operand,target,source.prototype(target)});
       }
       for(auto &operand:i.operands())if(auto reference=EncodedFunctionReference::get(operand))
