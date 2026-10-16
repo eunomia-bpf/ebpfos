@@ -1,0 +1,9 @@
+symbol,failed_units,compiled_roots_blocked,functions,scope
+__sched_class_highest,3,709,__schedule;set_rq_offline;set_rq_online,storage-symbol breakdown of one normalized cause; overlapping reach
+__sched_class_lowest,3,709,__schedule;set_rq_offline;set_rq_online,storage-symbol breakdown of one normalized cause; overlapping reach
+initialized,1,2,do_idle,storage-symbol breakdown of one normalized cause; overlapping reach
+__sched_clock_stable_early,2,1,clear_sched_clock_stable;sched_clock_init_late,storage-symbol breakdown of one normalized cause; overlapping reach
+task_index_to_char.state_char.7835,2,1,sched_show_task;sysrq_sched_debug_show,storage-symbol breakdown of one normalized cause; overlapping reach
+__ebpfos_captured_runtime_ptr_USER_PTR_MAX,3,0,__x64_sys_sched_getaffinity;__x64_sys_sched_getattr;__x64_sys_sched_getparam,storage-symbol breakdown of one normalized cause; overlapping reach
+sched_core_sysctls,1,0,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,storage-symbol breakdown of one normalized cause; overlapping reach
+sched_fair_sysctls,1,0,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,storage-symbol breakdown of one normalized cause; overlapping reach
