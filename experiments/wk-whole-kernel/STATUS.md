@@ -4,11 +4,11 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **135/827**:93 logic/42 probe stubs | 22 previously observed; latest hits unmeasured | Observer-free full-call cost unmeasured |
-| Whole image (same RT switch) | **135/20,965**; all in kernel/sched | Same historical22; latest hits unmeasured | Observer-free full-call cost unmeasured |
-| BusyBox paths | **10/1,012** | 10 previously observed; latest hits unmeasured | Observer-free full-call cost unmeasured |
+| Target kernel/sched | **135/827**:93 logic/42 probe stubs | Unmeasured for independent objects | Unmeasured; one direct entry JMP |
+| Whole image (same RT switch) | **135/20,965**; all in kernel/sched | Unmeasured for independent objects | Unmeasured; one direct entry JMP |
+| BusyBox paths | **7/1,012** (previous10) | Unmeasured for independent objects | Unmeasured; one direct entry JMP |
 
-One tested switch; overlapping scopes. No new links. Observers off; current hits/costs unmeasured. Earlier22 scheduler/10 BusyBox observations remain historical. Entry JMP remains; all-caller retargeting and zero cost are unproved. Next switches must publish all newly verified functions on demand. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Independent objects; all135 ready members switch together. Four names enter/four leave; net0. BusyBox links10→7. Current hits/full-call cost unmeasured; prior22/10 observations belong to the older object. One direct entry JMP remains; no per-call manager/lookup. Per-function differentials unmeasured. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

@@ -1,0 +1,12 @@
+cause,scope,functions,class_mechanism
+linked,linked,135,already linked; current per-call cost and individual hits unmeasured
+native entry ABI: needs_register_abi_lowering,preparation,54,ABI adapters retaining actual native register layout and pointer origins
+empty native-entry selection,preparation,28,establish an eligible native entry and complete entry ABI
+dependency absent from independently emitted object,preparation,6,real callee body or actual checked export through on-demand linkage
+native entry ABI: logical_argument_layout,preparation,3,ABI adapters retaining actual native register layout and pointer origins
+native argument: possibly NULL pointer passed to trusted argument,kernel rejection,2,preserve actual NULL behavior and prove the non-NULL path before trusted call
+native entry ABI: missing_source_or_native_entry,preparation,2,ABI adapters retaining actual native register layout and pointer origins
+checked indirect dispatch: runtime targets unestablished,preparation,1,checked indirect dispatch with established runtime target set
+native argument: pointer-containing record cannot use scalar-only contract,kernel rejection,1,typed argument contract for pointer-containing records; preserve pointer origins
+native entry ABI: used_pointer_became_scalar,preparation,1,ABI adapters retaining actual native register layout and pointer origins
+preparation: native-boundary,preparation,1,complete native-boundary preparation; inspect retained failure before choosing a lowering

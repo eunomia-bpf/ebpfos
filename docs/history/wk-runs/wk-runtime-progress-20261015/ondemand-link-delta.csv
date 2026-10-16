@@ -1,0 +1,9 @@
+function,direction,kind,canonical_BusyBox_member,normalized_stop,missing_callees
+dl_bw_alloc,linked,scheduler logic and initialization,False,linked,
+dl_bw_deactivate,linked,scheduler logic and initialization,False,linked,
+dl_bw_free,linked,scheduler logic and initialization,False,linked,
+local_clock,linked,scheduler logic and initialization,False,linked,
+account_process_tick,left native,scheduler logic and initialization,True,dependency absent from independently emitted object,account_system_time
+account_system_time,left native,scheduler logic and initialization,True,dependency absent from independently emitted object,account_guest_time
+init_dl_rq,left native,scheduler logic and initialization,False,dependency absent from independently emitted object,init_dl_rq_bw_ratio
+place_entity,left native,scheduler logic and initialization,True,dependency absent from independently emitted object,avg_vruntime
