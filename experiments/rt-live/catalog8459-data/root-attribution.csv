@@ -1,0 +1,23 @@
+root,function,form,offset,bytes,instruction,target,origin,extra_instruction_vs_native_root,removed_by_this_step
+entity_eligible,entity_eligible,jit,0,f30f1efa,endbr64,,source native landing,False,False
+entity_eligible,entity_eligible,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,source native patch NOP,False,False
+entity_eligible,entity_eligible,jit,9,0f1f00,nopl   (%rax),,extra JIT alignment,True,False
+entity_eligible,entity_eligible,jit,12,55,push   %rbp,,compiled frame save,True,False
+entity_eligible,entity_eligible,jit,13,4889e5,"mov    %rsp,%rbp",,compiled frame setup,True,False
+entity_eligible,entity_eligible,jit,16,f30f1efa,endbr64,,extra JIT landing,True,False
+entity_eligible,entity_eligible,jit,20,4885f6,"test   %rsi,%rsi",,nonnull test,True,False
+entity_eligible,entity_eligible,jit,23,7502,jne    0xffffffffa0033a73,,nonnull branch,True,False
+entity_eligible,entity_eligible,jit,25,0f0b,ud2,,nonnull trap,True,False
+entity_eligible,entity_eligible,jit,27,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,native-address lower bound,True,False
+entity_eligible,entity_eligible,jit,34,4989f3,"mov    %rsi,%r11",,argument copy for checked field access,True,False
+entity_eligible,entity_eligible,jit,37,4981c378000000,"add    $0x78,%r11",,field-address calculation for range check,True,False
+entity_eligible,entity_eligible,jit,44,4d29d3,"sub    %r10,%r11",,native-address range normalization,True,False
+entity_eligible,entity_eligible,jit,47,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,native-address extent,True,False
+entity_eligible,entity_eligible,jit,57,4d39d3,"cmp    %r10,%r11",,native-address range compare,True,False
+entity_eligible,entity_eligible,jit,60,7704,ja     0xffffffffa0033a9a,,native-address range branch,True,False
+entity_eligible,entity_eligible,jit,62,31f6,"xor    %esi,%esi",,failed-range argument zeroing,True,False
+entity_eligible,entity_eligible,jit,64,eb04,jmp    0xffffffffa0033a9e,0xffffffffa0033a9e,checked argument selection,True,False
+entity_eligible,entity_eligible,jit,66,488b7678,"mov    0x78(%rsi),%rsi",,original sched_entity field read,False,False
+entity_eligible,entity_eligible,jit,70,e829000000,call   0xffffffffa0033acc,vruntime_eligible,compiled direct call replaces native direct tail jump,False,False
+entity_eligible,entity_eligible,jit,75,c9,leave,,compiled frame teardown,True,False
+entity_eligible,entity_eligible,jit,76,c3,ret,,compiled return after direct call,True,False

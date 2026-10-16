@@ -1,0 +1,14 @@
+root,caller,form,offset,target,compiled_internal
+entity_eligible,entity_eligible,jit,64,0xffffffffa0033a9e,False
+entity_eligible,entity_eligible,jit,70,vruntime_eligible,True
+entity_eligible,vruntime_eligible,jit,78,0xffffffffa0033b20,False
+entity_eligible,vruntime_eligible,jit,121,0xffffffffa0033b4b,False
+entity_eligible,vruntime_eligible,jit,165,0xffffffffa0033b77,False
+entity_eligible,vruntime_eligible,jit,217,0xffffffffa0033bac,False
+entity_eligible,vruntime_eligible,jit,269,0xffffffffa0033bde,False
+entity_eligible,vruntime_eligible,jit,304,0xffffffffa0033c02,False
+entity_eligible,vruntime_eligible,jit,374,0xffffffffa0033c48,False
+entity_eligible,vruntime_eligible,jit,418,0xffffffffa0033c74,False
+entity_eligible,vruntime_eligible,jit,487,0xffffffffa0033cb9,False
+entity_eligible,entity_eligible,native,13,vruntime_eligible,False
+entity_eligible,entity_eligible,execution-native,13,vruntime_eligible,False

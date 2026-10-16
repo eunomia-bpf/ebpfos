@@ -109,7 +109,8 @@ filesystem distributions in [their separate run](../../docs/history/wk-runs/wk-r
 
 No whole-image batch, compiler/kernel/verifier/JIT/budget/registration/KOperation
 change occurs. Actual image:`results/rt-rebind-20261016-01/execution-image/`,
-ELF SHA6d83e7d9698d74e344faa149337e50960726bc8917da48ee1bb6177110ce7481,
+Boot-image SHA6d83e7d9698d74e344faa149337e50960726bc8917da48ee1bb6177110ce7481;
+ELF SHA0593ceb3e614c2a99ca36175be9ff5090200ef376ae699ad4acc691879cb3783,
 Linux7.1.8 build6 with1edf428f2 entry preparation and the older function-contract
 header. LLVM18.1.3/BPFv4 source bodies and BPFv3 cold manager; historical2,048
 subprogram cap stays, not pristine upstream256 evidence. The current WK image

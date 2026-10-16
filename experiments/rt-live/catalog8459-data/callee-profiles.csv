@@ -1,0 +1,7 @@
+form,function,argument,pointee,declaration_tags,object
+already linked independent graph,check_same_owner,0,ptr(4:task_struct:2368),,results/rt-catalog8459-20261016-01/artifacts/check_same_owner/component.o
+sched_set_fifo refused full graph,check_same_owner,0,ptr(4:task_struct:2368),,.build/rt-whole-scheduler-20261016-01/catalog8459/prepare/3977/component/component.o
+sched_set_fifo_low refused full graph,check_same_owner,0,ptr(4:task_struct:2368),,.build/rt-whole-scheduler-20261016-01/catalog8459/prepare/3975/component/component.o
+sched_set_fifo_secondary refused full graph,check_same_owner,0,ptr(4:task_struct:2368),,.build/rt-whole-scheduler-20261016-01/catalog8459/prepare/4152/component/component.o
+sched_setscheduler refused full graph,check_same_owner,0,ptr(4:task_struct:2368),,.build/rt-whole-scheduler-20261016-01/catalog8459/prepare/4149/component/component.o
+sched_setscheduler_nocheck refused full graph,check_same_owner,0,ptr(4:task_struct:2368),,.build/rt-whole-scheduler-20261016-01/catalog8459/prepare/4151/component/component.o

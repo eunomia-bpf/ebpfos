@@ -1,0 +1,13 @@
+module,linked_in_place,retained_first,retained_second,updated,new_timing_samples,first_links_in_this_image,initial_links_in_this_image,new_distinct_RT_functions
+arch/x86,9,0,0,0,0,9,0,0
+drivers/base,1,0,0,0,0,1,0,0
+drivers/input,2,0,0,0,0,2,0,0
+drivers/tty,4,0,0,0,0,4,0,0
+fs,6,0,0,0,0,6,0,0
+fs/proc,2,0,0,0,0,2,0,0
+fs/tracefs,1,0,0,0,0,1,0,0
+kernel,4,0,0,0,0,4,0,0
+kernel/rcu,4,0,0,0,0,4,0,0
+kernel/sched,237,0,0,0,0,237,0,0
+kernel/time,8,0,0,0,0,8,0,0
+mm,3,0,0,0,0,3,0,0

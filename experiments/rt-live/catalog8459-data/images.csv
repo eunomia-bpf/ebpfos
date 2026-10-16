@@ -1,0 +1,5 @@
+role,path,sha256,bytes
+actual runtime ELF,results/rt-catalog8459-20261016-01/execution-image/vmlinux,5ed9d92306ca707c79107978731e763073c890a0d94a661dda0dd93a9d2f5514,77326464
+actual boot image,results/rt-catalog8459-20261016-01/execution-image/bzImage,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,3437568
+SC coherent source ELF,.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144
+preceding RT ELF,results/rt-rebind-20261016-01/execution-image/vmlinux,0593ceb3e614c2a99ca36175be9ff5090200ef376ae699ad4acc691879cb3783,74410632

@@ -1,0 +1,4 @@
+arm,native_interfaces,registration_rc,replacement_rc,raw_line
+native,8459,0,0,native kfunc set: count=8459 registration=0 replacement=0
+compiled,8459,0,0,native kfunc set: count=8459 registration=0 replacement=0
+failure,8459,0,0,native kfunc set: count=8459 registration=0 replacement=0
