@@ -1,0 +1,10 @@
+metric,before,after,scope
+encoded representative globals bound,0,5,five optimized logical int globals
+representative checked full-byte reads,0,5,host compiler IR
+representative full-byte stores,0,10,host compiler IR
+scheduler typed global binding rows,406,406,827 originals; same early source stage
+scheduler live unbound allocations,284,284,before instruction lifting; different from prior six-failure stage
+scheduler retained definitions,831,831,827 originals plus four source support bodies
+scheduler body instructions changed,0,0,all831 bodies llvm-diff
+scheduler bindings advanced,0,0,same source and native metadata
+scheduler bindings lost,0,0,binding decisions unchanged; no new KVM verdicts

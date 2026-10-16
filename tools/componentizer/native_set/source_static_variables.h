@@ -21,15 +21,22 @@ namespace ebpfos::native_set {
 // C name and line, then require one real native allocation. Ordinary storage
 // binding still checks its complete BTF/source type, section and extent.
 class SourceStaticVariables {
+public:
   using Key=std::tuple<std::string,unsigned,std::string>;
+private:
   const char *path;
   const StaticDataIdentities &allocations;
   std::map<Key,std::set<uint64_t>> addresses;
   bool loaded=false;
-  static std::optional<Key> sourceKey(llvm::GlobalVariable &global) {
-    using namespace llvm;
-    SmallVector<DIGlobalVariableExpression *,2> descriptions;
+public:
+  static std::optional<Key> sourceKey(llvm::GlobalVariable &global,bool valueExpression=false) {
+    llvm::SmallVector<llvm::DIGlobalVariableExpression *,2> descriptions;
     ebpfos::sourceGlobalDebug(global,descriptions);
+    return sourceKey(descriptions,valueExpression);
+  }
+  static std::optional<Key> sourceKey(llvm::ArrayRef<llvm::DIGlobalVariableExpression *> descriptions,
+      bool valueExpression=false) {
+    using namespace llvm;
     std::optional<Key> result;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();auto *file=variable->getFile();
@@ -37,13 +44,28 @@ class SourceStaticVariables {
       if(!variable->isLocalToUnit() || variable->getName().empty() ||
           !variable->getLine() || !checksum || checksum->Kind!=DIFile::CSK_MD5 ||
           (!isa_and_nonnull<DICompileUnit>(variable->getScope()) && !isa_and_nonnull<DIFile>(variable->getScope())) ||
-          description->getExpression()->getNumElements())return {};
+          (!valueExpression && description->getExpression()->getNumElements()))return {};
       Key key{checksum->Value.str(),variable->getLine(),variable->getName().str()};
       if(result && *result!=key)return {};
       result=key;
     }
     return result;
   }
+  static std::optional<Key> nativeKey(llvm::DWARFDie die,
+      const llvm::DWARFDebugLine::LineTable *line) {
+    using namespace llvm;
+    if(!line || !line->Prologue.ContentTypes.HasMD5 ||
+        die.getTag()!=dwarf::DW_TAG_variable || !die.getParent() ||
+        die.getParent().getTag()!=dwarf::DW_TAG_compile_unit)return {};
+    auto file=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_file));
+    auto number=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_line));
+    auto *name=die.getName(DINameKind::ShortName);
+    if(!file || !number || !*number || *number>UINT32_MAX || !name ||
+        !line->Prologue.hasFileAtIndex(*file))return {};
+    auto &entry=line->Prologue.getFileNameEntry(*file);
+    return Key{entry.Checksum.digest().str().str(),unsigned(*number),name};
+  }
+private:
   static bool readUses(llvm::GlobalVariable &global) {
     using namespace llvm;
     SmallVector<Value *,16> work{&global};SmallPtrSet<Value *,16> seen;
@@ -73,13 +95,7 @@ class SourceStaticVariables {
       if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
-        if(die.getTag()==dwarf::DW_TAG_variable && die.getParent() &&
-            die.getParent().getTag()==dwarf::DW_TAG_compile_unit) {
-          auto file=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_file));
-          auto number=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_line));
-          auto *name=die.getName(DINameKind::ShortName);
-          if(file && number && *number && *number<=UINT32_MAX && name &&
-              line->Prologue.hasFileAtIndex(*file)) {
+        if(auto key=nativeKey(die,line)) {
             auto locations=die.getLocations(dwarf::DW_AT_location);
             if(!locations)consumeError(locations.takeError());
             else if(locations->size()==1 && !locations->front().Range) {
@@ -94,11 +110,9 @@ class SourceStaticVariables {
               auto failure=cursor.takeError();
               if(failure)consumeError(std::move(failure));
               else if(address && cursor.tell()==bytes.size()) {
-                auto &entry=line->Prologue.getFileNameEntry(*file);
-                addresses[{entry.Checksum.digest().str().str(),unsigned(*number),name}].insert(*address);
+                addresses[*key].insert(*address);
               }
             }
-          }
         }
         for(auto child:die.children())visit(child,depth+1);
       };

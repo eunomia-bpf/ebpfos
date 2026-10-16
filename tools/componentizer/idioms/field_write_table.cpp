@@ -22,6 +22,7 @@
 #include "../plan/mc_locked_bit_update.h"
 #include "../plan/mc_bit_update.h"
 #include "../native_set/global_storage_views.h"
+#include "../native_set/encoded_storage_values.h"
 #include "../native_set/read_globals.h"
 #include "../native_set/static_data_identity.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -590,10 +591,14 @@ static unsigned sourceGlobalStorage(GlobalVariable &global,const ebpfos::BTF &im
       !(global.isDeclaration() && global.hasExternalLinkage())) || global.isConstant() ||
       global.isThreadLocal() || global.isExternallyInitialized() || global.getAddressSpace())return 0;
   auto ids=image.find(BTF_KIND_VAR,global.getName());
-  if(ids.size()!=1 || StorageTypes->declarationTags.count(ids[0]))return 0;
+  if(ids.size()!=1)return 0;
   auto *variable=image.type(ids[0]);unsigned storage=variable->type;
   unsigned value=ebpfos::native_set::globalStorageValue(image.data,storage);
   if(!value)value=storage;
+  if(StorageTypes->declarationTags.count(ids[0])) {
+    static ebpfos::native_set::EncodedStorageValues encoded(Image.c_str(),sourceStorageSymbols());
+    if(!encoded.boundStores(global,*StorageTypes,ids[0],value))return 0;
+  }
   if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN ||
       !ebpfos::native_set::persistentGlobalVariables(*StorageTypes).contains(variable))return 0;
   unsigned sourceType=value;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "../btf_debug_types.h"
 #include "../plan/koperation_binding.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
@@ -8,6 +9,38 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/Object/ObjectFile.h"
 namespace component_link {
+// Import the actual stock exception prototype. The caller separately checks
+// ORC availability and callback reachability before introducing this effect.
+inline llvm::Function *checkedExceptionExit(llvm::Module &module,ebpfos::ImageTypes &types,
+    llvm::StringRef sourceFile="checked-null-uses") {
+  using namespace llvm;
+  auto ids=types.image.find(BTF_KIND_FUNC,"bpf_throw");
+  if(ids.size()!=1)return nullptr;
+  auto *native=types.image.type(ids.front());
+  auto *proto=types.image.type(native->type);
+  if(!proto || !btf_is_func_proto(proto) || proto->type || btf_vlen(proto)!=1)return nullptr;
+  auto *cookie=types.image.type(types.image.strip(btf_params(proto)[0].type));
+  if(!cookie || !btf_is_int(cookie) || cookie->size!=8 ||
+      btf_int_bits(cookie)!=64 || btf_int_encoding(cookie))return nullptr;
+  auto *physical=FunctionType::get(Type::getVoidTy(module.getContext()),
+      {Type::getInt64Ty(module.getContext())},false);
+  auto *prior=module.getFunction("bpf_throw");
+  if(prior && (!prior->isDeclaration() || prior->getFunctionType()!=physical ||
+      prior->getCallingConv()!=CallingConv::C || prior->getAddressSpace() ||
+      prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
+  DIBuilder debug(module,true);auto *file=debug.createFile(sourceFile,".");
+  ebpfos::DebugTypes source(types,debug,file,true);
+  auto *signature=dyn_cast_or_null<DISubroutineType>(source.get(native->type));
+  if(!signature || !source.supported) {debug.finalize();return nullptr;}
+  auto *entry=prior ? prior : Function::Create(physical,GlobalValue::ExternalLinkage,"bpf_throw",module);
+  entry->setSection(".ksyms");entry->setDSOLocal(false);
+  entry->setMemoryEffects(MemoryEffects::unknown());
+  for(auto attr:{Attribute::NoReturn,Attribute::WillReturn,Attribute::NoUnwind,
+      Attribute::NoFree,Attribute::NoSync,Attribute::Speculatable})entry->removeFnAttr(attr);
+  entry->setSubprogram(debug.createFunction(file,"bpf_throw","bpf_throw",file,0,
+      signature,0,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
+  debug.finalize();return entry;
+}
 // Stock x86 exceptions require real native ORC tables, not just a BTF FUNC.
 inline bool hasStockExceptionUnwinder(llvm::StringRef path) {
   auto image=llvm::object::ObjectFile::createObjectFile(path);

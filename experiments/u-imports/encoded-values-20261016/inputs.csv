@@ -1,0 +1,4 @@
+path,copy,bytes,sha256
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T032528Z/sched/prepared/linked.bc,.build/u-encoded-values-20261016/prepared.bc,158383832,315e4988219ecde1bdf1b545957be20797d51ef25a6b578832f0ac64979f0efa
+.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux,.build/u-encoded-values-20261016/native-image,70999000,c9e1f5304fd968b393392fd69b07696c27c70b7cca389cba66d87aa08128d5fa
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,not copied; debug descriptions streamed,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea

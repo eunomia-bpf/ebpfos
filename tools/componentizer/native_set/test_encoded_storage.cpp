@@ -35,11 +35,26 @@ static std::vector<std::string> names(const BTF &b,unsigned id,std::vector<char>
   return result;
 }
 int main(int argc,char **argv) {
+  if(argc==5 && StringRef(argv[1])=="contract") {
+    BTF image(argv[2]);if(!image.data)return 3;
+    auto ids=image.find(BTF_KIND_VAR,"ordinary");if(ids.size()!=1)return 3;
+    unsigned target=ids.front();std::string kind=argv[4];
+    if(kind=="wrapper")target=image.type(target)->type;
+    if(kind=="physical")target=native_set::globalStorageValue(image.data,image.type(target)->type);
+    if(!target || btf__add_decl_tag(image.data,"extra-value-contract",target,-1)<0)return 3;
+    unsigned size;auto *bytes=btf__raw_data(image.data,&size);FILE *out=fopen(argv[3],"wb");
+    return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
+  }
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
     btf *image=btf__new_empty();std::string mode=argv[3];
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
     btf__add_volatile(image,1);
+    if(mode=="values") {
+      unsigned cookie=btf__add_int(image,"unsigned long long",8,0);
+      unsigned prototype=btf__add_func_proto(image,0);btf__add_func_param(image,"cookie",cookie);
+      btf__add_func(image,"bpf_throw",BTF_FUNC_GLOBAL,prototype);
+    }
     elf_version(EV_CURRENT);int fd=open(argv[2],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);size_t strings;
     if(!elf || elf_getshdrstrndx(elf,&strings))return 3;
     for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {

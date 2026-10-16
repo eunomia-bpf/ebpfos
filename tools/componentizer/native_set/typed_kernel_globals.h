@@ -6,6 +6,7 @@
 #include "read_globals.h"
 #include "static_data_identity.h"
 #include "source_static_variables.h"
+#include "encoded_storage_values.h"
 #include "kernel_percpu_storage.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
@@ -223,6 +224,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   }
   StaticDataIdentities locals(imagePath);
   SourceStaticVariables sourceStatics(imagePath,locals);
+  EncodedStorageValues encodedValues(imagePath,locals);
+  SmallPtrSet<Function *,16> exceptional;
   json::Array rows;
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
@@ -260,6 +263,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       }
     }
     unsigned id=0,value=0,storage=0;
+    std::optional<EncodedStorageValues::Proof> encoded;
     std::string sourceSymbol=global.getName().str();bool renamed=false;
     auto ids=types.image.find(BTF_KIND_VAR,symbol);
     if(ids.empty() && !capture && refusal.empty())
@@ -272,6 +276,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     else {
       id=ids.front();auto *variable=types.image.type(id);storage=variable->type;
       value=globalStorageValue(types.image.data,storage);if(!value)value=storage;
+      if(!capture)encoded=encodedValues.prove(global,symbol,types,id,value);
       auto bytes=btf__resolve_size(types.image.data,value);
       bool flexible=bytes>0 && matchesFlexibleKernelStorage(global,types,locals,id,value,storageMatches);
       bool extended=false;
@@ -283,11 +288,11 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       else if(capture && module.getNamedValue(symbol))refusal="runtime capture has a second source allocation";
       else if(btf_var(variable)->linkage==BTF_VAR_STATIC &&
           !locals.contains(symbol,bytes) && !flexible)refusal="ambiguous static allocation";
-      else if(types.declarationTags.count(id))refusal="uncomposed variable contract";
+      else if(types.declarationTags.count(id) && !encoded)refusal="uncomposed variable contract";
       else if(extended && !tail)refusal="unproved flexible allocation identity";
-      else if(!storageMatches(global.getValueType(),value) && !flexible)refusal="physical layout mismatch";
+      else if(!encoded && !storageMatches(global.getValueType(),value) && !flexible)refusal="physical layout mismatch";
       else if(tail && !flexibleKernelStorageUses(global,tail->bytes))refusal="unproved flexible allocation access";
-      else for(auto *description:source) {
+      else if(!encoded)for(auto *description:source) {
         auto *type=description->getVariable()->getType();
         auto *native=types.image.type(types.image.strip(value));
         std::vector<StorageValueOperation> expression;
@@ -308,11 +313,23 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       view=dyn_cast_or_null<DIType>(descriptions.get(storage));
       if(!view || !descriptions.supported)refusal="unsupported storage description";
     }
+    Type *physicalStorage=global.getValueType();
+    if(refusal.empty() && encoded) {
+      if(!view)refusal="encoded value lacks physical storage description";
+      else {
+        physicalStorage=encodedValues.materialize(global,*encoded,types,exceptional);
+        if(!physicalStorage)refusal="encoded value lacks checked failure exit";
+      }
+    }
     if(!refusal.empty()) {
       rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});continue;
     }
     GlobalVariable *bound=&global;
     if(view) {
+      if(encoded) {
+        SmallVector<Metadata *,4> witness(source.begin(),source.end());
+        global.setMetadata("ebpfos.source.encoded.value",MDNode::get(module.getContext(),witness));
+      }
       for(auto *old:source)removed.insert(old);
       auto *old=source.front()->getVariable();
       if(!storageUnit)storageUnit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,
@@ -324,7 +341,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       // The wrapper's only field starts at zero and has the original extent.
       // Opaque-pointer users, source GEPs and executable operands retain the
       // same address. The declaration now carries its actual storage form.
-      auto *shape=StructType::get(module.getContext(),ArrayRef<Type *>{global.getValueType()},false);
+      auto *shape=StructType::get(module.getContext(),ArrayRef<Type *>{physicalStorage},false);
       auto *replacement=new GlobalVariable(module,shape,global.isConstant(),
           GlobalValue::ExternalLinkage,nullptr,"");
       replacement->copyAttributesFrom(&global);
@@ -345,7 +362,13 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
     if(renamed)rows.back().getAsObject()->insert({"source_symbol",sourceSymbol});
+    if(encoded) {
+      auto *row=rows.back().getAsObject();row->insert({"encoded_value",true});
+      row->insert({"checked_loads",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->loads.size()):0});
+      row->insert({"widened_stores",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->stores.size()):0});
+    }
   }
+  if(!exceptional.empty())component_link::invalidateFailureEffects(module,exceptional);
   debug.finalize();
   if(!removed.empty())if(auto *units=module.getNamedMetadata("llvm.dbg.cu")) {
     for(auto *node:units->operands()) {

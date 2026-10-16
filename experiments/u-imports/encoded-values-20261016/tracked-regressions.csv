@@ -1,0 +1,11 @@
+function,movement,previous_phase,previous_cause,previous_instruction,previous_function,current_phase,current_cause,current_instruction,current_function
+dl_bw_visited,unchanged first stop,own_body,other: pointer store: destination is not writable,17,dl_bw_visited,own_body,other: pointer store: destination is not writable,17,dl_bw_visited
+dl_clear_root_domain_cpu,regressed,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",10,dl_clear_root_domain_cpu,load_or_dependency,dependency not compiled,,dl_clear_root_domain_cpu
+enqueue_task_dl,regressed,load_or_dependency,dependency not compiled,,enqueue_task_dl,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,enqueue_task_dl
+preempt_model_str,regressed,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,34,preempt_model_str,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,preempt_model_str
+replenish_dl_entity,regressed,load_or_dependency,dependency not compiled,,replenish_dl_entity,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,replenish_dl_entity
+resched_latency_warn,regressed,own_body,ownership: # must be referenced or trusted,15,resched_latency_warn,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,resched_latency_warn
+sched_init_smp,regressed,load_or_dependency,dependency not compiled,,sched_init_smp,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,sched_init_smp
+sched_tick,regressed,load_or_dependency,dependency not compiled,,sched_tick,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,sched_tick
+set_rq_offline,regressed,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,set_rq_offline,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,set_rq_offline
+set_rq_online,regressed,own_body,memory_alignment: misaligned access off (#; #)+# size #,28,set_rq_online,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,set_rq_online

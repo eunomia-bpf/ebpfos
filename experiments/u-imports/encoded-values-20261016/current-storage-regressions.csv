@@ -1,0 +1,12 @@
+function,id,symbol,current,raw,compiler_rc
+sched_tick,4404,cpu_resched_latency.warned_once,live allocation is not bound to kernel storage,wk-4404-kernel-globals.gz,-6
+preempt_model_str,4415,preempt_model_str.buf,live allocation is not bound to kernel storage,wk-4415-kernel-globals.gz,-6
+set_rq_online,4422,__sched_class_highest,live allocation is not bound to kernel storage,wk-4422-kernel-globals.gz,-6
+set_rq_online,4422,__sched_class_lowest,live allocation is not bound to kernel storage,wk-4422-kernel-globals.gz,-6
+set_rq_offline,4423,__sched_class_highest,live allocation is not bound to kernel storage,wk-4423-kernel-globals.gz,-6
+set_rq_offline,4423,__sched_class_lowest,live allocation is not bound to kernel storage,wk-4423-kernel-globals.gz,-6
+sched_init_smp,4430,sched_init_smp.___once_key,live allocation is not bound to kernel storage,wk-4430-kernel-globals.gz,-6
+sched_init_smp,4430,sched_init_smp.___done,live allocation is not bound to kernel storage,wk-4430-kernel-globals.gz,-6
+enqueue_task_dl,4624,enqueue_task_dl.__already_done,live allocation is not bound to kernel storage,wk-4624-kernel-globals.gz,-6
+replenish_dl_entity,4667,replenish_dl_entity.__already_done,live allocation is not bound to kernel storage,wk-4667-kernel-globals.gz,-6
+resched_latency_warn,4870,resched_latency_warn.latency_check_ratelimit,live allocation is not bound to kernel storage,wk-4870-kernel-globals.gz,-6

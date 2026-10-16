@@ -1,0 +1,9 @@
+case,load_declarations,source_sites,writer_facts,executed
+bound,6,10,0,False
+missing-witness,0,10,0,False
+checksum,0,10,0,False
+wrong-expression,0,10,0,False
+noncanonical-store,0,10,0,False
+volatile,0,10,0,False
+escape,0,10,0,False
+canonical-dynamic,6,10,0,False

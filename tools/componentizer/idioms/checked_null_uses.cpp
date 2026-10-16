@@ -109,39 +109,7 @@ using component_link::hasStockExceptionUnwinder;
 // Import only the image's actual stock prototype. A local definition or
 // incompatible declaration is never replaced, and absence retains the prior
 // terminal-instruction path. Resource/lock obligations remain verifier checks.
-Function *exceptionExit(Module &module,ebpfos::ImageTypes &types) {
-  auto ids=types.image.find(BTF_KIND_FUNC,"bpf_throw");
-  if(ids.size()!=1)return nullptr;
-  auto *native=types.image.type(ids.front());
-  auto *proto=types.image.type(native->type);
-  if(!proto || !btf_is_func_proto(proto) || proto->type || btf_vlen(proto)!=1)return nullptr;
-  auto *cookie=types.image.type(types.image.strip(btf_params(proto)[0].type));
-  if(!cookie || !btf_is_int(cookie) || cookie->size!=8 ||
-      btf_int_bits(cookie)!=64 || btf_int_encoding(cookie))return nullptr;
-  // Stock __bpf_kfunc supplies no BTF declaration tag. The kernel's real
-  // kfunc registration and program-type restrictions are checked at load.
-  auto *physical=FunctionType::get(Type::getVoidTy(module.getContext()),
-      {Type::getInt64Ty(module.getContext())},false);
-  auto *prior=module.getFunction("bpf_throw");
-  if(prior && (!prior->isDeclaration() || prior->getFunctionType()!=physical ||
-      prior->getCallingConv()!=CallingConv::C || prior->getAddressSpace() ||
-      prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
-  DIBuilder debug(module,true);
-  auto *file=debug.createFile("checked-null-uses",".");
-  ebpfos::DebugTypes source(types,debug,file,true);
-  auto *signature=dyn_cast_or_null<DISubroutineType>(source.get(native->type));
-  if(!signature || !source.supported) {debug.finalize();return nullptr;}
-  auto *entry=prior ? prior : Function::Create(physical,GlobalValue::ExternalLinkage,"bpf_throw",module);
-  entry->setSection(".ksyms");entry->setDSOLocal(false);
-  // Conservative IR effects retain the structural BPF epilogue even when a
-  // prior declaration spelled this stock nonlocal exit as noreturn/readnone.
-  entry->setMemoryEffects(MemoryEffects::unknown());
-  for(auto attr:{Attribute::NoReturn,Attribute::WillReturn,Attribute::NoUnwind,
-      Attribute::NoFree,Attribute::NoSync,Attribute::Speculatable})entry->removeFnAttr(attr);
-  entry->setSubprogram(debug.createFunction(file,"bpf_throw","bpf_throw",file,0,
-      signature,0,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
-  debug.finalize();return entry;
-}
+using component_link::checkedExceptionExit;
 unsigned failureExit(Module &module,ebpfos::ImageTypes &types) {
   // Reuse the image's already registered exact terminal instruction. Never
   // synthesize a descriptor or guess an ID on unsupported configurations.
@@ -208,7 +176,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       auto *condition=before.CreateICmpEQ(pointer,ConstantPointerNull::get(cast<PointerType>(pointer->getType())),"null.use");
       if (auto *constant=dyn_cast<ConstantInt>(condition);constant && constant->isZero())continue;
       if(!exitResolved) {
-        exception=hasStockExceptionUnwinder(path) ? exceptionExit(module,types) : nullptr;
+        exception=hasStockExceptionUnwinder(path) ? checkedExceptionExit(module,types) : nullptr;
         exitResolved=true;
       }
       auto *stockExit=callbackReachable.contains(function) ? nullptr : exception;

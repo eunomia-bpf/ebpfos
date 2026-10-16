@@ -1,0 +1,17 @@
+arm,status,count
+before,bounded native linker arrays,1
+before,missing or ambiguous image VAR,538
+before,no persistent allocation,36
+before,original per-CPU storage,1
+before,source layout mismatch,1
+before,typed kernel symbol,406
+before,uncomposed variable contract,2
+before,unproved runtime capture,1
+after,bounded native linker arrays,1
+after,missing or ambiguous image VAR,538
+after,no persistent allocation,36
+after,original per-CPU storage,1
+after,source layout mismatch,1
+after,typed kernel symbol,406
+after,uncomposed variable contract,2
+after,unproved runtime capture,1
