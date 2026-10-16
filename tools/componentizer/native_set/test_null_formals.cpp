@@ -9,7 +9,7 @@
 using namespace llvm;
 int main(int argc,char **argv) {
  if(argc!=2)return 2;
- for(StringRef mode:{"plain","repeat","direct","nonnull_value","poison","undef",
+ for(StringRef mode:{"plain","repeat","partial","direct","nonnull_value","poison","undef",
      "missing_original","missing_projection","wrong_result","wrong_pointee","wrong_name",
      "contract","projected_contract","nonnull_attr","nonnull_call_attr","address","musttail","bundle","bad_mask"}) {
   LLVMContext c;Module m("null-formals",c);m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");m.setTargetTriple("x86_64-unknown-linux-gnu");
@@ -26,6 +26,13 @@ int main(int argc,char **argv) {
   if(mode=="nonnull_call_attr")site->addParamAttr(7,Attribute::NonNull);
   if(mode=="musttail")site->setTailCallKind(CallInst::TCK_MustTail);
   if(mode=="address")new GlobalVariable(m,ptr,false,GlobalValue::ExternalLinkage,source,"stored");
+  CallInst *unchanged=nullptr;
+  if(mode=="partial") {
+   auto *other=Function::Create(caller->getFunctionType(),GlobalValue::ExternalLinkage,"nonnull_caller",m);
+   IRBuilder<> second(BasicBlock::Create(c,"entry",other));SmallVector<Value *,8> operands;
+   for(auto &arg:other->args())operands.push_back(&arg);operands.push_back(other->getArg(0));
+   unchanged=second.CreateCall(source,operands);second.CreateRet(unchanged);
+  }
   auto save=[&](StringRef suffix){std::error_code ec;raw_fd_ostream out(std::string(argv[1])+"/"+mode.str()+suffix.str(),ec);if(ec)return false;WriteBitcodeToFile(m,out);return true;};
   if(mode=="plain"&&!save("-before.bc"))return 2;
   btf *image=btf__new_empty();int w=btf__add_int(image,"unsigned long",8,0),p=btf__add_ptr(image,w),small=btf__add_int(image,"unsigned int",4,0),other=btf__add_ptr(image,small);
@@ -50,10 +57,12 @@ int main(int argc,char **argv) {
   };
   unsigned reduced=ebpfos::native_set::bindNullFormalCalls(m,list,types,match);
   unsigned bound=ebpfos::native_set::bindScalarPacketCalls(m,list,types,match);
-  bool ok=mode=="plain"||mode=="repeat";
+  bool ok=mode=="plain"||mode=="repeat"||mode=="partial";
   if(reduced!=unsigned(ok)||bound!=unsigned(ok)){errs()<<mode<<" reduced="<<reduced<<" packed="<<bound<<'\n';return 1;}
   // musttail deliberately has an invalid source signature; refusals retain it.
   if(mode!="musttail"&&verifyModule(m,&errs()))return 1;
+  if(unchanged && (unchanged->getCalledFunction()!=source || source->getName()!="operation.unprojected.native" ||
+      unchanged->getArgOperand(7)!=unchanged->getFunction()->getArg(0)))return 1;
   if(mode=="repeat"&&ebpfos::native_set::bindNullFormalCalls(m,list,types,match))return 1;
   if(mode=="plain") {
    auto *entry=m.getFunction("operation");if(!entry||!entry->isDeclaration()||entry->arg_size()!=5)return 1;

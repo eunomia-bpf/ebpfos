@@ -44,15 +44,16 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,const List &list,
             StringRef(btf__name_by_offset(types.image.data,btf_params(after)[slot].name_off));
       }
     }
-    SmallVector<CallInst *,8> calls;
+    SmallVector<CallInst *,8> calls;bool remainder=false;
     for(User *user:source->users()) {
       auto *call=dyn_cast<CallInst>(user);
       if(!call || call->getCalledFunction()!=source || call->getFunctionType()!=source->getFunctionType() ||
-          call->getCallingConv()!=source->getCallingConv() || call->isMustTailCall() || call->hasOperandBundles()) {valid=false;break;}
+          call->getCallingConv()!=source->getCallingConv() || call->isMustTailCall() || call->hasOperandBundles()) {remainder=true;continue;}
+      bool eligible=true;
       for(unsigned i=0;i<source->arg_size();++i)
         if((mask&(1u<<i)) && (!isa<ConstantPointerNull>(call->getArgOperand(i)) ||
-            call->paramHasAttr(i,Attribute::NonNull) || call->getParamDereferenceableBytes(i)))valid=false;
-      calls.push_back(call);
+            call->paramHasAttr(i,Attribute::NonNull) || call->getParamDereferenceableBytes(i)))eligible=false;
+      if(eligible)calls.push_back(call);else remainder=true;
     }
     if(!valid || calls.empty())continue;
     SmallVector<Type *,16> parameters;SmallVector<AttributeSet,16> attrs;
@@ -61,7 +62,10 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,const List &list,
         GlobalValue::ExternalLinkage,"",module);
     entry->setCallingConv(source->getCallingConv());entry->setDSOLocal(source->isDSOLocal());
     entry->setAttributes(AttributeList::get(module.getContext(),source->getAttributes().getFnAttrs(),source->getAttributes().getRetAttrs(),attrs));
-    entry->takeName(source);
+    // Keep non-NULL calls on the original implementation. The source-facing
+    // name continues to identify the checked native export in later passes;
+    // no outside body is accepted merely because another call can project.
+    source->setName(name+".unprojected.native");entry->setName(name);
     for(CallInst *call:calls) {
       IRBuilder<> b(call);b.SetCurrentDebugLocation(call->getDebugLoc());SmallVector<Value *,16> values;
       for(unsigned i:retained)values.push_back(call->getArgOperand(i));
@@ -70,7 +74,7 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,const List &list,
       replacement->setAttributes(AttributeList::get(module.getContext(),call->getAttributes().getFnAttrs(),call->getAttributes().getRetAttrs(),ca));
       call->replaceAllUsesWith(replacement);call->eraseFromParent();++changed;
     }
-    source->eraseFromParent();
+    if(!remainder)source->eraseFromParent();
   }
   return changed;
 }
