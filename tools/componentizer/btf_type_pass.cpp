@@ -4,7 +4,6 @@
 #include "btf_image_types.h"
 #include "btf_debug_types.h"
 #include "native_set/call_witness.h"
-#include "native_set/call_sites.h"
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
@@ -839,10 +838,12 @@ struct NativeSet : PassInfoMixin<NativeSet> {
            !supportedConvention(existing->getCallingConv()) || existing->getAddressSpace()!=0 ||
            !nativeAttributes(existing->getAttributes())))
         fail(mapping.second,"native symbol already has an incompatible LLVM ABI");
-      for(auto *call:ebpfos::native_set::directCallSites(*source))
-        if(call->getFunctionType()!=source->getFunctionType() ||
+      for(Function &caller:module)for(Instruction &instruction:instructions(caller))
+        if(auto *call=dyn_cast<CallBase>(&instruction);call &&
+            call->getCalledOperand()->stripPointerCasts()==source &&
+            (call->getFunctionType()!=source->getFunctionType() ||
              call->getCallingConv()!=source->getCallingConv() || !nativeAttributes(call->getAttributes()) ||
-             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall()))
+             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall())))
           fail(mapping.first,"callsite ABI differs from matching-image FUNC_PROTO");
       for(auto &contract:list.contracts) {
         auto &args=contract.arguments;if(args[0]!=mapping.second)continue;

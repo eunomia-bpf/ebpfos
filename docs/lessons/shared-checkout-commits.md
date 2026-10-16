@@ -55,6 +55,16 @@ a duplicate commit or resetting other lanes' staging.
 
 ## What happened
 
+P's `80ffda6ea` NULL-formal publication repeats the shared-source race:
+`btf_type_pass.cpp` gained another lane's direct-call iterator after P's diff
+inspection. The next commit removes only that foreign hunk from the committed
+snapshot, leaving its live working-tree edits/header intact. Family controls
+exercise the owned headers; the production plugin is rebuilt from the isolated
+committed source before any actual caller/image claim. The publication must
+stage shared compiler files from HEAD plus owned hunks, just like shared docs.
+Evidence: `experiments/p-asm-files/native-null-formals-20261016/analysis.md` and
+its compressed host/publication receipts. No foreign work is reset or deleted.
+
 The [IRQ frame repair/CSVs](../../experiments/p-asm-files/irq-family-20261013.md)
 finds P's in-progress matcher hunks included in SC's shared-file commit
 `108723b46`. P retains that committed file and SC's count changes, then verifies
