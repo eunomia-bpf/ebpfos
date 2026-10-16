@@ -1,0 +1,11 @@
+function,native_instructions,instructions_before,instructions_after,removed_instructions,bytes_before,bytes_after,removed_scalar_zeroings,static_native_caller_edges,per_call_median_ns,per_call_tail_ns
+apic_ack_irq,7,28,24,4,78,69,4,2,,
+count_mounts,34,132,120,12,435,408,12,2,,
+group_balance_cpu,10,37,29,8,106,88,8,0,,
+i8042_aux_write,15,37,29,8,122,104,8,0,,
+is_mergeable_anon_vma,51,169,117,52,501,380,52,2,,
+pid_delete_dentry,8,44,32,12,122,95,12,0,,
+recalc_sigpending_tsk,15,51,43,8,168,150,8,2,,
+sd_degenerate,20,61,45,16,185,149,16,2,,
+tracefs_d_revalidate,11,32,24,8,91,73,8,0,,
+vfs_statx_path,34,79,67,12,249,222,12,2,,

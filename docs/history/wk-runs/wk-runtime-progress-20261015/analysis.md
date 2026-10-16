@@ -1,5 +1,9 @@
 # Real-entry execution and per-call cost
 
+Latest tested switch: **181 linked together,140 scheduler/41 other modules;49 canonical BusyBox and5 VFS-core members**. Individual hits/per-call costs remain unmeasured. [Current KVM readback/counts](private-readback.md).
+
+The following140-total register wave is historical.
+
 Latest tested on-demand register wave: **140/827 linked (98 logic/42 instrumentation),8/1,012 canonical BusyBox names**. One logic gain/0 link losses; all140 active together. All21 extractor tables reproduce. Current hits, per-call costs and per-function differentials remain unmeasured. [Matched register-wave readback and blockers](register-readback.md).
 
 The following139-entry wave is historical.

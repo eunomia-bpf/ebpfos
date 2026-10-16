@@ -1,0 +1,13 @@
+metric,value
+extractor_tables_reproduced,21
+linked_whole_image,181
+linked_scheduler,140
+linked_other_modules,41
+linked_VFS_core,5
+linked_canonical_BusyBox,49
+entry_byte_checks,3620
+new_WK_KVM_calls,0
+new_WK_compiler_calls,0
+new_timing_samples,0
+execution_hits,unmeasured
+per_call_cost,unmeasured

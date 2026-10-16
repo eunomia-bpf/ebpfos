@@ -81,11 +81,13 @@ class HubBoard(unittest.TestCase):
             here = Path(directory)
             active = 'Active BusyBox `current`: compiler pin; compilation pending.'
             measured = 'Scoped open boundary BusyBox: preceding measured result.'
-            (here / 'STATUS.md').write_text('# Batch\n' + active + '\n' + measured + '\n')
+            vfs = 'VFS core **fs/*.c (1,684 originals)**: one scoped measurement pending.'
+            (here / 'STATUS.md').write_text('# Batch\n' + active + '\n' + measured + '\n' + vfs + '\n')
             with patch.object(hub_board, 'HERE', here):
                 result = hub_board.preserve('# Batch\nNew full totals.\n')
                 self.assertIn(active, result)
                 self.assertIn(measured, result)
+                self.assertIn(vfs, result)
                 self.assertEqual(hub_board.preserve(result), result)
 
     def test_execution_headline_refresh_keeps_target_and_never_counts_fixtures(self):

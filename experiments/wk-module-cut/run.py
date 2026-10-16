@@ -288,8 +288,11 @@ def publish(args,completed):
     movement=publish_delta(previous,rows,out) if previous and 'sched' in completed else None
     regression_summary=regression_followup(out) if 'sched' in completed else None
     setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')
+    target=('Target: **VFS core (`fs/*.c`)**, measured once as the alternate subsystem. '
+            if MODULES==[('vfs','fs/*.c')] else
+            'Target: **the entire scheduler (`kernel/sched`)**. '+('VFS core is the alternate subsystem. ' if len(MODULES)>1 else 'This refresh measures scheduler only; VFS continues separately. '))
     lines=['# Whole-subsystem module cuts','',
-        'Target: **the entire scheduler (`kernel/sched`)**. '+('VFS core is the alternate subsystem. ' if len(MODULES)>1 else 'This refresh measures scheduler only; VFS continues separately. ')+
+        target+
         'The comparison keeps every original function in each selected module as eBPF and prohibits original outside functions, outside-source specializations and unattributed generated bodies from becoming BPF support. Outside calls must cross the actual registered native boundary. Real compiled internal callee bodies are global subprograms; an unavailable internal body remains a dependency refusal. No placeholders or native-body admission credit.','',
         '| Module | Original functions | Compiled | Own body admitted | Internal closure | KVM loads |','|---|---:|---:|---:|---:|---:|']
     for row in counts:lines.append('| '+ ' | '.join(str(row[k]) for k in ['module','functions','compiled','own_body_admitted','closure_complete','loads'])+' |')
@@ -344,6 +347,15 @@ def publish(args,completed):
                 after+=' Own gains/losses: '+ '; '.join(
                     f"{r['kind']} {r['admitted_gains']}/{r['admitted_losses']}" for r in kinds)+'.'
             status.write_text(text.replace(before,after));selected.append(str(status.relative_to(ROOT)))
+    vfs=next((row for row in counts if row['module']=='fs/*.c'),None)
+    if vfs and vfs['compiled']!='pending':
+        status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
+        before=next((line for line in text.splitlines() if line.startswith('VFS core **')),None)
+        after=(f"VFS core **fs/*.c ({vfs['functions']} originals)**: **{vfs['compiled']} compiled /{vfs['own_body_admitted']} own-body admitted /{vfs['closure_complete']} closure-complete**; "
+               f"compiler `{setup['revision'][:9]}`, image `{registry['image_sha256'][:12]}`. "
+               f"[One scoped measurement/counts/classes](../../{(out/'analysis.md').relative_to(ROOT)}). Admission adds no linked-entry or per-call cost credit.")
+        status.write_text(text.replace(before,after) if before else text+'\n'+after+'\n')
+        selected.append(str(status.relative_to(ROOT)))
     submit(ROOT,selected)
     print('published or queued scoped module checkpoint',len(completed),flush=True)
 
@@ -355,17 +367,20 @@ def main():
     ap.add_argument('--revision',required=True)
     ap.add_argument('--inventory-reader',type=Path)
     ap.add_argument('--members',type=Path,default=ROOT/'experiments/wk-module-cut/large-members.csv')
-    ap.add_argument('--scheduler-only',action='store_true')
+    scope=ap.add_mutually_exclusive_group()
+    scope.add_argument('--scheduler-only',action='store_true')
+    scope.add_argument('--vfs-only',action='store_true',help='measure only the VFS core hedge, without repeating scheduler compilation')
     ap.add_argument('--previous-output',type=Path)
     ap.add_argument('--keep-target-status',action='store_true',help='publish an older parallel VFS arm without replacing the newer scheduler headline')
     a=ap.parse_args()
     global MODULES
     if a.scheduler_only:MODULES=MODULES[:1]
+    elif a.vfs_only:MODULES=MODULES[1:]
     image=a.kernel_build;definition=a.native_set;metadata=a.definition_json;complete=[]
     controller=ROOT/'.build/wk-whole-kernel'/(a.raw.name+'-scoped.py')
     if not controller.exists():controller.write_bytes((ROOT/'experiments/wk-busybox-open/scoped.py').read_bytes())
     (a.raw/'scoped.py.gz').write_bytes(gzip.compress(controller.read_bytes(),mtime=0))
-    packed(a.raw/'launch.json.gz',dict(revision=a.revision,image=str(image),native_set=str(definition),guest_cpus=4,guest_memory_mb=4096,scope='scheduler module cut; optional VFS core follows; no new whole-image batch',entries_executed=False))
+    packed(a.raw/'launch.json.gz',dict(revision=a.revision,image=str(image),native_set=str(definition),guest_cpus=4,guest_memory_mb=4096,scope='; '.join(module for _,module in MODULES)+'; no new whole-image batch',entries_executed=False))
     for label,module in MODULES:
         arm=a.raw/label;work=a.build/label;arm.mkdir(exist_ok=True);work.mkdir(exist_ok=True)
         if not (arm/'result.json.gz').exists():

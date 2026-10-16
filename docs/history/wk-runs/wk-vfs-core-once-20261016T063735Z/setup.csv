@@ -1,0 +1,12 @@
+metric,value
+module,fs/*.c
+functions,1684
+compiler,c6d99311d75b727130fe8b6622154443324186d9
+image,4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a
+guest_cpus,4
+guest_memory_mb,4096
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+canonical_inputs_copied,0
+repeat_runs_scheduled,0
