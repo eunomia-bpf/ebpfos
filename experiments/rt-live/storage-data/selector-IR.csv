@@ -1,0 +1,3 @@
+arm,originals_present,defined_functions,LLVM_valid,required_storage_bound,runtime_ready
+before,827,860,True,False,False
+after,827,860,True,False,False

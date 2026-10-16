@@ -143,3 +143,13 @@ unknown accesses stay opaque; actual global operands stay live. This removes
 316 earlier storage stops without admitting the complete module or granting
 pointer authority. The12 live refusals and later selector retention/alias
 validity defects remain explicit.
+
+The follow-up [whole scheduler selector repair](../../experiments/rt-live/storage-analysis.md)
+retains all owned data through ordinary DCE without fabricating compiler-used
+data references. Per-CPU lowering can turn such a reference into an illegal
+nonzero GEP. Unreferenced outside aliases also must not root unrelated image
+allocations whose definitions later become native declarations. Retain real
+source requests, inside aliases and all actual references; restore original
+linkage after selection. Both diagnostic units become LLVM-valid and retain
+827 originals; all860 lowered function bodies compare equal, while12 real
+storage refusals still prevent admission and activation.

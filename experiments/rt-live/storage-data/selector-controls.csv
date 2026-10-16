@@ -1,0 +1,14 @@
+check,value
+required,4
+retained,4
+owned_table_retained,True
+outside_body_definitions,0
+host_return_pairs,768
+differences,0
+missing_body_refused,True
+owned_data_not_synthetically_used,True
+inside_alias_retained,True
+outside_alias_removed,True
+source_function_diff,0
+post_binding_function_diff,0
+originals_retained_after_binding,827

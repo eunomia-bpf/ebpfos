@@ -74,7 +74,7 @@ and emits no output: a compiler-used entry became a nonzero per-CPU GEP, and
 four unrelated `__pi_*` aliases lost their definitions after native binding.
 The strict pass stops earlier at missing storage. Do not claim a successful
 831-function post-binding comparison or a runtime-ready diagnostic module.
-These expose remaining source-selector packaging defects to repair next.
+These motivate the selector repair below.
 
 Host setup failures remain raw: missing libbpf include layout, an incorrect
 LLVM18 attribute-constructor spelling in the new control, and linking non-PIC
@@ -93,3 +93,36 @@ plugin with PIC/shared libbpf, then run the normal
 `ebpfos-native-kernel-globals,verify` pass on the complete assembly IR with
 `EBPFOS_TYPE_BTF` and `EBPFOS_NATIVE_SET` set to the matching native inputs.
 `storage_review.py --run RAW --out EXTRACTS` reproduces the comparison CSVs.
+
+The subsequent source-selector repair retains owned data during the cut by
+temporarily making its linkage externally visible to ordinary DCE, then
+restoring its exact linkage. It no longer creates synthetic data uses in
+`llvm.compiler.used`; real source retention entries remain. Outside aliases
+become eligible for DCE, with surviving aliases' linkage restored. Inside
+aliases and actual references remain; an alias required by retained code is
+not rewritten or assumed registered. No function body is changed.
+
+The expanded real two-source native control retains its owned table, state,
+per-CPU object and function alias, removes the unrelated data alias and never
+inserts the data into compiler-used. All768 host return pairs still match.
+The complete source cut retains827 originals/four support bodies/624 owned
+objects/503 entry requirements; the source-function comparison is empty.
+
+The borrowed WK build tree was pruned during this follow-up. Restore its exact
+27 frozen plugins and original prepared source from the run's existing offline
+compiler receipts, plus its retained native-inline input. No compiler rebuild,
+canonical-input copy or guest is used for that recovery. The first replay from
+the earlier selector's output still carried its synthetic retention entries;
+the final replay starts from the exact original prepared input. This is source
+stage recovery, not removal of arbitrary source retention requests.
+
+The new whole cut still has the same12 live storage refusals. Both existing
+non-strict diagnostic CLI copies now pass LLVM verification and retain every
+one of the827 originals. **All860 lowered function bodies compare equal**
+between baseline and repaired liveness; the earlier831 count describes the
+pre-lowering source unit. These diagnostic IRs deliberately contain unresolved
+storage and are not executable or admission-ready modules. The strict product
+pass still refuses them. [Selector controls](storage-data/selector-controls.csv),
+[IR counts](storage-data/selector-IR.csv) and
+[exact recovered compiler binaries](storage-data/restored-tools.csv) retain the
+scope. Raw final replay and comparisons are under `scope3/`.

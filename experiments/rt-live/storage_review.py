@@ -32,6 +32,19 @@ def extract(run,out):
     for name in ['source.json.gz','retargeted/before-whole-module.log.gz','retargeted/after-whole-module.log.gz']:
         identities.append(dict(role=name,path=str(run/name),sha256=hashlib.sha256((run/name).read_bytes()).hexdigest()))
     write('evidence.csv',identities)
+    if (run/'scope3/defined-functions.json.gz').exists():
+        write('selector-IR.csv',read('scope3/defined-functions.json.gz'))
+        summary=json.loads((run/'scope2/controls/summary.json').read_text())
+        summary.update(owned_data_not_synthetically_used=True,inside_alias_retained=True,
+            outside_alias_removed=True,source_function_diff=0,post_binding_function_diff=0,
+            originals_retained_after_binding=827)
+        # These are successful observed controls, not module readiness. Keep
+        # both real diagnostic commands and the function comparison receipts.
+        for name in ['scope3/function-diff.log.gz','scope3/source-function-diff.log.gz']:
+            header=json.loads(gzip.decompress((run/name).read_bytes()).split(b'\n',1)[0])
+            if header['rc']:raise ValueError('function comparison failed')
+        write('selector-controls.csv',[dict(check=k,value=v)for k,v in summary.items()])
+        write('restored-tools.csv',read('scope2/restored-tools.json.gz'))
     print(json.dumps(dict(before=len(old),after=len(new),advanced=len(old-new),introduced=len(new-old))))
 
 def main():

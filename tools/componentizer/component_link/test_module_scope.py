@@ -13,17 +13,20 @@ def main():
         assert q.returncode==expected,(args,q.returncode,q.stderr.decode());return q.stdout.decode()
     (a.out/'inside.c').write_text('''extern int foreign(int);
 static int state=5;
+int counter __attribute__((section(".data..percpu")))=7;
 int helper(int x){return x+3;}
 int entry(int x){state+=x;return foreign(helper(x))+state;}
 int callback(int x){return x*2;}
 int trace_unused(int x){return x+7;}
 int (*module_ops[2])(int)={callback,foreign};
+extern int entry_alias(int) __attribute__((alias("entry")));
 ''')
     (a.out/'outside.c').write_text('''extern int entry(int);
 int foreign(int x){return x^55;}
 int dropped(int x){return x-5;}
 int outside_caller(int x){return entry(x);}
 static __attribute__((used)) int outside_registration=29;
+extern int outside_alias __attribute__((alias("outside_registration")));
 int (*outside_ops[1])(int)={entry};
 ''')
     for name in ['inside','outside']:
@@ -41,6 +44,10 @@ int (*outside_ops[1])(int)={entry};
     assert '@module_ops =' in text and re.search(r'declare [^\n]*@foreign\(',text)
     assert not re.search(r'define [^\n]*@(?:foreign|dropped)\(',text)
     assert '@outside_registration' not in text
+    assert '@outside_alias' not in text and '@entry_alias = ' in text
+    assert '@counter = ' in text
+    retained=next(line for line in text.splitlines()if line.startswith('@llvm.compiler.used ='))
+    assert '@counter' not in retained and '@module_ops' not in retained
     for name in ['entry','helper','callback','trace_unused']:assert '@'+name+'(' in text
     # Preparation can already have removed outside native bodies. Read
     # original callers separately without importing their executable bodies.

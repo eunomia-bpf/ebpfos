@@ -3,6 +3,7 @@
 // This is source selection only, before the normal compiler and verifier.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Verifier.h"
@@ -116,7 +117,11 @@ int main(int argc,char **argv) {
   std::map<std::string,GlobalValue::LinkageTypes> linkage;
   for(auto &global:module->globals())if(!global.isDeclaration()) {
     if(owned(global)) {
-      roots.push_back(&global);++data;
+      // Retain owned data for this source cut without adding a synthetic
+      // executable use. Later per-CPU binding can replace its address with a
+      // nonzero GEP, which is not a legal llvm.compiler.used member.
+      linkage[global.getName().str()]=global.getLinkage();
+      global.setLinkage(GlobalValue::ExternalLinkage);++data;
       objects.push_back(json::Object{{"name",global.getName().str()},
         {"unit",sourceUnit(global)},{"constant",global.isConstant()}});continue;
     }
@@ -126,6 +131,16 @@ int main(int argc,char **argv) {
     // storage into private module allocations as a compilation shortcut.
     linkage[global.getName().str()]=global.getLinkage();
     global.setLinkage(GlobalValue::InternalLinkage);
+  }
+  std::map<std::string,GlobalValue::LinkageTypes> aliasLinkage;
+  for(auto &alias:module->aliases()) {
+    auto *target=alias.getAliaseeObject();
+    if(target && (owned(*target) || required.count(target->getName().str())))continue;
+    // Outside aliases otherwise root unrelated image allocations. Keep an
+    // alias only when an actual retained reference needs it; do not rewrite
+    // such a reference or assume that a native alias has been registered.
+    aliasLinkage[alias.getName().str()]=alias.getLinkage();
+    alias.setLinkage(GlobalValue::InternalLinkage);
   }
   // The prepared image's used lists retain unrelated Linux registration
   // objects. A module must keep its own entries, not every image's compiler
@@ -140,6 +155,7 @@ int main(int argc,char **argv) {
   appendToCompilerUsed(*module,roots);
   ModuleAnalysisManager analyses;GlobalDCEPass().run(*module,analyses);
   for(auto &[name,kind]:linkage)if(auto *global=module->getNamedGlobal(name))global->setLinkage(kind);
+  for(auto &[name,kind]:aliasLinkage)if(auto *alias=module->getNamedAlias(name))alias->setLinkage(kind);
   unsigned defined=0;for(auto &f:*module)defined+=!f.isDeclaration();
   if(verifyModule(*module,&errs()))return 6;
   std::error_code outputError;raw_fd_ostream output(argv[4],outputError);
