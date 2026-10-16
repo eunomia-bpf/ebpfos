@@ -1,0 +1,13 @@
+configuration,group,arm,library,version,mode,secret_bytes,initial_locked_kb,final_locked_kb,transactions,cow_snapshots,remaining_user_page_vmas
+locked,coverage,compiled-counted,libsodium,1.0.18,default-locked,256,4,0,1196041,153,0
+locked,coverage,native-counted,libsodium,1.0.18,default-locked,256,4,0,1196041,153,0
+locked,ordinary/repeat-00,compiled-plain,libsodium,1.0.18,default-locked,256,4,0,1196041,153,0
+locked,ordinary/repeat-00,native-plain,libsodium,1.0.18,default-locked,256,4,0,1196041,153,0
+locked,ordinary/repeat-01,compiled-plain,libsodium,1.0.18,default-locked,256,4,0,1196041,153,0
+locked,ordinary/repeat-01,native-plain,libsodium,1.0.18,default-locked,256,4,0,1196041,153,0
+unlocked,coverage,compiled-counted,libsodium,1.0.18,explicit-unlock,256,0,0,1196041,153,0
+unlocked,coverage,native-counted,libsodium,1.0.18,explicit-unlock,256,0,0,1196041,153,0
+unlocked,ordinary/repeat-00,compiled-plain,libsodium,1.0.18,explicit-unlock,256,0,0,1196041,153,0
+unlocked,ordinary/repeat-00,native-plain,libsodium,1.0.18,explicit-unlock,256,0,0,1196041,153,0
+unlocked,ordinary/repeat-01,compiled-plain,libsodium,1.0.18,explicit-unlock,256,0,0,1196041,153,0
+unlocked,ordinary/repeat-01,native-plain,libsodium,1.0.18,explicit-unlock,256,0,0,1196041,153,0

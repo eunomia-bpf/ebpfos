@@ -1,0 +1,7 @@
+configuration,group,arm,loaded_requests,version_changes,unchanged_requests,changed_median_ns,changed_minimum_ns,changed_maximum_ns
+locked,coverage,compiled-counted,12,11,1,18296167,6165358,34223642
+locked,ordinary/repeat-00,compiled-plain,12,11,1,17410571,6141284,55641967
+locked,ordinary/repeat-01,compiled-plain,12,11,1,22295167,4647712,287774783
+unlocked,coverage,compiled-counted,12,11,1,18154956,1587835,35175659
+unlocked,ordinary/repeat-00,compiled-plain,12,11,1,14977343,9407900,34269003
+unlocked,ordinary/repeat-01,compiled-plain,12,11,1,18046444,6038442,34100345

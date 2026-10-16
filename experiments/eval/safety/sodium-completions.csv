@@ -1,0 +1,13 @@
+configuration,group,arm,status,controller_rc,functions,errors,entry_checks,image_sha256
+locked,coverage,compiled-counted,complete,0,1,0,13,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+locked,coverage,native-counted,complete,0,1,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+locked,ordinary/repeat-00,compiled-plain,complete,0,1,0,13,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+locked,ordinary/repeat-00,native-plain,complete,0,1,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+locked,ordinary/repeat-01,compiled-plain,complete,0,1,0,13,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+locked,ordinary/repeat-01,native-plain,complete,0,1,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+unlocked,coverage,compiled-counted,complete,0,1,0,13,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+unlocked,coverage,native-counted,complete,0,1,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+unlocked,ordinary/repeat-00,compiled-plain,complete,0,1,0,13,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+unlocked,ordinary/repeat-00,native-plain,complete,0,1,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+unlocked,ordinary/repeat-01,compiled-plain,complete,0,1,0,13,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+unlocked,ordinary/repeat-01,native-plain,complete,0,1,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540

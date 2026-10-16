@@ -8,20 +8,22 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: eight same-image filesystem KVM guests pass 320 jobs,
-12.8 million timed statx calls and all metadata/error/data checks. One ordinary
-fs entry is installed, with unchanged copies. Native/compiled per-call
-medians are 50/60 ns across both routes and mount-ID forms; ordinary validated
-loop cost is 1.019–1.111x native. Observation remains separate. 44 loaded
-retargets pass; ordinary medians are 14.170/14.069 ms. Eight entry-byte checks
-match; stale requests refuse and native restoration passes BusyBox. Analyses
-and CSVs: `experiments/eval/{coverage,overhead,switching,safety}/statx-*`;
-raw `results/ev-eval-20261016-21/`.
+Latest EV evidence: twelve same-image libsodium API KVM guests pass384 jobs,
+14,352,492 protected updates,1,836 COW snapshots,396 access-fault probes and
+78 entry-byte checks. One ordinary memory entry is installed. Default locked
+allocations have0 target batch calls and no policy benefit (1.005–1.022x).
+Explicit public sodium_munlock before initialization gives 61.2–62.5%
+lower batch cost after the existing agent memory change. This conditional
+unlocked control retains page permissions but removes memory locking; it
+cannot establish faster default or security-equivalent allocations.66 loaded
+retargets pass;12 active refusals are followed by196,620 updates/204 snapshots
+before healthy publication. Analyses/CSVs: `experiments/eval/*/sodium-*`;
+raw `results/ev-eval-20261016-22/`.
 
-Usefulness remains the ordinary memory-policy change: protection-record batch
-cost falls 62.0–65.8% in EV19, including measured work after active rejection.
-SQLite does not exercise that policy in timed batches and shows no benefit;
-its default native WAL setup fails with FILE_LOCKING disabled. Full-subsystem
-execution, normal/concurrent SQLite, all-entry per-call costs and state
-recovery remain open. Earlier ENOMEM after code rollback and the inherited
-2,048-subprogram cap remain. No scheduler policy is used for usefulness.
+Prior filesystem entry medians remain50/60 ns native/compiled under separate
+observation. SQLite leaves the target unexercised and its default native WAL
+setup fails with FILE_LOCKING disabled. Full-subsystem execution, broad
+application benefit, all-entry per-call costs and general state recovery
+remain open. Earlier ENOMEM after memory-code rollback and the inherited
+2,048-subprogram cap remain. Usefulness uses ordinary memory code, never a
+scheduler policy.

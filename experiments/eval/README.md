@@ -1,5 +1,33 @@
 # Evaluation, 2026-10-16
 
+<!-- sodium-begin -->
+The ordinary memory proposal is now exercised through unmodified libsodium's
+guarded-memory API. Twelve same-image KVM guests pass 384 jobs,
+14,352,492 updates, 1,836 COW snapshots,
+396 access-fault probes and 78 entry-byte
+checks. One memory entry is installed; frozen controller/bodies are reused.
+Raw: `results/ev-eval-20261016-22/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Default locked batches have0 target calls; explicit public unlock exercises the ordinary memory predicate | [Scope](coverage/sodium-analysis.md), [entry counts](coverage/sodium-entries.csv) |
+| Overhead | Default batch cost 1.005–1.022x; explicit-unlock batch cost 61.2–62.5% lower after the policy change | [Costs](overhead/sodium-analysis.md), [all comparisons](usefulness/sodium-benefit.csv) |
+| Switching |66 loaded retargets; one live allocation and held operations span updates/restoration | [Limits](switching/sodium-analysis.md), [summary](switching/sodium-summary.csv) |
+| Safety |396 access probes pass;12 active refusals followed by196,620 updates/204 COW snapshots before healthy publication | [Checks](safety/sodium-analysis.md), [fault outcomes](safety/sodium-access.csv), [survivors](safety/sodium-survivors.csv) |
+| Usefulness | Conditional benefit from the existing agent change through a real library API; no default locked-allocation benefit | [Method](usefulness/sodium-analysis.md), [mode/lock state](usefulness/sodium-method.csv) |
+
+The explicit-unlock control calls sodium_munlock before initialization; it
+removes memory locking while retaining page protections. Its gain does not
+establish faster default allocations or general security equivalence. This
+is a C API driver, not a full application benchmark. Earlier ENOMEM after
+code rollback, the inherited cap and unresolved state recovery remain.
+[Runner](sodium_run.py), [reader](sodium_report.py). No whole-image batch or
+kernel/runtime/verifier change. The [five RQs](../../docs/paper/STATUS.md)
+remain unchanged.
+
+## Earlier: ordinary filesystem cost
+
+<!-- sodium-end -->
 <!-- statx-begin -->
 A focused filesystem experiment measures the already linked `vfs_statx_path`
 through normal statx callers. Eight same-image KVM guests pass 320 jobs and

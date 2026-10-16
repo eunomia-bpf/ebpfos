@@ -94,6 +94,17 @@ The reused IPC fields are decoded as SQL row updates/connection identity,
 with snapshots zero: give this experiment no COW or physical durability
 credit. Raw: `results/ev-eval-20261016-20/`.
 
+The [guarded-memory library control](../../experiments/eval/usefulness/sodium-analysis.md)
+repeats this coverage lesson with a real mprotect API: default libsodium
+allocations retain4 KiB locked, receive0 selected-predicate batch calls and
+show no policy gain. An explicit sodium_munlock-before-initialization control
+receives calls and lowers batch cost by61.2–62.5%, while removing locking.
+Retain both configurations; API similarity does not establish the selected
+code ran, and an unlocked control cannot claim faster default guarded
+allocations. Permission-fault/COW checks and code restoration do not establish
+general security equivalence or undo earlier memory-state effects. Raw:
+`results/ev-eval-20261016-22/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

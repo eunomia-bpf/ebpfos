@@ -1,0 +1,13 @@
+configuration,group,arm,sequence,active_version,admission_rc,admission_ns,entry_matched,reported_state
+locked,coverage,compiled-counted,1,1,-13,16459596,1,1
+locked,coverage,compiled-counted,2,2,-13,6381772,1,2
+locked,ordinary/repeat-00,compiled-plain,1,1,-13,48505700,1,1
+locked,ordinary/repeat-00,compiled-plain,2,2,-13,6979892,1,2
+locked,ordinary/repeat-01,compiled-plain,1,1,-13,244546622,1,1
+locked,ordinary/repeat-01,compiled-plain,2,2,-13,10638076,1,2
+unlocked,coverage,compiled-counted,1,1,-13,77029994,1,1
+unlocked,coverage,compiled-counted,2,2,-13,13477315,1,2
+unlocked,ordinary/repeat-00,compiled-plain,1,1,-13,31956661,1,1
+unlocked,ordinary/repeat-00,compiled-plain,2,2,-13,15998167,1,2
+unlocked,ordinary/repeat-01,compiled-plain,1,1,-13,19655680,1,1
+unlocked,ordinary/repeat-01,compiled-plain,2,2,-13,13582627,1,2
