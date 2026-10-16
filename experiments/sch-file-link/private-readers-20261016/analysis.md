@@ -83,4 +83,8 @@ readback. [Archives](archives.csv). The source producer remains separately at
 `results/sch-native-link-20261016-01/source-producer-vmlinux.gz`. The stable
 `current-functions.json.gz` preserves all279 verified-entry triples; the
 separate40 compiled-only providers are unchanged and remain unverified support.
-One owned build awaits post-push retirement; borrowed and raw evidence remain.
+After feature commit `2a977186c` was pushed, all three archives passed a
+second full readback and the owned build was removed. All957 stable artifact
+paths remain:837 for279 verified entries and120 for40 unverified providers.
+Zero SCH build trees remain. Borrowed and raw evidence remain.
+[Retirement](retirement.csv).
