@@ -79,3 +79,5 @@ KVM output and exact nine-arrival/runtime inputs remain under this raw run.
 Initial progress publication stopped before a commit because EV had replaced the working STATUS block. Recovery retains the already written RT prefix, updates only counts/evidence separately on HEAD and the working draft, and preserves EV's unstaged changes. Raw doc-update-refusal.json.gz records this host-only stop; it adds no execution or timing result.
 
 After this result/CSV push, removed254926472 logical bytes across2723 files: finished ready267 scratch and pushed prior ready258 verifier/transport bulk. All267 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](ready267-data/retirement.csv).
+
+After the [cold-refusal successor](cold-resident-analysis.md) pushed, its [inventory](cold-resident-data/retirement.csv) retires this run's superseded verifier/transport bulk. Every selected triple, actual JIT/export/code and exact intake inputs remain; the successor retains the latest complete KVM output.

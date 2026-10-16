@@ -89,3 +89,5 @@ verifier, JIT, budget, capacity or KOperation change is made. The image keeps
 its historical2,048-subprogram cap, not pristine upstream256 evidence.
 Already-seen names in later snapshots remain deduplicated; this repair covers
 paired preparation, not a general later-snapshot version-update protocol.
+
+After the result/CSV push, removed352159929 logical bytes across3309 files: finished cold-refusal scratch and pushed prior ready267 verifier/transport bulk. All267 selected triples, exact offered inputs/source/controllers, actual JIT/export/code and the latest complete KVM output remain. Operational controller:`.build/rt-whole-scheduler-20261016-01/arrivals/controller-cold-resident`; selected manifest:`results/rt-cold-resident-20261016-01/current-functions.json.gz`. Two RT roots remain. [Inventory](cold-resident-data/retirement.csv).
