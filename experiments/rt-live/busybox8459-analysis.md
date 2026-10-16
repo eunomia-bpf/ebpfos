@@ -156,3 +156,11 @@ its validation scope and full raw log. Failed reader/diagnostic remain; no input
 or guest rerun changed. [Diagnostic](busybox8459-data/diagnostics.csv).
 Finished scratch retires after analysis/extract push, retaining all canonical
 inputs and execution evidence. Two RT build roots remain.
+
+After feature `1893225f6` and its analysis/extracts were pushed, removed the
+finished busybox8459 scratch:5,436 files/883,543,344
+logical bytes. The complete per-file inventory preceded deletion and both input
+archives passed full readback. All322 canonical triples, shared actual image,
+reusable controller/manager,123 source units/preparation graphs, three KVM
+outputs,48 unsuccessful load logs and cold-context graphs and machine-code readback remain. Two RT build roots
+remain. [Retirement](busybox8459-data/retirement.csv).
