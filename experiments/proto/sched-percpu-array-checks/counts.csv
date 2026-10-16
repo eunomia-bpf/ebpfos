@@ -1,0 +1,4 @@
+form,originals,compiled,admitted,rejected,not_checked,not_compiled,source_executions,new_timing_calls
+WK existing checks,827,778,271,349,158,49,0,0
+prior four extra rules,827,778,282,338,158,49,0,0
+plus checked per-CPU instruction offsets,827,778,283,337,158,49,0,0

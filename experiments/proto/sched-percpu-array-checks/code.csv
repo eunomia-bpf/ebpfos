@@ -1,0 +1,9 @@
+form,function,elf_bpf_slots,scope
+control,account_system_index_time,15,before ordinary verifier expansion; not JIT code or runtime
+control,__wk_load_test,11,before ordinary verifier expansion; not JIT code or runtime
+range,account_system_index_time,18,before ordinary verifier expansion; not JIT code or runtime
+range,__wk_load_test,11,before ordinary verifier expansion; not JIT code or runtime
+select,account_system_index_time,85,before ordinary verifier expansion; not JIT code or runtime
+select,__wk_load_test,11,before ordinary verifier expansion; not JIT code or runtime
+payload,account_system_index_time,76,before ordinary verifier expansion; not JIT code or runtime
+payload,__wk_load_test,11,before ordinary verifier expansion; not JIT code or runtime

@@ -1,0 +1,7 @@
+check,added_median_min_ns,added_median_max_ns,source,scope
+NULL,0.3125,0.3125,sched-explicit-checks/cost-summary.csv,isolated same-image fixture
+ordinary word,0.625,0.625,sched-global-word-checks/cost-summary.csv,isolated same-image fixture
+fixed array,0.625,1.875,sched-explicit-checks/cost-summary.csv,isolated same-image fixture
+atomic word,0,0.078125,sched-atomic-word-checks/cost-summary.csv,isolated same-image fixture; net address work changes
+iteration budget,13.4,24.5,sched-explicit-checks/prior-budget-cost.csv,older image; 16-128 iterations
+new per-CPU selection,,,loads.csv; code.csv,not timed; source body load-only

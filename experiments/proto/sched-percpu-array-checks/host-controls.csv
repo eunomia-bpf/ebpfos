@@ -1,0 +1,11 @@
+constant_offsets,finite_cases,form,original_instruction_preserved,percpu_operations,source_task_stores,byte_identical_to_loaded_unit,implementation_sha256,extra_checks
+0,0,range,True,1,1,,,
+10,10,select,True,10,1,,,
+10,10,payload,True,10,1,,,
+,,final source replay range,,,,True,a6350020f9e9cb3916736d6f3d2bdb92881653429dbdcf07443ad28cd68568f9,
+,,final source replay select,,,,True,a6350020f9e9cb3916736d6f3d2bdb92881653429dbdcf07443ad28cd68568f9,
+,,final source replay payload,,,,True,a6350020f9e9cb3916736d6f3d2bdb92881653429dbdcf07443ad28cd68568f9,
+,,repeat payload pass,,,,,,0
+,,private-root,,,,,,0
+,,wide-index,,,,,,0
+,,tied-output,,,,,,0

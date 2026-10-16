@@ -1,0 +1,5 @@
+kind,originals,before,after
+boot initstub wrappers,8,3,3
+scheduler logic and initialization,604,193,194
+trace-forwarding wrappers,42,42,42
+tracepoint/perf instrumentation,173,44,44
