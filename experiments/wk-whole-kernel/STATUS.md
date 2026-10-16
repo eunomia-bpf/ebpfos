@@ -7,7 +7,7 @@
 | Target kernel/sched | **0 complete modules**;22/827 previously observed; latest hit count unmeasured | Observer-free switch unmeasured; earlier body-span gaps −170 to +845 ns; binding jump excluded |
 | BusyBox paths | **10/1,012 previously observed**; latest hit count unmeasured | Observer-free switch unmeasured; earlier body-span gaps −130 to +50 ns; binding jump excluded |
 
-Partial group:135 bindings (93 logic/42 probes),0 observers. All540 entry/prefix records match;23 native caller sites reach the entry JMP. New hits/full-call timings unmeasured. Earlier observer cohort reached22 logic/10 trace members; body spans exclude binding/full-call cost. Two no-effect hooks matched four comparisons;133 lack a function differential. [Execution/costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest tested group:135 partial bindings,93 logic/42 probe stubs,0 observers. All540 recorded entry/prefix records match;23 native caller sites decode to the entry JMP path. No functions added or new individual hit counts/timings. Earlier observer cohort reached22 logic/10 canonical trace members; its body spans exclude binding jump/full caller cost. Two no-effect hooks matched four comparisons;133 lacked a function differential. PX2 historical fixtures cover112/137 originals; those costs do not transfer to the new object. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
@@ -19,7 +19,7 @@ Partial group:135 bindings (93 logic/42 probes),0 observers. All540 entry/prefix
 | `__ebpfos_bound_apic_call_write` | no | native | original native kfunc: __SCT__apic_call_write; callers are separate verification units | SC |
 | `__mod_zone_page_state` | no | native | original native kfunc: __mod_zone_page_state; callers are separate verification units | U |
 | `_prb_read_valid` | no | native | original native kfunc: _prb_read_valid; callers are separate verification units | U |
-Six native hub bodies: compiled/own-body/closure delta +0/+0/+0 (`fb4facfe88af`). [Scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T230151772514Z.md).
+Six scoped native hub bodies in image `fb4facfe88af` retain a fixed compiled/own-body/closure delta +0/+0/+0. [Scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T230151772514Z.md). Caller admission and full-run totals are reported separately below.
 <!-- END WK HUB BOARD -->
 
 **Verifier limit caveat:** measured images `5b663475275d`, `b2893972db36`, `761ef67f61c9`, `7619d6a242d9` retain historical2,048 subprograms; upstream parent256. [Binary evidence](../../docs/history/wk-runs/wk-subprogram-limit-readback-20261016T0033Z.md). Complete827-module stock-limit verification remains open.
@@ -28,7 +28,7 @@ Whole image completed `114931Z`: **18,147 compiled /3,697 own-body admitted /3,2
 
 Target **kernel/sched (827 originals)**: **778 compiled / 253 own-body admitted / 83 closure-complete**; compiler `bba4e9f46`, image `761ef67f61c9`. [Counts/classes/mechanisms](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/analysis.md). Delta compiled/own-body/closure: +116/+20/+1. First stops: 21 newly admitted /108 advanced phase /4 regressed. Own gains/losses: trace-forwarding wrappers 1/0; tracepoint/perf instrumentation 0/0; boot initstub wrappers 1/0; scheduler logic and initialization 19/1. Next image:7,321 IDs; [KVM bootstrap/CSV](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-handoff.md). Refresh `80f88aaf6` pending: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T013806Z/setup.md). Whole-source unit:827 originals linked; storage328→12→10, not compiled/verified/active. [Progress/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/whole-module-progress-0200.md).
 
-Cause-only ranking from completed full run; idioms in linked breakdowns.
+Completed full run, cause-only ranking; idioms in linked breakdowns.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -44,10 +44,10 @@ Cause-only ranking from completed full run; idioms in linked breakdowns.
 | inline assembly: typed CPU/context storage binding required | 27 | U |
 | codegen: unimplemented opcode | 0 | U |
 
-Compiled functions blocked by uncompiled callees (overlapping): `fwnode_get_next_parent`8,072; `fwnode_count_parents`, `fwnode_full_name_string`, `fwnode_get_nth_parent`, `fwnode_string`8,055 each(SC). Real internal bodies and all named checks are required; unavailable dependencies receive no placeholders.
+Compiled functions blocked by uncompiled callees (overlapping): `fwnode_get_next_parent`8,072; `fwnode_count_parents`, `fwnode_full_name_string`, `fwnode_get_nth_parent`, `fwnode_string`8,055 each(SC). Real internal bodies required; unavailable dependencies receive no placeholders.
 
-Cache bound: **192.26GB/200GB** by independent clean du at02:01Z; collector189.98GB tracked. [Bound/CSV](../../docs/history/wk-runs/wk-cache-bound-20261015.md). Retired9 published payloads/221.20MB; removed completed000746Z bootstrap7 files/links,4.55MB; active inputs retained. [Build retirement](../../docs/history/wk-runs/wk-bootstrap-retirement-20261016T0213Z.md). [Removed paths/CSV](../../docs/history/wk-runs/wk-old-scheduler-payload-retirement-20261016T0104Z.md).
+Cache bound: **193.72GB/200GB** by independent clean du at02:26Z; collector189.97GB tracked. [Bound/CSV](../../docs/history/wk-runs/wk-cache-bound-20261015.md). Retired9 published payloads/221.20MB; removed completed000746Z bootstrap7 files/links,4.55MB; active inputs retained. [Cleanup/CSV](../../docs/history/wk-runs/wk-bootstrap-retirement-20261016T0213Z.md).
 Active BusyBox `20261015T235314Z`: compiler `99893581b`, image `b2893972db36`; own-body/closure pending. [Launch/CSV](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T235314Z.md). Root compilation: **876/1012**; 93 gains/0 losses. [Compile worklist/CSVs](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T235314Z-compile/analysis.md).
 Completed BusyBox `20261015T215234Z`: original145 regressions: **5 newly admitted /22 advanced phase /1 regressed**;17 now own-admitted,77 unchanged,40 cause/position changes unestablished. [Commit/lane attribution](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T215234Z-result/busybox-145.md).
 Scoped open boundary BusyBox: **783 compiled /154 own-body admitted /18 closure-complete of1,012 (1.78%)**;80% gap792. [Audited result/CSVs](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T215234Z-result/completion.md). Delta compiled/own/closure:+23/+45/+0;own46 gained/1 lost (`clear_inode`);closure1 gained/1 lost. First stops:**46 newly admitted /132 advanced phase (86 caller args,22 fixed-memory,21 indirect;1 each storage/unit-ABI/binding) /8 regressed**. [Every cause/position](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T215234Z-result/first-stop-functions.csv). Scheduler subset:12 logic gains/0 losses; tracing/boot0/0 (separate cohort). Path blockers(overlapping):unchecked `do_no_restart_syscall`909;uncompiled `rep_movs_alternative`890, `delta_to_ns_safe`885, `__d_alloc`883(SC). [Regression owner/input handoff](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T215234Z-result/regression-owner-handoff.csv).
-Compiler handoff: U writer pairing admits9/advances3 (original145:3/2); P preserves18 iterator bindings across image IDs. Production deltas pending. [Named frontier/CSV](../../docs/history/wk-runs/wk-compiler-frontier-readback-20261016T0048Z/analysis.md).
+Compiler handoff: U writer pairing admits9/advances3 (original145:3/2); P preserves18 iterator bindings across image IDs. Production deltas pending. [Named frontier/CSV](../../docs/history/wk-runs/wk-compiler-frontier-readback-20261016T0048Z/analysis.md). [Kind correction/SC worklist](../../docs/history/wk-runs/wk-scheduler-kind-split-20261016T0230Z/analysis.md):29 trace dispatchers excluded from logic; own gains unchanged.

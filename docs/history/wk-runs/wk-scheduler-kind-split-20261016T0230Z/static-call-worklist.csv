@@ -1,0 +1,33 @@
+function,kind,body_llvm_diff,compiled,own_body_admitted,current_cause
+__do_trace_cpu_idle,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_ipi_send_cpu,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_pelt_cfs_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_pelt_cfs_tp.4967,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_pelt_dl_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_pelt_rt_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_pelt_se_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_cpu_capacity_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_dl_replenish_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_dl_server_start_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_dl_server_stop_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_dl_throttle_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_dl_update_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_entry_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_exit_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_migrate_task,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_pi_setprio,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_set_need_resched_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_set_state_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_stat_runtime,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_switch,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_update_nr_running_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_util_est_cfs_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_util_est_se_tp,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_wait_task,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_wake_idle_without_ipi,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_wakeup,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_wakeup_new,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+__do_trace_sched_waking,tracepoint/perf instrumentation,0,True,False,dependency not compiled
+do_task_dead,scheduler logic and initialization,0,True,False,dependency not compiled
+__schedule,scheduler logic and initialization,0,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_cpu_wait_empty,scheduler logic and initialization,0,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage

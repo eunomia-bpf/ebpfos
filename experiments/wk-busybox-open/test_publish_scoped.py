@@ -19,6 +19,7 @@ spec.loader.exec_module(publisher)
 class SchedulerAdmissionKindsTests(unittest.TestCase):
     def test_tracepoint_stubs_and_iterators_stay_out_of_scheduler_logic(self):
         names = ['__probestub_sched_switch', '__traceiter_sched_switch',
+                 '__do_trace_sched_switch', '__do_trace_pelt_cfs_tp.4967',
                  'perf_trace_sched_switch', 'trace_event_raw_event_sched_switch',
                  'trace_raw_output_sched_switch', 'update_curr']
         before = [dict(function=n, own_body_verdict='not_checked', closure_complete=False)
@@ -27,7 +28,7 @@ class SchedulerAdmissionKindsTests(unittest.TestCase):
                  for n in names]
         result = {row['kind']: row for row in publisher.scheduler_admission_kinds(
             before, after, set(names))}
-        self.assertEqual(result['tracepoint/perf instrumentation']['own_body_gains'], 5)
+        self.assertEqual(result['tracepoint/perf instrumentation']['own_body_gains'], 7)
         self.assertEqual(result['scheduler logic and initialization']['own_body_gains'], 1)
         self.assertEqual(sum(row['own_body_gains'] for row in result.values()), len(names))
         self.assertTrue(all(row['new_real_entry_credit'] == 0 for row in result.values()))

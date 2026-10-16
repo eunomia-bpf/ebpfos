@@ -67,18 +67,48 @@ class ModuleDelta(unittest.TestCase):
 
     def test_generated_trace_stubs_dispatch_and_formatters_are_not_logic_gains(self):
         generated = ['__probestub_sched_switch', '__traceiter_sched_switch',
+                     '__do_trace_sched_switch', '__do_trace_pelt_cfs_tp.4967',
                      'perf_trace_sched_switch', 'trace_event_raw_event_sched_switch',
                      'trace_raw_output_sched_switch']
         names = generated + ['__bpf_trace_sched_switch', '__initstub__sched', 'update_curr']
         before = {name: dict(admitted=False, closure_complete=False) for name in names}
         after = {name: dict(admitted=True, closure_complete=True) for name in names}
         result = {row['kind']: row for row in module.admission_kinds(before, after)}
-        self.assertEqual(result['tracepoint/perf instrumentation']['admitted_gains'], 5)
+        self.assertEqual(result['tracepoint/perf instrumentation']['admitted_gains'], 7)
         self.assertEqual(result['trace-forwarding wrappers']['admitted_gains'], 1)
         self.assertEqual(result['boot initstub wrappers']['admitted_gains'], 1)
         self.assertEqual(result['scheduler logic and initialization']['admitted_gains'], 1)
         self.assertEqual(sum(row['admitted_gains'] for row in result.values()), len(names))
         self.assertTrue(all(row['new_real_entry_credit'] == 0 for row in result.values()))
+
+    def test_old_publisher_kind_extracts_refresh_without_changing_verdict_rows(self):
+        from scheduler_kinds import refresh
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);before=root/'before';after=root/'after'
+            before.mkdir();after.mkdir()
+            for output,admitted in [(before,False),(after,True)]:
+                with (output/'functions-01.csv').open('w') as stream:
+                    writer=csv.DictWriter(stream,fieldnames=['module','function','compiled',
+                        'own_body_admitted','closure_complete']);writer.writeheader()
+                    for name in ['__do_trace_sched_switch','update_curr']:
+                        writer.writerow(dict(module='kernel/sched',function=name,compiled=True,
+                            own_body_admitted=admitted,closure_complete=False))
+            source=(after/'functions-01.csv').read_bytes()
+            (after/'analysis.md').write_text('[Own-body gains/losses by function kind](admission-gains-by-kind.csv): old stale split.\n')
+            status=root/'STATUS.md'
+            status.write_text('Target **kernel/sched**: totals unchanged. Own gains/losses: tracepoint/perf instrumentation 0/0; scheduler logic and initialization 2/0. Next pending.\n')
+            paths=refresh(after,before,status)
+            self.assertEqual((after/'functions-01.csv').read_bytes(),source)
+            with (after/'admission-gains-by-kind.csv').open() as stream:
+                rows={r['kind']:r for r in csv.DictReader(stream)}
+            self.assertEqual(rows['tracepoint/perf instrumentation']['admitted_gains'],'1')
+            self.assertEqual(rows['scheduler logic and initialization']['admitted_gains'],'1')
+            self.assertEqual(len(paths),4)
+            self.assertIn('instrumentation 1/0',(after/'analysis.md').read_text())
+            self.assertIn('instrumentation 1/0',status.read_text())
+            self.assertIn('totals unchanged.',status.read_text())
+            self.assertIn('Next pending.',status.read_text())
+            self.assertEqual(len(refresh(after,before)),2)
 
     def test_fresh_child_publishes_complete_compile_snapshot_before_exit(self):
         with tempfile.TemporaryDirectory() as directory:

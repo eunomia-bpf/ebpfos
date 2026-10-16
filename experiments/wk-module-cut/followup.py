@@ -47,6 +47,11 @@ def wait_for_publication(state):
                 from module_inputs import publish as publish_module_inputs
                 retained=publish_module_inputs(raw/'sched',output,
                     ROOT/'experiments/wk-module-cut/large-members.csv')
+                # The measuring parent may have imported an older kind map.
+                # Correct only this reporting split before retiring its inputs.
+                from scheduler_kinds import refresh as refresh_kinds
+                retained += refresh_kinds(output, state.get('previous_output'),
+                                          ROOT/'experiments/wk-whole-kernel/STATUS.md')
                 submit(ROOT,[str(p.relative_to(ROOT)) for p in retained])
                 module_inputs_published=True
             paths=[p for p in output.iterdir() if p.is_file()]
