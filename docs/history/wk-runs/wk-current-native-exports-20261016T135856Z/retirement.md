@@ -1,0 +1,3 @@
+# Retire completed native-bootstrap scratch
+
+Removed the one owned `.build/wk-whole-kernel/wk-current-native-exports-20261016T135856Z` tree after image analysis/counts/import-delta push50f992986: 2 generated parser/serial files,1261568 allocated regular-file bytes. [Actual path extract](retirement.csv). This block sum is an inventory, not net filesystem reclamation. Raw registry/boot/commands and compiler-definition metadata remain; queued consumers reference P's retained original image/definition and raw metadata, not this scratch. No canonical input or active run is removed, and no kernel image was copied/built.

@@ -1,0 +1,15 @@
+metric,value
+image,bd10a03eec3edef8bd002f731a1f3aafb15d43560a59a630b9be171d27690983
+registered_ids,7374
+scheduler_active,wk-sched-compiler-refresh-20261016T134827Z
+BusyBox_active,wk-busybox-open-scope-20261016T113039Z
+full_active,wk-20261016T054519Z
+new_batches_started,0
+old_idle_observer_pid,1209065
+new_idle_observer_pid,1322914
+active_starttimes_preserved,6
+queued_scheduler,True
+queued_BusyBox,True
+guest_cpus,4
+guest_memory_mb,4096
+canonical_copies,0

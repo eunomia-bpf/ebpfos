@@ -1,0 +1,5 @@
+# Queue matching7374-ID compiler definition and guest
+
+After the verified [image analysis](analysis.md), counts and three-import delta are pushed, queue imagebd10a03eec3e plus the matching P compiler definition and newly measured4GiB registry for the next scheduler827 and BusyBox1012 successors. The active134827/113039/full054519 compiler/image pins remain unchanged. No new admission batch or entry/timing credit. [Handoff CSV](handoff.csv).
+
+Only the idle serial observer is reloaded; all six active controller/waiter process start times match. The BusyBox waiter reads its updated plan after the current audited result's publication and generated-input retirement. Committed compiler changes coalesce at each next launch. Four guest CPUs/4GiB and all budgets remain unchanged; actual image/BTF/ELF/loader/authority content keys require matching fresh verdicts. Raw `results/wk-current-native-exports-20261016T135856Z/` retains pre-change state/plan and the actual handoff receipt. Canonical inputs are never copied. The historical2048-versus-upstream256 caveat remains.
