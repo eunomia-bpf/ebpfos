@@ -1,0 +1,11 @@
+metric,value
+before_allocated_bytes,194006872064
+after_allocated_bytes,189999931392
+released_allocated_bytes,4006940672
+removed_blobs,14068
+max_bytes,200000000000
+target_bytes,190000000000
+bounded,True
+protected_blobs,140706
+protected_bytes_at_inventory,29161295872
+report_time_utc,2026-10-16T13:26:12.778034+00:00
