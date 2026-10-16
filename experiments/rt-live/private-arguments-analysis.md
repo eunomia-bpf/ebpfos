@@ -130,3 +130,15 @@ keyword; the corrected deterministic extraction passes. None receives execution
 credit. No guest in this step fails. Entry rollback remains distinct from source
 effect reversal and physical code retirement; old graphs stay resident for
 suspended frames as before.
+
+Publication's first post-commit formatting check finds trailing display spaces
+in normalized zero-operand instruction strings and stops that publisher before
+push. `a282707af` normalizes those CSV fields without changing raw bytes,
+instruction counts or KVM outcomes; the feature commit stays in shared history.
+After both commits are pushed, retire **319,886,020 logical bytes** of completed
+guest/preparation/diagnostic builds and the preceding published BusyBox raw.
+[Retirement](private-arguments-data/retirement.csv). Keep the181-entry
+`compact/current-functions.json` artifacts (two scheduler and eight regenerated
+BusyBox changes plus171 unchanged), current code evidence and the small prior
+poison/source handoff under this raw run's `prior-poison/`. Only two RT build
+roots remain; the shared SDK/provider and native image remain available.

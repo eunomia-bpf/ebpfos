@@ -119,3 +119,9 @@ small preceding code-audit handoff and181-entry JIT exports for the active
 compiler/call-path follow-up. Keep50 final arrival objects/IR/fields and all140
 preceding linked inputs, the cold controller/tools and borrowed provider/SDK;
 there remain only two RT build roots. No active guest input is removed.
+
+After the following [private-call compaction](private-arguments-analysis.md) is
+pushed, this run's raw outputs retire. Its committed analysis/CSVs remain, and
+the still-needed poison input/final IR/fault serial move to
+`results/rt-private-args-20261016-01/prior-poison/`; current JIT/caller evidence
+is retained in that newer raw. No active guest input is removed.
