@@ -368,3 +368,6 @@ The [113039 BusyBox compile checkpoint and counts](../history/wk-runs/wk-busybox
 
 
 The [42-entry secondary-obligation readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/entry-obligations-readback.md) preserves every primary cause while exposing38 missing native text sites beneath argument-context refusals. Independent type-free site queries match all42 members;the other4 have sites. Context repair alone cannot publish those38 through the current entry interface. Keep such overlapping prerequisites as breakdowns rather than adding them to the disjoint first-stop class totals or predicting42 new links. All44 host acceptance decisions remain unchanged;no KVM/admission/activation gain is measured.
+
+
+The [four logic pointee advances/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/pointee-transport-readback.md) move36→35,34→33,34→33 and55→54 while passing the matched native seq_file contract and reaching format-map write refusal. Direction follows actual controlled call/contract evidence,not a larger PC. All four roots still reject;76 remaining class modules are byte-identical. Keep those scoped advances separate from new admissions,closure/link gains and a not-yet-completed whole-census rerun.

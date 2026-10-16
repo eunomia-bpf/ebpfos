@@ -1,0 +1,15 @@
+metric,value
+class_members,80
+instrumentation_members,69
+logic_members,11
+changed_logic_contracts,4
+whole_IR_unchanged,76
+source_instruction_comparisons_equal,80
+paired_source_log_records,8
+raw_logs_inspected_before_retirement,8
+raw_files_reread_by_this_reader,0
+new_original_admissions,0
+new_original_closures,0
+new_links,0
+canonical_scheduler_links,237
+new_WK_KVM_calls,0
