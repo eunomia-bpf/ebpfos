@@ -29,3 +29,7 @@ Inject the same errno at different pre-publication checks and verify that the di
 ## Related lessons
 
 [Complete package preparation](graph-publication-atomicity.md), [original verifier load error](px2-verifier-log-capacity.md), [publication followed by resume failure](publication-success-resume-failure.md).
+
+## Offered update refusal versus resident eligibility, October 16
+
+The [RT cold-refusal repair/CSVs](../../experiments/rt-live/cold-resident-analysis.md) reproduces a later selection error in real four-vCPU KVM. Both immutable graphs load, but reordering complete definitions changes one export's BTF ordinal2→63 without changing any emitted function body. The one-ordinal pair interface refuses `-95`; the old controller drops an independently eligible resident and leaves266 linked. Retrying that resident through unchanged cold entry/ABI checks retains267 while recording the offered refusal separately. A missing-first-export control still refuses `-2` after retry, and normal/forced-failure arms restore all267. Load outcome, offered cold outcome and selected resident outcome are distinct stages; a successful resident retry must not erase the offered failure or mark its artifact current. This adds only cold selection/reporting work, no call-path operation or timing claim. The interface's separate-export resolution and full suspended-stack retirement remain open.

@@ -1,0 +1,4 @@
+control,function,first_load,second_load,offered_cold,selected_cold,first_id,offered_id,retained,active,errors
+reordered update before repair,sched_domains_mutex_lock,0,0,-95,-95,2,63,False,266,0
+reordered update after repair,sched_domains_mutex_lock,0,0,-95,0,2,63,True,267,0
+missing first export remains ineligible,schedule,0,0,-2,-2,-2,-2,False,1,0

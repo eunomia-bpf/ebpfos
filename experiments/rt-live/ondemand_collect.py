@@ -46,7 +46,7 @@ def main():
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
     retained = {name for name, row in loads.items()
                 if row.get('retained_first') == '1' and name in links}
-    # The offered update may have failed admission. Select the actual retained
+    # The offered update may have failed admission or cold linking. Select the actual retained
     # first graph, never publish the rejected second artifact as current.
     selected_rows = {}
     for row in prepared:
@@ -85,6 +85,8 @@ def main():
         loads = records(folder / 'functions.csv.gz')
         assert summary['load_failures'] == sum(
             r['load_first'] != '0' or r['load_second'] != '0' for r in loads)
+        assert summary.get('offered_cold_failures', 0) == sum(
+            r.get('offered_cold_link', '') not in ['', '0'] for r in loads)
         own = {r['function']: r for r in records(folder / 'linked.csv.gz')
                if r['linked'] == '1'}
         kept = {r['function'] for r in loads if r.get('retained_first') == '1'}
@@ -97,7 +99,8 @@ def main():
             for name in kept:
                 load = next(r for r in loads if r['function'] == name)
                 assert load['load_first'] == load['cold_link'] == '0'
-                assert load['load_second'] != '0'
+                assert (load['load_second'] != '0' or
+                        load.get('offered_cold_link', '') not in ['', '0'])
                 assert own[name]['first_target'] == own[name]['second_target']
                 version = versions[name]
                 assert version['first_object'] == version['second_object']
@@ -192,9 +195,12 @@ def main():
                               if line.startswith(('image-link:', 'LLVM ERROR:'))]
                     reason = ' | '.join(errors or lines[-3:])
         if name in loads and (name not in links or name in retained):
-            log = kvm / 'compiled' / (name + ('-second' if name in retained else '-first') + '.verifier.gz')
-            if log.is_file():
-                reason = ' | '.join(read(log).decode(errors='replace').strip().splitlines()[-6:])
+            if load.get('offered_cold_link', '') not in ['', '0']:
+                reason = 'offered cold link refused: ' + load['offered_cold_link']
+            else:
+                log = kvm / 'compiled' / (name + ('-second' if name in retained else '-first') + '.verifier.gz')
+                if log.is_file():
+                    reason = ' | '.join(read(log).decode(errors='replace').strip().splitlines()[-6:])
         outcomes.append(dict(function=name, source_file=candidates[name].get('source_file', ''),
             emitted=row['status'] == 'emitted', linked=name in links,
             newly_linked=name in new, updated=name in updated,
@@ -203,7 +209,8 @@ def main():
             offered_update_accepted=(name in links and name not in retained)
                 if 'next_object' in row else '',
             stage=row.get('stage', ''), load_first=load.get('load_first', ''),
-            load_second=load.get('load_second', ''), reason=reason))
+            load_second=load.get('load_second', ''),
+            offered_cold_link=load.get('offered_cold_link', ''), reason=reason))
     write(args.out / 'candidates.csv', outcomes)
     current = {r['function']: r for r in baseline}
     for row in selected_rows.values():
