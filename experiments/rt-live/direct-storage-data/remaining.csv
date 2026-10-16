@@ -1,0 +1,8 @@
+status,symbol
+live allocation is not bound to kernel storage,sched_core_sysctls
+live allocation is not bound to kernel storage,sched_fair_sysctls
+live allocation is not bound to kernel storage,__sched_clock_stable_early
+live allocation is not bound to kernel storage,task_index_to_char.state_char.7835
+live allocation is not bound to kernel storage,off.24409
+live allocation is not bound to kernel storage,initialized
+live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX

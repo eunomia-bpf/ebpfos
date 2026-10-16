@@ -1,0 +1,12 @@
+metric,value
+whole_originals,827
+whole_active_together,0
+lowered_functions_unchanged,860
+unbound_before,8
+unbound_after,7
+native_types_before,73307
+native_types_after,74163
+native_function_records_preserved,24514
+native_variable_records_preserved,10139
+static_allocations_added,736
+host_controls,50

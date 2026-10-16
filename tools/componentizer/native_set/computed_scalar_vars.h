@@ -3,18 +3,20 @@
 #include "../btf_image.h"
 #include "../scalar_storage_expression.h"
 #include "static_data_identity.h"
+#include "direct_storage_types.h"
 #include <elfutils/libdw.h>
 #include <dwarf.h>
 #include <fcntl.h>
 #include <unistd.h>
 namespace ebpfos::native_set {
-struct ComputedScalar { StaticAllocation allocation; unsigned type; };
+struct ComputedScalar { StaticAllocation allocation; unsigned type; bool direct=false; };
 inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF &image,
     const StaticDataIdentities &allocations) {
   int fd=open(path,O_RDONLY);if(fd<0)return {};
   Dwarf *debug=dwarf_begin(fd,DWARF_C_READ);
   if(!debug){close(fd);return {};}
   std::map<std::string,ComputedScalar> selected;std::set<std::string> ambiguous;
+  DirectStorageTypes directTypes(image);
   auto scalarType=[&](auto &&self,Dwarf_Die die,unsigned depth)->unsigned {
     if(depth>16 || dwarf_haschildren(&die))return 0;
     unsigned tag=dwarf_tag(&die),kind=0;
@@ -54,7 +56,7 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
     if(dwarf_tag(&die)==DW_TAG_variable && !dwarf_haschildren(&die)) {
       Dwarf_Attribute location,typeAttr;Dwarf_Die type;Dwarf_Op *ops;size_t count;
       if(dwarf_attr(&die,DW_AT_location,&location) &&
-          !dwarf_getlocation(&location,&ops,&count) && count>=3 &&
+          !dwarf_getlocation(&location,&ops,&count) && (count==1 || count>=3) &&
           dwarf_attr(&die,DW_AT_type,&typeAttr) && dwarf_formref_die(&typeAttr,&type)) {
         Dwarf_Addr address=0;bool located=false;
         if(ops[0].atom==DW_OP_addr){address=ops[0].number;located=true;}
@@ -63,13 +65,13 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
           located=!dwarf_getlocation_attr(&location,ops,&absolute) &&
               !dwarf_formaddr(&absolute,&address);
         }
-        unsigned id=scalarType(scalarType,type,0);
+        unsigned id=count==1?directTypes.find(type):scalarType(scalarType,type,0);
         auto bytes=id?btf__resolve_size(image.data,id):0;
         std::vector<StorageValueOperation> expression;
         for(size_t i=1;i<count;++i)expression.push_back({ops[i].atom,ops[i].number});
-        if(located && bytes>0 && identityScalarStorage(expression,bytes))
+        if(located && bytes>0 && (count==1 || identityScalarStorage(expression,bytes)))
           if(auto allocation=allocations.allocationAt(address,bytes)) {
-            auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id});
+            auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id,count==1});
             if(!inserted && entry->second.type!=id)ambiguous.insert(allocation->name);
           }
       }

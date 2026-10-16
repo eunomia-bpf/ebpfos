@@ -73,7 +73,7 @@ def main():
         for arm,encoder in [('before',a.before),('after',a.after)]:
             target=d/(arm+'.btf');r=run(mode+'-'+arm,[encoder,d/'image',d/'old.btf',target]);outputs[arm]=[line.split(b'\t')[0].decode()for line in r.stdout.splitlines()]
         assert not outputs['before'],(mode,outputs)
-        assert sorted(outputs['after'])==(['g_'+x[0]for x in sorted(defs)]if mode=='poc'else []),(mode,outputs)
+        assert sorted(outputs['after'])==(['g_'+x[0]for x in sorted(defs)]if mode=='poc'else ['g_bool']if mode=='direct'else []),(mode,outputs)
         if mode=='poc':
             run('poc-bound-image',['llvm-objcopy-18','--update-section=.BTF='+str(d/'after.btf'),d/'image',d/'after-image'])
             for arm,plugin in [('before',a.before_globals),('after',a.after_globals)]:

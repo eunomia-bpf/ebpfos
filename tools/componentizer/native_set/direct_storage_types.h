@@ -1,0 +1,175 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../btf_image.h"
+#include <elfutils/libdw.h>
+#include <dwarf.h>
+#include <cstdint>
+#include <optional>
+
+namespace ebpfos::native_set {
+// Recover omitted direct-location descriptions through the existing native
+// type graph. This creates no type or allocation. Unsupported DWARF forms,
+// annotations and ambiguous nominal records retain their refusal.
+class DirectStorageTypes {
+  BTF &image;
+  std::map<std::pair<uintptr_t,unsigned>,bool> matched;
+  std::vector<std::pair<Dwarf_Die,unsigned>> records;
+  static bool number(Dwarf_Die die,unsigned attr,Dwarf_Word &value) {
+    Dwarf_Attribute record;
+    return dwarf_attr(&die,attr,&record) && !dwarf_formudata(&record,&value);
+  }
+  static std::optional<Dwarf_Die> referenced(Dwarf_Die die) {
+    Dwarf_Attribute record;Dwarf_Die target;
+    if(!dwarf_attr(&die,DW_AT_type,&record) || !dwarf_formref_die(&record,&target))return {};
+    return target;
+  }
+  bool array(Dwarf_Die element,const std::vector<uint64_t> &dimensions,
+      unsigned dimension,unsigned id,unsigned depth) {
+    if(depth>64)return false;
+    if(dimension==dimensions.size())return matches(element,id,depth+1);
+    auto *type=image.type(id);
+    return type && btf_is_array(type) && !image.storageDeclTags.count(id) &&
+        dimensions[dimension]==btf_array(type)->nelems &&
+        array(element,dimensions,dimension+1,btf_array(type)->type,depth+1);
+  }
+  bool compare(Dwarf_Die die,unsigned id,unsigned depth) {
+    if(depth>64)return false;
+    auto *type=image.type(id);
+    if(!type || image.storageDeclTags.count(id))return false;
+    unsigned tag=dwarf_tag(&die),kind=btf_kind(type);
+    const char *raw=dwarf_diename(&die);std::string name=raw?raw:"";
+    Dwarf_Word bytes=0;
+    if(tag==DW_TAG_base_type) {
+      if(!btf_is_int(type) || name!=image.name(id) || dwarf_haschildren(&die) ||
+          !number(die,DW_AT_byte_size,bytes) || !bytes || bytes>8 ||
+          type->size!=bytes || btf_int_bits(type)!=bytes*8 || btf_int_offset(type))return false;
+      Dwarf_Word encoding=0;if(!number(die,DW_AT_encoding,encoding))return false;
+      unsigned flags;
+      switch(encoding) {
+        case DW_ATE_boolean:flags=BTF_INT_BOOL;break;
+        case DW_ATE_signed:flags=BTF_INT_SIGNED;break;
+        case DW_ATE_unsigned:flags=0;break;
+        case DW_ATE_signed_char:flags=BTF_INT_SIGNED|BTF_INT_CHAR;break;
+        case DW_ATE_unsigned_char:flags=BTF_INT_CHAR;break;
+        default:return false;
+      }
+      // Native BTF commonly omits the optional CHAR display marker. Keep
+      // the C name, sign, boolean encoding and complete bit extent exact.
+      return (btf_int_encoding(type)&~BTF_INT_CHAR)==(flags&~BTF_INT_CHAR);
+    }
+    if(tag==DW_TAG_typedef || tag==DW_TAG_const_type ||
+        tag==DW_TAG_volatile_type || tag==DW_TAG_restrict_type || tag==DW_TAG_pointer_type) {
+      unsigned expected=tag==DW_TAG_typedef?BTF_KIND_TYPEDEF:
+          tag==DW_TAG_const_type?BTF_KIND_CONST:tag==DW_TAG_volatile_type?BTF_KIND_VOLATILE:
+          tag==DW_TAG_restrict_type?BTF_KIND_RESTRICT:BTF_KIND_PTR;
+      if(kind!=expected || dwarf_haschildren(&die) ||
+          (tag==DW_TAG_typedef && name!=image.name(id)))return false;
+      if(tag==DW_TAG_pointer_type) {
+        Dwarf_Die unit;uint8_t addressSize=0;Dwarf_Attribute addressClass;
+        if(!dwarf_diecu(&die,&unit,&addressSize,nullptr) || addressSize!=8 ||
+            dwarf_attr(&die,DW_AT_address_class,&addressClass) ||
+            (number(die,DW_AT_byte_size,bytes) && bytes!=8))return false;
+      }
+      auto child=referenced(die);
+      return child ? matches(*child,type->type,depth+1) : tag==DW_TAG_pointer_type && !type->type;
+    }
+    if(tag==DW_TAG_array_type) {
+      if(!btf_is_array(type))return false;
+      auto element=referenced(die);if(!element)return false;
+      std::vector<uint64_t> dimensions;Dwarf_Die child;
+      if(dwarf_child(&die,&child))return false;
+      do {
+        if(dwarf_tag(&child)!=DW_TAG_subrange_type || dwarf_haschildren(&child))return false;
+        Dwarf_Word lower=0,count=0;Dwarf_Attribute bound;
+        if(dwarf_attr(&child,DW_AT_lower_bound,&bound) &&
+            (!number(child,DW_AT_lower_bound,lower) || lower))return false;
+        if(!number(child,DW_AT_count,count)) {
+          if(dwarf_attr(&child,DW_AT_count,&bound))return false;
+          if(!number(child,DW_AT_upper_bound,count) || count==UINT64_MAX)return false;
+          ++count;
+        }
+        if(!count || count>UINT32_MAX)return false;
+        dimensions.push_back(count);
+      } while(!dwarf_siblingof(&child,&child));
+      return array(*element,dimensions,0,id,depth+1);
+    }
+    if(tag!=DW_TAG_structure_type && tag!=DW_TAG_union_type)return false;
+    if(kind!=(tag==DW_TAG_structure_type?BTF_KIND_STRUCT:BTF_KIND_UNION) ||
+        name.empty() || name!=image.name(id) || !number(die,DW_AT_byte_size,bytes) ||
+        bytes!=type->size)return false;
+    Dwarf_Attribute annotation;
+    if(dwarf_attr(&die,DW_AT_declaration,&annotation))return false;
+    unsigned index=0;Dwarf_Die member;
+    if(!dwarf_child(&die,&member))do {
+      if(dwarf_tag(&member)!=DW_TAG_member || dwarf_haschildren(&member) ||
+          index>=btf_vlen(type) || btf_member_bitfield_size(type,index) ||
+          dwarf_attr(&member,DW_AT_bit_size,&annotation) ||
+          dwarf_attr(&member,DW_AT_data_bit_offset,&annotation) ||
+          dwarf_attr(&member,DW_AT_bit_offset,&annotation))return false;
+      const char *field=dwarf_diename(&member);auto native=btf_members(type)[index];
+      if(!field || llvm::StringRef(field)!=btf__name_by_offset(image.data,native.name_off))return false;
+      Dwarf_Word offset=0;
+      bool location=number(member,DW_AT_data_member_location,offset);
+      if((tag==DW_TAG_structure_type && !location) ||
+          (!location && dwarf_attr(&member,DW_AT_data_member_location,&annotation)))return false;
+      if(offset>UINT64_MAX/8 || offset*8!=btf_member_bit_offset(type,index))return false;
+      auto child=referenced(member);
+      if(!child || !matches(*child,native.type,depth+1))return false;
+      ++index;
+    } while(!dwarf_siblingof(&member,&member));
+    if(index!=btf_vlen(type))return false;
+    records.push_back({die,id});return true;
+  }
+  bool matches(Dwarf_Die die,unsigned id,unsigned depth) {
+    auto key=std::make_pair(reinterpret_cast<uintptr_t>(die.addr),id);
+    if(auto old=matched.find(key);old!=matched.end())return old->second;
+    // Native recursive C records close at the same DIE/type pair. Every
+    // enclosing kind, field, qualifier and contract still has to match.
+    matched[key]=true;bool result=compare(die,id,depth);matched[key]=result;return result;
+  }
+public:
+  explicit DirectStorageTypes(BTF &types):image(types) {}
+  unsigned find(Dwarf_Die die) {
+    unsigned tag=dwarf_tag(&die),kind=0;
+    switch(tag) {
+      case DW_TAG_base_type:kind=BTF_KIND_INT;break;
+      case DW_TAG_typedef:kind=BTF_KIND_TYPEDEF;break;
+      case DW_TAG_const_type:kind=BTF_KIND_CONST;break;
+      case DW_TAG_volatile_type:kind=BTF_KIND_VOLATILE;break;
+      case DW_TAG_restrict_type:kind=BTF_KIND_RESTRICT;break;
+      case DW_TAG_pointer_type:kind=BTF_KIND_PTR;break;
+      case DW_TAG_array_type:kind=BTF_KIND_ARRAY;break;
+      case DW_TAG_structure_type:kind=BTF_KIND_STRUCT;break;
+      case DW_TAG_union_type:kind=BTF_KIND_UNION;break;
+      default:return 0;
+    }
+    const char *raw=dwarf_diename(&die);std::string name=raw?raw:"";
+    unsigned result=0;
+    for(unsigned id:image.find(kind,name)) {
+      // Coinductive assumptions belong to one complete root comparison.
+      // A failed root must never leave a successful dependent cycle cached.
+      matched.clear();records.clear();if(!matches(die,id,0))continue;
+      bool unique=true;
+      if(kind!=BTF_KIND_STRUCT && kind!=BTF_KIND_UNION) {
+        auto reached=records;
+        for(auto [record,native]:reached) {
+          for(unsigned other:image.find(btf_kind(image.type(native)),image.name(native))) {
+            if(other==native)continue;
+            matched.clear();records.clear();
+            if(matches(record,other,0)){unique=false;break;}
+          }
+          if(!unique)break;
+        }
+      }
+      if(!unique)continue;
+      if(result) {
+        std::set<std::pair<unsigned,unsigned>> graph;
+        if(!image.sameGraph(result,id,graph))return 0;
+        // Duplicate nominal records are different native interfaces.
+        for(auto [a,b]:graph)if(a!=b && (btf_is_struct(image.type(a)) || btf_is_union(image.type(a))))return 0;
+      } else result=id;
+    }
+    return result;
+  }
+};
+} // namespace ebpfos::native_set

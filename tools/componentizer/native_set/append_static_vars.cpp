@@ -124,6 +124,9 @@ int main(int argc,char **argv) {
   for(auto scalar:native_set::computedScalarVariables(argv[1],old,locals)) {
     auto a=scalar.allocation;
     if(!old.find(BTF_KIND_VAR,a.name).empty() || selected.count(a.name))continue;
+    // Fresh explicit descriptions retain their own layout/contract refusals.
+    // Direct DWARF fills omissions; it does not override those descriptions.
+    if(scalar.direct && !fresh.find(BTF_KIND_VAR,a.name).empty())continue;
     auto sections=old.find(BTF_KIND_DATASEC,a.section);if(sections.size()!=1)continue;
     unsigned sec=sections.front();if(!retained.count(sec))continue;
     auto overlaps=[&](btf_var_secinfo c) {
