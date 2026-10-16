@@ -3,6 +3,9 @@
 #include "../debug_linkage.h"
 #include "../idioms/constant_word_division.h"
 #include "../idioms/parallel_pointer_selects.h"
+#include "../idioms/finite_effect_loops.h"
+#include "llvm/Transforms/InstCombine/InstCombine.h"
+#include "llvm/Transforms/Scalar/SimplifyCFG.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
@@ -85,10 +88,25 @@ static unsigned externalGlobals(llvm::Module &module) {
  debug.finalize();return count;
 }
 struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
- llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
+ llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
   bool changed = externalGlobals(module)!=0;
   changed |= ebpfos::lowerConstantWordDivision(module)!=0;
   changed |= ebpfos::resolveParallelPointerSelections(module)!=0;
+  if(llvm::Triple(module.getTargetTriple()).isBPF()) {
+   auto &functions=analyses.getResult<llvm::FunctionAnalysisManagerModuleProxy>(module).getManager();
+   for(auto &function:module)if(!function.isDeclaration()) {
+    // Earlier module rewrites can have changed scalar operands or CFG.
+    functions.invalidate(function,llvm::PreservedAnalyses::none());
+    ebpfos::FiniteEffectLoops partial(true);auto preserved=partial.run(function,functions);
+    functions.invalidate(function,preserved);
+    if(!preserved.areAllPreserved())changed=true;
+    if(partial.unrolled) {
+     llvm::FunctionPassManager cleanup;
+     cleanup.addPass(llvm::InstCombinePass());cleanup.addPass(llvm::SimplifyCFGPass());
+     cleanup.run(function,functions);functions.invalidate(function,llvm::PreservedAnalyses::none());
+    }
+   }
+  }
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even

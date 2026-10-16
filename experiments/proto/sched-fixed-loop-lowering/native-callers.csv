@@ -1,0 +1,2 @@
+function,address,bytes,instruction
+sched_init,ffffffff81d03ad7,e8848066ff,call   ffffffff8136bb60 <init_rt_rq>

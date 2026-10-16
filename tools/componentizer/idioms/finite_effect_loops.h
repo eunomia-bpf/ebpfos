@@ -16,17 +16,21 @@
 namespace ebpfos {
 struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
   bool unrolled=false;
+  bool partial=false;
+  explicit FiniteEffectLoops(bool partial=false):partial(partial) {}
   llvm::PreservedAnalyses run(llvm::Function &function,
                               llvm::FunctionAnalysisManager &analyses) {
     using namespace llvm;
     unrolled=false;
+    if(partial && (function.hasOptNone() || function.hasMinSize()))
+      return PreservedAnalyses::all();
     auto &loops = analyses.getResult<LoopAnalysis>(function);
     auto &evolution = analyses.getResult<ScalarEvolutionAnalysis>(function);
     auto &dominators = analyses.getResult<DominatorTreeAnalysis>(function);
     auto &assumptions = analyses.getResult<AssumptionAnalysis>(function);
     auto &target = analyses.getResult<TargetIRAnalysis>(function);
     auto &remarks = analyses.getResult<OptimizationRemarkEmitterAnalysis>(function);
-    struct Plan { Loop *loop; unsigned trips; };
+    struct Plan { Loop *loop; unsigned trips, factor; };
     SmallVector<Plan> plans;
     for (Loop *loop : loops.getLoopsInPreorder()) {
       // Single exiting latch and an exact backedge count: no guessed bound,
@@ -34,23 +38,35 @@ struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
       if (!loop->getSubLoops().empty() ||
           loop->getExitingBlock() != loop->getLoopLatch()) continue;
       auto *count = dyn_cast<SCEVConstant>(evolution.getBackedgeTakenCount(loop));
-      if (!count || count->getAPInt().getActiveBits() > 4) continue;
+      if (!count || count->getAPInt().getActiveBits() > (partial?10:4)) continue;
       unsigned trips = count->getAPInt().getZExtValue() + 1;
+      if(partial && (trips<16 || trips%4 || loop->getNumBlocks()!=1))continue;
+      // Source unroll directives and an earlier partial expansion remain
+      // authoritative. This is a code-size choice, never an execution cap.
+      if(partial && loop->getLoopID() &&
+         (GetUnrollMetadata(loop->getLoopID(),"llvm.loop.unroll.disable") ||
+          GetUnrollMetadata(loop->getLoopID(),"llvm.loop.unroll.full") ||
+          GetUnrollMetadata(loop->getLoopID(),"llvm.loop.unroll.count")))continue;
       unsigned instructions = 0;
-      bool effect = false, duplicatable = true;
+      bool effect = false, store = false, duplicatable = true;
       for (BasicBlock *block : loop->blocks()) {
         for (Instruction &instruction : *block) {
           if (isa<DbgInfoIntrinsic>(instruction)) continue;
           ++instructions;
           effect |= instruction.mayWriteToMemory();
+          store |= isa<StoreInst>(instruction);
           if (auto *call = dyn_cast<CallBase>(&instruction))
             duplicatable &= !call->cannotDuplicate() && !call->isConvergent();
         }
       }
       // A compiler code-size policy, unrelated to verifier limits. The
       // upstream transform preserves every volatile/atomic operation.
-      if (!effect || !duplicatable || instructions > 512 / trips) continue;
-      plans.push_back({loop, trips});
+      // Keep optsize on the function; bounded partial expansion spends at
+      // most128 IR instructions, versus the existing full-effect budget512.
+      unsigned factor=partial?4:trips;
+      if (!effect || !duplicatable || (partial && !store) ||
+          instructions > (partial?128:512) / factor) continue;
+      plans.push_back({loop, trips, factor});
     }
     bool changed = false;
     for (auto plan : plans) {
@@ -62,13 +78,17 @@ struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
       if(!plan.loop->isLoopSimplifyForm())continue;
       changed |= formLCSSARecursively(*plan.loop, dominators, &loops, &evolution);
       auto result = UnrollLoop(plan.loop,
-          {plan.trips, true, false, false, false, false}, &loops, &evolution,
+          {plan.factor, true, false, false, false, false}, &loops, &evolution,
           &dominators, &assumptions, &target, &remarks, true);
       if (result != LoopUnrollResult::Unmodified) {
         changed = true;
         unrolled = true;
-        errs() << "finite_effect_loop " << function.getName()
-               << " trips=" << plan.trips << '\n';
+        if(partial && result==LoopUnrollResult::PartiallyUnrolled)
+          plan.loop->setLoopAlreadyUnrolled();
+        errs() << (partial?"partial_effect_loop ":"finite_effect_loop ") << function.getName()
+               << " trips=" << plan.trips;
+        if(partial)errs()<<" factor="<<plan.factor;
+        errs()<<'\n';
       }
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

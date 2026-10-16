@@ -1,0 +1,7 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes
+baseline,0,372,143,3531,44344,23214
+grouped,0,372,143,3563,43944,23344
+replacement-baseline,0,372,143,3531,44344,23214
+replacement-grouped,0,372,143,3563,43944,23344
+switch-first,0,372,143,3563,43944,23344
+switch-second,0,372,143,3563,43944,23344

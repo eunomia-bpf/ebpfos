@@ -1,0 +1,13 @@
+case,rewritten,expected,passed
+sixteen,1,1,True
+sixty-four,1,1,True
+hundred,1,1,True
+nonmultiple,0,0,True
+unknown,0,0,True
+no-store,0,0,True
+source-disable,0,0,True
+size,0,0,True
+optnone,0,0,True
+large,0,0,True
+cannot-duplicate,0,0,True
+convergent,0,0,True

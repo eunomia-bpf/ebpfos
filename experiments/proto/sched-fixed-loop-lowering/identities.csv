@@ -1,0 +1,8 @@
+path,bytes,sha256
+.build/rt-scheduler-frontier-20261015-07/closed-component/component-final.bc,22788172,198de01028c5d5cc535308b3604aa618d586d629890bc5a86b84dbbe96cb148b
+.build/rt-scheduler-frontier-20261015-07/closed-component/fields.tsv,9303,a403e8d3a67846fe6f3e7d3281ffbd66de704495978aa91ac9149d9a39f39b16
+.build/rt-scheduler-frontier-20261015-07/closed-component/entry-sites.json,27414,cc826e3169e1fea8f6dee369593bd831be4fd84fc248aaa111ef5912190da2f7
+.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/vmlinux,70997552,d33310104045b143a8927c150c6c0550b5a8178c6c0de56ad44036111f0da524
+.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/arch/x86/boot/bzImage,3310592,da123ff079d62ae1bcf958236f855405aca7c4436113a0da02e3586805b0331f
+results/proto-sched-fixed-loop-lowering-20261016-01/work/baseline.o,10261408,888c9205490468bf901f3e2e59c57bb4f93da0eff803a84596b14d28aadc792f
+results/proto-sched-fixed-loop-lowering-20261016-01/work/grouped.o,10262280,40acec20bf7cbf5f2f0e7b8f19499da29735ba295dd469d02ef653a0cb7e7ae6

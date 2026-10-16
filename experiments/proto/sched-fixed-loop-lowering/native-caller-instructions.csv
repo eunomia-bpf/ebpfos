@@ -1,0 +1,158 @@
+function,address,bytes,instruction
+sched_init,ffffffff81d039b0,f30f1efa,endbr64
+sched_init,ffffffff81d039b4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+sched_init,ffffffff81d039b9,48c7c060957a81,"mov    $0xffffffff817a9560,%rax"
+sched_init,ffffffff81d039c0,483d48967a81,"cmp    $0xffffffff817a9648,%rax"
+sched_init,ffffffff81d039c6,0f8306030000,jae    ffffffff81d03cd2 <sched_init+0x322>
+sched_init,ffffffff81d039cc,48c7c048967a81,"mov    $0xffffffff817a9648,%rax"
+sched_init,ffffffff81d039d3,483d30977a81,"cmp    $0xffffffff817a9730,%rax"
+sched_init,ffffffff81d039d9,0f83f5020000,jae    ffffffff81d03cd4 <sched_init+0x324>
+sched_init,ffffffff81d039df,48c7c030977a81,"mov    $0xffffffff817a9730,%rax"
+sched_init,ffffffff81d039e6,483d18987a81,"cmp    $0xffffffff817a9818,%rax"
+sched_init,ffffffff81d039ec,0f83e4020000,jae    ffffffff81d03cd6 <sched_init+0x326>
+sched_init,ffffffff81d039f2,48c7c018987a81,"mov    $0xffffffff817a9818,%rax"
+sched_init,ffffffff81d039f9,483d00997a81,"cmp    $0xffffffff817a9900,%rax"
+sched_init,ffffffff81d039ff,0f83d3020000,jae    ffffffff81d03cd8 <sched_init+0x328>
+sched_init,ffffffff81d03a05,55,push   %rbp
+sched_init,ffffffff81d03a06,4889e5,"mov    %rsp,%rbp"
+sched_init,ffffffff81d03a09,4157,push   %r15
+sched_init,ffffffff81d03a0b,4156,push   %r14
+sched_init,ffffffff81d03a0d,4155,push   %r13
+sched_init,ffffffff81d03a0f,4154,push   %r12
+sched_init,ffffffff81d03a11,53,push   %rbx
+sched_init,ffffffff81d03a12,b800010000,"mov    $0x100,%eax"
+sched_init,ffffffff81d03a17,48c7c14861c081,"mov    $0xffffffff81c06148,%rcx"
+sched_init,ffffffff81d03a1e,c741f800000000,"movl   $0x0,-0x8(%rcx)"
+sched_init,ffffffff81d03a25,488909,"mov    %rcx,(%rcx)"
+sched_init,ffffffff81d03a28,48894908,"mov    %rcx,0x8(%rcx)"
+sched_init,ffffffff81d03a2c,4883c118,"add    $0x18,%rcx"
+sched_init,ffffffff81d03a30,48ffc8,dec    %rax
+sched_init,ffffffff81d03a33,75e9,jne    ffffffff81d03a1e <sched_init+0x6e>
+sched_init,ffffffff81d03a35,48c7c77021e081,"mov    $0xffffffff81e02170,%rdi"
+sched_init,ffffffff81d03a3c,e8fffb57ff,call   ffffffff81283640 <init_rootdomain>
+sched_init,ffffffff81d03a41,c70525e70f0001000000,"movl   $0x1,0xfe725(%rip)        # ffffffff81e02170 <def_root_domain>"
+sched_init,ffffffff81d03a4b,4531ff,"xor    %r15d,%r15d"
+sched_init,ffffffff81d03a4e,31c9,"xor    %ecx,%ecx"
+sched_init,ffffffff81d03a50,0fb6158143abff,"movzbl -0x54bc7f(%rip),%edx        # ffffffff817b7dd8 <__cpu_possible_mask>"
+sched_init,ffffffff81d03a57,48c7c0ffffffff,"mov    $0xffffffffffffffff,%rax"
+sched_init,ffffffff81d03a5e,48d3e0,"shl    %cl,%rax"
+sched_init,ffffffff81d03a61,21d0,"and    %edx,%eax"
+sched_init,ffffffff81d03a63,0f8480010000,je     ffffffff81d03be9 <sched_init+0x239>
+sched_init,ffffffff81d03a69,f34c0fbce8,"tzcnt  %rax,%r13"
+sched_init,ffffffff81d03a6e,4183fd07,"cmp    $0x7,%r13d"
+sched_init,ffffffff81d03a72,0f8771010000,ja     ffffffff81d03be9 <sched_init+0x239>
+sched_init,ffffffff81d03a78,4489e8,"mov    %r13d,%eax"
+sched_init,ffffffff81d03a7b,4c8b24c5e07d7b81,"mov    -0x7e848220(,%rax,8),%r12"
+sched_init,ffffffff81d03a83,498d9c2480e0de81,"lea    -0x7e211f80(%r12),%rbx"
+sched_init,ffffffff81d03a8b,44897b48,"mov    %r15d,0x48(%rbx)"
+sched_init,ffffffff81d03a8f,44893b,"mov    %r15d,(%rbx)"
+sched_init,ffffffff81d03a92,4c89bb280b0000,"mov    %r15,0xb28(%rbx)"
+sched_init,ffffffff81d03a99,488b05a03ff0ff,"mov    -0xfc060(%rip),%rax        # ffffffff81c07a40 <jiffies>"
+sched_init,ffffffff81d03aa0,b9e3040000,"mov    $0x4e3,%ecx"
+sched_init,ffffffff81d03aa5,4801c8,"add    %rcx,%rax"
+sched_init,ffffffff81d03aa8,488983200b0000,"mov    %rax,0xb20(%rbx)"
+sched_init,ffffffff81d03aaf,4c89bbc8000000,"mov    %r15,0xc8(%rbx)"
+sched_init,ffffffff81d03ab6,4c89bbc0000000,"mov    %r15,0xc0(%rbx)"
+sched_init,ffffffff81d03abd,48c783b00000000000f0ff,"movq   $0xfffffffffff00000,0xb0(%rbx)"
+sched_init,ffffffff81d03ac8,4489bb40010000,"mov    %r15d,0x140(%rbx)"
+sched_init,ffffffff81d03acf,498dbc2400e2de81,"lea    -0x7e211e00(%r12),%rdi"
+sched_init,ffffffff81d03ad7,e8848066ff,call   ffffffff8136bb60 <init_rt_rq>
+sched_init,ffffffff81d03adc,4d8db42480e8de81,"lea    -0x7e211780(%r12),%r14"
+sched_init,ffffffff81d03ae4,4d897e08,"mov    %r15,0x8(%r14)"
+sched_init,ffffffff81d03ae8,4d893e,"mov    %r15,(%r14)"
+sched_init,ffffffff81d03aeb,4d897e18,"mov    %r15,0x18(%r14)"
+sched_init,ffffffff81d03aef,4d897e20,"mov    %r15,0x20(%r14)"
+sched_init,ffffffff81d03af3,41c6462800,"movb   $0x0,0x28(%r14)"
+sched_init,ffffffff81d03af8,4d897e30,"mov    %r15,0x30(%r14)"
+sched_init,ffffffff81d03afc,4d897e38,"mov    %r15,0x38(%r14)"
+sched_init,ffffffff81d03b00,4d897e40,"mov    %r15,0x40(%r14)"
+sched_init,ffffffff81d03b04,4d897e48,"mov    %r15,0x48(%r14)"
+sched_init,ffffffff81d03b08,4c89f7,"mov    %r14,%rdi"
+sched_init,ffffffff81d03b0b,e870a284ff,call   ffffffff8154dd80 <init_dl_rq_bw_ratio>
+sched_init,ffffffff81d03b10,49c7869001000000997a81,"movq   $0xffffffff817a9900,0x190(%r14)"
+sched_init,ffffffff81d03b1b,4d89be08020000,"mov    %r15,0x208(%r14)"
+sched_init,ffffffff81d03b22,4d89be10020000,"mov    %r15,0x210(%r14)"
+sched_init,ffffffff81d03b29,48c7430800040000,"movq   $0x400,0x8(%rbx)"
+sched_init,ffffffff81d03b31,49c786180200001896c281,"movq   $0xffffffff81c29618,0x218(%r14)"
+sched_init,ffffffff81d03b3c,4589be30020000,"mov    %r15d,0x230(%r14)"
+sched_init,ffffffff81d03b43,488b05f63ef0ff,"mov    -0xfc10a(%rip),%rax        # ffffffff81c07a40 <jiffies>"
+sched_init,ffffffff81d03b4a,49898698010000,"mov    %rax,0x198(%r14)"
+sched_init,ffffffff81d03b51,4589be34020000,"mov    %r15d,0x234(%r14)"
+sched_init,ffffffff81d03b58,4589ae68020000,"mov    %r13d,0x268(%r14)"
+sched_init,ffffffff81d03b5f,4589be6c020000,"mov    %r15d,0x26c(%r14)"
+sched_init,ffffffff81d03b66,4d89be00030000,"mov    %r15,0x300(%r14)"
+sched_init,ffffffff81d03b6d,8b051985feff,"mov    -0x17ae7(%rip),%eax        # ffffffff81cec08c <sysctl_sched_migration_cost>"
+sched_init,ffffffff81d03b73,8d0c00,"lea    (%rax,%rax,1),%ecx"
+sched_init,ffffffff81d03b76,49898e08030000,"mov    %rcx,0x308(%r14)"
+sched_init,ffffffff81d03b7d,49898610030000,"mov    %rax,0x310(%r14)"
+sched_init,ffffffff81d03b84,4d8db424f0eade81,"lea    -0x7e211510(%r12),%r14"
+sched_init,ffffffff81d03b8c,4d8936,"mov    %r14,(%r14)"
+sched_init,ffffffff81d03b8f,4d897608,"mov    %r14,0x8(%r14)"
+sched_init,ffffffff81d03b93,4889df,"mov    %rbx,%rdi"
+sched_init,ffffffff81d03b96,48c7c67021e081,"mov    $0xffffffff81e02170,%rsi"
+sched_init,ffffffff81d03b9d,e8be2658ff,call   ffffffff81286260 <rq_attach_root>
+sched_init,ffffffff81d03ba2,4d89bea8000000,"mov    %r15,0xa8(%r14)"
+sched_init,ffffffff81d03ba9,4589be08010000,"mov    %r15d,0x108(%r14)"
+sched_init,ffffffff81d03bb0,4d8db424e8e8de81,"lea    -0x7e211718(%r12),%r14"
+sched_init,ffffffff81d03bb8,4c89f7,"mov    %r14,%rdi"
+sched_init,ffffffff81d03bbb,e8306761ff,call   ffffffff8131a2f0 <init_dl_entity>
+sched_init,ffffffff81d03bc0,49899ef8000000,"mov    %rbx,0xf8(%r14)"
+sched_init,ffffffff81d03bc7,49c78600010000a0df5481,"movq   $0xffffffff8154dfa0,0x100(%r14)"
+sched_init,ffffffff81d03bd2,4d89be08030000,"mov    %r15,0x308(%r14)"
+sched_init,ffffffff81d03bd9,41ffc5,inc    %r13d
+sched_init,ffffffff81d03bdc,4963cd,"movslq %r13d,%rcx"
+sched_init,ffffffff81d03bdf,4883f908,"cmp    $0x8,%rcx"
+sched_init,ffffffff81d03be3,0f8267feffff,jb     ffffffff81d03a50 <sched_init+0xa0>
+sched_init,ffffffff81d03be9,833d506bfdff05,"cmpl   $0x5,-0x294b0(%rip)        # ffffffff81cda740 <init_task+0x300>"
+sched_init,ffffffff81d03bf0,750c,jne    ffffffff81d03bfe <sched_init+0x24e>
+sched_init,ffffffff81d03bf2,b855555555,"mov    $0x55555555,%eax"
+sched_init,ffffffff81d03bf7,b9000c0000,"mov    $0xc00,%ecx"
+sched_init,ffffffff81d03bfc,eb1f,jmp    ffffffff81d03c1d <sched_init+0x26d>
+sched_init,ffffffff81d03bfe,8b05ac68fdff,"mov    -0x29754(%rip),%eax        # ffffffff81cda4b0 <init_task+0x70>"
+sched_init,ffffffff81d03c04,83c09c,"add    $0xffffff9c,%eax"
+sched_init,ffffffff81d03c07,4898,cltq
+sched_init,ffffffff81d03c09,8b0c85700d7481,"mov    -0x7e8bf290(,%rax,4),%ecx"
+sched_init,ffffffff81d03c10,c1e10a,"shl    $0xa,%ecx"
+sched_init,ffffffff81d03c13,4863c9,"movslq %ecx,%rcx"
+sched_init,ffffffff81d03c16,8b0485100e7481,"mov    -0x7e8bf1f0(,%rax,4),%eax"
+sched_init,ffffffff81d03c1d,48890d9c68fdff,"mov    %rcx,-0x29764(%rip)        # ffffffff81cda4c0 <init_task+0x80>"
+sched_init,ffffffff81d03c24,4889059d68fdff,"mov    %rax,-0x29763(%rip)        # ffffffff81cda4c8 <init_task+0x88>"
+sched_init,ffffffff81d03c2b,8b058f5bf2ff,"mov    -0xda471(%rip),%eax        # ffffffff81c297c0 <sysctl_sched_base_slice>"
+sched_init,ffffffff81d03c31,4889051869fdff,"mov    %rax,-0x296e8(%rip)        # ffffffff81cda550 <init_task+0x110>"
+sched_init,ffffffff81d03c38,f0ff050118fcff,lock incl -0x3e7ff(%rip)        # ffffffff81cc5440 <init_mm>
+sched_init,ffffffff81d03c3f,65488b1c2520c0dd81,"mov    %gs:0xffffffff81ddc020,%rbx"
+sched_init,ffffffff81d03c48,65488b05309f0e00,"mov    %gs:0xe9f30(%rip),%rax        # ffffffff81dedb80 <cpu_tlbstate>"
+sched_init,ffffffff81d03c50,483d4054cc81,"cmp    $0xffffffff81cc5440,%rax"
+sched_init,ffffffff81d03c56,7408,je     ffffffff81d03c60 <sched_init+0x2b0>
+sched_init,ffffffff81d03c58,65c605a09f0e0001,"movb   $0x1,%gs:0xe9fa0(%rip)        # ffffffff81dedc00 <cpu_tlbstate_shared>"
+sched_init,ffffffff81d03c60,4889df,"mov    %rbx,%rdi"
+sched_init,ffffffff81d03c63,e8288960ff,call   ffffffff8130c590 <set_kthread_struct>
+sched_init,ffffffff81d03c68,4889df,"mov    %rbx,%rdi"
+sched_init,ffffffff81d03c6b,e8506561ff,call   ffffffff8131a1c0 <__sched_fork>
+sched_init,ffffffff81d03c70,658b35b1830d00,"mov    %gs:0xd83b1(%rip),%esi        # ffffffff81ddc028 <cpu_number>"
+sched_init,ffffffff81d03c77,4889df,"mov    %rbx,%rdi"
+sched_init,ffffffff81d03c7a,e841db0100,call   ffffffff81d217c0 <init_idle>
+sched_init,ffffffff81d03c7f,b8e3040000,"mov    $0x4e3,%eax"
+sched_init,ffffffff81d03c84,480305b53df0ff,"add    -0xfc24b(%rip),%rax        # ffffffff81c07a40 <jiffies>"
+sched_init,ffffffff81d03c8b,488905b6e40f00,"mov    %rax,0xfe4b6(%rip)        # ffffffff81e02148 <calc_load_update>"
+sched_init,ffffffff81d03c92,658b058f830d00,"mov    %gs:0xd838f(%rip),%eax        # ffffffff81ddc028 <cpu_number>"
+sched_init,ffffffff81d03c99,4898,cltq
+sched_init,ffffffff81d03c9b,488b04c5e07d7b81,"mov    -0x7e848220(,%rax,8),%rax"
+sched_init,ffffffff81d03ca3,48899870ebdd81,"mov    %rbx,-0x7e221490(%rax)"
+sched_init,ffffffff81d03caa,658b3d77830d00,"mov    %gs:0xd8377(%rip),%edi        # ffffffff81ddc028 <cpu_number>"
+sched_init,ffffffff81d03cb1,31f6,"xor    %esi,%esi"
+sched_init,ffffffff81d03cb3,e8e8d857ff,call   ffffffff812815a0 <balance_push_set>
+sched_init,ffffffff81d03cb8,e8c3000000,call   ffffffff81d03d80 <init_sched_fair_class>
+sched_init,ffffffff81d03cbd,c705c183feff01000000,"movl   $0x1,-0x17c3f(%rip)        # ffffffff81cec088 <scheduler_running>"
+sched_init,ffffffff81d03cc7,5b,pop    %rbx
+sched_init,ffffffff81d03cc8,415c,pop    %r12
+sched_init,ffffffff81d03cca,415d,pop    %r13
+sched_init,ffffffff81d03ccc,415e,pop    %r14
+sched_init,ffffffff81d03cce,415f,pop    %r15
+sched_init,ffffffff81d03cd0,5d,pop    %rbp
+sched_init,ffffffff81d03cd1,c3,ret
+sched_init,ffffffff81d03cd2,0f0b,ud2
+sched_init,ffffffff81d03cd4,0f0b,ud2
+sched_init,ffffffff81d03cd6,0f0b,ud2
+sched_init,ffffffff81d03cd8,0f0b,ud2
+sched_init,ffffffff81d03cda,660f1f440000,"nopw   0x0(%rax,%rax,1)"

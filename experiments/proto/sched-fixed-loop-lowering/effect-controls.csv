@@ -1,0 +1,2 @@
+host_effect_cases,source_events,differences,idempotence,atomic_source_operations_retained
+12,600,0,3,True

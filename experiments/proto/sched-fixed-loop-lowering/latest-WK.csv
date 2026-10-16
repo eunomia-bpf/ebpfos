@@ -1,0 +1,2 @@
+module,function,compiled,own_body_admitted,closure_complete,own_body_verdict,cause,instruction,load_instruction,failed_subprogram,observed_load_class,mechanism,owner,remaining_obligation,report,compiler,image
+kernel/sched,init_rt_rq,True,True,False,admitted,admitted,,,,,,,,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/functions-01.csv,bba4e9f467d938f58c322bc41bd76f808aa0376b,761ef67f61c9064eac2ab701dd62ca3c4a2ee6fe504ac412cc5826d1aa557ac1

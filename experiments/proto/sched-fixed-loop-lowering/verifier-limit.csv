@@ -1,0 +1,2 @@
+image,subprogram_cap,upstream_parent_cap,address,bytes,instruction,new_limit_changes,upstream_limit_replay
+RT retained image,2048,256,18446744071584204290,483d00080000,"cmp    $0x800,%rax",0,False

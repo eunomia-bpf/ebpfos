@@ -1,0 +1,157 @@
+form,index,offset,bytes,instruction,origin
+baseline,0,0,f30f1efa,endbr64,entry prefix
+baseline,1,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry prefix
+baseline,2,9,0f1f00,nopl   (%rax),entry prefix
+baseline,3,12,55,push   %rbp,base frame
+baseline,4,13,4889e5,"mov    %rsp,%rbp",base frame
+baseline,5,16,f30f1efa,endbr64,entry prefix
+baseline,6,20,53,push   %rbx,saved registers
+baseline,7,21,4155,push   %r13,saved registers
+baseline,8,23,4156,push   %r14,saved registers
+baseline,9,25,4157,push   %r15,saved registers
+baseline,10,27,4889fb,"mov    %rdi,%rbx",argument copy
+baseline,11,30,4885db,"test   %rbx,%rbx",NULL failure check
+baseline,12,33,7502,jne    0xffffffffa0005701,NULL failure check
+baseline,13,35,0f0b,ud2,NULL failure check
+baseline,14,37,4531ed,"xor    %r13d,%r13d",loop setup
+baseline,15,40,4989de,"mov    %rbx,%r14",loop setup
+baseline,16,43,4983c610,"add    $0x10,%r14",loop setup
+baseline,17,47,4d89ef,"mov    %r13,%r15",word address/index
+baseline,18,50,4c89fe,"mov    %r15,%rsi",word address/index
+baseline,19,53,48c1ee03,"shr    $0x3,%rsi",word address/index
+baseline,20,57,48bff8ffffffffffff1f,"movabs $0x1ffffffffffffff8,%rdi",word address/index
+baseline,21,67,4821fe,"and    %rdi,%rsi",word address/index
+baseline,22,70,4889df,"mov    %rbx,%rdi",word address/index
+baseline,23,73,4801f7,"add    %rsi,%rdi",word address/index
+baseline,24,76,4d897600,"mov    %r14,0x0(%r14)",list stores
+baseline,25,80,4d897608,"mov    %r14,0x8(%r14)",list stores
+baseline,26,84,4c89fe,"mov    %r15,%rsi",word address/index
+baseline,27,87,4883e63f,"and    $0x3f,%rsi",word address/index
+baseline,28,91,480fb337,"btr    %rsi,(%rdi)",source bit clear
+baseline,29,95,31c0,"xor    %eax,%eax",instruction ABI results
+baseline,30,97,31d2,"xor    %edx,%edx",instruction ABI results
+baseline,31,99,31c9,"xor    %ecx,%ecx",instruction ABI results
+baseline,32,101,4983c610,"add    $0x10,%r14",loop control
+baseline,33,105,4983c501,"add    $0x1,%r13",loop control
+baseline,34,109,4983ff63,"cmp    $0x63,%r15",loop control
+baseline,35,113,72bc,jb     0xffffffffa000570b,loop control
+baseline,36,115,4889df,"mov    %rbx,%rdi",bitmap word address
+baseline,37,118,4883c708,"add    $0x8,%rdi",bitmap word address
+baseline,38,122,be24000000,"mov    $0x24,%esi",delimiter bit constant
+baseline,39,127,480fab37,"bts    %rsi,(%rdi)",source delimiter bit set
+baseline,40,131,31c0,"xor    %eax,%eax",instruction ABI results
+baseline,41,133,31d2,"xor    %edx,%edx",instruction ABI results
+baseline,42,135,31c9,"xor    %ecx,%ecx",instruction ABI results
+baseline,43,137,bf63000000,"mov    $0x63,%edi",priority constant
+baseline,44,142,89bb58060000,"mov    %edi,0x658(%rbx)",priority stores
+baseline,45,148,89bb5c060000,"mov    %edi,0x65c(%rbx)",priority stores
+baseline,46,154,31ff,"xor    %edi,%edi",zero materialization
+baseline,47,156,4088bb60060000,"mov    %dil,0x660(%rbx)",final scalar fields
+baseline,48,163,89bb78060000,"mov    %edi,0x678(%rbx)",final scalar fields
+baseline,49,169,4889df,"mov    %rbx,%rdi",list-tail address
+baseline,50,172,4881c768060000,"add    $0x668,%rdi",list-tail address
+baseline,51,179,4889bb68060000,"mov    %rdi,0x668(%rbx)",final list links
+baseline,52,186,4889bb70060000,"mov    %rdi,0x670(%rbx)",final list links
+baseline,53,193,415f,pop    %r15,restored registers
+baseline,54,195,415e,pop    %r14,restored registers
+baseline,55,197,415d,pop    %r13,restored registers
+baseline,56,199,5b,pop    %rbx,restored registers
+baseline,57,200,c9,leave,base frame
+baseline,58,201,c3,ret,return
+grouped,0,0,f30f1efa,endbr64,entry prefix
+grouped,1,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry prefix
+grouped,2,9,0f1f00,nopl   (%rax),entry prefix
+grouped,3,12,55,push   %rbp,base frame
+grouped,4,13,4889e5,"mov    %rsp,%rbp",base frame
+grouped,5,16,f30f1efa,endbr64,entry prefix
+grouped,6,20,53,push   %rbx,saved registers
+grouped,7,21,4155,push   %r13,saved registers
+grouped,8,23,4156,push   %r14,saved registers
+grouped,9,25,4157,push   %r15,saved registers
+grouped,10,27,4889fb,"mov    %rdi,%rbx",argument copy
+grouped,11,30,4885db,"test   %rbx,%rbx",NULL failure check
+grouped,12,33,7502,jne    0xffffffffa00056ed,NULL failure check
+grouped,13,35,0f0b,ud2,NULL failure check
+grouped,14,37,49c7c6ffffffff,"mov    $0xffffffffffffffff,%r14",loop setup
+grouped,15,44,4989df,"mov    %rbx,%r15",loop setup
+grouped,16,47,4983c728,"add    $0x28,%r15",loop setup
+grouped,17,51,4c89ff,"mov    %r15,%rdi",list addresses
+grouped,18,54,4883c7e8,"add    $0xffffffffffffffe8,%rdi",list addresses
+grouped,19,58,49897fe8,"mov    %rdi,-0x18(%r15)",list stores
+grouped,20,62,49897ff0,"mov    %rdi,-0x10(%r15)",list stores
+grouped,21,66,4c89f6,"mov    %r14,%rsi",word address/index
+grouped,22,69,4883c601,"add    $0x1,%rsi",word address/index
+grouped,23,73,4889f7,"mov    %rsi,%rdi",word address/index
+grouped,24,76,48c1ef03,"shr    $0x3,%rdi",word address/index
+grouped,25,80,48baf8ffffffffffff1f,"movabs $0x1ffffffffffffff8,%rdx",word address/index
+grouped,26,90,4821d7,"and    %rdx,%rdi",word address/index
+grouped,27,93,4989dd,"mov    %rbx,%r13",word address/index
+grouped,28,96,4901fd,"add    %rdi,%r13",word address/index
+grouped,29,99,4883e63c,"and    $0x3c,%rsi",word address/index
+grouped,30,103,4c89ef,"mov    %r13,%rdi",word address/index
+grouped,31,106,480fb337,"btr    %rsi,(%rdi)",source bit clear
+grouped,32,110,31c0,"xor    %eax,%eax",instruction ABI results
+grouped,33,112,31d2,"xor    %edx,%edx",instruction ABI results
+grouped,34,114,31c9,"xor    %ecx,%ecx",instruction ABI results
+grouped,35,116,4c89ff,"mov    %r15,%rdi",list addresses
+grouped,36,119,4883c7f8,"add    $0xfffffffffffffff8,%rdi",list addresses
+grouped,37,123,49897ff8,"mov    %rdi,-0x8(%r15)",list stores
+grouped,38,127,49897f00,"mov    %rdi,0x0(%r15)",list stores
+grouped,39,131,4489f6,"mov    %r14d,%esi",word address/index
+grouped,40,134,83c602,"add    $0x2,%esi",word address/index
+grouped,41,137,4883e63d,"and    $0x3d,%rsi",word address/index
+grouped,42,141,4c89ef,"mov    %r13,%rdi",word address/index
+grouped,43,144,480fb337,"btr    %rsi,(%rdi)",source bit clear
+grouped,44,148,31c0,"xor    %eax,%eax",instruction ABI results
+grouped,45,150,31d2,"xor    %edx,%edx",instruction ABI results
+grouped,46,152,31c9,"xor    %ecx,%ecx",instruction ABI results
+grouped,47,154,4c89ff,"mov    %r15,%rdi",list addresses
+grouped,48,157,4883c708,"add    $0x8,%rdi",list addresses
+grouped,49,161,49897f08,"mov    %rdi,0x8(%r15)",list stores
+grouped,50,165,49897f10,"mov    %rdi,0x10(%r15)",list stores
+grouped,51,169,4489f6,"mov    %r14d,%esi",word address/index
+grouped,52,172,83c603,"add    $0x3,%esi",word address/index
+grouped,53,175,4883e63e,"and    $0x3e,%rsi",word address/index
+grouped,54,179,4c89ef,"mov    %r13,%rdi",word address/index
+grouped,55,182,480fb337,"btr    %rsi,(%rdi)",source bit clear
+grouped,56,186,31c0,"xor    %eax,%eax",instruction ABI results
+grouped,57,188,31d2,"xor    %edx,%edx",instruction ABI results
+grouped,58,190,31c9,"xor    %ecx,%ecx",instruction ABI results
+grouped,59,192,4c89ff,"mov    %r15,%rdi",list addresses
+grouped,60,195,4883c718,"add    $0x18,%rdi",list addresses
+grouped,61,199,49897f18,"mov    %rdi,0x18(%r15)",list stores
+grouped,62,203,49897f20,"mov    %rdi,0x20(%r15)",list stores
+grouped,63,207,4983c604,"add    $0x4,%r14",loop control
+grouped,64,211,4c89f6,"mov    %r14,%rsi",word address/index
+grouped,65,214,4883e63f,"and    $0x3f,%rsi",word address/index
+grouped,66,218,4c89ef,"mov    %r13,%rdi",word address/index
+grouped,67,221,480fb337,"btr    %rsi,(%rdi)",source bit clear
+grouped,68,225,31c0,"xor    %eax,%eax",instruction ABI results
+grouped,69,227,31d2,"xor    %edx,%edx",instruction ABI results
+grouped,70,229,31c9,"xor    %ecx,%ecx",instruction ABI results
+grouped,71,231,4983c740,"add    $0x40,%r15",loop control
+grouped,72,235,4983fe63,"cmp    $0x63,%r14",loop control
+grouped,73,239,0f823effffff,jb     0xffffffffa00056fb,loop control
+grouped,74,245,4889df,"mov    %rbx,%rdi",bitmap word address
+grouped,75,248,4883c708,"add    $0x8,%rdi",bitmap word address
+grouped,76,252,be24000000,"mov    $0x24,%esi",delimiter bit constant
+grouped,77,257,480fab37,"bts    %rsi,(%rdi)",source delimiter bit set
+grouped,78,261,31c0,"xor    %eax,%eax",instruction ABI results
+grouped,79,263,31d2,"xor    %edx,%edx",instruction ABI results
+grouped,80,265,31c9,"xor    %ecx,%ecx",instruction ABI results
+grouped,81,267,bf63000000,"mov    $0x63,%edi",priority constant
+grouped,82,272,89bb58060000,"mov    %edi,0x658(%rbx)",priority stores
+grouped,83,278,89bb5c060000,"mov    %edi,0x65c(%rbx)",priority stores
+grouped,84,284,31ff,"xor    %edi,%edi",zero materialization
+grouped,85,286,4088bb60060000,"mov    %dil,0x660(%rbx)",final scalar fields
+grouped,86,293,89bb78060000,"mov    %edi,0x678(%rbx)",final scalar fields
+grouped,87,299,4889df,"mov    %rbx,%rdi",list-tail address
+grouped,88,302,4881c768060000,"add    $0x668,%rdi",list-tail address
+grouped,89,309,4889bb68060000,"mov    %rdi,0x668(%rbx)",final list links
+grouped,90,316,4889bb70060000,"mov    %rdi,0x670(%rbx)",final list links
+grouped,91,323,415f,pop    %r15,restored registers
+grouped,92,325,415e,pop    %r14,restored registers
+grouped,93,327,415d,pop    %r13,restored registers
+grouped,94,329,5b,pop    %rbx,restored registers
+grouped,95,330,c9,leave,base frame
+grouped,96,331,c3,ret,return

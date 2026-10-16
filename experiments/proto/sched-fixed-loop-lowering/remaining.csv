@@ -1,0 +1,9 @@
+origin,compiled_instructions,native_instructions,extra
+entry and setup,16,4,12
+volatile list stores,200,200,0
+source bit clears,100,100,0
+word address/index,525,0,525
+list addresses,200,0,200
+instruction ABI results,300,0,300
+loop control,100,400,-300
+delimiter/final stores/return,23,10,13
