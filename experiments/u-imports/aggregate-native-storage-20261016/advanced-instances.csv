@@ -1,0 +1,13 @@
+function,id,symbol,before_cause,after_cause,before_error,after_error
+start_thread,730,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+do_arch_prctl_64,744,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+x64_setup_rt_frame,753,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+__x64_sys_rt_sigreturn,754,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+kernel_fpu_begin_mask,1341,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+fpu__drop,1355,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+copy_fpstate_to_sigframe,1371,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+fpu__restore_sig,1373,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+flush_tlb_mm_range,2518,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+copy_process,2738,init_struct_pid,missing or ambiguous image VAR,unproved flexible allocation access,,
+kernel_clone,2752,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,
+create_elf_tables,14416,init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,,

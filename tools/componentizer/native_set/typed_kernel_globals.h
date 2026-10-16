@@ -185,11 +185,17 @@ bool matchesFlexibleKernelStorage(llvm::GlobalVariable &global,ImageTypes &types
   unsigned last=physical->getNumElements()-1;
   auto *tail=dyn_cast<ArrayType>(physical->getElementType(last));
   auto *layout=types.layout.getStructLayout(physical);
-  auto *scalar=types.image.type(types.image.strip(element));
-  auto *leaf=IntegerType::get(global.getContext(),scalar->size*8);
+  auto *elementType=types.image.type(types.image.strip(element));
   if(!tail || !tail->getNumElements() || layout->getElementOffset(last)!=native->size ||
-      types.layout.getTypeAllocSize(tail).getFixedValue()!=bytes-native->size ||
-      (!tail->getElementType()->isIntegerTy(8) && !matches(tail->getElementType(),element)))return false;
+      types.layout.getTypeAllocSize(tail).getFixedValue()!=bytes-native->size)return false;
+  Type *leaf=tail->getElementType();
+  if(!matches(leaf,element)) {
+    // LLVM may represent a scalar tail initializer as bytes. That spelling
+    // cannot establish the fields or pointer types of an aggregate element.
+    if(!leaf->isIntegerTy(8) || (!btf_is_int(elementType) &&
+        !btf_is_enum(elementType) && !btf_is_enum64(elementType)))return false;
+    leaf=IntegerType::get(global.getContext(),elementType->size*8);
+  }
   // Project only the proof shape back to the C flexible record. Executable
   // GEPs and the actual global allocation keep their original physical type.
   SmallVector<Type *,16> fields(physical->elements());

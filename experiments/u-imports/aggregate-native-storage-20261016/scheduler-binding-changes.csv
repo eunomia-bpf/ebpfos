@@ -1,0 +1,2 @@
+source_symbol,before,after,native_symbol
+init_struct_pid,missing or ambiguous image VAR,typed kernel symbol,init_struct_pid

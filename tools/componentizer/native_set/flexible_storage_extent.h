@@ -2,11 +2,32 @@
 #pragma once
 #include <bpf/btf.h>
 #include <cstdint>
+#include <unordered_set>
+#include <vector>
 
 namespace ebpfos::native_set {
 // A static flexible-array initializer enlarges the allocation, not its C
 // record type. Keep that distinction in DATASEC and never resize the record.
-// Only a complete scalar-element tail at the nominal end is represented here.
+// Elements must have a complete, fixed stride. Pointer pointees do not affect
+// that stride; by-value records and arrays must themselves be complete.
+inline bool fixedStorageElement(const btf *image,unsigned id) {
+  std::vector<unsigned> pending{id};std::unordered_set<unsigned> seen;
+  while(!pending.empty()) {
+    unsigned next=pending.back();pending.pop_back();
+    int resolved=btf__resolve_type(image,next);
+    if(resolved<=0 || btf__resolve_size(image,next)<=0)return false;
+    if(!seen.insert(resolved).second)continue;
+    auto *type=btf__type_by_id(image,resolved);
+    if(btf_is_ptr(type) || btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))continue;
+    if(btf_is_array(type)) {
+      if(!btf_array(type)->nelems)return false;
+      pending.push_back(btf_array(type)->type);
+    } else if(btf_is_struct(type) || btf_is_union(type)) {
+      for(unsigned i=0;i<btf_vlen(type);++i)pending.push_back(btf_members(type)[i].type);
+    } else return false;
+  }
+  return true;
+}
 inline unsigned flexibleStorageElement(const btf *image,unsigned id,uint64_t bytes) {
   int resolved=btf__resolve_type(image,id);
   auto *record=resolved>0 ? btf__type_by_id(image,resolved) : nullptr;
@@ -19,11 +40,9 @@ inline unsigned flexibleStorageElement(const btf *image,unsigned id,uint64_t byt
   auto *array=resolved>0 ? btf__type_by_id(image,resolved) : nullptr;
   if(!array || !btf_is_array(array) || btf_array(array)->nelems)return 0;
   unsigned element=btf_array(array)->type;
-  resolved=btf__resolve_type(image,element);
-  auto *scalar=resolved>0 ? btf__type_by_id(image,resolved) : nullptr;
   int64_t width=btf__resolve_size(image,element);
-  if(!scalar || (!btf_is_int(scalar) && !btf_is_enum(scalar) && !btf_is_enum64(scalar)) ||
-      width<=0 || (bytes-record->size)%uint64_t(width))return 0;
+  if(!fixedStorageElement(image,element) || width<=0 ||
+      (bytes-record->size)%uint64_t(width))return 0;
   return element;
 }
 inline bool allocatedStorageExtent(const btf *image,unsigned id,uint64_t bytes) {

@@ -1,0 +1,3 @@
+symbol,var,section,offset,allocation_bytes,value_type,nominal_bytes,linkage,kind
+bpf_empty_prog_array,73714,.bss,213352,40,46938,16,0,original Linux object
+init_struct_pid,73963,.data,149368,144,62630,128,0,original Linux object

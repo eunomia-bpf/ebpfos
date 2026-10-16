@@ -1,0 +1,15 @@
+function,scope,before_storage_rc,after_storage_rc,admission_measured,compiler_storage_rc
+pte_alloc_one,WK055349,0,0,False,not rerun
+pte_alloc_one,WK084744,0,0,False,0
+flush_tlb_one_user,WK055349,0,0,False,not rerun
+flush_tlb_one_user,WK084744,0,0,False,0
+dup_mm_exe_file,WK055349,0,0,False,not rerun
+dup_mm_exe_file,WK084744,0,0,False,0
+note_interrupt,WK055349,0,0,False,not rerun
+note_interrupt,WK084744,0,0,False,0
+alloc_empty_file,WK055349,0,0,False,not rerun
+alloc_empty_file,WK084744,0,0,False,0
+d_splice_alias_ops,WK055349,0,0,False,not rerun
+d_splice_alias_ops,WK084744,0,0,False,0
+i8042_handle_data,WK055349,0,0,False,not rerun
+i8042_handle_data,WK084744,0,0,False,0

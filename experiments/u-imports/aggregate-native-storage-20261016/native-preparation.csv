@@ -1,0 +1,5 @@
+arm,symbol,allocated,nominal_bytes,allocation_bytes,offset,section
+before,init_struct_pid,False,,,,
+before,bpf_empty_prog_array,False,,,,
+after,init_struct_pid,True,128,144,149368,.data
+after,bpf_empty_prog_array,True,16,40,213352,.bss
