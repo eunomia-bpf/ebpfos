@@ -1,0 +1,6 @@
+function,gradient,movement,kind
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,compiled,gained,boot initstub wrappers
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,compiled,gained,boot initstub wrappers
+__schedule,compiled,lost,scheduler logic and initialization
+set_rq_offline,compiled,lost,scheduler logic and initialization
+set_rq_online,compiled,lost,scheduler logic and initialization

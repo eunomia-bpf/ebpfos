@@ -1,0 +1,6 @@
+function,kind,movement,previous_cause,previous_instruction,current_cause,current_instruction,owner
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,boot initstub wrappers,gained,native-boundary: outside module function lacks a checked native binding,,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,U / V
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,boot initstub wrappers,gained,native-boundary: outside module function lacks a checked native binding,,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,U / V
+__schedule,scheduler logic and initialization,lost,component_link: error: Linking globals named '<symbol>': symbol multiply defined!,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+set_rq_offline,scheduler logic and initialization,lost,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",67,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+set_rq_online,scheduler logic and initialization,lost,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",32,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U

@@ -1,0 +1,2 @@
+function,diagnostic,owner,own_body_verdict
+force_compatible_cpus_allowed_ptr,error: Linking globals named '__ebpfos_storage_native____ratelimit': symbol multiply defined!,U / SCH,not_checked
