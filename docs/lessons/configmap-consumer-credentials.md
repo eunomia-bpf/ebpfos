@@ -25,3 +25,22 @@ Record effective UID/GID and supplementary groups for the actual reader; test ev
 ## Related lessons
 
 [nginx mapped guest ownership](nginx-mapped-guest-ownership.md), [benchmark storage backing](benchmark-storage-backing.md).
+
+## Prepared process views need real non-root consumers, 2026-10-16
+
+The [PP delegated-view pair/CSVs](../../experiments/pp-process-versions/delegated-analysis.md)
+runs actual mapping creation, descriptor import, rebinding and policy calls
+with real/effective/saved UID/GID1000, empty capability sets and no supplementary
+groups. Root owns preparation; failed root-owner imports and failed view
+creation remain distinct from permitted use of prepared file capabilities.
+UID1000 is a controlled guest identity, not an inferred host storage owner.
+
+The first passing permission diagnostic used a forked, privilege-dropped
+courier with the supervisor's address-space snapshot still present. Source
+review caught that making it dumpable would expose that inherited snapshot
+to same-UID inspection; no private-memory read was executed. The final
+courier closes unrelated descriptors and execs a standalone C program before
+dropping privileges and becoming dumpable. It exits before the new policy is
+used, while imported file references keep the verified graph alive. Raw
+`results/pp-delegated-20261016-{02,03}/` preserves both scopes. Credential
+values alone do not establish removal of inherited privileged state.

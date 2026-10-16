@@ -1,0 +1,9 @@
+arm,group,case,result,old_policy_batch_checks,passed
+native,0,missing-source,-9,1,1
+native,0,closed-source,-9,1,1
+native,1,missing-source,-9,1,1
+native,1,closed-source,-9,1,1
+compiled,0,missing-source,-9,1,1
+compiled,0,closed-source,-9,1,1
+compiled,1,missing-source,-9,1,1
+compiled,1,closed-source,-9,1,1

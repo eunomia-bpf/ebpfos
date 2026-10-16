@@ -1,0 +1,3 @@
+arm,unprivileged_process_groups,unprivileged_couriers,uid,effective_caps,permitted_caps,supplementary_groups,successful_imports,denied_root_imports,denied_view_creations,bad_descriptor_imports,preserved_policy_batch_checks,updates,noops,changed_vma_bindings,policy_checks,shared_alias_bytes_checked,prior_policy_checks,errors
+native,2,1,1000,0,0,0,2,2,2,4,8,9,3,79,28,25165824,1130,0
+compiled,2,1,1000,0,0,0,2,2,2,4,8,9,3,79,28,25165824,1130,0

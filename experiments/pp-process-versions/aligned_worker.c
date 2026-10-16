@@ -10,6 +10,9 @@
 #include <stdlib.h>
 #include "abi.h"
 #include "aligned.h"
+#ifdef PP_DELEGATED_VIEWS
+#include "delegated_view.h"
+#endif
 #ifdef PP_LATE_VIEWS
 static int rendezvous(int,int,char);
 #include <pthread.h>
@@ -58,6 +61,14 @@ static int late_import(int device,unsigned group,unsigned version,unsigned char 
  atomic_store(&calls.stop,1);
  if(pthread_join(thread,NULL)||atomic_load(&calls.error)||notice.version!=2)return 7;
  printf("late-old-calls,%u,%u,%lu,1024,0\n",group,version,__atomic_load_n(&progress->batches[group],__ATOMIC_SEQ_CST));
+#ifdef PP_DELEGATED_VIEWS
+ int supervisor=syscall(SYS_pidfd_open,notice.supervisor,0);if(supervisor<0)return 15;
+ errno=0;int denied=syscall(SYS_pidfd_getfd,supervisor,notice.descriptor,0),denial=errno;close(supervisor);
+ if(denied!=-1||denial!=EPERM)return 16;
+ struct pp_file_measure unchanged={.address=(unsigned long)measured};
+ if(ioctl(device,PP_FILE_MEASURE,&unchanged)||unchanged.result.sum!=1024*pp_aligned_result(version,unchanged.address+4096))return 17;
+ printf("delegated-refusal,%u,root-owner,%d,1\n",group,-denial);
+#endif
  int owner=syscall(SYS_pidfd_open,notice.owner,0);if(owner<0)return 8;
  for(unsigned attempt=0;attempt<2;attempt++){
   if(attempt){char token;if(read(input,&token,1)!=1||token!='i')return 9;}
@@ -108,9 +119,19 @@ int main(int argc,char **argv)
 {
  if(argc!=8)return 2;alarm(40);setvbuf(stdout,NULL,_IOLBF,0);
  unsigned group=atoi(argv[1]);int device=atoi(argv[2]),views[3]={atoi(argv[3]),atoi(argv[4]),atoi(argv[5])},input=atoi(argv[6]),output=atoi(argv[7]);
+#ifdef PP_DELEGATED_VIEWS
+ if(pp_view_drop_credentials("worker",group))return 17;
+#endif
  unsigned char *pages=mapping(device,0),*bench[2]={mapping(device,0),mapping(device,1)};
  if(pages==MAP_FAILED||bench[0]==MAP_FAILED||bench[1]==MAP_FAILED)return 3;
  unsigned previous=pp_aligned_versions[group][0],vmas=3;
+#ifdef PP_DELEGATED_VIEWS
+ errno=0;int publication=ioctl(device,PP_VIEW_CREATE,NULL),denial=errno;
+ if(publication!=-1||denial!=EPERM)return 18;
+ struct pp_file_measure unchanged={.address=(unsigned long)bench[0]};
+ if(ioctl(device,PP_FILE_MEASURE,&unchanged)||unchanged.result.sum!=1024*pp_aligned_result(previous,unchanged.address+4096))return 19;
+ printf("delegated-refusal,%u,create-view,%d,1\n",group,-denial);
+#endif
  for(unsigned phase=0;phase<PP_ALIGNED_PHASES;phase++){
   unsigned version=pp_aligned_versions[group][phase];
   if(dup2(views[version],PP_PROCESS_VIEW_FD)<0||rendezvous(input,output,'r'))return 4;

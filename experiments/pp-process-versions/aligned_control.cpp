@@ -17,6 +17,25 @@
 #include <sys/mman.h>
 #include "late_view.h"
 #endif
+#ifdef PP_DELEGATED_VIEWS
+#include <sys/syscall.h>
+#include <algorithm>
+#include <climits>
+static int courier(int view,int command,int ack)
+{
+ /* Forked libbpf descriptors must not retain any unrelated graph. */
+ unsigned keep[]={1,2,(unsigned)view,(unsigned)command,(unsigned)ack};
+ std::sort(keep,keep+5);unsigned start=0;
+ for(unsigned descriptor:keep){
+  if(start<descriptor&&syscall(SYS_close_range,start,descriptor-1,0))return 1;
+  start=descriptor+1;
+ }
+ if(syscall(SYS_close_range,start,UINT_MAX,0)||fcntl(view,F_SETFD,0))return 2;
+ char source[24],input[24],output[24];
+ snprintf(source,sizeof(source),"%d",view);snprintf(input,sizeof(input),"%d",command);snprintf(output,sizeof(output),"%d",ack);
+ execl("/view-courier","view-courier",source,input,output,(char*)nullptr);return 127;
+}
+#endif
 static bpf_object *load(unsigned version)
 {
  static char log[1<<20];memset(log,0,sizeof(log));
@@ -43,7 +62,11 @@ int pp_aligned_control_main(int argc,char **argv)
  if(argc!=2)return 2;bool compiled=!strcmp(argv[1],"compiled");setvbuf(stdout,nullptr,_IOLBF,0);
  std::vector<unsigned char> bytes(PP_ALIGNED_LENGTH);
  int backing=open("/file-store/aligned-policy",O_CREAT|O_TRUNC|O_RDWR,0600);
- if(backing<0||write(backing,bytes.data(),bytes.size())!=(ssize_t)bytes.size()||close(backing))return 3;
+ if(backing<0||write(backing,bytes.data(),bytes.size())!=(ssize_t)bytes.size())return 3;
+#ifdef PP_DELEGATED_VIEWS
+ if(fchown(backing,1000,1000))return 31;
+#endif
+ if(close(backing))return 3;
  int device=open("/dev/pp-versions",O_RDWR);auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
  if(device<0||libbpf_get_error(types))return 4;
  unsigned native=btf__find_by_name_kind(types,"special_mapping_split",BTF_KIND_FUNC);if(!native)return 5;
@@ -51,6 +74,9 @@ int pp_aligned_control_main(int argc,char **argv)
 #ifdef PP_LATE_VIEWS
  int progress_file=open("/file-store/late-progress",O_CREAT|O_TRUNC|O_RDWR,0600);
  if(progress_file<0||ftruncate(progress_file,4096))return 21;
+#ifdef PP_DELEGATED_VIEWS
+ if(fchown(progress_file,1000,1000))return 32;
+#endif
  auto *progress=(pp_late_progress*)mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_SHARED,progress_file,0);
  close(progress_file);if(progress==MAP_FAILED)return 22;
  unsigned initial_versions=2;
@@ -106,11 +132,29 @@ int pp_aligned_control_main(int argc,char **argv)
    int transfer=fcntl(views[2],F_DUPFD_CLOEXEC,512);if(transfer<0)return 23;
    close(views[2]);views[2]=transfer;
    pp_late_notice notice{getpid(),transfer,2};
+#ifdef PP_DELEGATED_VIEWS
+   int commands[2],acks[2];if(pipe(commands)||pipe(acks))return 33;
+   pid_t owner=fork();if(owner<0)return 34;
+   if(!owner)_exit(courier(transfer,commands[0],acks[1]));
+   close(commands[0]);close(acks[1]);char ready;
+   if(read(acks[0],&ready,1)!=1||ready!='r')return 35;
+   notice.owner=owner;notice.supervisor=getpid();
+   printf("delegated-owner,%d,%d,%u,%d\n",getpid(),owner,geteuid(),transfer);
+#endif
    for(unsigned group=0;group<2;group++)if(pp_late_transfer(channels[group][0].write,&notice,sizeof(notice),1))return 24;
    for(unsigned group=0;group<2;group++)if(receive(channels[group][0],'i'))return 25;
    close(views[2]);if(objects[2]){bpf_object__close(objects[2]);objects[2]=nullptr;}
+#ifdef PP_DELEGATED_VIEWS
+   char close_source='c';if(write(commands[1],&close_source,1)!=1||read(acks[0],&ready,1)!=1||ready!='c')return 36;
+#endif
    for(unsigned group=0;group<2;group++)if(send(channels[group][0],'i'))return 26;
    for(unsigned group=0;group<2;group++)if(receive(channels[group][0],'x'))return 27;
+#ifdef PP_DELEGATED_VIEWS
+   char finish='e';if(write(commands[1],&finish,1)!=1)return 37;
+   close(commands[1]);close(acks[0]);int status;
+   if(waitpid(owner,&status,0)!=owner||!WIFEXITED(status)||WEXITSTATUS(status))return 38;
+   printf("delegated-owner-exit,%d,%d,0\n",getpid(),owner);
+#endif
    if(compiled){if(!alive(ids[2]))return 28;printf("late-lifetime,%u,imported-tables,1\n",ids[2]);}
    for(unsigned group=0;group<2;group++)if(send(channels[group][0],'x'))return 29;
    close(device);if(munmap(progress,4096))return 30;

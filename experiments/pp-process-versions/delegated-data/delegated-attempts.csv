@@ -1,0 +1,4 @@
+raw,stage,result,correction
+results/pp-delegated-20261016-01,host build only,C++ capability header rejects __user,credential inspection moves to C userspace code with exported system UAPI
+results/pp-delegated-20261016-02,native and compiled permission diagnostic,all rc0,forked courier retains supervisor address space; add exec before exposing courier
+results/pp-delegated-20261016-03,native and compiled KVM,all rc0,capability-free workers import from same-UID courier; privileged operations refuse

@@ -45,3 +45,18 @@ The historical build script selected pinned tool UAPI headers. [AGENTS.md](../..
 ## Notice it early
 
 For an unknown API struct, inspect the compiler’s include search and resolved header before diagnosing the kernel. Keep the build error and identify the headers actually used. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+
+## Raw capability UAPI retains a sparse annotation, 2026-10-16
+
+The [PP delegated-view pair/CSVs](../../experiments/pp-process-versions/delegated-analysis.md)
+first stops building its C++ supervisor because raw `linux/capability.h`
+contains `__user`, unlike the installed userspace header used by the C worker.
+The actual compiler stream is retained in
+`results/pp-delegated-20261016-01/`; no guest starts there. A local annotation
+shim lets the intermediate pair build. The final implementation moves the
+courier into a standalone C program and keeps credential inspection in C
+with installed userspace headers, removing the mixed C++ include and shim.
+No kernel or verifier annotation changes. The final separate native/compiled
+KVM pair validates real/effective/saved UID/GID1000 and empty capability/group sets.
+The host-header build failure was neither a verifier refusal nor a credential
+permission failure; actual permission checks are exercised separately.

@@ -1,0 +1,9 @@
+arm,group,operation,result,errno,preserved_policy_batches,passed
+native,0,create-view,-1,EPERM,1,1
+native,0,root-owner,-1,EPERM,1,1
+native,1,create-view,-1,EPERM,1,1
+native,1,root-owner,-1,EPERM,1,1
+compiled,0,create-view,-1,EPERM,1,1
+compiled,0,root-owner,-1,EPERM,1,1
+compiled,1,create-view,-1,EPERM,1,1
+compiled,1,root-owner,-1,EPERM,1,1

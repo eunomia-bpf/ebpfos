@@ -1,0 +1,3 @@
+arm,supervisor_pid,supervisor_uid,courier_pid,courier_uid,source_descriptor,courier_execs_clean_program,courier_exits_before_first_new_view_use,exit_status
+native,57,0,156,1000,512,1,1,0
+compiled,57,0,157,1000,512,1,1,0
