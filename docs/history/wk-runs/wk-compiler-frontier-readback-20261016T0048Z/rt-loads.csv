@@ -1,0 +1,7 @@
+form,copy,rc,processed,limit,refusal
+baseline,first,0,18001,1000000,
+baseline,second,0,18001,1000000,
+word_division,first,0,18005,1000000,
+word_division,second,0,18005,1000000,
+forwarder_removal_rejected,first,-22,1386,1000000,R1 must be referenced or trusted
+forwarder_removal_rejected,second,-22,1386,1000000,R1 must be referenced or trusted
