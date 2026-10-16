@@ -1,0 +1,27 @@
+member,line_in_preview,record,key,value
+proto-may-goto-live-20261015-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-may-goto-live-20261015-01/compiler.log.gz,1,json_log_field,rc,0
+proto-may-goto-live-20261015-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-may-goto-live-20261015-01/source-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-may-goto-live-20261015-01/work/selected.bc"", ""-o"", ""/workspaces/repository/results/proto-may-goto-live-20261015-01/work/source.bc""], ""rc"": 0}"
+proto-may-goto-live-20261015-01/source-prune.log.gz,1,json_log_field,rc,0
+proto-may-goto-live-20261015-01/source-prune.log.gz,1,field,passes,"globaldce"","
+proto-may-goto-live-20261015-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=strnlen"", ""--func=strcmp"", ""--func=sysfs_streq"", ""--func=strnchr"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""/workspaces/repository/results/proto-may-goto-live-20261015-01/work/selected.bc""], ""rc"": 0}"
+proto-may-goto-live-20261015-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-may-goto-live-20261015-01/source-extraction.log.gz,1,field,func,"strnlen"","
+proto-may-goto-live-20261015-01/source-extraction.log.gz,1,field,func,"strcmp"","
+proto-may-goto-live-20261015-01/source-extraction.log.gz,1,field,func,"sysfs_streq"","
+proto-may-goto-live-20261015-01/source-extraction.log.gz,1,field,func,"strnchr"","
+proto-may-goto-live-20261015-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-may-goto-live-20261015-01/work/shape""], ""rc"": 1}"
+proto-may-goto-live-20261015-01/shape-build.log.gz,1,json_log_field,rc,1
+proto-may-goto-live-20261015-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-may-goto-live-20261015-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-may-goto-live-20261015-01/shape-build.log.gz,3,observation,text,/workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-may-goto-live-20261015-01/shape-build.log.gz,6,observation,text,/workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp:11:67: error: no viable conversion from 'Twine' to 'StringRef'
+proto-may-goto-live-20261015-01/shape-build.log.gz,30,observation,text,1 warning and 1 error generated.
+proto-may-goto-live-20261015-01/failure.log.gz,7,observation,text,RuntimeError: shape-build: In file included from /workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp:3:
+proto-may-goto-live-20261015-01/failure.log.gz,8,observation,text,/workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-may-goto-live-20261015-01/failure.log.gz,11,observation,text,/workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp:11:67: error: no viable conversion from 'Twine' to 'StringRef'
+proto-may-goto-live-20261015-01/failure.log.gz,35,observation,text,1 warning and 1 error generated.
+proto-may-goto-live-20261015-01.tar.gz:artifact-counts,0,json,regular_files,11
+proto-may-goto-live-20261015-01.tar.gz:artifact-counts,0,json,member_bytes,12018
+proto-may-goto-live-20261015-01.tar.gz:artifact-counts,0,json,extensions..gz,11

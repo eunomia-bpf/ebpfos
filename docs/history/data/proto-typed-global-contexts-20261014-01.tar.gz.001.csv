@@ -1,0 +1,380 @@
+member,line_in_preview,record,key,value
+proto-typed-global-contexts-20261014-01/field_authority-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority.c"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/field_authority.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/field_authority-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4530-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-source.bc"", ""--entry"", ""cputime_adjust"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-driver.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4530-driver.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/authority-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-include"", ""stdlib.h"", ""-include"", ""errno.h"", ""-include"", ""stdint.h"", ""-include"", ""string.h"", ""-include"", ""bpf/btf.h"", ""-include"", ""bpf/bpf.h"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority.c"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/authority.o""], ""rc"": 1}"
+proto-typed-global-contexts-20261014-01/authority-build.log.gz,1,json_log_field,rc,1
+proto-typed-global-contexts-20261014-01/authority-build.log.gz,2,observation,text,/workspaces/repository/tools/componentizer/idioms/field_authority.c:77:8: error: subscript of pointer to incomplete type 'struct bpf_ebpfos_field_access'
+proto-typed-global-contexts-20261014-01/authority-build.log.gz,8,observation,text,/workspaces/repository/tools/componentizer/idioms/field_authority.c:77:20: error: variable has incomplete type 'struct bpf_ebpfos_field_access'
+proto-typed-global-contexts-20261014-01/4774-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-source.bc"", ""--entry"", ""swake_up_one"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-driver.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4774-driver.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/native-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/module"", ""modules"", ""-j2""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/native-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/native-build.log.gz,1,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64"","
+proto-typed-global-contexts-20261014-01/native-build.log.gz,1,field,M,"/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/module"","
+proto-typed-global-contexts-20261014-01/3120-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/strip"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-cached.bc"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-source.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/3120-strip.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4774-map-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""swake_up_one"", ""map"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-map.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4774-map-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/experiments/proto/typed-global-call-contexts/control.cpp"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/field_authority.o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/field_authority_load.o"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/control""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/control-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-typed-global-contexts-20261014-01/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-typed-global-contexts-20261014-01/3120-typed-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-typed.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-typed.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/3120-typed-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/3120-typed-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-01/3120-typed-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-01/3120-typed-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-01/4774-map-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-map.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-map.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4774-map-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4774-map-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-01/4774-map-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-01/4774-map-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-01/4774-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/strip"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-cached.bc"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-source.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4774-strip.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv.length,16
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[3],host
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[5],4
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/compiled-guest/initramfs.gz
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-typed-global-contexts-20261014-01/compiled-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+proto-typed-global-contexts-20261014-01/4774-typed-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-typed.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-typed.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4774-typed-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4774-typed-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-01/4774-typed-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-01/4774-typed-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-01/4774-typed-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""swake_up_one"", ""typed"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4774-typed.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4774-typed-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/3120-typed-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""ptrace_may_access"", ""typed"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-typed.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/3120-typed-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[3],2530394
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[7],600s
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/native-guest/initramfs.gz
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-typed-global-contexts-20261014-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-typed-global-contexts-20261014-01/field_authority_load-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority_load.c"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/field_authority_load.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/field_authority_load-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4530-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/strip"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-cached.bc"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-source.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4530-strip.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4530-typed-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""cputime_adjust"", ""typed"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-typed.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4530-typed-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[3],2530394
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[7],600s
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/compiled-guest/initramfs.gz
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-typed-global-contexts-20261014-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,rows,258
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,malformed_rows,256
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-typed.csv.gz,0,json,small_rows.length,258
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.log.gz,5,observation,text,libbpf: failed to load object '/4530-map.o'
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,rows,258
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,malformed_rows,256
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-typed.csv.gz,0,json,small_rows.length,258
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,small_rows[0][1],swake_up_one-typed
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-typed.csv.gz,0,json,small_rows[0][2],0
+proto-typed-global-contexts-20261014-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-typed-global-contexts-20261014-01/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-typed-global-contexts-20261014-01/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.log.gz,5,observation,text,libbpf: failed to load object '/4774-map.o'
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0][1],ptrace_may_access-map
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0][2],-13
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0][1],cputime_adjust-map
+proto-typed-global-contexts-20261014-01/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0][2],-13
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+proto-typed-global-contexts-20261014-01/compiled/ptrace_may_access-map.log.gz,5,observation,text,libbpf: failed to load object '/3120-map.o'
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0][1],swake_up_one-map
+proto-typed-global-contexts-20261014-01/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0][2],-13
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected.length,3
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[0].length,2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[0][0],3120
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[0][1],ptrace_may_access
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[1].length,2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[1][0],4530
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[1][1],cputime_adjust
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[2].length,2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[2][0],4774
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,selected[2][1],swake_up_one
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.record,db2aec01db07e4d9d7aeb99d270a8cba6527071d008719b4d06ee852c5442a4c
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.blob,c7d3ff08394693f48bc8edda9aafa0ed622260c855ad7c215c819e36c85f3053
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.object_sha256,5a0a6e4f32b11b7282f438963f7bb2ee310573ba2bd9ba239c2c90a4d3c2e3c8
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv.length,7
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[0],llc-18
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[1],-mtriple=bpf
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[2],-mcpu=v3
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[3],-filetype=obj
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[4],$INPUT:unit
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[5],-o
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.argv[6],$OUTPUT:object
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.binaries.length,1
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.binaries[0].length,2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.binaries[0][0],llc-18
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.inputs.unit,c7d3ff08394693f48bc8edda9aafa0ed622260c855ad7c215c819e36c85f3053
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.kind,lower/codegen
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.3120.recipe.stdin,null
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.record,45db96accd6af93fd43bbd56db05aa685ac7a838cb827b67a83c718d657d40ba
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.blob,b3064ff2e7c1135e3f97614f9b82b25d73c2e082180e2fef3412224f9ec4a660
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.object_sha256,5400d539aa3669b890beb3e7ec8c1ed9503339bdabc798a9c395766870c23cc2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv.length,7
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[0],llc-18
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[1],-mtriple=bpf
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[2],-mcpu=v3
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[3],-filetype=obj
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[4],$INPUT:unit
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[5],-o
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.argv[6],$OUTPUT:object
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.binaries.length,1
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.binaries[0].length,2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.binaries[0][0],llc-18
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.inputs.unit,b3064ff2e7c1135e3f97614f9b82b25d73c2e082180e2fef3412224f9ec4a660
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.kind,lower/codegen
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4530.recipe.stdin,null
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.record,1b4543f6e5b9a417083a6f5269ea608f7dd2678481db5aa4570c977c859f3b24
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.blob,7c466e47f6b8f11133e17802ad404519137ba5b3cf7ed137a0399880fed22ffe
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.object_sha256,000ceb55644d4140c5ff66a0c771c96fe26af9aa0d3f1542ecfacf317c8eb05f
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv.length,7
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[0],llc-18
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[1],-mtriple=bpf
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[2],-mcpu=v3
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[3],-filetype=obj
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[4],$INPUT:unit
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[5],-o
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.argv[6],$OUTPUT:object
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.binaries.length,1
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.binaries[0].length,2
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.binaries[0][0],llc-18
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.inputs.unit,7c466e47f6b8f11133e17802ad404519137ba5b3cf7ed137a0399880fed22ffe
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.kind,lower/codegen
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,prefixes.4774.recipe.stdin,null
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,image,/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,native_image,/workspaces/repository/.build/kvm-test-kernel-x86_64
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,native_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,limits,unchanged
+proto-typed-global-contexts-20261014-01/context.json.gz,0,json,new_operations,0
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv.length,16
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[3],host
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[4],-smp
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[5],4
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[6],-m
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[7],1024
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/native-guest/initramfs.gz
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[12],-append
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-typed-global-contexts-20261014-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-typed-global-contexts-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/typed-global-call-contexts/shape.cpp"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-typed-global-contexts-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-typed-global-contexts-20261014-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-typed-global-contexts-20261014-01/native-serial.log.gz,192,observation,text,PROTO_RESULTS_END
+proto-typed-global-contexts-20261014-01/native-host-guest.json.gz,0,json,returncode,0
+proto-typed-global-contexts-20261014-01/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-typed-global-contexts-20261014-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-typed-global-contexts-20261014-01/compiled-serial.log.gz,1618,observation,text,PROTO_RESULTS_END
+proto-typed-global-contexts-20261014-01/3120-map-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-map.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-map.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/3120-map-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/3120-map-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-01/3120-map-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-01/3120-map-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-01/3120-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-source.bc"", ""--entry"", ""ptrace_may_access"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-driver.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/3120-driver.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/3120-map-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""ptrace_may_access"", ""map"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/3120-map.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/3120-map-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4530-typed-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-typed.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-typed.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4530-typed-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4530-typed-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-01/4530-typed-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-01/4530-typed-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-01/4530-map-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-map.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-map.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4530-map-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/4530-map-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-01/4530-map-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-01/4530-map-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-01/4530-map-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""cputime_adjust"", ""map"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-01/work/4530-map.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-01/4530-map-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,349,observation,text,"[    2.559141] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,356,observation,text,[    2.575069] busybox (67) used greatest stack depth: 13848 bytes left
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,357,observation,text,[    2.591769] busybox (70) used greatest stack depth: 13352 bytes left
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,360,observation,text,"[    3.504376] RESULT,ptrace_may_access,0,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,361,observation,text,"[    3.504383] RESULT,cputime_adjust,0,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,363,observation,text,"[    3.575205] RESULT,ptrace_may_access,0,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-01/native/kernel.log.gz,364,observation,text,"[    3.575213] RESULT,cputime_adjust,0,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-01.tar.gz:artifact-counts,0,json,regular_files,97
+proto-typed-global-contexts-20261014-01.tar.gz:artifact-counts,0,json,member_bytes,6154974
+proto-typed-global-contexts-20261014-01.tar.gz:artifact-counts,0,json,extensions..gz,97

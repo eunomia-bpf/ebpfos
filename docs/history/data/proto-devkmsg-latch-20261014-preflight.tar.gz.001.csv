@@ -1,0 +1,46 @@
+member,line_in_preview,record,key,value
+proto-devkmsg-latch-20261014-preflight/source-dce.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-devkmsg-latch-20261014-preflight/work/reduced.bc"", ""-o"", ""results/proto-devkmsg-latch-20261014-preflight/work/source.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-preflight/source-dce.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-preflight/source-dce.log.gz,1,field,passes,"globaldce"","
+proto-devkmsg-latch-20261014-preflight/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""results/proto-devkmsg-latch-20261014-preflight/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-preflight/source-ir.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-preflight/source-ir.log.gz,112,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-preflight/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/devkmsg-latch-verified-steps/shape.cpp"", ""-o"", ""results/proto-devkmsg-latch-20261014-preflight/work/shape""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-preflight/shape-build.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-preflight/shape-build.log.gz,2,observation,text,In file included from experiments/proto/devkmsg-latch-verified-steps/shape.cpp:3:
+proto-devkmsg-latch-20261014-preflight/shape-build.log.gz,3,observation,text,experiments/proto/devkmsg-latch-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-devkmsg-latch-20261014-preflight/source-layout.log.gz,1,observation,text,"{""argv"": [""results/proto-devkmsg-latch-20261014-preflight/work/shape"", ""results/proto-devkmsg-latch-20261014-preflight/work/focused.bc"", ""source"", ""0"", ""results/proto-devkmsg-latch-20261014-preflight/work/reduced.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-preflight/source-layout.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,rows,3
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,counts.kind.import_boundary,2
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,counts.kind.indirect_or_machine,1
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,3
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],devkmsg_llseek
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],_prb_read_valid
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],import_boundary
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[1].length,3
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][0],devkmsg_llseek
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][1],?
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][2],indirect_or_machine
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[2].length,3
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][0],devkmsg_llseek
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][1],prb_next_seq
+proto-devkmsg-latch-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][2],import_boundary
+proto-devkmsg-latch-20261014-preflight/extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-devkmsg-latch-20261014-preflight/work/members"", ""--entry"", ""devkmsg_llseek"", ""--out"", ""results/proto-devkmsg-latch-20261014-preflight/work/focused.bc"", ""--graph"", ""results/proto-devkmsg-latch-20261014-preflight/work/graph.tsv""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-preflight/extraction.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-preflight.tar.gz:artifact-counts,0,json,regular_files,12
+proto-devkmsg-latch-20261014-preflight.tar.gz:artifact-counts,0,json,member_bytes,33014674
+proto-devkmsg-latch-20261014-preflight.tar.gz:artifact-counts,0,json,extensions..gz,12

@@ -1,0 +1,65 @@
+member,line_in_preview,record,key,value
+proto-devkmsg-latch-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/scoped-dce.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/scoped.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/scoped-clean.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/scoped-dce.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/scoped-dce.log.gz,1,field,passes,"globaldce"","
+proto-devkmsg-latch-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/clean.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-devkmsg-latch-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/reader.bc""], ""rc"": 1}"
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,1,json_log_field,rc,1
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/reader.bpf.c:2:
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,3,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:106: error: unexpected type name 'U64': expected expression
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,6,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:120: error: unexpected type name 'U64': expected expression
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,9,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:154: error: unexpected type name 'U64': expected expression
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,12,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:206: error: type-id cannot have a name
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,15,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:212: error: expected ')'
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,18,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:201: note: to match this '('
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,21,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:228: error: expected ')'
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,24,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:218: note: to match this '('
+proto-devkmsg-latch-20261014-01/reader-build.log.gz,27,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:233: error: expected expression
+proto-devkmsg-latch-20261014-01/scoped-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/scoped-ir.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/scoped-ir.log.gz,72,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/source-ir.log.gz,112,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/shape""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/shape.cpp:3:
+proto-devkmsg-latch-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.function,devkmsg_llseek
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.compiled,true
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.admitted,false
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.failure_owner,U
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,blocker.callee,devkmsg_llseek
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,blocker.functions,1
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,blocker.state,rejected
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,blocker.owner,U
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-devkmsg-latch-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-devkmsg-latch-20261014-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/devkmsg-latch-verified-steps/run.py"", line 49, in main"
+proto-devkmsg-latch-20261014-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/devkmsg-latch-verified-steps/run.py"", line 10, in command"
+proto-devkmsg-latch-20261014-01/failure.log.gz,7,observation,text,RuntimeError: reader-build:    ^
+proto-devkmsg-latch-20261014-01/failure.log.gz,8,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:201: note: to match this '('
+proto-devkmsg-latch-20261014-01/failure.log.gz,11,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:228: error: expected ')'
+proto-devkmsg-latch-20261014-01/failure.log.gz,14,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:218: note: to match this '('
+proto-devkmsg-latch-20261014-01/failure.log.gz,17,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/sources/devkmsg-latch-verified-steps/fixture.h:17:233: error: expected expression
+proto-devkmsg-latch-20261014-01/source-scope.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/source.bc"", ""scope"", ""3"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-01/work/scoped.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-01/source-scope.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-01.tar.gz:artifact-counts,0,json,regular_files,23
+proto-devkmsg-latch-20261014-01.tar.gz:artifact-counts,0,json,member_bytes,38799
+proto-devkmsg-latch-20261014-01.tar.gz:artifact-counts,0,json,extensions..gz,23

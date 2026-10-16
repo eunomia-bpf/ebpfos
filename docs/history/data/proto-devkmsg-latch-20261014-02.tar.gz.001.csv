@@ -1,0 +1,489 @@
+member,line_in_preview,record,key,value
+proto-devkmsg-latch-20261014-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/1.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-devkmsg-latch-20261014-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-devkmsg-latch-20261014-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-devkmsg-latch-20261014-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/qemu.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/0.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/reduced.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/0.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/scoped-dce.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/scoped.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/scoped-clean.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/scoped-dce.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/scoped-dce.log.gz,1,field,passes,"globaldce"","
+proto-devkmsg-latch-20261014-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/clean.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-devkmsg-latch-20261014-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/native-ir.log.gz,120,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/control""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/control-build.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/control-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,405,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,480,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,639,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,640,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""a2c9668c35091e6f62a59064511b5321"")"
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,645,observation,text,"!8 = !DIFile(filename: ""results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""0d4625f6c9a851d16590d2eb2038b180"")"
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,655,observation,text,"!18 = !DIFile(filename: ""results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""a2c9668c35091e6f62a59064511b5321"")"
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,680,observation,text,"!43 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-02/ir-16.log.gz,693,observation,text,"!56 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-devkmsg-latch-20261014-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/1.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-devkmsg-latch-20261014-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,405,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,480,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,512,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,513,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""a2c9668c35091e6f62a59064511b5321"")"
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,518,observation,text,"!8 = !DIFile(filename: ""results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""0d4625f6c9a851d16590d2eb2038b180"")"
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,528,observation,text,"!18 = !DIFile(filename: ""results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""a2c9668c35091e6f62a59064511b5321"")"
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,553,observation,text,"!43 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-02/ir-1.log.gz,566,observation,text,"!56 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-devkmsg-latch-20261014-02/existing-count-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/cttz.so"", ""-passes=ebpfos-lower-cttz"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/machine.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/integer.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/existing-count-lowering.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/existing-count-lowering.log.gz,1,field,passes,"ebpfos-lower-cttz"","
+proto-devkmsg-latch-20261014-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/16.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/compiler.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv.length,16
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[3],host
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[5],4
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/compiled-guest/initramfs.gz
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-devkmsg-latch-20261014-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-devkmsg-latch-20261014-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/reader.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,389,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !297"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,442,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,448,observation,text,"switch i64 %4, label %invalid ["
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,480,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,481,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""a2c9668c35091e6f62a59064511b5321"")"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,486,observation,text,"!8 = !DIFile(filename: ""results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""0d4625f6c9a851d16590d2eb2038b180"")"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,496,observation,text,"!18 = !DIFile(filename: ""results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""a2c9668c35091e6f62a59064511b5321"")"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,521,observation,text,"!43 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-02/ir-0.log.gz,534,observation,text,"!56 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-devkmsg-latch-20261014-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/0.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-devkmsg-latch-20261014-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-devkmsg-latch-20261014-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[3],1668040
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native-guest/initramfs.gz
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-devkmsg-latch-20261014-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[3],1668040
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/compiled-guest/initramfs.gz
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-devkmsg-latch-20261014-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-devkmsg-latch-20261014-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-devkmsg-latch-20261014-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-devkmsg-latch-20261014-02/compiled/1-verifier.log.gz,1808,observation,text,stack depth 0+0+0+0+0+0+0+0+0+0+0+8
+proto-devkmsg-latch-20261014-02/compiled/1-verifier.log.gz,1809,observation,text,processed 491 insns (limit 1000000) max_states_per_insn 1 total_states 41 peak_states 41 mark_read 0
+proto-devkmsg-latch-20261014-02/compiled/0-verifier.log.gz,2,observation,text,infinite loop detected at insn 31
+proto-devkmsg-latch-20261014-02/compiled/0-verifier.log.gz,6,observation,text,stack depth 0+8+0+0+0+0+0+0+0+0+0+0
+proto-devkmsg-latch-20261014-02/compiled/0-verifier.log.gz,7,observation,text,processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,rows,1
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns.length,79
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[23],column_24
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[24],column_25
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[25],column_26
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[26],column_27
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[27],column_28
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[28],column_29
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[29],column_30
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[30],column_31
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[31],column_32
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[32],column_33
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[33],column_34
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[34],column_35
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[35],column_36
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[36],column_37
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[37],column_38
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[38],column_39
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[39],column_40
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[40],column_41
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[41],column_42
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[42],column_43
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[43],column_44
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[44],column_45
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[45],column_46
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[46],column_47
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[47],column_48
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[48],column_49
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[49],column_50
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[50],column_51
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[51],column_52
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[52],column_53
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[53],column_54
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[54],column_55
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[55],column_56
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[56],column_57
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[57],column_58
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[58],column_59
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[59],column_60
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[60],column_61
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[61],column_62
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[62],column_63
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[63],column_64
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[64],column_65
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[65],column_66
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[66],column_67
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[67],column_68
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[68],column_69
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[69],column_70
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[70],column_71
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[71],column_72
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[72],column_73
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[73],column_74
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[74],column_75
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[75],column_76
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[76],column_77
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[77],column_78
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,columns[78],column_79
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows.length,1
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0].length,79
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][0],quantum
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][1],id
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][2],events
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][3],calls
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][4],pending
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][5],trace_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][6],prefix_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][7],final_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][8],model_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][9],result_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][10],access_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][11],done_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][12],invalid_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][13],test_run_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][14],pending_result_errors
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][15],phase1
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][16],phase2
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][17],phase3
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][18],phase4
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][19],phase5
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][20],phase6
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][21],phase7
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][22],phase8
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][23],phase9
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][24],phase10
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][25],phase11
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][26],phase12
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][27],phase13
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][28],phase14
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][29],phase15
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][30],phase16
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][31],phase17
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][32],phase18
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][33],phase19
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][34],phase20
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][35],phase21
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][36],phase22
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][37],phase23
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][38],phase24
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][39],phase25
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][40],phase26
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][41],phase27
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][42],phase28
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][43],phase29
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][44],phase30
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][45],phase31
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][46],phase32
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][47],phase33
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][48],phase34
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][49],phase35
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][50],phase36
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][51],phase37
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][52],phase38
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][53],phase39
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][54],phase40
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][55],phase41
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][56],phase42
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][57],phase43
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][58],phase44
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][59],phase45
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][60],phase46
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][61],phase47
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][62],phase48
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][63],phase49
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][64],phase50
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][65],phase51
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][66],phase52
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][67],phase53
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][68],phase54
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][69],phase55
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][70],phase56
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][71],phase57
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][72],phase58
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][73],phase59
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][74],phase60
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][75],phase61
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][76],phase62
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][77],phase63
+proto-devkmsg-latch-20261014-02/compiled/cases.csv.gz,0,json,small_rows[0][78],phase64
+proto-devkmsg-latch-20261014-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-devkmsg-latch-20261014-02/compiled/kernel.log.gz,349,observation,text,"[    1.331222] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-devkmsg-latch-20261014-02/compiled/kernel.log.gz,356,observation,text,[    1.347591] busybox (69) used greatest stack depth: 13848 bytes left
+proto-devkmsg-latch-20261014-02/compiled/kernel.log.gz,359,observation,text,[    3.516112] control (74) used greatest stack depth: 13032 bytes left
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,rows,2
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows.length,2
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-devkmsg-latch-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-devkmsg-latch-20261014-02/compiled/control.log.gz,99,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-devkmsg-latch-20261014-02/compiled/control.log.gz,133,observation,text,libbpf: prog 'seek_data_entry': BPF program load failed: -EINVAL
+proto-devkmsg-latch-20261014-02/compiled/control.log.gz,134,observation,text,libbpf: prog 'seek_data_entry': failed to load: -EINVAL
+proto-devkmsg-latch-20261014-02/compiled/control.log.gz,135,observation,text,libbpf: failed to load object '/0.o'
+proto-devkmsg-latch-20261014-02/compiled/control.log.gz,234,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,source,results/proto-devkmsg-latch-20261014-preflight/source.bc.gz
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,function,devkmsg_llseek
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-devkmsg-latch-20261014-02/context.json.gz,0,json,scope,"Actual SEEK_DATA call site of original seek body, whence3 constant in both native/BPF; real aligned reads and delayed volatile store; other seek modes unmeasured, no whole-image batch"
+proto-devkmsg-latch-20261014-02/scoped-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/scoped-ir.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/scoped-ir.log.gz,72,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv.length,16
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[3],host
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[4],-smp
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[5],4
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[6],-m
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[7],1024
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native-guest/initramfs.gz
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[12],-append
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-devkmsg-latch-20261014-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-devkmsg-latch-20261014-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/integer.bc"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/combined.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/source-ir.log.gz,112,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-devkmsg-latch-20261014-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-devkmsg-latch-20261014-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/shape.cpp:3:
+proto-devkmsg-latch-20261014-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/sources/devkmsg-latch-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-devkmsg-latch-20261014-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/16.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-devkmsg-latch-20261014-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-devkmsg-latch-20261014-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-devkmsg-latch-20261014-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-devkmsg-latch-20261014-02/native-serial.log.gz,575,observation,text,PROTO_RESULTS_END
+proto-devkmsg-latch-20261014-02/native-host-guest.json.gz,0,json,returncode,0
+proto-devkmsg-latch-20261014-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-devkmsg-latch-20261014-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-devkmsg-latch-20261014-02/compiled-serial.log.gz,427,observation,text,PROTO_RESULTS_END
+proto-devkmsg-latch-20261014-02/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/machine.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-devkmsg-latch-20261014-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/16.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.function,devkmsg_llseek
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.compiled,true
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.admitted,false
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.failure_owner,U
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,blocker.callee,devkmsg_llseek
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,blocker.functions,1
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,blocker.state,rejected
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,blocker.owner,U
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-devkmsg-latch-20261014-02/selection.json.gz,0,json,new_operations,0
+proto-devkmsg-latch-20261014-02/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/devkmsg-latch-verified-steps/run.py"", line 73, in main"
+proto-devkmsg-latch-20261014-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/native.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,rows,330
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns.length,21
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[0],id
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[1],initial
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[2],failures
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[3],step
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[4],profile
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[5],offset
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[6],result
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[7],expected
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[8],sequence
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[9],expected_sequence
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[10],attempts
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[11],observed_attempts
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[12],steps
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[13],publication_errors
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[14],ptrace_errors
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[15],events
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[16],backedges
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[17],model_errors
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[18],trace_errors
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[19],access_errors
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,columns[20],errors
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,preface.length,0
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,schema_known,true
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.failures.0,105
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.failures.1,45
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.failures.2,45
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.failures.7,45
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.failures.17,45
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.failures.31,45
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.result.0,270
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,counts.result.18446744073709551587,60
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,outcomes.length,330
+proto-devkmsg-latch-20261014-02/native/cases.csv.gz,0,json,small_rows.length,330
+proto-devkmsg-latch-20261014-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-devkmsg-latch-20261014-02/native/kernel.log.gz,349,observation,text,"[    1.329580] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-devkmsg-latch-20261014-02/native/kernel.log.gz,356,observation,text,[    1.343426] busybox (68) used greatest stack depth: 13848 bytes left
+proto-devkmsg-latch-20261014-02/native/kernel.log.gz,358,observation,text,[    5.325358] control (73) used greatest stack depth: 13808 bytes left
+proto-devkmsg-latch-20261014-02/source-scope.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/shape"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/source.bc"", ""scope"", ""3"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/scoped.bc""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/source-scope.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-devkmsg-latch-20261014-02/work/1.o""], ""rc"": 0}"
+proto-devkmsg-latch-20261014-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-devkmsg-latch-20261014-02.tar.gz:artifact-counts,0,json,regular_files,89
+proto-devkmsg-latch-20261014-02.tar.gz:artifact-counts,0,json,member_bytes,3208127
+proto-devkmsg-latch-20261014-02.tar.gz:artifact-counts,0,json,extensions..gz,89

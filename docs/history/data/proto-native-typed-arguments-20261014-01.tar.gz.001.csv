@@ -1,0 +1,655 @@
+member,line_in_preview,record,key,value
+proto-native-typed-arguments-20261014-01/2730-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/shape"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-before.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""get_task_exe_file"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-after.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/2730-shape.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/5801-before-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-before.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-before.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5801-before-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/5801-before-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/5801-before-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/5801-before-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/2730-before-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-before.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-before.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/2730-before-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/2730-before-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/2730-before-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/2730-before-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/14197-before-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-before.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-before.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/14197-before-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/14197-before-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/14197-before-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/14197-before-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/14197-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/strip"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-cached.bc"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-source.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/14197-strip.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/admission-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-native-typed-arguments-20261014-01/admission-serial.log.gz,261,observation,text,PROTO_RESULTS_END
+proto-native-typed-arguments-20261014-01/admission-serial.log.gz,264,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2541269 (timeout)
+proto-native-typed-arguments-20261014-01/5006-after-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-after.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-after.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5006-after-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/5006-after-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/5006-after-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/5006-after-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/5006-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/shape"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-before.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""down_read"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-after.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5006-shape.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv.length,16
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[1],-enable-kvm
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[2],-cpu
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[3],host
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[4],-smp
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[5],4
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[6],-m
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[7],1024
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[8],-kernel
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[10],-initrd
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/admission-guest/initramfs.gz
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[12],-append
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[14],-nographic
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,argv[15],-no-reboot
+proto-native-typed-arguments-20261014-01/admission-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv.length,28
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[3],2541243
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[4],timeout
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[7],600s
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[11],0
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[14],-cpu
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[15],host
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[16],-smp
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[17],4
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[18],-m
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[19],1024
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[20],-kernel
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[22],-initrd
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/admission-guest/initramfs.gz
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[24],-append
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[26],-nographic
+proto-native-typed-arguments-20261014-01/admission-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-native-typed-arguments-20261014-01/admission-02-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-native-typed-arguments-20261014-01/admission-02-serial.log.gz,287,observation,text,PROTO_RESULTS_END
+proto-native-typed-arguments-20261014-01/2730-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-source.bc"", ""--entry"", ""get_task_exe_file"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-before.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/2730-driver.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/work/admission-02-guest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-native-typed-arguments-20261014-01/work/admission-02-guest/serial.log,287,observation,text,PROTO_RESULTS_END
+proto-native-typed-arguments-20261014-01/work/admission-guest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-native-typed-arguments-20261014-01/work/admission-guest/serial.log,261,observation,text,PROTO_RESULTS_END
+proto-native-typed-arguments-20261014-01/work/admission-guest/serial.log,264,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2541269 (timeout)
+proto-native-typed-arguments-20261014-01/admission-02-host-guest.json.gz,0,json,returncode,0
+proto-native-typed-arguments-20261014-01/admission-02-host-guest.json.gz,0,json,host_reclaimed,true
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.blob,0836f495e88a4927171cbeb3dbbc27c35f6333c119061772ba232bca19c2cbe9
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.record,07d9d1f2fda0449b401c20a8e20b4d0416d192b7127621bd2dfadd884444c05b
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv.length,7
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[1],-mtriple=bpf
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[2],-mcpu=v3
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[3],-filetype=obj
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[4],$INPUT:unit
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[5],-o
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.argv[6],$OUTPUT:object
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.binaries.length,1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.binaries[0].length,2
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.binaries[0][0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.inputs.unit,0836f495e88a4927171cbeb3dbbc27c35f6333c119061772ba232bca19c2cbe9
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.kind,lower/codegen
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,14197.recipe.stdin,null
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.blob,0e9308f7e2df7957eeed9dadfa6d9d358763c8c4167ffb822c0878b90abc920e
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.record,1700e7b82facc3b60c5b0ed51d955b6159143b237c41a174dc50803e36808dd6
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv.length,7
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[1],-mtriple=bpf
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[2],-mcpu=v3
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[3],-filetype=obj
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[4],$INPUT:unit
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[5],-o
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.argv[6],$OUTPUT:object
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.binaries.length,1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.binaries[0].length,2
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.binaries[0][0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.inputs.unit,0e9308f7e2df7957eeed9dadfa6d9d358763c8c4167ffb822c0878b90abc920e
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.kind,lower/codegen
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5801.recipe.stdin,null
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.blob,55cdb6ff46c36faca6c6c0e6c1881a77a37a9ccd49d7d93cb1eae501329d1bd2
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.record,f5b0b148e51e0d3ad4d3bf1f30757ad86a37958cd654933f44209d0ccbe06f41
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv.length,7
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[1],-mtriple=bpf
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[2],-mcpu=v3
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[3],-filetype=obj
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[4],$INPUT:unit
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[5],-o
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.argv[6],$OUTPUT:object
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.binaries.length,1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.binaries[0].length,2
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.binaries[0][0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.inputs.unit,55cdb6ff46c36faca6c6c0e6c1881a77a37a9ccd49d7d93cb1eae501329d1bd2
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.kind,lower/codegen
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,5006.recipe.stdin,null
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.blob,17ae64c480a88beaccd530269c644418561d796e0c153182353d11ea18b4ae1a
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.record,14a457a8c7e5ea6d2826dfab6c77ebff31ab833f857bc08aed0dfdecc0a20815
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv.length,7
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[1],-mtriple=bpf
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[2],-mcpu=v3
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[3],-filetype=obj
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[4],$INPUT:unit
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[5],-o
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.argv[6],$OUTPUT:object
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.binaries.length,1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.binaries[0].length,2
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.binaries[0][0],llc-18
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.inputs.unit,17ae64c480a88beaccd530269c644418561d796e0c153182353d11ea18b4ae1a
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.kind,lower/codegen
+proto-native-typed-arguments-20261014-01/prefixes.json.gz,0,json,2730.recipe.stdin,null
+proto-native-typed-arguments-20261014-01/14197-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/shape"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-before.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""copy_fs_struct"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-after.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/14197-shape.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv.length,16
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[1],-enable-kvm
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[2],-cpu
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[3],host
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[4],-smp
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[5],4
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[6],-m
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[7],1024
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[8],-kernel
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[10],-initrd
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/admission-02-guest/initramfs.gz
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[12],-append
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[14],-nographic
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,argv[15],-no-reboot
+proto-native-typed-arguments-20261014-01/admission-02-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+proto-native-typed-arguments-20261014-01/5801-after-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-after.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-after.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5801-after-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/5801-after-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/5801-after-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/5801-after-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv.length,28
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[3],2543390
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[4],timeout
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[7],600s
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[11],0
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[14],-cpu
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[15],host
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[16],-smp
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[17],4
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[18],-m
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[19],1024
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[20],-kernel
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[22],-initrd
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/admission-02-guest/initramfs.gz
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[24],-append
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[26],-nographic
+proto-native-typed-arguments-20261014-01/admission-02-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-native-typed-arguments-20261014-01/5801-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/shape"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-before.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""rcu_gp_kthread_wake"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-after.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5801-shape.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/14197-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-source.bc"", ""--entry"", ""copy_fs_struct"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-before.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/14197-driver.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/14197-after-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-after.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/14197-after.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/14197-after-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/14197-after-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/14197-after-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/14197-after-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/5006-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/strip"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-cached.bc"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-source.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5006-strip.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/5006-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-source.bc"", ""--entry"", ""down_read"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-before.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5006-driver.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/2730-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/strip"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-cached.bc"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-source.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/2730-strip.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/native-typed-argument-origins/shape.cpp"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/shape""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-native-typed-arguments-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-native-typed-arguments-20261014-01/5006-before-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-before.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5006-before.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5006-before-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/5006-before-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/5006-before-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/5006-before-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.log.gz,5,observation,text,libbpf: failed to load object '/5006-after.o'
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,small_rows[0][1],get_task_exe_file-after
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,small_rows[0][1],copy_fs_struct-after
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.log.gz,6,observation,text,libbpf: failed to load object '/5801-before.o'
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,small_rows[0][1],down_read-before
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-native-typed-arguments-20261014-01/admission-02/kernel.log.gz,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-native-typed-arguments-20261014-01/admission-02/kernel.log.gz,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.log.gz,5,observation,text,libbpf: failed to load object '/14197-before.o'
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0][1],rcu_gp_kthread_wake-before
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0][1],rcu_gp_kthread_wake-after
+proto-native-typed-arguments-20261014-01/admission-02/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0][2],0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-after.log.gz,5,observation,text,libbpf: failed to load object '/2730-after.o'
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.log.gz,5,observation,text,libbpf: failed to load object '/2730-before.o'
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/down_read-before.log.gz,5,observation,text,libbpf: failed to load object '/5006-before.o'
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,small_rows[0][1],copy_fs_struct-before
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,small_rows[0][1],down_read-after
+proto-native-typed-arguments-20261014-01/admission-02/down_read-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,small_rows[0][1],get_task_exe_file-before
+proto-native-typed-arguments-20261014-01/admission-02/get_task_exe_file-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission-02/copy_fs_struct-after.log.gz,5,observation,text,libbpf: failed to load object '/14197-after.o'
+proto-native-typed-arguments-20261014-01/5801-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/strip"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-cached.bc"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-source.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5801-strip.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/admission/down_read-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/down_read-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/down_read-after.log.gz,5,observation,text,libbpf: failed to load object '/5006-after.o'
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,small_rows[0][1],get_task_exe_file-after
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,small_rows[0][1],copy_fs_struct-after
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.log.gz,6,observation,text,libbpf: failed to load object '/5801-before.o'
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,small_rows[0][1],down_read-before
+proto-native-typed-arguments-20261014-01/admission/down_read-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-native-typed-arguments-20261014-01/admission/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-native-typed-arguments-20261014-01/admission/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.log.gz,5,observation,text,libbpf: failed to load object '/14197-before.o'
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0][1],rcu_gp_kthread_wake-before
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0][1],rcu_gp_kthread_wake-after
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-after.log.gz,5,observation,text,libbpf: failed to load object '/2730-after.o'
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.log.gz,5,observation,text,libbpf: failed to load object '/2730-before.o'
+proto-native-typed-arguments-20261014-01/admission/down_read-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/down_read-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/down_read-before.log.gz,5,observation,text,libbpf: failed to load object '/5006-before.o'
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,small_rows[0][1],copy_fs_struct-before
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,small_rows[0][1],down_read-after
+proto-native-typed-arguments-20261014-01/admission/down_read-after.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,rows,1
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,columns.length,3
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,columns[0],column_1
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,columns[1],column_2
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,columns[2],column_3
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,malformed_rows,0
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,header_recognized,false
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,preface.length,0
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,schema_known,false
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,schema_source,unknown
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,outcomes.length,0
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,small_rows.length,1
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,small_rows[0].length,3
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,small_rows[0][0],LOAD
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,small_rows[0][1],get_task_exe_file-before
+proto-native-typed-arguments-20261014-01/admission/get_task_exe_file-before.csv.gz,0,json,small_rows[0][2],-22
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/copy_fs_struct-after.log.gz,5,observation,text,libbpf: failed to load object '/14197-after.o'
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+proto-native-typed-arguments-20261014-01/admission/rcu_gp_kthread_wake-after.log.gz,5,observation,text,libbpf: failed to load object '/5801-after.o'
+proto-native-typed-arguments-20261014-01/5801-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-source.bc"", ""--entry"", ""rcu_gp_kthread_wake"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/5801-before.bc""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/5801-driver.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,.length,4
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].function,down_read
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].unit_id,5006
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].own_body_verdict,rejected
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].argument,0
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].register,R1
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].register_kind,bounded_memory
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].register_state,mem(sz=32)
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].state_line,53: (bf) r1 = r7                      ; R1=mem(sz=32) R7=mem(sz=32)
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].native_function,rwsem_down_read_slowpath
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].native_btf_id,58983
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].call_instruction,55: (85) call rwsem_down_read_slowpath#58983
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].pointee_kind,STRUCT
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].pointee_name,rw_semaphore
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].rejection,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar"
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[0].saved_evidence,results/wk-busybox-open-scope-20261014T200028Z/kvm/1.tar.gz:./5006.verifier
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].function,rcu_gp_kthread_wake
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].unit_id,5801
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].own_body_verdict,rejected
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].argument,0
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].register,R1
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].register_kind,map_value
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].register_state,"map_value(ks=4,vs=1352,imm=792)"
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].state_line,"26: (07) r1 += 728                    ; R1=map_value(ks=4,vs=1352,imm=792)"
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].native_function,swake_up_one
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].native_btf_id,61090
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].call_instruction,27: (85) call swake_up_one#61090
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].pointee_kind,STRUCT
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].pointee_name,swait_queue_head
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].rejection,"arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar"
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[1].saved_evidence,results/wk-busybox-open-scope-20261014T200028Z/kvm/4.tar.gz:./5801.verifier
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].function,copy_fs_struct
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].unit_id,14197
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].own_body_verdict,rejected
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].argument,0
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].register,R1
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].register_kind,scalar
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].register_state,scalar()
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].state_line,7: (79) r1 = *(u64 *)(r1 +0)          ; R1=scalar()
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].native_function,kmem_cache_alloc_noprof
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].native_btf_id,51296
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].call_instruction,9: (85) call kmem_cache_alloc_noprof#51296
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].pointee_kind,STRUCT
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].pointee_name,kmem_cache
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].rejection,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar"
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[2].saved_evidence,results/wk-busybox-open-scope-20261014T200028Z/kvm/1.tar.gz:./14197.verifier
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].function,get_task_exe_file
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].unit_id,2730
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].own_body_verdict,rejected
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].argument,0
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].register,R1
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].register_kind,scalar
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].register_state,scalar(umin=1)
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].state_line,14: (15) if r1 == 0x0 goto pc+2       ; R1=scalar(umin=1)
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].native_function,get_mm_exe_file
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].native_btf_id,48434
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].call_instruction,15: (85) call get_mm_exe_file#48434
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].pointee_kind,STRUCT
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].pointee_name,mm_struct
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].rejection,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar"
+proto-native-typed-arguments-20261014-01/selection.json.gz,0,json,[3].saved_evidence,results/wk-busybox-open-scope-20261014T200028Z/kvm/2.tar.gz:./2730.verifier
+proto-native-typed-arguments-20261014-01/2730-after-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-after.bc"", ""-o"", ""/workspaces/repository/results/proto-native-typed-arguments-20261014-01/work/2730-after.o""], ""rc"": 0}"
+proto-native-typed-arguments-20261014-01/2730-after-codegen.log.gz,1,json_log_field,rc,0
+proto-native-typed-arguments-20261014-01/2730-after-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-native-typed-arguments-20261014-01/2730-after-codegen.log.gz,1,field,mcpu,"v3"","
+proto-native-typed-arguments-20261014-01/2730-after-codegen.log.gz,1,field,filetype,"obj"","
+proto-native-typed-arguments-20261014-01/admission-host-guest.json.gz,0,json,returncode,0
+proto-native-typed-arguments-20261014-01/admission-host-guest.json.gz,0,json,host_reclaimed,true
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,regular_files,221
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,member_bytes,92149260
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions..gz,140
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions..fields,24
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions..bc,18
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions..o,24
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions.[no suffix],10
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions..log,2
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,extensions..ll,3
+proto-native-typed-arguments-20261014-01.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,24

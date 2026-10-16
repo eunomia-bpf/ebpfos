@@ -1,0 +1,107 @@
+member,line_in_preview,record,key,value
+proto-pid-rematerialize-20261014-preflight-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/1.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-pid-rematerialize-20261014-preflight-02/landed-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/assembly.so"", ""-passes=p-x86-lower,verify"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/lowered.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/landed-assembly.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/landed-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/assembly.so"","
+proto-pid-rematerialize-20261014-preflight-02/landed-assembly.log.gz,1,field,passes,"p-x86-lower,verify"","
+proto-pid-rematerialize-20261014-preflight-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/qemu.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/shape"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/0.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/0.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/native-ir.log.gz,91,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-pid-rematerialize-20261014-preflight-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/traced.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-pid-rematerialize-20261014-preflight-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-pid-rematerialize-20261014-preflight-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/shape"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/1.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,368,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,550,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,583,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,620,observation,text,"!39 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-pid-rematerialize-20261014-preflight-02/ir-1.log.gz,633,observation,text,"!52 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-pid-rematerialize-20261014-preflight-02/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/2.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/stack-2.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/shape"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/2.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/shape-2.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/compiler.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-pid-rematerialize-20261014-preflight-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/sources/pid-lookup-rematerialized-indices/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/reader.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,343,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !267"
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,439,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,445,observation,text,"switch i64 %4, label %invalid ["
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,474,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,511,observation,text,"!39 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-pid-rematerialize-20261014-preflight-02/ir-0.log.gz,524,observation,text,"!52 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-pid-rematerialize-20261014-preflight-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/shape"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/lowered.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/traced.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/0.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/2.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/codegen-2.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-pid-rematerialize-20261014-preflight-02/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-pid-rematerialize-20261014-preflight-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/native.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-pid-rematerialize-20261014-preflight-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-pid-rematerialize-20261014-preflight-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/lowered.bc"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/combined.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/source-ir.log.gz,91,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-pid-rematerialize-20261014-preflight-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/sources/pid-lookup-rematerialized-indices/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/shape""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-pid-rematerialize-20261014-preflight-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-pid-rematerialize-20261014-preflight-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/sources/pid-lookup-rematerialized-indices/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,wk_run,wk-20261013T184705Z-busybox-worklist
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.function,trace_pid_list_is_set
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.cause,loop_bound: infinite loop detected at insn #
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.owner,U
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.paths_blocked,841
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.own_body_state,not admitted
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.kind,body
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.greedy_80,1
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.mandatory_80,1
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.closure_cause,
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,row.closure_owner,
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,question,Rematerialize pure preheader address/index expressions in consumer blocks before generic demotion; cuts/source reads unchanged
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,previous,Two retry cuts already measured
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,original_admission_gain,0
+proto-pid-rematerialize-20261014-preflight-02/selection.json.gz,0,json,new_operations,0
+proto-pid-rematerialize-20261014-preflight-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/shape"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/native.bc""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/assembly-input.json.gz,0,json,path,/workspaces/repository/results/proto-refcount-outlined-20261014-02/assembly.so.gz
+proto-pid-rematerialize-20261014-preflight-02/assembly-input.json.gz,0,json,sha256,967c04c44ba4291bc787b687d6f5658bc012f95b44a450d57ce790576875d77a
+proto-pid-rematerialize-20261014-preflight-02/assembly-input.json.gz,0,json,scope,existing PAUSE/barrier/memory-bit-test compiler lowering; no new operation
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,365,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,538,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,571,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,608,observation,text,"!39 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-pid-rematerialize-20261014-preflight-02/ir-2.log.gz,621,observation,text,"!52 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-pid-rematerialize-20261014-preflight-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-pid-rematerialize-20261014-preflight-02/work/1.o""], ""rc"": 0}"
+proto-pid-rematerialize-20261014-preflight-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-pid-rematerialize-20261014-preflight-02.tar.gz:artifact-counts,0,json,regular_files,51
+proto-pid-rematerialize-20261014-preflight-02.tar.gz:artifact-counts,0,json,member_bytes,828896
+proto-pid-rematerialize-20261014-preflight-02.tar.gz:artifact-counts,0,json,extensions..gz,51

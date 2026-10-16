@@ -1,0 +1,358 @@
+member,line_in_preview,record,key,value
+proto-xas-next-entry-20261013-02/publication-audit.log.gz,1,observation,text,"{""rc"": 0}"
+proto-xas-next-entry-20261013-02/publication-audit.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/publication-audit.log.gz,3,observation,text,"""summary"": {"
+proto-xas-next-entry-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/1.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-xas-next-entry-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-xas-next-entry-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-xas-next-entry-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/shape"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/0.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/control""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/ir-16.log.gz,333,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1214,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1382,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1383,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""809987db4c3945427d57aa289042e91e"")"
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1386,observation,text,"!6 = !DIFile(filename: ""results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bb989b56dd1341423c49f7c0ba33c1dd"")"
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1391,observation,text,"!11 = !DIFile(filename: ""results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""809987db4c3945427d57aa289042e91e"")"
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1417,observation,text,"!37 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-next-entry-20261013-02/ir-16.log.gz,1430,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xas-next-entry-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/shape"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-xas-next-entry-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/ir-1.log.gz,333,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1214,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1255,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1256,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""809987db4c3945427d57aa289042e91e"")"
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1259,observation,text,"!6 = !DIFile(filename: ""results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bb989b56dd1341423c49f7c0ba33c1dd"")"
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1264,observation,text,"!11 = !DIFile(filename: ""results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""809987db4c3945427d57aa289042e91e"")"
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1290,observation,text,"!37 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-next-entry-20261013-02/ir-1.log.gz,1303,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xas-next-entry-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/16.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/compiled-guest/initramfs.gz
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-xas-next-entry-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-xas-next-entry-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/ir-0.log.gz,253,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !175"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,677,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,683,observation,text,"switch i64 %4, label %invalid ["
+proto-xas-next-entry-20261013-02/ir-0.log.gz,712,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,713,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""809987db4c3945427d57aa289042e91e"")"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,716,observation,text,"!6 = !DIFile(filename: ""results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bb989b56dd1341423c49f7c0ba33c1dd"")"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,721,observation,text,"!11 = !DIFile(filename: ""results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""809987db4c3945427d57aa289042e91e"")"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,747,observation,text,"!37 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-next-entry-20261013-02/ir-0.log.gz,760,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xas-next-entry-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/0.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-xas-next-entry-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-xas-next-entry-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-xas-next-entry-20261013-02/native-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/native-disassembly.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[3],849658
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native-guest/initramfs.gz
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-xas-next-entry-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],849658
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/compiled-guest/initramfs.gz
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-xas-next-entry-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-xas-next-entry-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-xas-next-entry-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-xas-next-entry-20261013-02/compiled/1-verifier.log.gz,3757,observation,text,processed 1008 insns (limit 1000000) max_states_per_insn 2 total_states 73 peak_states 73 mark_read 0
+proto-xas-next-entry-20261013-02/compiled/0-verifier.log.gz,2,observation,text,infinite loop detected at insn 51
+proto-xas-next-entry-20261013-02/compiled/0-verifier.log.gz,6,observation,text,stack depth 0+40+0+0
+proto-xas-next-entry-20261013-02/compiled/0-verifier.log.gz,7,observation,text,processed 189 insns (limit 1000000) max_states_per_insn 1 total_states 15 peak_states 15 mark_read 0
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,rows,449
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns.length,20
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-xas-next-entry-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,449
+proto-xas-next-entry-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-xas-next-entry-20261013-02/compiled/kernel.log.gz,344,observation,text,[    1.883222] kwatchdog (68) used greatest stack depth: 15536 bytes left
+proto-xas-next-entry-20261013-02/compiled/kernel.log.gz,351,observation,text,"[    2.307966] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-xas-next-entry-20261013-02/compiled/kernel.log.gz,358,observation,text,[    2.328910] busybox (69) used greatest stack depth: 13848 bytes left
+proto-xas-next-entry-20261013-02/compiled/kernel.log.gz,359,observation,text,[    2.333205] busybox (70) used greatest stack depth: 13840 bytes left
+proto-xas-next-entry-20261013-02/compiled/kernel.log.gz,364,observation,text,[    5.410746] control (74) used greatest stack depth: 13000 bytes left
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],719
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],3950
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],263184
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],782
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],4235
+proto-xas-next-entry-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],263184
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],448
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-xas-next-entry-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-xas-next-entry-20261013-02/compiled/control.log.gz,110,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-xas-next-entry-20261013-02/compiled/control.log.gz,163,observation,text,libbpf: prog 'next_entry_entry': BPF program load failed: -EINVAL
+proto-xas-next-entry-20261013-02/compiled/control.log.gz,164,observation,text,libbpf: prog 'next_entry_entry': failed to load: -EINVAL
+proto-xas-next-entry-20261013-02/compiled/control.log.gz,165,observation,text,libbpf: failed to load object '/0.o'
+proto-xas-next-entry-20261013-02/compiled/control.log.gz,276,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-xas-next-entry-20261013-02/compiled/control.log.gz,457,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-xas-next-entry-20261013-02/compiled/16-verifier.log.gz,4095,observation,text,processed 1071 insns (limit 1000000) max_states_per_insn 2 total_states 81 peak_states 81 mark_read 0
+proto-xas-next-entry-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-next-entry-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-xas-next-entry-20261013-02/context.json.gz,0,json,source,/workspaces/repository/results/proto-xas-next-entry-20261013-preflight/leaf.bc.gz
+proto-xas-next-entry-20261013-02/context.json.gz,0,json,function,xas_next_entry
+proto-xas-next-entry-20261013-02/context.json.gz,0,json,native_set_plan,docs/native-set.md
+proto-xas-next-entry-20261013-02/context.json.gz,0,json,scope,"XArray fast iterator and real xas_find fallback with index/node/slot writes; private read adapters; no assembly lowering, new KOperation, native registration, product rule or full batch"
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native-guest/initramfs.gz
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-xas-next-entry-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-xas-next-entry-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/source-ir.log.gz,386,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-next-entry-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/shape""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-xas-next-entry-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-xas-next-entry-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/shape.cpp:3:
+proto-xas-next-entry-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/sources/xas-next-entry-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-xas-next-entry-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/16.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-xas-next-entry-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-xas-next-entry-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-xas-next-entry-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-xas-next-entry-20261013-02/native-serial.log.gz,4147,observation,text,PROTO_RESULTS_END
+proto-xas-next-entry-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-xas-next-entry-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-xas-next-entry-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-xas-next-entry-20261013-02/compiled-serial.log.gz,1004,observation,text,PROTO_RESULTS_END
+proto-xas-next-entry-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/shape"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,wk_archive,/workspaces/repository/results/wk-history/wk-20261013T140427Z.tar.gz
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,blocker.callee,xas_next_entry
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,blocker.functions,841
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.function,xas_next_entry
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.compiled,true
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.admitted,false
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.closure_complete,false
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.failure_cause,verifier_limit: The sequence of # jumps is too complex.
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.failure_owner,U
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,verdict.own_body_verdict,rejected
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-xas-next-entry-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-xas-next-entry-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/shape"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,rows,224
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns.length,15
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[1],height
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[2],mode
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[3],start
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[4],max
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[5],pattern
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[6],result
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[7],original
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[8],model
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[9],events
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[10],writes
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[11],node
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[12],offset
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[13],original_errors
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,columns[14],errors
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,counts.result.0,116
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,counts.result.4295027296,66
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,counts.result.1026,21
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,counts.result.247,21
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,outcomes.length,224
+proto-xas-next-entry-20261013-02/native/cases.csv.gz,0,json,small_rows.length,224
+proto-xas-next-entry-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-xas-next-entry-20261013-02/native/kernel.log.gz,349,observation,text,"[    1.310168] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-xas-next-entry-20261013-02/native/kernel.log.gz,356,observation,text,[    1.325137] busybox (69) used greatest stack depth: 13848 bytes left
+proto-xas-next-entry-20261013-02/native/kernel.log.gz,357,observation,text,[    1.342192] busybox (72) used greatest stack depth: 13568 bytes left
+proto-xas-next-entry-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xas-next-entry-20261013-02/work/1.o""], ""rc"": 0}"
+proto-xas-next-entry-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-xas-next-entry-20261013-02.tar.gz:artifact-counts,0,json,regular_files,79
+proto-xas-next-entry-20261013-02.tar.gz:artifact-counts,0,json,member_bytes,3166947
+proto-xas-next-entry-20261013-02.tar.gz:artifact-counts,0,json,extensions..gz,79

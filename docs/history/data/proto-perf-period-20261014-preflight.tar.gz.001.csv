@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+proto-perf-period-20261014-preflight/build.log.gz,1,observation,text,In file included from experiments/proto/perf-period-verified-steps/shape.cpp:3:
+proto-perf-period-20261014-preflight/build.log.gz,2,observation,text,experiments/proto/perf-period-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,rows,1
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,counts.kind.indirect_or_machine,1
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,1
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],perf_swevent_set_period
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],?
+proto-perf-period-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],indirect_or_machine
+proto-perf-period-20261014-preflight.tar.gz:artifact-counts,0,json,regular_files,13
+proto-perf-period-20261014-preflight.tar.gz:artifact-counts,0,json,member_bytes,74711
+proto-perf-period-20261014-preflight.tar.gz:artifact-counts,0,json,extensions..gz,13

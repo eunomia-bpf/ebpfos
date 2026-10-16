@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+proto-perf-period-binding-20261014-preflight/bindings.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", "".build/wk-whole-kernel/20261013T221458Z/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings"", ""results/proto-perf-period-binding-20261014-preflight/source.bc"", ""-o"", ""results/proto-perf-period-binding-20261014-preflight/bound.bc""], ""rc"": 0, ""btf"": ""/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/vmlinux""}"
+proto-perf-period-binding-20261014-preflight/bindings.log.gz,1,json_log_field,rc,0
+proto-perf-period-binding-20261014-preflight/bindings.log.gz,1,json_log_field,btf,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/vmlinux
+proto-perf-period-binding-20261014-preflight/bindings.log.gz,1,field,passes,"ebpfos-koperation-bindings"","
+proto-perf-period-binding-20261014-preflight/machine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", "".build/wk-whole-kernel/20261013T221458Z/assembly.so"", ""-passes=p-x86-lower"", ""results/proto-perf-period-binding-20261014-preflight/bound.bc"", ""-o"", ""results/proto-perf-period-binding-20261014-preflight/machine.bc""], ""rc"": 0}"
+proto-perf-period-binding-20261014-preflight/machine.log.gz,1,json_log_field,rc,0
+proto-perf-period-binding-20261014-preflight/machine.log.gz,1,field,passes,"p-x86-lower"","
+proto-perf-period-binding-20261014-preflight.tar.gz:artifact-counts,0,json,regular_files,6
+proto-perf-period-binding-20261014-preflight.tar.gz:artifact-counts,0,json,member_bytes,20445
+proto-perf-period-binding-20261014-preflight.tar.gz:artifact-counts,0,json,extensions..gz,6

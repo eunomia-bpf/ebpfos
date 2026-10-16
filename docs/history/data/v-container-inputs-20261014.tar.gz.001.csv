@@ -1,0 +1,1804 @@
+member,line_in_preview,record,key,value
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,rows,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,columns.length,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,columns[0],function
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,columns[1],btf_id
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,columns[2],offset
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,columns[3],size
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,malformed_rows,0
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,header_recognized,true
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,preface.length,0
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,schema_known,true
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,schema_source,named header
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,outcomes.length,0
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows.length,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[0].length,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[0][0],__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[0][1],30586
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[0][2],56
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[0][3],8
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[1].length,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[1][0],__legitimize_mnt
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[1][1],53857
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[1][2],0
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[1][3],4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[2].length,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[2][0],update_curr
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[2][1],53637
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[2][2],120
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[2][3],8
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[3].length,4
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[3][0],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[3][1],59790
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[3][2],160
+v-container-inputs-20261014/field-authority.tsv.gz,0,json,small_rows[3][3],8
+v-container-inputs-20261014/records.json.gz,0,json,102940.rc,-2
+v-container-inputs-20261014/records.json.gz,0,json,102940.errno,2
+v-container-inputs-20261014/records.json.gz,0,json,102940.stage,open
+v-container-inputs-20261014/records.json.gz,0,json,102940.load_instructions,0
+v-container-inputs-20261014/records.json.gz,0,json,102940.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,102940.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,102940.verifier_log_bytes,0
+v-container-inputs-20261014/records.json.gz,0,json,102940.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,102940.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,102940.verifier_log,
+v-container-inputs-20261014/records.json.gz,0,json,102940.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2
+"
+v-container-inputs-20261014/records.json.gz,0,json,202940.rc,-2
+v-container-inputs-20261014/records.json.gz,0,json,202940.errno,2
+v-container-inputs-20261014/records.json.gz,0,json,202940.stage,open
+v-container-inputs-20261014/records.json.gz,0,json,202940.load_instructions,0
+v-container-inputs-20261014/records.json.gz,0,json,202940.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,202940.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,202940.verifier_log_bytes,0
+v-container-inputs-20261014/records.json.gz,0,json,202940.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,202940.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,202940.verifier_log,
+v-container-inputs-20261014/records.json.gz,0,json,202940.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2
+"
+v-container-inputs-20261014/records.json.gz,0,json,104475.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,104475.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,104475.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,104475.load_instructions,69
+v-container-inputs-20261014/records.json.gz,0,json,104475.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,104475.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,104475.verifier_log_bytes,6946
+v-container-inputs-20261014/records.json.gz,0,json,104475.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,104475.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,104475.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,104475.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/104475.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,204475.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,204475.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,204475.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,204475.load_instructions,69
+v-container-inputs-20261014/records.json.gz,0,json,204475.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,204475.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,204475.verifier_log_bytes,6946
+v-container-inputs-20261014/records.json.gz,0,json,204475.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,204475.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,204475.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,204475.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/204475.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,106373.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,106373.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,106373.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,106373.load_instructions,10
+v-container-inputs-20261014/records.json.gz,0,json,106373.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,106373.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,106373.verifier_log_bytes,1622
+v-container-inputs-20261014/records.json.gz,0,json,106373.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,106373.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,106373.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,106373.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/106373.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,206373.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,206373.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,206373.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,206373.load_instructions,10
+v-container-inputs-20261014/records.json.gz,0,json,206373.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,206373.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,206373.verifier_log_bytes,1622
+v-container-inputs-20261014/records.json.gz,0,json,206373.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,206373.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,206373.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,206373.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/206373.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,111804.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,111804.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,111804.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,111804.load_instructions,58
+v-container-inputs-20261014/records.json.gz,0,json,111804.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,111804.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,111804.verifier_log_bytes,5749
+v-container-inputs-20261014/records.json.gz,0,json,111804.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,111804.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,111804.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,111804.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/111804.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,211804.rc,0
+v-container-inputs-20261014/records.json.gz,0,json,211804.errno,0
+v-container-inputs-20261014/records.json.gz,0,json,211804.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,211804.load_instructions,72
+v-container-inputs-20261014/records.json.gz,0,json,211804.global_functions,3
+v-container-inputs-20261014/records.json.gz,0,json,211804.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,211804.verifier_log_bytes,13973
+v-container-inputs-20261014/records.json.gz,0,json,211804.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,211804.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,211804.verifier_log,processed 87 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+v-container-inputs-20261014/records.json.gz,0,json,211804.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-container-inputs-20261014/records.json.gz,0,json,111811.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,111811.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,111811.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,111811.load_instructions,89
+v-container-inputs-20261014/records.json.gz,0,json,111811.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,111811.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,111811.verifier_log_bytes,8381
+v-container-inputs-20261014/records.json.gz,0,json,111811.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,111811.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,111811.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,111811.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/111811.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,211811.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,211811.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,211811.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,211811.load_instructions,89
+v-container-inputs-20261014/records.json.gz,0,json,211811.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,211811.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,211811.verifier_log_bytes,8381
+v-container-inputs-20261014/records.json.gz,0,json,211811.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,211811.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,211811.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,211811.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/211811.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,112269.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,112269.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,112269.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,112269.load_instructions,54
+v-container-inputs-20261014/records.json.gz,0,json,112269.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,112269.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,112269.verifier_log_bytes,5432
+v-container-inputs-20261014/records.json.gz,0,json,112269.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,112269.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,112269.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,112269.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/112269.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,212269.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,212269.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,212269.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,212269.load_instructions,54
+v-container-inputs-20261014/records.json.gz,0,json,212269.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,212269.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,212269.verifier_log_bytes,5432
+v-container-inputs-20261014/records.json.gz,0,json,212269.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,212269.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,212269.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,212269.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/212269.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,113628.rc,-2
+v-container-inputs-20261014/records.json.gz,0,json,113628.errno,2
+v-container-inputs-20261014/records.json.gz,0,json,113628.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,113628.load_instructions,79
+v-container-inputs-20261014/records.json.gz,0,json,113628.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,113628.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,113628.verifier_log_bytes,150
+v-container-inputs-20261014/records.json.gz,0,json,113628.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,113628.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,113628.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records.json.gz,0,json,113628.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/113628.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,213628.rc,-2
+v-container-inputs-20261014/records.json.gz,0,json,213628.errno,2
+v-container-inputs-20261014/records.json.gz,0,json,213628.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,213628.load_instructions,79
+v-container-inputs-20261014/records.json.gz,0,json,213628.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,213628.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,213628.verifier_log_bytes,150
+v-container-inputs-20261014/records.json.gz,0,json,213628.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,213628.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,213628.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records.json.gz,0,json,213628.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/213628.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,113651.rc,-2
+v-container-inputs-20261014/records.json.gz,0,json,113651.errno,2
+v-container-inputs-20261014/records.json.gz,0,json,113651.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,113651.load_instructions,55
+v-container-inputs-20261014/records.json.gz,0,json,113651.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,113651.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,113651.verifier_log_bytes,150
+v-container-inputs-20261014/records.json.gz,0,json,113651.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,113651.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,113651.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records.json.gz,0,json,113651.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/113651.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,213651.rc,-2
+v-container-inputs-20261014/records.json.gz,0,json,213651.errno,2
+v-container-inputs-20261014/records.json.gz,0,json,213651.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,213651.load_instructions,55
+v-container-inputs-20261014/records.json.gz,0,json,213651.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,213651.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,213651.verifier_log_bytes,150
+v-container-inputs-20261014/records.json.gz,0,json,213651.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,213651.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,213651.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records.json.gz,0,json,213651.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/213651.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,121153.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,121153.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,121153.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,121153.load_instructions,159
+v-container-inputs-20261014/records.json.gz,0,json,121153.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,121153.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,121153.verifier_log_bytes,16059
+v-container-inputs-20261014/records.json.gz,0,json,121153.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,121153.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,121153.verifier_log,"R2 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,121153.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/121153.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,221153.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,221153.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,221153.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,221153.load_instructions,159
+v-container-inputs-20261014/records.json.gz,0,json,221153.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,221153.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,221153.verifier_log_bytes,16059
+v-container-inputs-20261014/records.json.gz,0,json,221153.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,221153.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,221153.verifier_log,"R2 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,221153.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/221153.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,121154.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,121154.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,121154.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,121154.load_instructions,231
+v-container-inputs-20261014/records.json.gz,0,json,121154.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,121154.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,121154.verifier_log_bytes,22511
+v-container-inputs-20261014/records.json.gz,0,json,121154.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,121154.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,121154.verifier_log,"R8 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,121154.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/121154.o'
+"
+v-container-inputs-20261014/records.json.gz,0,json,221154.rc,-13
+v-container-inputs-20261014/records.json.gz,0,json,221154.errno,13
+v-container-inputs-20261014/records.json.gz,0,json,221154.stage,load
+v-container-inputs-20261014/records.json.gz,0,json,221154.load_instructions,231
+v-container-inputs-20261014/records.json.gz,0,json,221154.global_functions,0
+v-container-inputs-20261014/records.json.gz,0,json,221154.verifier_log_capacity,8388608
+v-container-inputs-20261014/records.json.gz,0,json,221154.verifier_log_bytes,22511
+v-container-inputs-20261014/records.json.gz,0,json,221154.verifier_log_full,false
+v-container-inputs-20261014/records.json.gz,0,json,221154.verifier_log_level,2
+v-container-inputs-20261014/records.json.gz,0,json,221154.verifier_log,"R8 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records.json.gz,0,json,221154.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/221154.o'
+"
+v-container-inputs-20261014/key.csv,0,json,rows,33
+v-container-inputs-20261014/key.csv,0,json,columns.length,10
+v-container-inputs-20261014/key.csv,0,json,columns[0],kind
+v-container-inputs-20261014/key.csv,0,json,columns[1],function
+v-container-inputs-20261014/key.csv,0,json,columns[2],arm
+v-container-inputs-20261014/key.csv,0,json,columns[3],rc
+v-container-inputs-20261014/key.csv,0,json,columns[4],verdict
+v-container-inputs-20261014/key.csv,0,json,columns[5],full_load
+v-container-inputs-20261014/key.csv,0,json,columns[6],instruction
+v-container-inputs-20261014/key.csv,0,json,columns[7],detail
+v-container-inputs-20261014/key.csv,0,json,columns[8],object_sha256
+v-container-inputs-20261014/key.csv,0,json,columns[9],evidence
+v-container-inputs-20261014/key.csv,0,json,malformed_rows,0
+v-container-inputs-20261014/key.csv,0,json,header_recognized,true
+v-container-inputs-20261014/key.csv,0,json,preface.length,0
+v-container-inputs-20261014/key.csv,0,json,schema_known,true
+v-container-inputs-20261014/key.csv,0,json,schema_source,named header
+v-container-inputs-20261014/key.csv,0,json,counts.kind.scoped_KVM,20
+v-container-inputs-20261014/key.csv,0,json,counts.kind.identity,4
+v-container-inputs-20261014/key.csv,0,json,counts.kind.host_control,7
+v-container-inputs-20261014/key.csv,0,json,counts.kind.source_proof,1
+v-container-inputs-20261014/key.csv,0,json,counts.kind.differential,1
+v-container-inputs-20261014/key.csv,0,json,counts.verdict.not_checked,15
+v-container-inputs-20261014/key.csv,0,json,counts.verdict.admitted,1
+v-container-inputs-20261014/key.csv,0,json,counts.verdict.rejected,4
+v-container-inputs-20261014/key.csv,0,json,counts.verdict.,13
+v-container-inputs-20261014/key.csv,0,json,outcomes.length,33
+v-container-inputs-20261014/key.csv,0,json,outcomes[0].function,child_wait_callback
+v-container-inputs-20261014/key.csv,0,json,outcomes[0].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[1].function,child_wait_callback
+v-container-inputs-20261014/key.csv,0,json,outcomes[1].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[2].function,update_curr
+v-container-inputs-20261014/key.csv,0,json,outcomes[2].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[3].function,update_curr
+v-container-inputs-20261014/key.csv,0,json,outcomes[3].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[4].function,process_timeout
+v-container-inputs-20261014/key.csv,0,json,outcomes[4].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[5].function,process_timeout
+v-container-inputs-20261014/key.csv,0,json,outcomes[5].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[6].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[6].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[7].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[7].verdict,admitted
+v-container-inputs-20261014/key.csv,0,json,outcomes[8].function,__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[8].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[9].function,__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[9].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[10].function,free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[10].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[11].function,free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[11].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[12].function,mnt_get_write_access
+v-container-inputs-20261014/key.csv,0,json,outcomes[12].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[13].function,mnt_get_write_access
+v-container-inputs-20261014/key.csv,0,json,outcomes[13].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[14].function,__legitimize_mnt
+v-container-inputs-20261014/key.csv,0,json,outcomes[14].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[15].function,__legitimize_mnt
+v-container-inputs-20261014/key.csv,0,json,outcomes[15].verdict,not_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[16].function,__ebpfos_callback_151
+v-container-inputs-20261014/key.csv,0,json,outcomes[16].verdict,rejected
+v-container-inputs-20261014/key.csv,0,json,outcomes[17].function,__ebpfos_callback_151
+v-container-inputs-20261014/key.csv,0,json,outcomes[17].verdict,rejected
+v-container-inputs-20261014/key.csv,0,json,outcomes[18].function,__ebpfos_callback_152
+v-container-inputs-20261014/key.csv,0,json,outcomes[18].verdict,rejected
+v-container-inputs-20261014/key.csv,0,json,outcomes[19].function,__ebpfos_callback_152
+v-container-inputs-20261014/key.csv,0,json,outcomes[19].verdict,rejected
+v-container-inputs-20261014/key.csv,0,json,outcomes[20].function,driver
+v-container-inputs-20261014/key.csv,0,json,outcomes[20].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[21].function,field-tool
+v-container-inputs-20261014/key.csv,0,json,outcomes[21].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[22].function,image
+v-container-inputs-20261014/key.csv,0,json,outcomes[22].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[23].function,BTF
+v-container-inputs-20261014/key.csv,0,json,outcomes[23].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[24].function,controls
+v-container-inputs-20261014/key.csv,0,json,outcomes[24].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[25].function,field_controls
+v-container-inputs-20261014/key.csv,0,json,outcomes[25].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[26].function,original_bodies_unchanged
+v-container-inputs-20261014/key.csv,0,json,outcomes[26].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[27].function,complete_layout_checked
+v-container-inputs-20261014/key.csv,0,json,outcomes[27].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[28].function,kvm_claim
+v-container-inputs-20261014/key.csv,0,json,outcomes[28].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[29].function,execution_claim
+v-container-inputs-20261014/key.csv,0,json,outcomes[29].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[30].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[30].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[31].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,outcomes[31].verdict,
+v-container-inputs-20261014/key.csv,0,json,outcomes[32].function,existing_field_write_table
+v-container-inputs-20261014/key.csv,0,json,outcomes[32].verdict,
+v-container-inputs-20261014/key.csv,0,json,small_rows.length,33
+v-container-inputs-20261014/key.csv,0,json,small_rows[0].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][1],child_wait_callback
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][3],-2
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][7],libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][8],6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98
+v-container-inputs-20261014/key.csv,0,json,small_rows[0][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[1].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][1],child_wait_callback
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][3],-2
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][7],libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][8],6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98
+v-container-inputs-20261014/key.csv,0,json,small_rows[1][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[2].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][1],update_curr
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][6],2
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][7],Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][8],eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5
+v-container-inputs-20261014/key.csv,0,json,small_rows[2][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[3].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][1],update_curr
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][6],2
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][7],Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][8],eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5
+v-container-inputs-20261014/key.csv,0,json,small_rows[3][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[4].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][1],process_timeout
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][6],2
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][7],Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574')
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][8],a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52
+v-container-inputs-20261014/key.csv,0,json,small_rows[4][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[5].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][1],process_timeout
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][6],2
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][7],Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574')
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][8],a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52
+v-container-inputs-20261014/key.csv,0,json,small_rows[5][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[6].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][1],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][6],4
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][7],Caller passes invalid args into func#1 ('__wk_btf_766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][8],17cdbf0bfe53373999e421b16a682738eecbd7322fb4689ca8e5179a2b0b78fc
+v-container-inputs-20261014/key.csv,0,json,small_rows[6][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[7].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][1],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][3],0
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][4],admitted
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][5],True
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][7],
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][8],9394834288b22709b9d359cf081839e00f1ca5518d0bbd0c05f668f147cfd03d
+v-container-inputs-20261014/key.csv,0,json,small_rows[7][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[8].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][1],__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][6],4
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][7],Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][8],d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f
+v-container-inputs-20261014/key.csv,0,json,small_rows[8][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[9].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][1],__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][6],4
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][7],Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][8],d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f
+v-container-inputs-20261014/key.csv,0,json,small_rows[9][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[10].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][1],free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][6],4
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][7],Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465')
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][8],a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb
+v-container-inputs-20261014/key.csv,0,json,small_rows[10][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[11].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][1],free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][6],4
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][7],Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465')
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][8],a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb
+v-container-inputs-20261014/key.csv,0,json,small_rows[11][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[12].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][1],mnt_get_write_access
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][3],-2
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][7],kfunc btf_id 31821 is not registered as a KOperation
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][8],a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443
+v-container-inputs-20261014/key.csv,0,json,small_rows[12][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[13].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][1],mnt_get_write_access
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][3],-2
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][7],kfunc btf_id 31821 is not registered as a KOperation
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][8],a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443
+v-container-inputs-20261014/key.csv,0,json,small_rows[13][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[14].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][1],__legitimize_mnt
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][3],-2
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][7],kfunc btf_id 31821 is not registered as a KOperation
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][8],f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222
+v-container-inputs-20261014/key.csv,0,json,small_rows[14][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[15].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][1],__legitimize_mnt
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][3],-2
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][4],not_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][7],kfunc btf_id 31821 is not registered as a KOperation
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][8],f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222
+v-container-inputs-20261014/key.csv,0,json,small_rows[15][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[16].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][1],__ebpfos_callback_151
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][4],rejected
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][6],12
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][7],R2 invalid mem access 'scalar'
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][8],e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa
+v-container-inputs-20261014/key.csv,0,json,small_rows[16][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[17].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][1],__ebpfos_callback_151
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][4],rejected
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][6],12
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][7],R2 invalid mem access 'scalar'
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][8],e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa
+v-container-inputs-20261014/key.csv,0,json,small_rows[17][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[18].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][1],__ebpfos_callback_152
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][2],baseline
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][4],rejected
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][6],12
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][7],R8 invalid mem access 'scalar'
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][8],15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08
+v-container-inputs-20261014/key.csv,0,json,small_rows[18][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[19].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][0],scoped_KVM
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][1],__ebpfos_callback_152
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][2],candidate
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][3],-13
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][4],rejected
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][5],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][6],12
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][7],R8 invalid mem access 'scalar'
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][8],15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08
+v-container-inputs-20261014/key.csv,0,json,small_rows[19][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[20].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][0],identity
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][1],driver
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][7],1b0fd6fdce3d1bc9bb5dc97be8070f8d9b699206d488d94f91497686d7ec1136
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[20][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[21].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][0],identity
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][1],field-tool
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][7],959f503d6c315243b875d421c0fccfbd796ff5d80d53cda07699813d6c4d3cfa
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[21][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[22].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][0],identity
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][1],image
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][7],ac5d7d2dde96956d7cc45bb3e78ff3ed56097fd5cf4fc0c2dc73f9dab5d7f5e1
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[22][9],results/v-container-inputs-20261014/identity.json.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[23].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][0],identity
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][1],BTF
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][7],d41ae344c2c40449cc4488549f939a1ab2638457083a67cbca07626fda57dd54
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[23][9],results/v-container-inputs-20261014/identity.json.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[24].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][1],controls
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][7],6
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[24][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[25].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][1],field_controls
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][7],6
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[25][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[26].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][1],original_bodies_unchanged
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][7],True
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[26][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[27].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][1],complete_layout_checked
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][7],True
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[27][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[28].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][1],kvm_claim
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][7],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[28][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[29].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][1],execution_claim
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][7],False
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[29][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[30].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][0],source_proof
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][1],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][7],two original stores; one deduplicated native field: type59790 offset160 size8; 20 original-definition comparisons pass
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[30][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[31].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][0],differential
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][1],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][7],not executed: diagnostic native-input entry is load-only; real callers reject before rotate
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[31][9],results/v-container-inputs-20261014/kvm/4.tar.gz
+v-container-inputs-20261014/key.csv,0,json,small_rows[32].length,10
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][0],host_control
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][1],existing_field_write_table
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][2],
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][3],
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][4],
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][5],
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][6],
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][7],36 controls pass; deterministic; sources unchanged
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][8],
+v-container-inputs-20261014/key.csv,0,json,small_rows[32][9],results/v-container-inputs-20261014/checks.tar.gz
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.rc,-2
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.errno,2
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.stage,open
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.load_instructions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.verifier_log_bytes,0
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.verifier_log,
+v-container-inputs-20261014/records-final.json.gz,0,json,102940.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.rc,-2
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.errno,2
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.stage,open
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.load_instructions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.verifier_log_bytes,0
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.verifier_log,
+v-container-inputs-20261014/records-final.json.gz,0,json,202940.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.load_instructions,69
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.verifier_log_bytes,6946
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,104475.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/104475.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.load_instructions,69
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.verifier_log_bytes,6946
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,204475.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/204475.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.load_instructions,10
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.verifier_log_bytes,1622
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,106373.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/106373.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.load_instructions,10
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.verifier_log_bytes,1622
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,206373.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/206373.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.load_instructions,58
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.verifier_log_bytes,5749
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,111804.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/111804.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.load_instructions,70
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.verifier_log_bytes,11788
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.verifier_log,processed 65 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+v-container-inputs-20261014/records-final.json.gz,0,json,211804.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/211804.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.load_instructions,89
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.verifier_log_bytes,8381
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,111811.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/111811.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.load_instructions,89
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.verifier_log_bytes,8381
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,211811.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/211811.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.load_instructions,54
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.verifier_log_bytes,5432
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,112269.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/112269.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.load_instructions,54
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.verifier_log_bytes,5432
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,212269.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/212269.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.rc,-2
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.errno,2
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.load_instructions,79
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.verifier_log_bytes,150
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,113628.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/113628.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.rc,-2
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.errno,2
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.load_instructions,79
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.verifier_log_bytes,150
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,213628.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/213628.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.rc,-2
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.errno,2
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.load_instructions,55
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.verifier_log_bytes,150
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,113651.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/113651.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.rc,-2
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.errno,2
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.load_instructions,55
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.verifier_log_bytes,150
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.verifier_log,"kfunc btf_id 31821 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,213651.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+libbpf: prog '__wk_load_test': failed to load: -ENOENT
+libbpf: failed to load object '/objects/213651.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.load_instructions,159
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.verifier_log_bytes,16059
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.verifier_log,"R2 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,121153.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/121153.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.load_instructions,159
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.verifier_log_bytes,16059
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.verifier_log,"R2 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,221153.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/221153.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.load_instructions,231
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.verifier_log_bytes,22511
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.verifier_log,"R8 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,121154.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/121154.o'
+"
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.rc,-13
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.errno,13
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.stage,load
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.load_instructions,231
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.global_functions,0
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.verifier_log_capacity,8388608
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.verifier_log_bytes,22511
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.verifier_log_full,false
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.verifier_log_level,2
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.verifier_log,"R8 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-container-inputs-20261014/records-final.json.gz,0,json,221154.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/221154.o'
+"
+v-container-inputs-20261014/final-commands.json.gz,0,json,.length,30
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/child_wait_callback/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[4],child_wait_callback
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/child_wait_callback/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[0].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/child_wait_callback/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/child_wait_callback/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].argv[3],child_wait_callback
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[1].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/child_wait_callback/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/child_wait_callback/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[2].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/update_curr/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[4],update_curr
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/update_curr/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[3].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/update_curr/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/update_curr/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].argv[3],update_curr
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[4].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/update_curr/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/update_curr/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[5].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/process_timeout/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[4],process_timeout
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/process_timeout/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[6].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/process_timeout/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/process_timeout/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].argv[3],process_timeout
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[7].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/process_timeout/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/process_timeout/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[8].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/vma_interval_tree_augment_rotate/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[4],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/vma_interval_tree_augment_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[9].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/vma_interval_tree_augment_rotate/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/vma_interval_tree_augment_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].argv[3],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[10].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/vma_interval_tree_augment_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/vma_interval_tree_augment_rotate/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[11].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__anon_vma_interval_tree_augment_rotate/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[4],__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/__anon_vma_interval_tree_augment_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[12].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/__anon_vma_interval_tree_augment_rotate/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__anon_vma_interval_tree_augment_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].argv[3],__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[13].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/__anon_vma_interval_tree_augment_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/__anon_vma_interval_tree_augment_rotate/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[14].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/free_vmap_area_rb_augment_cb_rotate/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[4],free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/free_vmap_area_rb_augment_cb_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[15].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/free_vmap_area_rb_augment_cb_rotate/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/free_vmap_area_rb_augment_cb_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].argv[3],free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[16].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/free_vmap_area_rb_augment_cb_rotate/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/free_vmap_area_rb_augment_cb_rotate/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[17].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/mnt_get_write_access/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[4],mnt_get_write_access
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/mnt_get_write_access/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[18].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/mnt_get_write_access/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/mnt_get_write_access/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].argv[3],mnt_get_write_access
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[19].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/mnt_get_write_access/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/mnt_get_write_access/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[20].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__legitimize_mnt/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[4],__legitimize_mnt
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/__legitimize_mnt/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[21].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].argv.length,4
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/__legitimize_mnt/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__legitimize_mnt/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].argv[3],__legitimize_mnt
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[22].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/__legitimize_mnt/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/__legitimize_mnt/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[23].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_151/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[4],__ebpfos_callback_151
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_151/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[24].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].argv.length,5
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_151/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_151/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].argv[3],__ebpfos_callback_151
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].argv[4],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[25].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_151/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_151/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[26].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv.length,9
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[0],/workspaces/repository/.build/v-container-inputs-20261014/driver
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[1],--input
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_152/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[3],--entry
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[4],__ebpfos_callback_152
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[5],--btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[7],--out
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].argv[8],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_152/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[27].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].argv.length,5
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].argv[0],llvm-diff-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].argv[1],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_152/types.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].argv[2],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_152/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].argv[3],__ebpfos_callback_152
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].argv[4],vma_interval_tree_augment_rotate
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[28].output,
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv.length,7
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[0],llc-18
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[1],-mtriple=bpf
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[2],-mcpu=v3
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[3],-filetype=obj
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[4],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_152/candidate/driver.bc
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[5],-o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].argv[6],/workspaces/repository/.build/v-container-inputs-20261014/scope/__ebpfos_callback_152/candidate/program.o
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].rc,0
+v-container-inputs-20261014/final-commands.json.gz,0,json,[29].output,
+v-container-inputs-20261014/identity.json.gz,0,json,image,/workspaces/repository/.build/v-native-value-current-20261014/image-complete
+v-container-inputs-20261014/identity.json.gz,0,json,kernel,215e4ffe8eb0f7010d3cd4d690b90ca9b2668526
+v-container-inputs-20261014/identity.json.gz,0,json,git,2b2f898757b14fd434e3f256f50c28d324b252d9
+v-container-inputs-20261014/identity.json.gz,0,json,llvm,Ubuntu clang version 18.1.3 (1ubuntu1)
+v-container-inputs-20261014/identity.json.gz,0,json,compiler_borrowed,/workspaces/repository/.build/wk-busybox-open-scope-20261014T112157Z
+v-container-inputs-20261014/identity.json.gz,0,json,prepared_IR_borrowed,/workspaces/repository/.build/wk-busybox-open-scope-20261014T112157Z/prepared/linked.bc
+v-container-inputs-20261014/identity.json.gz,0,json,image_copied,false
+v-container-inputs-20261014/identity.json.gz,0,json,source_bodies_changed,false
+v-container-inputs-20261014/identity.json.gz,0,json,execution,false
+v-container-inputs-20261014/identity.json.gz,0,json,full_image_run,false
+v-container-inputs-20261014/identity.json.gz,0,json,cpus,1
+v-container-inputs-20261014/identity.json.gz,0,json,cohort,8 saved-offset BusyBox root stops plus 2 direct actual callbacks; no stub bodies
+v-container-inputs-20261014/identity.json.gz,0,json,driver_source_sha256,d96e7a6780a0e86ac6cefd5f0d0d7f8a5053560d01ca19e677a4bca4dda80bdc
+v-container-inputs-20261014/preparations-final.json.gz,0,json,.length,20
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].function,child_wait_callback
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].id,2940
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].load_id,102940
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[0].object_sha256,6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].function,child_wait_callback
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].id,2940
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].load_id,202940
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].object_sha256,6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[1].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].function,update_curr
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].id,4475
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].load_id,104475
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[2].object_sha256,eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].function,update_curr
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].id,4475
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].load_id,204475
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].object_sha256,eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[3].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].function,process_timeout
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].id,6373
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].load_id,106373
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[4].object_sha256,a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].function,process_timeout
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].id,6373
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].load_id,206373
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].object_sha256,a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[5].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].id,11804
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].load_id,111804
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[6].object_sha256,17cdbf0bfe53373999e421b16a682738eecbd7322fb4689ca8e5179a2b0b78fc
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].id,11804
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].load_id,211804
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].object_sha256,9394834288b22709b9d359cf081839e00f1ca5518d0bbd0c05f668f147cfd03d
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[7].receipt_reused,false
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].function,__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].id,11811
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].load_id,111811
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[8].object_sha256,d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].function,__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].id,11811
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].load_id,211811
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].object_sha256,d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[9].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].function,free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].id,12269
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].load_id,112269
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[10].object_sha256,a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].function,free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].id,12269
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].load_id,212269
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].object_sha256,a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[11].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].function,mnt_get_write_access
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].id,13628
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].load_id,113628
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[12].object_sha256,a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].function,mnt_get_write_access
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].id,13628
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].load_id,213628
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].object_sha256,a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[13].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].function,__legitimize_mnt
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].id,13651
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].load_id,113651
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[14].object_sha256,f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].function,__legitimize_mnt
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].id,13651
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].load_id,213651
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].object_sha256,f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[15].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].function,__ebpfos_callback_151
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].id,21153
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].load_id,121153
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[16].object_sha256,e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].function,__ebpfos_callback_151
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].id,21153
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].load_id,221153
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].object_sha256,e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[17].receipt_reused,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].function,__ebpfos_callback_152
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].id,21154
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].arm,baseline
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].load_id,121154
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[18].object_sha256,15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].function,__ebpfos_callback_152
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].id,21154
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].arm,candidate
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].ready,true
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].stage,compiled
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].message,
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].load_id,221154
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].object_sha256,15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08
+v-container-inputs-20261014/preparations-final.json.gz,0,json,[19].receipt_reused,true
+v-container-inputs-20261014/preparations.json.gz,0,json,.length,20
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].function,child_wait_callback
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].id,2940
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].load_id,102940
+v-container-inputs-20261014/preparations.json.gz,0,json,[0].object_sha256,6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].function,child_wait_callback
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].id,2940
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].load_id,202940
+v-container-inputs-20261014/preparations.json.gz,0,json,[1].object_sha256,6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].function,update_curr
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].id,4475
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].load_id,104475
+v-container-inputs-20261014/preparations.json.gz,0,json,[2].object_sha256,eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].function,update_curr
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].id,4475
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].load_id,204475
+v-container-inputs-20261014/preparations.json.gz,0,json,[3].object_sha256,eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].function,process_timeout
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].id,6373
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].load_id,106373
+v-container-inputs-20261014/preparations.json.gz,0,json,[4].object_sha256,a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].function,process_timeout
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].id,6373
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].load_id,206373
+v-container-inputs-20261014/preparations.json.gz,0,json,[5].object_sha256,a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].id,11804
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].load_id,111804
+v-container-inputs-20261014/preparations.json.gz,0,json,[6].object_sha256,17cdbf0bfe53373999e421b16a682738eecbd7322fb4689ca8e5179a2b0b78fc
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].function,vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].id,11804
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].load_id,211804
+v-container-inputs-20261014/preparations.json.gz,0,json,[7].object_sha256,9394834288b22709b9d359cf081839e00f1ca5518d0bbd0c05f668f147cfd03d
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].function,__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].id,11811
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].load_id,111811
+v-container-inputs-20261014/preparations.json.gz,0,json,[8].object_sha256,d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].function,__anon_vma_interval_tree_augment_rotate
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].id,11811
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].load_id,211811
+v-container-inputs-20261014/preparations.json.gz,0,json,[9].object_sha256,d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].function,free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].id,12269
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].load_id,112269
+v-container-inputs-20261014/preparations.json.gz,0,json,[10].object_sha256,a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].function,free_vmap_area_rb_augment_cb_rotate
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].id,12269
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].load_id,212269
+v-container-inputs-20261014/preparations.json.gz,0,json,[11].object_sha256,a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].function,mnt_get_write_access
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].id,13628
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].load_id,113628
+v-container-inputs-20261014/preparations.json.gz,0,json,[12].object_sha256,a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].function,mnt_get_write_access
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].id,13628
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].load_id,213628
+v-container-inputs-20261014/preparations.json.gz,0,json,[13].object_sha256,a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].function,__legitimize_mnt
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].id,13651
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].load_id,113651
+v-container-inputs-20261014/preparations.json.gz,0,json,[14].object_sha256,f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].function,__legitimize_mnt
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].id,13651
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].load_id,213651
+v-container-inputs-20261014/preparations.json.gz,0,json,[15].object_sha256,f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].function,__ebpfos_callback_151
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].id,21153
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].load_id,121153
+v-container-inputs-20261014/preparations.json.gz,0,json,[16].object_sha256,e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].function,__ebpfos_callback_151
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].id,21153
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].load_id,221153
+v-container-inputs-20261014/preparations.json.gz,0,json,[17].object_sha256,e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].function,__ebpfos_callback_152
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].id,21154
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].arm,baseline
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].load_id,121154
+v-container-inputs-20261014/preparations.json.gz,0,json,[18].object_sha256,15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].function,__ebpfos_callback_152
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].id,21154
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].arm,candidate
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].ready,true
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].stage,compiled
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].message,
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].load_id,221154
+v-container-inputs-20261014/preparations.json.gz,0,json,[19].object_sha256,15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08
+v-container-inputs-20261014.tar.gz:artifact-counts,0,json,regular_files,37
+v-container-inputs-20261014.tar.gz:artifact-counts,0,json,member_bytes,44026243
+v-container-inputs-20261014.tar.gz:artifact-counts,0,json,extensions..gz,36
+v-container-inputs-20261014.tar.gz:artifact-counts,0,json,extensions..csv,1

@@ -1,0 +1,446 @@
+member,line_in_preview,record,key,value
+proto-hpet-wait-20261014-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/1.o""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-hpet-wait-20261014-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-hpet-wait-20261014-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-hpet-wait-20261014-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/qemu.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/shape"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/0-full.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/0.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/prune-0.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-hpet-wait-20261014-02/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/1.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/prune-1.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-hpet-wait-20261014-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/native-ir.log.gz,95,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-hpet-wait-20261014-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/control""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/control-build.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/control-build.log.gz,1,field,std,"c++17"","
+proto-hpet-wait-20261014-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/ir-16.log.gz,226,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-hpet-wait-20261014-02/ir-16.log.gz,294,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-hpet-wait-20261014-02/ir-16.log.gz,452,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)"
+proto-hpet-wait-20261014-02/ir-16.log.gz,453,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b8dc9600fe6493b24f7992348d5d5620"")"
+proto-hpet-wait-20261014-02/ir-16.log.gz,458,observation,text,"!8 = !DIFile(filename: ""results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b01c5852ab2149d07bd4dd677720cbd8"")"
+proto-hpet-wait-20261014-02/ir-16.log.gz,465,observation,text,"!15 = !DIFile(filename: ""results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b8dc9600fe6493b24f7992348d5d5620"")"
+proto-hpet-wait-20261014-02/ir-16.log.gz,485,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-hpet-wait-20261014-02/ir-16.log.gz,498,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-hpet-wait-20261014-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/shape"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/1-full.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/outline-region.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/shape"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/original.bc"", ""scope"", ""0"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/region-full.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/outline-region.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-hpet-wait-20261014-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-hpet-wait-20261014-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/ir-1.log.gz,226,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-hpet-wait-20261014-02/ir-1.log.gz,294,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-hpet-wait-20261014-02/ir-1.log.gz,325,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)"
+proto-hpet-wait-20261014-02/ir-1.log.gz,326,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b8dc9600fe6493b24f7992348d5d5620"")"
+proto-hpet-wait-20261014-02/ir-1.log.gz,331,observation,text,"!8 = !DIFile(filename: ""results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b01c5852ab2149d07bd4dd677720cbd8"")"
+proto-hpet-wait-20261014-02/ir-1.log.gz,338,observation,text,"!15 = !DIFile(filename: ""results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b8dc9600fe6493b24f7992348d5d5620"")"
+proto-hpet-wait-20261014-02/ir-1.log.gz,358,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-hpet-wait-20261014-02/ir-1.log.gz,371,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-hpet-wait-20261014-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/compiler.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv.length,16
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[3],host
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[5],4
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-hpet-wait-20261014-02/work/compiled-guest/initramfs.gz
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-hpet-wait-20261014-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-hpet-wait-20261014-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/reader.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/report.log.gz,1,observation,text,"{""rc"": 0}"
+proto-hpet-wait-20261014-02/report.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/report.log.gz,25,observation,text,"""processed"": 92,"
+proto-hpet-wait-20261014-02/report.log.gz,46,observation,text,"""rejection"": ""infinite loop detected at insn 18"","
+proto-hpet-wait-20261014-02/report.log.gz,52,observation,text,"""processed"": 221,"
+proto-hpet-wait-20261014-02/report.log.gz,79,observation,text,"""processed"": 284,"
+proto-hpet-wait-20261014-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/ir-0.log.gz,211,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !218"
+proto-hpet-wait-20261014-02/ir-0.log.gz,259,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-hpet-wait-20261014-02/ir-0.log.gz,265,observation,text,"switch i64 %4, label %invalid ["
+proto-hpet-wait-20261014-02/ir-0.log.gz,296,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)"
+proto-hpet-wait-20261014-02/ir-0.log.gz,297,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b8dc9600fe6493b24f7992348d5d5620"")"
+proto-hpet-wait-20261014-02/ir-0.log.gz,302,observation,text,"!8 = !DIFile(filename: ""results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b01c5852ab2149d07bd4dd677720cbd8"")"
+proto-hpet-wait-20261014-02/ir-0.log.gz,309,observation,text,"!15 = !DIFile(filename: ""results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b8dc9600fe6493b24f7992348d5d5620"")"
+proto-hpet-wait-20261014-02/ir-0.log.gz,329,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-hpet-wait-20261014-02/ir-0.log.gz,342,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-hpet-wait-20261014-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/0.o""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-hpet-wait-20261014-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-hpet-wait-20261014-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[3],1703253
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native-guest/initramfs.gz
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-hpet-wait-20261014-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[3],1703253
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-hpet-wait-20261014-02/work/compiled-guest/initramfs.gz
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-hpet-wait-20261014-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-hpet-wait-20261014-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native.o""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-hpet-wait-20261014-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-hpet-wait-20261014-02/compiled/1-verifier.log.gz,963,observation,text,stack depth 0+0+0+0+0+0+0+0+0
+proto-hpet-wait-20261014-02/compiled/1-verifier.log.gz,964,observation,text,processed 221 insns (limit 1000000) max_states_per_insn 0 total_states 19 peak_states 19 mark_read 0
+proto-hpet-wait-20261014-02/compiled/0-verifier.log.gz,2,observation,text,infinite loop detected at insn 18
+proto-hpet-wait-20261014-02/compiled/0-verifier.log.gz,6,observation,text,stack depth 0+0+0+0+0+0+0+0+0
+proto-hpet-wait-20261014-02/compiled/0-verifier.log.gz,7,observation,text,processed 92 insns (limit 1000000) max_states_per_insn 1 total_states 10 peak_states 10 mark_read 0
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,rows,901
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns.length,79
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[23],column_24
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[24],column_25
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[25],column_26
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[26],column_27
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[27],column_28
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[28],column_29
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[29],column_30
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[30],column_31
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[31],column_32
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[32],column_33
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[33],column_34
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[34],column_35
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[35],column_36
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[36],column_37
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[37],column_38
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[38],column_39
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[39],column_40
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[40],column_41
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[41],column_42
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[42],column_43
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[43],column_44
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[44],column_45
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[45],column_46
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[46],column_47
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[47],column_48
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[48],column_49
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[49],column_50
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[50],column_51
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[51],column_52
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[52],column_53
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[53],column_54
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[54],column_55
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[55],column_56
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[56],column_57
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[57],column_58
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[58],column_59
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[59],column_60
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[60],column_61
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[61],column_62
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[62],column_63
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[63],column_64
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[64],column_65
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[65],column_66
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[66],column_67
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[67],column_68
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[68],column_69
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[69],column_70
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[70],column_71
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[71],column_72
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[72],column_73
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[73],column_74
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[74],column_75
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[75],column_76
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[76],column_77
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[77],column_78
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,columns[78],column_79
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-hpet-wait-20261014-02/compiled/cases.csv.gz,0,json,small_rows.length,901
+proto-hpet-wait-20261014-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-hpet-wait-20261014-02/compiled/kernel.log.gz,349,observation,text,"[    0.920309] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-hpet-wait-20261014-02/compiled/kernel.log.gz,356,observation,text,[    0.929777] busybox (68) used greatest stack depth: 13848 bytes left
+proto-hpet-wait-20261014-02/compiled/kernel.log.gz,357,observation,text,[    0.933854] busybox (69) used greatest stack depth: 13808 bytes left
+proto-hpet-wait-20261014-02/compiled/kernel.log.gz,360,observation,text,[    2.198178] control (73) used greatest stack depth: 13032 bytes left
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,rows,4
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][3],191
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1063
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][5],14368
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][3],254
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1348
+proto-hpet-wait-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][5],14368
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],900
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-hpet-wait-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-hpet-wait-20261014-02/compiled/control.log.gz,69,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-hpet-wait-20261014-02/compiled/control.log.gz,93,observation,text,libbpf: prog 'hpet_wait_entry': BPF program load failed: -EINVAL
+proto-hpet-wait-20261014-02/compiled/control.log.gz,94,observation,text,libbpf: prog 'hpet_wait_entry': failed to load: -EINVAL
+proto-hpet-wait-20261014-02/compiled/control.log.gz,95,observation,text,libbpf: failed to load object '/0.o'
+proto-hpet-wait-20261014-02/compiled/control.log.gz,164,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-hpet-wait-20261014-02/compiled/control.log.gz,273,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-hpet-wait-20261014-02/compiled/16-verifier.log.gz,1301,observation,text,stack depth 0+0+0+0+0+0+0+0+0+0
+proto-hpet-wait-20261014-02/compiled/16-verifier.log.gz,1302,observation,text,processed 284 insns (limit 1000000) max_states_per_insn 0 total_states 27 peak_states 27 mark_read 0
+proto-hpet-wait-20261014-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-hpet-wait-20261014-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-hpet-wait-20261014-02/context.json.gz,0,json,function,read_hpet
+proto-hpet-wait-20261014-02/context.json.gz,0,json,source,/workspaces/repository/results/proto-hpet-wait-20261014-preflight/source.bc.gz
+proto-hpet-wait-20261014-02/context.json.gz,0,json,scope,"Actual outlined contended block with native volatile 64-bit polls and local 32-bit lock checks; separate guests with staged whole-word writers; no hardware branches, new operations or whole-image run"
+proto-hpet-wait-20261014-02/prune-16.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/16-full.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/16.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/prune-16.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/prune-16.log.gz,1,field,passes,"globaldce"","
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv.length,16
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[3],host
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[4],-smp
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[5],4
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[6],-m
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[7],1024
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native-guest/initramfs.gz
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[12],-append
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-hpet-wait-20261014-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-hpet-wait-20261014-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/machine.bc"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/combined.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/shape""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-hpet-wait-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-hpet-wait-20261014-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/shape.cpp:3:
+proto-hpet-wait-20261014-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-hpet-wait-20261014-02/work/sources/hpet-wait-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-hpet-wait-20261014-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/16.o""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-hpet-wait-20261014-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-hpet-wait-20261014-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-hpet-wait-20261014-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-hpet-wait-20261014-02/native-serial.log.gz,402,observation,text,PROTO_RESULTS_END
+proto-hpet-wait-20261014-02/native-host-guest.json.gz,0,json,returncode,0
+proto-hpet-wait-20261014-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-hpet-wait-20261014-02/compiled-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-hpet-wait-20261014-02/compiled-serial.log.gz,533,observation,text,PROTO_RESULTS_END
+proto-hpet-wait-20261014-02/scope-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/region-full.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/region.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/scope-prune.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/scope-prune.log.gz,1,field,passes,"globaldce"","
+proto-hpet-wait-20261014-02/existing-pause-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/region.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/machine.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/existing-pause-lowering.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/existing-pause-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-hpet-wait-20261014-02/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/native-prune.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-hpet-wait-20261014-02/region-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/region.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/region-ir.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/region-ir.log.gz,50,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-hpet-wait-20261014-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/shape"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/16-full.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,function,read_hpet
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,blocker.callee,read_hpet
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,blocker.functions,841
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,blocker.state,rejected
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,blocker.owner,U
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,scope,actual contended wait region only; parent hardware/IRQ/NMI branches unexecuted
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,original_admission_gain,0
+proto-hpet-wait-20261014-02/selection.json.gz,0,json,new_operations,0
+proto-hpet-wait-20261014-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/shape"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/region.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/native-full.bc""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/machine-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-hpet-wait-20261014-02/work/machine.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hpet-wait-20261014-02/machine-ir.log.gz,1,json_log_field,rc,0
+proto-hpet-wait-20261014-02/machine-ir.log.gz,48,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,rows,450
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns.length,18
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[0],id
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[1],old
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[2],failures
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[3],mode
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[4],lock
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[5],result
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[6],expected
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[7],attempts
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[8],observed_attempts
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[9],steps
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[10],post_attempts
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[11],ptrace_errors
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[12],events
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[13],backedges
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[14],model_errors
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[15],trace_errors
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[16],access_errors
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,columns[17],errors
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,preface.length,0
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,schema_known,true
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.failures.0,75
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.failures.1,75
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.failures.2,75
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.failures.7,75
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.failures.17,75
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.failures.31,75
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.0,30
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.2147483649,60
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.1,90
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.2147483648,90
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.2147483647,30
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.4294967294,60
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.4294967295,30
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,counts.result.2147483646,60
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,outcomes.length,450
+proto-hpet-wait-20261014-02/native/cases.csv.gz,0,json,small_rows.length,450
+proto-hpet-wait-20261014-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-hpet-wait-20261014-02/native/kernel.log.gz,349,observation,text,"[    0.697796] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-hpet-wait-20261014-02/native/kernel.log.gz,356,observation,text,[    0.700773] busybox (72) used greatest stack depth: 13848 bytes left
+proto-hpet-wait-20261014-02/native/kernel.log.gz,357,observation,text,[    0.722224] busybox (76) used greatest stack depth: 13808 bytes left
+proto-hpet-wait-20261014-02.tar.gz:artifact-counts,0,json,regular_files,88
+proto-hpet-wait-20261014-02.tar.gz:artifact-counts,0,json,member_bytes,3115448
+proto-hpet-wait-20261014-02.tar.gz:artifact-counts,0,json,extensions..gz,88

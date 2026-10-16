@@ -1,0 +1,396 @@
+member,line_in_preview,record,key,value
+proto-mprotect-policy-20261014-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-mprotect-policy-20261014-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-mprotect-policy-20261014-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/qemu.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/prune-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-02/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/prune-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/native-ir.log.gz,257,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/sources/mprotect-policy-loop-selection/control.cpp"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/control""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/control-build.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/control-build.log.gz,1,field,std,"c++17"","
+proto-mprotect-policy-20261014-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-mprotect-policy-20261014-02/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-mprotect-policy-20261014-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/ir-1.log.gz,164,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mprotect-policy-20261014-02/ir-1.log.gz,419,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mprotect-policy-20261014-02/ir-1.log.gz,458,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-mprotect-policy-20261014-02/ir-1.log.gz,501,observation,text,"!45 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-02/ir-1.log.gz,514,observation,text,"!58 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mprotect-policy-20261014-02/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/stack-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/shape-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/compiler.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv.length,16
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[3],host
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[5],4
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/compiled-guest/initramfs.gz
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-mprotect-policy-20261014-02/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-mprotect-policy-20261014-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/sources/mprotect-policy-loop-selection/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/reader.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/report.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/mprotect-policy-loop-selection/extract.py"", ""--raw"", ""results/proto-mprotect-policy-20261014-02""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/report.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/report.log.gz,13,observation,text,"""processed"": 351946,"
+proto-mprotect-policy-20261014-02/report.log.gz,38,observation,text,"""processed"": 454,"
+proto-mprotect-policy-20261014-02/report.log.gz,63,observation,text,"""processed"": 1111,"
+proto-mprotect-policy-20261014-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/ir-0.log.gz,128,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !142"
+proto-mprotect-policy-20261014-02/ir-0.log.gz,255,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-mprotect-policy-20261014-02/ir-0.log.gz,261,observation,text,"switch i64 %4, label %invalid.record ["
+proto-mprotect-policy-20261014-02/ir-0.log.gz,300,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-mprotect-policy-20261014-02/ir-0.log.gz,343,observation,text,"!45 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-02/ir-0.log.gz,356,observation,text,"!58 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mprotect-policy-20261014-02/prune-2.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/prune-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/prune-2.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/0.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-mprotect-policy-20261014-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-mprotect-policy-20261014-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[3],2335284
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native-guest/initramfs.gz
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mprotect-policy-20261014-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mprotect-policy-20261014-02/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/codegen-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-mprotect-policy-20261014-02/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-mprotect-policy-20261014-02/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[3],2335284
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/compiled-guest/initramfs.gz
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mprotect-policy-20261014-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mprotect-policy-20261014-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mprotect-policy-20261014-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-02/compiled/1-verifier.log.gz,1526,observation,text,stack depth 0+0+8+0
+proto-mprotect-policy-20261014-02/compiled/1-verifier.log.gz,1527,observation,text,processed 454 insns (limit 1000000) max_states_per_insn 0 total_states 27 peak_states 27 mark_read 0
+proto-mprotect-policy-20261014-02/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+40+0+0
+proto-mprotect-policy-20261014-02/compiled/0-verifier.log.gz,4,observation,text,processed 351946 insns (limit 1000000) max_states_per_insn 4 total_states 9609 peak_states 1999 mark_read 0
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,rows,5612
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns.length,27
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[0],variant
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[1],id
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[2],order
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[3],offset
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[4],start
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[5],maximum
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[6],pattern
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[7],kind
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[8],pfn
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[9],flags
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[10],folio
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[11],result
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[12],oracle
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[13],reads
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[14],calls
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[15],pending
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[16],trace_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[17],input_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[18],result_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[19],read_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[20],done_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[21],invalid_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[22],test_run_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[23],pending_result_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[24],input_prefix_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[25],scratch_errors
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,columns[26],staging_changes
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,header_recognized,true
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,schema_known,true
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,schema_source,named header
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.kind.0,2876
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.kind.2,2736
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.1,4260
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.2,200
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.16,200
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.8,232
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.17,256
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.9,200
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.512,112
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.256,128
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result.0,24
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.result_errors.0,5612
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,counts.pending_result_errors.0,5612
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,outcomes.length,5612
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,numeric.calls.count,5612
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,numeric.calls.min,3.0
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,numeric.calls.max,513.0
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,numeric.calls.sum,116460.0
+proto-mprotect-policy-20261014-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-mprotect-policy-20261014-02/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-mprotect-policy-20261014-02/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-mprotect-policy-20261014-02/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,rows,3
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns[0],variant
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns[1],rc
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns[2],errno
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns[3],instructions
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns[4],jit_bytes
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,columns[5],map_bytes
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,header_recognized,true
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,schema_known,true
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,schema_source,named header
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.jit_bytes.count,3
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.jit_bytes.min,0.0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.jit_bytes.max,3614.0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.jit_bytes.sum,5175.0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.map_bytes.count,3
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.map_bytes.min,0.0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.map_bytes.max,40960.0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,numeric.map_bytes.sum,81920.0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][0],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][1],-7
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][2],7
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][3],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][4],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][5],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][0],1
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][3],313
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][4],1561
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][5],40960
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][0],2
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][3],701
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][4],3614
+proto-mprotect-policy-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][5],40960
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],5612
+proto-mprotect-policy-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-mprotect-policy-20261014-02/compiled/control.log.gz,62,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mprotect-policy-20261014-02/compiled/control.log.gz,73,observation,text,libbpf: prog 'lookup_entry': BPF program load failed: -E2BIG
+proto-mprotect-policy-20261014-02/compiled/control.log.gz,74,observation,text,libbpf: prog 'lookup_entry': failed to load: -E2BIG
+proto-mprotect-policy-20261014-02/compiled/control.log.gz,75,observation,text,libbpf: failed to load object '/0.o'
+proto-mprotect-policy-20261014-02/compiled/control.log.gz,137,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mprotect-policy-20261014-02/compiled/control.log.gz,236,observation,text,"libbpf: object '2': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mprotect-policy-20261014-02/compiled/2-verifier.log.gz,3604,observation,text,stack depth 0+0+8+0
+proto-mprotect-policy-20261014-02/compiled/2-verifier.log.gz,3605,observation,text,processed 1111 insns (limit 1000000) max_states_per_insn 0 total_states 69 peak_states 69 mark_read 0
+proto-mprotect-policy-20261014-02/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-mprotect-policy-20261014-02/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-mprotect-policy-20261014-02/context.json.gz,0,json,scope,Complete mprotect_folio_pte_batch;source-policy selection before back-edge cuts;private folio and PTE data;original and BPF in separate KVM guests;no new operations
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv.length,16
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[3],host
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[4],-smp
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[5],4
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[6],-m
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[7],1024
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native-guest/initramfs.gz
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[12],-append
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-mprotect-policy-20261014-02/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-mprotect-policy-20261014-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/source.bc"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/combined.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/source-ir.log.gz,145,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/sources/mprotect-policy-loop-selection/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/shape""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-mprotect-policy-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-mprotect-policy-20261014-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/sources/mprotect-policy-loop-selection/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-mprotect-policy-20261014-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mprotect-policy-20261014-02/native-serial.log.gz,1682,observation,text,PROTO_RESULTS_END
+proto-mprotect-policy-20261014-02/native-host-guest.json.gz,0,json,returncode,0
+proto-mprotect-policy-20261014-02/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-mprotect-policy-20261014-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mprotect-policy-20261014-02/compiled-serial.log.gz,39694,observation,text,PROTO_RESULTS_END
+proto-mprotect-policy-20261014-02/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/native-prune.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.function,mprotect_folio_pte_batch
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.owner,U
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.paths_blocked,6
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.own_body_state,not admitted
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.kind,body
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.greedy_80,0
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.mandatory_80,0
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.closure_cause,
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,row.closure_owner,
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,question,select source policy bits once before choosing a saved loop header;compare proof and saved state costs
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,previous,mprotect-pte-verified-steps;one cut already measured
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,original_admission_gain,0
+proto-mprotect-policy-20261014-02/selection.json.gz,0,json,new_operations,0
+proto-mprotect-policy-20261014-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/native-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,rows,2806
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns.length,16
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[0],id
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[1],order
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[2],offset
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[3],start
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[4],maximum
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[5],pattern
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[6],kind
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[7],pfn
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[8],flags
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[9],folio
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[10],result
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[11],traced_result
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[12],expected
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[13],reads
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[14],input_errors
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,columns[15],errors
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,preface.length,0
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,schema_known,true
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.kind.0,1438
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.kind.2,1368
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.1,2130
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.2,100
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.16,100
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.8,116
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.17,128
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.9,100
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.512,56
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.256,64
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.result.0,12
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.1,2130
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.2,100
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.16,100
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.8,116
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.17,128
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.9,100
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.512,56
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.256,64
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,counts.traced_result.0,12
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,outcomes.length,2806
+proto-mprotect-policy-20261014-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-mprotect-policy-20261014-02/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-mprotect-policy-20261014-02/native/kernel.log.gz,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-mprotect-policy-20261014-02/native/kernel.log.gz,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-mprotect-policy-20261014-02/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/ir-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02/ir-2.log.gz,213,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mprotect-policy-20261014-02/ir-2.log.gz,952,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mprotect-policy-20261014-02/ir-2.log.gz,1003,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-mprotect-policy-20261014-02/ir-2.log.gz,1046,observation,text,"!45 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-02/ir-2.log.gz,1059,observation,text,"!58 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mprotect-policy-20261014-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-02/work/1.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-02.tar.gz:artifact-counts,0,json,regular_files,85
+proto-mprotect-policy-20261014-02.tar.gz:artifact-counts,0,json,member_bytes,9419401
+proto-mprotect-policy-20261014-02.tar.gz:artifact-counts,0,json,extensions..gz,85

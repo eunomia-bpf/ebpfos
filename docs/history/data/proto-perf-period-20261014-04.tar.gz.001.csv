@@ -1,0 +1,468 @@
+member,line_in_preview,record,key,value
+proto-perf-period-20261014-04/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/1.o""], ""rc"": 0}"
+proto-perf-period-20261014-04/codegen-1.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-perf-period-20261014-04/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-perf-period-20261014-04/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-perf-period-20261014-04/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-perf-period-20261014-04/qemu.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-period-20261014-04/work/shape"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/0-full.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/shape-0.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/existing-bindings.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/scope.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/bound.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/existing-bindings.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/existing-bindings.log.gz,1,field,passes,"ebpfos-koperation-bindings"","
+proto-perf-period-20261014-04/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/0.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/prune-0.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-perf-period-20261014-04/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/1.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/prune-1.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-perf-period-20261014-04/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-period-20261014-04/native-ir.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/native-ir.log.gz,143,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-period-20261014-04/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/control""], ""rc"": 0}"
+proto-perf-period-20261014-04/control-build.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/control-build.log.gz,1,field,std,"c++17"","
+proto-perf-period-20261014-04/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-period-20261014-04/ir-16.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/ir-16.log.gz,560,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-perf-period-20261014-04/ir-16.log.gz,654,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-perf-period-20261014-04/ir-16.log.gz,815,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-period-20261014-04/ir-16.log.gz,816,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c71ced2512ffb815bb049c6222552c37"")"
+proto-perf-period-20261014-04/ir-16.log.gz,821,observation,text,"!8 = !DIFile(filename: ""results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""18cf9e929707a31949efc6fabf958e78"")"
+proto-perf-period-20261014-04/ir-16.log.gz,826,observation,text,"!13 = !DIFile(filename: ""results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c71ced2512ffb815bb049c6222552c37"")"
+proto-perf-period-20261014-04/ir-16.log.gz,851,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-period-20261014-04/ir-16.log.gz,1078,observation,text,"!265 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-period-20261014-04/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-period-20261014-04/work/shape"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/1-full.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/shape-1.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/outline-region.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-period-20261014-04/work/shape"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/original.bc"", ""scope"", ""0"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/scope-full.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/outline-region.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/compiled-host-guest.json.gz,0,json,returncode,0
+proto-perf-period-20261014-04/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-perf-period-20261014-04/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-period-20261014-04/ir-1.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/ir-1.log.gz,560,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-perf-period-20261014-04/ir-1.log.gz,654,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-perf-period-20261014-04/ir-1.log.gz,688,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-period-20261014-04/ir-1.log.gz,689,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c71ced2512ffb815bb049c6222552c37"")"
+proto-perf-period-20261014-04/ir-1.log.gz,694,observation,text,"!8 = !DIFile(filename: ""results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""18cf9e929707a31949efc6fabf958e78"")"
+proto-perf-period-20261014-04/ir-1.log.gz,699,observation,text,"!13 = !DIFile(filename: ""results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c71ced2512ffb815bb049c6222552c37"")"
+proto-perf-period-20261014-04/ir-1.log.gz,724,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-period-20261014-04/ir-1.log.gz,951,observation,text,"!265 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-period-20261014-04/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-perf-period-20261014-04/compiler.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv.length,16
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[3],host
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[4],-smp
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[5],4
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[6],-m
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[7],1024
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-perf-period-20261014-04/work/compiled-guest/initramfs.gz
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[12],-append
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-perf-period-20261014-04/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-perf-period-20261014-04/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/reader.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/reader-build.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/report.log.gz,1,observation,text,"{""compiled_comparisons"": 2664, ""coverage"": {""31_failure_nonnegative_cases"": 108, ""compiled_q16_events"": 73638, ""compiled_q16_pending"": 324, ""compiled_q16_pending_max"": 1, ""compiled_q1_events"": 73638, ""compiled_q1_pending"": 9126, ""compiled_q1_pending_max"": 31, ""failed_attempts_nonzero_quotient"": 8367, ""failed_negative_exit_cases"": 270, ""initial_negative_cases"": 360, ""native_attempts"": 10098, ""native_edges"": 9126, ""native_events"": 73638, ""native_ordinary_reads"": 2664, ""native_originals"": 1332, ""native_source_writes"": 2034, ""native_staged_writes"": 28188, ""native_successful_exchanges"": 702, ""native_volatile_reads"": 1332, ""nonzero_result_cases"": 627, ""source_add_wraps"": 1104, ""zero_period_negative_cases"": 36, ""zero_result_cases"": 705}, ""csv_bytes"": 213789, ""originals"": 1332, ""pending_records"": 9450}"
+proto-perf-period-20261014-04/report.log.gz,1,json_log_field,compiled_comparisons,2664
+proto-perf-period-20261014-04/report.log.gz,1,json_log_field,csv_bytes,213789
+proto-perf-period-20261014-04/report.log.gz,1,json_log_field,originals,1332
+proto-perf-period-20261014-04/report.log.gz,1,json_log_field,pending_records,9450
+proto-perf-period-20261014-04/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-period-20261014-04/ir-0.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/ir-0.log.gz,623,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-period-20261014-04/ir-0.log.gz,624,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c71ced2512ffb815bb049c6222552c37"")"
+proto-perf-period-20261014-04/ir-0.log.gz,629,observation,text,"!8 = !DIFile(filename: ""results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""18cf9e929707a31949efc6fabf958e78"")"
+proto-perf-period-20261014-04/ir-0.log.gz,634,observation,text,"!13 = !DIFile(filename: ""results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c71ced2512ffb815bb049c6222552c37"")"
+proto-perf-period-20261014-04/ir-0.log.gz,659,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-period-20261014-04/ir-0.log.gz,886,observation,text,"!265 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-period-20261014-04/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/0.o""], ""rc"": 0}"
+proto-perf-period-20261014-04/codegen-0.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-perf-period-20261014-04/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-perf-period-20261014-04/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv.length,28
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[3],1840266
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[7],240s
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[11],0
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[15],host
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[17],4
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[18],-m
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[19],1024
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-perf-period-20261014-04/work/native-guest/initramfs.gz
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[24],-append
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-perf-period-20261014-04/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[3],1840266
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-perf-period-20261014-04/work/compiled-guest/initramfs.gz
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-perf-period-20261014-04/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-perf-period-20261014-04/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native.o""], ""rc"": 0}"
+proto-perf-period-20261014-04/native-codegen.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-perf-period-20261014-04/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-perf-period-20261014-04/compiled/1-verifier.log.gz,2796,observation,text,stack depth 0+0+0+0+0+0+32+0
+proto-perf-period-20261014-04/compiled/1-verifier.log.gz,2797,observation,text,processed 618 insns (limit 1000000) max_states_per_insn 1 total_states 38 peak_states 38 mark_read 0
+proto-perf-period-20261014-04/compiled/0-verifier.log.gz,2,observation,text,infinite loop detected at insn 41
+proto-perf-period-20261014-04/compiled/0-verifier.log.gz,6,observation,text,stack depth 0+8+0+0+0+0+0+0
+proto-perf-period-20261014-04/compiled/0-verifier.log.gz,7,observation,text,processed 81 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,rows,2665
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns.length,15
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,preface.length,0
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,schema_known,false
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-perf-period-20261014-04/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-perf-period-20261014-04/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-perf-period-20261014-04/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-perf-period-20261014-04/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,rows,4
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns.length,6
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,preface.length,0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,schema_known,false
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2][3],415
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2][4],2221
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[2][5],29736
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3][3],478
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3][4],2499
+proto-perf-period-20261014-04/compiled/admission.csv.gz,0,json,small_rows[3][5],29736
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,rows,2
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[1][0],2664
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-perf-period-20261014-04/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-perf-period-20261014-04/compiled/control.log.gz,94,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-period-20261014-04/compiled/control.log.gz,115,observation,text,libbpf: prog 'period_entry': BPF program load failed: -EINVAL
+proto-perf-period-20261014-04/compiled/control.log.gz,116,observation,text,libbpf: prog 'period_entry': failed to load: -EINVAL
+proto-perf-period-20261014-04/compiled/control.log.gz,117,observation,text,libbpf: failed to load object '/0.o'
+proto-perf-period-20261014-04/compiled/control.log.gz,211,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-period-20261014-04/compiled/control.log.gz,342,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-period-20261014-04/compiled/16-verifier.log.gz,3093,observation,text,stack depth 0+0+0+0+0+0+0+32+0
+proto-perf-period-20261014-04/compiled/16-verifier.log.gz,3094,observation,text,processed 650 insns (limit 1000000) max_states_per_insn 1 total_states 44 peak_states 44 mark_read 0
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,rows,9451
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns.length,28
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[0],column_1
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[1],column_2
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[2],column_3
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[3],column_4
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[4],column_5
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[5],column_6
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[6],column_7
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[7],column_8
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[8],column_9
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[9],column_10
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[10],column_11
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[11],column_12
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[12],column_13
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[13],column_14
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[14],column_15
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[15],column_16
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[16],column_17
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[17],column_18
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[18],column_19
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[19],column_20
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[20],column_21
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[21],column_22
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[22],column_23
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[23],column_24
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[24],column_25
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[25],column_26
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[26],column_27
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,columns[27],column_28
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,malformed_rows,0
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,header_recognized,false
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,preface.length,0
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,schema_known,false
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,schema_source,unknown
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,outcomes.length,0
+proto-perf-period-20261014-04/compiled/pending.csv.gz,0,json,small_rows.length,0
+proto-perf-period-20261014-04/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-perf-period-20261014-04/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-perf-period-20261014-04/context.json.gz,0,json,function,perf_swevent_set_period
+proto-perf-period-20261014-04/context.json.gz,0,json,source,/workspaces/repository/results/proto-perf-period-20261014-preflight/source.bc.gz
+proto-perf-period-20261014-04/context.json.gz,0,json,scope,Complete original source function in separate native and compiled KVM guests; private perf_event storage with staged interfering writes; existing local_cmpxchg64 only; no new operation or whole-image run
+proto-perf-period-20261014-04/prune-16.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/16-full.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/16.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/prune-16.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/prune-16.log.gz,1,field,passes,"globaldce"","
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv.length,16
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[2],-cpu
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[3],host
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[4],-smp
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[5],4
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[6],-m
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[7],1024
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[8],-kernel
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[10],-initrd
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-perf-period-20261014-04/work/native-guest/initramfs.gz
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[12],-append
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[14],-nographic
+proto-perf-period-20261014-04/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-perf-period-20261014-04/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-perf-period-20261014-04/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/machine.bc"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/combined.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/reader-link.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/shape""], ""rc"": 0}"
+proto-perf-period-20261014-04/shape-build.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/shape-build.log.gz,1,field,std,"c++17"","
+proto-perf-period-20261014-04/shape-build.log.gz,1,field,std,"c++17"","
+proto-perf-period-20261014-04/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/shape.cpp:3:
+proto-perf-period-20261014-04/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-perf-period-20261014-04/work/sources/perf-period-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-perf-period-20261014-04/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/16.o""], ""rc"": 0}"
+proto-perf-period-20261014-04/codegen-16.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-perf-period-20261014-04/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-perf-period-20261014-04/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-perf-period-20261014-04/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-perf-period-20261014-04/native-serial.log.gz,4064,observation,text,PROTO_RESULTS_END
+proto-perf-period-20261014-04/native-host-guest.json.gz,0,json,returncode,0
+proto-perf-period-20261014-04/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-perf-period-20261014-04/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-perf-period-20261014-04/compiled-serial.log.gz,9615,observation,text,PROTO_RESULTS_END
+proto-perf-period-20261014-04/scope-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/scope-full.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/scope.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/scope-prune.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/scope-prune.log.gz,1,field,passes,"globaldce"","
+proto-perf-period-20261014-04/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/bound.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/machine.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-perf-period-20261014-04/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/native-prune.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-perf-period-20261014-04/region-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/scope.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-period-20261014-04/region-ir.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/region-ir.log.gz,81,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-period-20261014-04/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-period-20261014-04/work/shape"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/16-full.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/shape-16.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/selection.json.gz,0,json,function,perf_swevent_set_period
+proto-perf-period-20261014-04/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-perf-period-20261014-04/selection.json.gz,0,json,blocker.callee,perf_swevent_set_period
+proto-perf-period-20261014-04/selection.json.gz,0,json,blocker.functions,841
+proto-perf-period-20261014-04/selection.json.gz,0,json,blocker.state,rejected
+proto-perf-period-20261014-04/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-perf-period-20261014-04/selection.json.gz,0,json,blocker.owner,U
+proto-perf-period-20261014-04/selection.json.gz,0,json,scope,complete source body over private perf_event fixtures; live perf users and ownership unexecuted
+proto-perf-period-20261014-04/selection.json.gz,0,json,original_admission_gain,0
+proto-perf-period-20261014-04/selection.json.gz,0,json,new_operations,0
+proto-perf-period-20261014-04/selection.json.gz,0,json,reused_operation,local_cmpxchg64
+proto-perf-period-20261014-04/selection.json.gz,0,json,checker_btf,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/vmlinux
+proto-perf-period-20261014-04/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-period-20261014-04/work/shape"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/scope.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-perf-period-20261014-04/work/native-full.bc""], ""rc"": 0}"
+proto-perf-period-20261014-04/native-shape.log.gz,1,json_log_field,rc,0
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,rows,1332
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns.length,19
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[0],id
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[1],period
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[2],old
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[3],sample
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[4],failures
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[5],style
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[6],object
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[7],result
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[8],attempts
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[9],backedges
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[10],events
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[11],steps
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[12],prefix_checks
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[13],prefix_errors
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[14],ptrace_errors
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[15],trace_errors
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[16],input_errors
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[17],result_errors
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,columns[18],errors
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,malformed_rows,0
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,header_recognized,true
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,preface.length,0
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,schema_known,true
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,schema_source,named header
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.failures.0,222
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.failures.1,222
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.failures.2,222
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.failures.7,222
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.failures.17,222
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.failures.31,222
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1,202
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4294967298,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.0,705
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.9223372036854775808,8
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4294967335,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.9223372036854775791,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4294967520,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.9223372036854775706,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4294967890,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.9223372036854775536,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4294968408,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.9223372036854775298,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2,47
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3,3
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.256,3
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4294967297,3
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.9223372036854775552,1
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2147483649,9
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4611686018427387904,8
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2147483668,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4611686018427387896,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2147483760,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4611686018427387853,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2147483945,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4611686018427387768,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2147484204,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4611686018427387649,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.128,3
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.4611686018427387776,1
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1431655766,9
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3074457345618258603,8
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1431655779,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3074457345618258597,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1431655840,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3074457345618258569,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1431655964,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3074457345618258512,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1431656136,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3074457345618258433,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.86,3
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.3074457345618258518,1
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.613566757,9
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1317624576693539402,8
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.613566763,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1317624576693539399,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.613566789,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1317624576693539387,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.613566842,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1317624576693539363,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.613566916,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1317624576693539329,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.37,3
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.1317624576693539365,1
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.16843010,21
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.36170086419038337,20
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.16843012,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.36170086419038336,7
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.16843014,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.36170086419038335,6
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result.2147483648,33
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,counts.result_errors.0,1332
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,outcomes.length,1332
+proto-perf-period-20261014-04/native/cases.csv.gz,0,json,small_rows.length,0
+proto-perf-period-20261014-04/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-perf-period-20261014-04/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-perf-period-20261014-04/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-perf-period-20261014-04.tar.gz:artifact-counts,0,json,regular_files,90
+proto-perf-period-20261014-04.tar.gz:artifact-counts,0,json,member_bytes,5327982
+proto-perf-period-20261014-04.tar.gz:artifact-counts,0,json,extensions..gz,90

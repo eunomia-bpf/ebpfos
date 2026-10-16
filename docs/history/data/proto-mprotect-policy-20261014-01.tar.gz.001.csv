@@ -1,0 +1,112 @@
+member,line_in_preview,record,key,value
+proto-mprotect-policy-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-mprotect-policy-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-mprotect-policy-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/prune-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-01/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/prune-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/native-ir.log.gz,257,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/sources/mprotect-policy-loop-selection/control.cpp"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/control""], ""rc"": 1}"
+proto-mprotect-policy-20261014-01/control-build.log.gz,1,json_log_field,rc,1
+proto-mprotect-policy-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-mprotect-policy-20261014-01/control-build.log.gz,3,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+proto-mprotect-policy-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/ir-1.log.gz,164,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mprotect-policy-20261014-01/ir-1.log.gz,419,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mprotect-policy-20261014-01/ir-1.log.gz,458,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-mprotect-policy-20261014-01/ir-1.log.gz,501,observation,text,"!45 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-01/ir-1.log.gz,514,observation,text,"!58 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mprotect-policy-20261014-01/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/stack-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/shape-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-mprotect-policy-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/sources/mprotect-policy-loop-selection/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/ir-0.log.gz,128,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !142"
+proto-mprotect-policy-20261014-01/ir-0.log.gz,255,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-mprotect-policy-20261014-01/ir-0.log.gz,261,observation,text,"switch i64 %4, label %invalid.record ["
+proto-mprotect-policy-20261014-01/ir-0.log.gz,300,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-mprotect-policy-20261014-01/ir-0.log.gz,343,observation,text,"!45 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-01/ir-0.log.gz,356,observation,text,"!58 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mprotect-policy-20261014-01/prune-2.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/prune-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/prune-2.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/0.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-mprotect-policy-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-mprotect-policy-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-01/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/codegen-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-mprotect-policy-20261014-01/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-mprotect-policy-20261014-01/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mprotect-policy-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-mprotect-policy-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/source.bc"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/source-ir.log.gz,145,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/sources/mprotect-policy-loop-selection/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/shape""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-mprotect-policy-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-mprotect-policy-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/sources/mprotect-policy-loop-selection/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-mprotect-policy-20261014-01/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/native-prune.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.function,mprotect_folio_pte_batch
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.owner,U
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.paths_blocked,6
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.own_body_state,not admitted
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.kind,body
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.greedy_80,0
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.mandatory_80,0
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.closure_cause,
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,row.closure_owner,
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,question,select source policy bits once before choosing a saved loop header;compare proof and saved state costs
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,previous,mprotect-pte-verified-steps;one cut already measured
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,original_admission_gain,0
+proto-mprotect-policy-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-mprotect-policy-20261014-01/failure.log.gz,8,observation,text,RuntimeError: control-build: /usr/bin/ld: /workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native.o:(.data..ro_after_init+0x0): multiple definition of `vmemmap_base'; /tmp/control-6b3f56.o:(.bss+0x0): first defined here
+proto-mprotect-policy-20261014-01/failure.log.gz,9,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+proto-mprotect-policy-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/shape"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/native-full.bc""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/ir-2.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01/ir-2.log.gz,213,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mprotect-policy-20261014-01/ir-2.log.gz,952,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mprotect-policy-20261014-01/ir-2.log.gz,1003,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-mprotect-policy-20261014-01/ir-2.log.gz,1046,observation,text,"!45 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mprotect-policy-20261014-01/ir-2.log.gz,1059,observation,text,"!58 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mprotect-policy-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mprotect-policy-20261014-01/work/1.o""], ""rc"": 0}"
+proto-mprotect-policy-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-mprotect-policy-20261014-01.tar.gz:artifact-counts,0,json,regular_files,49
+proto-mprotect-policy-20261014-01.tar.gz:artifact-counts,0,json,member_bytes,139118
+proto-mprotect-policy-20261014-01.tar.gz:artifact-counts,0,json,extensions..gz,49
