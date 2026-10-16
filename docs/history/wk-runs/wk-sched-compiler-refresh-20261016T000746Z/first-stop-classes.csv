@@ -1,0 +1,4 @@
+previous_phase,previous_cause,functions
+compiler,native-boundary: outside module function lacks a checked native binding,99
+compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,6
+load_or_dependency,dependency not compiled,3

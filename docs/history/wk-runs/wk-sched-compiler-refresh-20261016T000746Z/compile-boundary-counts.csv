@@ -15,3 +15,4 @@ compiler_calls,0
 kvm_calls,0
 pick_last_llvm_executable_IR_diff_rc,0
 pick_last_final_unit_bytes_equal,False
+outside_guard_roots_with_codegen_objects,32
