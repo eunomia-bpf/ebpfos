@@ -1,7 +1,8 @@
 """A structural exit failure precedes all instruction-budget accounting."""
 import unittest
 from verifier_diagnostics import verifier_failure,classify
-from report import owner
+from report import owner, cause, failure_clusters
+import run
 
 class UnreachableDiagnostics(unittest.TestCase):
     def test_both_measured_layouts_keep_the_structural_diagnostic(self):
@@ -20,5 +21,48 @@ class UnreachableDiagnostics(unittest.TestCase):
         for processed in [1000000,1000001]:
             self.assertEqual(classify(f'processed {processed} insns (limit 1000000)'),'verifier_limit')
         self.assertEqual(classify('BPF program is too large. Processed 1000001 insn'),'verifier_limit')
+
+    def test_measured_attachment_refusals_keep_zero_work_and_unchecked_bodies(self):
+        rows = []
+        for name in ['migrate_enable', '___migrate_enable']:
+            diagnostic = f"Attaching tracing programs to function '{name}' is rejected."
+            text = ('func#0 @0\nfunc#1 @3\n'+diagnostic+'\n'
+                    'processed 0 insns (limit 1000000) max_states_per_insn 0\n')
+            self.assertEqual(verifier_failure(text), (diagnostic, None))
+            row = dict(id=len(rows), function=name, compiled=True, compiler_stage='compiled')
+            run.apply_verdict(row, dict(rc=-22, errno=22, stage='load'), text, '')
+            self.assertEqual(row['own_body_verdict'], 'not_checked')
+            self.assertFalse(row['admitted'])
+            self.assertEqual(row['subprogram_verdicts'], [])
+            self.assertEqual(row['load_verifier_class'], 'attachment')
+            rows.append(row)
+        cluster, = failure_clusters(rows, [])
+        self.assertEqual(cluster['cause'], 'attachment: native function rejects tracing attachment')
+        self.assertEqual(cluster['functions'], 2)
+        self.assertEqual(cluster['owner'], 'RT / P')
+
+    def test_measured_sleepable_context_stop_supersedes_optional_argument_note(self):
+        diagnostic = ('sleepable global function __x64_sys_sched_setaffinity() '
+                      'called in non-sleepable prog')
+        text = ("arg#0 reference type('UNKNOWN ') size cannot be determined: -22\n"
+                '0: (18) r1 = 0xffff888009f20950\n2: (85) call pc+2\n'+diagnostic+'\n'
+                'processed 2 insns (limit 1000000) max_states_per_insn 0\n')
+        self.assertEqual(verifier_failure(text), (diagnostic, 2))
+        self.assertEqual(classify(diagnostic), 'program_context')
+        row = dict(id=1, function='__x64_sys_sched_setaffinity', compiled=True,
+                   compiler_stage='compiled')
+        run.apply_verdict(row, dict(rc=-22, errno=22, stage='load'), text, '')
+        self.assertEqual(row['own_body_verdict'], 'not_checked')
+        self.assertFalse(row['admitted'])
+        self.assertEqual(cause(row),
+                         'program_context: sleepable global called from non-sleepable program')
+        self.assertEqual(owner(cause(row), []), 'RT / P')
+
+    def test_earlier_context_message_does_not_replace_a_later_stop(self):
+        text = ("Attaching tracing programs to function 'earlier' is rejected.\n"
+                '4: (7b) *(u64 *)(r1 +0) = r2\n'
+                'pointer store: destination is not writable\nprocessed 4 insns (limit 1000000)\n')
+        self.assertEqual(verifier_failure(text),
+                         ('pointer store: destination is not writable', 4))
 
 if __name__=='__main__':unittest.main()

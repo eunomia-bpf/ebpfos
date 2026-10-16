@@ -23,6 +23,10 @@ def classify(text):
         return 'global_linkage'
     if re.search(r'^last insn is not an exit or jmp\b',text,re.I):
         return 'instruction'
+    if re.search(r"^Attaching tracing programs to function '.*' is rejected\.", text):
+        return 'attachment'
+    if re.search(r'^sleepable global function .* called in non-sleepable prog\b', text):
+        return 'program_context'
     if work:=re.search(r'^processed (\d+) insns \(limit (\d+)\)',text,re.I):
         return 'verifier_limit' if int(work[1])>=int(work[2]) else 'no_diagnostic'
     if text.startswith('no terminating verifier diagnostic'):
@@ -77,6 +81,8 @@ def verifier_failure(text):
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
+        r"^Attaching tracing programs to function '.*' is rejected\.|"
+        r"^sleepable global function .* called in non-sleepable prog\b|"
         r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
     for line in lines[last_instruction_line + 1:]:
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue

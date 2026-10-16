@@ -263,3 +263,8 @@ The [RT278 native-entry stop readback](../history/wk-runs/wk-sched-linked-gap-20
 
 
 The [BusyBox113039 full readback](../history/wk-runs/wk-busybox-open-scope-20261016T113039Z-result/joined-readback.md) repeats the scope-label trap in a counts key: failed_own_bodies=845 actually includes592 named rejections,167 unchecked and86 uncompiled roots. Rename it roots_without_own_body_admission and expose those three actual populations; no verdict changes. Its closure loss also differs from admission: native_smp_send_reschedule remains admitted while two newly recorded exception-handler dependencies keep closure open. Exact old/new graph edges and callee states remain beside the same analysis. The first closure reader assumes every external edge has a verdict row and stops before writing; the assembly entry lacks one, while the C handler is compiled but unchecked. Preserve unavailable body/binding rather than inventing a compilation failure.
+
+
+## Context errors before named-body verification, October16
+
+The [provider-offer readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-151203/context-diagnostic-readback.md) finds two actual attachment errors hidden behind processed0 statistics and one sleepable-global error at instruction2 reported as no terminating diagnostic. Recognize the complete context-error forms after the final instruction; normalize function names without discarding the original error or PC. All3 have no named global check,so no own-body rejection or budget exhaustion is inferred.86 focused/batch host controls preserve unchecked flags and later-error precedence. Old/new parsers and actual KVM logs are retained; no verdict,limit or execution claim changes.
