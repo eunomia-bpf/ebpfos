@@ -70,5 +70,8 @@ Individual hits, current Linux state/return equivalence and costs are unmeasured
 
 [Archives](archives.csv) retain compiler/source/header, inputs/intermediates and
 frozen runtime recipes after full readback. Stable279 verified-entry triples and
-40 separate unverified providers remain outside the build. One owned build
-awaits post-push retirement; raw and borrowed evidence remain.
+40 separate unverified providers remain outside the build. After feature commit `55c8c07c7` was pushed, all three archives passed a
+second full readback and the owned build was removed. All957 stable artifact
+paths remain:837 for279 verified entries and120 for40 unverified providers.
+Zero SCH build trees remain. Borrowed and raw evidence remain.
+[Retirement](retirement.csv).
