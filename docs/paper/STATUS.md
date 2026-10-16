@@ -8,14 +8,13 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence:267 entries install and85 execute during fixed work,
-including55 scheduler originals and55 BusyBox members. Two ordinary pairs
-measure BusyBox0.946–1.018x and accounting1.310–1.595x native time; RR rankings
-reverse between guests. Ordinary267-entry switch medians are19.64/12.28ms.
-The ordinary memory policy repeats a52.9–58.6% one-worker benefit, but its
-four-worker ranking reverses and extra VMAs remain. Ten primary guests pass
-352 jobs and1,606 entry-byte snapshots. Wrong-image setup failures and an
-interrupted long trial remain separate. Earlier input-grouped per-call
-spans and24 active-resident refusals retain their original scopes.
-Native changed-policy comparison, full-subsystem execution and general
-state recovery remain open.
+Latest EV evidence: a new agent memory-policy revision adds a single-user
+condition, is verified and switched live, retains57.0–58.0% benefit in a
+single-thread process, and prevents arena growth in the measured threaded
+cases. Observed multi-user deferrals fall33,600→0 across84,800 calls per
+policy. Seven guests pass368 jobs,800 static resource cases and224 threaded
+cases;12 faulty live admissions refuse. Late fragmentation/ENOMEM still
+survives code rollback twice. The current whole-cohort result remains267
+installed/85 observed on its separate matching image. The revised C fragment
+is not a whole modified-kernel source build. Native changed-policy comparison,
+full-subsystem execution and general state recovery remain open.

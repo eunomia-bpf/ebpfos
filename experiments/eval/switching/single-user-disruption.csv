@@ -1,0 +1,13 @@
+group,arm,window,samples,median_ns,p99_ns,maximum_ns
+observer,compiled-observed,outside-switch,6732,4000592.5,13142747,32702635
+observer,compiled-observed,overlaps-switch,36,4185472.0,21511251,21511251
+ordinary/repeat-00,compiled-plain,outside-switch,5333,4000195,8490591,229222161
+ordinary/repeat-00,compiled-plain,overlaps-switch,15,4004056,6803105,6803105
+ordinary/repeat-00,native-plain,outside-switch,5522,4000390.5,8353868,31712807
+ordinary/repeat-01,compiled-plain,outside-switch,7552,4001170.5,12494717,378264031
+ordinary/repeat-01,compiled-plain,overlaps-switch,38,4012041.0,35913466,35913466
+ordinary/repeat-01,native-plain,outside-switch,5552,4000200.0,11103007,214940626
+previous-policy/repeat-00,compiled-counted,outside-switch,10238,4002947.5,13797912,167580774
+previous-policy/repeat-00,compiled-counted,overlaps-switch,46,4128790.5,17485093,17485093
+previous-policy/repeat-01,compiled-counted,outside-switch,12036,4010725.0,15934460,79458155
+previous-policy/repeat-01,compiled-counted,overlaps-switch,35,4313762,51008279,51008279

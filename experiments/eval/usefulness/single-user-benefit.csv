@@ -1,0 +1,6 @@
+group,native_samples,first_samples,second_samples,native_ns_per_pair,first_ns_per_pair,second_ns_per_pair,second_over_first
+observer,0,4,4,,1450.2804999999998,1440.8575,0.993502636214167
+ordinary/repeat-00,8,4,4,2048.209,2108.883,884.7745,0.4195465087442025
+ordinary/repeat-01,8,4,4,2101.7235,2227.218,956.863,0.4296225156226288
+previous-policy/repeat-00,0,4,4,,1004.9925000000001,1078.051,1.072695567379856
+previous-policy/repeat-01,0,4,4,,1175.3455,1059.8335,0.9017208131566421

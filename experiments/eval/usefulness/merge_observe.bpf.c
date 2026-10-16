@@ -6,7 +6,8 @@
 #include "merge_observe.h"
 struct anon_vma;
 struct vm_area_struct {struct anon_vma *anon_vma;} __attribute__((preserve_access_index));
-struct mm_struct {int map_count;} __attribute__((preserve_access_index));
+typedef struct {int counter;} __attribute__((preserve_access_index)) atomic_t;
+struct mm_struct {int map_count;atomic_t mm_users;} __attribute__((preserve_access_index));
 struct vma_merge_struct {
  struct mm_struct *mm;
  struct vm_area_struct *prev,*next;
@@ -28,6 +29,11 @@ SEC("fexit") int observe(void *context) {
   ++s->populated_shared;if(!result)++s->populated_false;
   struct mm_struct *mm=0;int count=0;
   if(bpf_core_read(&mm,sizeof(mm),&vmg->mm)||bpf_core_read(&count,sizeof(count),&mm->map_count)){++s->read_failed;return 0;}
+  int users=0;
+  if(bpf_core_read(&users,sizeof(users),&mm->mm_users.counter)){++s->read_failed;return 0;}
+  if(users==1){++s->single_user;if(!result)++s->single_false;}
+  else if(users>1){++s->multi_user;if(!result)++s->multi_false;}
+  else ++s->other_user;
   if(count>=0&&count<128){++s->small_populated;if(!result)++s->small_false;}
   else{++s->large_populated;if(!result)++s->large_false;}
  }}else ++s->unequal;

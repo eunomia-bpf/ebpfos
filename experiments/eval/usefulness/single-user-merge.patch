@@ -1,0 +1,15 @@
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -119,0 +120,12 @@
++	/* Defer populated merges for a small, single-user address space. */
++	if (src_anon && src_anon == tgt_anon && vmg->mm &&
++	    atomic_read(&vmg->mm->mm_users) == 1) {
++		int count = vmg->mm->map_count;
++
++		if (count >= 0 && count < 128) {
++			int limit = get_sysctl_max_map_count();
++
++			if (limit > count && limit - count > 16)
++				return false;
++		}
++	}

@@ -1,0 +1,13 @@
+group,arm,phase,active_version,rollback_triggered,arena_before,arena_now,total_before,total_now,probe_errno,repair_errno,data_ok,remaining,original_limit,current_limit,operation_ns
+previous-policy/repeat-00,compiled-counted,0,2,0,17,33,29,45,0,0,1,-1,65530,65530,33581
+previous-policy/repeat-00,compiled-counted,1,2,0,17,33,29,45,12,0,1,-1,65530,37,387448
+previous-policy/repeat-00,compiled-counted,2,0,1,17,33,29,45,12,0,1,-1,65530,37,86142
+previous-policy/repeat-00,compiled-counted,3,0,1,17,17,29,29,0,0,1,-1,65530,37,75262
+previous-policy/repeat-00,compiled-counted,4,0,1,17,17,29,29,0,0,1,-1,65530,65530,29311
+previous-policy/repeat-00,compiled-counted,5,0,1,17,0,29,12,0,0,1,0,65530,65530,28561
+previous-policy/repeat-01,compiled-counted,0,2,0,17,33,29,45,0,0,1,-1,65530,65530,26511
+previous-policy/repeat-01,compiled-counted,1,2,0,17,33,29,45,12,0,1,-1,65530,37,137293
+previous-policy/repeat-01,compiled-counted,2,0,1,17,33,29,45,12,0,1,-1,65530,37,79852
+previous-policy/repeat-01,compiled-counted,3,0,1,17,17,29,29,0,0,1,-1,65530,37,74361
+previous-policy/repeat-01,compiled-counted,4,0,1,17,17,29,29,0,0,1,-1,65530,65530,27401
+previous-policy/repeat-01,compiled-counted,5,0,1,17,0,29,12,0,0,1,0,65530,65530,23421

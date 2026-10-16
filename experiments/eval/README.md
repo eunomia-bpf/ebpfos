@@ -1,7 +1,48 @@
 # Evaluation, 2026-10-16
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
-The latest follow-up completes **ten primary KVM guests,352 fixed workloads
+The latest follow-up compiles and switches a **new agent revision of the
+ordinary memory policy**. Seven KVM guests complete368 fixed jobs,800 static
+resource cases and224 threaded cases. All28 active/restored entry-byte
+snapshots match. Raw: `results/ev-eval-20261016-12/`.
+
+| Question | New evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | Revised one-entry policy executes through normal Linux callers;4,848,024 calls after12 live refusals; whole-cohort result stays267 installed/85 observed | [Call scope](coverage/single-user-analysis.md), [phase counts](coverage/single-user-calls.csv) |
+| Overhead | Two ordinary pairs: original compiled2,109/2,227ns per protection pair versus revised885/957ns; source observers remain separate | [Costs and scope](overhead/single-user-analysis.md), [all jobs](overhead/single-user-workloads.csv) |
+| Switching | New verified body uses the existing entry; ordinary one-entry loaded-switch medians2.64/8.17ms | [Switching](switching/single-user-analysis.md), [requests](switching/single-user-requests.csv) |
+| Safety | Twelve faulty admissions refuse while previous/revised policies stay active;28 byte snapshots match; late fragmentation still survives code rollback twice | [Safety](safety/single-user-analysis.md), [refusals](safety/single-user-refusals.csv), [checks](safety/single-user-checks.csv) |
+| Usefulness | New mm_users condition retains57.0–58.0% single-thread-process benefit and prevents arena growth in measured threaded cases; observed multi-user deferrals fall33,600→0 | [Revision and limits](usefulness/single-user-analysis.md), [benefit](usefulness/single-user-benefit.csv), [decisions](usefulness/single-user-observer.csv), [thread summaries](usefulness/single-user-thread-summary.csv) |
+
+The agent responds to the previous policy's concurrency costs by requiring
+mm_users to read one before deferring a merge. This is a conservative policy
+condition, not an ownership/lifetime proof. A parent plus one worker already
+shares the address space and intentionally takes original merge decisions.
+In the observed guest both policies see84,800 populated shared calls with
+multiple users; only the older policy defers33,600 of them. No general
+concurrent throughput gain is claimed. The revised guard changes future
+choices but still leaves earlier retained fragmentation after a later limit
+change; known-region protection calls recover allocation as before.
+
+The [new C proposal](usefulness/single-user-merge.patch) is compiled against
+the matching BTF header and linked into retained original output using the
+archived generic LLVM storage/readonly passes. It is not a whole modified
+Linux translation-unit build. Native decision/new policy are the ordinary
+pair; previous policy/new policy are separate instrumented controls. Root
+verification work137/242/254 and actual JIT extents remain in the
+[admission table](safety/single-user-admissions.csv). No write authority,
+verifier/JIT rule, instruction limit or kernel image changes. Four-vCPU/2GiB
+KVM uses TSC and the matching older image with its inherited2,048-subprogram
+cap. The policy is not yet integrated into the newer267-entry image.
+Commands, executed sources, compiler tools/inputs and the reusable candidate
+remain in raw. Extract with
+`python3 experiments/eval/single_user_report.py --raw results/ev-eval-20261016-12`.
+A native changed-policy oracle, full-subsystem execution and general state
+recovery remain open.
+
+## Previous 267-entry and concurrent-policy follow-up
+
+This earlier follow-up completes **ten primary KVM guests,352 fixed workloads
 and1,606 matching entry-byte snapshots**. It also retains two failed
 wrong-image attempts, one diagnostic native control and one interrupted
 long threaded trial. Raw: `results/ev-eval-20261016-11/`.

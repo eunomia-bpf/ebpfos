@@ -243,9 +243,9 @@ int main(int argc,char **argv) {
  }
  marker("/tmp/heartbeat-stop",1);waitpid(heartbeat,&status,0);check("heartbeat",status,0);
  detach_watches();std::ofstream spans("/output/spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
- if(merge_map>=0){std::ofstream stats("/output/merge-stats.csv");stats<<"version,cpu,calls,read_failed,shared,unequal,shared_false,returned_true,populated_shared,populated_false,small_populated,small_false,large_populated,large_false\n";
+ if(merge_map>=0){std::ofstream stats("/output/merge-stats.csv");stats<<"version,cpu,calls,read_failed,shared,unequal,shared_false,returned_true,populated_shared,populated_false,small_populated,small_false,large_populated,large_false,single_user,multi_user,single_false,multi_false,other_user\n";
   std::vector<ev_merge_stats> values(libbpf_num_possible_cpus());for(unsigned v=0;v<3;++v){if(bpf_map_lookup_elem(merge_map,&v,values.data())){++errors;continue;}
-   for(unsigned cpu=0;cpu<values.size();++cpu){auto &s=values[cpu];stats<<v<<','<<cpu<<','<<s.calls<<','<<s.read_failed<<','<<s.shared<<','<<s.unequal<<','<<s.shared_false<<','<<s.returned_true<<','<<s.populated_shared<<','<<s.populated_false<<','<<s.small_populated<<','<<s.small_false<<','<<s.large_populated<<','<<s.large_false<<'\n';}}
+   for(unsigned cpu=0;cpu<values.size();++cpu){auto &s=values[cpu];stats<<v<<','<<cpu<<','<<s.calls<<','<<s.read_failed<<','<<s.shared<<','<<s.unequal<<','<<s.shared_false<<','<<s.returned_true<<','<<s.populated_shared<<','<<s.populated_false<<','<<s.small_populated<<','<<s.small_false<<','<<s.large_populated<<','<<s.large_false<<','<<s.single_user<<','<<s.multi_user<<','<<s.single_false<<','<<s.multi_false<<','<<s.other_user<<'\n';}}
   ::close(merge_map);
  }
  if(hit_map>=0){std::ofstream counts("/output/hits.csv");counts<<"function,version,phase,cpu,entries\n";std::vector<__u64> values(libbpf_num_possible_cpus());
