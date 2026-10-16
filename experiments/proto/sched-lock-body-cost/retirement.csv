@@ -1,0 +1,2 @@
+path,measurement_commit,allocated_bytes,logical_bytes,regular_files,symlinks_removed_without_following,active_readers,canonical_files_removed,foreign_files_removed,owned_build_trees_remaining
+results/proto-sched-lock-body-cost-20261015-01,818862c7a68425891350829071c3afcf51362760,964513792,973297625,412,10,0,0,0,0

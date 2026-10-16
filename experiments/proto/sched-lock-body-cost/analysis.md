@@ -127,3 +127,6 @@ compiler/image pair. The conditional-lock and task-priority bodies remain
 admitted. [Every retained member](latest-WK-readback.csv) records the change.
 U/V/P must preserve the real typed runqueue/embedded lock and native write
 contract; do not bypass the newer refusal to transplant these timings.
+
+Finished raw output was removed after publication and a zero-reader check;
+[retirement record](cleanup.md). Owned `.build` trees remain0.
