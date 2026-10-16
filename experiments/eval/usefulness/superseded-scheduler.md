@@ -31,3 +31,9 @@ has been removed from the active experiment. Kernel/verifier identities and
 the inherited 2,048-subprogram-cap limitation are unchanged from the earlier
 evaluation cohorts. This is partially replaced native Linux, not a complete
 compiled kernel.
+
+After analysis commit `4f687258e` was pushed, the owned build tree was
+removed. [Cleanup extract](superseded-cleanup.csv). Executed tools, source IR,
+variant and manifests remain in raw `executed-tools.tar.gz`; all archived
+members were byte-checked. Completed guest logs and source archives remain.
+No borrowed input or other lane’s build was removed.
