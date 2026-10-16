@@ -1,0 +1,4 @@
+previous_phase,previous_cause,functions
+compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,17
+load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),1
+load_or_dependency,component_link: component unit source type mismatch: <symbol>,1

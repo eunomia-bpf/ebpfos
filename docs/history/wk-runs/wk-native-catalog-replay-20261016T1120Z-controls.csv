@@ -1,0 +1,6 @@
+case,arm,outcome,expected
+"queued changed guest, unchanged compiler",before,waited; queued image overlooked,False
+"queued changed guest, unchanged compiler",after,selected same committed compiler without waiting,True
+missing dispatch request JSON,before,exit1; stdout/stderr empty,False
+missing dispatch request JSON,after,exit1; names missing input and OS read error,True
+followup regression controls,after,16 passing host controls; no KVM,True

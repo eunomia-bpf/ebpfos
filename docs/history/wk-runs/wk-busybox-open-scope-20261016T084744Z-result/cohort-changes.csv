@@ -1,0 +1,45 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+atime_needs_update,compiled,gained,False,True,,,callee closure not complete
+begin_new_exec,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+fpstate_reset,compiled,gained,False,True,,,callee closure not complete
+fpu_clone,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+fpu_flush_thread,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+generic_fillattr,compiled,gained,False,True,,,callee closure not complete
+generic_permission,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+get_vfs_caps_from_disk,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+inode_init_owner,compiled,gained,False,True,,,callee closure not complete
+inode_permission,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+kernfs_iop_permission,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+link_path_walk,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+may_create_dentry,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+notify_change,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+path_openat,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+pick_link,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+proc_pid_permission,compiled,gained,False,True,other: # is ptr_inode invalid negative access: off=-#,V,
+setattr_copy,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+setattr_prepare,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+setattr_should_drop_sgid,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+would_dump,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+atime_needs_update,own_body_admitted,gained,False,True,,,callee closure not complete
+fpstate_reset,own_body_admitted,gained,False,True,,,callee closure not complete
+generic_fillattr,own_body_admitted,gained,False,True,,,callee closure not complete
+inode_init_owner,own_body_admitted,gained,False,True,,,callee closure not complete
+__try_to_del_timer_sync,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+call_function_single_prep_ipi,own_body_admitted,lost,True,False,other: pointer store: destination is not writable,V,
+clear_inode,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+cputime_adjust,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+futex_cleanup_begin,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+has_pid_permissions,own_body_admitted,lost,True,False,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+iput,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+irq_can_handle_pm,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+ptrace_may_access,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+sched_cgroup_fork,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+swake_up_one,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+sync_lazytime,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+task_dead_fair,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+task_dump_owner,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+tick_periodic,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+truncate_inode_pages_final,own_body_admitted,lost,True,False,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+wake_up_new_task,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+kernel_fpu_end,closure_complete,lost,True,False,,,callee closure not complete
+mm_free_global_asid,closure_complete,lost,True,False,,,callee closure not complete
