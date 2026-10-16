@@ -1,0 +1,2 @@
+build,removed_bytes,files_checked,build_archive_bytes,build_archive_sha256,image_archive_sha256,raw_retained,remaining_u_build_trees
+/workspaces/repository/.build/u-trust-origins-20261016,907948136,4058,420046578,8fefcfca538989f639e0696859f29a7cbf8df8f66708b33d6e95364ea13ec8e7,b843d9dcb5ca92f2a498aedaf79ab756bd3eb17530b2bf237bc3a46867d51800,True,0
