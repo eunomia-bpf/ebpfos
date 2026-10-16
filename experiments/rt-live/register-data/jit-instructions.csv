@@ -1,0 +1,60 @@
+function,offset,category,address,bytes,opcode,operands
+group_balance_cpu,0,stock JIT landing/alignment,18446744072099028572,f3 0f 1e fa,endbr64,
+group_balance_cpu,4,stock JIT landing/alignment,18446744072099028576,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+group_balance_cpu,9,stock JIT landing/alignment,18446744072099028581,0f 1f 00,nopl,(%rax)
+group_balance_cpu,12,stock JIT frame/save/restore/return,18446744072099028584,55,push,%rbp
+group_balance_cpu,13,stock JIT frame/save/restore/return,18446744072099028585,48 89 e5,mov,"%rsp,%rbp"
+group_balance_cpu,16,stock JIT landing/alignment,18446744072099028588,f3 0f 1e fa,endbr64,
+group_balance_cpu,20,stock JIT frame/save/restore/return,18446744072099028592,53,push,%rbx
+group_balance_cpu,21,stock JIT frame/save/restore/return,18446744072099028593,41 55,push,%r13
+group_balance_cpu,23,source checked-use NULL guard/trap,18446744072099028595,48 85 ff,test,"%rdi,%rdi"
+group_balance_cpu,26,source checked-use NULL guard/trap,18446744072099028598,75 02,jne,0xffffffffa0015e7a
+group_balance_cpu,28,source checked-use NULL guard/trap,18446744072099028600,0f 0b,ud2,
+group_balance_cpu,30,source address/selection computation,18446744072099028602,48 83 c7 18,add,"$0x18,%rdi"
+group_balance_cpu,34,four unused scalar helper arguments,18446744072099028606,31 f6,xor,"%esi,%esi"
+group_balance_cpu,36,four unused scalar helper arguments,18446744072099028608,31 d2,xor,"%edx,%edx"
+group_balance_cpu,38,four unused scalar helper arguments,18446744072099028610,31 c9,xor,"%ecx,%ecx"
+group_balance_cpu,40,four unused scalar helper arguments,18446744072099028612,45 31 c0,xor,"%r8d,%r8d"
+group_balance_cpu,43,compiled read-helper call,18446744072099028615,e8 98 00 00 00,call,0xffffffffa0015f24
+group_balance_cpu,48,source checked-use NULL guard/trap,18446744072099028620,48 85 c0,test,"%rax,%rax"
+group_balance_cpu,51,source checked-use NULL guard/trap,18446744072099028623,75 02,jne,0xffffffffa0015e93
+group_balance_cpu,53,source checked-use NULL guard/trap,18446744072099028625,0f 0b,ud2,
+group_balance_cpu,55,source address/selection computation,18446744072099028627,48 83 c0 30,add,"$0x30,%rax"
+group_balance_cpu,59,register convention copy,18446744072099028631,48 89 c7,mov,"%rax,%rdi"
+group_balance_cpu,62,four unused scalar helper arguments,18446744072099028634,31 f6,xor,"%esi,%esi"
+group_balance_cpu,64,four unused scalar helper arguments,18446744072099028636,31 d2,xor,"%edx,%edx"
+group_balance_cpu,66,four unused scalar helper arguments,18446744072099028638,31 c9,xor,"%ecx,%ecx"
+group_balance_cpu,68,four unused scalar helper arguments,18446744072099028640,45 31 c0,xor,"%r8d,%r8d"
+group_balance_cpu,71,compiled read-helper call,18446744072099028643,e8 7c 00 00 00,call,0xffffffffa0015f24
+group_balance_cpu,76,register convention copy,18446744072099028648,48 89 c7,mov,"%rax,%rdi"
+group_balance_cpu,79,source address/selection computation,18446744072099028651,b8 08 00 00 00,mov,"$0x8,%eax"
+group_balance_cpu,84,mask after wide helper read,18446744072099028656,48 81 e7 ff 00 00 00,and,"$0xff,%rdi"
+group_balance_cpu,91,source address/selection computation,18446744072099028663,48 85 ff,test,"%rdi,%rdi"
+group_balance_cpu,94,source address/selection computation,18446744072099028666,74 05,je,0xffffffffa0015ec1
+group_balance_cpu,96,source address/selection computation,18446744072099028668,f3 48 0f bc c7,tzcnt,"%rdi,%rax"
+group_balance_cpu,101,stock JIT frame/save/restore/return,18446744072099028673,41 5d,pop,%r13
+group_balance_cpu,103,stock JIT frame/save/restore/return,18446744072099028675,5b,pop,%rbx
+group_balance_cpu,104,stock JIT frame/save/restore/return,18446744072099028676,c9,leave,
+group_balance_cpu,105,stock JIT frame/save/restore/return,18446744072099028677,c3,ret,
+__ebpfos_read_64_a8,0,stock JIT landing/alignment,18446744072099028772,f3 0f 1e fa,endbr64,
+__ebpfos_read_64_a8,4,stock JIT landing/alignment,18446744072099028776,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+__ebpfos_read_64_a8,9,stock JIT landing/alignment,18446744072099028781,0f 1f 00,nopl,(%rax)
+__ebpfos_read_64_a8,12,stock JIT frame/save/restore/return,18446744072099028784,55,push,%rbp
+__ebpfos_read_64_a8,13,stock JIT frame/save/restore/return,18446744072099028785,48 89 e5,mov,"%rsp,%rbp"
+__ebpfos_read_64_a8,16,stock JIT landing/alignment,18446744072099028788,f3 0f 1e fa,endbr64,
+__ebpfos_read_64_a8,20,stock JIT frame/save/restore/return,18446744072099028792,41 55,push,%r13
+__ebpfos_read_64_a8,22,source checked-use NULL guard/trap,18446744072099028794,48 85 ff,test,"%rdi,%rdi"
+__ebpfos_read_64_a8,25,source checked-use NULL guard/trap,18446744072099028797,75 02,jne,0xffffffffa0015f41
+__ebpfos_read_64_a8,27,source checked-use NULL guard/trap,18446744072099028799,0f 0b,ud2,
+__ebpfos_read_64_a8,29,stock JIT probe-memory guard/fault-zero path,18446744072099028801,49 c7 c2 00 00 60 ff,mov,"$0xffffffffff600000,%r10"
+__ebpfos_read_64_a8,36,stock JIT probe-memory guard/fault-zero path,18446744072099028808,49 89 fb,mov,"%rdi,%r11"
+__ebpfos_read_64_a8,39,stock JIT probe-memory guard/fault-zero path,18446744072099028811,4d 29 d3,sub,"%r10,%r11"
+__ebpfos_read_64_a8,42,stock JIT probe-memory guard/fault-zero path,18446744072099028814,49 ba 00 00 a0 00 00 80 00 00,movabs,"$0x800000a00000,%r10"
+__ebpfos_read_64_a8,52,stock JIT probe-memory guard/fault-zero path,18446744072099028824,4d 39 d3,cmp,"%r10,%r11"
+__ebpfos_read_64_a8,55,stock JIT probe-memory guard/fault-zero path,18446744072099028827,77 04,ja,0xffffffffa0015f61
+__ebpfos_read_64_a8,57,stock JIT probe-memory guard/fault-zero path,18446744072099028829,31 c0,xor,"%eax,%eax"
+__ebpfos_read_64_a8,59,stock JIT probe-memory guard/fault-zero path,18446744072099028831,eb 04,jmp,0xffffffffa0015f65
+__ebpfos_read_64_a8,61,actual source field load,18446744072099028833,48 8b 47 00,mov,"0x0(%rdi),%rax"
+__ebpfos_read_64_a8,65,stock JIT frame/save/restore/return,18446744072099028837,41 5d,pop,%r13
+__ebpfos_read_64_a8,67,stock JIT frame/save/restore/return,18446744072099028839,c9,leave,
+__ebpfos_read_64_a8,68,stock JIT frame/save/restore/return,18446744072099028840,c3,ret,

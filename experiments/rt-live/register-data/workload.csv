@@ -1,0 +1,6 @@
+arm,complete_blocks,all_complete_bodies_equal_native,final_140_cohort_blocks,partial_tail_bytes
+register-native,2,True,0,0
+register-compiled,20,True,2,0
+register-failure,17,True,0,341
+optimized-compiled,20,True,0,0
+optimized-failure,24,True,0,25

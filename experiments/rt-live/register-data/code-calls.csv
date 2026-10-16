@@ -1,0 +1,3 @@
+root,offset,target,callee
+group_balance_cpu,43,18446744072099028772,__ebpfos_read_64_a8
+group_balance_cpu,71,18446744072099028772,__ebpfos_read_64_a8

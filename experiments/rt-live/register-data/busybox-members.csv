@@ -1,0 +1,9 @@
+module,function,canonical_BusyBox_trace_member,new_execution_hits
+kernel/sched,arch_cpu_idle_exit,True,not measured
+kernel/sched,avg_vruntime,True,not measured
+kernel/sched,calc_global_load,True,not measured
+kernel/sched,calc_global_load_tick,True,not measured
+kernel/sched,cputime_adjust,True,not measured
+kernel/sched,post_init_entity_util_avg,True,not measured
+kernel/sched,task_fork_fair,True,not measured
+kernel/sched,vruntime_eligible,True,not measured

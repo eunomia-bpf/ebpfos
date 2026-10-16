@@ -20,6 +20,7 @@ def main():
         p.add_argument('--'+name.replace('_','-'),type=Path)
     p.add_argument('--publication-pass',type=Path)
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
+    p.add_argument('--register-entry',type=Path,help='restore packet roots to checked native registers before C export')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
     p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
@@ -30,6 +31,9 @@ def main():
     for name in ['image-link','source-btf','field-relocator']:
         p.add_argument('--'+name,type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
+    if not a.register_entry and a.entry_abi:
+        installed=a.entry_abi.with_name('register-entry')
+        if installed.is_file():a.register_entry=installed
     if any([a.image_link,a.source_btf,a.field_relocator]) and not all([a.image_link,a.source_btf,a.field_relocator]):
         p.error('image-link, source-btf and field-relocator are required together')
     if bool(a.entry_abi)!=bool(a.entry_sites) or (a.entry_abi and not a.driver):
@@ -75,10 +79,14 @@ def main():
         linked=w/('component'+suffix+'.bc')
         command('link'+suffix,['llvm-link-18',*[by_name[row['function']]for row in rows],'-o',linked])
         library=linked
+        if a.register_entry:
+            members=w/('register-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
+            library=w/('register-library'+suffix+'.bc')
+            command('register-entries'+suffix,[a.register_entry.resolve(),linked,a.btf.resolve(),members,library,w/('register-report'+suffix+'.json')])
         if a.c_export:
             members=w/('members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
-            exported=w/('c-exports'+suffix+'.bc');library=w/('c-library'+suffix+'.bc')
-            command('c-exports'+suffix,[a.c_export.resolve(),linked,exported,'--inline-entry',members])
+            source=library;exported=w/('c-exports'+suffix+'.bc');library=w/('c-library'+suffix+'.bc')
+            command('c-exports'+suffix,[a.c_export.resolve(),source,exported,'--inline-entry',members])
             # Keep the compiler's checked loop gates intact. simplifycfg can
             # merge their continuation blocks, defeating the structural audit.
             command('c-library'+suffix,['opt-18','-passes=globaldce,verify',exported,'-o',library])

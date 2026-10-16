@@ -1,0 +1,4 @@
+status,count
+registers_restored,43
+native_register_limit,1
+compiler_packet_remains,3

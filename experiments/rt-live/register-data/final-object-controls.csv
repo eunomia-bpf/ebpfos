@@ -1,0 +1,10 @@
+function,complete_elf_unchanged,field_table_unchanged,complete_ir_unchanged
+__pick_root_entity,True,True,True
+__pick_first_entity,True,True,True
+group_balance_cpu,True,True,True
+pick_earliest_pushable_dl_task,True,True,False
+pick_next_pushable_dl_task,True,True,False
+pick_next_pushable_task,True,True,False
+pick_task_idle,True,True,True
+pick_task_rt,True,True,True
+pick_task_stop,True,True,True

@@ -831,3 +831,16 @@ native call rejection, and the new arm emits BPF. This is one advanced caller,
 not a scheduler admission. Four bulk controls and13 ABI controls
 pass;12,288 native C result/store pairs match in KVM. Raw:
 `results/p-native-packet-class-20261015/`, including both diagnostic sequences.
+
+## Native register reconstruction, 2026-10-16
+
+The [on-demand register compiler/CSVs](../../experiments/rt-live/register-analysis.md)
+uses `WeakVH` to check that a private packet allocation was deleted.
+`WeakTrackingVH` follows replacement by an SSA input and can remain non-null
+after the allocation disappeared, causing a false retained-packet refusal.
+Tracking is appropriate for the chained result replacements above; checking
+the old allocation's lifetime needs the deleting handle instead. Preserve the
+original source write owner before temporarily renaming a packed body, so
+inlining does not relabel copied stores as a nonexistent `.packed` owner.
+The host writer/control cases retain that metadata and complete return/state
+comparisons; kernel admission/execution are separately scoped.

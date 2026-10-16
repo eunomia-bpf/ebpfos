@@ -260,6 +260,17 @@ controls compare this type plan with the actual kernel cold comparator.
 prototype or calling convention differs from its definition, even if opaque
 pointer LLVM linking and verification succeeded. Closure selection reports
 the affected callers rather than inserting an adapter.
-`build-entry.sh OUTPUT` builds both read-only tools. The complete scheduler
+`register_entry.cpp INPUT IMAGE MEMBERS OUTPUT REPORT` restores selected
+scalar-tail roots to their matching native register signature before C export.
+It uses the common checked packet descriptor, complete logical/native layouts,
+typed pointer stores, ordinary LLVM inlining/SROA and original write ownership.
+A compiler-private packet and its read helpers disappear; actual kernel-memory
+read boundaries stay. Existing packed callers, excess native registers and
+packets that cannot be eliminated remain explicit refusals. Emitted types and
+L1 admission still have to pass independently. No runtime adapter is installed.
+`component.py` automatically uses the `register-entry` sibling of `entry-abi`
+when installed; `--register-entry` overrides the tool path globally. No
+function-specific packet descriptions or configuration are needed.
+`build-entry.sh OUTPUT` builds the two read-only tools and this compiler tool. The complete scheduler
 publication, real-caller observations and limitations are in
 `experiments/rt-live/entry-analysis.md`.

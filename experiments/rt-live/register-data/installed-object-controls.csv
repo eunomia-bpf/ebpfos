@@ -1,0 +1,10 @@
+function,automatic_registered_tool,full_elf_equal,fields_equal
+__pick_root_entity,True,True,True
+__pick_first_entity,True,True,True
+group_balance_cpu,True,True,True
+pick_earliest_pushable_dl_task,True,True,True
+pick_next_pushable_dl_task,True,True,True
+pick_next_pushable_task,True,True,True
+pick_task_idle,True,True,True
+pick_task_rt,True,True,True
+pick_task_stop,True,True,True

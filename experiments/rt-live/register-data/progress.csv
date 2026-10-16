@@ -1,0 +1,7 @@
+arm,wave,new_functions,total_functions,active_waves
+register-compiled,0,139,139,1
+register-compiled,1,1,140,2
+register-failure,0,139,139,1
+register-failure,1,1,140,2
+optimized-compiled,0,139,139,1
+optimized-failure,0,139,139,1

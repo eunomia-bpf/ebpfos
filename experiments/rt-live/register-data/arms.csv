@@ -1,0 +1,6 @@
+arm,withdrawn_diagnostic,linked_in_place,kernel_sched,peak_active,waves,admitted,load_failures,cold_failures,duplicate_observations,rolled_back,errors,workload_ok,injected_failure,new_timing_samples
+register-native,False,0,0,0,0,0,0,0,0,0,0,True,False,0
+register-compiled,False,140,140,140,2,140,12,0,147,140,0,True,False,0
+register-failure,False,140,140,140,2,140,12,0,147,140,0,False,True,0
+optimized-compiled,True,139,139,139,1,139,13,0,147,139,0,True,False,0
+optimized-failure,True,139,139,139,1,139,13,0,147,139,0,False,True,0

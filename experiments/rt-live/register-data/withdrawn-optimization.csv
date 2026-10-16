@@ -1,0 +1,2 @@
+function,change,cold_load_rc,raw_failure,status,new_kernel_or_verifier_changes
+group_balance_cpu,inline actual-object scalar read helpers,-13,R1 invalid mem access 'scalar',withdrawn; checked helper calls retained,False
