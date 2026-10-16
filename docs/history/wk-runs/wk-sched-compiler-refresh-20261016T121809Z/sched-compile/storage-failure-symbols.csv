@@ -1,0 +1,17 @@
+function,symbol,status,compiled_scheduler_roots_reaching_function,compiler_cause
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,sched_core_sysctls,live allocation is not bound to kernel storage,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,sched_fair_sysctls,live allocation is not bound to kernel storage,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__schedule,__sched_class_highest,live allocation is not bound to kernel storage,709,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__schedule,__sched_class_lowest,live allocation is not bound to kernel storage,709,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getaffinity,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,live allocation is not bound to kernel storage,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getattr,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,live allocation is not bound to kernel storage,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getparam,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,live allocation is not bound to kernel storage,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+clear_sched_clock_stable,__sched_clock_stable_early,live allocation is not bound to kernel storage,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+do_idle,initialized,live allocation is not bound to kernel storage,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_clock_init_late,__sched_clock_stable_early,live allocation is not bound to kernel storage,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_show_task,task_index_to_char.state_char.7835,live allocation is not bound to kernel storage,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_rq_offline,__sched_class_highest,live allocation is not bound to kernel storage,10,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_rq_offline,__sched_class_lowest,live allocation is not bound to kernel storage,10,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_rq_online,__sched_class_highest,live allocation is not bound to kernel storage,10,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_rq_online,__sched_class_lowest,live allocation is not bound to kernel storage,10,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sysrq_sched_debug_show,task_index_to_char.state_char.7835,live allocation is not bound to kernel storage,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage

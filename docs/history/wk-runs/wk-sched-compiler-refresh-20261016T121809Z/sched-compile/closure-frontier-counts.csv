@@ -1,0 +1,15 @@
+metric,value
+compiler_roots,827
+compiled,807
+uncompiled,20
+top_compiled_roots_blocked,709
+top_canonical_BusyBox_scheduler_roots_blocked,88
+top_three_blocked_sets_identical,True
+ranked_blocker_sets_unchanged,20
+ranked_blockers,20
+storage_units,13
+storage_symbol_rows,16
+own_body,pending
+closure,pending
+additional_compiler_calls,0
+additional_KVM_calls,0
