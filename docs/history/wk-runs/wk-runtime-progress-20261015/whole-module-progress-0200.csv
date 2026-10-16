@@ -32,3 +32,21 @@ matched storage replay,whole_module_active_together,0
 matched storage replay,historical_partial_active_together,135
 matched storage replay,new_kvm_calls,0
 matched storage replay,new_timing_samples,0
+selector continuation,originals_retained,827
+selector continuation,lowered_function_definitions,860
+selector continuation,LLVM_valid_diagnostic_arms,2
+selector continuation,source_function_differences,0
+selector continuation,lowered_function_differences,0
+selector continuation,host_return_pairs,768
+selector continuation,remaining_strict_storage_refusals,12
+selector continuation,whole_module_active_together,0
+selector continuation,new_KVM_calls,0
+late linker arrays,before_late_resolution,12
+late linker arrays,after_late_resolution,10
+late linker arrays,resolved_loops,3
+late linker arrays,host_cases,23
+late linker arrays,host_comparisons,512
+late linker arrays,originals_retained,827
+late linker arrays,whole_module_active_together,0
+late linker arrays,new_kvm_calls,0
+late linker arrays,new_timing_samples,0

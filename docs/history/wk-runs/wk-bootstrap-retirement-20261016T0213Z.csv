@@ -1,0 +1,8 @@
+path,kind,bytes,allocated_bytes,sha256,target
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/controller.log,file,47,4096,94e6cdb24ab487a297b629a21a340efb0620f35deecc9c67012fd2bade4f7fc0,
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-bootstrap/definition-json,file,1233672,1236992,19e16c52215576c1e78ebbb796a860585771c5da86c9edb2a7eb37bceb5603a2,
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-bootstrap/fs/bin/busybox,file,2124608,2125824,dbac288c29ba568459550a2da9e7ae0ded6b1fc728ee9fad3044c44e62d6ac14,
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-bootstrap/fs/init,file,435,4096,3188796fc52f5cf3752cb0d58d014eb2538afc646d2b09dc3461980bd00a0b7e,
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-bootstrap/initramfs.gz,file,1173922,1175552,eeb3cdb04d5ef988f76f98a9e6ad296493af616e7082565439e8408cdc98c080,
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-bootstrap/serial.log,file,739,4096,6c765ed3f2a14f2388b495adc407c997ad4a69cecaf77142a3456c87bb418885,
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T000746Z/image,symlink,0,4096,,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04

@@ -23,3 +23,11 @@ new_WK_compiler_calls,0
 new_WK_KVM_calls,0
 new_timing_studies,0
 complete_scheduler_modules_activated,0
+p_transport_controls,72
+p_controls_failed_before,6
+p_controls_failed_after,0
+p_actual_iterator_bindings_retained,18
+p_identical_ELF_stages,3
+p_new_admission_credit,0
+p_controls_before_not_rerun,54
+p_controls_before_passed,12
