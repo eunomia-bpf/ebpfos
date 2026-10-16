@@ -13,9 +13,10 @@
 using namespace llvm;
 int main(int argc,char **argv) {
   // Extend the already generated native module without reconstructing its
-  // published debug signatures or callable permissions. New requests still
-  // pass the same complete source/physical ABI checks; collisions refuse.
-  bool extend=argc==7 && StringRef(argv[1])=="--extend";
+  // published debug signatures. An explicit boundary list also requests a
+  // monotonic callable-catalog refresh using the same source/ABI/effect proof.
+  // Without that list callable permissions stay intact; collisions refuse.
+  bool extend=(argc==7 || argc==8) && StringRef(argv[1])=="--extend";
   if(extend){--argc;++argv;}
   if(argc==4 && StringRef(argv[1])=="--prototype-only") {
     LLVMContext context;SMDiagnostic diagnostic;
@@ -66,7 +67,7 @@ int main(int argc,char **argv) {
     errs()<<"usage: native-function-catalog NATIVE_IR SOURCE_BTF OUTPUT_BC [REQUESTS_JSON OUTPUT_DEF [BOUNDARY_DEF]]\n";
     errs()<<"       native-function-catalog --retain-boundary PREOPT_IR BOUNDARY_DEF OUTPUT_BC\n";
     errs()<<"       native-function-catalog --prototype-only SOURCE_UNIT_IR OUTPUT_BC\n";
-    errs()<<"       native-function-catalog --extend NATIVE_IR SOURCE_BTF OUTPUT_BC NEW_REQUESTS_JSON OUTPUT_DEF\n";
+    errs()<<"       native-function-catalog --extend NATIVE_IR SOURCE_BTF OUTPUT_BC NEW_REQUESTS_JSON OUTPUT_DEF [BOUNDARY_DEF]\n";
     return 2;
   }
   LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
@@ -77,8 +78,10 @@ int main(int argc,char **argv) {
   unsigned retained=0;
   if(argc==7) {
     auto list=ebpfos::native_set::read(argv[6],false);
-    retained=ebpfos::native_set::nativeBoundaryAddresses(*module,list);
-    privateSymbols=ebpfos::native_set::nativePrivateSymbols(*module,list);
+    if(!extend) {
+      retained=ebpfos::native_set::nativeBoundaryAddresses(*module,list);
+      privateSymbols=ebpfos::native_set::nativePrivateSymbols(*module,list);
+    }
     for(auto &row:list.contracts)restricted.insert(row.arguments[0]);
     for(auto &[name,row]:list.entries) {
       SmallVector<StringRef> flags;StringRef(row.arguments.back()).split(flags,'|');
@@ -96,12 +99,20 @@ int main(int argc,char **argv) {
       }
     }
     report["extended"]=true;
+    if(argc==7) {
+      auto *count=dyn_cast<ConstantInt>(module->getNamedGlobal("ebpfos_checked_native_function_count")->getInitializer());
+      if(!count || count->getBitWidth()!=32)report_fatal_error("native catalog count ABI differs");
+      auto before=count->getZExtValue();
+      auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,source,restricted,true);
+      report["previous_callable"]=before;report["callable"]=accepted;
+      report["added_callable"]=accepted-before;report["refused"]=refused;
+    }
   } else {
     auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,source,restricted);
     report["callable"]=accepted;report["refused"]=refused;
   }
-  if(argc==7)report["retained_native_entries"]=retained;
-  if(argc==7)report["private_symbols"]=std::move(privateSymbols);
+  if(argc==7 && !extend)report["retained_native_entries"]=retained;
+  if(argc==7 && !extend)report["private_symbols"]=std::move(privateSymbols);
   if(argc>=6) {
     auto buffer=MemoryBuffer::getFile(argv[4]);if(!buffer)return 1;
     auto parsed=json::parse((*buffer)->getBuffer());

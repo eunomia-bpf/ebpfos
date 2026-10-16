@@ -154,6 +154,22 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
     assert extended['exports']['reference_entries'] == 1
     first_entry = initial['exports']['entries'][0]['entry']
     run('extend-retained-body', ['llvm-diff', out / 'initial.bc', out / 'extended.bc', first_entry])
+    # An explicit boundary list can refresh permissions after a generic ABI
+    # proof improves. Existing entries, bodies and published types stay intact.
+    (out / 'empty-requests.json').write_text(json.dumps(dict(dispatch=[], references=[])))
+    (out / 'empty-boundary.def').write_text('')
+    refreshed = json.loads(run('refresh-catalog', [out / 'catalog', '--extend', out / 'capture.bc',
+        out / 'source.btf', out / 'refreshed.bc', out / 'empty-requests.json',
+        out / 'refreshed.def', out / 'empty-boundary.def']))
+    assert refreshed['previous_callable'] == cases - 2 and refreshed['callable'] == cases
+    # Generated entry/witness bodies and the reference getter are deliberately
+    # outside the original-source callable catalog as well.
+    assert refreshed['added_callable'] == 2 and refreshed['refused'] == catalog_refused + cases * 2 + 1
+    for function in ('read_case', 'scalar_case'):
+        run('refresh-retained-' + function, ['llvm-diff', out / 'capture.bc', out / 'refreshed.bc', function])
+    run('refresh-permission-loss', [out / 'catalog', '--extend', out / 'initial.bc',
+        out / 'source.btf', out / 'permission-loss.bc', out / 'empty-requests.json',
+        out / 'permission-loss.def', out / 'capture.def'], expected=-6)
     run('extend-missing-catalog', [out / 'catalog', '--extend', out / 'originals.bc',
         out / 'source.btf', out / 'absent-catalog.bc', out / 'remaining-requests.json',
         out / 'absent-catalog.def'], expected=1)

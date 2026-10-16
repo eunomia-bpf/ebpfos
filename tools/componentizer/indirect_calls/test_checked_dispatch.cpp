@@ -250,8 +250,16 @@ int main(int argc,char **argv) {
     body("weak_case",physical[5])->setLinkage(GlobalValue::WeakAnyLinkage);
     body("flagged_case",physical[5]);
     catalogDebug.finalize();
-    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source);
-    require(accepted==prototypes.size() && refused==4);require(!verifyModule(catalog,&errs()));
+    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source,{names[0]});
+    require(accepted==prototypes.size()-1 && refused==5);require(!verifyModule(catalog,&errs()));
+    auto *originalBody=catalog.getFunction(names[0])->getEntryBlock().getTerminator();
+    auto *originalScope=catalog.getFunction(names[0])->getSubprogram();
+    auto [refreshed,remaining]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source,{},true);
+    require(refreshed==prototypes.size() && remaining==4);
+    auto [repeated,repeatedRefused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source,{},true);
+    require(repeated==refreshed && repeatedRefused==remaining && !verifyModule(catalog,&errs()));
+    require(catalog.getFunction(names[0])->getEntryBlock().getTerminator()==originalBody &&
+      catalog.getFunction(names[0])->getSubprogram()==originalScope);
   }
   // Equal registers alone cannot establish a source prototype or discharge
   // a function's context/argument contract through an ordinary callback.

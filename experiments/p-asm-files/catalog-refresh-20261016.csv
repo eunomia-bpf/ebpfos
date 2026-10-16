@@ -1,0 +1,9 @@
+rule_or_check,count,verdict,scope
+host_controls,361,pass,host only
+reference_phi_pairs,1542,0 differences,host only
+callable_permissions_before,6588,all revalidated,native IR
+callable_permissions_added,26,proved ABI/source/effects,native IR
+callable_permissions_lost,0,pass,native IR
+dispatch_exports_added,2,emitted,not linked/registered
+original_functions_newly_admitted,0,not measured,WK pending
+KVM_runs,0,not run,operator stopped new timing studies

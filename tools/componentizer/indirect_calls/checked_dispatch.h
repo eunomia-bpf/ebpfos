@@ -168,8 +168,31 @@ struct CheckedDispatch {
   // Taking only these checked C addresses also keeps their ABI live through
   // subsequent native optimization. This catalog is shared by all call sites.
   static std::pair<unsigned,unsigned> nativeCatalog(Module &module,ImageTypes &source,
-      const std::set<std::string> &restricted={}) {
+      const std::set<std::string> &restricted={},bool augment=false) {
     auto &c=module.getContext();auto *word=Type::getInt64Ty(c);
+    GlobalVariable *previousStorage=nullptr;
+    SmallPtrSet<Function *,32> previous;
+    if(augment) {
+      auto *table=module.getNamedGlobal("ebpfos_checked_native_functions");
+      auto *count=module.getNamedGlobal("ebpfos_checked_native_function_count");
+      if(!table || !table->hasInitializer() || table->isWeakForLinker() ||
+         !count || !count->hasInitializer() || count->isWeakForLinker())
+        report_fatal_error("catalog refresh requires the original defined callable catalog");
+      previousStorage=dyn_cast<GlobalVariable>(table->getInitializer()->stripPointerCasts());
+      auto *size=dyn_cast<ConstantInt>(count->getInitializer());
+      auto *array=previousStorage ? dyn_cast<ArrayType>(previousStorage->getValueType()) : nullptr;
+      if(!previousStorage || !previousStorage->isConstant() || !previousStorage->hasPrivateLinkage() ||
+         !previousStorage->hasInitializer() || !array || array->getElementType()!=word ||
+         !size || size->getBitWidth()!=32 || size->getZExtValue()!=array->getNumElements())
+        report_fatal_error("catalog refresh requires the original address storage and count");
+      for(unsigned i=0;i<array->getNumElements();++i) {
+        auto *address=dyn_cast_or_null<ConstantExpr>(previousStorage->getInitializer()->getAggregateElement(i));
+        auto *function=address && address->getOpcode()==Instruction::PtrToInt ?
+          dyn_cast<Function>(address->getOperand(0)) : nullptr;
+        if(!function || !previous.insert(function).second)
+          report_fatal_error("catalog refresh requires unique original function addresses");
+      }
+    }
     SmallVector<Constant *> addresses;unsigned refused=0;
     for(auto &f:module) {
       if(f.isDeclaration() || f.isIntrinsic())continue;
@@ -191,11 +214,17 @@ struct CheckedDispatch {
         // A plain callback interface cannot discharge those extra contracts.
         if(tags!=source.image.storageDeclTags.end() && !tags->second.empty())okay=false;
       }
-      if(okay)addresses.push_back(ConstantExpr::getPtrToInt(&f,word));else ++refused;
+      if(okay) {
+        addresses.push_back(ConstantExpr::getPtrToInt(&f,word));previous.erase(&f);
+      } else ++refused;
     }
+    // Refresh is monotonic, but does not grandfather an unproved permission.
+    // Every existing member must pass the same current source, ABI and effect
+    // proof as every newly accepted member before any metadata is replaced.
+    if(!previous.empty())report_fatal_error("catalog refresh would remove an existing callable permission");
     for(auto name:{"ebpfos_checked_native_functions","ebpfos_checked_native_function_count"})
       if(auto *old=module.getNamedGlobal(name)) {
-        if(old->hasInitializer() && !old->isWeakForLinker())report_fatal_error("native callable catalog already defined");
+        if(!augment && old->hasInitializer() && !old->isWeakForLinker())report_fatal_error("native callable catalog already defined");
       }
     auto *array=ArrayType::get(word,addresses.size());
     auto *storage=new GlobalVariable(module,array,true,GlobalValue::PrivateLinkage,
@@ -209,6 +238,7 @@ struct CheckedDispatch {
     };
     publish("ebpfos_checked_native_functions",PointerType::getUnqual(c),storage);
     publish("ebpfos_checked_native_function_count",Type::getInt32Ty(c),ConstantInt::get(Type::getInt32Ty(c),addresses.size()));
+    if(previousStorage && previousStorage->use_empty())previousStorage->eraseFromParent();
     return {addresses.size(),refused};
   }
   Function *entry(FunctionType *physical,unsigned prototype) {
