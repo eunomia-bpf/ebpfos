@@ -1,0 +1,17 @@
+metric,value
+class_members,21
+regression_controls,2
+paired_functions,23
+actual_named_logs,46
+advanced_logic,6
+new_original_admissions,0
+lost_original_admissions,0
+regression_admissions_before,2
+regression_admissions_after,2
+linked_before,237
+linked_after,237
+source_host_controls,23
+new_WK_compiler_calls,0
+new_WK_KVM_calls,0
+new_WK_link_calls,0
+canonical_copies,0

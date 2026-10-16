@@ -1,0 +1,6 @@
+phase,normalized_cause,functions,owner
+after,pointer store: destination is not writable,15,U / V
+after,pointer store: field authority missing for func#1 type=63173 off=8 size=8,3,U / V
+after,pointer store: stored value is not a BTF pointer,2,U / V
+after,pointer store: field authority missing for func#1 type=77182 off=16 size=8,1,U / V
+before,pointer store: destination is not writable,21,U / V

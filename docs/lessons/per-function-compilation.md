@@ -715,3 +715,6 @@ The [complete dispatch handoff/CSV](../history/wk-runs/wk-dispatch-catalog-20261
 
 
 The [SCH279 WK readback](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/linked-279/analysis.md) follows the two I/O wrappers past the source ABI repair into independently named wait_for_common_io checks at36/37, where real stack wait-node stores still fail BTF pointer typing. update_deadline links in that SCH graph/image while its earlier RT graph/image retains a genuine avg_vruntime refusal. Neither producer result overrides the other contract or supplies an isolated causal admission gain; keep the exact graph/image and check stage with each observation.
+
+
+The [balanced-RCU paired readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/atomic-rcu-readback.md) checks46 actual named validation blocks. Rejected loads report global_functions=0 while their final Validating block explicitly checks the original root and supplies its instruction and terminal rejection. That receipt count is not evidence that the root was unchecked;use named per-subprogram logs. Two successful controls also retain their named safe-for-any-matching-prototype results. Six matched-rule advances still reject at field authority or stored-pointer typing,so they add0 admissions/closures/links.
