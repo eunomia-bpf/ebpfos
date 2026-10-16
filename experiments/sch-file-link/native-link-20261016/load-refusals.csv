@@ -1,0 +1,143 @@
+function,load_first,load_second,last_verifier_line
+select_fallback_rq,-22,-22,R1 must be referenced or trusted
+set_cpus_allowed_ptr,-13,-13,Caller passes invalid args into func#2 ('__set_cpus_allowed_ptr')
+__schedule_bug,-13,-13,Possibly NULL pointer passed to trusted arg2
+migrate_enable,-22,-22,Attaching tracing programs to function 'migrate_enable' is rejected.
+migrate_disable,-22,-22,Attaching tracing programs to function 'migrate_disable' is rejected.
+___migrate_enable,-22,-22,Attaching tracing programs to function '___migrate_enable' is rejected.
+default_wake_function,-22,-22,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+wake_up_q,-13,-13,pointer store: field authority missing for func#1 type=73823 off=0 size=8
+get_wchan,-22,-22,R1 must be referenced or trusted
+set_cpus_allowed_common,-13,-13,pointer store: nullable value for nonnull field
+dup_user_cpus_ptr,-22,-22,R1 must be referenced or trusted
+release_user_cpus_ptr,-22,-22,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+force_compatible_cpus_allowed_ptr,-22,-22,R1 must be referenced or trusted
+sched_ttwu_pending,-22,-22,Caller passes invalid args into func#1 ('sched_ttwu_pending')
+sched_fork,-22,-22,empty verifier log
+balance_push,-13,-13,pointer store: destination is not writable
+do_task_dead,-22,-22,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+schedule_tail,-22,-22,sleepable global function schedule_tail() called in non-sleepable prog
+show_state_filter,-13,-13,access beyond struct list_head at off 584 size 8
+dump_cpu_task,-22,-22,R1 must be referenced or trusted
+sched_cpu_activate,-13,-13,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+sched_cpu_deactivate,-13,-13,"R6 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+sched_cpu_dying,-13,-13,Possibly NULL pointer passed to trusted arg2
+__pick_root_entity,-22,-22,replacement requires a scalar or void result
+__pick_first_entity,-22,-22,replacement requires a scalar or void result
+init_entity_runnable_average,-13,-13,access beyond the end of member util_est (mend:60) in struct sched_avg with off 56 size 8
+__pick_last_entity,-22,-22,replacement requires a scalar or void result
+dequeue_task_fair,-22,-22,R2 must be referenced or trusted
+switched_to_fair,-22,-22,R2 must be referenced or trusted
+prio_changed_fair,-22,-22,R2 must be referenced or trusted
+update_deadline,-13,-13,pointer store: destination is not writable
+update_curr,-13,-13,negative offset trusted_ptr_ ptr R1 off=-128 disallowed
+__dequeue_entity,-13,-13,R9 invalid mem access 'scalar'
+__enqueue_entity,-22,-22,arg2 expected pointer to func
+set_task_max_allowed_capacity,-13,-13,access beyond struct list_head at off 40 size 8
+remove_entity_load_avg,-13,-13,R6 is ptr_sched_entity invalid negative access: off=-108
+update_curr_common,-22,-22,R2 must be referenced or trusted
+fair_server_init,-2,-2,empty verifier log
+pick_next_pushable_task,-22,-22,replacement requires a scalar or void result
+pick_task_rt,-22,-22,replacement requires a scalar or void result
+rq_offline_rt,-13,-13,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+switched_from_rt,-2,-2,empty verifier log
+switched_to_rt,-22,-22,callback function not static
+update_curr_rt,-22,-22,R2 must be referenced or trusted
+prio_changed_rt,-2,-2,empty verifier log
+dequeue_pushable_task,-13,-13,R1 is ptr_list_head invalid negative access: off=-836
+enqueue_pushable_task,-13,-13,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+print_rt_stats,-22,-22,"arg#2 pointer type STRUCT rt_rq must point to scalar, or struct with scalar"
+sched_dl_global_validate,-22,-22,R1 must be referenced or trusted
+wakeup_preempt_dl,-22,-22,mem pointer offset 536871712 is not allowed
+set_next_task_dl,-22,-22,callback function not static
+update_curr_dl,-22,-22,R2 must be referenced or trusted
+prio_changed_dl,-2,-2,empty verifier log
+start_dl_timer,-13,-13,R6 is ptr_sched_dl_entity invalid negative access: off=-412
+dequeue_pushable_dl_task,-13,-13,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+pick_earliest_pushable_dl_task,-22,-22,replacement requires a scalar or void result
+pick_next_pushable_dl_task,-22,-22,replacement requires a scalar or void result
+enqueue_pushable_dl_task,-13,-13,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+dl_server_update_idle,-22,-22,R1 must be referenced or trusted
+dl_server_update,-22,-22,R1 must be referenced or trusted
+dl_server_init,-22,-22,Caller passes invalid args into func#1 ('dl_server_init')
+__dl_server_attach_root,-22,-22,R1 must be referenced or trusted
+dl_add_task_root_domain,-22,-22,R1 must be referenced or trusted
+init_dl_entity,-22,-22,arg1 expected pointer to func
+dl_clear_root_domain_cpu,-22,-22,R1 must be referenced or trusted
+dl_bw_manage,-22,-22,R1 must be referenced or trusted
+print_dl_stats,-22,-22,"arg#2 pointer type STRUCT dl_rq must point to scalar, or struct with scalar"
+free_rootdomain,-13,-13,access beyond struct callback_head at off 1792 size 8
+sched_put_rd,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_'
+init_rootdomain,-13,-13,pointer store: stored value is not a BTF pointer
+sched_update_asym_prefer_cpu,-13,-13,pointer store: field authority missing for func#1 type=67140 off=32 size=4
+free_sched_domains,-22,-22,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+asym_cpu_capacity_scan,-13,-13,pointer store: field authority missing for func#1 type=59823 off=40 size=8
+destroy_sched_domain,-13,-13,Caller passes invalid args into func#1 ('destroy_sched_domain')
+destroy_sched_domains_rcu,-13,-13,R1 is ptr_callback_head invalid negative access: off=-136
+free_asym_cap_entry,-22,-22,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+can_nice,-22,-22,R1 must be referenced or trusted
+__x64_sys_nice,-22,-22,R1 must be referenced or trusted
+__sched_setscheduler,-13,-13,invalid read from stack R1 off=0 size=8
+dirty_sched_domain_sysctl,-13,-13,"R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+update_sched_domain_debugfs,-13,-13,pointer store: immediate is not a nullable null pointer
+print_cfs_rq,-22,-22,"arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar"
+print_rt_rq,-22,-22,"arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar"
+print_dl_rq,-22,-22,"arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar"
+proc_sched_show_task,-22,-22,"arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar"
+task_cputime_adjusted,-13,-13,Caller passes invalid args into func#2 ('cputime_adjust')
+thread_group_cputime_adjusted,-13,-13,Caller passes invalid args into func#2 ('cputime_adjust')
+thread_group_cputime,-13,-13,R7 invalid mem access 'scalar'
+sugov_stop,-22,-22,"arg#0 pointer type STRUCT irq_work must point to scalar, or struct with scalar"
+sugov_limits,-13,-13,R1 cannot write into rdonly_untrusted_mem
+sugov_should_update_freq,-13,-13,"R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+get_next_freq,-22,-22,R1 must be referenced or trusted
+sugov_kthread_stop,-22,-22,R1 must be referenced or trusted
+sugov_irq_work,-22,-22,R1 must be referenced or trusted
+sugov_work,-13,-13,Caller passes invalid args into func#1 ('sugov_work')
+sugov_tunables_free,-22,-22,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+rate_limit_us_show,-13,-13,"write into map forbidden, value_size=4 off=0 size=1"
+rate_limit_us_store,-13,-13,R7 min value is outside of the allowed memory range
+sched_idle_set_state,-13,-13,pointer store: stored value is not a BTF pointer
+dequeue_task_idle,-13,-13,Possibly NULL pointer passed to trusted arg2
+set_next_task_idle,-22,-22,"arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar"
+__wake_up_common_lock,-22,-22,Caller passes invalid args into func#1 ('__wake_up_common_lock')
+remove_wait_queue,-13,-13,pointer store: stored value is not a BTF pointer
+woken_wake_function,-22,-22,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+prepare_to_wait_event,-13,-13,pointer store: field authority missing for func#1 type=73808 off=16 size=8
+init_wait_entry,-13,-13,pointer store: incompatible BTF pointee
+autoremove_wake_function,-22,-22,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+prepare_to_wait,-13,-13,pointer store: field authority missing for func#1 type=59823 off=8 size=8
+add_wait_queue_priority,-13,-13,pointer store: field authority missing for func#1 type=59823 off=8 size=8
+__wake_up_sync_key,-22,-22,Caller passes invalid args into func#1 ('__wake_up_sync_key')
+add_wait_queue,-13,-13,pointer store: field authority missing for func#1 type=59823 off=8 size=8
+__wake_up_sync,-13,-13,Possibly NULL pointer passed to trusted arg4
+__wake_up_locked_sync_key,-22,-22,Caller passes invalid args into func#1 ('__wake_up_locked_sync_key')
+__wake_up_locked_key,-22,-22,Caller passes invalid args into func#1 ('__wake_up_locked_key')
+__wake_up_locked,-13,-13,Possibly NULL pointer passed to trusted arg4
+__wake_up,-22,-22,Caller passes invalid args into func#1 ('__wake_up')
+__wake_up_on_current_cpu,-22,-22,Caller passes invalid args into func#1 ('__wake_up_on_current_cpu')
+__wake_up_pollfree,-22,-22,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__update_load_avg_blocked_se,-13,-13,"R7 is ptr___btf_global_storage_7553 invalid variable offset: off=0, var_off=(0x0; 0x7c)"
+housekeeping_test_cpu,-13,-13,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+housekeeping_any_cpu,-13,-13,"R1 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+housekeeping_update,-22,-22,R1 must be referenced or trusted
+housekeeping_affine,-13,-13,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+cpupri_init,-13,-13,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+cpupri_set,-13,-13,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+cpupri_cleanup,-22,-22,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__wake_up_bit,-22,-22,"arg#0 pointer type STRUCT wait_queue_head must point to scalar, or struct with scalar"
+wake_bit_function,-22,-22,Caller passes invalid args into func#1 ('wake_bit_function')
+init_wait_var_entry,-22,-22,Caller passes invalid args into func#1 ('init_wait_var_entry')
+__var_waitqueue,-22,-22,replacement requires a scalar or void result
+bit_waitqueue,-22,-22,replacement requires a scalar or void result
+var_wake_function,-22,-22,Caller passes invalid args into func#1 ('var_wake_function')
+cpudl_heapify_up,-22,-22,math between ptr_ pointer and register with unbounded min value is not allowed
+cpudl_find,-13,-13,R2 min value is outside of the allowed memory range
+cpudl_init,-13,-13,pointer store: stored value is not a BTF pointer
+cpudl_cleanup,-22,-22,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+swake_up_all_locked,-22,-22,R1 must be referenced or trusted
+swake_up_locked,-13,-13,R6 is ptr_list_head invalid negative access: off=-8
+swake_up_all,-13,-13,pointer store: stored value is not a BTF pointer
+pick_task_stop,-22,-22,replacement requires a scalar or void result
+put_prev_task_stop,-22,-22,R2 must be referenced or trusted
+cpufreq_add_update_util_hook,-22,-22,Caller passes invalid args into func#1 ('cpufreq_add_update_util_hook')

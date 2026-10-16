@@ -1,0 +1,8 @@
+stage,functions
+already linked scheduler,213
+uncompiled source,49
+image reconciliation refusal,46
+native binding refusal,25
+entry/component preparation refusal,340
+guest load refusal,142
+newly linked scheduler,12
