@@ -1,0 +1,13 @@
+metric,value
+initial_failure,missing image-adjacent libbpf archive; before compiler build or KVM
+kernel_image_changed,False
+compiler_revision_unchanged,80f88aaf65a8c3cb3fffa85f299206ba55444e06
+inherited_config_restored_as_input,True
+new_image_config_observed,False
+loader_archive_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+native_inline_matches_predecessor,True
+parent_pid,95501
+busybox_waiter,95500
+canonical_inputs_copied,0
+new_KVM_calls,0
+new_BPF_compilations_at_repair,0

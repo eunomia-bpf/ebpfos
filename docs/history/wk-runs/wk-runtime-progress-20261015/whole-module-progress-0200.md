@@ -1,0 +1,11 @@
+# Complete scheduler module: source and storage progress
+
+**All827 scheduler originals are linked in one LLVM source unit; whole-module compilation, verification and activation remain0.** RT retains4 support definitions,624 owned data objects and503 discovered outside entry requirements. The existing135-binding subset remains separate. [Source/storage counts](whole-module-progress-0200.csv), [RT whole-source analysis](../../../../experiments/rt-live/module-analysis.md).
+
+RT's matched complete-unit storage replay reduces328 refusals to12:316 advance,0 introduced. Its generic MC memory-effect rule closes liveness only for complete explicit pointer operands and preserves unknown/implicit accesses as opaque. It changes no instructions, source field rights, verifier semantics or budgets. Both strict runs stop at storage before output/codegen/verification. The17 host controls are separate from KVM execution. [Actual storage analysis and every remaining symbol](../../../../experiments/rt-live/storage-analysis.md).
+
+The twelve remaining obligations are two linker-array boundaries, eight missing/ambiguous native VARs, flexible access to init_mm and the captured USER_PTR_MAX runtime contract. Table binding order is a concrete next candidate; unknown storage cannot be fabricated or shadowed. The whole831-definition unit's final post-inlining subprogram count is unmeasured; historical2,048-cap images do not establish upstream256-limit coverage.
+
+WK's completed per-function cut is778/253/83 with real internal callees, and retains all778 final compiled originals with49 explicitly not compiled. Those isolated verdicts do not turn the whole source unit into a verified module. After verification, the operator target remains ordinary linked native code with no BPF runner on the call path. Existing partial entry CALL/JMP records do not prove full-module publication, all-CPU old-frame quiescence, source-state rollback or per-call cost.
+
+This host readback reads pushed source tables at70601a1af; it starts no compiler, KVM, timing study or new whole-image batch. Compressed exact primary tables/reports and reader remain under `results/wk-20261015T143402Z/whole-module-progress-0200Z/`. It adds zero new admission, entry or runtime credit.
