@@ -9,6 +9,7 @@
 #include <unistd.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <errno.h>
 #include <time.h>
@@ -46,19 +47,31 @@ int main(int argc,char **argv) {
  FILE *out=fopen(path,"w");if(!out)return 8;
  fputs("case,pid,device,packets,packet_bytes,begin_ns,end_ns,duration_ns,ns_per_packet,bytes_checked,data_ok\n",out);
  unsigned char send[256],receive[256];
+ int save_packets=getenv("EV_SERIAL_PACKETS")!=NULL;
+ uint64_t packet_begin[2][64],packet_end[2][64];
  for(unsigned which=0;which<2;++which) {
   unsigned size=which?256:16,rounds=64;
   uint64_t begin=ns();
   for(unsigned sequence=0;sequence<rounds;++sequence) {
+   if(save_packets)packet_begin[which][sequence]=ns();
    for(unsigned j=0;j<size;++j)send[j]=(unsigned char)(sequence*131+j*17+which*23);
    if(transfer(fd,send,size,1)||transfer(fd,receive,size,0)||memcmp(send,receive,size)){
     fprintf(stderr,"UART echo failed case=%u sequence=%u errno=%d\n",which,sequence,errno);return 9;
    }
+   if(save_packets)packet_end[which][sequence]=ns();
   }
   uint64_t end=ns();
   fprintf(out,"%u,%ld,%llu,%u,%u,%llu,%llu,%llu,%.3f,%u,1\n",which,(long)getpid(),(unsigned long long)st.st_rdev,rounds,size,(unsigned long long)begin,(unsigned long long)end,(unsigned long long)(end-begin),(double)(end-begin)/rounds,rounds*size);
   fflush(out);
  }
  if(tcsetattr(fd,TCSANOW,&old)||close(fd)||fclose(out))return 10;
+ if(save_packets) {
+  if(snprintf(path,sizeof(path),"%s-packets.csv",argv[1])>=(int)sizeof(path))return 11;
+  out=fopen(path,"w");if(!out)return 12;
+  fputs("case,pid,packet,packet_bytes,begin_ns,end_ns,duration_ns,data_ok\n",out);
+  for(unsigned which=0;which<2;++which)for(unsigned sequence=0;sequence<64;++sequence)
+   fprintf(out,"%u,%ld,%u,%u,%llu,%llu,%llu,1\n",which,(long)getpid(),sequence,which?256:16,(unsigned long long)packet_begin[which][sequence],(unsigned long long)packet_end[which][sequence],(unsigned long long)(packet_end[which][sequence]-packet_begin[which][sequence]));
+  if(fclose(out))return 13;
+ }
  puts("EV_SERIAL_OK cases=2 packets=128 bytes_checked=17408 ordered_echo=1");return 0;
 }

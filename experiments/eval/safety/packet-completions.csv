@@ -1,0 +1,7 @@
+group,arm,functions,installed,errors,entry_checks
+repeat-00,native,4,0,0,0
+repeat-00,retarget,4,4,0,8
+repeat-00,unchanged,4,4,0,8
+repeat-01,native,4,0,0,0
+repeat-01,retarget,4,4,0,8
+repeat-01,unchanged,4,4,0,8

@@ -1,0 +1,11 @@
+group,arm,exposure,samples,median_ns,p99_ns,maximum_ns
+repeat-00,native,outside,1491,4002733,27595570,39600418
+repeat-00,retarget,outside,2027,4001829,25859956,32729728
+repeat-00,retarget,overlaps-loaded-request,20,15855023.0,31328327,31328327
+repeat-00,unchanged,outside,1906,3999949.0,25751333,31282236
+repeat-00,unchanged,overlaps-loaded-request,11,24046915,27768398,27768398
+repeat-01,native,outside,2100,4048356.0,35379089,141741408
+repeat-01,retarget,outside,1992,4001414.0,24994416,49446150
+repeat-01,retarget,overlaps-loaded-request,20,27085003.0,30851756,30851756
+repeat-01,unchanged,outside,1972,4000932.0,25386805,30073137
+repeat-01,unchanged,overlaps-loaded-request,12,26346206.0,31415157,31415157

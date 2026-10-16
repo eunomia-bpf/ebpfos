@@ -8,18 +8,19 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: eight focused serial-driver KVM guests pass 320 jobs,
-9,728 checked packets/1,323,008 bytes and 32 entry-byte checks.
-Four ordinary driver entries install; three execute in both compiled copies,
-with `uart_flush_chars` an explicit zero. Ordinary serial sessions cost
-1.013–1.055x/BusyBox 1.013–1.039x native. All 48 loaded update
-requests overlap checked I/O on a persistent descriptor per guest; 44 are true retargets,
-with ordinary medians 3.695/2.547 ms. Native restoration passes fresh serial I/O.
-Analyses/CSVs: `experiments/eval/{coverage,overhead,switching,safety}/serial-*`;
-raw `results/ev-eval-20261016-24/`. This four-entry selection leaves other code
-native and does not establish whole-driver coverage or a disruption bound.
-The prior 281-entry run retains its separate 92 observed entries/59 canonical
-BusyBox members and measured filesystem costs; its driver zeros stay historical.
+Latest EV evidence: six serial packet-control KVM guests pass 60 jobs,
+2,816 packets/382,976 checked bytes and 32 entry-byte checks.
+All 48 loaded requests overlap packet delivery: 22 real retargets, 22 same-copy
+requests and four initial publications. Retarget medians 2.857–5.748 ms;
+same-copy medians 4.351–6.330 microseconds. Native has a 165.541 ms delivery tail;
+no fixed switching penalty or causal disruption bound is inferred.
+Analyses/CSVs: `experiments/eval/{switching,overhead,safety}/packet-*`;
+raw `results/ev-eval-20261016-25/`. Per-entry costs/counts are not remeasured.
+
+Prior separate results retain three observed ordinary driver entries (four
+installed, flush uncalled), serial-session cost 1.013–1.055x native, and the
+281-entry cohort's 92 observed entries/59 canonical BusyBox members. They
+remain partial execution evidence, with whole-subsystem coverage open.
 
 Usefulness remains the ordinary memory-policy proposal: the prior libsodium
 explicit-unlock control lowers batch cost 61.2–62.5%; default locked batches

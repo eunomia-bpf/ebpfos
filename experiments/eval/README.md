@@ -1,5 +1,30 @@
 # Evaluation, 2026-10-16
 
+<!-- packet-begin -->
+The serial switching follow-up now records every packet and a same-copy
+selection control. Six KVM guests pass 60 jobs, 2,816 checked
+packets/382,976 bytes and 32 entry-byte checks. All 48 loaded
+requests overlap checked delivery intervals: 22 true retargets, 22 unchanged
+selections and four initial publications. Real-retarget medians are
+2.857–5.748 ms; same-copy medians 4.351–6.330 microseconds.
+The native control has a 165.541 ms delivery tail, which stays visible.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Switching | Individual packet intervals and native/unchanged/retarget controls; no causal disruption bound | [Method and tails](switching/packet-analysis.md), [distributions](switching/packet-distributions.csv), [requests](switching/packet-summary.csv) |
+| Overhead | Sparse timestamped controls show large native variation; no speedup credit for unchanged bodies | [Scope](overhead/packet-analysis.md), [all ratios](overhead/packet-ratios.csv) |
+| Safety | Byte/order checks, stale refusals and fresh serial work after native restoration pass | [Limits](safety/packet-analysis.md), [outcomes](safety/packet-completions.csv), [peer totals](safety/packet-peer.csv) |
+
+Coverage and conditional ordinary-memory usefulness remain the separate
+results below. New per-entry counts and a new agent policy are unmeasured in
+this run. Raw: `results/ev-eval-20261016-25/`. The six guests run selected
+already-admitted functions, not a whole-image batch. Kernel, product runtime,
+verifier/JIT, budgets and authority stay unchanged.
+[Runner](packet_run.py), [reader](packet_report.py). The five RQs stay unchanged.
+
+<!-- packet-end -->
+## Earlier: ordinary serial-driver callers
+
 <!-- serial-begin -->
 A focused ordinary-driver run now reaches three previously unobserved serial
 functions through normal UART callers. Eight KVM guests pass 320 jobs,

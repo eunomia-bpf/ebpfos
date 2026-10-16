@@ -183,7 +183,7 @@ int main(int argc,char **argv) {
   live_records->send(EV_LR_STREAM,0,1048576);live_records->receive(EV_LR_STREAM_BEGIN,1,native?0:r.state,"stream-begin");
  }
  usleep(100000);
- for(unsigned i=0;i<12;++i){switch_to(i%2+1,"loaded-switch-"+std::to_string(i));usleep(20000);}
+ for(unsigned i=0;i<12;++i){switch_to(getenv("EV_LOADED_KEEP_SECOND")?2:i%2+1,"loaded-switch-"+std::to_string(i));usleep(20000);}
  inspect(2,"after-loaded-switches");
  if(!native){r.operation=1;r.from=0;r.to=1;check("stale-update",measured_request(manager,r,timing,"stale-update"),-ESTALE);check("stale-preserves-second",r.state,2);}
  marker("/tmp/concurrent-stop",1);int status=0;waitpid(busy,&status,0);check("concurrent-workload",status,0);count_phase(0);
@@ -228,7 +228,7 @@ int main(int argc,char **argv) {
   }return 0;
  };
  unsigned sequence=0;
- for(unsigned round=0;round<4;++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
+ for(unsigned round=0;round<(getenv("EV_ONE_WORKLOAD_ROUND")?1u:4u);++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
   std::vector<std::pair<std::string,std::string>> jobs={{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}};
   if(exists("/extra-bench"))jobs.push_back({"memory-mappings","/extra-bench /output/extra-"+std::to_string(sequence)});
   if(exists("/thread-bench"))jobs.push_back({"threaded-memory","/thread-bench /output/thread-"+std::to_string(sequence)});
