@@ -107,3 +107,10 @@ results/pp-integrated-20261016-04 --out <directory>`.
 This closes the separate-image integration gap. Native VMA attachment and
 rebinding remain experimental; general task-entry/direct-call routing,
 VMA-field-reading policies and larger per-process components remain open.
+
+After evidence commit `cd0ab8a35` was pushed, all nine owned build trees
+were removed: 1,444,532,224 allocated bytes (1377.6 MiB), with no live process
+references and no PP build trees remaining. [Retirement CSV](integrated-data/build-retirement.csv)
+and raw `results/pp-integrated-20261016-05/build-retirement.json.gz` retain the
+record. Exact compressed images, source/header snapshots, tools, all failed
+attempts and complete KVM output remain. Borrowed builds were untouched.

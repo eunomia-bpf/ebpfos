@@ -1,0 +1,10 @@
+build,allocated_bytes_removed,live_references,exists_after,evidence_commit
+.build/pp-btf-controls-20261016-01,3973120,0,0,cd0ab8a35
+.build/pp-btf-controls-20261016-02,3973120,0,0,cd0ab8a35
+.build/pp-integrated-20261016-01,8192,0,0,cd0ab8a35
+.build/pp-integrated-20261016-02,983040,0,0,cd0ab8a35
+.build/pp-integrated-20261016-03,573440,0,0,cd0ab8a35
+.build/pp-integrated-20261016-04,324993024,0,0,cd0ab8a35
+.build/pp-integrated-20261016-05,195764224,0,0,cd0ab8a35
+.build/pp-integrated-image-20261016-01,457142272,0,0,cd0ab8a35
+.build/pp-integrated-image-20261016-02,457121792,0,0,cd0ab8a35
