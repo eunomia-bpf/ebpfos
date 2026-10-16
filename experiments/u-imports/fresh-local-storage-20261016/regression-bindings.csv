@@ -1,0 +1,12 @@
+function,symbol,before,after,new_typed_binding
+sched_tick,cpu_resched_latency.warned_once,missing or ambiguous image VAR,typed kernel symbol,True
+preempt_model_str,preempt_model_str.buf,missing or ambiguous image VAR,typed kernel symbol,True
+set_rq_online,__sched_class_highest,linker boundary; no ordinary VAR binding row,linker boundary; no ordinary VAR binding row,False
+set_rq_online,__sched_class_lowest,linker boundary; no ordinary VAR binding row,linker boundary; no ordinary VAR binding row,False
+set_rq_offline,__sched_class_highest,linker boundary; no ordinary VAR binding row,linker boundary; no ordinary VAR binding row,False
+set_rq_offline,__sched_class_lowest,linker boundary; no ordinary VAR binding row,linker boundary; no ordinary VAR binding row,False
+sched_init_smp,sched_init_smp.___once_key,missing or ambiguous image VAR,missing or ambiguous image VAR,False
+sched_init_smp,sched_init_smp.___done,missing or ambiguous image VAR,typed kernel symbol,True
+enqueue_task_dl,enqueue_task_dl.__already_done,missing or ambiguous image VAR,typed kernel symbol,True
+replenish_dl_entity,replenish_dl_entity.__already_done,missing or ambiguous image VAR,typed kernel symbol,True
+resched_latency_warn,resched_latency_warn.latency_check_ratelimit,missing or ambiguous image VAR,missing or ambiguous image VAR,False

@@ -5,13 +5,18 @@
 #include "global_storage_views.h"
 #include "computed_scalar_vars.h"
 #include "flexible_storage_extent.h"
+#include "finalize_btf.h"
 #include <algorithm>
 #include <cstdio>
 using namespace ebpfos;
 struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false; };
 int main(int argc,char **argv) {
-  if(argc!=4)return 2;
-  BTF old(argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
+  bool freshStorage=argc==5 && llvm::StringRef(argv[4])=="--fresh-storage";
+  if(argc!=4 && !freshStorage)return 2;
+  // Fresh detached BTF has not yet been attached to the ELF. Complete it
+  // against that actual ELF, then finalize before any numeric ID is resolved.
+  // Retained-image mode keeps its existing IDs and invocation unchanged.
+  BTF old(freshStorage?argv[2]:argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
   unsigned total=btf__type_cnt(old.data),size;
   const void *raw=btf__raw_data(old.data,&size);
   btf *combined=btf__new(raw,size);if(libbpf_get_error(combined))return 4;
@@ -161,6 +166,7 @@ int main(int argc,char **argv) {
   for(auto c:cells)if(c.encoded)
     if(btf__add_decl_tag(out,native_set::encodedStorageContract,c.id,-1)<0)return 5;
   if(native_set::describeGlobalStorageViews(out)<0)return 6;
+  if(freshStorage && native_set::finalizeBtf(out))return 6;
   raw=btf__raw_data(out,&size);FILE *file=fopen(argv[3],"wb");
   if(!file || fwrite(raw,1,size,file)!=size || fclose(file))return 6;
   btf__free(out);btf__free(combined);fclose(temp);return 0;

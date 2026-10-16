@@ -15,7 +15,8 @@ import struct
 import subprocess
 
 
-def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None):
+def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None,
+                            storage_completer=None):
     """Reuse linked BTF directly; only fresh DWARF encoding needs pahole."""
     prefix = "#!/usr/bin/env python3\nimport subprocess, sys\nargs = sys.argv[1:]\n"
     if btf_source is None:
@@ -30,6 +31,18 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
     else:
         command = (repr([str(encoder)]) + " + [args[-1], target] + " +
                    repr(["--typed-storage"] if typed_globals else []))
+    if storage_completer is not None:
+        if btf_source is not None or not typed_globals:
+            raise ValueError("fresh storage completion requires fresh typed globals")
+        return prefix + ("if target:\n"
+            "    result = subprocess.run(" + command + ")\n"
+            "    if result.returncode: raise SystemExit(result.returncode)\n"
+            "    from pathlib import Path\n"
+            "    temporary = target + '.complete'\n"
+            "    result = subprocess.run(" + repr([str(storage_completer)]) +
+            " + [args[-1], target, temporary, '--fresh-storage'])\n"
+            "    if result.returncode: raise SystemExit(result.returncode)\n"
+            "    Path(temporary).replace(target)\n")
     return prefix + "if target: raise SystemExit(subprocess.call(" + command + "))\n"
 
 
@@ -265,9 +278,19 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     run("global-vars-tool", ["clang++-18", *compiler_flags, *(["-O2"] if args.storage_btf else []), "-std=c++17", "-I" + str(btf_include),
         Path(__file__).resolve().with_name(encoder_source),
         "-l:libbpf.so.1", "-lelf", "-lz", *(["-ldw"] if args.storage_btf else []), "-o", global_vars])
+    storage_completer = None
+    if args.btf_source is None and args.typed_globals:
+        storage_completer = output / "native-resolver/complete-global-vars"
+        storage_flags = shlex.split(subprocess.check_output(
+            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object", "--link-shared"],
+            text=True))
+        run("complete-global-vars-tool", ["clang++-18", *storage_flags, "-O2", "-std=c++17",
+            "-I" + str(btf_include), Path(__file__).resolve().with_name("append_static_vars.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-ldw", "-o", storage_completer])
     pahole = output / "configured-pahole.py"
     pahole.write_text(storage_encoder_wrapper(global_vars, btf_source=args.btf_source,
-        pahole=args.pahole, typed_globals=args.typed_globals, storage_btf=args.storage_btf))
+        pahole=args.pahole, typed_globals=args.typed_globals, storage_btf=args.storage_btf,
+        storage_completer=storage_completer))
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",

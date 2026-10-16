@@ -1,0 +1,12 @@
+metric,before,after,scope
+owning first-stop class roots,24,24,WK032528 live storage class; all scheduler source retained
+regression roots,8,8,WK032528 subset; nine distinct storage names
+representative typed bindings,0,6,six function-static objects; host compiler PoC
+representative load declarations,1,5,same five source write sites
+scheduler typed binding rows,354,405,"actual fresh native BTF, canonical source stage"
+live storage refusals,379,328,same module/source/image machine bytes
+actual native VAR descriptions,9751,10806,same native ELF; fresh BTF metadata only
+regression static allocations bound,0,5,five of seven function-static names; table boundaries separate
+lost typed binding rows,0,0,every preceding typed row retained
+new observed admissions,0,0,no KVM load or source execution
+retained source bodies,827,827,24 selected roots plus803 co-owned bodies
