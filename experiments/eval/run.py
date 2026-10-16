@@ -15,6 +15,7 @@ def main():
  p.add_argument('--faulty-manifest',type=Path,help='one normal emitted manifest row whose replacement must refuse admission')
  p.add_argument('--reservoir-observer',action='store_true',help='sample completed call spans across the full run instead of the first window')
  p.add_argument('--memory-workload',action='store_true',help='measure ordinary mmap/mprotect split and merge with fork/COW checks')
+ p.add_argument('--memory-state-spans',action='store_true',help='group removable memory call spans by entry anon_vma relation, direction and return value')
  p.add_argument('--live-refusal',action='store_true',help='refuse candidate code while the original or revised memory body is active')
  p.add_argument('--guest-memory-mib',type=int,default=2048,help='guest RAM, recorded in the actual QEMU command')
  p.add_argument('--guest-progress',action='store_true',help='write cold-control stage names to the serial console for incomplete-guest diagnosis')
@@ -59,12 +60,12 @@ def main():
  build('controller',['clang++-18','-static','-O2','-std=c++17',*defines,*inc,'-I/usr/lib/llvm-18/include',HERE/'controller.cpp',a.authority.resolve(),a.authority_load.resolve(),a.libbpf.resolve(),*libs,'-lelf','-lz','-lzstd','-o',w/'controller'])
  build('bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'bench.c','-o',w/'bench'])
  if a.memory_workload:
-  build('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_mappings.c','-o',w/'extra-bench']);files['extra-bench']=w/'extra-bench'
+  build('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/('overhead/memory_states_workload.c'if a.memory_state_spans else'usefulness/memory_mappings.c'),'-o',w/'extra-bench']);files['extra-bench']=w/'extra-bench'
  if a.resource_workload:
   build('resource-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_resources.c','-o',w/'resource-bench']);files['resource-bench']=w/'resource-bench'
  if a.lifecycle_workload:
   build('lifecycle-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_lifecycle.c','-o',w/'lifecycle-bench']);files['lifecycle-bench']=w/'lifecycle-bench'
- observer=HERE/'overhead/reservoir.bpf.c'if a.reservoir_observer else ROOT/'experiments/rt-live/function_entries_observe.bpf.c'
+ observer=HERE/'overhead/memory_states.bpf.c'if a.memory_state_spans else HERE/'overhead/reservoir.bpf.c'if a.reservoir_observer else ROOT/'experiments/rt-live/function_entries_observe.bpf.c'
  for label,source in [('manager',ROOT/'experiments/rt-live/function_entries.bpf.c'),('observer',observer),('invalid',HERE/'invalid.bpf.c'),('hits',HERE/'coverage/hits.bpf.c')]:
   build(label,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*defines,*inc,'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',w/(label+'.o')])
  files.update({name:w/name for name in ['controller','bench','manager.o','observer.o','invalid.o','hits.o']})

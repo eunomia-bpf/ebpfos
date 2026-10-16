@@ -6,6 +6,7 @@
 #include "../rt-live/function_entries_observe.h"
 #include "usefulness/merge_observe.h"
 #include "usefulness/lifecycle.h"
+#include "overhead/memory_states.h"
 #include <time.h>
 #include <algorithm>
 #include <cstdio>
@@ -40,9 +41,10 @@ static int attach_merge(int fd,const std::string &name,unsigned version) {
  if(rc){for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(obj);return rc;}
  if(merge_map<0)merge_map=dup(bpf_map__fd(data));watches.push_back(w);return 0;
 }
-static int hit_map=-1,phase_map=-1;static unsigned current_phase=0;
+static int hit_map=-1,phase_map=-1,state_map=-1,span_phase_map=-1;static unsigned current_phase=0;
 static void count_phase(unsigned value) {
- current_phase=value;if(phase_map>=0){unsigned key=0;bpf_map_update_elem(phase_map,&key,&value,BPF_ANY);}
+ current_phase=value;unsigned key=0;if(phase_map>=0)bpf_map_update_elem(phase_map,&key,&value,BPF_ANY);
+ if(span_phase_map>=0)bpf_map_update_elem(span_phase_map,&key,&value,BPF_ANY);
 }
 static int attach_count(const char *path,int fd,const std::string &name,unsigned slot) {
  auto *obj=bpf_object__open_file(path,nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
@@ -60,6 +62,9 @@ static int attach_watch(const char *path,int fd,const std::string &name,unsigned
  auto *obj=bpf_object__open_file(path,nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
  auto *sm=bpf_object__find_map_by_name(obj,"samples"),*st=bpf_object__find_map_by_name(obj,"starts");
  if(samples>=0)rc=bpf_map__reuse_fd(sm,samples);if(!rc&&starts>=0)rc=bpf_map__reuse_fd(st,starts);
+ auto *states=bpf_object__find_map_by_name(obj,"state_samples"),*phase=bpf_object__find_map_by_name(obj,"span_phase");
+ if(!rc&&states&&state_map>=0)rc=bpf_map__reuse_fd(states,state_map);
+ if(!rc&&phase&&span_phase_map>=0)rc=bpf_map__reuse_fd(phase,span_phase_map);
  rt_observer_config cfg{slot,0,0};bpf_map *map;
  bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);
   if(data&&bpf_map__is_internal(map)&&size==sizeof(cfg))rc=bpf_map__set_initial_value(map,&cfg,size);}
@@ -67,7 +72,9 @@ static int attach_watch(const char *path,int fd,const std::string &name,unsigned
  if(!rc)rc=bpf_object__load(obj);Watch w{obj,{}};
  if(!rc)bpf_object__for_each_program(p,obj){auto *link=bpf_program__attach(p);rc=libbpf_get_error(link);if(rc)break;w.links.push_back(link);}
  if(rc){for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(obj);return rc;}
- if(samples<0)samples=dup(bpf_map__fd(sm));if(starts<0)starts=dup(bpf_map__fd(st));watches.push_back(w);return 0;
+ if(samples<0)samples=dup(bpf_map__fd(sm));if(starts<0)starts=dup(bpf_map__fd(st));
+ if(states&&state_map<0)state_map=dup(bpf_map__fd(states));if(phase&&span_phase_map<0)span_phase_map=dup(bpf_map__fd(phase));
+ watches.push_back(w);return 0;
 }
 static void detach_watches() {
  std::ofstream misses("/output/observer-misses.csv");misses<<"program_id,recursion_misses\n";
@@ -248,6 +255,14 @@ int main(int argc,char **argv) {
  }
  if(samples>=0){std::vector<rt_cell_samples> data(libbpf_num_possible_cpus());for(auto &slot:slots){unsigned key=slot.first;if(bpf_map_lookup_elem(samples,&key,data.data())){++errors;continue;}
   for(unsigned cpu=0;cpu<data.size();++cpu){auto &d=data[cpu];for(unsigned i=0;i<std::max(1u,std::min(d.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.second<<','<<(native?0:key/RT_ENTRY_CAPACITY+1)<<','<<cpu<<','<<d.entries<<','<<d.total<<','<<d.omitted<<','<<d.unpaired<<','<<d.migrated<<','<<d.switched<<','<<d.entry_lost<<',';if(d.count)spans<<i<<','<<d.duration[i];else spans<<',';spans<<'\n';}}}::close(samples);}
+ if(state_map>=0){std::ofstream states("/output/state-spans.csv");states<<"version,relation,merge_next,returned_true,cpu,total,omitted,sample,ns\n";
+  std::vector<rt_cell_samples> data(libbpf_num_possible_cpus());
+  for(unsigned key=0;key<EV_MEMORY_STATE_SLOTS;++key){if(bpf_map_lookup_elem(state_map,&key,data.data())){++errors;continue;}
+   unsigned state=key%EV_MEMORY_STATES;
+   for(unsigned cpu=0;cpu<data.size();++cpu){auto &d=data[cpu];if(!d.total)continue;
+    for(unsigned i=0;i<d.count&&i<RT_CELL_TIMING_SAMPLES;++i)states<<(native?0:key/EV_MEMORY_STATES+1)<<','<<state/4<<','<<((state/2)%2)<<','<<state%2<<','<<cpu<<','<<d.total<<','<<d.omitted<<','<<i<<','<<d.duration[i]<<'\n';}}
+  ::close(state_map);::close(span_phase_map);
+ }
  for(auto &c:ready){close(c.first);close(c.second);}close(manager);
  std::ofstream("/output/summary.json")<<"{\"functions\":"<<ready.size()<<",\"native\":"<<native<<",\"observed\":"<<observed<<",\"errors\":"<<errors<<"}\n";return errors?1:0;
 }

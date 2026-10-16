@@ -8,12 +8,13 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest evidence: 254 entries install; complete fixed-work observation reaches
-79 compiled entries, including 49 scheduler originals and 52 BusyBox members.
-An unchanged archived-controller replay confirms descriptor capacity caused
-the earlier counting failure. Twenty-four repeated faulty admissions preserve
-active compiled memory code and subsequent workloads. Two new ordinary memory
-pairs retain a 59.1–60.9% narrow policy benefit; previous lifecycle tests show
-that code rollback alone leaves fragmentation and allocation failure.
-Native changed-policy comparison, matched per-call costs and full-subsystem
-execution remain open. See the experiment index for analyses and CSVs.
+Latest EV evidence:254 entries install and79 execute during fixed work.
+Two native/compiled memory pairs now match the shared-pointer branch and
+merge direction: native30ns median, unchanged compiled30–40ns. Removable
+observation warms fields and includes tracing costs; these are not exact
+production overheads. Two separate ordinary pairs retain58.8–61.7% benefit
+from a policy that avoids merge work, despite a slower predicate. Eight
+new KVM guests pass320 fixed workloads. Prior24 active-resident refusals
+and persistent VMA/allocation failure after code rollback remain recorded.
+Native changed-policy comparison, colder/more source states and functions,
+full-subsystem execution and general state recovery remain open.

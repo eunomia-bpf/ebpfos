@@ -1,7 +1,40 @@
 # Evaluation, 2026-10-16
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
-The latest follow-up completes **ten KVM guests**, 368 fixed workloads and
+The latest follow-up completes **eight KVM guests and320 fixed workloads**.
+It groups12,928,000 native/compiled memory calls by entry pointer relation,
+merge direction and return value;12,927,301 spans pair and699 task-switch
+spans are excluded. Raw: `results/ev-eval-20261016-10/`.
+
+| Question | New evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | One already linked memory entry:6,464,000 native and6,464,000 compiled calls; full-cohort coverage stays254 installed/79 observed | [Call scope](coverage/state-analysis.md), [calls](coverage/state-calls.csv) |
+| Overhead | Same shared-pointer branch: native30ns median; unchanged compiled40ns previous-direction/30ns next-direction, repeated twice; observer effects and tails explicit | [Per-call comparison](overhead/state-analysis.md), [matched groups](overhead/state-comparisons.csv), [all classes](overhead/state-spans.csv) |
+| Switching | Two ordinary one-entry guests have loaded-switch medians8.92/1.96ms; observed updates remain separate | [Switching](switching/state-analysis.md), [requests](switching/state-requests.csv), [heartbeat windows](switching/state-disruption.csv) |
+| Safety | Eight guests pass320 fixed jobs; four cold faulty-real admissions refuse; eight active/restored entry-byte snapshots match | [Checks and scope](safety/state-analysis.md), [checks](safety/state-checks.csv), [actual admissions](safety/state-admissions.csv) |
+| Usefulness | Two ordinary memory pairs retain58.8–61.7% protection-loop gain even though the revised predicate itself has40–50ns observed medians | [Benefit and costs](usefulness/state-analysis.md), [ordinary/observed benefit](usefulness/state-benefit.csv) |
+
+The measurement matches logical branch inputs and results, not byte-identical
+objects across guests. Removable tracing reads input fields before the start
+timestamp and warms those fields; tracing machinery and10ns granularity
+remain in the reported spans. No observer cost is subtracted. Only ordinary
+arms supply ordinary workload benefit. The policy avoids downstream merge
+work and retains extra VMAs; it is not a faster predicate or a compiler
+speedup. Native changed-policy comparison, colder states, more functions,
+full-subsystem execution and general state recovery remain open.
+
+The existing C policy and original emitted object are reused; no new policy
+or product compiler/kernel change. All eight guests use four vCPUs/2GiB,
+actual TSC readbacks and the same Linux7.1.8/Clang18.1.3 image with its inherited
+2,048-subprogram cap and unchanged million-instruction limit. This remains
+partial native Linux. No whole-image batch runs. Raw commands and executed
+sources retain the optional `--memory-state-spans --memory-workload
+--observe-function is_mergeable_anon_vma` selection. Extract with
+`python3 experiments/eval/state_report.py --raw results/ev-eval-20261016-10`.
+
+## Previous 254-entry counting and active-refusal follow-up
+
+This earlier follow-up completes **ten KVM guests**, 368 fixed workloads and
 1,056 entry-byte checks. One descriptor-starved setup fails, retaining all
 93 failed checks and 32 exit126 workload rows. Raw:
 `results/ev-eval-20261016-09/`. No whole-image batch runs. This remains partial
