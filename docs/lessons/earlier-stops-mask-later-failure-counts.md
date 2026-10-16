@@ -82,3 +82,14 @@ an advance. All827 previous control statuses reproduce; the five intentional
 NULL native callers retain their live calls and refusals. [Changed bodies](../../experiments/proto/sched-memory-use-null-checks/changed-bodies.csv)
 keep the exact new diagnostics, with no permission additions or source-body
 execution.
+
+
+The [101-record memory-use comparison/CSVs](../../experiments/proto/sched-record-array-checks/analysis.md)
+adds808 constant access copies at eight uses but leaves290/827 known admitted
+bodies unchanged.104 fresh paired KVM attempts reproduce every earlier
+control. cpupri_set passes its variable-offset failure and next refuses field
+authority at type49995/offset40/size8; cpupri_init reaches a stored value that
+is not a BTF pointer. Six writer diagnostics derive zero additional rows, so
+no guessed declaration is installed. These are two first-stop advances, not
+two admissions. The separately admitted read-only fixture prices selection
+at1.17–4.24ns, without timing or executing either refused scheduler body.

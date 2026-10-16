@@ -1,0 +1,3 @@
+stage,failure,fix,scope
+initial host scope scan,selector also matched28 already measured small scalar-array bodies,exclude those before any KVM attempt; rebuild and rescan all778,31 initial changed units retained under attempts/initial-scalar-overlap
+host controls,none in final17 controls,final-source controls rerun after narrowing,host only

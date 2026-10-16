@@ -1,0 +1,2 @@
+array_elements,stride,field_offset,bytes,volatile,scope
+101,16,8,8,True,read-only fixture; not source scheduler storage

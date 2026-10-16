@@ -1,0 +1,9 @@
+id,unit,array_elements,bytes,cases,failure,function,operation,word_guard
+4324,cpupri_init,101,4,101,integer -ERANGE bits,cpupri_init,store,False
+4324,cpupri_init,101,8,101,integer -ERANGE bits,cpupri_init,store,False
+4027,rq_offline_rt,101,4,101,existing terminal operation,rq_offline_rt,lowered memory instruction,False
+4027,rq_offline_rt,101,8,101,existing terminal operation,rq_offline_rt,lowered memory instruction,True
+4323,cpupri_set,101,8,101,existing terminal operation,cpupri_set,lowered memory instruction,True
+4323,cpupri_set,101,4,101,existing terminal operation,cpupri_set,lowered memory instruction,False
+4323,cpupri_set,101,4,101,existing terminal operation,cpupri_set,lowered memory instruction,False
+4323,cpupri_set,101,8,101,existing terminal operation,cpupri_set,lowered memory instruction,True

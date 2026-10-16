@@ -1,0 +1,4 @@
+function,before_elf_bpf_slots,after_elf_bpf_slots,delta,scope
+cpupri_init,62,809,747,own root; ELF size is not latency
+cpupri_set,83,3769,3686,own root; ELF size is not latency
+rq_offline_rt,73,2021,1948,own root; ELF size is not latency

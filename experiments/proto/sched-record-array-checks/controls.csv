@@ -1,0 +1,18 @@
+case,checks,copies,word_guard,scope
+load,1,101,False,host compiler shape; no admission or execution
+store,1,101,False,host compiler shape; no admission or execution
+atomic,1,101,False,host compiler shape; no admission or execution
+cmpxchg_unused,1,101,False,host compiler shape; no admission or execution
+cmpxchg_used,0,0,False,host compiler shape; no admission or execution
+two_uses,2,202,False,host compiler shape; no admission or execution
+escape,1,101,False,host compiler shape; no admission or execution
+address_only,0,0,False,host compiler shape; no admission or execution
+unknown_extent,0,0,False,host compiler shape; no admission or execution
+fixed,0,0,False,host compiler shape; no admission or execution
+too_large,0,0,False,host compiler shape; no admission or execution
+stack,0,0,False,host compiler shape; no admission or execution
+two_indices,0,0,False,host compiler shape; no admission or execution
+word,1,101,True,host compiler shape; no admission or execution
+word_partial,0,0,False,host compiler shape; no admission or execution
+word_array,0,0,False,host compiler shape; no admission or execution
+repeat identity,0,0,False,host compiler shape

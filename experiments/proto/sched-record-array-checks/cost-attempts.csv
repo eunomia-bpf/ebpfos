@@ -1,0 +1,5 @@
+stage,scope,execution
+initial host build,small-scalar overlap excluded in final source before KVM; prior build retained under attempts,none
+component-mode fixture,shared read-only map refused exclusive ownership before body checking; ordinary syscall fixture retains bound checks,zero timing samples
+guest retry setup,completed guest working directory already existed; preserve it and allocate a fresh one,host failure before new QEMU
+initial all-ones table,valid timing but non-discriminating element values; preserve full earlier guest/inputs and rerun with values1/51/101 at0/50/100,earlier samples excluded from final cost table

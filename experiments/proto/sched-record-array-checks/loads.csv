@@ -1,0 +1,105 @@
+arm,id,function,rc,errno,stage,slots,functions,log_full,processed,limit,cause,raw
+before,4332,init_defrootdomain,-22,22,load,1989,0,False,10,1000000,callback function not static,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4333,init_rootdomain,-22,22,load,1983,0,False,5,1000000,callback function not static,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4354,partition_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4348,build_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4346,sched_init_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4324,cpupri_init,-13,13,load,67,0,False,8,1000000,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4323,cpupri_set,-13,13,load,95,0,False,60,1000000,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4183,update_curr_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4971] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4180,task_tick_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4177,put_prev_task_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4160,get_params,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4136,dl_task_timer,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4134,__getparam_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4123,dl_server_start,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [2913] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4122,dl_server_update,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4102,dl_server_stop,-22,22,load,1119,0,False,100,1000000,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4121,dl_server_update_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4104,enqueue_dl_entity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [704] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4090,dequeue_dl_entity,-13,13,load,1031,0,False,17,1000000,R6 is ptr_sched_dl_entity invalid negative access: off=-412,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4084,update_curr_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5073] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4085,update_curr_dl_se,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [768] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4068,pick_task_dl,-13,13,load,1180,0,False,26,1000000,access beyond struct rb_node at off 256 size 8,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4082,get_prio_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4078,task_tick_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5717] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4069,put_prev_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6023] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4065,yield_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4044,dequeue_rt_stack,-13,13,load,283,0,False,17,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4064,dequeue_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4027,rq_offline_rt,-13,13,load,80,0,False,23,1000000,pointer store: destination is not writable,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4017,dequeue_task_rt,-13,13,load,498,0,False,14,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4016,enqueue_task_rt,-22,22,load,518,0,False,42,1000000,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,4026,rq_online_rt,-13,13,load,128,0,False,30,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3955,fair_server_pick_task,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6238] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3954,fair_server_init,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6787] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3941,pick_next_entity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5712] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3926,dequeue_entities,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5414] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3911,update_curr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4824] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3910,update_curr_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4827] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3908,reweight_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5152] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3903,task_dead_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3901,task_tick_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5256] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3893,pick_next_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [529] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3894,put_prev_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5233] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3892,pick_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6008] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3891,wakeup_preempt_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6020] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3889,yield_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3890,yield_to_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3888,dequeue_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5751] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3868,sched_cpu_dying,-13,13,load,1556,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3887,enqueue_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [4954] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3865,sched_cpu_deactivate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+before,3863,sched_cpu_activate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz
+after,4333,init_rootdomain,-22,22,load,2730,0,False,5,1000000,callback function not static,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4332,init_defrootdomain,-22,22,load,2736,0,False,10,1000000,callback function not static,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4354,partition_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4348,build_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4346,sched_init_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4323,cpupri_set,-13,13,load,3781,0,False,62,1000000,pointer store: field authority missing for func#1 type=49995 off=40 size=8,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4324,cpupri_init,-13,13,load,814,0,False,2751,1000000,pointer store: stored value is not a BTF pointer,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4183,update_curr_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4971] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4180,task_tick_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4177,put_prev_task_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4160,get_params,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4136,dl_task_timer,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4134,__getparam_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4123,dl_server_start,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [2913] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4122,dl_server_update,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4102,dl_server_stop,-22,22,load,4805,0,False,100,1000000,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4090,dequeue_dl_entity,-13,13,load,4717,0,False,17,1000000,R6 is ptr_sched_dl_entity invalid negative access: off=-412,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4121,dl_server_update_idle,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4104,enqueue_dl_entity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [704] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4085,update_curr_dl_se,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [768] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4084,update_curr_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5073] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4068,pick_task_dl,-13,13,load,4866,0,False,26,1000000,access beyond struct rb_node at off 256 size 8,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4082,get_prio_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4078,task_tick_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5717] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4069,put_prev_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6023] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4044,dequeue_rt_stack,-13,13,load,3969,0,False,17,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4065,yield_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4064,dequeue_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4027,rq_offline_rt,-13,13,load,2028,0,False,23,1000000,pointer store: destination is not writable,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4017,dequeue_task_rt,-13,13,load,4184,0,False,14,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4016,enqueue_task_rt,-22,22,load,4204,0,False,42,1000000,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,4026,rq_online_rt,-13,13,load,3814,0,False,30,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3955,fair_server_pick_task,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6238] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3954,fair_server_init,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6787] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3926,dequeue_entities,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5414] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3941,pick_next_entity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5712] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3911,update_curr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4824] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3910,update_curr_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4827] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3908,reweight_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5152] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3903,task_dead_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3901,task_tick_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5256] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3894,put_prev_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5233] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3893,pick_next_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [529] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3892,pick_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6008] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3891,wakeup_preempt_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6020] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3868,sched_cpu_dying,-13,13,load,5242,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3889,yield_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3890,yield_to_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3888,dequeue_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5751] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3865,sched_cpu_deactivate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3887,enqueue_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [4954] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz
+after,3863,sched_cpu_activate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz

@@ -144,3 +144,15 @@ The [RT direct-member differential/CSVs](../../experiments/rt-component-runtime/
 
 
 The October15 [erased-input interface differential](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) first refused its private observation map with EBUSY: default internal MMAPABLE flags conflict with component ownership. Clearing that diagnostic flag before load retains ownership semantics. The failed attempt receives no execution credit; final observations use the admitted owned map. Raw results/v-erased-object-inputs-20261015/differential/ retains the refusal.
+
+
+The [101-record selector cost/CSVs](../../experiments/proto/sched-record-array-checks/analysis.md)
+repeats the exclusive-map setup trap: a component-marked multi-program fixture
+shares one private read-only table and the next program refuses EBUSY with
+zero processed instructions. No timing windows or per-program admission
+counts are credited from that failed object. The final ordinary sleepable
+syscall fixture retains read-only storage and checked max100 contracts;
+69 programs admit, three invalid callers refuse and1,959,552 timed calls
+complete. This prices the ordinary selection shape, not component data
+sharing. The104 main source attempts retain their original component flags,
+write tables and verifier obligations; no ownership or checker rule changes.

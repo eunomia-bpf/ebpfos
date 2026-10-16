@@ -1,0 +1,19 @@
+program,worker_sha256,scope
+proof_0_short,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+proof_0_long,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+proof_50_short,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+proof_50_long,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+proof_100_short,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+proof_100_long,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+checked_0_short,51e6a7abe05bbae45ff4b81a816312a77270992e29c43da10a5b0bb24a24cea9,copy0; exact loaded worker BPF bytes including its map binding
+checked_0_long,51e6a7abe05bbae45ff4b81a816312a77270992e29c43da10a5b0bb24a24cea9,copy0; exact loaded worker BPF bytes including its map binding
+checked_50_short,51e6a7abe05bbae45ff4b81a816312a77270992e29c43da10a5b0bb24a24cea9,copy0; exact loaded worker BPF bytes including its map binding
+checked_50_long,51e6a7abe05bbae45ff4b81a816312a77270992e29c43da10a5b0bb24a24cea9,copy0; exact loaded worker BPF bytes including its map binding
+checked_100_short,51e6a7abe05bbae45ff4b81a816312a77270992e29c43da10a5b0bb24a24cea9,copy0; exact loaded worker BPF bytes including its map binding
+checked_100_long,51e6a7abe05bbae45ff4b81a816312a77270992e29c43da10a5b0bb24a24cea9,copy0; exact loaded worker BPF bytes including its map binding
+twin_0_short,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+twin_0_long,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+twin_50_short,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+twin_50_long,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+twin_100_short,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding
+twin_100_long,f83b8f47687265fcac94273cb3861852b8f3d2e8ebaba8f24fed25d9f016ea8e,copy0; exact loaded worker BPF bytes including its map binding

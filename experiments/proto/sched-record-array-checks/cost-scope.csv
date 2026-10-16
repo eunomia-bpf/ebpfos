@@ -1,0 +1,16 @@
+check,min_added_ns,max_added_ns,timed_calls,extra_root_elf_bpf_slots,source,scope
+checked typed formal,,,0,0,sched-typed-entry-checks/code.csv,same root instruction bytes; checked during load; no latency measurement
+NULL,0.3125,0.3125,,,sched-explicit-checks/cost-summary.csv,"same-image fixture; not scheduler body timing; prior window averages, not additive whole-body prices"
+ordinary word,0.625,0.625,,,sched-global-word-checks/cost-summary.csv,"same-image fixture; prior window averages, not additive whole-body prices"
+array selector,0.625,1.875,,,sched-explicit-checks/cost-summary.csv,"same-image fixture; prior window averages, not additive whole-body prices"
+atomic word,0,0.078125,,,sched-atomic-word-checks/cost-summary.csv,"same-image fixture; net address work changes; prior window averages, not additive whole-body prices"
+per-CPU checked selector,0.234375,1.171875,,,sched-percpu-check-cost/summary.csv,"same-image fixture; two guests kept separate in source table; prior window averages, not additive whole-body prices"
+whole checked PELT body versus native,0.2939453125,5.76171875,,,sched-checked-pelt-cost/costs.csv,"same-image full scalar body; guest user-process native oracle; not isolated guard cost; prior window averages, not additive whole-body prices"
+record-field word,-0.302734375,0.625,,,sched-record-word-cost/paired.csv,"same-image actual task-mask load fragment; identical-worker control -0.302734375..0.3125ns; not isolated branch price; prior window averages, not additive whole-body prices"
+stock iteration budget n=0,0.0,0.3125,,,sched-budget-cold-remainder/costs.csv,same-image register fixture; 256-call averages; identical-code variation retained; not scheduler-body timing
+stock iteration budget n=1,0.3125,0.625,,,sched-budget-cold-remainder/costs.csv,same-image register fixture; 256-call averages; identical-code variation retained; not scheduler-body timing
+stock iteration budget n=2,1.8359375,1.8359375,,,sched-budget-cold-remainder/costs.csv,same-image register fixture; 256-call averages; identical-code variation retained; not scheduler-body timing
+stock iteration budget n=8,8.8671875,9.453125,,,sched-budget-cold-remainder/costs.csv,same-image register fixture; 256-call averages; identical-code variation retained; not scheduler-body timing
+stock iteration budget n=64,32.02734375,47.8515625,,,sched-budget-cold-remainder/costs.csv,same-image register fixture; 256-call averages; identical-code variation retained; not scheduler-body timing
+CPU range branch before standard helper,-0.625,1.50390625,653184,3,sched-cpu-offset-checks/cost-paired.csv,"same helper and NULL check in both workers; BPF-identical twin differences -0.625..1.2109375ns; window averages, not whole scheduler-body timing"
+101-record selection,1.171875,4.23828125,1959552,,cost-paired.csv,read-only fixture; bounded variable address versus checked constant selections; not the Linux atomic body or individual-call tails

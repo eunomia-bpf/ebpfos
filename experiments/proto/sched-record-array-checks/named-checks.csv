@@ -1,0 +1,33 @@
+arm,load_id,raw,function,raw_function,subprogram,verdict,message,instruction
+before,4332,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,init_defrootdomain,__wk_btf_696e69745f646566726f6f74646f6d61696e,1,admitted,,
+before,4332,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,2,rejected,callback function not static,11
+before,4333,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,1,rejected,callback function not static,5
+before,4324,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,cpupri_init,__wk_btf_6370757072695f696e6974,1,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",8
+before,4323,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,cpupri_set,__wk_btf_6370757072695f736574,1,rejected,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",71
+before,4102,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,dl_server_stop,__wk_btf_646c5f7365727665725f73746f70,1,admitted,,
+before,4102,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,__ebpfos_read_32_a8,__wk_btf_5f5f656270666f735f726561645f33325f6138,2,admitted,,
+before,4102,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,__do_trace_sched_dl_server_stop_tp,__wk_btf_5f5f646f5f74726163655f73636865645f646c5f7365727665725f73746f705f7470,3,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",93
+before,4090,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,dequeue_dl_entity,__wk_btf_646571756575655f646c5f656e74697479,1,rejected,R6 is ptr_sched_dl_entity invalid negative access: off=-412,17
+before,4068,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,pick_task_dl,__wk_btf_7069636b5f7461736b5f646c,1,rejected,access beyond struct rb_node at off 256 size 8,27
+before,4044,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,dequeue_rt_stack,__wk_btf_646571756575655f72745f737461636b,1,rejected,R2 invalid mem access 'scalar',191
+before,4027,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,rq_offline_rt,__wk_btf_72715f6f66666c696e655f7274,1,rejected,pointer store: destination is not writable,23
+before,4017,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,dequeue_task_rt,__wk_btf_646571756575655f7461736b5f7274,1,rejected,R2 invalid mem access 'scalar',15
+before,4016,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,enqueue_task_rt,__wk_btf_656e71756575655f7461736b5f7274,1,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,43
+before,4026,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,rq_online_rt,__wk_btf_72715f6f6e6c696e655f7274,1,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,30
+before,3868,results/proto-sched-record-array-checks-20261016-01/before/kvm/0.tar.gz,sched_cpu_dying,__wk_btf_73636865645f6370755f6479696e67,1,rejected,Possibly NULL pointer passed to trusted arg2,87
+after,4333,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,1,rejected,callback function not static,5
+after,4332,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,init_defrootdomain,__wk_btf_696e69745f646566726f6f74646f6d61696e,1,admitted,,
+after,4332,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,2,rejected,callback function not static,11
+after,4323,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,cpupri_set,__wk_btf_6370757072695f736574,1,rejected,pointer store: field authority missing for func#1 type=49995 off=40 size=8,73
+after,4324,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,cpupri_init,__wk_btf_6370757072695f696e6974,1,rejected,pointer store: stored value is not a BTF pointer,774
+after,4102,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,dl_server_stop,__wk_btf_646c5f7365727665725f73746f70,1,admitted,,
+after,4102,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_32_a8,__wk_btf_5f5f656270666f735f726561645f33325f6138,2,admitted,,
+after,4102,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,__do_trace_sched_dl_server_stop_tp,__wk_btf_5f5f646f5f74726163655f73636865645f646c5f7365727665725f73746f705f7470,3,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",93
+after,4090,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,dequeue_dl_entity,__wk_btf_646571756575655f646c5f656e74697479,1,rejected,R6 is ptr_sched_dl_entity invalid negative access: off=-412,17
+after,4068,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,pick_task_dl,__wk_btf_7069636b5f7461736b5f646c,1,rejected,access beyond struct rb_node at off 256 size 8,27
+after,4044,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,dequeue_rt_stack,__wk_btf_646571756575655f72745f737461636b,1,rejected,R2 invalid mem access 'scalar',191
+after,4027,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,rq_offline_rt,__wk_btf_72715f6f66666c696e655f7274,1,rejected,pointer store: destination is not writable,23
+after,4017,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,dequeue_task_rt,__wk_btf_646571756575655f7461736b5f7274,1,rejected,R2 invalid mem access 'scalar',15
+after,4016,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,enqueue_task_rt,__wk_btf_656e71756575655f7461736b5f7274,1,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,43
+after,4026,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,rq_online_rt,__wk_btf_72715f6f6e6c696e655f7274,1,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,30
+after,3868,results/proto-sched-record-array-checks-20261016-01/after/kvm/0.tar.gz,sched_cpu_dying,__wk_btf_73636865645f6370755f6479696e67,1,rejected,Possibly NULL pointer passed to trusted arg2,87
