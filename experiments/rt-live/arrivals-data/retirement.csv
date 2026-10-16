@@ -1,0 +1,2 @@
+logical_bytes,files,removed,preserved
+260817479,7011,completed arrival guest/preparation builds and preceding pushed private-argument raw,182 current artifacts; current KVM code/diagnostics; nine source inputs and prepared IR; prior poison and native caller handoff; SDK/provider; two RT build roots

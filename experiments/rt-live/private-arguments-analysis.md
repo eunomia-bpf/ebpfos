@@ -142,3 +142,11 @@ guest/preparation/diagnostic builds and the preceding published BusyBox raw.
 BusyBox changes plus171 unchanged), current code evidence and the small prior
 poison/source handoff under this raw run's `prior-poison/`. Only two RT build
 roots remain; the shared SDK/provider and native image remain available.
+
+After the [scheduler arrival step](arrivals-analysis.md) is pushed, the remaining
+raw directory for this step is retired; its committed CSV evidence remains.
+The source/fault handoff is retained at
+`results/rt-scheduler-arrivals-20261016-01/prior-poison/`, and complete native
+caller dumps at that run's `prior-native-callers/`. The successor also retains
+actual old/new JIT dumps from one running guest and the current182 artifacts.
+Its [retirement record](arrivals-data/retirement.csv) includes this removal.

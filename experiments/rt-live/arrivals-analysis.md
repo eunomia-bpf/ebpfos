@@ -119,3 +119,13 @@ neither arbitrary scheduler-stack retirement nor layout migration. The next
 scope can consume further independent admissions without waiting for a whole
 module and can supply arbitrary second-object BTF ordinals through a future
 generic L1 pair-interface change.
+
+After publication, retire **260,817,479 logical bytes** from completed arrival
+guest/preparation builds and the preceding published private-argument raw.
+[Retirement](arrivals-data/retirement.csv). Keep the182 current ELF/field-table
+artifacts in `arrivals/current-functions.json`, current raw JIT/serial/refusal
+evidence, nine compressed source inputs and prepared IR in
+`inspected-inputs.zip`, the earlier `prior-poison/` handoff and complete native
+caller dumps in `prior-native-callers/`. Only two RT build roots remain. The
+shared SDK/provider and native image are retained; no active run uses the
+removed staging files.
