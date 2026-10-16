@@ -1,0 +1,9 @@
+primary,arm,installed,fixed_jobs,entry_checks,controller_errors
+True,coverage/compiled-counted,1,10,2,0
+True,coverage/native-counted,0,10,0,0
+False,initial-counter-attempt/coverage/compiled-counted,1,10,2,0
+False,initial-counter-attempt/coverage/native-counted,0,10,0,0
+True,ordinary/repeat-00/compiled-plain,1,10,2,0
+True,ordinary/repeat-00/native-plain,0,10,0,0
+True,ordinary/repeat-01/compiled-plain,1,10,2,0
+True,ordinary/repeat-01/native-plain,0,10,0,0

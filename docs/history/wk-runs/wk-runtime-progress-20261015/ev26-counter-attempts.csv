@@ -1,0 +1,5 @@
+primary,arm,entries,observed_returns,omitted_returns,upper_bits_present,width_correct
+True,compiled-counted,350484,350484,0,147456,True
+True,native-counted,393222,393222,0,172032,True
+False,compiled-counted,356706,209250,147456,,False
+False,native-counted,393222,221190,172032,,False
