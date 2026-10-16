@@ -335,3 +335,7 @@ Coordinator (2026-10-15): add two columns to the target-module and BusyBox lines
 Coordinator plan:
 - Activation works like linking. At switch time the framework resolves each function once and updates its call sites (or a single call slot), the way a linker or the kernel's static_call does. Calls then go straight to the compiled code, with nothing added on the per-call path. Quiescence and version checks happen only at switch time.
 - Scale: every admitted function is put in place automatically by that framework, first all admitted kernel/sched and BusyBox functions, then every admitted function in the image. The in-place count must grow by orders of magnitude, not one function at a time.
+
+> 中位数比原生多 0–120 纳秒。切换这一下本身的开销还没单独测。我觉得不需要测, 你看到就知道啥问题了? 让 assistant 直接去看代码 — 那么开销小得多?
+
+Coordinator: no further timing studies for now. Read the actual code instead: the JIT output and the call path of the functions with the largest gaps, compared instruction by instruction with the native function. Remove every extra instruction by design. Target: within a few nanoseconds of native.
