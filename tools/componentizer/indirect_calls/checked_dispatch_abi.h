@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "checked_source_abi.h"
+#include "checked_null_formals.h"
 namespace ebpfos {
 // Wide calls keep every pointer in an ordinary typed argument register. Only
 // integer bits and the function address enter the initialized scalar buffer.
@@ -8,14 +9,19 @@ namespace ebpfos {
 // through its complete scalar-only record size when four pointers use r1-r4.
 struct CheckedDispatchABI {
   FunctionType *source;
+  unsigned nullMask=0;
   bool packed,status,fixed=false,valid=true;
   SmallVector<unsigned,8> pointers,scalars;
-  explicit CheckedDispatchABI(FunctionType *source,bool status=false):source(source),packed(status || source->getNumParams()>4),status(status) {
+  explicit CheckedDispatchABI(FunctionType *source,bool status=false,unsigned nullMask=0):source(source),nullMask(nullMask),packed(status || source->getNumParams()>4 || nullMask),status(status) {
+    if(nullMask && (source->getNumParams()>16 || (nullMask>>source->getNumParams()) || !status))valid=false;
     for(unsigned i=0;i<source->getNumParams();++i) {
       auto *type=source->getParamType(i);
-      if(type->isPointerTy() && !type->getPointerAddressSpace())pointers.push_back(i);
+      if(type->isPointerTy() && !type->getPointerAddressSpace()) {
+        if(!(nullMask && i<16 && (nullMask&(1u<<i))))pointers.push_back(i);
+      }
       else if(type->isIntegerTy() && type->getIntegerBitWidth()<=64)scalars.push_back(i);
       else valid=false;
+      if(nullMask && i<16 && (nullMask&(1u<<i)) && !type->isPointerTy())valid=false;
     }
     fixed=status && pointers.size()==4;
     valid &= !source->isVarArg() && (!packed || pointers.size()+1+unsigned(!fixed)<=5);

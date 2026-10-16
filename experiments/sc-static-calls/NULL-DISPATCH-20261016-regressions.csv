@@ -1,0 +1,3 @@
+cohort,check,value,source
+BusyBox025403Z,current SC-owned own-body losses,0,docs/history/wk-runs/wk-busybox-open-scope-20261016T025403Z-result/cohort-changes.csv
+scheduler032528Z,historical full-run SC loss set_sched_topology,admitted and closure-complete,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T032528Z/functions-01.csv

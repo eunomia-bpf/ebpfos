@@ -1,0 +1,14 @@
+function,instruction,prototype,parameters,pointers,contracted_scalars,reason,core,busybox_executed,before,after,entry,source_advanced,admission
+__traceiter_devres_log,22,13420,6,5,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+__vfs_getxattr,31,1447,6,5,,more_than_four_pointer_registers,0,1,refused,refused,,0,WK pending
+__vfs_removexattr,36,1449,8,6,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+__vfs_setxattr,37,1449,8,6,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+ftrace_process_regex,102,6022,6,5,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+hidinput_configure_usage,88,12903,6,6,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+hidinput_configure_usage,1816,12903,6,6,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+irq_create_fwspec_mapping,41,3375,6,5,,more_than_four_pointer_registers,0,0,refused,typed_dispatch_emitted,__ebpfos_checked_status_p3375_null2,1,WK pending
+trigger_process_regex,107,6244,5,5,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+unpack_to_rootfs,101,12985,7,6,,more_than_four_pointer_registers,0,0,refused,typed_dispatch_emitted,__ebpfos_checked_status_p12985_null20,1,WK pending
+vfs_getxattr_alloc,38,1447,6,5,,more_than_four_pointer_registers,0,0,refused,typed_dispatch_emitted,__ebpfos_checked_status_p1447_null16,1,WK pending
+vfs_getxattr_alloc,63,1447,6,5,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending
+vfs_rename,202,8458,6,5,,more_than_four_pointer_registers,0,0,refused,refused,,0,WK pending

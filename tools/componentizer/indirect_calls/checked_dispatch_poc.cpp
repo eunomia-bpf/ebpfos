@@ -105,7 +105,9 @@ int main(int argc,char **argv) {
           } else {row["status"]="refused";++refused;}
           rows.push_back(std::move(row));continue;
         }
-        Function *entry=proto ? dispatch.entry(old->getFunctionType(),proto) : nullptr;
+        unsigned mask=ebpfos::CheckedDispatch::literalNullMask(*old,status);
+        Function *entry=proto && ebpfos::CheckedDispatch::canReplace(*old,status,mask) ?
+          dispatch.entry(old->getFunctionType(),proto,mask) : nullptr;
         if(entry && old->getCallingConv()==CallingConv::C && !old->hasOperandBundles() && !old->isMustTailCall()) {
           auto *import=module->getFunction(entry->getName());
           if(!import)import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),*module);
@@ -126,7 +128,7 @@ int main(int argc,char **argv) {
         rows.push_back(std::move(row));
       }
     }
-    for(auto &[prototype,entry]:dispatch.entries)
+    for(auto *entry:dispatch.allEntries())
       definitions<<"NATIVE_FUNCTION("<<entry->getName().str()<<", "<<entry->getName().str()<<", "
         <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
     for(auto &[name,entry]:dispatch.references)

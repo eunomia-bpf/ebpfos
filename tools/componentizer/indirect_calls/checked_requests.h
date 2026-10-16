@@ -46,7 +46,10 @@ struct CheckedIndirectRequests:PassInfoMixin<CheckedIndirectRequests> {
     {
       ebpfos::CheckedDispatch dispatch(native,types,true);
       for(auto &[call,prototype]:sites.calls)
-        if(prototype && ebpfos::CheckedDispatch::canReplace(*call,true))dispatch.entry(call->getFunctionType(),prototype);
+        if(prototype) {
+          unsigned mask=ebpfos::CheckedDispatch::literalNullMask(*call,true);
+          if(ebpfos::CheckedDispatch::canReplace(*call,true,mask))dispatch.entry(call->getFunctionType(),prototype,mask);
+        }
       for(auto &[call,prototypes]:sites.unionPrototypes)
         if(ebpfos::CheckedDispatch::canReplace(*call,true))for(unsigned prototype:prototypes)
           dispatch.entry(call->getFunctionType(),prototype);

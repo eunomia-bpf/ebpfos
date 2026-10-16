@@ -1,0 +1,12 @@
+function,wide_sites,sites_advanced,remaining_wide_sites,admitted,lost_source_results
+__traceiter_devres_log,1,0,1,unmeasured,0
+__vfs_getxattr,1,0,1,unmeasured,0
+__vfs_removexattr,1,0,1,unmeasured,0
+__vfs_setxattr,1,0,1,unmeasured,0
+ftrace_process_regex,1,0,1,unmeasured,0
+hidinput_configure_usage,2,0,2,unmeasured,0
+irq_create_fwspec_mapping,1,1,0,unmeasured,0
+trigger_process_regex,1,0,1,unmeasured,0
+unpack_to_rootfs,1,1,0,unmeasured,0
+vfs_getxattr_alloc,2,1,1,unmeasured,0
+vfs_rename,1,0,1,unmeasured,0

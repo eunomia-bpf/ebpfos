@@ -1,0 +1,12 @@
+function,core_reverse_reach,image_reverse_reach,busybox_reverse_reach,source_sites_advanced,reach_is_admission_gain
+__vfs_getxattr,0,100,18,0,False
+__vfs_removexattr,0,104,16,0,False
+__vfs_setxattr,0,14,0,0,False
+trigger_process_regex,0,14,0,0,False
+vfs_getxattr_alloc,0,13,0,1,False
+vfs_rename,0,7,0,0,False
+hidinput_configure_usage,0,6,0,0,False
+ftrace_process_regex,0,5,0,0,False
+irq_create_fwspec_mapping,0,2,0,1,False
+unpack_to_rootfs,0,2,0,1,False
+__traceiter_devres_log,0,1,0,0,False

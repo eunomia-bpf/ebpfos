@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "llvm/ADT/StringRef.h"
+namespace ebpfos {
+inline unsigned checkedEntryNullMask(llvm::StringRef name) {
+  auto at=name.find("_null");if(at==llvm::StringRef::npos)return 0;
+  unsigned mask=0;auto suffix=name.substr(at+5);
+  return !suffix.empty() && !suffix.getAsInteger(10,mask) && mask && mask<=65535 ? mask : ~0U;
+}
+}

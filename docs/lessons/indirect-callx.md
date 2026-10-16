@@ -932,3 +932,20 @@ changed facts miss it. Historical replays keep absent facts rather than
 inheriting new expected types. All28 host controls pass; existing full source
 prototype and runtime target checks stay mandatory. WK must consume the input
 in its next coalesced run; no new original admission is inferred.
+
+
+### Literal NULLs do not consume checked-dispatch pointer registers, 2026-10-16
+
+The [complete13-site wide-call group](../../experiments/sc-static-calls/NULL-DISPATCH-20261016.md)
+contains3 calls with enough literal NULLs to fit the existing five-register
+kfunc ABI. Keep the entire C prototype in the target witness;reconstruct those
+NULLs in native code and leave every live data pointer typed. Non-NULL,poison,
+frozen and contracted formals do not establish that projection. Distinct
+entry names and the same optional null_mask in producer,exporter,importer and
+read-only census retain the full witness identity;source BTF IDs alone do not
+name a projected entry. Actual emitted BTF confirms5 native arguments and
+6/7 witness arguments;53 new/381 existing controls pass. The8,192-pair host
+transport check uses a guard stand-in and proves neither L1 membership nor
+admission. Existing calls/references and six native functions stay unchanged;
+three registrations and fresh WK measurement remain pending. Initial
+Twine-to-StringRef control compilation failed and is retained separately.

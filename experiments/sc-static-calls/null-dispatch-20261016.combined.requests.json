@@ -1,0 +1,11774 @@
+{
+  "checked_status": true,
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 71,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 76,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 79,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 88,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 102,
+      "result": "i16"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 104,
+      "result": "i16"
+    },
+    {
+      "parameters": [],
+      "prototype": 112,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 125,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 142,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 145,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 147,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 162,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 164,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 169,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 174,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 176,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 178,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 191,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 193,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 197,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 200,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 230,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 234,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 238,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 240,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 271,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 275,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 278,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 294,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 310,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 318,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 324,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 326,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 331,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 346,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 349,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 351,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 371,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 405,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 429,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 436,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 439,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 465,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 477,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 483,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 494,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 506,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 549,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 551,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 553,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 555,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 557,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 559,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 564,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 566,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 568,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 570,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 572,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 574,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 576,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 578,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 580,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 582,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 585,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 587,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 592,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 594,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 596,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 598,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 602,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 606,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 608,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 610,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 612,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 617,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 620,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 622,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 625,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 628,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 630,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 633,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 635,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 641,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 643,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 647,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 649,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 651,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 656,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 671,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 677,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 689,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 693,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1",
+        "ptr"
+      ],
+      "prototype": 699,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i16"
+      ],
+      "prototype": 701,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 703,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 705,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 707,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 711,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 713,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 717,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 719,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 724,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 726,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 728,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 730,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 734,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 759,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 761,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 763,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 765,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 767,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 801,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 803,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 821,
+      "result": "void"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 886,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 888,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 898,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 904,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 908,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 912,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 947,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 949,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 966,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 968,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 972,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 983,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 985,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 994,
+      "result": "void"
+    },
+    {
+      "parameters": [],
+      "prototype": 998,
+      "result": "i1"
+    },
+    {
+      "parameters": [],
+      "prototype": 1000,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1008,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1010,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1102,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1104,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1106,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1108,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1110,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1112,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1114,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1116,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 1118,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i1"
+      ],
+      "prototype": 1120,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 1122,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1129,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1131,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 1133,
+      "result": "i32"
+    },
+    {
+      "parameters": [],
+      "prototype": 1159,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1161,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1171,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 1184,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1190,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1192,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 1196,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1209,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1219,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1235,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 1239,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1241,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1243,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1247,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1249,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 1251,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1253,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 1271,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1293,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 1295,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1297,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1299,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1301,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1303,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1305,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 1310,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1312,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1314,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1316,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1322,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1324,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1326,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1328,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1342,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1349,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1355,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1367,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1377,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 1379,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1388,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1394,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1445,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1463,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 1468,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1470,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i16",
+        "i1"
+      ],
+      "prototype": 1489,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1495,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1513,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 1516,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i16"
+      ],
+      "prototype": 1518,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i16"
+      ],
+      "prototype": 1520,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1529,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1538,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1544,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1548,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i32",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1553,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 1559,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1565,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1567,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1581,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1583,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1585,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1607,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1610,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1612,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1614,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1616,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 1618,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1624,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 1629,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1647,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 1651,
+      "result": "i32"
+    },
+    {
+      "parameters": [],
+      "prototype": 1659,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 1693,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2215,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2218,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "prototype": 2367,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2461,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 2463,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2465,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2467,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2471,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2473,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 2480,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2482,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2484,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2486,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2488,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2490,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2492,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 2494,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2496,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 2498,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2502,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 2506,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 2508,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 2510,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2512,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 2514,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2516,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2519,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2522,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2525,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2530,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2532,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2534,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2536,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 2538,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2540,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2610,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2613,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2615,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 2708,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i1"
+      ],
+      "prototype": 2711,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 2713,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 2715,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2717,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 2719,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2724,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2726,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2731,
+      "result": "i64"
+    },
+    {
+      "parameters": [],
+      "prototype": 2744,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 2746,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 2750,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 2753,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 2851,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 2875,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3336,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3339,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 3341,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3343,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 3345,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3347,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 3352,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i1"
+      ],
+      "prototype": 3354,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3356,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 3365,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 3367,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 3371,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 3373,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 3377,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 3379,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3383,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3385,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3387,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3397,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3400,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 3407,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3433,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3436,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3438,
+      "result": "void"
+    },
+    {
+      "parameters": [],
+      "prototype": 3469,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 3488,
+      "result": "void"
+    },
+    {
+      "parameters": [],
+      "prototype": 3492,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3494,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3497,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64"
+      ],
+      "prototype": 3501,
+      "result": "i1"
+    },
+    {
+      "parameters": [],
+      "prototype": 3503,
+      "result": "i8"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "prototype": 3516,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 3519,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 3521,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3579,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 3582,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 3670,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3676,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64",
+        "ptr"
+      ],
+      "prototype": 3678,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "ptr"
+      ],
+      "prototype": 3680,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3684,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3686,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3715,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3717,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3719,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 3721,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 3782,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3784,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 3866,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 4053,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 4055,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 4087,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 4090,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 4111,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 4113,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4133,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 4137,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 4140,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4143,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 4182,
+      "result": "i32"
+    },
+    {
+      "parameters": [],
+      "prototype": 4184,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "prototype": 4186,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 4190,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4192,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 4194,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i64",
+        "i32"
+      ],
+      "prototype": 4196,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32",
+        "i1"
+      ],
+      "prototype": 4198,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4218,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4268,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4270,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4272,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4305,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "i64",
+        "ptr"
+      ],
+      "prototype": 4400,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4402,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4474,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 4480,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 4495,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i1"
+      ],
+      "prototype": 4502,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4520,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4522,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4524,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4554,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 4563,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4565,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4591,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 4597,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 4600,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4616,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4620,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 4624,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 4626,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4628,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4631,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 4633,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4734,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4736,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4747,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4803,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4844,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4858,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4886,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4924,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 4930,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4961,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4963,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4965,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4967,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4969,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4971,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4973,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4975,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 4977,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 4979,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4981,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4983,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4985,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4988,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4990,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4992,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 4994,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4996,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5000,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 5082,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5164,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5174,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5177,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 5186,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5254,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5257,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5297,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5299,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5368,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5372,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5374,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5376,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 5378,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5380,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5384,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5386,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5389,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5467,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5508,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5511,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5513,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1",
+        "ptr"
+      ],
+      "prototype": 5515,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5517,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5677,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5693,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5698,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5818,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5836,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5844,
+      "result": "void"
+    },
+    {
+      "parameters": [],
+      "prototype": 5849,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5852,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5855,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5893,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5936,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5942,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5944,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5948,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 5957,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5972,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5988,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5990,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5992,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 5994,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 5996,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5998,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6000,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 6002,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 6004,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6015,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6018,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6039,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6041,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 6043,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6045,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 6085,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6103,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 6153,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6160,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6182,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6184,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6186,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6188,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6227,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6230,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6246,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6248,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6250,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6252,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6254,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6256,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6258,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6260,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6284,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6304,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6306,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6310,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6312,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6314,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6332,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6396,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6407,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6482,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6485,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6487,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6603,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 6612,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 6842,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 6844,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6883,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6891,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7104,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7255,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 7257,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 7331,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7335,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7339,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7341,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr",
+        "i8",
+        "ptr"
+      ],
+      "prototype": 7343,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7348,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "prototype": 7579,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7609,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7635,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 7637,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 7647,
+      "result": "i16"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 7658,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 7663,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7667,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7671,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7673,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7675,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7677,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7679,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7688,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7692,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7694,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 7696,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7698,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 7712,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7932,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7934,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7936,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 7938,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8190,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8192,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8196,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8200,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8220,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8222,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8224,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8228,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8230,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8232,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 8234,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 8236,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8238,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8240,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8242,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8244,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 8246,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8249,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 8252,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 8254,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8262,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8325,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8348,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8350,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 8352,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8362,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8372,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 8376,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8378,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8380,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8382,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8434,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8436,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8438,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 8440,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 8444,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i16",
+        "i1"
+      ],
+      "prototype": 8446,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8448,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8450,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8452,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i16"
+      ],
+      "prototype": 8454,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i16",
+        "i32"
+      ],
+      "prototype": 8456,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8460,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 8463,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 8465,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8479,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8481,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8483,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8489,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8491,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8493,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i32",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8501,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 8505,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8519,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 8521,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 8539,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8543,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8545,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8547,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8607,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8611,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8613,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 8617,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 8619,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 8635,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 8637,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8777,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 8780,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 8989,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 9047,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9178,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 9359,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9363,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "prototype": 9412,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9504,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9533,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9555,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9559,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9561,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9563,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9565,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 9567,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9571,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 9573,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9575,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9626,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9628,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9631,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9741,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9745,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9747,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i16",
+        "ptr"
+      ],
+      "prototype": 9791,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9959,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 9979,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 9981,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 10003,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10049,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10088,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 10090,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10094,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 10097,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 10190,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10192,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10194,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 10208,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 10213,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 10221,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10258,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10260,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 10265,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10339,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10348,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10406,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i16"
+      ],
+      "prototype": 10408,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 10410,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10412,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10414,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10506,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 10508,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 10522,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "prototype": 10525,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 10528,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 10784,
+      "result": "ptr"
+    },
+    {
+      "parameters": [],
+      "prototype": 10994,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 10996,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11007,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11009,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i16",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11011,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11013,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11016,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11018,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i1"
+      ],
+      "prototype": 11020,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11022,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11026,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11029,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i1"
+      ],
+      "prototype": 11031,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11033,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11035,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i32",
+        "i1",
+        "i1",
+        "i1",
+        "i1"
+      ],
+      "prototype": 11037,
+      "result": "i8"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11039,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11057,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i8",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11064,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11092,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11095,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11097,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11099,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11102,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11104,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 11152,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11155,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11158,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11188,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11196,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11199,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11201,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11207,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11223,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11247,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11268,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i1"
+      ],
+      "prototype": 11270,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11275,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 11277,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11309,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11331,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11359,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 11361,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11363,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11365,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11367,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11369,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11373,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11379,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11381,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11396,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11409,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 11421,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 11423,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i64",
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11425,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11427,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11429,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11443,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11488,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11493,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11549,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "i32",
+        "i16",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 11582,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11584,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11586,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11588,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 11596,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i8",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11605,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i8",
+        "ptr"
+      ],
+      "prototype": 11609,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 11618,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 11621,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11625,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11627,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11646,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11650,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11654,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11660,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11662,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i16"
+      ],
+      "prototype": 11664,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11666,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11672,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11674,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11676,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11678,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11682,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11685,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11688,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11690,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11692,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11699,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11727,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11732,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11737,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 11739,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11741,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11743,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11747,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11750,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11764,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11766,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11769,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11785,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11813,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11821,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11823,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11825,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11833,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11835,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11837,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11839,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11841,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i8"
+      ],
+      "prototype": 11996,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12042,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12078,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 12080,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12082,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12084,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12086,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12088,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 12090,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 12092,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12094,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12096,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 12098,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12100,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12105,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 12110,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12112,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12114,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12116,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 12118,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 12127,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12145,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12152,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12155,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12234,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12236,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 12239,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12245,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12257,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12302,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 12304,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12309,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12311,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12314,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12338,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12342,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12344,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12346,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12348,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12351,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12353,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12358,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12360,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12362,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12370,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12374,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12398,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 12400,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12406,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12408,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12414,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12418,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12424,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12426,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12428,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12431,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12441,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12458,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12460,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12463,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12467,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 12485,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12487,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12489,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i32"
+      ],
+      "prototype": 12494,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12496,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i8",
+        "i8",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12509,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i32"
+      ],
+      "prototype": 12526,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 12528,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12537,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12584,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 12592,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12596,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12599,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12601,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12603,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12605,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12609,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12611,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12643,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12647,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i8",
+        "ptr"
+      ],
+      "prototype": 12670,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 12676,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 12678,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12680,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12684,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12707,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 12709,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12711,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12737,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12739,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12741,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12746,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12749,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 12751,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12757,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 12760,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12762,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 12764,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 12766,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 12768,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12772,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12774,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12819,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12821,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12837,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12839,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12841,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12843,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12846,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12850,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12852,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12863,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 12885,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12887,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12889,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12893,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12897,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12899,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12901,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12905,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12907,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 12911,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12917,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "ptr",
+        "i64",
+        "i8",
+        "i32"
+      ],
+      "prototype": 12919,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12921,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12927,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 12929,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 12987,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13012,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13058,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13064,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13066,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64"
+      ],
+      "prototype": 13131,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13394,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13395,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i8",
+        "i1",
+        "i32"
+      ],
+      "prototype": 13396,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i8",
+        "i8",
+        "i8",
+        "i8",
+        "i1",
+        "i1"
+      ],
+      "prototype": 13397,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i8",
+        "i8",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "i1"
+      ],
+      "prototype": 13398,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13399,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13400,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13401,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13402,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13403,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13404,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13405,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13406,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13407,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13408,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13409,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i1"
+      ],
+      "prototype": 13410,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13411,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13412,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13413,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13414,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13415,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13416,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13417,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13418,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13419,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i32",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13421,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13422,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13423,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13424,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13425,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13426,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13427,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13429,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13430,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13431,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13432,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13433,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13434,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13435,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13436,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13437,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13438,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13439,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13440,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13441,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13442,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13443,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13444,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i1"
+      ],
+      "prototype": 13445,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13446,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i1"
+      ],
+      "prototype": 13447,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13448,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13449,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13450,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13451,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13452,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13453,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13454,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13455,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13456,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13457,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13458,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13459,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13460,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13461,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13462,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13463,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13464,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13465,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13466,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13467,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13468,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13469,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13470,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13471,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13472,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13473,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13474,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13475,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13476,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13477,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13478,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13479,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13480,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13481,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13482,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13483,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13484,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i64",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13485,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13486,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13487,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13488,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13489,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13490,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13491,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13492,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13493,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13494,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13495,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13496,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13497,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13498,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13499,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13500,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1",
+        "i1"
+      ],
+      "prototype": 13501,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13502,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13503,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13504,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13505,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13506,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13507,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13508,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13509,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13510,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13511,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13512,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13513,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13514,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i1",
+        "i1",
+        "i64",
+        "i64",
+        "ptr",
+        "i32",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13515,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1",
+        "i1",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13516,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13517,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13518,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13519,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13520,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13521,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13522,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13523,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "i64",
+        "i32",
+        "i1"
+      ],
+      "prototype": 13524,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13525,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13526,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i8"
+      ],
+      "prototype": 13527,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13528,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13529,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13530,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13531,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13532,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13533,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13534,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13535,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13536,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13537,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13538,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13539,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13540,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13541,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13542,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13543,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13544,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13545,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13546,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13547,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13548,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13549,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13550,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13551,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i1"
+      ],
+      "prototype": 13552,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13553,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13554,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13555,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13556,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13557,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13558,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13559,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13560,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13561,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1",
+        "i32"
+      ],
+      "prototype": 13562,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13563,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13564,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13565,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 13566,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i1",
+        "i1",
+        "i1"
+      ],
+      "prototype": 13567,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i1",
+        "i32"
+      ],
+      "prototype": 13568,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13569,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13570,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i1"
+      ],
+      "prototype": 13571,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13572,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13573,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i1",
+        "i32"
+      ],
+      "prototype": 13574,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i1",
+        "i1"
+      ],
+      "prototype": 13575,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13576,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13577,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13578,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13579,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13580,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13581,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13582,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13583,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13584,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13585,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13586,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13587,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 13588,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13589,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13590,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13591,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13592,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13593,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13594,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13595,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13596,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13597,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13598,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13599,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 14230,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 14231,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 14232,
+      "result": "void"
+    },
+    {
+      "null_mask": 2,
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 3375,
+      "result": "i32"
+    },
+    {
+      "null_mask": 16,
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 1447,
+      "result": "i32"
+    },
+    {
+      "null_mask": 20,
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12985,
+      "result": "i32"
+    }
+  ],
+  "references": [
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13304,
+      "result": "i64",
+      "symbol": "__acpi_processor_get_throttling"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13334,
+      "result": "i32",
+      "symbol": "__balance_push_cpu_stop"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 13353,
+      "result": "i64",
+      "symbol": "__bpf_call_base"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "__devm_mbox_controller_unregister"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13887,
+      "result": "i32",
+      "symbol": "__driver_attach"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13685,
+      "result": "void",
+      "symbol": "__driver_attach_async_helper"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14192,
+      "result": "void",
+      "symbol": "__perf_event_period"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14200,
+      "result": "i32",
+      "symbol": "__perf_pmu_output_stop"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14217,
+      "result": "void",
+      "symbol": "__pollwait"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14253,
+      "result": "void",
+      "symbol": "__put_task_struct_rcu_cb"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14121,
+      "result": "void",
+      "symbol": "__rdmsr_on_cpu"
+    },
+    {
+      "parameters": [],
+      "prototype": 14371,
+      "result": "i64",
+      "symbol": "__static_call_return0"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14121,
+      "result": "void",
+      "symbol": "__wrmsr_on_cpu"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_perf_event_disable"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_perf_event_enable"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_perf_event_reset"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_x86_pmu_read"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 14823,
+      "result": "i32",
+      "symbol": "acpi_battery_get_property"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14832,
+      "result": "i32",
+      "symbol": "acpi_bus_attach"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14845,
+      "result": "i32",
+      "symbol": "acpi_bus_offline"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14845,
+      "result": "i32",
+      "symbol": "acpi_bus_online"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14846,
+      "result": "i32",
+      "symbol": "acpi_bus_post_eject"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 14877,
+      "result": "i64",
+      "symbol": "acpi_data_show"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14888,
+      "result": "i32",
+      "symbol": "acpi_dev_for_one_check"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15014,
+      "result": "void",
+      "symbol": "acpi_ev_asynch_execute_gpe_method"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 14804,
+      "result": "void",
+      "symbol": "acpi_notify_device"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15375,
+      "result": "i32",
+      "symbol": "acpi_parse_sbf"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13304,
+      "result": "i64",
+      "symbol": "acpi_processor_throttling_fn"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 15501,
+      "result": "i32",
+      "symbol": "acpi_scan_check_and_detach"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14847,
+      "result": "void",
+      "symbol": "acpi_scan_drop_device"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13950,
+      "result": "i32",
+      "symbol": "active_load_balance_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15806,
+      "result": "void",
+      "symbol": "alps_disconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "alps_poll"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15818,
+      "result": "i32",
+      "symbol": "alps_process_byte"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "alps_reconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "alps_register_bare_ps2_mouse"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 15881,
+      "result": "i32",
+      "symbol": "anon_transport_dummy_function"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16064,
+      "result": "void",
+      "symbol": "attribute_container_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 16072,
+      "result": "i32",
+      "symbol": "autoremove_wake_function"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "bpf_link_defer_dealloc_rcu_gp"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16690,
+      "result": "i32",
+      "symbol": "bpf_sock_convert_ctx_access"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16690,
+      "result": "i32",
+      "symbol": "bpf_tcp_sock_convert_ctx_access"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16690,
+      "result": "i32",
+      "symbol": "bpf_xdp_sock_convert_ctx_access"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16876,
+      "result": "void",
+      "symbol": "btf_seq_show"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16876,
+      "result": "void",
+      "symbol": "btf_snprintf_show"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "bucket_table_free_rcu"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16964,
+      "result": "void",
+      "symbol": "call_rcu"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 17009,
+      "result": "void",
+      "symbol": "card_remove"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 17009,
+      "result": "void",
+      "symbol": "card_remove_first"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 17403,
+      "result": "i32",
+      "symbol": "cpufreq_notifier_max"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 17403,
+      "result": "i32",
+      "symbol": "cpufreq_notifier_min"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 17555,
+      "result": "void",
+      "symbol": "default_calc_sets"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 17563,
+      "result": "i32",
+      "symbol": "default_wake_function"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 17568,
+      "result": "void",
+      "symbol": "delay_halt"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64"
+      ],
+      "prototype": 17570,
+      "result": "void",
+      "symbol": "delay_halt_tpause"
+    },
+    {
+      "parameters": [
+        "i64"
+      ],
+      "prototype": 17572,
+      "result": "void",
+      "symbol": "delay_tsc"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15808,
+      "result": "void",
+      "symbol": "delayed_work_timer_fn"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "destroy_sched_domains_rcu"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17620,
+      "result": "i32",
+      "symbol": "device_check_offline"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17649,
+      "result": "i32",
+      "symbol": "device_match_name"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_attr_group_remove"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17692,
+      "result": "i32",
+      "symbol": "devm_input_device_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_input_device_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_input_device_unregister"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17694,
+      "result": "i32",
+      "symbol": "devm_ioport_map_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_ioport_map_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17694,
+      "result": "i32",
+      "symbol": "devm_ioremap_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_ioremap_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_irq_desc_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_irq_domain_remove"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17700,
+      "result": "i32",
+      "symbol": "devm_irq_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_irq_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_kfree_strarray"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17692,
+      "result": "i32",
+      "symbol": "devm_kmalloc_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_kmalloc_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17694,
+      "result": "i32",
+      "symbol": "devm_memremap_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_memremap_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17715,
+      "result": "i32",
+      "symbol": "devm_pages_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_pages_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_platform_get_irqs_affinity_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_platform_profile_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_power_supply_put"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_power_supply_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17723,
+      "result": "i32",
+      "symbol": "devm_region_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_region_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17700,
+      "result": "i32",
+      "symbol": "devm_resource_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17733,
+      "result": "void",
+      "symbol": "devm_resource_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_unregister_reboot_notifier"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17764,
+      "result": "i32",
+      "symbol": "direct_splice_actor"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15739,
+      "result": "i32",
+      "symbol": "dl_task_timer"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17723,
+      "result": "i32",
+      "symbol": "dmam_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17723,
+      "result": "i32",
+      "symbol": "dmam_pool_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "dmam_pool_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "dmam_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 17902,
+      "result": "i32",
+      "symbol": "do_proc_int_conv"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 17902,
+      "result": "i32",
+      "symbol": "do_proc_int_conv_minmax"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 17904,
+      "result": "i32",
+      "symbol": "do_proc_uint_conv"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 17680,
+      "result": "void",
+      "symbol": "dr_node_free"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 15683,
+      "result": "void",
+      "symbol": "dr_node_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17983,
+      "result": "i32",
+      "symbol": "dummy_cmp"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18119,
+      "result": "void",
+      "symbol": "ebpfos_fops_bridge_poll"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 17538,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_llseek"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18128,
+      "result": "i32",
+      "symbol": "ebpfos_fops_route_poll"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 16082,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_read"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18129,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_read_iter"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16695,
+      "result": "i32",
+      "symbol": "ebpfos_fops_route_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 17142,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_write"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18129,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_write_iter"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 18216,
+      "result": "void",
+      "symbol": "error"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14200,
+      "result": "i32",
+      "symbol": "event_function.11313"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18292,
+      "result": "ptr",
+      "symbol": "fair_server_pick_task"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64"
+      ],
+      "prototype": 18481,
+      "result": "i64",
+      "symbol": "flush_buffer"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18508,
+      "result": "ptr",
+      "symbol": "folio_lock_anon_vma_read"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 18511,
+      "result": "i32",
+      "symbol": "folio_not_mapped"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "free_asym_cap_entry"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "free_ei_rcu"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "free_event_rcu"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "free_rootdomain"
+    },
+    {
+      "parameters": [
+        "i64",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 15930,
+      "result": "void",
+      "symbol": "function_trace_probe_call"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18823,
+      "result": "i32",
+      "symbol": "generic_parse_monolithic"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13705,
+      "result": "void",
+      "symbol": "handle_bad_irq"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13705,
+      "result": "void",
+      "symbol": "handle_edge_irq"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13705,
+      "result": "void",
+      "symbol": "handle_level_irq"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "handle_update"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14029,
+      "result": "void",
+      "symbol": "hidinput_close"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19070,
+      "result": "i32",
+      "symbol": "hidinput_getkeycode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 16038,
+      "result": "i32",
+      "symbol": "hidinput_input_event"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "hidinput_led_worker"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19074,
+      "result": "i32",
+      "symbol": "hidinput_open"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19076,
+      "result": "i32",
+      "symbol": "hidinput_setkeycode"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "hw_perf_event_destroy"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "hw_perf_lbr_event_destroy"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "i_callback"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15739,
+      "result": "i32",
+      "symbol": "idle_inject_timer_fn"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15739,
+      "result": "i32",
+      "symbol": "inactive_task_timer"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19070,
+      "result": "i32",
+      "symbol": "input_default_getkeycode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19076,
+      "result": "i32",
+      "symbol": "input_default_setkeycode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 19293,
+      "result": "i32",
+      "symbol": "input_handle_events_default"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 19293,
+      "result": "i32",
+      "symbol": "input_handle_events_filter"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 19293,
+      "result": "i32",
+      "symbol": "input_handle_events_null"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15808,
+      "result": "void",
+      "symbol": "input_repeat_key"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "irq_affinity_notify"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 15249,
+      "result": "i32",
+      "symbol": "irq_default_primary_handler"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 15249,
+      "result": "i32",
+      "symbol": "irq_forced_secondary_handler"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 15249,
+      "result": "i32",
+      "symbol": "irq_nested_primary_handler"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 16471,
+      "result": "void",
+      "symbol": "jit_fill_hole"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 15134,
+      "result": "i32",
+      "symbol": "kfunc_desc_cmp_by_imm_off"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19397,
+      "result": "void",
+      "symbol": "klist_children_get"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19397,
+      "result": "void",
+      "symbol": "klist_children_put"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19869,
+      "result": "i32",
+      "symbol": "kthread_worker_fn"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "kvfree_rcu_cb"
+    },
+    {
+      "parameters": [
+        "i64",
+        "ptr"
+      ],
+      "prototype": 19094,
+      "result": "i32",
+      "symbol": "lapic_next_deadline"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19971,
+      "result": "void",
+      "symbol": "lru_add"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13950,
+      "result": "i32",
+      "symbol": "migration_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13319,
+      "result": "void",
+      "symbol": "min_vruntime_cb_rotate"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 20342,
+      "result": "void",
+      "symbol": "nmi_raise_cpu_backtrace"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr"
+      ],
+      "prototype": 20345,
+      "result": "i32",
+      "symbol": "no_action"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 19144,
+      "result": "i64",
+      "symbol": "no_blink"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 15677,
+      "result": "i16",
+      "symbol": "not_visible"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20367,
+      "result": "i32",
+      "symbol": "ns_cmp"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20367,
+      "result": "i32",
+      "symbol": "ns_cmp_owner"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20367,
+      "result": "i32",
+      "symbol": "ns_cmp_unified"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 20554,
+      "result": "void",
+      "symbol": "percpu_ref_noop_confirm_switch"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "percpu_ref_switch_to_atomic_rcu"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "perf_event_addr_filters_apply"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14195,
+      "result": "void",
+      "symbol": "perf_event_mmap_output"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14805,
+      "result": "i32",
+      "symbol": "platform_probe_fail"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20853,
+      "result": "i32",
+      "symbol": "power_supply_match_device_fwnode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_map_files_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_ns_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_pid_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_pident_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_task_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21041,
+      "result": "i32",
+      "symbol": "propagate_has_child_subreaper"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15806,
+      "result": "void",
+      "symbol": "ps2pp_disconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15818,
+      "result": "i32",
+      "symbol": "ps2pp_process_byte"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 18491,
+      "result": "void",
+      "symbol": "ps2pp_set_resolution"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "psmouse_poll"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i32"
+      ],
+      "prototype": 16039,
+      "result": "i32",
+      "symbol": "psmouse_pre_receive_byte"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15818,
+      "result": "i32",
+      "symbol": "psmouse_process_byte"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 16040,
+      "result": "void",
+      "symbol": "psmouse_receive_byte"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "psmouse_resync"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 17505,
+      "result": "void",
+      "symbol": "psmouse_set_rate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 18491,
+      "result": "void",
+      "symbol": "psmouse_set_resolution"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 18492,
+      "result": "void",
+      "symbol": "psmouse_set_scale"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16953,
+      "result": "void",
+      "symbol": "pull_dl_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16953,
+      "result": "void",
+      "symbol": "pull_rt_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13334,
+      "result": "i32",
+      "symbol": "push_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13804,
+      "result": "void",
+      "symbol": "push_dl_tasks"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13804,
+      "result": "void",
+      "symbol": "push_rt_tasks"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "radix_tree_node_rcu_free"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 21235,
+      "result": "i1",
+      "symbol": "rb_wait_once"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "rcu_free_old_probes"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21017,
+      "result": "i64",
+      "symbol": "redirected_tty_write"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13611,
+      "result": "void",
+      "symbol": "remote_function"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21441,
+      "result": "void",
+      "symbol": "rgb_background"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21441,
+      "result": "void",
+      "symbol": "rgb_foreground"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21514,
+      "result": "i1",
+      "symbol": "rt_task_fits_capacity"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14062,
+      "result": "void",
+      "symbol": "rto_push_irq_work_func"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void",
+      "symbol": "run_timer_softirq"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void",
+      "symbol": "sched_balance_softirq"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13316,
+      "result": "void",
+      "symbol": "sched_ttwu_pending"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 21655,
+      "result": "i32",
+      "symbol": "serial8250_em485_handle_start_tx"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 21655,
+      "result": "i32",
+      "symbol": "serial8250_em485_handle_stop_tx"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 18045,
+      "result": "i32",
+      "symbol": "serial8250_tx_threshold_handle_irq"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "serial_8250_overrun_backoff_work"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14902,
+      "result": "i32",
+      "symbol": "serial_match_port"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19702,
+      "result": "i32",
+      "symbol": "set_anon_super_fc"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_find_vma_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17848,
+      "result": "i32",
+      "symbol": "set_init_arg"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_loop_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_map_elem_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_timer_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_user_ringbuf_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 21840,
+      "result": "i64",
+      "symbol": "shmem_get_unmapped_area"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13950,
+      "result": "i32",
+      "symbol": "smpboot_thread_fn"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16142,
+      "result": "void",
+      "symbol": "sugov_irq_work"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 22125,
+      "result": "void",
+      "symbol": "sugov_update_shared"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 22125,
+      "result": "void",
+      "symbol": "sugov_update_single_freq"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 22125,
+      "result": "void",
+      "symbol": "sugov_update_single_perf"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13825,
+      "result": "void",
+      "symbol": "sugov_work"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 22227,
+      "result": "i32",
+      "symbol": "take_cpu_down"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 22272,
+      "result": "void",
+      "symbol": "text_poke_memcpy"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "thermal_cooling_device_release"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13852,
+      "result": "void",
+      "symbol": "thermal_zone_device_critical"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 22303,
+      "result": "i32",
+      "symbol": "this_tty"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void",
+      "symbol": "tp_stub_func"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 18205,
+      "result": "i32",
+      "symbol": "trace_uprobe_register"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 22553,
+      "result": "void",
+      "symbol": "tracing_spd_release_pipe"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15806,
+      "result": "void",
+      "symbol": "trackpoint_disconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "trackpoint_reconnect"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14820,
+      "result": "i64",
+      "symbol": "trip_point_show"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 18515,
+      "result": "i1",
+      "symbol": "try_to_unmap_one"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 19127,
+      "result": "i64",
+      "symbol": "tty_ioctl"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19131,
+      "result": "i64",
+      "symbol": "tty_write"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17848,
+      "result": "i32",
+      "symbol": "unknown_bootoption"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "unwind_deferred_task_work"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 22814,
+      "result": "i1",
+      "symbol": "uprobe_multi_link_filter"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 22811,
+      "result": "i32",
+      "symbol": "uprobe_multi_link_handler"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 22815,
+      "result": "i32",
+      "symbol": "uprobe_multi_link_ret_handler"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 22851,
+      "result": "i32",
+      "symbol": "var_wake_function"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13601,
+      "result": "void",
+      "symbol": "vc_SAK"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 22851,
+      "result": "i32",
+      "symbol": "wake_bit_function"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "wakeme_after_rcu"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14820,
+      "result": "i64",
+      "symbol": "weight_show"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 14821,
+      "result": "i64",
+      "symbol": "weight_store"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 16072,
+      "result": "i32",
+      "symbol": "woken_wake_function"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void",
+      "symbol": "x86_late_time_init"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15729,
+      "result": "i32",
+      "symbol": "x86_perf_event_set_period"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19360,
+      "result": "i64",
+      "symbol": "x86_perf_event_update"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 15402,
+      "result": "i32",
+      "symbol": "x86_pmu_dead_cpu"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 15402,
+      "result": "i32",
+      "symbol": "x86_pmu_dying_cpu"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 15402,
+      "result": "i32",
+      "symbol": "x86_pmu_online_cpu"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 15402,
+      "result": "i32",
+      "symbol": "x86_pmu_prepare_cpu"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 15402,
+      "result": "i32",
+      "symbol": "x86_pmu_starting_cpu"
+    }
+  ]
+}

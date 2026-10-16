@@ -1,0 +1,4 @@
+entry,prototype,function,instruction,stock_equivalent,choice,registration
+__ebpfos_checked_status_p3375_null2,3375,irq_create_fwspec_mapping,41,none: bpf_loop invokes a BPF callback and has different return semantics,existing L1 checked-status generator; full prototype retained; NULL formals reconstructed,P/WK pending
+__ebpfos_checked_status_p12985_null20,12985,unpack_to_rootfs,101,none: bpf_loop invokes a BPF callback and has different return semantics,existing L1 checked-status generator; full prototype retained; NULL formals reconstructed,P/WK pending
+__ebpfos_checked_status_p1447_null16,1447,vfs_getxattr_alloc,38,none: bpf_loop invokes a BPF callback and has different return semantics,existing L1 checked-status generator; full prototype retained; NULL formals reconstructed,P/WK pending

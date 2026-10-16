@@ -65,8 +65,12 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
     auto id=row->getInteger("prototype");auto *physical=shape(*row);
     if(!id || *id<=0 || uint64_t(*id)>UINT32_MAX || !physical)
       report_fatal_error("malformed checked dispatch register ABI");
-    auto *entry=dispatch.entry(physical,unsigned(*id));
+    if(row->get("null_mask") && !row->getInteger("null_mask"))report_fatal_error("invalid checked NULL projection");
+    auto mask=row->getInteger("null_mask").value_or(0);
+    if(mask<0 || uint64_t(mask)>65535)report_fatal_error("invalid checked NULL projection");
+    auto *entry=dispatch.entry(physical,unsigned(*id),unsigned(mask));
     json::Object result{{"prototype",*id},{"kind","dispatch"}};
+    if(mask)result["null_mask"]=mask;
     if(entry) {
       result["entry"]=entry->getName();result["status"]="emitted";++entries;
     } else result["status"]="refused";
@@ -120,7 +124,7 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
     }
     rows.push_back(std::move(result));
   }
-  for(auto &[id,entry]:dispatch.entries)
+  for(auto *entry:dispatch.allEntries())
     definitions<<"NATIVE_FUNCTION("<<entry->getName()<<", "<<entry->getName()<<", "
       <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
   for(auto &[name,entry]:dispatch.references)

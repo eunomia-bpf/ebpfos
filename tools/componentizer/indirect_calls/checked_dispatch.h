@@ -7,6 +7,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "checked_dispatch_abi.h"
+#include <memory>
 #include "../plan/asm_terminal_trap.h"
 #include "../plan/koperation_binding.h"
 
@@ -18,6 +19,8 @@ struct CheckedDispatch {
   Module &native;
   ImageTypes &source;
   bool checkedStatus;
+  unsigned nullMask;
+  std::map<unsigned,std::unique_ptr<CheckedDispatch>> projections;
   DIBuilder debug;
   DIFile *file;
   DebugTypes types;
@@ -25,7 +28,7 @@ struct CheckedDispatch {
   std::map<unsigned,FunctionType *> physicalTypes;
   std::map<std::string,Function *> references;
   std::map<std::string,unsigned> referencePrototypes;
-  explicit CheckedDispatch(Module &native,ImageTypes &source,bool checkedStatus=false):native(native),source(source),checkedStatus(checkedStatus),
+  explicit CheckedDispatch(Module &native,ImageTypes &source,bool checkedStatus=false,unsigned nullMask=0):native(native),source(source),checkedStatus(checkedStatus),nullMask(nullMask),
       debug(native),file(debug.createFile("checked_dispatch","compiler")),
       types(source,debug,file,true) {
     debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS checked dispatch",true,"",0);
@@ -63,6 +66,12 @@ struct CheckedDispatch {
   }
   // Requests carry the actual LLVM register ABI as well as the source BTF
   // prototype. BTF alone does not distinguish bool/i1 or optimized formals.
+  SmallVector<Function *,16> allEntries() const {
+    SmallVector<Function *,16> result;
+    for(auto &[id,entry]:entries)result.push_back(entry);
+    for(auto &[mask,child]:projections) {auto entries=child->allEntries();result.append(entries.begin(),entries.end());}
+    return result;
+  }
   json::Object requests() const {
     auto shape=[](FunctionType *type) {
       auto word=[](Type *t)->std::string {
@@ -77,7 +86,11 @@ struct CheckedDispatch {
     json::Array calls,symbols;
     for(auto &[prototype,entry]:entries) {
       auto row=shape(physicalTypes.at(prototype));
-      row["prototype"]=prototype;calls.push_back(std::move(row));
+      row["prototype"]=prototype;if(nullMask)row["null_mask"]=nullMask;calls.push_back(std::move(row));
+    }
+    for(auto &[mask,child]:projections) {
+      auto request=child->requests();
+      for(auto &row:*request.getArray("dispatch"))calls.push_back(std::move(row));
     }
     for(auto &[name,entry]:references) {
       auto row=shape(native.getFunction(name)->getFunctionType());
@@ -126,16 +139,40 @@ struct CheckedDispatch {
       ((btf_is_enum(t) || btf_is_enum64(t)) && btf_kflag(t)));
     return sign ? Attribute::SExt : Attribute::ZExt;
   }
+  static bool nullProjectionSupported(ImageTypes &source,FunctionType *physical,unsigned prototype,unsigned mask) {
+    if(!mask)return true;
+    auto *p=source.image.type(prototype);
+    if(!p || !btf_is_func_proto(p) || btf_vlen(p)!=physical->getNumParams())return false;
+    for(unsigned tagged:source.functionSignatureTags) {
+      auto *type=source.image.type(tagged);
+      if(tagged==prototype || (type && btf_is_func(type) && type->type==prototype))return false;
+    }
+    for(unsigned i=0;i<btf_vlen(p);++i) {
+      StringRef name=btf__name_by_offset(source.image.data,btf_params(p)[i].name_off);
+      if(name.contains("__"))return false;
+      if(i>=16 || !(mask&(1u<<i)))continue;
+      unsigned id=btf_params(p)[i].type;std::set<unsigned> seen;
+      while(id && seen.insert(id).second) {
+        auto *type=source.image.type(id);
+        if(!type || btf_is_type_tag(type) || source.image.storageDeclTags.count(id))return false;
+        if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type))id=type->type;
+        else break;
+      }
+    }
+    return true;
+  }
   bool supported(FunctionType *physical,unsigned prototype,bool dispatch=true) {
     auto *p=source.image.type(prototype);
     CheckedSourceABI sourceABI(source.image,physical,prototype,native.getTargetTriple());
     if(!p || !btf_is_func_proto(p) || physical->isVarArg() ||
        !sourceABI.valid ||
-       (dispatch && !CheckedDispatchABI(physical,checkedStatus).valid) ||
+       (dispatch && !CheckedDispatchABI(physical,checkedStatus,nullMask).valid) ||
        (!physical->getReturnType()->isVoidTy() && !registerType(physical->getReturnType())))return false;
     for(auto *type:physical->params())if(!registerType(type))return false;
     for(unsigned i=0;i<btf_vlen(p);++i)if(!btf_params(p)[i].type)return false;
-    if(dispatch && CheckedDispatchABI(physical,checkedStatus).packed)for(unsigned i=0;i<physical->getNumParams();++i)
+    // Dependent annotations cannot disappear or change argument indices.
+    if(dispatch && !nullProjectionSupported(source,physical,prototype,nullMask))return false;
+    if(dispatch && CheckedDispatchABI(physical,checkedStatus,nullMask).packed)for(unsigned i=0;i<physical->getNumParams();++i)
       if(physical->getParamType(i)->isIntegerTy() &&
          sourceABI.name(prototype,i).find("__")!=std::string::npos)return false;
     auto abi=[&](Type *type,unsigned id) {return checkedRegisterType(source.image,type,id);};
@@ -244,19 +281,25 @@ struct CheckedDispatch {
     if(previousStorage && previousStorage->use_empty())previousStorage->eraseFromParent();
     return {addresses.size(),refused};
   }
-  Function *entry(FunctionType *physical,unsigned prototype) {
+  Function *entry(FunctionType *physical,unsigned prototype,unsigned mask=0) {
+    if(mask && mask!=nullMask) {
+      auto &child=projections[mask];
+      if(!child)child=std::make_unique<CheckedDispatch>(native,source,checkedStatus,mask);
+      return child->entry(physical,prototype,mask);
+    }
     if(!supported(physical,prototype))return nullptr;
     if(auto found=entries.find(prototype);found!=entries.end()) {
       if(physicalTypes.at(prototype)!=physical)return nullptr;
       return found->second;
     }
-    CheckedDispatchABI abi(physical,checkedStatus);
+    CheckedDispatchABI abi(physical,checkedStatus,nullMask);
     CheckedSourceABI sourceABI(source.image,physical,prototype,native.getTargetTriple());
     types.supported=true;
     auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
     if(!types.supported || !signature)return nullptr;
     auto &c=native.getContext();auto *word=Type::getInt64Ty(c);
     std::string stem=(checkedStatus ? "__ebpfos_checked_status_p" : "__ebpfos_checked_p")+std::to_string(prototype);
+    if(nullMask)stem+="_null"+std::to_string(nullMask);
     if(native.getNamedValue(stem) || native.getNamedValue(stem+"_type"))
       report_fatal_error("checked dispatch symbol collision");
     auto describe=[&](Function *f,DISubroutineType *type) {
@@ -292,6 +335,8 @@ struct CheckedDispatch {
     IRBuilder<> b(start);b.SetCurrentDebugLocation(DILocation::get(c,1,0,scope));
     auto guard=native.getOrInsertFunction("ebpfos_checked_function",Type::getInt1Ty(c),word,word);
     Value *target=nullptr,*statusWord=nullptr;SmallVector<Value *> actuals(physical->getNumParams(),nullptr);
+    for(unsigned i=0;i<physical->getNumParams() && i<16;++i)
+      if(nullMask&(1u<<i))actuals[i]=Constant::getNullValue(physical->getParamType(i));
     if(abi.packed) {
       auto *packet=f->getArg(abi.pointers.size());
       auto *read=BasicBlock::Create(c,"packet",f);
@@ -362,8 +407,20 @@ struct CheckedDispatch {
   }
   // These are source-call ABI requirements, shared by request production and
   // rewriting. A request must not claim an unsupported source call is ready.
-  static bool canReplace(const CallInst &old,bool status) {
-    CheckedDispatchABI layout(old.getFunctionType(),status);
+  static unsigned literalNullMask(const CallInst &old,bool status) {
+    if(CheckedDispatchABI(old.getFunctionType(),status).valid || old.arg_size()>16)return 0;
+    unsigned mask=0;
+    for(unsigned i=0;i<old.arg_size();++i)
+      if(isa<ConstantPointerNull>(old.getArgOperand(i)) && !old.paramHasAttr(i,Attribute::NonNull) &&
+         !old.getParamDereferenceableBytes(i))mask|=1u<<i;
+    return mask;
+  }
+  static unsigned entryNullMask(StringRef name) {return checkedEntryNullMask(name);}
+  static bool canReplace(const CallInst &old,bool status,unsigned mask=0) {
+    CheckedDispatchABI layout(old.getFunctionType(),status,mask);
+    if(mask)for(unsigned i=0;i<old.arg_size() && i<16;++i)if(mask&(1u<<i))
+      if(!isa<ConstantPointerNull>(old.getArgOperand(i)) || old.paramHasAttr(i,Attribute::NonNull) ||
+         old.getParamDereferenceableBytes(i))return false;
     if(old.getCallingConv()!=CallingConv::C || old.hasOperandBundles() || old.isMustTailCall() ||
        old.getCalledOperand()->getType()->getPointerAddressSpace() || !layout.valid)return false;
     for(unsigned i=0;i<old.arg_size();++i)
@@ -378,7 +435,8 @@ struct CheckedDispatch {
   static bool replacementABI(const CallInst &old,Function &registered,Function *abort=nullptr,
                              unsigned terminal=0,BasicBlock *refusal=nullptr) {
     bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
-    auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical,status);
+    auto *physical=old.getFunctionType();unsigned mask=entryNullMask(registered.getName());
+    CheckedDispatchABI layout(physical,status,mask);
     if(refusal && (!status || abort || terminal || refusal->getParent()!=old.getFunction()))return false;
     if(terminal && (abort || !old.getModule()->getNamedMetadata("ebpfos.koperation.bindings") ||
         koperation_data::descriptorId(*old.getModule(),"ud2_terminal")!=terminal))return false;
@@ -387,13 +445,14 @@ struct CheckedDispatch {
        abort->getFunctionType()!=FunctionType::get(
          Type::getVoidTy(old.getContext()),{Type::getInt64Ty(old.getContext())},false)))return false;
     return registered.isDeclaration() && registered.getSection()==".ksyms" &&
-       canReplace(old,status) && registered.getFunctionType()==layout.nativeType();
+       canReplace(old,status,mask) && registered.getFunctionType()==layout.nativeType();
   }
   static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr,
                            unsigned terminal=0,BasicBlock *refusal=nullptr) {
     if(!replacementABI(old,registered,abort,terminal,refusal))return nullptr;
     bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
-    auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical,status);
+    auto *physical=old.getFunctionType();unsigned mask=entryNullMask(registered.getName());
+    CheckedDispatchABI layout(physical,status,mask);
     IRBuilder<> b(&old);SmallVector<Value *> args;Value *statusPointer=nullptr;
     auto *target=b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference");
     if(layout.packed) {

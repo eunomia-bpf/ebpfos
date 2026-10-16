@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Read-only provider availability. Presence is not ABI compatibility or admission.
 #include "../btf_image.h"
+#include "checked_null_formals.h"
 #include "../native_set/declarations.h"
 #include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Object/ObjectFile.h"
@@ -61,12 +62,14 @@ int main(int argc,char **argv) {
     }
     return true;
   };
-  std::map<unsigned,std::string> providers;
+  std::map<std::pair<unsigned,unsigned>,std::string> providers;
   for(auto &[name,row]:list.entries) {
     StringRef suffix=name;unsigned prototype=0;
-    if(suffix.consume_front("__ebpfos_checked_status_p") && !suffix.getAsInteger(10,prototype) &&
+    unsigned mask=ebpfos::checkedEntryNullMask(name);
+    if(mask && mask!=~0U)suffix=suffix.take_front(suffix.find("_null"));
+    if(mask!=~0U && suffix.consume_front("__ebpfos_checked_status_p") && !suffix.getAsInteger(10,prototype) &&
        bound(name) && image.find(BTF_KIND_FUNC,name).size()==1 && executable[name]==1)
-      providers[prototype]=name;
+      providers[{prototype,mask}]=name;
   }
   json::Array rows;std::map<std::string,unsigned> counts;
   std::set<std::string> seen;
@@ -78,14 +81,17 @@ int main(int argc,char **argv) {
        (kind=="references" && (!symbol || symbol->empty()))) {
       errs()<<"malformed provider request\n";return 1;
     }
+    auto nullMask=request->getInteger("null_mask").value_or(0);
+    if(nullMask<0 || uint64_t(nullMask)>65535 || (request->get("null_mask") && !request->getInteger("null_mask")))return 1;
     std::string entry=kind=="dispatch" ? "__ebpfos_checked_status_p"+std::to_string(*id) :
       "__ebpfos_function_ref_"+symbol->str();
+    if(kind=="dispatch" && nullMask)entry+="_null"+std::to_string(nullMask);
     if(!seen.insert(entry).second){errs()<<"duplicate provider request: "<<entry<<'\n';return 1;}
     bool registered=bound(entry);
     unsigned functions=image.find(BTF_KIND_FUNC,entry).size(),code=executable[entry];
     json::Array equivalent;
-    if(kind=="dispatch")for(auto &[prototype,name]:providers)
-      if(prototype!=unsigned(*id) && samePrototype(unsigned(*id),prototype))equivalent.push_back(name);
+    if(kind=="dispatch")for(auto &[key,name]:providers)
+      if(key.second==unsigned(nullMask) && key.first!=unsigned(*id) && samePrototype(unsigned(*id),key.first))equivalent.push_back(name);
     // These are independent facts: a declaration in a later .def must never
     // make a missing symbol in the measured image look like an available call.
     std::string status=!registered ? "unregistered" : functions!=1 ? "missing_or_ambiguous_image_func" :

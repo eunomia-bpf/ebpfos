@@ -1143,3 +1143,14 @@ removed route field, routing service or stub body is restored.
 [Complete remaining ABI-conflict group and original target checks](../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md).
 The source `membuf` prototype stays intact; its pointer is an ordinary typed
 argument, while only its integer field joins the scalar/status packet.
+
+
+### NULL-projected checked dispatch (SC, 2026-10-16)
+
+| Declared L1 entry | Exact stock helper/kfunc equivalent | Choice |
+|---|---|---|
+| `__ebpfos_checked_status_p3375_null2` | None;stock bpf_loop has a BPF callback and different return semantics | Existing L1 checked-status generator;full C witness and literal NULLs retained;P registration pending |
+| `__ebpfos_checked_status_p12985_null20` | None;stock bpf_loop has a BPF callback and different return semantics | Existing L1 checked-status generator;full C witness and literal NULLs retained;P registration pending |
+| `__ebpfos_checked_status_p1447_null16` | None;stock bpf_loop has a BPF callback and different return semantics | Existing L1 checked-status generator;full C witness and literal NULLs retained;P registration pending |
+
+[Complete class,requests and controls](../experiments/sc-static-calls/NULL-DISPATCH-20261016.md).

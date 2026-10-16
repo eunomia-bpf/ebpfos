@@ -49,7 +49,10 @@ int main(int argc,char **argv) {
       bool compatible=ebpfos_checked_type_equal(&original,unsigned(*id),unsigned(*prototype),0);
       if(!compatible && !allPairs)continue;
       auto target=functionPrototype(image,*symbol);
-      auto witness=functionPrototype(image,(prefix+Twine(*id)+"_type").str());
+      auto mask=call->getInteger("null_mask").value_or(0);
+      if(mask<0 || uint64_t(mask)>65535 || (call->get("null_mask") && !call->getInteger("null_mask")))return 1;
+      auto stem=(prefix+Twine(*id)).str();if(mask)stem+="_null"+std::to_string(mask);
+      auto witness=functionPrototype(image,stem+"_type");
       auto getter=functionPrototype(image,"__ebpfos_function_ref_"+symbol->str());
       const char *status=!target ? "target_missing_or_ambiguous" : !witness ? "witness_missing_or_ambiguous" :
         ebpfos_checked_type_equal(&actual,target,witness,0) ? "types_match" : "types_refuse";

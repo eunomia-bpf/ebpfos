@@ -117,20 +117,25 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     auto *referenceSignature=debug.createSubroutineType(debug.getOrCreateTypeArray({integer}));
     unsigned advanced=0,addresses=0;json::Array callRows,referenceRows;
     SmallPtrSet<Function *,16> failureOwners;
-    std::map<unsigned,std::vector<std::string>> compatibleEntries;
-    auto safeEntries=[&](unsigned prototype)->const std::vector<std::string> & {
-      auto found=compatibleEntries.find(prototype);if(found!=compatibleEntries.end())return found->second;
+    std::map<std::pair<unsigned,unsigned>,std::vector<std::string>> compatibleEntries;
+    auto safeEntries=[&](unsigned prototype,unsigned mask=0)->const std::vector<std::string> & {
+      auto key=std::make_pair(prototype,mask);
+      auto found=compatibleEntries.find(key);if(found!=compatibleEntries.end())return found->second;
       std::vector<std::string> names;std::string exact="__ebpfos_checked_status_p"+std::to_string(prototype);
+      if(mask)exact+="_null"+std::to_string(mask);
       auto original=list.sources.find(exact);
       if(original!=list.sources.end() && original->second==exact && list.entries.count(exact))names.push_back(exact);
       for(auto &[sourceName,nativeName]:list.sources) {
         StringRef suffix=sourceName;unsigned other=0;
         if(sourceName==exact || sourceName!=nativeName || !list.entries.count(nativeName) ||
-           !suffix.consume_front("__ebpfos_checked_status_p") || suffix.getAsInteger(10,other) ||
+           !suffix.consume_front("__ebpfos_checked_status_p"))continue;
+        if(ebpfos::CheckedDispatch::entryNullMask(sourceName)!=mask)continue;
+        if(mask)suffix=suffix.take_front(suffix.find("_null"));
+        if(suffix.getAsInteger(10,other) ||
            !CheckedPrototypeValues::samePrototype(source,prototype,other))continue;
         names.push_back(sourceName);
       }
-      return compatibleEntries.emplace(prototype,std::move(names)).first->second;
+      return compatibleEntries.emplace(key,std::move(names)).first->second;
     };
     for(auto &[use,target,prototype]:references) {
       auto *instruction=dyn_cast<Instruction>(use->getUser());if(!instruction)continue;
@@ -177,13 +182,16 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
         callRows.push_back(std::move(row));continue;
       }
       Function *entry=nullptr;
-      auto &safeNames=safeEntries(prototype);
+      unsigned mask=ebpfos::CheckedDispatch::literalNullMask(*old,true);
+      if(mask && !ebpfos::CheckedDispatch::canReplace(*old,true,mask))mask=0;
+      auto &safeNames=safeEntries(prototype,mask);
       bool status=!safeNames.empty();
-      ebpfos::CheckedDispatchABI layout(old->getFunctionType(),status);
+      ebpfos::CheckedDispatchABI layout(old->getFunctionType(),status,mask);
       bool scalarContracts=false;
       auto *sourcePrototype=source.btf.type(prototype);
       ebpfos::CheckedSourceABI sourceABI(source.btf,old->getFunctionType(),prototype,module.getTargetTriple());
       bool complete=prototype && sourceABI.valid;
+      complete &= ebpfos::CheckedDispatch::nullProjectionSupported(sourceTypes,old->getFunctionType(),prototype,mask);
       if(complete && layout.packed)for(unsigned i:layout.scalars)
         scalarContracts |= sourceABI.name(prototype,i).find("__")!=std::string::npos;
       if(complete && layout.valid && !scalarContracts) {

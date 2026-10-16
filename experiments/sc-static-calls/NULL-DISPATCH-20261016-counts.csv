@@ -1,0 +1,2 @@
+group,functions,sites,source_calls_before,source_calls_after,source_references_before,source_references_after,sites_advanced,functions_advanced,remaining_sites,admissions_proven,lost_source_results,unchanged_native_functions,new_provider_requests,combined_provider_requests,kvm_runs,whole_image_runs,module_runs
+wide indirect ABI,11,13,2,5,2,2,3,3,10,0,0,6,3,1351,0,0,0

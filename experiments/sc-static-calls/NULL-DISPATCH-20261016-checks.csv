@@ -1,0 +1,12 @@
+check,count,result,evidence
+NULL dispatch controls,53,pass,results/sc-null-dispatch-20261016/controls.log.gz
+existing dispatch controls,381,pass,results/sc-null-dispatch-20261016/legacy-controls.log.gz
+unchanged existing native functions,6,llvm-diff equal,results/sc-null-dispatch-20261016/native-diff.log.gz
+host complete return/store pairs,8192,0 differences; guard stand-in,results/sc-null-dispatch-20261016/host-differential.log.gz
+host aliases,7424,0 differences,results/sc-null-dispatch-20261016/host-differential.log.gz
+host invalid targets,6,refused; guard stand-in,results/sc-null-dispatch-20261016/host-differential.log.gz
+BPF family,4,direct calls;0 callx;24B stack,results/sc-null-dispatch-20261016/final-family.log.gz
+emitted native BTF interfaces,2,5 native args;6/7 original witness args; exact match,results/sc-null-dispatch-20261016/actual-btf-signatures.log.gz
+kernel full-type comparator on emitted witnesses,2,types_match; no callable permission claimed,results/sc-null-dispatch-20261016/family-census.log.gz
+actual image providers,3,unregistered,results/sc-null-dispatch-20261016/inventory-actual.log.gz
+declaration-only providers,3,missing image function; refused,results/sc-null-dispatch-20261016/inventory-unbuilt.log.gz
