@@ -38,3 +38,9 @@ promoted to this cohort. Complete-subsystem execution remains open.
 No whole-image compiler batch or verifier/JIT change runs. The image remains
 partial native Linux with its inherited 2,048-subprogram cap. The optional
 RAM argument records the actual QEMU command; ordinary costs remain at 2 GiB.
+
+Subsequent resolution: [the recovered-counting experiment](recovered-analysis.md)
+replays this archived controller and payload with only the inherited file
+limit raised. It completes and observes 79 entries, matching the new setup.
+The incomplete attempts above remain historical evidence; their cells are
+not backfilled with later execution.

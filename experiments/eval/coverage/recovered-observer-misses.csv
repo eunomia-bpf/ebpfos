@@ -1,0 +1,12 @@
+group,arm,guest_memory_mib,bindings,guest_status,observer_programs,recursion_misses
+coverage,compiled-counted,2048,254,controller-failed,448,0
+coverage,native-counted,2048,254,complete,254,0
+coverage-fixed,compiled-counted,2048,254,complete,508,0
+coverage-fixed,native-counted,2048,254,complete,254,0
+legacy-limit,compiled-counted,2048,254,complete,508,0
+live-counted/repeat-00,compiled-counted,2048,1,complete,2,0
+live-counted/repeat-01,compiled-counted,2048,1,complete,2,0
+live-plain/repeat-00,compiled-plain,2048,1,complete,0,0
+live-plain/repeat-00,native-plain,2048,1,complete,0,0
+live-plain/repeat-01,compiled-plain,2048,1,complete,0,0
+live-plain/repeat-01,native-plain,2048,1,complete,0,0

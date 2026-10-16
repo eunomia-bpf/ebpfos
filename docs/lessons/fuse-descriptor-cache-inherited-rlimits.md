@@ -21,3 +21,17 @@ The three-attempt historical protocol closed without a valid five-condition comp
 ## Notice it early
 
 Scale the official baseline to the intended namespace before timing. Inspect per-process descriptor retention plus both limit values inside the guest, and capture early child errors before waiting for a mount.
+
+## Verified functions and removable call observers, October 16
+
+[EV's recovered coverage analysis and CSVs](../../experiments/eval/coverage/recovered-analysis.md)
+find the same inherited guest hard limit while holding two compiled copies
+of 254 functions and their observers. Raising only the soft limit reaches
+4,096; 60 observer attachments then return EMFILE and 32 workload children
+cannot open output files (exit126). The setup failure receives no successful
+workload or coverage credit. Actual guest startup limits are soft1,024 /
+hard4,096. Setting both to65,536 permits the complete counting run without
+changing any program, verifier rule or verifier budget. A replay of the
+previously failed archived controller/payload separately varies its inherited
+file limit. Raw: `results/ev-eval-20261016-09/`. This is descriptor capacity
+on cold preparation, not per-call instrumentation cost or a larger verifier.

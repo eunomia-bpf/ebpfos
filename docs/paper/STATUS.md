@@ -8,9 +8,12 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest evidence: two ordinary 254-entry native/compiled pairs complete; all-entry
-compiled counting stalls during preparation and supplies no current hit count.
-Two memory-policy lifecycle pairs show that code rollback preserves retained
-fragmentation; ordinary protection calls recover allocation under the same
-limit. Native changed-policy comparison and full-subsystem execution remain
-open. See the experiment index for analyses and CSVs.
+Latest evidence: 254 entries install; complete fixed-work observation reaches
+79 compiled entries, including 49 scheduler originals and 52 BusyBox members.
+An unchanged archived-controller replay confirms descriptor capacity caused
+the earlier counting failure. Twenty-four repeated faulty admissions preserve
+active compiled memory code and subsequent workloads. Two new ordinary memory
+pairs retain a 59.1–60.9% narrow policy benefit; previous lifecycle tests show
+that code rollback alone leaves fragmentation and allocation failure.
+Native changed-policy comparison, matched per-call costs and full-subsystem
+execution remain open. See the experiment index for analyses and CSVs.

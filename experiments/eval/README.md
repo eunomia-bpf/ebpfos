@@ -1,54 +1,62 @@
 # Evaluation, 2026-10-16
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
-The latest follow-up completes **eleven KVM guests**, 352 fixed workloads and
-1,024 entry-byte checks. Three counting attempts remain incomplete: one timeout
-and two diagnostic stops. Raw: `results/ev-eval-20261016-08/`. No whole-image
-batch runs. This remains partial native Linux on the inherited
-2,048-subprogram-cap image, not a complete compiled kernel or pristine
-upstream-budget result.
+The latest follow-up completes **ten KVM guests**, 368 fixed workloads and
+1,056 entry-byte checks. One descriptor-starved setup fails, retaining all
+93 failed checks and 32 exit126 workload rows. Raw:
+`results/ev-eval-20261016-09/`. No whole-image batch runs. This remains partial
+native Linux on the inherited 2,048-subprogram-cap image, not a complete
+compiled kernel or pristine upstream-budget result.
 
 | Question | Latest evidence | Analysis and CSV |
 |---|---|---|
-| Coverage | 254 installed, including 212/827 scheduler originals and 65/1,012 canonical BusyBox members; current compiled call counts unmeasured because observer preparation stalls | [Coverage and failure](coverage/ready254-analysis.md), [entries](coverage/ready254-entry-hits.csv), [progress](coverage/ready254-progress.csv) |
-| Overhead | Two ordinary 254-entry native/compiled pairs: BusyBox 1.012–1.055x, RR workers 1.410–2.393x, accounting 1.352–1.686x native median time; both identical copies retained | [Overhead](overhead/ready254-analysis.md), [ratios](overhead/ready254-ratios.csv) |
-| Switching | Twelve ordinary switches in each of two 254-entry guests: medians 8.01/12.72 ms; heartbeat tails retained | [Switching](switching/ready254-analysis.md), [requests](switching/ready254-requests.csv), [disruption](switching/ready254-disruption.csv) |
-| Safety | 1,024 entry-byte matches; invalid code/bindings and stale requests refuse; real resource failure triggers code rollback twice, while VMAs and ENOMEM persist | [Safety](safety/lifecycle-analysis.md), [checks](safety/lifecycle-checks.csv), [every attempt](safety/lifecycle-completions.csv) |
-| Usefulness | Faster ordinary-memory policy retains its earlier narrow benefit but needs state recovery after a mapping-limit change; code rollback alone does not restore allocation | [Lifecycle](usefulness/lifecycle-analysis.md), [24 surviving-process states](usefulness/lifecycle-states.csv) |
+| Coverage | 254 installed; 79 compiled entries observed, including 49 scheduler originals and 52 canonical BusyBox members; archived-controller replay observes the same set | [Recovered counting](coverage/recovered-analysis.md), [entries](coverage/recovered-entries.csv), [file limits](coverage/recovered-file-limits.csv) |
+| Overhead | Two ordinary 254-entry pairs retain BusyBox 1.012–1.055x, RR 1.410–2.393x, accounting 1.352–1.686x native costs; new ordinary memory pairs expose loaded-copy variation | [New memory timing](overhead/resident-analysis.md), [all workload rows](overhead/resident-workloads.csv), [254-entry ratios](overhead/ready254-ratios.csv) |
+| Switching | Ordinary memory switches have medians 8.73/7.90 ms; latest ordinary 254-entry medians remain 8.01/12.72 ms; faulty loads refuse before publication | [Switching](switching/resident-analysis.md), [requests](switching/resident-requests.csv), [heartbeat windows](switching/resident-disruption.csv) |
+| Safety | 24 admissions of the same faulty real replacement refuse while valid compiled code stays active; all 24 after-workloads pass; counted windows record 4,848,024 calls | [Active rejection](safety/resident-analysis.md), [every refusal](safety/resident-refusals.csv), [guest outcomes](safety/resident-completions.csv) |
+| Usefulness | Ordinary no-hook memory policy retains a 59.1–60.9% protection-loop benefit in two new pairs after rejected updates; known VMA/state-recovery costs remain | [Benefit and limits](usefulness/resident-analysis.md), [benefit](usefulness/resident-benefit.csv), [earlier persistent-state failure](usefulness/lifecycle-analysis.md) |
 
 Usefulness stays ordinary `is_mergeable_anon_vma`, with no extension hook; no
-scheduler policy is changed. The same worker process survives a failure,
-code restoration and ordinary protection calls that merge its retained VMAs.
-This measures actual resource-triggered recovery instead of restarting a
-fresh process. Its known-region recovery is not a general state inverse.
+scheduler policy is changed. The agent's existing C-compiled resource-aware
+condition is reused, not proposed or compiled afresh. The new experiment keeps
+valid unchanged and revised versions active while the same bad body is refused
+three times per version. Ordinary and counted guests remain separate.
 
-The 254-entry call-counting preparation stalls before opening any binding set.
-Ordinary 254-entry execution completes twice, and io_schedule alone accepts
-both observers and binds, with zero source calls. Raising guest RAM to 4 GiB
-also leaves at least 80 seconds without further stage progress before the
-diagnostic stop; the last serial readback reports
-about 3.68 GiB available before the second io_schedule load. Cause remains
-unresolved. Blank current compiled-call cells mean unmeasured, not zero or
-historical counts copied forward. The earlier 230-entry cohort has 72 observed
-compiled entries. The latest completed source-span comparison remains the
-[earlier memory measurement](overhead/budget-analysis.md), with all exclusions
-and unpaired states explicit.
+Full-cohort counting now completes. The guest inherited file limits of
+1,024/4,096; 60 counter attachments hit EMFILE and 32 children could not open
+output files. Setting both limits to 65,536 permits all counters and jobs.
+An exact replay of the earlier archived controller and objects also completes
+with only its inherited limit raised. It observes the same 79 entries,
+including seven of 24 arrivals. Historical timeouts and the unsuccessful
+setup remain retained. All current attached call observers report zero
+recursion misses; unobserved drivers and other paths remain unobserved.
 
-Exact CLI arrays and source snapshots are in raw `*-orchestration.json.gz`
-and group `executed-source.tar.gz`. `plain254/repeat-{00,01}` measures ordinary
-execution at four vCPUs/2 GiB; `lifecycle/repeat-{00,01}` isolates one memory
-entry; `coverage`, `progress254` and `coverage4g` retain incomplete full counting
-preparation; `isolated-observer` retains the one-root control. Serial stages
-are optional and disabled in ordinary timing guests. The generic KVM transport
-now accepts optional RAM sizing, preserving its default and recording the real
-QEMU command. Guest Linux mapping limits are restored; no verifier budget or
-host setting changes. Extract with
-`python3 experiments/eval/lifecycle_report.py --raw results/ev-eval-20261016-08`.
+Exact CLI arrays, launch scripts, executed-source snapshots, image identity,
+actual QEMU commands and raw guest outputs are under the result path.
+`coverage-fixed` supplies native/compiled counting; `legacy-limit` replays the
+archived controller; `live-counted` proves calls after refusal; `live-plain`
+measures ordinary memory timing. The failed `coverage/compiled-counted` run
+receives no successful-workload or performance credit. Extract with
+`python3 experiments/eval/resident_report.py --raw results/ev-eval-20261016-09`.
+The inherited verifier/JIT and instruction budgets are unchanged.
 
-Outstanding work includes the observer-preparation failure, matched per-call
-source states, ordinary overhead, complete-subsystem execution, native
-changed-policy comparison and general switching/state recovery. Sources,
-commands, failed diagnostics and raw execution output remain retained.
+Outstanding work includes matched per-call source states, ordinary overhead,
+complete-subsystem execution, native changed-policy comparison and general
+switching/state recovery. The prior two surviving-process lifecycle tests
+still show that code rollback leaves retained VMAs and ENOMEM; ordinary
+protection calls recover allocation under the same mapping limit. That
+known-region repair is not a general state inverse.
+
+## Previous 254-entry and persistent-state follow-up
+
+Eleven KVM guests in `results/ev-eval-20261016-08/` complete 352 fixed workloads
+and 1,024 entry-byte checks. Three counting attempts remain incomplete in
+that historical run. Their descriptor-capacity cause is resolved by the
+new archived-controller control above; the old timeouts and diagnostic stops
+are retained. [Original coverage and stops](coverage/ready254-analysis.md),
+[ordinary overhead](overhead/ready254-analysis.md),
+[switching](switching/ready254-analysis.md), [safety](safety/lifecycle-analysis.md),
+[persistent resource state](usefulness/lifecycle-analysis.md).
 
 ## Previous 230-entry and bounded-policy follow-up
 

@@ -15,6 +15,7 @@ def main():
  p.add_argument('--faulty-manifest',type=Path,help='one normal emitted manifest row whose replacement must refuse admission')
  p.add_argument('--reservoir-observer',action='store_true',help='sample completed call spans across the full run instead of the first window')
  p.add_argument('--memory-workload',action='store_true',help='measure ordinary mmap/mprotect split and merge with fork/COW checks')
+ p.add_argument('--live-refusal',action='store_true',help='refuse candidate code while the original or revised memory body is active')
  p.add_argument('--guest-memory-mib',type=int,default=2048,help='guest RAM, recorded in the actual QEMU command')
  p.add_argument('--guest-progress',action='store_true',help='write cold-control stage names to the serial console for incomplete-guest diagnosis')
  p.add_argument('--lifecycle-workload',action='store_true',help='retain a process address space across a resource-triggered rollback')
@@ -76,7 +77,7 @@ def main():
   if repetition%2:arms=list(reversed(arms))
   output=o if a.repeat==1 else o/('repeat-%02d'%repetition);work=w if a.repeat==1 else w/('repeat-%02d'%repetition)
   for arm in arms:
-   mode,observation=arm.split('-');environment='RT_CPU_HOTPLUG=1 '+('EV_PROGRESS=1 'if a.guest_progress else'')+('EV_MERGE_OBSERVE=1 'if a.merge_observer else'')+('EV_OBSERVE_FUNCTION='+shlex.quote(a.observe_function)+' 'if a.observe_function else'');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+environment+'/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
+   mode,observation=arm.split('-');environment='RT_CPU_HOTPLUG=1 '+('EV_LIVE_REFUSAL=1 'if a.live_refusal else'')+('EV_PROGRESS=1 'if a.guest_progress else'')+('EV_MERGE_OBSERVE=1 'if a.merge_observer else'')+('EV_OBSERVE_FUNCTION='+shlex.quote(a.observe_function)+' 'if a.observe_function else'');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+environment+'/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
    packed(output/(arm+'-launch.sh.gz'),launch.encode());guest(work/arm,output,a.image.resolve(),files,launch,arm,memory_mib=a.guest_memory_mib)
    rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()))
    if rc:raise RuntimeError(arm+' controller rc='+str(rc)+'; inspect '+str(output/arm/'controller.log.gz'))

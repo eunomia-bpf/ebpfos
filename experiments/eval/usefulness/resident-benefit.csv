@@ -1,0 +1,5 @@
+group,native_samples,old_samples,new_samples,native_ns_per_pair,old_ns_per_pair,new_ns_per_pair,new_over_old
+live-counted/repeat-00,0,4,4,,2191.928,911.6714999999999,0.4159221926997602
+live-counted/repeat-01,0,4,4,,2156.718,912.1765,0.4229465790149663
+live-plain/repeat-00,8,4,4,2165.228,2416.462,944.5554999999999,0.39088365552613696
+live-plain/repeat-01,8,4,4,2163.9325,2160.5085,883.172,0.4087796923733464

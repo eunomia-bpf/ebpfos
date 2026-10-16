@@ -1,0 +1,12 @@
+group,arm,guest_memory_mib,status,controller_rc,bindings,native,errors,entry_checks,clock,image_sha256
+coverage,compiled-counted,2048,controller-failed,1,254,0,93,508,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage,native-counted,2048,complete,0,254,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage-fixed,compiled-counted,2048,complete,0,254,0,0,508,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage-fixed,native-counted,2048,complete,0,254,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+legacy-limit,compiled-counted,2048,complete,0,254,0,0,508,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+live-counted/repeat-00,compiled-counted,2048,complete,0,1,0,0,10,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+live-counted/repeat-01,compiled-counted,2048,complete,0,1,0,0,10,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+live-plain/repeat-00,compiled-plain,2048,complete,0,1,0,0,10,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+live-plain/repeat-00,native-plain,2048,complete,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+live-plain/repeat-01,compiled-plain,2048,complete,0,1,0,0,10,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+live-plain/repeat-01,native-plain,2048,complete,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f

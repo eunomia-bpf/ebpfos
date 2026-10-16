@@ -1,0 +1,10 @@
+group,arm,guest_memory_mib,bindings,source,soft_before,hard_before,soft_after,hard_after,setrlimit_rc
+coverage-fixed,compiled-counted,2048,254,controller setrlimit,1024,4096,65536,65536,0
+coverage-fixed,native-counted,2048,254,controller setrlimit,1024,4096,65536,65536,0
+legacy-limit,compiled-counted,2048,254,launcher proc limits,1024,4096,65536,65536,0
+live-counted/repeat-00,compiled-counted,2048,1,controller setrlimit,1024,4096,65536,65536,0
+live-counted/repeat-01,compiled-counted,2048,1,controller setrlimit,1024,4096,65536,65536,0
+live-plain/repeat-00,compiled-plain,2048,1,controller setrlimit,1024,4096,65536,65536,0
+live-plain/repeat-00,native-plain,2048,1,controller setrlimit,1024,4096,65536,65536,0
+live-plain/repeat-01,compiled-plain,2048,1,controller setrlimit,1024,4096,65536,65536,0
+live-plain/repeat-01,native-plain,2048,1,controller setrlimit,1024,4096,65536,65536,0

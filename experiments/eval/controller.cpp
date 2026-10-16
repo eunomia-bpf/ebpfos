@@ -83,7 +83,13 @@ static int run_work(const char *command,const std::string &path) {
 }
 int main(int argc,char **argv) {
  if(argc!=6)return 2;bool native=!strcmp(argv[4],"native"),observed=!strcmp(argv[5],"observed"),counted=!strcmp(argv[5],"counted");int errors=0;
- rlimit limit{};getrlimit(RLIMIT_NOFILE,&limit);limit.rlim_cur=limit.rlim_max;if(setrlimit(RLIMIT_NOFILE,&limit))return 2;
+ rlimit limit{};if(getrlimit(RLIMIT_NOFILE,&limit))return 2;
+ auto soft_before=limit.rlim_cur,hard_before=limit.rlim_max;
+ // Function objects and removable observers each retain multiple descriptors.
+ limit.rlim_max=std::max(limit.rlim_max,rlim_t(65536));limit.rlim_cur=limit.rlim_max;
+ int limit_rc=setrlimit(RLIMIT_NOFILE,&limit);
+ std::ofstream("/output/fd-limits.csv")<<"soft_before,hard_before,soft_after,hard_after,setrlimit_rc\n"<<soft_before<<','<<hard_before<<','<<limit.rlim_cur<<','<<limit.rlim_max<<','<<limit_rc<<'\n';
+ if(limit_rc)return 2;
  auto input=llvm::MemoryBuffer::getFile(argv[1]);if(!input)return 2;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return 2;
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
  std::ofstream sizes("/output/type-sizes.csv");sizes<<"type,bytes\n";
@@ -100,6 +106,7 @@ int main(int argc,char **argv) {
  std::vector<Candidate> ready;std::vector<std::pair<unsigned,std::string>> slots;
  std::ofstream attachments("/output/count-attachments.csv");attachments<<"function,version,slot,rc\n";
  std::vector<std::pair<unsigned,std::string>> counted_slots;
+ std::string faulty_name,faulty_object,faulty_fields;
  Loaded manager;rt_entry_request r{};
  if(!native){manager=load(argv[2],nullptr,nullptr,"/output/manager");if(manager.fd<0)return 3;}
  for(auto &item:*parsed->getAsArray()) {
@@ -118,10 +125,6 @@ int main(int argc,char **argv) {
   if(observed&&selected.count(c.name))for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
    int rc=attach_watch(argv[3],native?0:v?c.second.fd:c.first.fd,c.name,slot);
    check(("observer-"+c.name+"-"+std::to_string(v)).c_str(),rc,0);if(!rc)slots.push_back({slot,c.name});}
-  if(counted)for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
-   ev_progress("attach count "+c.name+" "+std::to_string(v));
-   int rc=attach_count("/hits.o",native?0:v?c.second.fd:c.first.fd,c.name,slot);
-   attachments<<c.name<<','<<(native?0:v+1)<<','<<slot<<','<<rc<<'\n';attachments.flush();if(!rc)counted_slots.push_back({slot,c.name});}
   if(getenv("EV_MERGE_OBSERVE")&&c.name=="is_mergeable_anon_vma")for(unsigned v=0;v<(native?1u:2u);++v)
    check("merge-observer",attach_merge(native?0:v?c.second.fd:c.first.fd,c.name,native?0:v+1),0);
   ev_progress("prepared "+c.name);
@@ -129,6 +132,13 @@ int main(int argc,char **argv) {
  }
  ev_progress("prepared all "+std::to_string(ready.size()));
  btf__free(types);if(ready.empty()||ready.size()>RT_ENTRY_CAPACITY)return 4;
+ // Prepare every body before adding removable call counters.
+ if(counted)for(unsigned index=0;index<ready.size();++index){auto &c=ready[index];
+  for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
+   ev_progress("attach count "+c.name+" "+std::to_string(v));
+   int rc=attach_count("/hits.o",native?0:v?c.second.fd:c.first.fd,c.name,slot);
+   attachments<<c.name<<','<<(native?0:v+1)<<','<<slot<<','<<rc<<'\n';attachments.flush();check("count-observer",rc,0);if(!rc)counted_slots.push_back({slot,c.name});}
+ }
  if(!native){r.count=ready.size();for(unsigned i=0;i<ready.size();++i)r.entries[i]=ready[i].entry;
   unsigned saved=r.entries[r.count-1].compiled_function;r.entries[r.count-1].compiled_function=0;
   int bad=measured_request(manager,r,timing,"invalid-function");check("invalid-function-refused",bad<0,1);check("invalid-function-inactive",r.state,-1);r.entries[r.count-1].compiled_function=saved;
@@ -140,7 +150,8 @@ int main(int argc,char **argv) {
    auto input=llvm::MemoryBuffer::getFile("/faulty.json");if(!input)return 5;
    auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsObject())return 5;
    auto *fault=parsed->getAsObject();auto name=fault->getString("function"),obj=fault->getString("object"),table=fault->getString("fields");if(!name||!obj||!table)return 5;
-   auto rejected=load(obj->str().c_str(),name->str().c_str(),table->str().c_str(),"/output/faulty-replacement");
+   faulty_name=name->str();faulty_object=obj->str();faulty_fields=table->str();
+   auto rejected=load(faulty_object.c_str(),faulty_name.c_str(),faulty_fields.c_str(),"/output/faulty-replacement");
    check("faulty-real-replacement-rejected",rejected.rc<0,1);close(rejected);
    check("faulty-replacement-preserves-native-state",r.state,0);
   }
@@ -157,6 +168,34 @@ int main(int argc,char **argv) {
  inspect(2,"after-loaded-switches");
  if(!native){r.operation=1;r.from=0;r.to=1;check("stale-update",measured_request(manager,r,timing,"stale-update"),-ESTALE);check("stale-preserves-second",r.state,2);}
  marker("/tmp/concurrent-stop",1);int status=0;waitpid(busy,&status,0);check("concurrent-workload",status,0);count_phase(0);
+ // Refuse a new body while normal callers continue using an active resident.
+ if(!native&&getenv("EV_LIVE_REFUSAL")&&!faulty_name.empty()) {
+  auto resident=std::find_if(ready.begin(),ready.end(),[&](const Candidate &c){return c.name==faulty_name;});
+  if(resident==ready.end()||!exists("/extra-bench"))return 7;
+  unsigned index=resident-ready.begin();
+  auto calls=[&](unsigned version,unsigned long long &value){
+   value=0;if(hit_map<0)return -1;unsigned key=3*(RT_ENTRY_CAPACITY*2)+(version-1)*RT_ENTRY_CAPACITY+index;
+   std::vector<__u64> per_cpu(libbpf_num_possible_cpus());int rc=bpf_map_lookup_elem(hit_map,&key,per_cpu.data());
+   if(!rc)for(auto count:per_cpu)value+=count;return rc;
+  };
+  std::ofstream refused("/output/live-refusal.csv");refused<<"active_version,attempt,admission_rc,admission_ns,before_work_rc,after_work_rc,reported_state,entry_matched,counter_rc,after_window_calls\n";
+  for(unsigned version=1;version<=2;++version){
+   switch_to(version,"live-resident-"+std::to_string(version));inspect(version,"live-before");
+   std::string base="/output/live-before-"+std::to_string(version);
+   count_phase(3);int before=run_work(("/extra-bench "+base).c_str(),base+".log");count_phase(0);check("live-before-workload",before,0);
+   for(unsigned attempt=0;attempt<3;++attempt){
+    std::string label="live-faulty-"+std::to_string(version)+"-"+std::to_string(attempt);auto begin=now_ns();
+    auto rejected=load(faulty_object.c_str(),faulty_name.c_str(),faulty_fields.c_str(),"/output/"+label);auto duration=now_ns()-begin;int admission=rejected.rc;
+    check("live-candidate-refused",admission<0,1);close(rejected);
+    bool matched=code(manager,r,journal,bytes,*resident,version,label);check("live-resident-entry",matched,1);check("live-resident-state",r.state,version);
+    unsigned long long first=0,last=0;int counter=calls(version,first);std::string out="/output/live-after-"+std::to_string(version)+"-"+std::to_string(attempt);
+    count_phase(3);int after=run_work(("/extra-bench "+out).c_str(),out+".log");count_phase(0);int end_counter=calls(version,last);
+    check("live-after-workload",after,0);if(counted){check("live-call-counter",counter||end_counter,0);check("live-resident-called",last>first,1);}
+    refused<<version<<','<<attempt<<','<<admission<<','<<duration<<','<<before<<','<<after<<','<<r.state<<','<<matched<<','<<(counter?counter:end_counter)<<',';
+    if(!counter&&!end_counter)refused<<last-first;refused<<'\n';refused.flush();
+   }
+  }
+ }
  // Alternating versions; all timed work has fixed operations and separate output.
  std::ofstream workloads("/output/workloads.csv");workloads<<"sequence,version,workload,begin_ns,end_ns,duration_ns,rc\n";
  unsigned sequence=0;
