@@ -1,0 +1,5 @@
+# Published native-image scratch retirement
+
+Removed32 paths/367431680 allocated regular-file bytes after their cited analysis and key CSV bytes are pushed. [Every removed path](wk-btf-storage-rebase-20261016T123922Z-retirement.csv). The superseded72623 image has no shared .build reverse symlink or active command/file/mapping reader. Its source/kernel header path stays because derived configured compilers still use it. The new verified9d510 image retains its final ELF, boot image, configured compiler, headers/config/library and exact native-inline input; the two serial queues still read its registry/boundary metadata. Frozen source and final-link/packing recipes stay compressed in the cited raw. No canonical or borrowed target was deleted.
+
+Raw `results/wk-btf-storage-rebase-20261016T123922Z/retirement.json.gz` records the before-deletion plan and completed rows. All six active full/scoped/controller/waiter processes remain independent of these removed paths. Exactly two own kernel image payloads remain:4523 shared input and9d510 queued input. The full-run raw retention remains two directories.
