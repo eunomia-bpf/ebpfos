@@ -86,3 +86,8 @@ runner lookup of unchanged unit4110 in the changed-only directory. Both were
 corrected before loading; no verifier attempt was excluded or retried.
 WK can apply this generic field-word rule after the retained composition,
 with normal checking and without claiming that it resolves pointer rights.
+
+
+After analysis and CSV push `c8363ba09`, the completed raw tree was retired
+(6,742 files; 1,027,883,008 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

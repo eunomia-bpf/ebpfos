@@ -1,0 +1,2 @@
+path,regular_files,logical_bytes,unique_allocated_bytes,symlinks_not_followed,active_readers,permission_skipped_processes,external_hardlinks,own_build_trees,analysis_and_csv_pushed_commit
+results/proto-sched-record-word-checks-20261016-01,6742,1007056745,1027883008,1,0,0,0,0,c8363ba09b81d96808bb191888087f85d8550e9f
