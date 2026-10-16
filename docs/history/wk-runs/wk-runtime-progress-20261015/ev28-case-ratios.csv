@@ -1,0 +1,17 @@
+group,case,filesystem,workers,version,compiled_over_native
+ordinary/repeat-00,0,ramfs,1,1,1.000974050533995
+ordinary/repeat-00,0,ramfs,1,2,0.9359956851501806
+ordinary/repeat-00,1,ramfs,4,1,1.0379138530693095
+ordinary/repeat-00,1,ramfs,4,2,1.2166243264014611
+ordinary/repeat-00,2,tmpfs,1,1,0.6652386549367607
+ordinary/repeat-00,2,tmpfs,1,2,0.7376498850932648
+ordinary/repeat-00,3,tmpfs,4,1,1.0840266861923034
+ordinary/repeat-00,3,tmpfs,4,2,0.9734280433704097
+ordinary/repeat-01,0,ramfs,1,1,1.3432193546257407
+ordinary/repeat-01,0,ramfs,1,2,0.8916100735999042
+ordinary/repeat-01,1,ramfs,4,1,1.0618372898324155
+ordinary/repeat-01,1,ramfs,4,2,1.655301481356252
+ordinary/repeat-01,2,tmpfs,1,1,1.4798065796296405
+ordinary/repeat-01,2,tmpfs,1,2,0.8014943525674739
+ordinary/repeat-01,3,tmpfs,4,1,5.036877542072099
+ordinary/repeat-01,3,tmpfs,4,2,2.6233099505073536

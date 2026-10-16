@@ -1,0 +1,17 @@
+metric,value
+guests,6
+selected_installed,4
+selected_observed_both_copies,4
+new_links,0
+jobs,60
+filesystem_cases,84
+worker_executions,210
+file_creations,430080
+logical_validation_bundles,2594130
+loaded_requests,36
+intersect_worker_and_unlinked_descriptor,36
+spans_unlinked_descriptor_whole_request,35
+restored_fresh_creations,61440
+entry_checks,24
+new_per_call_samples,0
+WK_new_KVM_calls,0

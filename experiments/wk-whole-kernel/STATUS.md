@@ -9,7 +9,7 @@
 | Whole image (same scoped switch) | **281/20,965**;237 scheduler/44 other functions | **92/20,965** observed | 2 fs entries:+5..75ns median;other279 unmeasured |
 | BusyBox paths | **72/1,012** | **59/1,012** members observed | ino55→130/60ns;permissions100→130/130ns median |
 
-RT281 is the coherent switch. Separate [UART](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev24-readback.md) selection observes3/4 bodies (+150..5470ns median);[procfs](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev26-readback.md) checks16 cases/743,706 returns. Neither adds links or a combined observation count. Costs remain workload/copy specific. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+RT281 is the coherent switch. Separate [UART](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev24-readback.md) selection observes3/4 bodies (+150..5470ns median);[procfs](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev26-readback.md) checks16 cases/743,706 returns. Neither adds links or a combined observation count. Costs remain workload/copy specific. Separate [filesystem lifetime run](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev28-readback.md) observes4/4 existing bodies,including count_mounts;0 new links/per-call prices. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

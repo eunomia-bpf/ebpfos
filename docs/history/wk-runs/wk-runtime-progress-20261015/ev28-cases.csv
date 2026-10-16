@@ -1,0 +1,17 @@
+function,case,native_calls,native_cpus,first_calls,first_cpus,second_calls,second_cpus
+count_mounts,0,2,0,1,0,1,0
+count_mounts,1,2,0,1,0,1,0
+count_mounts,2,2,0,1,0,1,0
+count_mounts,3,2,0,1,0,1,0
+deactivate_super,0,4,0,2,0,2,0
+deactivate_super,1,4,0,2,0,2,0
+deactivate_super,2,4,0,2,0,2,0
+deactivate_super,3,4,0,2,0,2,0
+vfs_statx_path,0,20482,0,10241,0,10241,0
+vfs_statx_path,1,81928,0|1|2|3,40964,0|1|2|3,40964,0|1|2|3
+vfs_statx_path,2,20482,0,10241,0,10241,0
+vfs_statx_path,3,81928,0|1|2|3,40964,0|1|2|3,40964,0|1|2|3
+get_next_ino,0,4100,0,2050,0,2050,0
+get_next_ino,1,16394,0|1|2|3,8197,0|1|2|3,8197,0|1|2|3
+get_next_ino,2,0,,0,,0,
+get_next_ino,3,0,,0,,0,

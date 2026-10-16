@@ -356,3 +356,6 @@ The [161059Z BusyBox compiler checkpoint/CSVs](../history/wk-runs/wk-busybox-ope
 
 
 The [201949 scheduler readback/CSVs](../history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/joined-readback.md) reproduces809/307/81 with806 matching cached object/protocol receipts and0 fresh KVM checks. Its old module-table header called all806 “KVM loads,”masking the fully reused measurement. Label the table Load receipts and print reused/fresh counts from its actual per-object audit. The original KVM evidence remains valid;the50.24-minute all-cache cycle is not806 newly executed loads or a fresh-verification throughput comparison. All827 first stops and closure flags remain unchanged.
+
+
+The [four-filesystem-entry readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/ev28-readback.md) observes count_mounts,previously absent from the coherent281-cohort observations. The separate4/4 selection adds workload coverage,not a93-observed281 run,new distinct binding,full VFS implementation or per-call cost. Its36 loaded requests all intersect live unlinked descriptors,but only35 span an entire request;retain that interval distinction and the ordinary tmpfs4worker maximum5.037x rather than selecting favorable windows.

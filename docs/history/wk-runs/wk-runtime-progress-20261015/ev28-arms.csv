@@ -1,0 +1,7 @@
+group,arm,installed,jobs,entry_checks,errors,new_links,new_per_call_samples
+coverage,compiled-counted,4,10,8,0,0,0
+coverage,native-counted,0,10,0,0,0,0
+ordinary/repeat-00,compiled-plain,4,10,8,0,0,0
+ordinary/repeat-00,native-plain,0,10,0,0,0,0
+ordinary/repeat-01,compiled-plain,4,10,8,0,0,0
+ordinary/repeat-01,native-plain,0,10,0,0,0,0
