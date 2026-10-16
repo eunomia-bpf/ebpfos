@@ -1,0 +1,2 @@
+stage,rc,scope,reason,recovery,raw
+complete-global-vars-tool,1,host helper compilation; no KVM or verifier verdict,frozen snapshot omitted sibling scalar_storage_expression.h,restore the complete frozen tree; reuse completed native aggregate,results/ev-eval-20261016-17/initial-build/original-build.log

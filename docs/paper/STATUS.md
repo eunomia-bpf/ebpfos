@@ -8,18 +8,17 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: the complete original and modified mm/vma.c now supply
-both memory replacements; the earlier fragment-only compilation gap is closed
-for this function. Six successful KVM guests retain272 installed entries and
-pass192 fixed jobs,6,979,626 record transactions,714 fork/COW snapshots and
-1,659 entry-byte checks. Stable-batch reductions are62.1%/54.0%, with two extra
-closed-table VMAs. Streams span36 requests(33 changes/3 controls); ordinary
-changed-request medians28.11/16.00ms. Six active faulty admissions refuse.
-Batch windows observe47 compiled entries; earlier88 full-workload coverage
-keeps its scope. BusyBox1.010–1.049x/accounting1.254–1.813x native are mixed
-costs. Matching native/compiled-original roots contain51/171 instructions;
-these bodies have no new isolated per-call timing. The first omitted-pass
-recipe rejects both memory bodies and supplies no benefit. Earlier late-limit
-ENOMEM after code rollback remains. Native changed-policy comparison, broad
-applications, all-entry per-call costs, full-subsystem execution and general
-state recovery remain open on the inherited2,048-subprogram image.
+Latest EV evidence: the native changed-policy control now runs. Two rebuilt
+native images use the same complete C frontend outputs as the verified memory
+replacement. In the256-word/snapshot record case, native cost falls53.8–54.1%
+and verified cost53.5–60.1%, with two extra VMAs in both revisions. Eleven KVM
+guests pass440 fixed jobs,8,650,752 transactions,4,224 COW snapshots and1,632
+entry-byte checks. Counted windows observe57 compiled entries; native controls
+observe the selected predicate only. Three new cold faulty admissions refuse.
+Under BusyBox,33 compiled retargets have ordinary medians38.39/54.39ms;
+three initial publications are separate. Same-image BusyBox1.173–1.558x and
+accounting1.625–3.016x native remain mixed, variable workload costs. Native
+images are boot-time controls; prior retained-process continuity keeps its
+scope. Broad applications, current-code per-call costs, full-subsystem
+execution, frame drain and state recovery remain open. Earlier late-limit
+ENOMEM after code rollback remains. The inherited2,048-subprogram cap stays.

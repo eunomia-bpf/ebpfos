@@ -1,0 +1,15 @@
+group,case,execution,image_build,image_policy,observation,window,samples,median_ns,p99_ns,maximum_ns
+coverage/repeat-00,compiled-counted,compiled,retained,alternating,counted,outside-switch,2008,4001284.0,8061610,31775957
+coverage/repeat-00,compiled-counted,compiled,retained,alternating,counted,overlaps-switch,64,4001689.0,7994128,7994128
+coverage/repeat-00,native-original-counted,native,relinked,original,counted,outside-switch,1916,4001721.5,9187171,158886867
+coverage/repeat-00,native-revised-counted,native,relinked,revised,counted,outside-switch,1520,4001621.5,11985439,20000912
+ordinary/repeat-00,compiled-plain,compiled,retained,alternating,plain,outside-switch,2493,4017469,14325479,51914575
+ordinary/repeat-00,compiled-plain,compiled,retained,alternating,plain,overlaps-switch,116,4011365.0,24156808,24461824
+ordinary/repeat-00,native-base-plain,native,retained,original,plain,outside-switch,1846,4001356.0,8020713,20005582
+ordinary/repeat-00,native-original-plain,native,relinked,original,plain,outside-switch,1928,4002227.5,8473015,88873633
+ordinary/repeat-00,native-revised-plain,native,relinked,revised,plain,outside-switch,1513,4001268,8111638,27981915
+ordinary/repeat-01,compiled-plain,compiled,retained,alternating,plain,outside-switch,2169,4003251,12856713,215122150
+ordinary/repeat-01,compiled-plain,compiled,retained,alternating,plain,overlaps-switch,137,4007761,46085260,49965799
+ordinary/repeat-01,native-base-plain,native,retained,original,plain,outside-switch,1816,4001165.0,8015480,320226277
+ordinary/repeat-01,native-original-plain,native,relinked,original,plain,outside-switch,1894,4001739.0,10807547,30257522
+ordinary/repeat-01,native-revised-plain,native,relinked,revised,plain,outside-switch,1531,4001182,8040386,23443963

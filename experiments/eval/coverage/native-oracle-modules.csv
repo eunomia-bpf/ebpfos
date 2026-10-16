@@ -1,0 +1,13 @@
+module,installed_entries,compiled_record_observed,native_selected_names
+arch/x86,9,6,0
+drivers/base,1,0,0
+drivers/input,2,0,0
+drivers/tty,4,0,0
+fs,5,4,0
+fs/proc,1,1,0
+fs/tracefs,1,0,0
+kernel,4,4,0
+kernel/rcu,4,4,0
+kernel/sched,230,28,0
+kernel/time,8,7,0
+mm,3,3,1

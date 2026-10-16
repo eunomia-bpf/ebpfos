@@ -39,6 +39,21 @@ requests but only33 version changes. An unchanged request must not supply
 the reported minimum of a version change.
 Raw: `results/ev-eval-20261016-15/`.
 
+The [native-policy oracle/CSVs](../../experiments/eval/overhead/native-oracle-analysis.md)
+uses two new native Linux images from the same original/revised C frontend
+outputs as the verified memory replacement. Its original native predicate is
+151bytes/52 instructions, while the older retained image has150/51. Even the
+unchanged source does not establish identical native machine code after a
+new LTO link. The new native pair measures the policy's native benefit; two
+extra native guests of the retained image provide the separate same-image
+baseline for the272-entry cohort. Cross-image revised/native ratios still
+include271 other compiled entries, allocation history and run chronology;
+they cannot be labelled isolated compiler overhead. The shared host remains
+uncontrolled and the visible BusyBox/accounting/scheduling spreads are retained.
+Native boot-time policy tests also do not add live-transaction continuity or
+undo the earlier fragmentation/ENOMEM counterexample. Raw:
+`results/ev-eval-20261016-17/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

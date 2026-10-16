@@ -1,0 +1,4 @@
+group,loaded_requests,initial_native_publications,compiled_version_changes,median_compiled_change_ns,minimum_compiled_change_ns,maximum_compiled_change_ns
+coverage/repeat-00,12,1,11,14159265,7061847,31194434
+ordinary/repeat-00,12,1,11,38389185,23759409,66628742
+ordinary/repeat-01,12,1,11,54393399,32339757,78177441

@@ -921,3 +921,15 @@ The October16 [WK bitfield-image preparation/CSV](../history/wk-runs/wk-btf-fina
 The October16 [erased callback check](../../experiments/p-asm-files/native-erased-callbacks-20261016/analysis.md) also needs the runtime helper's top-level `tools/kvm_guest.py`, beyond the complete componentizer subtree. Its absence causes an import failure before any guest. Capturing that companion repairs the launch; final KVM output remains distinct from this setup failure.
 
 The [word-capture comparison/CSVs](../../experiments/u-imports/runtime-word-storage-20261016/analysis.md) repeats mixed snapshot content: copying the live header after archiving dependencies captured an unrelated concurrent block with an intermediate C++ type error. Reconstruct the owned edit on the archived header itself and compare its exact hunk before building. The failed compiler stderr is retained separately; the corrected before/after sources differ only in the capture guard. All35 real-source LLVM modules remain byte-identical; no failed build supplies measurement credit.
+
+EV's [native-policy oracle/CSV](../../experiments/eval/usefulness/native-oracle-analysis.md)
+copies only native_set and btf-prefixed files from the frozen image package.
+Native aggregation and objtool finish, but append_static_vars.cpp cannot
+include its sibling ../scalar_storage_expression.h. The helper compilation
+stops before image completion; it is not a verifier failure. Restore the
+complete frozen package at its original relative paths and reuse the completed
+native aggregate through the existing machine-object mode. Both final native
+images then boot and pass the bounded record/COW differential; no partial
+image is counted and no new source snapshot is mixed in. Initial commands,
+compiler output and the retained-aggregate resumption remain under
+results/ev-eval-20261016-17/initial-build/ and the parent run directory.

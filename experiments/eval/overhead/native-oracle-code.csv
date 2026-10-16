@@ -1,0 +1,15 @@
+version,function,bytes,decoded_instructions,calls,conditional_branches,clears_of_rsi_rdx_rcx_r8,pushes,pops,returns
+original,__wk_load_component,57,14,1,0,0,1,0,1
+original,is_mergeable_anon_vma,508,171,13,19,52,5,4,1
+original,__ebpfos_read_64_a8,65,20,0,2,0,1,0,1
+original,__ebpfos_read_64_a64,65,20,0,2,0,1,0,1
+original,__ebpfos_read_64_a8_volatile,65,20,0,2,0,1,0,1
+revised,__wk_load_component,57,14,1,0,0,1,0,1
+revised,is_mergeable_anon_vma,720,229,16,27,65,5,4,1
+revised,__ebpfos_read_64_a8,65,20,0,2,0,1,0,1
+revised,__ebpfos_read_64_a64,65,20,0,2,0,1,0,1
+revised,__ebpfos_read_32_a4_volatile,64,20,0,2,0,1,0,1
+revised,__ebpfos_read_32_a64,64,20,0,2,0,1,0,1
+revised,__ebpfos_read_64_a8_volatile,65,20,0,2,0,1,0,1
+native-original,is_mergeable_anon_vma,151,52,0,14,0,0,0,4
+native-revised,is_mergeable_anon_vma,211,70,0,21,0,0,0,4

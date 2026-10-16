@@ -1,5 +1,49 @@
 # Evaluation, 2026-10-16
 
+The [five paper questions](../../docs/paper/STATUS.md) now include a native
+changed-policy control. Two native Linux images consume the exact complete
+mm/vma.c frontend outputs used for the verified memory replacement. Normal
+native linking reuses1,046 cached objects and common registration sources;
+no whole-image eBPF batch runs. Raw: `results/ev-eval-20261016-17/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage |272 installed;57 compiled entries observed in record-job windows; native controls select only the memory predicate | [Scope](coverage/native-oracle-analysis.md), [entries](coverage/native-oracle-entries.csv) |
+| Overhead | Same-image BusyBox1.173–1.558x/accounting1.625–3.016x native; these are variable full-cohort costs | [Costs and code](overhead/native-oracle-analysis.md), [matrix](overhead/native-oracle-ratios.csv), [code counts](overhead/native-oracle-code.csv) |
+| Switching |33 compiled retargets, ordinary medians38.39/54.39ms; three initial native publications separate | [Scope](switching/native-oracle-analysis.md), [breakdown](switching/native-oracle-summary.csv) |
+| Safety |11 guests pass440 jobs,8,650,752 transactions,4,224 COW snapshots and1,632 entry-byte checks; three cold faulty admissions refuse | [Checks](safety/native-oracle-analysis.md), [completions](safety/native-oracle-completions.csv) |
+| Usefulness |256-word/snapshot case: native policy53.8–54.1% lower cost, verified policy53.5–60.1%; both retain two extra VMAs | [Benefit and limits](usefulness/native-oracle-analysis.md), [all cases](usefulness/native-oracle-benefit.csv), [builds](usefulness/native-oracle-build.csv) |
+
+Native original/revised guest order reverses. Two additional native guests
+use the exact retained image of the verified cohort as the overhead baseline.
+The new native-policy images remain a separate algorithm control; cross-image
+ratios do not isolate compiler overhead. Verified copies ran earlier and the
+same-image native controls later on a shared host. No timing variation is
+assigned to a specific scheduling or cache cause. All outcomes/checksums agree.
+Native and verified revisions both finish with5 arena VMAs versus3 originally,
+then release to zero. The policy remains a synthetic-workload improvement;
+earlier fragmentation/ENOMEM after code rollback remains.
+
+Both verified variants and all271 other entries/runtime are reused from EV16.
+The earlier agent proposal targets ordinary memory code without an extension
+hook. Native images fix their policy at boot; record processes start after
+version selection. This adds neither retained-process continuity nor general
+state migration. Earlier EV16 continuity remains scoped separately. Broad
+applications, full-subsystem execution and all-entry per-call costs stay open.
+The verified arm retains the inherited2,048-subprogram cap versus upstream256
+and unchanged million-instruction limit; no verifier/JIT/authority changes.
+
+The first copied native-tool package omits a sibling header and fails helper
+compilation after native aggregation. Restoring the complete frozen package
+resumes from that aggregate. No incomplete image is booted. Raw failures,
+both native images, full C/IR, exact guest inputs, commands and outputs remain.
+[Build recipe](native_policy_build.py), [run method](native_policy_run.py).
+Extract with `python3 experiments/eval/native_policy_report.py --raw
+results/ev-eval-20261016-17`. Code counts also reproduce directly from the
+archived compressed native ELFs using `source_code.py --prefix native-oracle`.
+
+## Previous complete-source experiment
+
 The [five paper questions](../../docs/paper/STATUS.md) now include a complete
 modified-Linux C file as the source of the useful memory replacement.
 Clang compiles both mm/vma.c versions; the existing generic passes select and

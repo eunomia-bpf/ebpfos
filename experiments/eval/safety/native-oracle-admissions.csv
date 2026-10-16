@@ -1,0 +1,7 @@
+group,case,execution,image_build,image_policy,observation,version,processed_instructions,instruction_limit,root_jit_bytes
+coverage/repeat-00,compiled-counted,compiled,retained,alternating,counted,1,220,1000000,508
+coverage/repeat-00,compiled-counted,compiled,retained,alternating,counted,2,279,1000000,720
+ordinary/repeat-00,compiled-plain,compiled,retained,alternating,plain,1,220,1000000,508
+ordinary/repeat-00,compiled-plain,compiled,retained,alternating,plain,2,279,1000000,720
+ordinary/repeat-01,compiled-plain,compiled,retained,alternating,plain,1,220,1000000,508
+ordinary/repeat-01,compiled-plain,compiled,retained,alternating,plain,2,279,1000000,720

@@ -1,0 +1,3 @@
+policy,frontend_ir,retained_archive_members,changed_frontend,common_registration_sources,source_lines,link_stages,completed_stages,image_archive,native_elf_archive,resumed_completed_aggregate
+original,results/ev-eval-20261016-16/checked/original/vma.bc.gz,1046,mm/vma.o,native_set.c;native_inline.c,3353,18,18,results/ev-eval-20261016-17/images/original/bzImage.gz,results/ev-eval-20261016-17/images/original/vmlinux.gz,True
+revised,results/ev-eval-20261016-16/checked/revised/vma.bc.gz,1046,mm/vma.o,native_set.c;native_inline.c,3365,24,24,results/ev-eval-20261016-17/images/revised/bzImage.gz,results/ev-eval-20261016-17/images/revised/vmlinux.gz,False
