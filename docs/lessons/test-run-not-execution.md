@@ -145,3 +145,6 @@ Its later integer-result fixture uses the same bounds check with an explicit
 error return and completes the separately recorded calls. This changes the
 diagnostic failure policy, not the kernel restriction or original void
 scheduler body's execution status. Both attempts stay in the cited raw run.
+
+
+The [October16 destructive-dispatch controls](../../experiments/p-asm-files/native-destructive-dispatch-20261016/analysis.md) first omit BPF_F_EBPFOS_COMPONENT and then set syscall test repeat=1. The former refuses load; the latter loads but returns EINVAL before invocation. Use the actual component interface and syscall default repeat=0; unchanged BPF bytes then execute the invalid-target failure path. The separate middle boot supplies16,384 native userspace pairs, while the final boot supplies checked-call execution and the capability refusal. Neither is original scheduler activation evidence.

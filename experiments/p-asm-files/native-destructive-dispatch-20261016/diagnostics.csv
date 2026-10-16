@@ -1,0 +1,10 @@
+attempt,observation,resolution,execution_credit
+first host guard build,archived checked_dispatch_types.h absent,restore actual pinned header; rerun host controls,0
+first BTF variable test,mutated a cached parsed raw BTF without entering mutable representation,invalidate through btf__add_str; final zero-added-types test passes,0
+initial catalog request,missing references array,provide dispatch and references arrays,0
+initial image move,EXDEV across temporary/workspace filesystems,move into destination filesystem then atomic rename,0
+dispatch-effects,ordinary-filter missing component flag; readback omitted execution.rc,component flag and required execution output names,0
+dispatch-effects-component,typed load succeeds; syscall repeat=1 refuses EINVAL before execution,default repeat=0; same BPF bytes; next boot executes invalid-target path,0
+first JIT symbol readback,495-byte prior kallsyms name stopped token scanner,getline whole lines before parsing,0
+partial encoder graph audit,strict pre-dedup comparison differs where libbpf resolves forward declarations,compare final installation with post-dedup seed; 2172 graphs unchanged,0
+plain/new interface audit,48 nested sched_dl_entity complete-versus-forward differences,record individually; full target checks remain; no success/admission credit,0

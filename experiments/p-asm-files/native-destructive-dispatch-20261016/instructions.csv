@@ -1,0 +1,796 @@
+version,function,offset,bytes,instruction,origin
+before-unbooted,ebpfos_checked_function_destructive,0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+before-unbooted,ebpfos_checked_function_destructive,4,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+before-unbooted,ebpfos_checked_function_destructive,9,ba 01 00 00 00,"movl $0x1, %edx",body/lookup/type comparison
+before-unbooted,ebpfos_checked_function_destructive,e,e9 00 00 00 00,jmp 0x13 <ebpfos_checked_function_destructive+0x13>,check/control flow
+before-unbooted,checked_function,0,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+before-unbooted,checked_function,5,41 57,pushq %r15,entry/exit/frame
+before-unbooted,checked_function,7,41 56,pushq %r14,entry/exit/frame
+before-unbooted,checked_function,9,41 54,pushq %r12,entry/exit/frame
+before-unbooted,checked_function,b,53,pushq %rbx,entry/exit/frame
+before-unbooted,checked_function,c,48 83 ec 18,"subq $0x18, %rsp",stack/argument storage
+before-unbooted,checked_function,10,4c 8b 25 00 00 00 00,"movq (%rip), %r12            # 0x17 <checked_function+0x17>",global/address load
+before-unbooted,checked_function,17,4d 85 e4,"testq %r12, %r12",check/control flow
+before-unbooted,checked_function,1a,0f 84 1e 01 00 00,je 0x13e <checked_function+0x13e>,check/control flow
+before-unbooted,checked_function,20,89 d3,"movl %edx, %ebx",body/lookup/type comparison
+before-unbooted,checked_function,22,49 89 f6,"movq %rsi, %r14",body/lookup/type comparison
+before-unbooted,checked_function,25,49 89 ff,"movq %rdi, %r15",body/lookup/type comparison
+before-unbooted,checked_function,28,e8 00 00 00 00,callq 0x2d <checked_function+0x2d>,boundary/type-reader call
+before-unbooted,checked_function,2d,85 c0,"testl %eax, %eax",check/control flow
+before-unbooted,checked_function,2f,0f 84 09 01 00 00,je 0x13e <checked_function+0x13e>,check/control flow
+before-unbooted,checked_function,35,4c 89 f7,"movq %r14, %rdi",body/lookup/type comparison
+before-unbooted,checked_function,38,e8 00 00 00 00,callq 0x3d <checked_function+0x3d>,boundary/type-reader call
+before-unbooted,checked_function,3d,89 c1,"movl %eax, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,3f,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+before-unbooted,checked_function,41,85 c9,"testl %ecx, %ecx",check/control flow
+before-unbooted,checked_function,43,0f 84 f7 00 00 00,je 0x140 <checked_function+0x140>,check/control flow
+before-unbooted,checked_function,49,48 89 44 24 10,"movq %rax, 0x10(%rsp)",stack/argument storage
+before-unbooted,checked_function,4e,48 89 44 24 08,"movq %rax, 0x8(%rsp)",stack/argument storage
+before-unbooted,checked_function,53,48 89 04 24,"movq %rax, (%rsp)",stack/argument storage
+before-unbooted,checked_function,57,8b 15 00 00 00 00,"movl (%rip), %edx            # 0x5d <checked_function+0x5d>",global/address load
+before-unbooted,checked_function,5d,b9 00 00 00 00,"movl $0x0, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,62,85 d2,"testl %edx, %edx",check/control flow
+before-unbooted,checked_function,64,74 63,je 0xc9 <checked_function+0xc9>,check/control flow
+before-unbooted,checked_function,66,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,68,89 d0,"movl %edx, %eax",body/lookup/type comparison
+before-unbooted,checked_function,6a,89 c6,"movl %eax, %esi",body/lookup/type comparison
+before-unbooted,checked_function,6c,29 ce,"subl %ecx, %esi",body/lookup/type comparison
+before-unbooted,checked_function,6e,d1 ee,shrl %esi,body/lookup/type comparison
+before-unbooted,checked_function,70,8d 3c 0e,"leal (%rsi,%rcx), %edi",body/lookup/type comparison
+before-unbooted,checked_function,73,4c 8d 04 7f,"leaq (%rdi,%rdi,2), %r8",body/lookup/type comparison
+before-unbooted,checked_function,77,4f 39 3c c4,"cmpq %r15, (%r12,%r8,8)",check/control flow
+before-unbooted,checked_function,7b,72 04,jb 0x81 <checked_function+0x81>,check/control flow
+before-unbooted,checked_function,7d,89 f8,"movl %edi, %eax",body/lookup/type comparison
+before-unbooted,checked_function,7f,eb 04,jmp 0x85 <checked_function+0x85>,check/control flow
+before-unbooted,checked_function,81,01 f1,"addl %esi, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,83,ff c1,incl %ecx,body/lookup/type comparison
+before-unbooted,checked_function,85,39 c1,"cmpl %eax, %ecx",check/control flow
+before-unbooted,checked_function,87,72 e1,jb 0x6a <checked_function+0x6a>,check/control flow
+before-unbooted,checked_function,89,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+before-unbooted,checked_function,8b,39 d1,"cmpl %edx, %ecx",check/control flow
+before-unbooted,checked_function,8d,73 15,jae 0xa4 <checked_function+0xa4>,check/control flow
+before-unbooted,checked_function,8f,89 c9,"movl %ecx, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,91,48 8d 0c 49,"leaq (%rcx,%rcx,2), %rcx",body/lookup/type comparison
+before-unbooted,checked_function,95,49 8d 34 cc,"leaq (%r12,%rcx,8), %rsi",body/lookup/type comparison
+before-unbooted,checked_function,99,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,9b,4c 39 3e,"cmpq %r15, (%rsi)",check/control flow
+before-unbooted,checked_function,9e,48 0f 44 ce,"cmoveq %rsi, %rcx",body/lookup/type comparison
+before-unbooted,checked_function,a2,eb 02,jmp 0xa6 <checked_function+0xa6>,check/control flow
+before-unbooted,checked_function,a4,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,a6,89 d6,"movl %edx, %esi",body/lookup/type comparison
+before-unbooted,checked_function,a8,89 f7,"movl %esi, %edi",body/lookup/type comparison
+before-unbooted,checked_function,aa,29 c7,"subl %eax, %edi",body/lookup/type comparison
+before-unbooted,checked_function,ac,d1 ef,shrl %edi,body/lookup/type comparison
+before-unbooted,checked_function,ae,44 8d 04 07,"leal (%rdi,%rax), %r8d",body/lookup/type comparison
+before-unbooted,checked_function,b2,4f 8d 0c 40,"leaq (%r8,%r8,2), %r9",body/lookup/type comparison
+before-unbooted,checked_function,b6,4f 39 34 cc,"cmpq %r14, (%r12,%r9,8)",check/control flow
+before-unbooted,checked_function,ba,72 05,jb 0xc1 <checked_function+0xc1>,check/control flow
+before-unbooted,checked_function,bc,44 89 c6,"movl %r8d, %esi",body/lookup/type comparison
+before-unbooted,checked_function,bf,eb 04,jmp 0xc5 <checked_function+0xc5>,check/control flow
+before-unbooted,checked_function,c1,01 f8,"addl %edi, %eax",body/lookup/type comparison
+before-unbooted,checked_function,c3,ff c0,incl %eax,body/lookup/type comparison
+before-unbooted,checked_function,c5,39 f0,"cmpl %esi, %eax",check/control flow
+before-unbooted,checked_function,c7,72 df,jb 0xa8 <checked_function+0xa8>,check/control flow
+before-unbooted,checked_function,c9,39 d0,"cmpl %edx, %eax",check/control flow
+before-unbooted,checked_function,cb,73 15,jae 0xe2 <checked_function+0xe2>,check/control flow
+before-unbooted,checked_function,cd,89 c0,"movl %eax, %eax",body/lookup/type comparison
+before-unbooted,checked_function,cf,48 8d 04 40,"leaq (%rax,%rax,2), %rax",body/lookup/type comparison
+before-unbooted,checked_function,d3,49 8d 04 c4,"leaq (%r12,%rax,8), %rax",body/lookup/type comparison
+before-unbooted,checked_function,d7,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+before-unbooted,checked_function,d9,4c 39 30,"cmpq %r14, (%rax)",check/control flow
+before-unbooted,checked_function,dc,48 0f 44 d0,"cmoveq %rax, %rdx",body/lookup/type comparison
+before-unbooted,checked_function,e0,eb 02,jmp 0xe4 <checked_function+0xe4>,check/control flow
+before-unbooted,checked_function,e2,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+before-unbooted,checked_function,e4,48 85 c9,"testq %rcx, %rcx",check/control flow
+before-unbooted,checked_function,e7,74 55,je 0x13e <checked_function+0x13e>,check/control flow
+before-unbooted,checked_function,e9,83 79 0c 00,"cmpl $0x0, 0xc(%rcx)",check/control flow
+before-unbooted,checked_function,ed,74 4f,je 0x13e <checked_function+0x13e>,check/control flow
+before-unbooted,checked_function,ef,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+before-unbooted,checked_function,f1,83 79 08 00,"cmpl $0x0, 0x8(%rcx)",check/control flow
+before-unbooted,checked_function,f5,74 49,je 0x140 <checked_function+0x140>,check/control flow
+before-unbooted,checked_function,f7,48 85 d2,"testq %rdx, %rdx",check/control flow
+before-unbooted,checked_function,fa,74 44,je 0x140 <checked_function+0x140>,check/control flow
+before-unbooted,checked_function,fc,83 7a 08 00,"cmpl $0x0, 0x8(%rdx)",check/control flow
+before-unbooted,checked_function,100,74 3c,je 0x13e <checked_function+0x13e>,check/control flow
+before-unbooted,checked_function,102,48 8b 05 00 00 00 00,"movq (%rip), %rax            # 0x109 <checked_function+0x109>",global/address load
+before-unbooted,checked_function,109,84 db,"testb %bl, %bl",check/control flow
+before-unbooted,checked_function,10b,74 25,je 0x132 <checked_function+0x132>,check/control flow
+before-unbooted,checked_function,10d,48 89 e7,"movq %rsp, %rdi",stack/argument storage
+before-unbooted,checked_function,110,48 89 07,"movq %rax, (%rdi)",body/lookup/type comparison
+before-unbooted,checked_function,113,48 c7 47 08 00 00 00 00,"movq $0x0, 0x8(%rdi)",body/lookup/type comparison
+before-unbooted,checked_function,11b,48 c7 47 10 00 00 00 00,"movq $0x0, 0x10(%rdi)",body/lookup/type comparison
+before-unbooted,checked_function,123,8b 71 08,"movl 0x8(%rcx), %esi",body/lookup/type comparison
+before-unbooted,checked_function,126,8b 52 08,"movl 0x8(%rdx), %edx",body/lookup/type comparison
+before-unbooted,checked_function,129,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+before-unbooted,checked_function,12b,e8 00 00 00 00,callq 0x130 <checked_function+0x130>,boundary/type-reader call
+before-unbooted,checked_function,130,eb 0e,jmp 0x140 <checked_function+0x140>,check/control flow
+before-unbooted,checked_function,132,83 79 10 00,"cmpl $0x0, 0x10(%rcx)",check/control flow
+before-unbooted,checked_function,136,75 06,jne 0x13e <checked_function+0x13e>,check/control flow
+before-unbooted,checked_function,138,83 7a 10 00,"cmpl $0x0, 0x10(%rdx)",check/control flow
+before-unbooted,checked_function,13c,74 cf,je 0x10d <checked_function+0x10d>,check/control flow
+before-unbooted,checked_function,13e,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+before-unbooted,checked_function,140,48 83 c4 18,"addq $0x18, %rsp",stack/argument storage
+before-unbooted,checked_function,144,5b,popq %rbx,entry/exit/frame
+before-unbooted,checked_function,145,41 5c,popq %r12,entry/exit/frame
+before-unbooted,checked_function,147,41 5e,popq %r14,entry/exit/frame
+before-unbooted,checked_function,149,41 5f,popq %r15,entry/exit/frame
+before-unbooted,checked_function,14b,c3,retq ,entry/exit/frame
+before-unbooted,ebpfos_checked_function,0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+before-unbooted,ebpfos_checked_function,4,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+before-unbooted,ebpfos_checked_function,9,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+before-unbooted,ebpfos_checked_function,b,e9 00 00 00 00,jmp 0x10 <ebpfos_checked_function+0x10>,check/control flow
+after,ebpfos_checked_function_destructive,0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+after,ebpfos_checked_function_destructive,4,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+after,ebpfos_checked_function_destructive,9,41 57,pushq %r15,entry/exit/frame
+after,ebpfos_checked_function_destructive,b,41 56,pushq %r14,entry/exit/frame
+after,ebpfos_checked_function_destructive,d,53,pushq %rbx,entry/exit/frame
+after,ebpfos_checked_function_destructive,e,48 83 ec 18,"subq $0x18, %rsp",stack/argument storage
+after,ebpfos_checked_function_destructive,12,4c 8b 3d 00 00 00 00,"movq (%rip), %r15            # 0x19 <ebpfos_checked_function_destructive+0x19>",global/address load
+after,ebpfos_checked_function_destructive,19,4d 85 ff,"testq %r15, %r15",check/control flow
+after,ebpfos_checked_function_destructive,1c,0f 84 17 01 00 00,je 0x139 <ebpfos_checked_function_destructive+0x139>,check/control flow
+after,ebpfos_checked_function_destructive,22,48 89 f3,"movq %rsi, %rbx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,25,49 89 fe,"movq %rdi, %r14",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,28,e8 00 00 00 00,callq 0x2d <ebpfos_checked_function_destructive+0x2d>,boundary/type-reader call
+after,ebpfos_checked_function_destructive,2d,85 c0,"testl %eax, %eax",check/control flow
+after,ebpfos_checked_function_destructive,2f,0f 84 04 01 00 00,je 0x139 <ebpfos_checked_function_destructive+0x139>,check/control flow
+after,ebpfos_checked_function_destructive,35,48 89 df,"movq %rbx, %rdi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,38,e8 00 00 00 00,callq 0x3d <ebpfos_checked_function_destructive+0x3d>,boundary/type-reader call
+after,ebpfos_checked_function_destructive,3d,89 c1,"movl %eax, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,3f,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,41,85 c9,"testl %ecx, %ecx",check/control flow
+after,ebpfos_checked_function_destructive,43,0f 84 f2 00 00 00,je 0x13b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+after,ebpfos_checked_function_destructive,49,48 89 44 24 10,"movq %rax, 0x10(%rsp)",stack/argument storage
+after,ebpfos_checked_function_destructive,4e,48 89 44 24 08,"movq %rax, 0x8(%rsp)",stack/argument storage
+after,ebpfos_checked_function_destructive,53,48 89 04 24,"movq %rax, (%rsp)",stack/argument storage
+after,ebpfos_checked_function_destructive,57,8b 0d 00 00 00 00,"movl (%rip), %ecx            # 0x5d <ebpfos_checked_function_destructive+0x5d>",global/address load
+after,ebpfos_checked_function_destructive,5d,ba 00 00 00 00,"movl $0x0, %edx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,62,85 c9,"testl %ecx, %ecx",check/control flow
+after,ebpfos_checked_function_destructive,64,74 6a,je 0xd0 <ebpfos_checked_function_destructive+0xd0>,check/control flow
+after,ebpfos_checked_function_destructive,66,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,68,89 c8,"movl %ecx, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,6a,89 c6,"movl %eax, %esi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,6c,29 d6,"subl %edx, %esi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,6e,d1 ee,shrl %esi,body/lookup/type comparison
+after,ebpfos_checked_function_destructive,70,8d 3c 16,"leal (%rsi,%rdx), %edi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,73,49 89 f8,"movq %rdi, %r8",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,76,49 c1 e0 04,"shlq $0x4, %r8",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,7a,4f 39 34 07,"cmpq %r14, (%r15,%r8)",check/control flow
+after,ebpfos_checked_function_destructive,7e,72 04,jb 0x84 <ebpfos_checked_function_destructive+0x84>,check/control flow
+after,ebpfos_checked_function_destructive,80,89 f8,"movl %edi, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,82,eb 04,jmp 0x88 <ebpfos_checked_function_destructive+0x88>,check/control flow
+after,ebpfos_checked_function_destructive,84,01 f2,"addl %esi, %edx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,86,ff c2,incl %edx,body/lookup/type comparison
+after,ebpfos_checked_function_destructive,88,39 c2,"cmpl %eax, %edx",check/control flow
+after,ebpfos_checked_function_destructive,8a,72 de,jb 0x6a <ebpfos_checked_function_destructive+0x6a>,check/control flow
+after,ebpfos_checked_function_destructive,8c,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,8e,39 ca,"cmpl %ecx, %edx",check/control flow
+after,ebpfos_checked_function_destructive,90,73 16,jae 0xa8 <ebpfos_checked_function_destructive+0xa8>,check/control flow
+after,ebpfos_checked_function_destructive,92,89 d6,"movl %edx, %esi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,94,48 c1 e6 04,"shlq $0x4, %rsi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,98,49 8d 3c 37,"leaq (%r15,%rsi), %rdi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,9c,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,9e,4d 39 34 37,"cmpq %r14, (%r15,%rsi)",check/control flow
+after,ebpfos_checked_function_destructive,a2,48 0f 44 d7,"cmoveq %rdi, %rdx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,a6,eb 02,jmp 0xaa <ebpfos_checked_function_destructive+0xaa>,check/control flow
+after,ebpfos_checked_function_destructive,a8,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,aa,89 ce,"movl %ecx, %esi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,ac,89 f7,"movl %esi, %edi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,ae,29 c7,"subl %eax, %edi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,b0,d1 ef,shrl %edi,body/lookup/type comparison
+after,ebpfos_checked_function_destructive,b2,44 8d 04 07,"leal (%rdi,%rax), %r8d",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,b6,4d 89 c1,"movq %r8, %r9",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,b9,49 c1 e1 04,"shlq $0x4, %r9",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,bd,4b 39 1c 0f,"cmpq %rbx, (%r15,%r9)",check/control flow
+after,ebpfos_checked_function_destructive,c1,72 05,jb 0xc8 <ebpfos_checked_function_destructive+0xc8>,check/control flow
+after,ebpfos_checked_function_destructive,c3,44 89 c6,"movl %r8d, %esi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,c6,eb 04,jmp 0xcc <ebpfos_checked_function_destructive+0xcc>,check/control flow
+after,ebpfos_checked_function_destructive,c8,01 f8,"addl %edi, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,ca,ff c0,incl %eax,body/lookup/type comparison
+after,ebpfos_checked_function_destructive,cc,39 f0,"cmpl %esi, %eax",check/control flow
+after,ebpfos_checked_function_destructive,ce,72 dc,jb 0xac <ebpfos_checked_function_destructive+0xac>,check/control flow
+after,ebpfos_checked_function_destructive,d0,39 c8,"cmpl %ecx, %eax",check/control flow
+after,ebpfos_checked_function_destructive,d2,73 16,jae 0xea <ebpfos_checked_function_destructive+0xea>,check/control flow
+after,ebpfos_checked_function_destructive,d4,89 c0,"movl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,d6,48 c1 e0 04,"shlq $0x4, %rax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,da,49 8d 34 07,"leaq (%r15,%rax), %rsi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,de,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,e0,49 39 1c 07,"cmpq %rbx, (%r15,%rax)",check/control flow
+after,ebpfos_checked_function_destructive,e4,48 0f 44 ce,"cmoveq %rsi, %rcx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,e8,eb 02,jmp 0xec <ebpfos_checked_function_destructive+0xec>,check/control flow
+after,ebpfos_checked_function_destructive,ea,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,ec,48 85 d2,"testq %rdx, %rdx",check/control flow
+after,ebpfos_checked_function_destructive,ef,74 48,je 0x139 <ebpfos_checked_function_destructive+0x139>,check/control flow
+after,ebpfos_checked_function_destructive,f1,f7 42 0c ff ff ff 7f,"testl $0x7fffffff, 0xc(%rdx)  # imm = 0x7FFFFFFF",check/control flow
+after,ebpfos_checked_function_destructive,f8,74 3f,je 0x139 <ebpfos_checked_function_destructive+0x139>,check/control flow
+after,ebpfos_checked_function_destructive,fa,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,fc,83 7a 08 00,"cmpl $0x0, 0x8(%rdx)",check/control flow
+after,ebpfos_checked_function_destructive,100,74 39,je 0x13b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+after,ebpfos_checked_function_destructive,102,48 85 c9,"testq %rcx, %rcx",check/control flow
+after,ebpfos_checked_function_destructive,105,74 34,je 0x13b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+after,ebpfos_checked_function_destructive,107,83 79 08 00,"cmpl $0x0, 0x8(%rcx)",check/control flow
+after,ebpfos_checked_function_destructive,10b,74 2c,je 0x139 <ebpfos_checked_function_destructive+0x139>,check/control flow
+after,ebpfos_checked_function_destructive,10d,48 8b 05 00 00 00 00,"movq (%rip), %rax            # 0x114 <ebpfos_checked_function_destructive+0x114>",global/address load
+after,ebpfos_checked_function_destructive,114,48 89 e7,"movq %rsp, %rdi",stack/argument storage
+after,ebpfos_checked_function_destructive,117,48 89 07,"movq %rax, (%rdi)",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,11a,48 c7 47 08 00 00 00 00,"movq $0x0, 0x8(%rdi)",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,122,48 c7 47 10 00 00 00 00,"movq $0x0, 0x10(%rdi)",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,12a,8b 72 08,"movl 0x8(%rdx), %esi",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,12d,8b 51 08,"movl 0x8(%rcx), %edx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,130,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,132,e8 00 00 00 00,callq 0x137 <ebpfos_checked_function_destructive+0x137>,boundary/type-reader call
+after,ebpfos_checked_function_destructive,137,eb 02,jmp 0x13b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+after,ebpfos_checked_function_destructive,139,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function_destructive,13b,48 83 c4 18,"addq $0x18, %rsp",stack/argument storage
+after,ebpfos_checked_function_destructive,13f,5b,popq %rbx,entry/exit/frame
+after,ebpfos_checked_function_destructive,140,41 5e,popq %r14,entry/exit/frame
+after,ebpfos_checked_function_destructive,142,41 5f,popq %r15,entry/exit/frame
+after,ebpfos_checked_function_destructive,144,c3,retq ,entry/exit/frame
+after,ebpfos_checked_function,0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+after,ebpfos_checked_function,4,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+after,ebpfos_checked_function,9,41 57,pushq %r15,entry/exit/frame
+after,ebpfos_checked_function,b,41 56,pushq %r14,entry/exit/frame
+after,ebpfos_checked_function,d,53,pushq %rbx,entry/exit/frame
+after,ebpfos_checked_function,e,48 83 ec 18,"subq $0x18, %rsp",stack/argument storage
+after,ebpfos_checked_function,12,4c 8b 3d 00 00 00 00,"movq (%rip), %r15            # 0x19 <ebpfos_checked_function+0x19>",global/address load
+after,ebpfos_checked_function,19,4d 85 ff,"testq %r15, %r15",check/control flow
+after,ebpfos_checked_function,1c,0f 84 25 01 00 00,je 0x147 <ebpfos_checked_function+0x147>,check/control flow
+after,ebpfos_checked_function,22,48 89 f3,"movq %rsi, %rbx",body/lookup/type comparison
+after,ebpfos_checked_function,25,49 89 fe,"movq %rdi, %r14",body/lookup/type comparison
+after,ebpfos_checked_function,28,e8 00 00 00 00,callq 0x2d <ebpfos_checked_function+0x2d>,boundary/type-reader call
+after,ebpfos_checked_function,2d,85 c0,"testl %eax, %eax",check/control flow
+after,ebpfos_checked_function,2f,0f 84 12 01 00 00,je 0x147 <ebpfos_checked_function+0x147>,check/control flow
+after,ebpfos_checked_function,35,48 89 df,"movq %rbx, %rdi",body/lookup/type comparison
+after,ebpfos_checked_function,38,e8 00 00 00 00,callq 0x3d <ebpfos_checked_function+0x3d>,boundary/type-reader call
+after,ebpfos_checked_function,3d,89 c1,"movl %eax, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,3f,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,41,85 c9,"testl %ecx, %ecx",check/control flow
+after,ebpfos_checked_function,43,0f 84 00 01 00 00,je 0x149 <ebpfos_checked_function+0x149>,check/control flow
+after,ebpfos_checked_function,49,48 89 44 24 10,"movq %rax, 0x10(%rsp)",stack/argument storage
+after,ebpfos_checked_function,4e,48 89 44 24 08,"movq %rax, 0x8(%rsp)",stack/argument storage
+after,ebpfos_checked_function,53,48 89 04 24,"movq %rax, (%rsp)",stack/argument storage
+after,ebpfos_checked_function,57,8b 15 00 00 00 00,"movl (%rip), %edx            # 0x5d <ebpfos_checked_function+0x5d>",global/address load
+after,ebpfos_checked_function,5d,b9 00 00 00 00,"movl $0x0, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,62,85 d2,"testl %edx, %edx",check/control flow
+after,ebpfos_checked_function,64,74 6a,je 0xd0 <ebpfos_checked_function+0xd0>,check/control flow
+after,ebpfos_checked_function,66,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,68,89 d0,"movl %edx, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,6a,89 c6,"movl %eax, %esi",body/lookup/type comparison
+after,ebpfos_checked_function,6c,29 ce,"subl %ecx, %esi",body/lookup/type comparison
+after,ebpfos_checked_function,6e,d1 ee,shrl %esi,body/lookup/type comparison
+after,ebpfos_checked_function,70,8d 3c 0e,"leal (%rsi,%rcx), %edi",body/lookup/type comparison
+after,ebpfos_checked_function,73,49 89 f8,"movq %rdi, %r8",body/lookup/type comparison
+after,ebpfos_checked_function,76,49 c1 e0 04,"shlq $0x4, %r8",body/lookup/type comparison
+after,ebpfos_checked_function,7a,4f 39 34 07,"cmpq %r14, (%r15,%r8)",check/control flow
+after,ebpfos_checked_function,7e,72 04,jb 0x84 <ebpfos_checked_function+0x84>,check/control flow
+after,ebpfos_checked_function,80,89 f8,"movl %edi, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,82,eb 04,jmp 0x88 <ebpfos_checked_function+0x88>,check/control flow
+after,ebpfos_checked_function,84,01 f1,"addl %esi, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,86,ff c1,incl %ecx,body/lookup/type comparison
+after,ebpfos_checked_function,88,39 c1,"cmpl %eax, %ecx",check/control flow
+after,ebpfos_checked_function,8a,72 de,jb 0x6a <ebpfos_checked_function+0x6a>,check/control flow
+after,ebpfos_checked_function,8c,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,8e,39 d1,"cmpl %edx, %ecx",check/control flow
+after,ebpfos_checked_function,90,73 16,jae 0xa8 <ebpfos_checked_function+0xa8>,check/control flow
+after,ebpfos_checked_function,92,89 ce,"movl %ecx, %esi",body/lookup/type comparison
+after,ebpfos_checked_function,94,48 c1 e6 04,"shlq $0x4, %rsi",body/lookup/type comparison
+after,ebpfos_checked_function,98,49 8d 3c 37,"leaq (%r15,%rsi), %rdi",body/lookup/type comparison
+after,ebpfos_checked_function,9c,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,9e,4d 39 34 37,"cmpq %r14, (%r15,%rsi)",check/control flow
+after,ebpfos_checked_function,a2,48 0f 44 cf,"cmoveq %rdi, %rcx",body/lookup/type comparison
+after,ebpfos_checked_function,a6,eb 02,jmp 0xaa <ebpfos_checked_function+0xaa>,check/control flow
+after,ebpfos_checked_function,a8,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,aa,89 d6,"movl %edx, %esi",body/lookup/type comparison
+after,ebpfos_checked_function,ac,89 f7,"movl %esi, %edi",body/lookup/type comparison
+after,ebpfos_checked_function,ae,29 c7,"subl %eax, %edi",body/lookup/type comparison
+after,ebpfos_checked_function,b0,d1 ef,shrl %edi,body/lookup/type comparison
+after,ebpfos_checked_function,b2,44 8d 04 07,"leal (%rdi,%rax), %r8d",body/lookup/type comparison
+after,ebpfos_checked_function,b6,4d 89 c1,"movq %r8, %r9",body/lookup/type comparison
+after,ebpfos_checked_function,b9,49 c1 e1 04,"shlq $0x4, %r9",body/lookup/type comparison
+after,ebpfos_checked_function,bd,4b 39 1c 0f,"cmpq %rbx, (%r15,%r9)",check/control flow
+after,ebpfos_checked_function,c1,72 05,jb 0xc8 <ebpfos_checked_function+0xc8>,check/control flow
+after,ebpfos_checked_function,c3,44 89 c6,"movl %r8d, %esi",body/lookup/type comparison
+after,ebpfos_checked_function,c6,eb 04,jmp 0xcc <ebpfos_checked_function+0xcc>,check/control flow
+after,ebpfos_checked_function,c8,01 f8,"addl %edi, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,ca,ff c0,incl %eax,body/lookup/type comparison
+after,ebpfos_checked_function,cc,39 f0,"cmpl %esi, %eax",check/control flow
+after,ebpfos_checked_function,ce,72 dc,jb 0xac <ebpfos_checked_function+0xac>,check/control flow
+after,ebpfos_checked_function,d0,39 d0,"cmpl %edx, %eax",check/control flow
+after,ebpfos_checked_function,d2,73 16,jae 0xea <ebpfos_checked_function+0xea>,check/control flow
+after,ebpfos_checked_function,d4,89 c0,"movl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,d6,48 c1 e0 04,"shlq $0x4, %rax",body/lookup/type comparison
+after,ebpfos_checked_function,da,49 8d 34 07,"leaq (%r15,%rax), %rsi",body/lookup/type comparison
+after,ebpfos_checked_function,de,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+after,ebpfos_checked_function,e0,49 39 1c 07,"cmpq %rbx, (%r15,%rax)",check/control flow
+after,ebpfos_checked_function,e4,48 0f 44 d6,"cmoveq %rsi, %rdx",body/lookup/type comparison
+after,ebpfos_checked_function,e8,eb 02,jmp 0xec <ebpfos_checked_function+0xec>,check/control flow
+after,ebpfos_checked_function,ea,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+after,ebpfos_checked_function,ec,48 85 c9,"testq %rcx, %rcx",check/control flow
+after,ebpfos_checked_function,ef,74 56,je 0x147 <ebpfos_checked_function+0x147>,check/control flow
+after,ebpfos_checked_function,f1,8b 71 0c,"movl 0xc(%rcx), %esi",body/lookup/type comparison
+after,ebpfos_checked_function,f4,f7 c6 ff ff ff 7f,"testl $0x7fffffff, %esi       # imm = 0x7FFFFFFF",check/control flow
+after,ebpfos_checked_function,fa,74 4b,je 0x147 <ebpfos_checked_function+0x147>,check/control flow
+after,ebpfos_checked_function,fc,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,fe,83 79 08 00,"cmpl $0x0, 0x8(%rcx)",check/control flow
+after,ebpfos_checked_function,102,74 45,je 0x149 <ebpfos_checked_function+0x149>,check/control flow
+after,ebpfos_checked_function,104,48 85 d2,"testq %rdx, %rdx",check/control flow
+after,ebpfos_checked_function,107,74 40,je 0x149 <ebpfos_checked_function+0x149>,check/control flow
+after,ebpfos_checked_function,109,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,10b,85 f6,"testl %esi, %esi",check/control flow
+after,ebpfos_checked_function,10d,78 3a,js 0x149 <ebpfos_checked_function+0x149>,check/control flow
+after,ebpfos_checked_function,10f,83 7a 08 00,"cmpl $0x0, 0x8(%rdx)",check/control flow
+after,ebpfos_checked_function,113,74 34,je 0x149 <ebpfos_checked_function+0x149>,check/control flow
+after,ebpfos_checked_function,115,83 7a 0c 00,"cmpl $0x0, 0xc(%rdx)",check/control flow
+after,ebpfos_checked_function,119,78 2c,js 0x147 <ebpfos_checked_function+0x147>,check/control flow
+after,ebpfos_checked_function,11b,48 8b 05 00 00 00 00,"movq (%rip), %rax            # 0x122 <ebpfos_checked_function+0x122>",global/address load
+after,ebpfos_checked_function,122,48 89 e7,"movq %rsp, %rdi",stack/argument storage
+after,ebpfos_checked_function,125,48 89 07,"movq %rax, (%rdi)",body/lookup/type comparison
+after,ebpfos_checked_function,128,48 c7 47 08 00 00 00 00,"movq $0x0, 0x8(%rdi)",body/lookup/type comparison
+after,ebpfos_checked_function,130,48 c7 47 10 00 00 00 00,"movq $0x0, 0x10(%rdi)",body/lookup/type comparison
+after,ebpfos_checked_function,138,8b 71 08,"movl 0x8(%rcx), %esi",body/lookup/type comparison
+after,ebpfos_checked_function,13b,8b 52 08,"movl 0x8(%rdx), %edx",body/lookup/type comparison
+after,ebpfos_checked_function,13e,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+after,ebpfos_checked_function,140,e8 00 00 00 00,callq 0x145 <ebpfos_checked_function+0x145>,boundary/type-reader call
+after,ebpfos_checked_function,145,eb 02,jmp 0x149 <ebpfos_checked_function+0x149>,check/control flow
+after,ebpfos_checked_function,147,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+after,ebpfos_checked_function,149,48 83 c4 18,"addq $0x18, %rsp",stack/argument storage
+after,ebpfos_checked_function,14d,5b,popq %rbx,entry/exit/frame
+after,ebpfos_checked_function,14e,41 5e,popq %r14,entry/exit/frame
+after,ebpfos_checked_function,150,41 5f,popq %r15,entry/exit/frame
+after,ebpfos_checked_function,152,c3,retq ,entry/exit/frame
+final-native-call-path,core_kernel_text,ffffffff81255f30,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,core_kernel_text,ffffffff81255f34,b8 01 00 00 00,"movl $0x1, %eax",body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f39,48 81 ff 00 00 00 81,"cmpq $-0x7f000000, %rdi      # imm = 0x81000000",check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f40,72 0a,jb 0xffffffff81255f4c <core_kernel_text+0x1c>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f42,48 81 ff d0 9d 62 81,"cmpq $-0x7e9d6230, %rdi      # imm = 0x81629DD0",check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f49,73 01,jae 0xffffffff81255f4c <core_kernel_text+0x1c>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f4b,c3,retq ,entry/exit/frame
+final-native-call-path,core_kernel_text,ffffffff81255f4c,48 89 f9,"movq %rdi, %rcx",body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f4f,48 81 e1 00 f0 ff ff,"andq $-0x1000, %rcx          # imm = 0xF000",body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f56,48 81 f9 00 00 60 ff,"cmpq $-0xa00000, %rcx        # imm = 0xFF600000",check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f5d,75 09,jne 0xffffffff81255f68 <core_kernel_text+0x38>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f5f,83 3d 9a 60 79 00 02,"cmpl $0x2, 0x79609a(%rip)    # 0xffffffff819ec000 <vsyscall_mode>",global/address load
+final-native-call-path,core_kernel_text,ffffffff81255f66,75 e3,jne 0xffffffff81255f4b <core_kernel_text+0x1b>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f68,83 3d 05 66 e9 00 01,"cmpl $0x1, 0xe96605(%rip)    # 0xffffffff820ec574 <system_state>",global/address load
+final-native-call-path,core_kernel_text,ffffffff81255f6f,77 12,ja 0xffffffff81255f83 <core_kernel_text+0x53>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f71,48 81 ff 00 d0 0e 82,"cmpq $-0x7df13000, %rdi      # imm = 0x820ED000",check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f78,72 09,jb 0xffffffff81255f83 <core_kernel_text+0x53>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f7a,48 81 ff c5 1c 13 82,"cmpq $-0x7dece33b, %rdi      # imm = 0x82131CC5",check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f81,72 c8,jb 0xffffffff81255f4b <core_kernel_text+0x1b>,check/control flow
+final-native-call-path,core_kernel_text,ffffffff81255f83,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f85,c3,retq ,entry/exit/frame
+final-native-call-path,core_kernel_text,ffffffff81255f86,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f87,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f88,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f89,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f8a,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f8b,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f8c,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f8d,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f8e,cc,int3 ,body/lookup/type comparison
+final-native-call-path,core_kernel_text,ffffffff81255f8f,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342df0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,btf_name_by_offset,ffffffff81342df4,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+final-native-call-path,btf_name_by_offset,ffffffff81342df9,8b 87 ac 00 00 00,"movl 0xac(%rdi), %eax",body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342dff,39 f0,"cmpl %esi, %eax",check/control flow
+final-native-call-path,btf_name_by_offset,ffffffff81342e01,76 09,jbe 0xffffffff81342e0c <btf_name_by_offset+0x1c>,check/control flow
+final-native-call-path,btf_name_by_offset,ffffffff81342e03,48 8b bf a0 00 00 00,"movq 0xa0(%rdi), %rdi",body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e0a,eb ed,jmp 0xffffffff81342df9 <btf_name_by_offset+0x9>,check/control flow
+final-native-call-path,btf_name_by_offset,ffffffff81342e0c,29 c6,"subl %eax, %esi",body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e0e,3b 77 44,"cmpl 0x44(%rdi), %esi",check/control flow
+final-native-call-path,btf_name_by_offset,ffffffff81342e11,73 07,jae 0xffffffff81342e1a <btf_name_by_offset+0x2a>,check/control flow
+final-native-call-path,btf_name_by_offset,ffffffff81342e13,89 f0,"movl %esi, %eax",body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e15,48 03 47 20,"addq 0x20(%rdi), %rax",body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e19,c3,retq ,entry/exit/frame
+final-native-call-path,btf_name_by_offset,ffffffff81342e1a,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e1c,c3,retq ,entry/exit/frame
+final-native-call-path,btf_name_by_offset,ffffffff81342e1d,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e1e,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_name_by_offset,ffffffff81342e1f,cc,int3 ,body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd00,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd04,41 57,pushq %r15,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd06,41 56,pushq %r14,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd08,41 55,pushq %r13,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd0a,41 54,pushq %r12,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd0c,53,pushq %rbx,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd0d,83 fe 28,"cmpl $0x28, %esi",check/control flow
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd10,75 3c,jne 0xffffffff8137cd4e <__ebpfos_checked_destructive_status_p11064+0x4e>,check/control flow
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd12,48 89 fb,"movq %rdi, %rbx",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd15,4c 8b 2f,"movq (%rdi), %r13",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd18,4c 8b 77 08,"movq 0x8(%rdi), %r14",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd1c,4c 8b 7f 10,"movq 0x10(%rdi), %r15",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd20,4c 8b 67 18,"movq 0x18(%rdi), %r12",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd24,48 8d 35 35 00 00 00,"leaq 0x35(%rip), %rsi        # 0xffffffff8137cd60 <__ebpfos_checked_destructive_status_p11064_type>",global/address load
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd2b,4c 89 e7,"movq %r12, %rdi",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd2e,e8 ed aa 01 00,callq 0xffffffff81397820 <ebpfos_checked_function_destructive>,boundary/type-reader call
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd33,84 c0,"testb %al, %al",check/control flow
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd35,74 17,je 0xffffffff8137cd4e <__ebpfos_checked_destructive_status_p11064+0x4e>,check/control flow
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd37,41 0f b6 fd,"movzbl %r13b, %edi",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd3b,44 89 f6,"movl %r14d, %esi",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd3e,44 89 fa,"movl %r15d, %edx",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd41,41 ff d4,callq *%r12,boundary/type-reader call
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd44,48 c7 43 20 00 00 00 00,"movq $0x0, 0x20(%rbx)",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd4c,eb 02,jmp 0xffffffff8137cd50 <__ebpfos_checked_destructive_status_p11064+0x50>,check/control flow
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd4e,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd50,5b,popq %rbx,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd51,41 5c,popq %r12,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd53,41 5d,popq %r13,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd55,41 5e,popq %r14,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd57,41 5f,popq %r15,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd59,c3,retq ,entry/exit/frame
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd5a,cc,int3 ,body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd5b,cc,int3 ,body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd5c,cc,int3 ,body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd5d,cc,int3 ,body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd5e,cc,int3 ,body/lookup/type comparison
+final-native-call-path,__ebpfos_checked_destructive_status_p11064,ffffffff8137cd5f,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397820,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397824,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397829,41 57,pushq %r15,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139782b,41 56,pushq %r14,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139782d,53,pushq %rbx,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139782e,48 83 ec 18,"subq $0x18, %rsp",stack/argument storage
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397832,4c 8b 3d ff f5 65 00,"movq 0x65f5ff(%rip), %r15    # 0xffffffff819f6e38 <checked_index>",global/address load
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397839,4d 85 ff,"testq %r15, %r15",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139783c,0f 84 17 01 00 00,je 0xffffffff81397959 <ebpfos_checked_function_destructive+0x139>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397842,48 89 f3,"movq %rsi, %rbx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397845,49 89 fe,"movq %rdi, %r14",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397848,e8 e3 e6 eb ff,callq 0xffffffff81255f30 <core_kernel_text>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139784d,85 c0,"testl %eax, %eax",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139784f,0f 84 04 01 00 00,je 0xffffffff81397959 <ebpfos_checked_function_destructive+0x139>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397855,48 89 df,"movq %rbx, %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397858,e8 d3 e6 eb ff,callq 0xffffffff81255f30 <core_kernel_text>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139785d,89 c1,"movl %eax, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139785f,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397861,85 c9,"testl %ecx, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397863,0f 84 f2 00 00 00,je 0xffffffff8139795b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397869,48 89 44 24 10,"movq %rax, 0x10(%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139786e,48 89 44 24 08,"movq %rax, 0x8(%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397873,48 89 04 24,"movq %rax, (%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397877,8b 0d cb f5 65 00,"movl 0x65f5cb(%rip), %ecx    # 0xffffffff819f6e48 <checked_index_count>",global/address load
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139787d,ba 00 00 00 00,"movl $0x0, %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397882,85 c9,"testl %ecx, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397884,74 6a,je 0xffffffff813978f0 <ebpfos_checked_function_destructive+0xd0>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397886,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397888,89 c8,"movl %ecx, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139788a,89 c6,"movl %eax, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139788c,29 d6,"subl %edx, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139788e,d1 ee,shrl %esi,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397890,8d 3c 16,"leal (%rsi,%rdx), %edi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397893,49 89 f8,"movq %rdi, %r8",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397896,49 c1 e0 04,"shlq $0x4, %r8",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139789a,4f 39 34 07,"cmpq %r14, (%r15,%r8)",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139789e,72 04,jb 0xffffffff813978a4 <ebpfos_checked_function_destructive+0x84>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978a0,89 f8,"movl %edi, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978a2,eb 04,jmp 0xffffffff813978a8 <ebpfos_checked_function_destructive+0x88>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978a4,01 f2,"addl %esi, %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978a6,ff c2,incl %edx,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978a8,39 c2,"cmpl %eax, %edx",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978aa,72 de,jb 0xffffffff8139788a <ebpfos_checked_function_destructive+0x6a>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ac,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ae,39 ca,"cmpl %ecx, %edx",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978b0,73 16,jae 0xffffffff813978c8 <ebpfos_checked_function_destructive+0xa8>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978b2,89 d6,"movl %edx, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978b4,48 c1 e6 04,"shlq $0x4, %rsi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978b8,49 8d 3c 37,"leaq (%r15,%rsi), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978bc,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978be,4d 39 34 37,"cmpq %r14, (%r15,%rsi)",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978c2,48 0f 44 d7,"cmoveq %rdi, %rdx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978c6,eb 02,jmp 0xffffffff813978ca <ebpfos_checked_function_destructive+0xaa>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978c8,31 d2,"xorl %edx, %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ca,89 ce,"movl %ecx, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978cc,89 f7,"movl %esi, %edi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ce,29 c7,"subl %eax, %edi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978d0,d1 ef,shrl %edi,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978d2,44 8d 04 07,"leal (%rdi,%rax), %r8d",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978d6,4d 89 c1,"movq %r8, %r9",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978d9,49 c1 e1 04,"shlq $0x4, %r9",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978dd,4b 39 1c 0f,"cmpq %rbx, (%r15,%r9)",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978e1,72 05,jb 0xffffffff813978e8 <ebpfos_checked_function_destructive+0xc8>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978e3,44 89 c6,"movl %r8d, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978e6,eb 04,jmp 0xffffffff813978ec <ebpfos_checked_function_destructive+0xcc>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978e8,01 f8,"addl %edi, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ea,ff c0,incl %eax,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ec,39 f0,"cmpl %esi, %eax",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978ee,72 dc,jb 0xffffffff813978cc <ebpfos_checked_function_destructive+0xac>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978f0,39 c8,"cmpl %ecx, %eax",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978f2,73 16,jae 0xffffffff8139790a <ebpfos_checked_function_destructive+0xea>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978f4,89 c0,"movl %eax, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978f6,48 c1 e0 04,"shlq $0x4, %rax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978fa,49 8d 34 07,"leaq (%r15,%rax), %rsi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff813978fe,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397900,49 39 1c 07,"cmpq %rbx, (%r15,%rax)",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397904,48 0f 44 ce,"cmoveq %rsi, %rcx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397908,eb 02,jmp 0xffffffff8139790c <ebpfos_checked_function_destructive+0xec>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139790a,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139790c,48 85 d2,"testq %rdx, %rdx",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139790f,74 48,je 0xffffffff81397959 <ebpfos_checked_function_destructive+0x139>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397911,f7 42 0c ff ff ff 7f,"testl $0x7fffffff, 0xc(%rdx)  # imm = 0x7FFFFFFF",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397918,74 3f,je 0xffffffff81397959 <ebpfos_checked_function_destructive+0x139>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139791a,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139791c,83 7a 08 00,"cmpl $0x0, 0x8(%rdx)",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397920,74 39,je 0xffffffff8139795b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397922,48 85 c9,"testq %rcx, %rcx",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397925,74 34,je 0xffffffff8139795b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397927,83 79 08 00,"cmpl $0x0, 0x8(%rcx)",check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139792b,74 2c,je 0xffffffff81397959 <ebpfos_checked_function_destructive+0x139>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139792d,48 8b 05 0c f5 65 00,"movq 0x65f50c(%rip), %rax    # 0xffffffff819f6e40 <checked_btf>",global/address load
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397934,48 89 e7,"movq %rsp, %rdi",stack/argument storage
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397937,48 89 07,"movq %rax, (%rdi)",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139793a,48 c7 47 08 70 79 39 81,"movq $-0x7ec68690, 0x8(%rdi) # imm = 0x81397970",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397942,48 c7 47 10 b0 79 39 81,"movq $-0x7ec68650, 0x10(%rdi) # imm = 0x813979B0",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139794a,8b 72 08,"movl 0x8(%rdx), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139794d,8b 51 08,"movl 0x8(%rcx), %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397950,31 c9,"xorl %ecx, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397952,e8 89 00 00 00,callq 0xffffffff813979e0 <ebpfos_checked_type_equal>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397957,eb 02,jmp 0xffffffff8139795b <ebpfos_checked_function_destructive+0x13b>,check/control flow
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397959,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139795b,48 83 c4 18,"addq $0x18, %rsp",stack/argument storage
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139795f,5b,popq %rbx,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397960,41 5e,popq %r14,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397962,41 5f,popq %r15,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397964,c3,retq ,entry/exit/frame
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397965,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397966,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397967,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397968,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff81397969,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139796a,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139796b,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139796c,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139796d,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139796e,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_function_destructive,ffffffff8139796f,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff81397970,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,checked_type,ffffffff81397974,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+final-native-call-path,checked_type,ffffffff81397979,8b 87 a8 00 00 00,"movl 0xa8(%rdi), %eax",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff8139797f,39 f0,"cmpl %esi, %eax",check/control flow
+final-native-call-path,checked_type,ffffffff81397981,76 09,jbe 0xffffffff8139798c <checked_type+0x1c>,check/control flow
+final-native-call-path,checked_type,ffffffff81397983,48 8b bf a0 00 00 00,"movq 0xa0(%rdi), %rdi",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff8139798a,eb ed,jmp 0xffffffff81397979 <checked_type+0x9>,check/control flow
+final-native-call-path,checked_type,ffffffff8139798c,29 c6,"subl %eax, %esi",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff8139798e,3b 77 50,"cmpl 0x50(%rdi), %esi",check/control flow
+final-native-call-path,checked_type,ffffffff81397991,73 0b,jae 0xffffffff8139799e <checked_type+0x2e>,check/control flow
+final-native-call-path,checked_type,ffffffff81397993,48 8b 47 08,"movq 0x8(%rdi), %rax",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff81397997,89 f1,"movl %esi, %ecx",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff81397999,48 8b 04 c8,"movq (%rax,%rcx,8), %rax",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff8139799d,c3,retq ,entry/exit/frame
+final-native-call-path,checked_type,ffffffff8139799e,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a0,c3,retq ,entry/exit/frame
+final-native-call-path,checked_type,ffffffff813979a1,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a2,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a3,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a4,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a5,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a6,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a7,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a8,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979a9,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979aa,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979ab,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979ac,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979ad,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979ae,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_type,ffffffff813979af,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979b0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,checked_name,ffffffff813979b4,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+final-native-call-path,checked_name,ffffffff813979b9,8b 87 ac 00 00 00,"movl 0xac(%rdi), %eax",body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979bf,39 f0,"cmpl %esi, %eax",check/control flow
+final-native-call-path,checked_name,ffffffff813979c1,76 09,jbe 0xffffffff813979cc <checked_name+0x1c>,check/control flow
+final-native-call-path,checked_name,ffffffff813979c3,48 8b bf a0 00 00 00,"movq 0xa0(%rdi), %rdi",body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979ca,eb ed,jmp 0xffffffff813979b9 <checked_name+0x9>,check/control flow
+final-native-call-path,checked_name,ffffffff813979cc,29 c6,"subl %eax, %esi",body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979ce,3b 77 44,"cmpl 0x44(%rdi), %esi",check/control flow
+final-native-call-path,checked_name,ffffffff813979d1,73 07,jae 0xffffffff813979da <checked_name+0x2a>,check/control flow
+final-native-call-path,checked_name,ffffffff813979d3,89 f0,"movl %esi, %eax",body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979d5,48 03 47 20,"addq 0x20(%rdi), %rax",body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979d9,c3,retq ,entry/exit/frame
+final-native-call-path,checked_name,ffffffff813979da,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979dc,c3,retq ,entry/exit/frame
+final-native-call-path,checked_name,ffffffff813979dd,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979de,cc,int3 ,body/lookup/type comparison
+final-native-call-path,checked_name,ffffffff813979df,cc,int3 ,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979e0,55,pushq %rbp,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979e1,41 57,pushq %r15,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979e3,41 56,pushq %r14,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979e5,41 55,pushq %r13,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979e7,41 54,pushq %r12,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979e9,53,pushq %rbx,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979ea,48 83 ec 18,"subq $0x18, %rsp",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979ee,48 89 3c 24,"movq %rdi, (%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979f2,83 f9 40,"cmpl $0x40, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979f5,76 07,jbe 0xffffffff813979fe <ebpfos_checked_type_equal+0x1e>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979f7,31 ed,"xorl %ebp, %ebp",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979f9,e9 01 02 00 00,jmp 0xffffffff81397bff <ebpfos_checked_type_equal+0x21f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff813979fe,41 89 d5,"movl %edx, %r13d",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a01,83 f9 41,"cmpl $0x41, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a04,b8 40 00 00 00,"movl $0x40, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a09,0f 43 c1,"cmovael %ecx, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a0c,ff c0,incl %eax,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a0e,89 44 24 08,"movl %eax, 0x8(%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a12,41 89 ce,"movl %ecx, %r14d",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a15,85 f6,"testl %esi, %esi",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a17,0f 84 db 01 00 00,je 0xffffffff81397bf8 <ebpfos_checked_type_equal+0x218>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a1d,45 85 ed,"testl %r13d, %r13d",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a20,0f 84 d2 01 00 00,je 0xffffffff81397bf8 <ebpfos_checked_type_equal+0x218>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a26,4c 8b 24 24,"movq (%rsp), %r12",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a2a,49 8b 3c 24,"movq (%r12), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a2e,89 f3,"movl %esi, %ebx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a30,41 ff 54 24 08,callq *0x8(%r12),boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a35,49 89 c7,"movq %rax, %r15",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a38,49 8b 3c 24,"movq (%r12), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a3c,44 89 ee,"movl %r13d, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a3f,41 ff 54 24 08,callq *0x8(%r12),boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a44,31 ed,"xorl %ebp, %ebp",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a46,4d 85 ff,"testq %r15, %r15",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a49,0f 84 b0 01 00 00,je 0xffffffff81397bff <ebpfos_checked_type_equal+0x21f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a4f,49 89 c4,"movq %rax, %r12",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a52,48 85 c0,"testq %rax, %rax",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a55,0f 84 a4 01 00 00,je 0xffffffff81397bff <ebpfos_checked_type_equal+0x21f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a5b,41 8b 47 04,"movl 0x4(%r15), %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a5f,89 c1,"movl %eax, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a61,c1 e9 18,"shrl $0x18, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a64,83 e1 1f,"andl $0x1f, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a67,83 f9 08,"cmpl $0x8, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a6a,0f 84 82 00 00 00,je 0xffffffff81397af2 <ebpfos_checked_type_equal+0x112>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a70,89 de,"movl %ebx, %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a72,41 8b 54 24 04,"movl 0x4(%r12), %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a77,89 d7,"movl %edx, %edi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a79,c1 ef 18,"shrl $0x18, %edi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a7c,83 e7 1f,"andl $0x1f, %edi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a7f,83 ff 08,"cmpl $0x8, %edi",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a82,75 14,jne 0xffffffff81397a98 <ebpfos_checked_type_equal+0xb8>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a84,45 8b 6c 24 08,"movl 0x8(%r12), %r13d",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a89,41 ff c6,incl %r14d,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a8c,44 39 74 24 08,"cmpl %r14d, 0x8(%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a91,75 82,jne 0xffffffff81397a15 <ebpfos_checked_type_equal+0x35>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a93,e9 5f ff ff ff,jmp 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a98,39 f9,"cmpl %edi, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397a9a,0f 85 57 ff ff ff,jne 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aa0,83 f9 0c,"cmpl $0xc, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aa3,7f 12,jg 0xffffffff81397ab7 <ebpfos_checked_type_equal+0xd7>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aa5,8d 41 f7,"leal -0x9(%rcx), %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aa8,83 f8 03,"cmpl $0x3, %eax",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aab,72 40,jb 0xffffffff81397aed <ebpfos_checked_type_equal+0x10d>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aad,83 f9 02,"cmpl $0x2, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ab0,74 3b,je 0xffffffff81397aed <ebpfos_checked_type_equal+0x10d>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ab2,e9 41 01 00 00,jmp 0xffffffff81397bf8 <ebpfos_checked_type_equal+0x218>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ab7,83 f9 12,"cmpl $0x12, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aba,75 4f,jne 0xffffffff81397b0b <ebpfos_checked_type_equal+0x12b>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397abc,4c 8b 2c 24,"movq (%rsp), %r13",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ac0,49 8b 7d 00,"movq (%r13), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ac4,41 8b 37,"movl (%r15), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ac7,41 ff 55 10,callq *0x10(%r13),boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397acb,48 89 c3,"movq %rax, %rbx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ace,49 8b 7d 00,"movq (%r13), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ad2,41 8b 34 24,"movl (%r12), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ad6,41 ff 55 10,callq *0x10(%r13),boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ada,48 89 df,"movq %rbx, %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397add,48 89 c6,"movq %rax, %rsi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ae0,e8 6b ed eb ff,callq 0xffffffff81256850 <strcmp>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ae5,85 c0,"testl %eax, %eax",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ae7,0f 85 0a ff ff ff,jne 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397aed,45 8b 6c 24 08,"movl 0x8(%r12), %r13d",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397af2,41 8d 4e 01,"leal 0x1(%r14), %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397af6,41 8b 77 08,"movl 0x8(%r15), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397afa,31 ed,"xorl %ebp, %ebp",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397afc,41 83 fe 3f,"cmpl $0x3f, %r14d",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b00,0f 86 fb fe ff ff,jbe 0xffffffff81397a01 <ebpfos_checked_type_equal+0x21>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b06,e9 f4 00 00 00,jmp 0xffffffff81397bff <ebpfos_checked_type_equal+0x21f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b0b,83 f9 0d,"cmpl $0xd, %ecx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b0e,0f 85 e4 00 00 00,jne 0xffffffff81397bf8 <ebpfos_checked_type_equal+0x218>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b14,66 31 c2,"xorw %ax, %dx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b17,0f 85 da fe ff ff,jne 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b1d,41 8b 77 08,"movl 0x8(%r15), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b21,41 8b 54 24 08,"movl 0x8(%r12), %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b26,41 ff c6,incl %r14d,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b29,48 8b 3c 24,"movq (%rsp), %rdi",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b2d,44 89 f1,"movl %r14d, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b30,e8 ab fe ff ff,callq 0xffffffff813979e0 <ebpfos_checked_type_equal>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b35,84 c0,"testb %al, %al",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b37,0f 84 ba fe ff ff,je 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b3d,40 b5 01,"movb $0x1, %bpl",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b40,66 41 83 7f 04 00,"cmpw $0x0, 0x4(%r15)",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b46,0f 84 b3 00 00 00,je 0xffffffff81397bff <ebpfos_checked_type_equal+0x21f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b4c,45 31 ed,"xorl %r13d, %r13d",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b4f,48 8b 1c 24,"movq (%rsp), %rbx",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b53,48 8b 3b,"movq (%rbx), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b56,43 8b 74 ef 0c,"movl 0xc(%r15,%r13,8), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b5b,ff 53 10,callq *0x10(%rbx),boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b5e,48 89 44 24 10,"movq %rax, 0x10(%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b63,48 8b 3b,"movq (%rbx), %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b66,43 8b 74 ec 0c,"movl 0xc(%r12,%r13,8), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b6b,ff 53 10,callq *0x10(%rbx),boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b6e,48 89 44 24 08,"movq %rax, 0x8(%rsp)",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b73,43 8b 74 ef 10,"movl 0x10(%r15,%r13,8), %esi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b78,85 f6,"testl %esi, %esi",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b7a,0f 84 77 fe ff ff,je 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b80,43 8b 54 ec 10,"movl 0x10(%r12,%r13,8), %edx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b85,85 d2,"testl %edx, %edx",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b87,0f 84 6a fe ff ff,je 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b8d,48 8b 3c 24,"movq (%rsp), %rdi",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b91,44 89 f1,"movl %r14d, %ecx",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b94,e8 47 fe ff ff,callq 0xffffffff813979e0 <ebpfos_checked_type_equal>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b99,84 c0,"testb %al, %al",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397b9b,48 8b 5c 24 10,"movq 0x10(%rsp), %rbx",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ba0,0f 84 51 fe ff ff,je 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ba6,48 89 df,"movq %rbx, %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397ba9,48 c7 c6 6f c5 95 81,"movq $-0x7e6a3a91, %rsi      # imm = 0x8195C56F",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bb0,e8 5b 77 ed ff,callq 0xffffffff8126f310 <strstr>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bb5,48 85 c0,"testq %rax, %rax",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bb8,75 16,jne 0xffffffff81397bd0 <ebpfos_checked_type_equal+0x1f0>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bba,48 8b 7c 24 08,"movq 0x8(%rsp), %rdi",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bbf,48 c7 c6 6f c5 95 81,"movq $-0x7e6a3a91, %rsi      # imm = 0x8195C56F",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bc6,e8 45 77 ed ff,callq 0xffffffff8126f310 <strstr>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bcb,48 85 c0,"testq %rax, %rax",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bce,74 15,je 0xffffffff81397be5 <ebpfos_checked_type_equal+0x205>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bd0,48 89 df,"movq %rbx, %rdi",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bd3,48 8b 74 24 08,"movq 0x8(%rsp), %rsi",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bd8,e8 73 ec eb ff,callq 0xffffffff81256850 <strcmp>,boundary/type-reader call
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bdd,85 c0,"testl %eax, %eax",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bdf,0f 85 12 fe ff ff,jne 0xffffffff813979f7 <ebpfos_checked_type_equal+0x17>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397be5,49 ff c5,incq %r13,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397be8,41 0f b7 47 04,"movzwl 0x4(%r15), %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bed,49 39 c5,"cmpq %rax, %r13",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bf0,0f 82 59 ff ff ff,jb 0xffffffff81397b4f <ebpfos_checked_type_equal+0x16f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bf6,eb 07,jmp 0xffffffff81397bff <ebpfos_checked_type_equal+0x21f>,check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bf8,44 39 ee,"cmpl %r13d, %esi",check/control flow
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bfb,40 0f 94 c5,sete %bpl,body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397bff,89 e8,"movl %ebp, %eax",body/lookup/type comparison
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c01,48 83 c4 18,"addq $0x18, %rsp",stack/argument storage
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c05,5b,popq %rbx,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c06,41 5c,popq %r12,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c08,41 5d,popq %r13,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c0a,41 5e,popq %r14,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c0c,41 5f,popq %r15,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c0e,5d,popq %rbp,entry/exit/frame
+final-native-call-path,ebpfos_checked_type_equal,ffffffff81397c0f,c3,retq ,entry/exit/frame
+final-native-call-path,btf_type_by_id,ffffffff81397c10,f3 0f 1e fa,endbr64 ,entry/exit/frame
+final-native-call-path,btf_type_by_id,ffffffff81397c14,0f 1f 44 00 00,"nopl (%rax,%rax)",entry/exit/frame
+final-native-call-path,btf_type_by_id,ffffffff81397c19,8b 87 a8 00 00 00,"movl 0xa8(%rdi), %eax",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c1f,39 f0,"cmpl %esi, %eax",check/control flow
+final-native-call-path,btf_type_by_id,ffffffff81397c21,76 09,jbe 0xffffffff81397c2c <btf_type_by_id+0x1c>,check/control flow
+final-native-call-path,btf_type_by_id,ffffffff81397c23,48 8b bf a0 00 00 00,"movq 0xa0(%rdi), %rdi",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c2a,eb ed,jmp 0xffffffff81397c19 <btf_type_by_id+0x9>,check/control flow
+final-native-call-path,btf_type_by_id,ffffffff81397c2c,29 c6,"subl %eax, %esi",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c2e,3b 77 50,"cmpl 0x50(%rdi), %esi",check/control flow
+final-native-call-path,btf_type_by_id,ffffffff81397c31,73 0b,jae 0xffffffff81397c3e <btf_type_by_id+0x2e>,check/control flow
+final-native-call-path,btf_type_by_id,ffffffff81397c33,48 8b 47 08,"movq 0x8(%rdi), %rax",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c37,89 f1,"movl %esi, %ecx",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c39,48 8b 04 c8,"movq (%rax,%rcx,8), %rax",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c3d,c3,retq ,entry/exit/frame
+final-native-call-path,btf_type_by_id,ffffffff81397c3e,31 c0,"xorl %eax, %eax",body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c40,c3,retq ,entry/exit/frame
+final-native-call-path,btf_type_by_id,ffffffff81397c41,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c42,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c43,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c44,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c45,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c46,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c47,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c48,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c49,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c4a,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c4b,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c4c,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c4d,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c4e,cc,int3 ,body/lookup/type comparison
+final-native-call-path,btf_type_by_id,ffffffff81397c4f,cc,int3 ,body/lookup/type comparison
+KVM-JIT,.data,0,f3 0f 1e fa,endbr64 ,entry/exit/frame
+KVM-JIT,.data,4,0f 1f 44 00 00,"nopl 0x0(%rax,%rax,1)",entry/exit/frame
+KVM-JIT,.data,9,0f 1f 00,nopl (%rax),entry/exit/frame
+KVM-JIT,.data,c,55,push %rbp,entry/exit/frame
+KVM-JIT,.data,d,48 89 e5,"mov %rsp,%rbp",stack/argument storage
+KVM-JIT,.data,10,f3 0f 1e fa,endbr64 ,entry/exit/frame
+KVM-JIT,.data,14,48 81 ec 28 00 00 00,"sub $0x28,%rsp",stack/argument storage
+KVM-JIT,.data,1b,48 c7 45 f8 01 00 00,"movq $0x1,-0x8(%rbp)",stack/argument storage
+KVM-JIT,.data,23,48 c7 45 f0 00 00 00,"movq $0x0,-0x10(%rbp)",stack/argument storage
+KVM-JIT,.data,2b,48 c7 45 e8 00 00 00,"movq $0x0,-0x18(%rbp)",stack/argument storage
+KVM-JIT,.data,33,48 c7 45 e0 00 00 00,"movq $0x0,-0x20(%rbp)",stack/argument storage
+KVM-JIT,.data,3b,48 c7 45 d8 00 00 00,"movq $0x0,-0x28(%rbp)",stack/argument storage
+KVM-JIT,.data,43,48 89 ef,"mov %rbp,%rdi",stack/argument storage
+KVM-JIT,.data,46,48 83 c7 d8,"add $0xffffffffffffffd8,%rdi",body/lookup/type comparison
+KVM-JIT,.data,4a,be 28 00 00 00,"mov $0x28,%esi",body/lookup/type comparison
+KVM-JIT,.data,4f,e8 a0 cc 37 e1,call 0xffffffffe137ccf4,boundary/type-reader call
+KVM-JIT,.data,54,48 8b 45 f8,"mov -0x8(%rbp),%rax",stack/argument storage
+KVM-JIT,.data,58,c9,leave ,entry/exit/frame
+KVM-JIT,.data,59,c3,ret ,entry/exit/frame

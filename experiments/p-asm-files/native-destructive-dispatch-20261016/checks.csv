@@ -1,0 +1,17 @@
+group,control,passed,rc,scope
+owning-unit-refresh,refresh-caller-storage-and-assembly,True,0,host diagnostic
+owning-unit-refresh,wrong-owner,True,-6,host diagnostic
+owning-unit-refresh,unrefreshed-state-reader,True,-6,host diagnostic
+owning-unit-refresh,return-abi,True,-6,host diagnostic
+owning-unit-refresh,source-pointer-layout,True,-6,host diagnostic
+owning-unit-refresh,storage-abi,True,-6,host diagnostic
+owning-unit-refresh,initializer,True,-6,host diagnostic
+private-variable,actual,True,0,host diagnostic
+private-variable,same-size-wrong-fields,True,4,host diagnostic
+private-variable,existing,True,4,host diagnostic
+private-variable,absent,True,4,host diagnostic
+private-variable,duplicate,True,4,host diagnostic
+BTF append,recursive and qualified graphs; original IDs; tags; variable extents/contracts; raw-cache refresh,True,0,host diagnostic
+indexed guard,392 plain pairs; 7 destructive cases; OOM and freed-init refusals,True,0,host diagnostic
+KVM,16384 complete native userspace return/state pairs,True,0,dispatch-effects-component
+KVM,new interface load; CAP_SYS_BOOT refusal; invalid-target execution,True,0,dispatch-effects-checked-call

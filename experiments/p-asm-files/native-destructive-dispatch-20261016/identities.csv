@@ -1,0 +1,16 @@
+role,path,bytes,sha256,value
+frozen-compiler-base,/tmp/p-dispatch-effects-20261016/base-commit,41,2bfa12fafc87db38a776002207d65f85f6bb80f6886bc0892da85f93e6cc9cb2,5315f4ee72674453f4dad249d4903cec5a736551
+L1-source-kernel-commit,/tmp/p-dispatch-effects-20261016/kernel-pin,41,1a5b7c95efd8929192b7372b83c28617f1fd4088e6a108e0c35d90df8af5119c,36e25c61d5ac9fc00e15be4dafe3250de8f67266
+native-IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/native.bc,137515392,f4a563370fc2ebd00b73c16f202be5a630de8eb1e072af0c017aa1add98dae6b,
+compiler-def,/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/compiler.def,753984,66fc105c5345336a39749dc8204ae80d17e973d828f37aa460e68ac6e06ad798,
+registration-def,/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/registration.def,791866,564bd70f4a80abfb5c54b56cde97135715cd54731e6dd4e55748bdbf25e8b7ae,
+native-ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/image/vmlinux,77206896,7b4d670127c414cf2e7c699d1d2e030ee7dfc246bf4136e4add00387c4c59784,
+boot-image,/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/image/arch/x86/boot/bzImage,3441664,c6ef8289905ec213231d07e04f1fa475f9a499dde0a6a9f47c3332aad955d06e,
+KVM-family-binary,/tmp/p-dispatch-effects-20261016/family/family,790240,d94eaf52e745ea42604b301c7de5b59f3e499751852b1a933d2bdf5042e24216,
+KVM-load-binary,/tmp/p-dispatch-effects-20261016/guard-load,3783336,9c098808226f27472b9dee653623483ae1c23d9026462eb16344d296b9a67718,
+KVM-JIT-bytes,/tmp/p-dispatch-effects-20261016/boundary-jit.bin,90,c5a5a7fd4f075b217acfca2c25399b0ed24f28ae9c59553276d247906ea4d943,
+prior input,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/native.bc,,bffc7f1027246024a08eb23e1ae1cb8e843364e40437d2b8db1e8cebd50079a6,
+prior input,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/compiler.def,,9fc66b3c0d9b1e4e8fa159836fe12b254cf8958b21035fd6e3cd903de81003d2,
+prior input,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/registration.def,,42d008c6dbb29b69472a502ac8be97323dfb0f6c7e9464521603a2a28689a61a,
+prior input,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/image/vmlinux,,90d0134304df0d751125a5e7dc6576d8860b1e22e5338195d568c8e1e5c8d7af,
+prior input,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/image/arch/x86/boot/bzImage,,bd10a03eec3edef8bd002f731a1f3aafb15d43560a59a630b9be171d27690983,

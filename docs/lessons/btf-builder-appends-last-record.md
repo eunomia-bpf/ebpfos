@@ -45,3 +45,6 @@ serve as the forty-byte input's enclosing overlay; the corrected union contains
 that actual input. Both failed controls and the final28 passing checks remain
 in `results/sc-immutable-domains-20261015/evidence.tar.gz`; neither failure is
 a verifier result or a reason to relax the product's source-contract checks.
+
+
+The [October16 destructive-dispatch composition](../../experiments/p-asm-files/native-destructive-dispatch-20261016/analysis.md) repeats the cached-raw mutation trap when refreshing a private VAR without appending types. Enter libbpf's mutable representation with btf__add_str before editing the old record; the zero-added-types control then serializes the update. Trailing temporary VAR anchors carry split-dedup remapping but are not published. Pahole also omitted the private static VAR: recover it only from its actual LLVM debug description and an exactly matching complete encoded graph. Five field/layout controls pass; old IDs/tags stay intact.

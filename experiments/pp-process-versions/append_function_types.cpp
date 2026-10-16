@@ -33,7 +33,7 @@ static bool references(btf_type *type,const std::function<void(unsigned &)> &vis
 }
 int main(int argc,char **argv)
 {
- if(argc<5){fprintf(stderr,"usage: append_function_types base extra output function...|--missing-functions\n");return 2;}
+ if(argc<5){fprintf(stderr,"usage: append_function_types base extra output function...|--missing-functions|--update-variable=NAME\n");return 2;}
  btf *base=btf__parse(argv[1],nullptr),*extra=btf__parse(argv[2],nullptr);
  if(libbpf_get_error(base)||libbpf_get_error(extra))return 3;
  std::set<unsigned> closure;bool valid=true;
@@ -42,6 +42,8 @@ int main(int argc,char **argv)
   auto *type=const_cast<btf_type*>(btf__type_by_id(extra,id));
   if(!type||!references(type,[&](unsigned &child){collect(child);}))valid=false;
  };
+ struct Variable {std::string name;unsigned original,type,linkage;};
+ std::vector<Variable> variables;
  std::vector<std::string> names;
  if(argc==5&&!strcmp(argv[4],"--missing-functions")){
   std::set<std::string> existing;
@@ -55,7 +57,29 @@ int main(int argc,char **argv)
    std::string name=btf__name_by_offset(extra,type->name_off);
    if(!existing.count(name))names.push_back(name);
   }
- }else for(int i=4;i<argc;i++)names.emplace_back(argv[i]);
+ }else for(int i=4;i<argc;i++){
+  const char *prefix="--update-variable=";
+  if(strncmp(argv[i],prefix,strlen(prefix))){names.emplace_back(argv[i]);continue;}
+  std::string name=argv[i]+strlen(prefix);unsigned original=0,source=0;
+  auto find=[&](btf *types,unsigned &found){for(unsigned id=1;id<btf__type_cnt(types);id++){
+   auto *t=btf__type_by_id(types,id);if(btf_is_var(t)&&name==btf__name_by_offset(types,t->name_off)){
+    if(found)return false;found=id;
+   }
+  }return bool(found);};
+  if(!find(base,original)||!find(extra,source)){fprintf(stderr,"missing/ambiguous variable: %s\n",name.c_str());return 4;}
+  for(auto &v:variables)if(v.name==name)return 4;
+  auto *a=btf__type_by_id(base,original),*b=btf__type_by_id(extra,source);
+  long as=btf__resolve_size(base,a->type),bs=btf__resolve_size(extra,b->type);
+  if(as<=0||as!=bs||btf_var(a)->linkage!=btf_var(b)->linkage){fprintf(stderr,"variable storage ABI changed: %s\n",name.c_str());return 4;}
+  auto tags=[](btf *types,unsigned target){std::set<std::pair<int,std::string>> result;
+   for(unsigned id=1;id<btf__type_cnt(types);id++){auto *t=btf__type_by_id(types,id);
+    if(btf_is_decl_tag(t)&&t->type==target)result.emplace(btf_decl_tag(t)->component_idx,btf__name_by_offset(types,t->name_off));
+   }return result;};
+  // Existing allocation/authority annotations survive. A new source contract
+  // must already be present rather than disappearing during the refresh.
+  auto oldTags=tags(base,original);for(auto &tag:tags(extra,source))if(!oldTags.count(tag))return 4;
+  collect(b->type);variables.push_back({name,original,b->type,btf_var(b)->linkage});
+ }
  for(const auto &name:names){
   unsigned match=0;
   for(unsigned id=1;id<btf__type_cnt(base);id++){
@@ -100,13 +124,28 @@ int main(int argc,char **argv)
  }
  // Deduplicate against immutable base BTF, which preserves its IDs. Duplicated
  // common type names otherwise make existing nominal ABI lookups ambiguous.
+ // Temporary trailing VAR records carry the type remapping through libbpf's
+ // dedup. They are not published as duplicate nominal variables.
+ for(auto &v:variables)if(btf__add_var(added,v.name.c_str(),v.linkage,ids.at(v.type))<0)return 6;
  if(btf__dedup(added,nullptr))return 6;
- unsigned appended=btf__type_cnt(added)-first;
- for(unsigned id=first;id<btf__type_cnt(added);id++)
+ unsigned end=btf__type_cnt(added)-variables.size();
+ for(unsigned i=0;i<variables.size();i++){
+  auto *anchor=btf__type_by_id(added,end+i);auto &v=variables[i];
+  if(!anchor||!btf_is_var(anchor)||v.name!=btf__name_by_offset(added,anchor->name_off)||anchor->type>=end)return 6;
+ }
+ unsigned appended=end-first;
+ for(unsigned id=first;id<end;id++)
   if(btf__add_type(base,added,btf__type_by_id(added,id))!=int(id))return 6;
+ // Enter libbpf's mutable representation before changing existing records.
+ // Even an unchanged empty string invalidates a previously cached raw blob.
+ if(!variables.empty() && btf__add_str(base,"")<0)return 6;
+ for(unsigned i=0;i<variables.size();i++){
+  auto *target=const_cast<btf_type*>(btf__type_by_id(base,variables[i].original));
+  target->type=btf__type_by_id(added,end+i)->type;
+ }
  unsigned size=0;const void *raw=btf__raw_data(base,&size);
  btf *check=btf__new(raw,size);if(libbpf_get_error(check))return 7;
  FILE *out=fopen(argv[3],"wb");if(!out||fwrite(raw,1,size,out)!=size||fclose(out))return 8;
- printf("retained_types=%u appended_types=%u functions=%zu\n",first-1,appended,names.size());
+ printf("retained_types=%u appended_types=%u functions=%zu variables=%zu\n",first-1,appended,names.size(),variables.size());
  btf__free(check);btf__free(added);btf__free(frozen);btf__free(extra);btf__free(base);return 0;
 }

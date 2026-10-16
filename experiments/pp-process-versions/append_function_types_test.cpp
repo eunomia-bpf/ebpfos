@@ -79,5 +79,35 @@ int main(int argc,char **argv)
  assert(invoke(argv[1],basePath,extraPath,dir+"/missing.btf","absent")==4);
  assert(access((dir+"/missing.btf").c_str(),F_OK));
  puts("recursive graph, original IDs, qualified array, argument tag and two no-output refusals pass");
+
+ btf *vb=btf__new_empty(),*ve=btf__new_empty();
+ assert(btf__add_int(vb,"long",8,BTF_INT_SIGNED)==1);
+ assert(btf__add_struct(vb,"private_state",16)==2);assert(!btf__add_field(vb,"value",1,0,0));
+ assert(btf__add_ptr(vb,2)==3);assert(btf__add_var(vb,"state",BTF_VAR_STATIC,3)==4);
+ assert(btf__add_decl_tag(vb,"existing-authority",4,-1)==5);
+ assert(btf__add_int(ve,"long",8,BTF_INT_SIGNED)==1);
+ assert(btf__add_struct(ve,"private_state",24)==2);assert(!btf__add_field(ve,"value",1,128,0));
+ assert(btf__add_ptr(ve,2)==3);assert(btf__add_var(ve,"state",BTF_VAR_STATIC,3)==4);
+ std::string vbase=dir+"/variable-base.btf",vextra=dir+"/variable-extra.btf",vout=dir+"/variable.btf";
+ save(vb,vbase);save(ve,vextra);assert(!invoke(argv[1],vbase,vextra,vout,"--update-variable=state"));
+ btf *vr=btf__parse(vout.c_str(),nullptr);assert(!libbpf_get_error(vr));
+ assert(btf_is_var(btf__type_by_id(vr,4))&&btf__type_by_id(vr,2)->size==16);
+ auto *vp=btf__type_by_id(vr,btf__type_by_id(vr,4)->type);assert(btf_is_ptr(vp));
+ auto *vs=btf__type_by_id(vr,vp->type);assert(btf_is_struct(vs)&&vs->size==24&&btf_members(vs)[0].offset==128);
+ assert(btf__type_by_id(vr,5)->type==4);
+ unsigned variables=0;for(unsigned id=1;id<btf__type_cnt(vr);id++)variables+=btf_is_var(btf__type_by_id(vr,id));assert(variables==1);
+ assert(btf__add_ptr(vb,1)==6);save(vb,vbase);
+ assert(btf__add_ptr(ve,1)==5);auto *ev=const_cast<btf_type*>(btf__type_by_id(ve,4));ev->type=5;save(ve,vextra);
+ assert(!invoke(argv[1],vbase,vextra,dir+"/variable-existing-types.btf","--update-variable=state"));
+ auto *zero=btf__parse((dir+"/variable-existing-types.btf").c_str(),nullptr);assert(!libbpf_get_error(zero));
+ assert(btf__type_cnt(zero)==btf__type_cnt(vb)&&btf__type_by_id(zero,4)->type==6);btf__free(zero);
+ assert(btf__add_str(ve,"")==0);ev=const_cast<btf_type*>(btf__type_by_id(ve,4));ev->type=2;save(ve,vextra);
+ assert(invoke(argv[1],vbase,vextra,dir+"/bad-variable-extent.btf","--update-variable=state")==4);
+ assert(access((dir+"/bad-variable-extent.btf").c_str(),F_OK));assert(btf__add_str(ve,"")==0);ev=const_cast<btf_type*>(btf__type_by_id(ve,4));ev->type=3;
+ assert(btf__add_decl_tag(ve,"new-unchecked-contract",4,-1)>0);save(ve,vextra);
+ assert(invoke(argv[1],vbase,vextra,dir+"/bad-variable-tag.btf","--update-variable=state")==4);
+ assert(access((dir+"/bad-variable-tag.btf").c_str(),F_OK));
+ puts("same-storage variable graph refresh, authority retention, no duplicate VAR; extent and contract refusals pass");
+ btf__free(vr);btf__free(ve);btf__free(vb);
  btf__free(result);btf__free(extra);btf__free(base);return 0;
 }

@@ -1,0 +1,8 @@
+origin,before,after,static_removed,scope
+mode wrapper,"movl $1,%edx (or xorl %edx,%edx); tail jmp checked_function",absent; entry contains guard body,2,one exported guard entry
+extra helper entry,5-byte fentry NOP,no separate helper entry,1,helper on accepted call path
+preserved mode,"movl %edx,%ebx",compile-time mode,1,helper path
+mode check,testb mode; conditional branch,compile-time mode,2,helper path
+callee saves,four saved registers,three saved registers,2,push and pop on returning path
+index layout,24 bytes per entry,16 bytes per entry,0,restores original footprint; no lookup instruction-count claim
+BPF/native boundary,not measured in old JIT,one direct E8; no wrapper,0,new KVM JIT boundary only

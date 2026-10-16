@@ -25,6 +25,10 @@ static unsigned function(const char *name,unsigned prototype) {
  int id=btf__add_func(model_btf,name,BTF_FUNC_GLOBAL,prototype);assert(id>0);return id;
 }
 int main(int argc,char **argv) {
+ struct ebpfos_checked_index_entry packed={.state=BTF_MAX_TYPE,.destructive=1};
+ assert(sizeof(packed)==sizeof(unsigned long)+2*sizeof(unsigned int));
+ assert(packed.state==BTF_MAX_TYPE && packed.destructive==1);
+ packed.state=0;assert(packed.destructive==1);packed.state=1;packed.destructive=0;assert(packed.state==1);
  assert(argc==2);allocation_failure=!strcmp(argv[1],"oom");
  model_btf=btf__new_empty();assert(model_btf);
  unsigned word=btf__add_int(model_btf,"long",8,BTF_INT_SIGNED);
