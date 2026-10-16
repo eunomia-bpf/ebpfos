@@ -1,0 +1,7 @@
+phase,arm,requested_entry,offered_version,actual_named_body,named_body_admitted,requested_body_checked,new_admission_credit
+before,compiled,sched_domains_mutex_unlock,first,sched_domains_mutex_lock,True,False,0
+before,compiled,sched_domains_mutex_unlock,second,sched_domains_mutex_unlock,True,True,0
+corrected,compiled,sched_domains_mutex_unlock,first,sched_domains_mutex_lock,True,False,0
+corrected,compiled,sched_domains_mutex_unlock,second,sched_domains_mutex_unlock,True,True,0
+corrected,failure,sched_domains_mutex_unlock,first,sched_domains_mutex_lock,True,False,0
+corrected,failure,sched_domains_mutex_unlock,second,sched_domains_mutex_unlock,True,True,0

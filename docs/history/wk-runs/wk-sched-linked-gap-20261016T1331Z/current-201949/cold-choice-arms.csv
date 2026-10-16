@@ -1,0 +1,4 @@
+phase,arm,linked,scheduler_linked,restored,entry_byte_checks,load_refused_logical_names,cold_refused_logical_names,offered_pair_resolution_refusals,controller_errors,unlock_L1_cold_requests,deadline_L1_cold_requests,input_L1_cold_requests,new_distinct_linked_names,new_timing_samples
+before,compiled,280,236,280,1400,1,2,3,0,0,2,0,0,0
+corrected,compiled,281,237,281,1405,1,1,3,0,1,3,0,0,0
+corrected,failure,281,237,281,1405,1,1,3,0,1,3,0,0,0
