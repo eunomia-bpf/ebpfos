@@ -91,3 +91,10 @@ linking contract, with a real RT entry active. General per-process direct-call
 routing, ordinary anonymous mappings, shared scheduler policy, and integration
 with RT's full current multi-entry workload remain open. The diagnostic device
 and native oracle are experimental carriers, not new product KOperations.
+
+After evidence commit `d30bc603e` reached origin/main, both owned PP build
+trees were removed with zero live file/cwd references. The
+[retirement extract](rt-data/build-retirement.csv) records 756,883,456 allocated
+bytes released. Raw image/SDK and execution evidence remain; borrowed trees
+were untouched and no `.build/pp-*` tree remains. The raw retirement record is
+`results/pp-rt-combined-20261016-05/build-retirement.json.gz`.
