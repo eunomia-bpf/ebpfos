@@ -59,3 +59,9 @@ owner, larger memory components and coexistence proofs for shared scheduler
 state remain separate work. One shared entry patch cannot select a different
 implementation for each task without an additional mechanism; this step
 avoids that cost by binding where Linux already has an object operation table.
+
+After acbe8de02 and its extracts are pushed, remove the completed owned
+`.build/pp-process-versions-20261016` tree: 357175296 allocated bytes
+([retirement](source-data/retirement.csv)). No active command/open file uses it;
+all compressed raw outputs and the borrowed RT inputs remain. Zero PP build
+trees remain.
