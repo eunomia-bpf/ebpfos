@@ -1,0 +1,11 @@
+check,count,result
+host_witness_controls,16,passed
+focused_roots_codegen,3,passed
+focused_compiler_regressions_recovered,2,passed
+focused_compile_losses,0,passed
+KVM_guest_userspace_return_store_pairs,200000,zero differences
+existing_native_cpu_prototypes,103,passed
+legacy_refusals_scanned,32,no declaration-only recovery
+BPF_code_equal_roots,3,zero extra instructions
+family_BPF_instructions_before_after,7,equal
+original_admissions,0,not measured

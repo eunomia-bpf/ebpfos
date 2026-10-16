@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_lifter.h"
+#include "../native_set/call_witness.h"
 namespace asm_lifter {
 // Bind a CALL's SP identity, without interpreting a template's spelling.
 // The whole-module MC pass supplies its independently decoded callee ABI.
@@ -87,6 +88,12 @@ static bool liftStackCall(CallInst *call) {
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
   auto *replacement=builder.CreateCall(callee); // Preserve scheduling and other effects.
+  // NativeSet has already validated this declaration against the image's
+  // nullary C prototype. Preserve that import on the newly materialized CALL.
+  if(callee->isDeclaration() && callee->getSection()==".ksyms")
+    if(auto *record=callee->getMetadata("ebpfos.native.entry"))
+      if(ebpfos::native_set::nativeCallKey(record))
+        ebpfos::native_set::markNativeCall(*replacement,record);
   // The decoded frame is one ordinary returning CALL, with RSP input/output
   // identity. Keep this existing fact through a later CFG merge and inlining.
   replacement->addFnAttr(Attribute::get(call->getContext(),"ebpfos.asm.stack-identity"));

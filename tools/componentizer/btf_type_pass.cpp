@@ -3,6 +3,7 @@
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
 #include "btf_debug_types.h"
+#include "native_set/call_witness.h"
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
@@ -926,7 +927,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
             if(oldNative && oldNative->getString()==entry.native && mapping!=list.sources.end() && mapping->second==entry.native)
               callRecord=MDTuple::get(context,{oldSource,MDString::get(context,entry.native),number(entry.function),number(entry.prototype)});
           }
-          call->setMetadata("ebpfos.native.entry",callRecord);
+          ebpfos::native_set::markNativeCall(*call,callRecord);
           call->setCallingConv(CallingConv::C);
           call->setMetadata("ebpfos.binding",nullptr);++calls;
         }
@@ -1708,6 +1709,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   bool objectModel=false;
   explicit TypeRecovery(bool objects=false) : objectModel(objects) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned restoredNativeCalls=ebpfos::native_set::restoreNativeCallWitnesses(module);
     unsigned indexedObjects=ebpfos::selectIndexedObjectArguments(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
@@ -1737,7 +1739,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=fieldStoreWidths!=0 || indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
+    bool changed=restoredNativeCalls!=0 || fieldStoreWidths!=0 || indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -2629,6 +2631,7 @@ static unsigned readonlyChains(Module &module) {
 // are still visible. This adds checked caller obligations, never pointer facts.
 struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    unsigned restored=ebpfos::native_set::restoreNativeCallWitnesses(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
@@ -2645,7 +2648,7 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
     // storage can erase the source pointer loads that require them.
     count+=typedObjectParameters(module,types);
     if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
-    outs()<<json::Value(json::Object{{"native_object_arguments",count}})<<'\n';
+    outs()<<json::Value(json::Object{{"native_object_arguments",count},{"restored_native_calls",restored}})<<'\n';
     // Nullable forwarding may also preserve a pointer selection as control
     // flow without adding an argument description.
     return PreservedAnalyses::none();

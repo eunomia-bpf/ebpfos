@@ -876,3 +876,5 @@ snapshot preparation from the runner, compare the exact before/after header
 hashes, then rebuild both arms. No gain is attributed to those initial runs.
 The standalone context reader also needs llvm/IR/ModuleSlotTracker.h rather
 than its forward declaration; both failures and corrected recipes are retained.
+
+The October 16 native-call-witness replay borrowed a completed WK build that was retired during the check. The first later rebuild consequently lost its `bpf/btf.h` include root. Rebuilding the same archived compiler sources with the repository kernel tools headers completed the three-root replay; exact failed/corrected commands are retained under `results/p-native-call-witness-20261016/`. [Replay evidence](../../experiments/p-asm-files/native-call-witness-20261016/analysis.md).

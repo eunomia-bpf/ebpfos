@@ -32,6 +32,7 @@
 #include "../plan/asm_direction_abi.h"
 #include "assembly_declarations.h"
 #include "../native_set/extracted_declarations.h"
+#include "../native_set/call_witness.h"
 #include "../native_set/forward_varargs.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -372,14 +373,9 @@ int main(int argc, char **argv) {
       if (f && !f->isIntrinsic()) calls.insert(f->getName().str());
       else if (!f && !ebpfos::cpuSelectionSource(*c) && !ebpfos::stockScalarHelperRead(*c)) ++indirect;
       // Only an actual direct .ksyms import marked by NativeSet closes this
-      // caller's native edge. Other references to the same name stay open.
-      bool nativeCall=false;
-      if (f && f->isDeclaration() && f->getSection()==".ksyms")
-        if (auto *entry=c->getMetadata("ebpfos.native.entry"); entry && entry->getNumOperands()==4)
-          if (auto *name=dyn_cast<MDString>(entry->getOperand(1)); name &&
-              (name->getString()==f->getName() ||
-               name->getString()==ebpfos::nativeEssentialName(f->getName())))
-            nativeCall=true;
+      // caller's native edge, including its optimizer-preserved call witness.
+      // Other references to the same name stay open.
+      bool nativeCall=ebpfos::native_set::checkedNativeCall(*c)!=nullptr;
       if(f && !f->isIntrinsic())(nativeCall ? nativeCalls : ordinaryCalls).insert(f->getName().str());
       if (auto *binding = c->getMetadata("ebpfos.binding")) {
         for (auto *target : ebpfos::bindingTargets(*binding)) calls.insert(target->getName().str());

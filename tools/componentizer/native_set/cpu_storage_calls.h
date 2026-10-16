@@ -3,6 +3,7 @@
 #include "../btf_debug_types.h"
 #include "../idioms/percpu_area_types.h"
 #include "declarations.h"
+#include "call_witness.h"
 #include "../plan/koperation_result.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
@@ -136,11 +137,11 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
       builder.SetCurrentDebugLocation(DILocation::get(module.getContext(),1,0,scope));
       SmallVector<Value *,5> arguments;for(Argument &argument:forward->args())arguments.push_back(&argument);
       auto *next=builder.CreateCall(native,arguments);next->setCallingConv(native->getCallingConv());
-      next->setAttributes(call->getAttributes());next->setMetadata("ebpfos.native.entry",record);
+      next->setAttributes(call->getAttributes());markNativeCall(*next,record);
       if(call->getType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(next);
       variants.push_back({call->getAttributes(),forward});
     }
-    call->setCalledFunction(forward);call->setMetadata("ebpfos.native.entry",nullptr);++changed;
+    call->setCalledFunction(forward);markNativeCall(*call,nullptr);++changed;
   }
   if(descriptionsBuilder)descriptionsBuilder->finalize();return changed;
 }

@@ -121,7 +121,7 @@ inline unsigned forwardBoundObjectConsumers(llvm::Module &module,ImageTypes &typ
     if(found!=forwarders.end())forward=found->second;
     else {forward=nativeMemberForwarder(*call,types,descriptions,debug,file,unit,true);forwarders[native]=forward;}
     if(!forward)continue;
-    call->setCalledFunction(forward);call->setMetadata("ebpfos.native.entry",nullptr);++count;
+    call->setCalledFunction(forward);markNativeCall(*call,nullptr);++count;
   }
   debug.finalize();return count;
 }

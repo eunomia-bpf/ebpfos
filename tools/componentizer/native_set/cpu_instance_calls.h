@@ -2,6 +2,7 @@
 #pragma once
 #include "cpu_instance_names.h"
 #include "declarations.h"
+#include "call_witness.h"
 #include "../btf_object_layout.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -58,6 +59,6 @@ inline llvm::CallInst *originalCpuInstance(llvm::IRBuilder<> &builder,
   auto *record=MDTuple::get(context,{MDString::get(context,name),MDString::get(context,name),number(function),number(signature)});
   native->setMetadata("ebpfos.native.entry",record);
   auto *call=builder.CreateCall(native,{builder.CreateZExtOrTrunc(cpu,builder.getInt32Ty())},"kernel.cpu.object");
-  call->setMetadata("ebpfos.native.entry",record);return call;
+  markNativeCall(*call,record);return call;
 }
 }

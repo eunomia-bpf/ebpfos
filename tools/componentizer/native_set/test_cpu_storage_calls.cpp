@@ -43,8 +43,8 @@ int main(int argc,char **argv) {
    if(mode=="different-attributes")other->addParamAttr(0,Attribute::getWithAlignment(context,Align(16)));
    assert(!verifyModule(*module,&errs()));
   }
-  auto siteAttributes=site->getAttributes();
-  auto otherAttributes=other ? other->getAttributes():AttributeList{};
+  auto siteAttributes=site->getAttributes().removeFnAttribute(context,"ebpfos.native.call");
+  auto otherAttributes=other ? other->getAttributes().removeFnAttribute(context,"ebpfos.native.call"):AttributeList{};
   std::string incoming;raw_string_ostream incomingStream(incoming);module->print(incomingStream,nullptr);
   unsigned count=ebpfos::native_set::outlineCpuStorageCalls(*module);
   bool valid=mode=="valid" || mode=="repeat" || paired;assert(count==(paired ? 2u:unsigned(valid)));
@@ -57,10 +57,13 @@ int main(int argc,char **argv) {
    assert(inner.getArgOperand(0)==forward->getArg(0));
    assert(inner.getCalledFunction()->getName()=="mlock_folio_batch");
    assert(inner.getMetadata("ebpfos.native.entry"));
-   assert(site->getAttributes()==siteAttributes && inner.getAttributes()==siteAttributes);
+   assert(site->getAttributes()==siteAttributes);
+   assert(inner.getAttributes().removeFnAttribute(context,"ebpfos.native.call")==siteAttributes);
+   assert(!site->getFnAttr("ebpfos.native.call").isValid() && inner.getFnAttr("ebpfos.native.call").isValid());
    if(other) {
     auto *target=other->getCalledFunction();auto &call=cast<CallInst>(target->getEntryBlock().front());
-    assert(other->getAttributes()==otherAttributes && call.getAttributes()==otherAttributes);
+    assert(other->getAttributes()==otherAttributes);
+    assert(call.getAttributes().removeFnAttribute(context,"ebpfos.native.call")==otherAttributes);
     assert((target==forward)==(mode=="same-attributes"));
    }
    std::string once;raw_string_ostream onceStream(once);module->print(onceStream,nullptr);

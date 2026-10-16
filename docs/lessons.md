@@ -351,6 +351,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
+- [LLVM call merging drops native-call metadata](lessons/native-call-metadata-merge.md) — Equal call-site string attributes carry previously checked imports through O2 without runtime instructions.
 - [Forceattrs retained a native entry string attribute](lessons/native-string-attribute-removal.md) — Direct codegen still carried FEntry instrumentation; the normal C++ diagnostic prefix removed it.
 - [Native entry instrumentation survived BPF retargeting](lessons/native-instrumentation-on-bpf-target.md) — A native fentry backend attribute caused MCInst 26 without source assembly.
 - [A generated native bridge used SIMD before FPU setup](lessons/native-bridge-target-attributes.md) — New functions needed the source target constraints without stale purity promises.

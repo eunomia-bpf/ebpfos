@@ -4,6 +4,7 @@
 #include "object_arguments.h"
 #include "forwarded_trusted_arguments.h"
 #include "static_data_identity.h"
+#include "call_witness.h"
 #include "llvm/IR/Verifier.h"
 
 namespace ebpfos::native_set {
@@ -123,7 +124,7 @@ inline llvm::Function *nativeMemberForwarder(llvm::CallInst &call,ImageTypes &ty
   builder.SetCurrentDebugLocation(DILocation::get(module.getContext(),1,0,scope));
   SmallVector<Value *,5> arguments;for(auto &argument:function->args())arguments.push_back(&argument);
   auto *forward=builder.CreateCall(native,arguments);forward->setCallingConv(native->getCallingConv());
-  forward->setMetadata("ebpfos.native.entry",call.getMetadata("ebpfos.native.entry"));
+  markNativeCall(*forward,call.getMetadata("ebpfos.native.entry"));
   if(call.getType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(forward);
   return function;
 }
@@ -298,7 +299,7 @@ inline unsigned importGlobalNativeObjects(llvm::Module &module,ImageTypes &types
       auto *native=call->getCalledFunction();auto found=forwarders.find(native);Function *forward=nullptr;
       if(found!=forwarders.end())forward=found->second;
       else {forward=nativeMemberForwarder(*call,types,debugTypes,debug,file,unit);forwarders[native]=forward;}
-      if(forward) {call->setCalledFunction(forward);call->setMetadata("ebpfos.native.entry",nullptr);}
+      if(forward) {call->setCalledFunction(forward);markNativeCall(*call,nullptr);}
     }
     debug.finalize();
   }
