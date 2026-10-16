@@ -132,3 +132,10 @@ controller/manager are promoted under
 `.build/rt-whole-scheduler-20261016-01/arrivals/cold-choice/`;283 is the offer
 capacity, not linked coverage. Finished scratch retires after analysis/extract
 push and a complete before-deletion inventory;two RT build roots remain.
+
+After feature `b493de097` and extracts were pushed, removed the finished
+cold-choice scratch:2,341 files/354,457,812 logical bytes.
+The complete per-file inventory preceded deletion. All281 canonical triples,
+actual image, promoted tools, source/controls archive, full current and
+before KVM and code readback remain. Two RT build roots remain.
+[Retirement](cold-choice-data/retirement.csv).
