@@ -81,3 +81,6 @@ It is loaded as the unchanged paired control. Source IR comparison ignores
 only ModuleID/predecessor comments, and all source memory/call/loop counts stay
 equal. No product/kernel/verifier/JIT change occurs. The inherited 2048 cap
 remains diagnostic pending upstream-256 replay; the few-ns target remains open.
+
+[Finished raw output retired after push](cleanup.md); canonical inputs remain,
+and PX2 retains zero owned `.build` trees.
