@@ -1,0 +1,5 @@
+arm,copy,function,named_safe,processed_instructions,instruction_limit,linked,evidence
+compiled,first,replenish_dl_new_period,True,51,1000000,False,results/rt-period-arrival-20261016-01/kvm/compiled/replenish_dl_new_period-first.verifier.gz
+compiled,second,replenish_dl_new_period,True,51,1000000,False,results/rt-period-arrival-20261016-01/kvm/compiled/replenish_dl_new_period-second.verifier.gz
+failure,first,replenish_dl_new_period,True,51,1000000,False,results/rt-period-arrival-20261016-01/kvm/failure/replenish_dl_new_period-first.verifier.gz
+failure,second,replenish_dl_new_period,True,51,1000000,False,results/rt-period-arrival-20261016-01/kvm/failure/replenish_dl_new_period-second.verifier.gz

@@ -31,3 +31,8 @@ Inspect the configured tracer option and actual entry disassembly; record load a
 ## Live-loop recurrence, 2026-10-15
 
 The [stock may_goto prototype](../../experiments/proto/may-goto-live-loops/analysis.md) repeats all-four fexit EBUSY after successful load on the existing diagnostic image. Paired kprobe/kretprobe links succeed without changing that image: x86 di/si/dx capture source arguments and ax supplies the original result, keyed by thread and function. Three actually exercised loops then match10,568 workload results; an admitted fourth candidate with zero calls gets no execution credit. Failed links, the initial missing /bin/sh launcher, and both final boots remain compressed under `results/proto-may-goto-live-20261015-03/` through `-08/`, with adjacent attempt/workload/stress CSVs. This observation route is not a substitute for a general entry ABI or a kernel replacement result.
+
+
+## Admitted scheduler body without an entry slot, October16
+
+The [WK readback of RT281/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-151203/linked281-readback.md) independently reconciles replenish_dl_new_period's4 named safe-copy logs with0/0 program loads and cold ENOENT−2 in both compiled arms. The admitted logical body has no ftrace site and remains ineligible, outside all281 bindings, while all resident entries switch/restore. Keep full-load admission and native-entry availability in distinct columns. A JIT address/export or ENDBR/MOV prefix supplies no missing patch slot; report static jit-unlinked code without execution or call-cost credit. The existing exact no-entry class is confirmed, not an additional admission or a new linked function.

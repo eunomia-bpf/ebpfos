@@ -1,0 +1,13 @@
+module,linked_functions
+arch/x86,9
+drivers/base,1
+drivers/input,2
+drivers/tty,4
+fs,6
+fs/proc,2
+fs/tracefs,1
+kernel,4
+kernel/rcu,4
+kernel/sched,237
+kernel/time,8
+mm,3

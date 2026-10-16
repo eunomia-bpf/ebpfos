@@ -1,0 +1,17 @@
+metric,value
+linked_all_modules,281
+linked_scheduler,237
+linked_VFS_core,6
+linked_BusyBox_members,72
+report_catchup_additions,2
+new_links_in_RT_step,0
+existing_exact_manifests,281
+actual_RT_loaded_logical_bodies,282
+cold_refused_distinct_names,1
+scheduler_gap,572
+named_WK_rejections,333
+unchecked_WK_bodies,121
+own_admitted_unlinked,118
+entry_byte_checks,2810
+new_WK_compiler_KVM_link_calls,0
+new_timing_samples,0
