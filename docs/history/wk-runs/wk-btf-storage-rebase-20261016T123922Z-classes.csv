@@ -1,0 +1,6 @@
+offset,section,size,symbol,var
+1902784,.rodata,232,stop_sched_class,68865
+1903016,.rodata,232,dl_sched_class,51983
+1903248,.rodata,232,rt_sched_class,66954
+1903480,.rodata,232,fair_sched_class,54721
+1903712,.rodata,232,idle_sched_class,57356

@@ -1,0 +1,16 @@
+final_allocation_section_bytes_address_flags_unchanged,final_named_allocation_available,offset,prestrip_allocation_exact,section,size,symbol,var
+True,False,880764,True,.data,12,__mod_device_table__kmod_psmouse__serio__psmouse_serio_ids,31620
+True,False,1626048,True,.rodata,64,__mod_device_table__kmod_ac__acpi__ac_device_ids,31609
+True,False,1626304,True,.rodata,192,__mod_device_table__kmod_button__acpi__button_device_ids,31612
+True,False,1626880,True,.rodata,352,__mod_device_table__kmod_fan__acpi__fan_device_ids,31613
+True,False,1627344,True,.rodata,96,__mod_device_table__kmod_processor__acpi__processor_device_ids,31619
+True,False,1627872,True,.rodata,64,__mod_device_table__kmod_thermal__acpi__thermal_device_ids,31621
+True,False,1628368,True,.rodata,96,__mod_device_table__kmod_battery__acpi__battery_device_ids,31611
+True,False,1643760,True,.rodata,600,__mod_device_table__kmod_keyboard__input__kbd_ids,31618
+True,False,1656480,True,.rodata,64,__mod_device_table__kmod_8250__acpi__acpi_platform_serial_table,31607
+True,False,1656768,True,.rodata,2464,__mod_device_table__kmod_8250__pnp__pnp_dev_table,31608
+True,False,1669904,True,.rodata,256,__mod_device_table__kmod_i8042__pnp__pnp_kbd_devids,31616
+True,False,1670160,True,.rodata,192,__mod_device_table__kmod_i8042__pnp__pnp_aux_devids,31615
+True,False,1671312,True,.rodata,16,__mod_device_table__kmod_atkbd__serio__atkbd_serio_ids,31610
+True,False,1678800,True,.rodata,696,__mod_device_table__kmod_intel_pstate__x86cpu__intel_pstate_cpu_ids,31617
+True,False,1693792,True,.rodata,48,__mod_device_table__kmod_hid_generic__hid__hid_table,31614
