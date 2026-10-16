@@ -1,0 +1,19 @@
+function,category,static_instructions,static_bytes
+init_dl_rq,entry landing/padding,4,16
+init_dl_rq,frame,2,4
+init_dl_rq,nullable-object check,2,5
+init_dl_rq,nullable-object terminal,1,2
+init_dl_rq,source stores,9,68
+init_dl_rq,compiled local call (native tail jump),1,5
+init_dl_rq,return/frame,2,2
+init_dl_rq_bw_ratio,entry landing/padding,4,16
+init_dl_rq_bw_ratio,frame,2,4
+init_dl_rq_bw_ratio,global address materialization,3,21
+init_dl_rq_bw_ratio,global probe address check/zero path,24,96
+init_dl_rq_bw_ratio,source arithmetic/dataflow/control,33,117
+init_dl_rq_bw_ratio,nullable-object check,4,14
+init_dl_rq_bw_ratio,nullable-object terminal,2,4
+init_dl_rq_bw_ratio,division zero guard/path,8,19
+init_dl_rq_bw_ratio,division save/restore,8,8
+init_dl_rq_bw_ratio,division register transfer,6,18
+init_dl_rq_bw_ratio,return/frame,2,2

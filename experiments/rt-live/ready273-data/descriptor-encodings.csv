@@ -1,0 +1,2 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+init_dl_rq,1,13,3,39085,39085,b73d8a090000000085400000ad980000

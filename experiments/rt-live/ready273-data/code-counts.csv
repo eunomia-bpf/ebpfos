@@ -1,0 +1,7 @@
+root,function,form,symbol_present,instructions,bytes
+init_dl_rq,init_dl_rq,jit,True,21,102
+init_dl_rq,init_dl_rq_bw_ratio,jit,True,96,319
+init_dl_rq,init_dl_rq,native,True,13,51
+init_dl_rq,init_dl_rq,execution-native,True,13,51
+init_dl_rq,init_dl_rq_bw_ratio,native,True,33,130
+init_dl_rq,init_dl_rq_bw_ratio,execution-native,True,33,130

@@ -1,0 +1,17 @@
+root,caller,form,offset,target,compiled_internal
+init_dl_rq,init_dl_rq,jit,95,init_dl_rq_bw_ratio,True
+init_dl_rq,init_dl_rq_bw_ratio,jit,57,0xffffffffa0033296,False
+init_dl_rq,init_dl_rq_bw_ratio,jit,122,0xffffffffa00332d7,False
+init_dl_rq,init_dl_rq_bw_ratio,jit,132,0xffffffffa0033346,False
+init_dl_rq,init_dl_rq_bw_ratio,jit,171,0xffffffffa0033308,False
+init_dl_rq,init_dl_rq_bw_ratio,jit,207,0xffffffffa003333b,False
+init_dl_rq,init_dl_rq_bw_ratio,jit,270,0xffffffffa003337a,False
+init_dl_rq,init_dl_rq_bw_ratio,jit,293,0xffffffffa003338d,False
+init_dl_rq,init_dl_rq,native,46,init_dl_rq_bw_ratio,False
+init_dl_rq,init_dl_rq,execution-native,46,init_dl_rq_bw_ratio,False
+init_dl_rq,init_dl_rq_bw_ratio,native,65,0xffffffff8154dde5,False
+init_dl_rq,init_dl_rq_bw_ratio,native,80,0xffffffff8154ddf9,False
+init_dl_rq,init_dl_rq_bw_ratio,native,117,0xffffffff8154ddf9,False
+init_dl_rq,init_dl_rq_bw_ratio,execution-native,65,0xffffffff815821b5,False
+init_dl_rq,init_dl_rq_bw_ratio,execution-native,80,0xffffffff815821c9,False
+init_dl_rq,init_dl_rq_bw_ratio,execution-native,117,0xffffffff815821c9,False

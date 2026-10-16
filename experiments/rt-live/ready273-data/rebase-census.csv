@@ -1,0 +1,2 @@
+function,module,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+init_dl_rq,kernel/sched,464,464,True,True

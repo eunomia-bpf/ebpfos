@@ -138,9 +138,13 @@ def main():
             (code / ('caller-execution-' + name + '.asm.gz')).write_bytes(gzip.compress(text.encode()))
     for name, data in [('code-counts', counts), ('instructions', rows),
                        ('calls', calls), ('native-callers', callers)]:
-        assert data, name
+        # Native callers may inline a source body or reach it indirectly.
+        # Zero decoded direct edges is a result, not a missing code dump.
+        assert data or name == 'native-callers', name
+        columns = (list(data[0]) if data else
+                   ['function', 'caller', 'address', 'bytes', 'instruction'])
         with (args.out / (name + '.csv')).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(data[0]), lineterminator='\n')
+            writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
             writer.writeheader()
             writer.writerows(data)
         assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000

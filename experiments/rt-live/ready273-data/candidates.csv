@@ -1,0 +1,2 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,offered_update,offered_update_accepted,stage,load_first,load_second,offered_cold_link,reason
+init_dl_rq,kernel/sched/deadline.c,True,True,True,False,False,False,,,0,0,0,

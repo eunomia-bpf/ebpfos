@@ -1,0 +1,118 @@
+function,jit_index,jit_offset,bytes,instruction,category
+init_dl_rq,0,0,f30f1efa,endbr64,entry landing/padding
+init_dl_rq,1,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+init_dl_rq,2,9,0f1f00,nopl   (%rax),entry landing/padding
+init_dl_rq,3,12,55,push   %rbp,frame
+init_dl_rq,4,13,4889e5,"mov    %rsp,%rbp",frame
+init_dl_rq,5,16,f30f1efa,endbr64,entry landing/padding
+init_dl_rq,6,20,4885ff,"test   %rdi,%rdi",nullable-object check
+init_dl_rq,7,23,7502,jne    0xffffffffa00331ef,nullable-object check
+init_dl_rq,8,25,0f0b,ud2,nullable-object terminal
+init_dl_rq,9,27,48c7470800000000,"movq   $0x0,0x8(%rdi)",source stores
+init_dl_rq,10,35,48c7470000000000,"movq   $0x0,0x0(%rdi)",source stores
+init_dl_rq,11,43,48c7471800000000,"movq   $0x0,0x18(%rdi)",source stores
+init_dl_rq,12,51,48c7472000000000,"movq   $0x0,0x20(%rdi)",source stores
+init_dl_rq,13,59,c6472800,"movb   $0x0,0x28(%rdi)",source stores
+init_dl_rq,14,63,48c7473000000000,"movq   $0x0,0x30(%rdi)",source stores
+init_dl_rq,15,71,48c7473800000000,"movq   $0x0,0x38(%rdi)",source stores
+init_dl_rq,16,79,48c7474000000000,"movq   $0x0,0x40(%rdi)",source stores
+init_dl_rq,17,87,48c7474800000000,"movq   $0x0,0x48(%rdi)",source stores
+init_dl_rq,18,95,e820000000,call   0xffffffffa0033258,compiled local call (native tail jump)
+init_dl_rq,19,100,c9,leave,return/frame
+init_dl_rq,20,101,c3,ret,return/frame
+init_dl_rq_bw_ratio,0,0,f30f1efa,endbr64,entry landing/padding
+init_dl_rq_bw_ratio,1,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+init_dl_rq_bw_ratio,2,9,0f1f00,nopl   (%rax),entry landing/padding
+init_dl_rq_bw_ratio,3,12,55,push   %rbp,frame
+init_dl_rq_bw_ratio,4,13,4889e5,"mov    %rsp,%rbp",frame
+init_dl_rq_bw_ratio,5,16,f30f1efa,endbr64,entry landing/padding
+init_dl_rq_bw_ratio,6,20,48c7c60896e281,"mov    $0xffffffff81e29608,%rsi",global address materialization
+init_dl_rq_bw_ratio,7,27,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",global probe address check/zero path
+init_dl_rq_bw_ratio,8,34,4989f3,"mov    %rsi,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,9,37,4d29d3,"sub    %r10,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,10,40,49ba0000a00000800000,"movabs $0x800000a00000,%r10",global probe address check/zero path
+init_dl_rq_bw_ratio,11,50,4d39d3,"cmp    %r10,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,12,53,7704,ja     0xffffffffa0033293,global probe address check/zero path
+init_dl_rq_bw_ratio,13,55,31f6,"xor    %esi,%esi",global probe address check/zero path
+init_dl_rq_bw_ratio,14,57,eb03,jmp    0xffffffffa0033296,global probe address check/zero path
+init_dl_rq_bw_ratio,15,59,8b7600,"mov    0x0(%rsi),%esi",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,16,62,83feff,"cmp    $0xffffffff,%esi",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,17,65,7f0b,jg     0xffffffffa00332a6,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,18,67,4885ff,"test   %rdi,%rdi",nullable-object check
+init_dl_rq_bw_ratio,19,70,0f85db000000,jne    0xffffffffa003337f,nullable-object check
+init_dl_rq_bw_ratio,20,76,0f0b,ud2,nullable-object terminal
+init_dl_rq_bw_ratio,21,78,85f6,"test   %esi,%esi",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,22,80,7534,jne    0xffffffffa00332de,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,23,82,4531c0,"xor    %r8d,%r8d",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,24,85,48c7c60496e281,"mov    $0xffffffff81e29604,%rsi",global address materialization
+init_dl_rq_bw_ratio,25,92,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",global probe address check/zero path
+init_dl_rq_bw_ratio,26,99,4989f3,"mov    %rsi,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,27,102,4d29d3,"sub    %r10,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,28,105,49ba0000a00000800000,"movabs $0x800000a00000,%r10",global probe address check/zero path
+init_dl_rq_bw_ratio,29,115,4d39d3,"cmp    %r10,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,30,118,7704,ja     0xffffffffa00332d4,global probe address check/zero path
+init_dl_rq_bw_ratio,31,120,31c9,"xor    %ecx,%ecx",global probe address check/zero path
+init_dl_rq_bw_ratio,32,122,eb03,jmp    0xffffffffa00332d7,global probe address check/zero path
+init_dl_rq_bw_ratio,33,124,8b4e00,"mov    0x0(%rsi),%ecx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,34,127,4863d1,"movslq %ecx,%rdx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,35,130,31f6,"xor    %esi,%esi",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,36,132,eb68,jmp    0xffffffffa0033346,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,37,134,48c7c20496e281,"mov    $0xffffffff81e29604,%rdx",global address materialization
+init_dl_rq_bw_ratio,38,141,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",global probe address check/zero path
+init_dl_rq_bw_ratio,39,148,4989d3,"mov    %rdx,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,40,151,4d29d3,"sub    %r10,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,41,154,49ba0000a00000800000,"movabs $0x800000a00000,%r10",global probe address check/zero path
+init_dl_rq_bw_ratio,42,164,4d39d3,"cmp    %r10,%r11",global probe address check/zero path
+init_dl_rq_bw_ratio,43,167,7704,ja     0xffffffffa0033305,global probe address check/zero path
+init_dl_rq_bw_ratio,44,169,31c9,"xor    %ecx,%ecx",global probe address check/zero path
+init_dl_rq_bw_ratio,45,171,eb03,jmp    0xffffffffa0033308,global probe address check/zero path
+init_dl_rq_bw_ratio,46,173,8b4a00,"mov    0x0(%rdx),%ecx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,47,176,4863d1,"movslq %ecx,%rdx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,48,179,4889f0,"mov    %rsi,%rax",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,49,182,4869c0e8030000,"imul   $0x3e8,%rax,%rax",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,50,189,4989d0,"mov    %rdx,%r8",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,51,192,4d69c00000803e,"imul   $0x3e800000,%r8,%r8",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,52,199,4885c0,"test   %rax,%rax",division zero guard/path
+init_dl_rq_bw_ratio,53,202,7505,jne    0xffffffffa0033329,division zero guard/path
+init_dl_rq_bw_ratio,54,204,4531c0,"xor    %r8d,%r8d",division zero guard/path
+init_dl_rq_bw_ratio,55,207,eb12,jmp    0xffffffffa003333b,division zero guard/path
+init_dl_rq_bw_ratio,56,209,50,push   %rax,division save/restore
+init_dl_rq_bw_ratio,57,210,52,push   %rdx,division save/restore
+init_dl_rq_bw_ratio,58,211,4989c3,"mov    %rax,%r11",division register transfer
+init_dl_rq_bw_ratio,59,214,4c89c0,"mov    %r8,%rax",division register transfer
+init_dl_rq_bw_ratio,60,217,31d2,"xor    %edx,%edx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,61,219,49f7f3,div    %r11,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,62,222,4989c0,"mov    %rax,%r8",division register transfer
+init_dl_rq_bw_ratio,63,225,5a,pop    %rdx,division save/restore
+init_dl_rq_bw_ratio,64,226,58,pop    %rax,division save/restore
+init_dl_rq_bw_ratio,65,227,4869f60000803e,"imul   $0x3e800000,%rsi,%rsi",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,66,234,49c1e80c,"shr    $0xc,%r8",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,67,238,4885ff,"test   %rdi,%rdi",nullable-object check
+init_dl_rq_bw_ratio,68,241,7502,jne    0xffffffffa003334d,nullable-object check
+init_dl_rq_bw_ratio,69,243,0f0b,ud2,nullable-object terminal
+init_dl_rq_bw_ratio,70,245,4c894760,"mov    %r8,0x60(%rdi)",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,71,249,4531c0,"xor    %r8d,%r8d",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,72,252,85c9,"test   %ecx,%ecx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,73,254,7435,je     0xffffffffa003338d,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,74,256,4869d2e8030000,"imul   $0x3e8,%rdx,%rdx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,75,263,4885d2,"test   %rdx,%rdx",division zero guard/path
+init_dl_rq_bw_ratio,76,266,7504,jne    0xffffffffa0033368,division zero guard/path
+init_dl_rq_bw_ratio,77,268,31f6,"xor    %esi,%esi",division zero guard/path
+init_dl_rq_bw_ratio,78,270,eb12,jmp    0xffffffffa003337a,division zero guard/path
+init_dl_rq_bw_ratio,79,272,50,push   %rax,division save/restore
+init_dl_rq_bw_ratio,80,273,52,push   %rdx,division save/restore
+init_dl_rq_bw_ratio,81,274,4989d3,"mov    %rdx,%r11",division register transfer
+init_dl_rq_bw_ratio,82,277,4889f0,"mov    %rsi,%rax",division register transfer
+init_dl_rq_bw_ratio,83,280,31d2,"xor    %edx,%edx",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,84,282,49f7f3,div    %r11,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,85,285,4889c6,"mov    %rax,%rsi",division register transfer
+init_dl_rq_bw_ratio,86,288,5a,pop    %rdx,division save/restore
+init_dl_rq_bw_ratio,87,289,58,pop    %rax,division save/restore
+init_dl_rq_bw_ratio,88,290,4989f0,"mov    %rsi,%r8",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,89,293,eb0e,jmp    0xffffffffa003338d,source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,90,295,48c7476000010000,"movq   $0x100,0x60(%rdi)",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,91,303,41b800001000,"mov    $0x100000,%r8d",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,92,309,4c894758,"mov    %r8,0x58(%rdi)",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,93,313,4c894750,"mov    %r8,0x50(%rdi)",source arithmetic/dataflow/control
+init_dl_rq_bw_ratio,94,317,c9,leave,return/frame
+init_dl_rq_bw_ratio,95,318,c3,ret,return/frame
