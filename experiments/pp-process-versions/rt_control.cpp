@@ -18,6 +18,9 @@ int pp_shared_control_main(int,char **);
 #ifdef PP_FILE_VIEWS
 int pp_file_control_main(int,char **);
 #endif
+#ifdef PP_REBIND_VIEWS
+int pp_rebind_control_main(int,char **);
+#endif
 bpf_object *pp_rt_manager=nullptr;
 static bpf_object *load(const char *path,bool component,const char *label)
 {
@@ -120,6 +123,12 @@ int main(int argc,char **argv)
  int files=pp_file_control_main(argc,argv);fflush(stdout);if(dup2(output,STDOUT_FILENO)<0)return 26;
  {std::ofstream("/output/file.rc")<<files<<'\n';}if(files)return 27;
  if(compiled&&!inspect("after-file-views",2))return 28;
+#endif
+#ifdef PP_REBIND_VIEWS
+ if(!freopen("/output/rebind.csv","w",stdout))return 29;
+ int rebound=pp_rebind_control_main(argc,argv);fflush(stdout);if(dup2(output,STDOUT_FILENO)<0)return 30;
+ {std::ofstream("/output/rebind.rc")<<rebound<<'\n';}if(rebound)return 31;
+ if(compiled&&!inspect("after-rebind-views",2))return 32;
 #endif
  close(output);
  result=vvar();journal<<"ordinary-vvar-after,"<<result<<",0,0,0,"<<(result==-EINVAL)<<'\n';if(result!=-EINVAL)return 20;

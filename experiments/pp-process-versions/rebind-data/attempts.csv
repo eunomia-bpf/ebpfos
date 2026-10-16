@@ -1,0 +1,3 @@
+raw,stage,result
+results/pp-rebind-image-20261016-01,native image,two C objects appended and Linux relink succeeds
+results/pp-rebind-20261016-01,native and compiled KVM,all update/isolation/lifetime checks and 1002 prior policy checks pass per arm

@@ -28,3 +28,7 @@ struct pp_object_create { __s32 descriptor; __u32 reserved; };
 struct pp_file_bind { __u64 address, length; };
 #define PP_FILE_MEASURE 0x505007
 struct pp_file_measure { struct pp_measure result; __u64 address; };
+/* Rebind this mm's diagnostic file VMAs to the selected immutable view.
+ * Return the changed VMA count directly; no fallible response copy follows
+ * publication. Existing file data/layout and fault callbacks stay intact. */
+#define PP_FILE_REBIND 0x505008

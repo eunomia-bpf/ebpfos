@@ -168,11 +168,12 @@ static void file_mapping_open(struct vm_area_struct *vma)
  struct file_mapping *mapping=container_of(vma->vm_ops,struct file_mapping,operations);
  refcount_inc(&mapping->references);
 }
-static void file_mapping_close(struct vm_area_struct *vma)
+static void file_mapping_put(struct file_mapping *mapping)
 {
- struct file_mapping *mapping=container_of(vma->vm_ops,struct file_mapping,operations);
  if(refcount_dec_and_test(&mapping->references)){fput(mapping->view);kfree(mapping);}
 }
+static void file_mapping_close(struct vm_area_struct *vma)
+{file_mapping_put(container_of(vma->vm_ops,struct file_mapping,operations));}
 static int bind_file_mapping(const struct pp_file_bind *request)
 {
  const struct ebpfos_function_view *view;
@@ -201,6 +202,41 @@ unlock:
 fail:
  fput(mapping->view);kfree(mapping);return error;
 }
+/* Explicit process update. All target tables are private to the new owner;
+ * never mutate an old table that a forked mm can still use. mmap_lock excludes
+ * split/close/fork and the measurement reader. Drain every fast VMA reader
+ * before the first store. After preparation, the publication loop cannot fail.
+ */
+static long rebind_file_mappings(void)
+{
+ const struct ebpfos_function_view *view;struct vm_area_struct *vma;
+ struct file_mapping *next;unsigned count=0;int error;
+ VMA_ITERATOR(iterator,current->mm,0);
+ next=kzalloc(sizeof(*next),GFP_KERNEL);if(!next)return -ENOMEM;
+ next->view=current_view(&view);
+ if(IS_ERR(next->view)){error=PTR_ERR(next->view);kfree(next);return error;}
+ next->operations=generic_file_vm_ops;
+ next->operations.open=file_mapping_open;next->operations.close=file_mapping_close;
+ next->operations.may_split=(void *)view->members[0].binding.address;
+ error=mmap_write_lock_killable(current->mm);if(error)goto fail;
+ for_each_vma(iterator,vma)if(vma->vm_ops && vma->vm_ops->close==file_mapping_close){
+  struct file_mapping *old=container_of(vma->vm_ops,struct file_mapping,operations);
+  vma_start_write(vma);
+  if(old->view!=next->view)++count;
+ }
+ if(!count){mmap_write_unlock(current->mm);error=0;goto fail;}
+ refcount_set(&next->references,count);
+ vma_iter_set(&iterator,0);
+ for_each_vma(iterator,vma)if(vma->vm_ops && vma->vm_ops->close==file_mapping_close){
+  struct file_mapping *old=container_of(vma->vm_ops,struct file_mapping,operations);
+  if(old->view==next->view)continue;
+  vma->vm_ops=&next->operations;
+  file_mapping_put(old);
+ }
+ mmap_write_unlock(current->mm);return count;
+fail:
+ fput(next->view);kfree(next);return error;
+}
 static int measure_file_mapping(struct pp_file_measure *request)
 {
  struct vm_area_struct *vma;unsigned i;u64 begin;
@@ -227,6 +263,7 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
  struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
 #ifdef PP_PROCESS_VIEWS
 #ifdef PP_BUILTIN
+ if(command==PP_FILE_REBIND)return rebind_file_mappings();
  if(command==PP_FILE_BIND){
   struct pp_file_bind bind;
   if(copy_from_user(&bind,(void __user*)arg,sizeof(bind)))return -EFAULT;
