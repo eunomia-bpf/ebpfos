@@ -122,3 +122,13 @@ Its new object/IR/authority triple remains under this run's artifacts;272
 resident triples keep their exact prior RT-owned paths. Actual image remains
 `results/rt-export-symbol-20261016-01/execution-image/`; controller remains
 `.build/rt-whole-scheduler-20261016-01/arrivals/controller-symbol-exports`.
+
+After feature76c0e532b and its extracts were pushed, retired the finished
+ready273 scratch (1,698 files/248,447,751 logical bytes) and the preceding
+ready272 verifier/transport bulk (1,094 files/6,683,044 logical bytes).
+The [retirement inventory](ready273-data/retirement.csv) totals2,792 files/
+255,130,795 logical bytes, not measured filesystem reclamation. A complete
+per-file plan preceded deletion. All273 selected object/IR/authority triples,
+operational image/controller/manager, code/control/source evidence and this
+latest complete KVM output remain; two RT build roots remain. No active input
+was removed and no execution/count/performance claim changes.

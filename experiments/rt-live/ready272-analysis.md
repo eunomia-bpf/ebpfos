@@ -113,3 +113,11 @@ The complete per-file plan was written before deletion; the
 selected object/IR/authority triples, operational image/controller/manager,
 specific mutex control failures, code dumps and this latest complete KVM
 output remain. Two RT build roots remain; no active input was removed.
+
+After the successor [273-function intake](ready273-analysis.md) and extracts
+were pushed, retired this run's superseded verifier/guest-transport bulk:
+1,094 files/6,683,044 logical bytes, with the plan written before deletion
+and the successor's [inventory](ready273-data/retirement.csv) retained.
+Selected triples, source/controls, code/JIT and compact KVM receipts remain;
+latest complete KVM output is `results/rt-ready273-20261016-01/kvm/`.
+Retired deep guest transport replay is unavailable. No result changes.
