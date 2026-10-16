@@ -89,7 +89,34 @@ std::unique_ptr<Module> source(LLVMContext &context,Fixture f,const std::string 
  DIBuilder debug(*m);auto *file=debug.createFile("fixture.c",".");debug.createCompileUnit(dwarf::DW_LANG_C11,file,"control",false,"",0);
  auto *type=debug.createStructType(file,"__percpu_layout",file,1,64*8,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
  m->getGlobalVariable("__percpu_area")->addDebugInfo(debug.createGlobalVariableExpression(file,"__percpu_area","__percpu_area",file,1,type,false,false));
- debug.finalize();return m;
+ debug.finalize();
+ if(StringRef(mode).starts_with("constexpr")) {
+  auto *root=m->getGlobalVariable("__percpu_area");
+  auto *word=Type::getInt64Ty(context);auto *ptr=PointerType::get(context,0);
+  unsigned offset=mode=="constexpr_padding"?8:mode=="constexpr_crossing"?20:16;
+  Constant *index=ConstantInt::get(word,offset);
+  Constant *address=ConstantExpr::getGetElementPtr(Type::getInt8Ty(context),root,ArrayRef<Constant *>{index});
+  if(mode=="constexpr_initializer")
+   new GlobalVariable(*m,ptr,false,GlobalValue::ExternalLinkage,address,"escaped_initializer");
+  else {
+   auto *extra=Function::Create(FunctionType::get(word,{word},false),GlobalValue::ExternalLinkage,"constant_use",*m);
+   IRBuilder<> builder(BasicBlock::Create(context,"entry",extra));
+   if(mode=="constexpr_phi") {
+    auto *left=BasicBlock::Create(context,"left",extra),*right=BasicBlock::Create(context,"right",extra);
+    auto *join=BasicBlock::Create(context,"join",extra);
+    builder.CreateCondBr(builder.CreateICmpEQ(extra->getArg(0),builder.getInt64(0)),left,right);
+    builder.SetInsertPoint(left);builder.CreateBr(join);
+    builder.SetInsertPoint(right);builder.CreateBr(join);builder.SetInsertPoint(join);
+    auto *phi=builder.CreatePHI(ptr,2);phi->addIncoming(address,left);phi->addIncoming(ConstantPointerNull::get(ptr),right);
+    builder.CreateRet(builder.CreatePtrToInt(phi,word));
+   } else if(mode=="constexpr_integer" || mode=="constexpr_negated" || mode=="constexpr_escape") {
+    Constant *bits=ConstantExpr::getPtrToInt(mode=="constexpr_escape"?root:address,word);
+    if(mode=="constexpr_negated")bits=ConstantExpr::getSub(builder.getInt64(0),bits);
+    builder.CreateRet(builder.CreateAdd(extra->getArg(0),bits));
+   } else builder.CreateRet(builder.CreateLoad(word,address));
+  }
+ }
+ return m;
 }
 }
 int main(int argc,char **argv) {
@@ -110,6 +137,9 @@ int main(int argc,char **argv) {
    std::vector<unsigned> after;
    for(auto &fn:*m)for(auto &i:instructions(fn))after.push_back(i.getOpcode());
    structure=opcodes==after;success=structure;
+   unsigned materialized=mode=="constexpr_pointer"?1:mode=="constexpr_integer"?2:
+       mode=="constexpr_negated"?3:mode=="constexpr_phi"?1:0;
+   if(materialized)success=!structure && link.materializedInstructions==materialized;
    if(mode=="missing_used_binding") {
     auto *bindings=m->getNamedMetadata("ebpfos.koperation.bindings");
     success &= bindings && bindings->getNumOperands()==1 &&
@@ -155,6 +185,14 @@ int main(int argc,char **argv) {
  check("inexact_source_gep",{32,80,3},"wrong_gep",false);
  check("descriptor_bytes_disagree",{32,80,3},"wrong_descriptor",false);
  check("root_extent_disagrees",{32,80,3},"wrong_root",false);
+ check("constant_pointer_coordinate",{32,80,3},"constexpr_pointer",true);
+ check("constant_integer_coordinate",{32,80,3},"constexpr_integer",true);
+ check("constant_negated_coordinate",{32,80,3},"constexpr_negated",true);
+ check("constant_phi_predecessor",{32,80,3},"constexpr_phi",true);
+ check("constant_padding_refuses",{32,80,3},"constexpr_padding",false);
+ check("constant_crossing_refuses",{32,80,3},"constexpr_crossing",false);
+ check("constant_initializer_refuses",{32,80,3},"constexpr_initializer",false);
+ check("constant_whole_root_escape_refuses",{32,80,3},"constexpr_escape",false);
  for(auto [first,second]:{std::pair{"value","renamed"},
                          std::pair{"value__nullable","value__nullable"},
                          std::pair{"value__nullable","value"},

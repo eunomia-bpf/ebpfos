@@ -1,0 +1,9 @@
+function,source_file,after_identical,final_identical,dce_identical
+sugov_start,kernel/sched/cpufreq_schedutil.c,True,True,True
+update_rq_clock,kernel/sched/core.c,True,True,True
+wake_up_if_idle,kernel/sched/core.c,True,True,True
+update_group_capacity,kernel/sched/fair.c,True,True,True
+sched_dl_overflow,kernel/sched/deadline.c,True,True,True
+sched_init_dl_servers,kernel/sched/deadline.c,True,True,True
+dl_server_apply_params,kernel/sched/deadline.c,True,True,True
+dl_cpuset_cpumask_can_shrink,kernel/sched/deadline.c,True,True,True

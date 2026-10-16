@@ -1,0 +1,7 @@
+attempt,result,resolution
+root-area selector,16 prepared;8 emitted;all8 ELF files unchanged;276 bindings in both KVM arms,withdrawn;retained originals already call the checked producer
+prebound offset revalidation,16 prepared;8 emitted;all8 ELF files unchanged,withdrawn;redundant third KVM stopped;no completed-result credit
+dead-address cleanup,11 fixture controls;2056 matching host pairs;all8 original ELF files unchanged;276 bindings in both KVM arms,withdrawn;actual offset has a later live NULL-comparison use
+storage-final build1,unsigned ID passed to pointer set contains,corrected diagnostic build succeeds;feature later withdrawn
+typed global CLI build,Clang18 frontend SIGSEGV before controls,preprocessed source and recipe retained;cause unproved;no suite credit
+DCE regression suites,12 loop controls/12host pairs;12binary controls/26host cases;13atomic controls/21730host pairs pass,diagnostic only;DCE product edit withdrawn

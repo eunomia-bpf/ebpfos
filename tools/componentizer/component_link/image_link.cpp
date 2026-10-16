@@ -7,6 +7,7 @@
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/DebugInfo.h>
 #include <llvm/IR/InlineAsm.h>
+#include <llvm/IR/ReplaceConstant.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/IR/Verifier.h>
@@ -48,7 +49,7 @@ struct Link {
  ebpfos::CpuAreaView before{}, after{};
  bool cpu = false, identicalCpuLayout = false;
  json::Array coordinates;
- unsigned instructions = 0, gepChanges = 0, descriptorChanges = 0;
+ unsigned instructions = 0, gepChanges = 0, descriptorChanges = 0, materializedInstructions = 0;
  std::map<Instruction *, std::pair<unsigned,int64_t>> origins;
 
  Link(Module &m, ebpfos::BTF &a, ebpfos::BTF &b, Relocations &r)
@@ -108,6 +109,18 @@ struct Link {
   return id && (id->equalsInt(153) || id->equalsInt(154)) && root && root->getMetadata("ebpfos.percpu.area.root");
  }
  void addresses() {
+  // A constant-expression GEP names the same allocation as an instruction
+  // GEP. Expose its instruction uses to the ordinary coordinate checks,
+  // including nested ptrtoint/arithmetic and PHI predecessor placement.
+  // Initializers and escaping whole roots still face the checks below.
+  SmallVector<Constant *,4> roots;
+  for(GlobalVariable &global:module.globals())if(wholeRoot(&global))roots.push_back(&global);
+  if(convertUsersOfConstantsToInstructions(roots)) {
+   unsigned after=0;
+   for(Function &function:module)after+=std::distance(inst_begin(function),inst_end(function));
+   materializedInstructions=after-instructions;
+  }
+  for(Constant *root:roots)root->removeDeadConstantUsers();
   for (Function &function : module) for (Instruction &instruction : llvm::instructions(function)) {
    auto *gep = dyn_cast<GetElementPtrInst>(&instruction); if (!gep) continue;
    auto origin = origins.find(gep);
@@ -432,6 +445,7 @@ int main(int argc,char **argv) {
   std::error_code ec; raw_fd_ostream output(argv[4],ec); if (ec) return 6;
   WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"instructions",int(link.instructions)},
+      {"materialized_instructions",int(link.materializedInstructions)},
       {"changed_geps",int(link.gepChanges)},{"changed_descriptors",int(link.descriptorChanges)},
       {"coordinates",std::move(link.coordinates)}})<<'\n';
   return 0;

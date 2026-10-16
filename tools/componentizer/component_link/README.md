@@ -224,8 +224,11 @@ the original allocation member name plus its relative displacement; both images
 must retain that member's C storage layout, pointer qualifications and declaration
 contracts. There is no uniform-offset assumption. Constant address operands,
 existing descriptor payloads, matching BTF IDs and the native CPU template's
-external debug extent are updated together. Instructions, source guards and
-control flow remain. Dynamic whole-area arithmetic, escapes, incompatible
+external debug extent are updated together. LLVM constant-expression users of
+the CPU root are first materialized as instructions, including nested integer
+expressions and PHI predecessor uses, then face the same coordinate and access
+checks. Initializer escapes and whole-root escapes still refuse. Source guards
+and control flow remain. Dynamic whole-area arithmetic, escapes, incompatible
 storage and inconsistent source metadata refuse before output is opened.
 Native kfunc records also retain matching original symbols and prototypes.
 This is a compiler image relocation, not admission or real-entry activation.

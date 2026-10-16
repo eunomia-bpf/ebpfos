@@ -1,0 +1,17 @@
+function,source_file,id,before_rc,image_link_rc,materialized_instructions,changed_geps,preparation,stage,load_first,load_second,linked_in_place,diagnostic,dependency
+perf_trace_sched_wakeup_template,kernel/sched/core.c,3564,7,0,3,0,native,emit,,,False,native-entry: no_entry_trace_site,
+update_rq_clock,kernel/sched/core.c,3733,7,0,2,0,emitted,,-22,-22,False,math between ptr_ pointer and register with unbounded min value is not allowed,
+wake_up_if_idle,kernel/sched/core.c,3814,7,0,3,0,emitted,,-22,-22,False,math between ptr_ pointer and register with unbounded min value is not allowed,
+select_task_rq_fair,kernel/sched/fair.c,3896,7,0,10,0,native,native-boundary,,,False,LLVM ERROR: native-set select_idle_core: unresolved compiler packet ABI at native boundary,
+update_group_capacity,kernel/sched/fair.c,3934,7,0,8,0,emitted,,-22,-22,False,math between ptr_ pointer and register with unbounded min value is not allowed,
+active_load_balance_cpu_stop,kernel/sched/fair.c,3939,7,0,3,0,native,native-boundary,,,False,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,
+sched_balance_softirq,kernel/sched/fair.c,3961,7,0,3,0,native,native-boundary,,,False,LLVM ERROR: native-set sched_balance_rq: unresolved compiler packet ABI at native boundary,
+find_lowest_rq,kernel/sched/rt.c,4012,7,0,2,0,native,emit,,,False,emit: 1,cpupri_find_fitness:missing_compiled_body
+sched_dl_overflow,kernel/sched/deadline.c,3973,7,0,4,0,emitted,,-22,-22,False,R1 must be referenced or trusted,
+find_later_rq,kernel/sched/deadline.c,4100,7,0,2,0,native,emit,,,False,emit: 1,cpudl_find:missing_compiled_body
+sched_init_dl_servers,kernel/sched/deadline.c,4126,7,0,3,0,emitted,,-13,-13,False,R2 tried to subtract pointer from scalar,
+dl_server_apply_params,kernel/sched/deadline.c,4127,7,0,4,0,emitted,,-22,-22,False,R1 must be referenced or trusted,
+dl_task_offline_migration,kernel/sched/deadline.c,4138,7,0,2,0,native,emit,,,False,emit: 1,find_lock_later_rq:missing_compiled_body;__ebpfos_checked_status_p5186:native_dispatch_target_set;__ebpfos_checked_status_p5186:native_dispatch_target_set
+dl_cpuset_cpumask_can_shrink,kernel/sched/deadline.c,4140,7,0,2,0,emitted,,-13,-13,False,access beyond struct __btf_global_storage_5960 at off 248 size 8,
+yield_to,kernel/sched/syscalls.c,3962,7,0,2,0,native,emit,,,False,emit: 1,__ebpfos_checked_status_p4967:native_dispatch_target_set
+sugov_start,kernel/sched/cpufreq_schedutil.c,4270,7,0,3,0,emitted,,-13,-13,False,R9 cannot write into rdonly_untrusted_mem,

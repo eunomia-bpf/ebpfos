@@ -47,4 +47,13 @@ Publish the excluded denominator and check whether detector changes altered reco
 
 [failure cause clustering](failure-cause-clustering.md), [typed memory model](typed-memory-model.md), [zero gain probes](zero-gain-probes.md).
 
+The October16 [scheduler CPU-root check/CSVs](../../experiments/sch-file-link/cpu-root-constants-20261016/analysis.md)
+clears a real relocation refusal for16 originals, but all8 emitted candidates
+retain later verifier failures. A proposed selector change has no effect because
+the retained units already contain the checked producer. A proposed dead-load
+cleanup also changes no original object: a later Linux NULL comparison still
+uses the offset load. Follow every SSA use before calling a value dead. Both
+proposals are withdrawn; fixture controls and unchanged KVM counts remain
+diagnostics, while only the constant-expression relocation repair is published.
+
 The October15 [complete source-forwarding check/CSVs](../../experiments/p-asm-files/native-forwarding-complete-20261015.md) finds that a one-consumer/C-call detector left20 additional scheduler roots behind the same prepared varargs boundary. Prepared attributes also append fixed-formal encodings (`;0:i32;5:i64`), so exact-string matching excluded one of75 image witnesses. The generic inliner now follows the complete prepared-body graph bottom-up, preserves recursive SCCs/interposition, and leaves unknown native imports unresolved. All20 move past the former class,19 compile, and32,768 real-KVM native ABI cases have zero differences. These are source/ABI results, not BPF admission; the remaining function-reference stop stays visible.
