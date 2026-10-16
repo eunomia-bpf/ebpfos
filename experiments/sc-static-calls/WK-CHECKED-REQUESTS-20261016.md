@@ -1,0 +1,8 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---|---|
+| Retain fresh checked-call/reference requests in WK preparation and cache | advanced0, admitted0, lost0; registration/admission pending | Old two-report preparation omits the manifest;10 cache/pipeline controls pass after repair |
+| Existing planner: all98 historical scheduler blockers; observed `__pollwait` address | 0;55 dispatch requests/1 scheduler reference, plus missing `pollwake` reference | Ordinary/explicit requests identical; all99 selected source bodies/global initializers unchanged |
+
+WK: next captured preparation writes `checked-requests.json.gz` beside its static/field reports, including on cache reuse; no additional compiler or KVM round was launched. P: [one exact missing reference request](wk-checked-reference-20261016.requests.json) is absent from the previous1,351-entry handoff. Original-symbol identity, full source/native graphs, actual registration and runtime target checks remain required. This does not repair `pollwake`'s saved BPF callback ABI or prove a compatible native getter.
+
+[Requests](WK-CHECKED-REQUESTS-20261016-requests.csv), [counts](WK-CHECKED-REQUESTS-20261016-counts.csv), [checks](WK-CHECKED-REQUESTS-20261016-checks.csv), [inputs](WK-CHECKED-REQUESTS-20261016-inputs.csv). LLVM18.1.3 host diagnostics and mocked cache transport only; no codegen, new KVM, original admission or closure claim. Raw `results/sc-wk-request-capture-20261016/`; scratch `.build/sc-wk-request-capture-20261016/`. Both retire after this analysis/CSVs are pushed; canonical inputs were borrowed.

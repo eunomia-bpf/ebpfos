@@ -1,0 +1,17 @@
+{
+  "checked_status": true,
+  "dispatch": [],
+  "references": [
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 17100,
+      "result": "i32",
+      "symbol": "pollwake"
+    }
+  ]
+}

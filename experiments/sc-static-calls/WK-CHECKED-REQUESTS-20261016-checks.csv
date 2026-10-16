@@ -1,0 +1,9 @@
+check,scope,status
+old preparation omits checked manifest,cache control,expected refusal
+fresh/cache preparation and pipeline wiring,10 Python tests,pass
+explicit_pipeline,scheduler,pass
+repeatable,scheduler,pass
+source_unchanged,scheduler,pass
+explicit_pipeline,reference,pass
+repeatable,reference,pass
+source_unchanged,reference,pass

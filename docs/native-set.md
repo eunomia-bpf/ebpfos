@@ -811,8 +811,8 @@ callers load, eleven controls pass, and WK whole-image acceptance is pending.
 ## Checked indirect calls (operator, 2026-10-15; PoC)
 
 The current class mechanism uses a typed L1 entry, checking a kernel function's
-BTF prototype and its native C ABI catalog before the call. The eight entries
-below are generated PoC exports, **not registered or admitted yet**. Pointer,
+BTF prototype and its native C ABI catalog before the call. The first eight entries below are the original PoC exports (unregistered
+and unadmitted at that checkpoint); later requests record their own status. Pointer,
 context, size, reference and result checks remain with the ordinary importer
 and P's registration. Stronger declared native effects refuse; raw JIT/module
 addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md).
@@ -827,6 +827,7 @@ addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/
 | `__ebpfos_function_ref_autoremove_wake_function` | Typed linked symbol reference; stock lookup has credential/error semantics |
 | `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; name lookup cannot identify a private definition in general |
 | `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism; independent of current task credentials |
+| `__ebpfos_function_ref_pollwake` (requested) | Original linked symbol reference; stock name lookup has different credential/error semantics. [Exact request/evidence](../experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md); full native prototype and registration remain pending |
 
 Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
 program without returning; `bpf_get_func_ip` reports the current attachment's

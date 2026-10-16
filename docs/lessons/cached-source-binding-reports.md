@@ -39,3 +39,15 @@ Exercise a cache record made before a new output was requested. Compare fresh an
 ## Related lessons
 
 [Offline cache validity](offline-cache-validity.md), [cause-first clustering](failure-cause-clustering.md), [source effect census](source-census-authority.md), [static-call bindings](static-call-bindings.md).
+
+The [October16 checked-request recurrence](../../experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md)
+finds ordinary WK preparation still requesting only static/field reports,
+although the compiler can emit the checked-dispatch/reference manifest. The
+retained1,351-entry handoff omits the actual `pollwake` address stored by
+`__pollwait`. The same preparation/cache path now saves that third output; a
+prior two-report record recomputes, and fresh/reused compressed bytes match.
+Ten Python controls pass. The existing LLVM planner checks all98 historical
+scheduler blockers plus that observed source address, repeatably preserving
+the99 bodies and global initializers. Requests grant no binding, callback ABI,
+native layout compatibility or admission. Compressed diagnostics remain under
+`results/sc-wk-request-capture-20261016/` until publication/retirement.

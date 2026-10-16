@@ -500,10 +500,12 @@ def reuse_prepared_snapshot(snapshot, compare_stock=None):
 def prepare_call_bindings(build, run, *, catalog=False):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
-               'field-bindings': build/'field-bindings.json'}
+               'field-bindings': build/'field-bindings.json',
+               'checked-requests': build/'checked-requests.json'}
     env = dict(environment(), EBPFOS_SOURCE_ELF=str(CANONICAL/'vmlinux'),
                EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
-               EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']))
+               EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']),
+               EBPFOS_CHECKED_REQUESTS_OUT=str(reports['checked-requests']))
     inputs = {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}
     plugins = ['-load-pass-plugin='+str(build/'bindings.so'), '-load-pass-plugin='+str(build/'loop-counts.so')]
     passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify'

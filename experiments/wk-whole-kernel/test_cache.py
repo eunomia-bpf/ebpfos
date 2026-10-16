@@ -236,27 +236,36 @@ class Caching(unittest.TestCase):
         source_elf = self.root/'vmlinux'
         source_elf.write_bytes(b'source linker registrations')
         reports = {'static-bindings': b'{"bindings":[{"key":"source-key","complete":false}]}',
-                   'field-bindings': b'{"unresolved_calls":[{"function":"source-caller"}]}'}
+                   'field-bindings': b'{"unresolved_calls":[{"function":"source-caller"}]}',
+                   'checked-requests': b'{"checked_status":true,"dispatch":[],"references":[{"symbol":"pollwake","prototype":17100}]}'}
         def invoke(argv, log, env, timeout, input_bytes):
             calls.append(argv)
             Path(argv[-1]).write_bytes(b'unchanged prepared IR')
             for name, variable in [('static-bindings', 'EBPFOS_STATIC_BINDINGS_OUT'),
-                                   ('field-bindings', 'EBPFOS_FIELD_BINDINGS_OUT')]:
+                                   ('field-bindings', 'EBPFOS_FIELD_BINDINGS_OUT'),
+                                   ('checked-requests', 'EBPFOS_CHECKED_REQUESTS_OUT')]:
                 if variable in env: Path(env[variable]).write_bytes(reports[name])
             run.packed(log, b'{"rc":0}\nsource binding diagnostics')
             return 0, 'source binding diagnostics'
         with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', side_effect=invoke), \
              patch.object(run, 'environment', return_value={}), patch.object(run, 'CANONICAL', self.root):
-            # A pre-change record has only IR. Report-output environment
-            # settings must invalidate it rather than reuse absent reports.
+            # The prior two-report recipe must miss when a fresh checked
+            # request output is required, with identical compiler/IR inputs.
             old = self.root/'legacy'; old.mkdir()
             (old/'assembly.bc').write_bytes(b'source IR')
             (old/'bindings.so').write_bytes(b'same compiler')
+            (old/'loop-counts.so').write_bytes(b'finite loop compiler')
+            old_reports={name:old/(name+'.json') for name in reports if name!='checked-requests'}
             run.cached_command('image/bindings',
                 ['opt-18', '-load-pass-plugin='+str(old/'bindings.so'),
-                 '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify',
+                 '-load-pass-plugin='+str(old/'loop-counts.so'),
+                 '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify',
                  old/'assembly.bc', '-o', old/'bindings.bc'],
-                old/'bindings.gz', {'unit': old/'assembly.bc'}, {'unit': old/'bindings.bc'}, {})
+                old/'bindings.gz', {'unit': old/'assembly.bc','source_elf':source_elf},
+                {'unit': old/'bindings.bc',**old_reports},
+                {'EBPFOS_SOURCE_ELF':str(source_elf),
+                 'EBPFOS_STATIC_BINDINGS_OUT':str(old_reports['static-bindings']),
+                 'EBPFOS_FIELD_BINDINGS_OUT':str(old_reports['field-bindings'])})
             for number in range(2):
                 build = self.root/f'build-{number}'; build.mkdir()
                 (build/'assembly.bc').write_bytes(b'source IR')
