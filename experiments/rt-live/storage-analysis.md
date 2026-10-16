@@ -126,3 +126,26 @@ pass still refuses them. [Selector controls](storage-data/selector-controls.csv)
 [IR counts](storage-data/selector-IR.csv) and
 [exact recovered compiler binaries](storage-data/restored-tools.csv) retain the
 scope. Raw final replay and comparisons are under `scope3/`.
+
+Resolving native linker arrays again **after** storage binding removes both
+scheduler-class boundaries: **12→10** refusals on the identical final assembly
+input. The existing object identity, permanent storage, exact extent, layout,
+source type, gap/alias and loop checks remain. The early resolution still
+handles units that already contain declarations. Three actual loops now use
+the five original class objects; only `__schedule`, `set_rq_online` and
+`set_rq_offline` have changed IR bodies. Their pointer-span iteration becomes
+the existing bounded object selection. No arbitrary native address or
+fabricated boundary allocation enters the code.
+
+All23 array controls pass, with512 host comparisons and15 conservative
+refusals. New definition-owning cases cover late binding and a missing native
+VAR. The initial positive fixture did not retain its otherwise-unused table
+definitions, so they became source witnesses instead of native bindings; the
+corrected fixture uses explicit source retention. Its deliberately different
+initializers do not replace real native state. The late diagnostic unit is
+LLVM-valid and still retains all827 originals; strict compilation still
+refuses the [ten remaining allocations](storage-data/remaining-storage.csv).
+[Phase counts](storage-data/phase-counts.csv), [all cases](storage-data/array-controls.csv)
+and [changed functions](storage-data/array-functions.csv) retain the result.
+Raw: `late-arrays/`, including the failed fixture. No codegen, KVM admission,
+activation, function execution or new timing is claimed.

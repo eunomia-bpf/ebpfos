@@ -342,6 +342,11 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       unit->replaceGlobalVariables(MDTuple::get(module.getContext(),retained));
     }
   }
+  // Whole units retain their own table definitions until the storage walk
+  // binds them. Revisit linker spans with those actual native declarations;
+  // keep every existing identity, extent, layout and loop check unchanged.
+  if(unsigned linked=lowerKernelLinkerArrays(module,types,imagePath,storageMatches))
+    rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linked}});
   if(cpuSources || boundCpuOffsets) {
     bool immutableOffsets=false;
     auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");

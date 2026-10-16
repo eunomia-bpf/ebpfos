@@ -1,0 +1,10 @@
+metric,value
+before_late_resolution,12
+after_late_resolution,10
+resolved_loops,3
+host_cases,23
+host_comparisons,512
+originals_retained,827
+whole_module_active_together,0
+new_kvm_calls,0
+new_timing_samples,0

@@ -153,3 +153,11 @@ source requests, inside aliases and all actual references; restore original
 linkage after selection. Both diagnostic units become LLVM-valid and retain
 827 originals; all860 lowered function bodies compare equal, while12 real
 storage refusals still prevent admission and activation.
+
+The same whole-unit follow-up also repeats native linker-array resolution after
+storage binding. Definition-owning source units become native declarations
+only during that walk. Reuse all object, extent, layout and loop checks at the
+later point; do not guess a boundary allocation. Three scheduler-class loops
+then advance and ten real storage failures remain. The23 array controls keep
+missing VARs, gaps, aliases and source-contract refusals, with512 host-only
+comparisons; whole-module admission and activation remain zero.

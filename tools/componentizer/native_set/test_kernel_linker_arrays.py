@@ -27,10 +27,11 @@ def main():
         return r
     cases=[('count-'+str(n),n)for n in (1,2,3,5,7,9)]
     cases += [('writable',3)]
+    cases += [('defined-objects',3),('defined-missing-var',3)]
     cases += [(n,3)for n in ('gap','alias','executable','wrong-size','wrong-offset','missing-var','different-type','variable-contract','source-contract','source-layout','step-two','extra-step-use','signed-bound','nonempty-boundary')]
     rows=[]
     for mode,n in cases:
-        d=a.out/mode;d.mkdir(exist_ok=True);positive=mode.startswith('count-')or mode=='writable'
+        d=a.out/mode;d.mkdir(exist_ok=True);positive=mode.startswith('count-')or mode in ('writable','defined-objects')
         asm=['.section .data.walk,"aw"'if mode=='writable'else '.section .text.walk,"ax"'if mode=='executable'else '.section .rodata.walk,"a"','.balign 8','.global walk_begin','walk_begin:']
         for i in range(n):
             if mode=='gap'and i==1:asm.append('.quad 0')
@@ -61,7 +62,7 @@ def main():
         other=add('different_entry',4,8,struct.pack('<III',string('value'),word,0),1)
         cells=[]
         for i in range(n):
-            if mode=='missing-var'and i==1:continue
+            if mode in ('missing-var','defined-missing-var')and i==1:continue
             name=f'item_{i}';section,offset,size=syms[name]
             var=add(name,14,other if mode=='different-type'and i==1 else record if mode=='writable'else qualified,struct.pack('<I',0))
             if mode=='variable-contract'and i==1:add('additional_contract',17,var,struct.pack('<i',-1))
@@ -133,6 +134,18 @@ exit:
 !21 = !{{!"btf_decl_tag", !"extra contract"}}
 !22 = !DILocation(line: 1, column: 1, scope: !10)
 '''
+        if mode.startswith('defined-'):
+            # A whole unit owns definitions; the earlier per-function cut
+            # supplied declarations. Native storage must still win over the
+            # deliberately different source initializers before loop lowering.
+            declarations=''.join(f'@item_{i} = internal constant %struct.entry {{ i64 999 }}, !dbg !{100+i}\n'for i in range(n))
+            declarations+='@llvm.compiler.used = appending global ['+str(n)+' x ptr] ['+', '.join(f'ptr @item_{i}'for i in range(n))+'], section "llvm.metadata"\n'
+            source=source.replace('declare void @llvm.dbg.value',declarations+'declare void @llvm.dbg.value',1)
+            source=source.replace('emissionKind: FullDebug)','emissionKind: FullDebug, globals: !90)',1)
+            source+='\n!90 = !{'+', '.join('!'+str(100+i)for i in range(n))+'}\n'
+            for i in range(n):
+                source+=f'!{100+i} = !DIGlobalVariableExpression(var: !{200+i}, expr: !DIExpression())\n'
+                source+=f'!{200+i} = distinct !DIGlobalVariable(name: "item_{i}", scope: !0, file: !1, line: 1, type: !6, isLocal: true, isDefinition: true)\n'
         (d/'source.ll').write_text(source)
         env=dict(os.environ,EBPFOS_TYPE_BTF=str((d/'image').resolve()))
         result=run(mode+'-transform',['opt-18','-load-pass-plugin='+str(a.plugin),'-passes=ebpfos-native-kernel-globals,verify',d/'source.ll','-o',d/'after.bc'],True,env)

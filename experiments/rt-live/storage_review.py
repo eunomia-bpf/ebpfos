@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the complete-module storage comparison, without executing code."""
-import argparse,csv,gzip,hashlib,json
+import argparse,csv,gzip,hashlib,json,re
 from pathlib import Path
 
 def extract(run,out):
@@ -45,6 +45,24 @@ def extract(run,out):
             if header['rc']:raise ValueError('function comparison failed')
         write('selector-controls.csv',[dict(check=k,value=v)for k,v in summary.items()])
         write('restored-tools.csv',read('scope2/restored-tools.json.gz'))
+    if (run/'late-arrays/whole-module.log.gz').exists():
+        records=[]
+        for line in gzip.decompress((run/'late-arrays/whole-module.log.gz').read_bytes()).decode().splitlines():
+            try:records.append(json.loads(line))
+            except ValueError:continue
+        failures=next(x['unbound_kernel_storage']for x in records if 'unbound_kernel_storage'in x)
+        bindings=next(x['bindings']for x in records if 'bindings'in x)
+        reasons={x.get('symbol'):x['status']for x in bindings}
+        write('remaining-storage.csv',[dict(symbol=x['symbol'],reason=reasons.get(x['symbol'],'not processed'))for x in failures])
+        cases=json.loads((run/'late-arrays/controls-retained/summary.json').read_text())
+        write('array-controls.csv',cases)
+        loops=sum(x['loops']for x in bindings if x['status']=='bounded native linker arrays')
+        write('phase-counts.csv',[dict(metric=k,value=v)for k,v in dict(before_late_resolution=12,
+            after_late_resolution=len(failures),resolved_loops=loops,host_cases=len(cases),
+            host_comparisons=sum(x['host_comparisons']for x in cases),originals_retained=827,
+            whole_module_active_together=0,new_kvm_calls=0,new_timing_samples=0).items()])
+        text=gzip.decompress((run/'late-arrays/function-diff.log.gz').read_bytes()).decode()
+        write('array-functions.csv',[dict(function=name)for name in re.findall(r'^in function (.*?):',text,re.M)])
     print(json.dumps(dict(before=len(old),after=len(new),advanced=len(old-new),introduced=len(new-old))))
 
 def main():
