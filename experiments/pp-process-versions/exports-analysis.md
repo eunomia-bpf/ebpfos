@@ -86,3 +86,9 @@ all25 previously published fork CSVs also reproduce unchanged.
 Native VMA attachment/rebinding remains an experimental owner. Automatic
 mapping attachment, general task-entry/direct-call routing, larger private
 components, layout migration and suspended-stack retirement remain open.
+
+After evidence commit `68f9b2339` was pushed, all six owned build trees
+were removed: 1,133,375,488 allocated bytes (1080.9MiB), with no
+live process references. [Retirement](exports-data/build-retirement.csv)
+records the deletion. Raw images, source/compiler inputs and all attempts
+remain; borrowed builds and concurrent source edits were untouched.
