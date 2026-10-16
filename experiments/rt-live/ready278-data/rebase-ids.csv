@@ -1,0 +1,15 @@
+function,instruction,kind,old_id,new_id,symbol,same_symbol
+set_cpus_allowed_fair,3,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,4,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,9,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,10,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,15,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,16,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,19,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,20,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,24,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,25,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,28,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,29,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,34,call descriptor payload,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True
+set_cpus_allowed_fair,35,kfunc ID,39085,39071,12:bpf_ebpfos_kop_ud2_terminal,True

@@ -1,0 +1,3 @@
+function,source_image,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+set_cpus_allowed_fair,/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux,544,544,False,False
+update_deadline,/workspaces/repository/results/rt-rebind-20261016-01/execution-image/vmlinux,768,768,True,True
