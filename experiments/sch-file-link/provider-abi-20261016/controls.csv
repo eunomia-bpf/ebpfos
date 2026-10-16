@@ -1,0 +1,28 @@
+suite,case,accepted,diagnostic
+controls5,previous-equal-pointer-list,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+controls5,restored,True,restored_packet_import provider calls=1
+controls5,missing-store,False,incompatible compiled packet transport: provider
+controls5,scalar-address,False,incompatible compiled packet transport: provider
+controls5,volatile-store,False,incompatible compiled packet transport: provider
+controls5,captured-packet,False,incompatible compiled packet transport: provider
+controls5,source-mismatch,False,incompatible compiled packet transport: provider
+controls5,missing-source,False,incompatible compiled packet transport: provider
+controls5,site-descriptor,False,incompatible compiled packet transport: provider
+controls5,native-provider,True,restored_packet_import provider calls=1
+controls5,native-provider-bad-packet,False,incompatible compiled packet transport: provider
+controls5,unused-duplicate-loader,True,restored_packet_import provider calls=1
+controls5,needed-duplicate-provider,False,ambiguous compiled provider: provider
+controls5,ebpfos-native-set,False,LLVM ERROR: native-set provider: unresolved compiler packet ABI at native boundary
+controls5,ebpfos-native-preparation,True,native preparation deferred provider -> provider: source requires a checked ABI adapter
+c-controls,previous,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,direct,True,compiled_c_import provider calls=1
+c-controls,address-escape,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,source-field,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+c-controls,source-missing,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,source-convention,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,musttail,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,bundled,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,site-extension,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+c-controls,provider-extension,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1
+c-controls,native-boundary,True,
+c-controls,same-fast,True,compiled_import provider

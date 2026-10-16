@@ -404,6 +404,15 @@ link, all267 residents remain unchanged, and source BPF instructions and owner
 rows are preserved. Two remaining callers still refuse their callback/key
 contracts. No kernel rule, field annotation, budget or runtime check is added.
 
+The [checked provider replay](../../experiments/sch-file-link/provider-abi-20261016/analysis.md)
+also composes existing compiled globals' exact trusted/nullable profiles through
+complete matching objects or fixed members. Their real callers acquire the
+same checked requirement. Private argument packets are reconstructed from their
+original SSA pointers before provider linking; equal pointer register lists do
+not establish that mapping. Native import cannot discard an unresolved packet
+interface. Cputime's subsequent embedded-field authority and loaded-pointer
+trust refusals remain: a composed input contract supplies neither fact.
+
 [Global scalar maxima/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
 extend this same paired contract with `arg:max:N` on 32/64-bit integers:
 every ordinary caller proves the complete physical register lies in `0..N`,

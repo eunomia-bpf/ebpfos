@@ -15,6 +15,11 @@ def main():
  p.add_argument('--percpu-bounds-pass',type=Path)
  p.add_argument('--compiled-imports',type=Path)
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ providers=set()
+ if a.provider_manifest:
+  payload=a.provider_manifest.read_bytes()
+  providers={r['function']for r in json.loads(gzip.decompress(payload)if a.provider_manifest.suffix=='.gz'else payload)
+             if r.get('status')=='emitted'}
  (w/'functions.complete').unlink(missing_ok=True)
  initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
@@ -55,7 +60,7 @@ def main():
    for line in source_list:
     m=re.fullmatch(r'\s*(NATIVE_\w+)\((.*)\)\s*',line)
     args=[x.strip().strip('"')for x in m[2].split(',')]if m else []
-    if m and ((m[1]in ['NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL','NATIVE_ALIAS']and name in args[:2])or(m[1]in ['NATIVE_ARG','NATIVE_POINTEE_TAG','NATIVE_ENUM_MAX','NATIVE_COUNT_MAX','NATIVE_PROTOTYPE']and args[0]==name)):continue
+    if m and ((m[1]in ['NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL','NATIVE_ALIAS']and ({name}|providers).intersection(args[:2]))or(m[1]in ['NATIVE_ARG','NATIVE_POINTEE_TAG','NATIVE_ENUM_MAX','NATIVE_COUNT_MAX','NATIVE_PROTOTYPE']and args[0]in ({name}|providers))):continue
     if m and m[1]in ['NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL']and not(wanted.intersection(args[:2])):continue
     if m and m[1]=='NATIVE_ALIAS'and args[0]not in symbols:continue
     if m and m[1]in ['NATIVE_ARG','NATIVE_POINTEE_TAG','NATIVE_ENUM_MAX','NATIVE_COUNT_MAX','NATIVE_PROTOTYPE']and args[0]not in wanted:continue

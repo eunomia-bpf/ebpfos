@@ -140,6 +140,49 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         required[&function][i]=btf_params(proto)[i].type;
     }
   }
+  // A linked compiled global is checked against its own emitted argument
+  // contract too. Compose that requirement before inspecting its callers;
+  // matching pointer registers alone do not carry a callee's trust role.
+  // Only the exact ordinary trusted/nullable profile is composable here.
+  // Reference, context, offset, address-space and other contracts stay separate.
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
+        function.hasFnAttribute("ebpfos.scalar-tail") || !scope || !scope->getType())continue;
+    auto signature=scope->getType()->getTypeArray();
+    if(signature.size()!=function.arg_size()+1)continue;
+    for(Argument &argument:function.args()) {
+      unsigned index=argument.getArgNo();
+      if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+          argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+          argument.hasPreallocatedAttr())continue;
+      auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
+      bool trusted=false,mayNull=false,valid=true,seen=false;
+      for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+        if(variable->getScope()==scope && variable->getArg()==index+1) {
+          seen=true;valid &= variable->getType()==source;
+          if(variable->getAnnotations().empty()) {valid=false;continue;}
+          bool localTrusted=false;
+          for(Metadata *annotation:variable->getAnnotations()->operands()) {
+            auto *pair=dyn_cast<MDTuple>(annotation);
+            auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+            auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+            if(!kind || !value || kind->getString()!="btf_decl_tag") {valid=false;break;}
+            if(value->getString()=="arg:trusted")localTrusted=true;
+            else if(value->getString()=="arg:nullable")mayNull=true;
+            else valid=false;
+          }
+          trusted |= localTrusted;valid &= localTrusted;
+        }
+      unsigned type=seen && trusted && valid && source ? types.fromDebug(source):0;
+      auto *pointer=types.image.type(types.image.strip(type));
+      auto *object=pointer && btf_is_ptr(pointer) ? types.image.type(types.image.strip(pointer->type)):nullptr;
+      if(!object || !btf_is_struct(object) || !object->size ||
+          !objectParameterLayout(types,type,source))continue;
+      required[&function][index]=type;
+      if(mayNull)nullable[&function].insert(index);
+    }
+  }
   // Registration markers are intentionally not argument annotations.
   // Propagate only requirements actually emitted below, keeping source tags
   // intact and refusing ambiguous or incomplete source record descriptions.

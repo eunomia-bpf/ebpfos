@@ -161,3 +161,17 @@ later point; do not guess a boundary allocation. Three scheduler-class loops
 then advance and ten real storage failures remain. The23 array controls keep
 missing VARs, gaps, aliases and source-contract refusals, with512 host-only
 comparisons; whole-module admission and activation remain zero.
+
+The [scheduler provider-argument repair/CSVs](../../experiments/sch-file-link/provider-abi-20261016/analysis.md)
+extends the opaque-pointer recurrence: all four physical registers can be
+pointers while source positions differ and one carries a compiler-private
+packet. Native import discarded the declaration's packet marker, so a later
+bare LLVM join lost the chance to prove the mapping. Keep available compiled
+providers out of native import until the C++ packet join; refuse unresolved
+native packets and audit call/definition packet roles after linking. Only needed
+provider definitions participate in ambiguity checks; unrelated diagnostic
+loader copies supply no source dependency. Five mismatches occur in three
+refused originals, with none in272 resident artifacts. The repair advances
+cputime to real field-authority/trust failures, rather than granting those
+facts. Final KVM links/restores273 including one new deadline entry; source
+function hits and return/state equivalence remain unmeasured.

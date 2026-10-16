@@ -772,6 +772,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       auto ids=types.image.find(BTF_KIND_FUNC,at->second);
       auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
       bool compatible=proto && btf_is_func_proto(proto) && !source->isVarArg() &&
+          !source->hasFnAttribute("ebpfos.scalar-tail") &&
           source->arg_size()<=5 && registerValue(source->getReturnType(),true) &&
           llvm::all_of(source->args(),[&](Argument &arg){return registerValue(arg.getType());}) &&
           matches(types,*source,proto) &&
@@ -832,6 +833,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           else if(auto *restored=ebpfos::native_set::restoreNullableArgumentResult(*source))source=restored;
         }
       }
+      if(source->hasFnAttribute("ebpfos.scalar-tail"))
+        fail(mapping.first,"unresolved compiler packet ABI at native boundary");
       if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto) ||
           source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||
           !nativeAttributes(source->getAttributes()))

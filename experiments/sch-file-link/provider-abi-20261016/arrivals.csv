@@ -1,0 +1,13 @@
+function,source_file,preparation,stage,load_first,load_second,linked,diagnostic
+__sched_setscheduler,kernel/sched/syscalls.c,native,native-boundary,,,False,LLVM ERROR: native-set sched_dl_overflow: unresolved compiler packet ABI at native boundary
+task_cputime_adjusted,kernel/sched/cputime.c,emitted,,-13,-13,False,pointer store: field authority missing for func#2 type=69565 off=1352 size=8
+thread_group_cputime_adjusted,kernel/sched/cputime.c,emitted,,-22,-22,False,R1 must be referenced or trusted
+entity_eligible,kernel/sched/fair.c,native,emit,,,False,incompatible compiled packet transport: vruntime_eligible
+yield_task_fair,kernel/sched/fair.c,native,emit,,,False,incompatible compiled packet transport: vruntime_eligible
+can_migrate_task,kernel/sched/fair.c,native,emit,,,False,incompatible compiled packet transport: vruntime_eligible
+pick_next_entity,kernel/sched/fair.c,native,emit,,,False,incompatible compiled packet transport: vruntime_eligible
+tell_cpu_to_push,kernel/sched/rt.c,emitted,,-22,-22,False,R1 must be referenced or trusted
+rto_push_irq_work_func,kernel/sched/rt.c,emitted,,-22,-22,False,R1 must be referenced or trusted
+init_dl_rq,kernel/sched/deadline.c,emitted,,0,0,True,Func#2 ('init_dl_rq_bw_ratio') is safe for any args that match its prototype
+sched_dl_do_global,kernel/sched/deadline.c,emitted,,-22,-22,False,R1 must be referenced or trusted
+__sched_setaffinity,kernel/sched/syscalls.c,emitted,,-13,-13,False,pointer store: stored value is not a BTF pointer

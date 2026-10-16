@@ -148,6 +148,14 @@ long delayed_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted"
 long delayed_inferred(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
 long delayed_scalar_writer(struct scalar *p,int flag) { long n=opaque_scalar();p->value=n;return flag ? scalar_consume(p) : n; }'''
 SOURCE+='\nlong eager_scalar_writer(struct scalar *p) { p->value=3;return scalar_consume(p); }\n'
+SOURCE+=r'''
+__attribute__((noinline)) long compiled_consumer(struct item *p __attribute__((btf_decl_tag("arg:trusted"),btf_decl_tag("arg:nullable")))) { return p ? p->value : 0; }
+long compiled_direct(struct item *p) { return compiled_consumer(p); }
+long compiled_member(struct displaced *p) { return compiled_consumer(&p->item); }
+long compiled_loaded(struct item *p) { return compiled_consumer(p->next); }
+long compiled_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return compiled_consumer(p); }
+long compiled_wrong_member(struct displaced *p) { return compiled_consumer((struct item *)((char *)p+1)); }
+'''
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
@@ -196,6 +204,8 @@ def main():
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  positive.add('guarded_displaced_compare')
+ positive.update({'compiled_direct','compiled_member'})
+ negative.update({'compiled_loaded','compiled_explicit','compiled_wrong_member'})
  negative.update({'guarded_displaced_bad','guarded_displaced_loaded','guarded_displaced_explicit','guarded_displaced_wrong_edge'})
  positive.update({'scalar_union_forward','scalar_union_alias_forward'})
  positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer','inferred_direct','closed_direct'})
@@ -219,6 +229,7 @@ def main():
  nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  nullable.add('guarded_displaced_compare')
+ nullable.update({'compiled_direct','compiled_member'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  assert 'ebpfos.inferred.read.object' in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]

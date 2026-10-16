@@ -1,0 +1,6 @@
+suite,controls,passed,host_pairs
+provider packets/native boundaries,15,15,257
+ordinary C imports,12,12,4097
+existing call audit,9,9,0
+forwarded object contracts,94,94,0
+early forwarded object contracts,94,94,0

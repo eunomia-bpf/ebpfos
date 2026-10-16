@@ -58,34 +58,54 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
 
 int main(int argc,char **argv)
 {
- if(argc<4){errs()<<"usage: compiled-imports CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
+ unsigned first=1;bool replaceNative=argc>1 && StringRef(argv[1])=="--replace-native";
+ if(replaceNative)++first;
+ if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports [--replace-native] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
- auto caller=parseIRFile(argv[1],diagnostic,context);
+ auto caller=parseIRFile(argv[first],diagnostic,context);
  if(!caller){diagnostic.print(argv[0],errs());return 1;}
+ std::set<std::string> needed;
+ for(Function &function:*caller)
+  if(function.isDeclaration() && !function.use_empty() &&
+      (replaceNative || function.getSection()!=".ksyms"))needed.insert(function.getName().str());
  std::vector<std::unique_ptr<Module>> providers;
  std::map<std::string,Function *> definitions;
- for(int i=3;i<argc;++i){
+ for(unsigned i=first+2;i<unsigned(argc);++i){
   auto provider=parseIRFile(argv[i],diagnostic,context);
   if(!provider){diagnostic.print(argv[0],errs());return 1;}
   if(provider->getDataLayout()!=caller->getDataLayout() || provider->getTargetTriple()!=caller->getTargetTriple()){
    errs()<<"incompatible compiled target\n";return 1;}
   for(Function &function:*provider){
-   if(function.isDeclaration() || function.hasLocalLinkage())continue;
+   if(function.isDeclaration() || function.hasLocalLinkage() || !needed.count(function.getName().str()))continue;
    if(!definitions.emplace(function.getName().str(),&function).second){errs()<<"ambiguous compiled provider: "<<function.getName()<<'\n';return 1;}
   }providers.push_back(std::move(provider));
  }
  std::vector<std::pair<Function *,Function *>> imports;
  std::vector<bool> erased,unused;
- for(Function &function:*caller){
-  if(!function.isDeclaration() || function.use_empty() || function.getSection()==".ksyms")continue;
-  auto found=definitions.find(function.getName().str());if(found==definitions.end())continue;
+ SmallVector<Function *,16> declarations;
+ for(Function &function:*caller)
+  if(function.isDeclaration() && !function.use_empty() &&
+      (replaceNative || function.getSection()!=".ksyms"))
+   declarations.push_back(&function);
+ for(Function *candidate:declarations){
+  auto found=definitions.find(candidate->getName().str());if(found==definitions.end())continue;
   auto &provider=*found->second;
+  // Equal opaque-pointer register lists do not imply equal argument roles.
+  // Reuse the ordinary unit linker's proof of private packet reconstruction
+  // before LLVM coalesces the declaration with the real provider definition.
+  bool packet=candidate->getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail");
+  if(packet) {
+   candidate=adapt(*candidate,provider);
+   if(!candidate){errs()<<"incompatible compiled packet transport: "<<provider.getName()<<'\n';return 1;}
+  }
+  Function &function=*candidate;
   if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider);
   bool discard=discardedResult(function,provider);
   bool unobserved=unusedPointerArguments(function,provider);
   if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||
      function.getAddressSpace()!=provider.getAddressSpace() || !function.getSubprogram() || !provider.getSubprogram() ||
-     !sameRegisterABI(function,provider,discard) || !completeArgumentRecords(function) || !completeArgumentRecords(provider) ||
+     function.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
+     !sameRegisterABI(function,provider,discard) || !completeArgumentRecords(function,packet) || !completeArgumentRecords(provider,packet) ||
      !component_link::sameUnitSourceTypes(function,provider)){
    errs()<<"incompatible logical source prototype: "<<function.getName()<<" physical="<<(function.getFunctionType()==provider.getFunctionType())<<" discarded="<<discard<<" registers="<<sameRegisterABI(function,provider,discard)<<" complete="<<(completeArgumentRecords(function)&&completeArgumentRecords(provider))<<" source="<<component_link::sameUnitSourceTypes(function,provider)<<'\n';return 1;
   }
@@ -106,7 +126,7 @@ int main(int argc,char **argv)
   outs()<<"compiled_import "<<function->getName()<<'\n';
  }
  if(verifyModule(*caller,&errs()))return 1;
- std::error_code error;raw_fd_ostream output(argv[2],error,sys::fs::OF_None);
+ std::error_code error;raw_fd_ostream output(argv[first+1],error,sys::fs::OF_None);
  if(error){errs()<<error.message()<<'\n';return 1;}
  WriteBitcodeToFile(*caller,output);return 0;
 }

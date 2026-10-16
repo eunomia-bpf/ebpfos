@@ -4,9 +4,12 @@ The current [checked C import join](c-import-analysis.md) links185 entries
 together (scheduler143 plus42 others), including52 canonical BusyBox members.
 The existing `compiled-imports` tool checks the complete retained C source ABI
 before resolving an optimizer-selected Fast call to a C provider. The component
-builder discovers that tool next to `export-abi` or accepts `--compiled-imports`;
-no per-function setup or runtime adapter is added. Packet/source mismatches
-remain refused. Timings and individual execution hits remain unmeasured.
+builder discovers that tool next to `export-abi` or accepts `--compiled-imports`
+and requires it for needed providers. [Checked provider packets](../sch-file-link/provider-abi-20261016/analysis.md)
+retain original SSA pointers and source positions before LLVM joins definitions;
+on-demand preparation keeps available providers out of native import until that
+join. Native and unresolved compiled packet interfaces retain their refusals.
+No per-function setup or runtime adapter is added. Timings and individual execution hits remain unmeasured.
 
 The preceding [needed-provider closure step](provider-analysis.md) links184
 entries together (scheduler143 plus41 others), including51 canonical BusyBox

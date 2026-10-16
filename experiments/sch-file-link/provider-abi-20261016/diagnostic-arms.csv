@@ -1,0 +1,3 @@
+arm,linked_in_place,kernel_sched,peak_active,waves,admitted,load_failures,cold_failures,duplicate_observations,rolled_back,errors,workload_ok,injected_failure,new_timing_samples
+compiled,272,230,272,2,272,2,0,0,272,0,True,False,0
+failure,272,230,272,2,272,2,0,0,272,0,False,True,0

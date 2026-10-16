@@ -96,12 +96,14 @@ int main(int argc,char **argv) {
      // cannot call that definition with the old register order or convention.
      // Report the caller; do not add an adapter or rewrite its arguments.
      if(call->getFunctionType()!=callee->getFunctionType() ||
-        call->getCallingConv()!=callee->getCallingConv()) {
+        call->getCallingConv()!=callee->getCallingConv() ||
+        call->getFnAttr("ebpfos.scalar-tail")!=callee->getFnAttribute("ebpfos.scalar-tail")) {
       ++unresolved;
       dependencies.push_back(json::Object{{"function",function.getName().str()},
           {"callee",callee->getName().str()},{"reason","compiled_call_abi"},
           {"status",call->getFunctionType()!=callee->getFunctionType()?
-              "physical_prototype":"calling_convention"}});
+              "physical_prototype":call->getCallingConv()!=callee->getCallingConv()?
+              "calling_convention":"packet_transport"}});
      }
     }
     else if(callee->getSection()==".ksyms") {

@@ -110,9 +110,9 @@ def main():
             # Keep the compiler's checked loop gates intact. simplifycfg can
             # merge their continuation blocks, defeating the structural audit.
             command('c-library'+suffix,['opt-18','-passes=globaldce,verify',exported,'-o',library])
-        # Providers already have their checked C ABI. Let the ordinary LLVM
-        # linker import only needed definitions, including their real callees;
-        # do not generate an adapter, native fallback or substitute body.
+        # Check the caller's argument transport before LLVM coalesces needed
+        # definitions. Equal opaque-pointer register lists can carry different
+        # source positions or a private packet instead of an object pointer.
         imported={}
         if providers:
             if not a.c_export:raise ValueError('compiled providers require C exports')
@@ -122,10 +122,11 @@ def main():
                 needed=sorted(undefined&providers.keys()-imported.keys())
                 if not needed:break
                 source=library;library=w/('provider-library'+suffix+'-'+ordinal+'.bc')
-                if a.compiled_imports:
-                    checked=w/('provider-imports'+suffix+'-'+ordinal+'.bc')
-                    command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),source,checked,*[providers[name]['ir']for name in needed]])
-                    source=checked
+                if not a.compiled_imports:
+                    raise ValueError('needed compiled providers require compiled-imports to check argument transport')
+                checked=w/('provider-imports'+suffix+'-'+ordinal+'.bc')
+                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),'--replace-native',source,checked,*[providers[name]['ir']for name in needed]])
+                source=checked
                 command('providers'+suffix+'-'+ordinal,['llvm-link-18','--only-needed',source,*[providers[name]['ir']for name in needed],'-o',library])
                 imported.update({name:providers[name]for name in needed})
             (o/('providers'+suffix+'.json.gz')).write_bytes(gzip.compress(json.dumps(imported).encode()))

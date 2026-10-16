@@ -1,0 +1,5 @@
+attempt,result,cause
+initial fixture reference,fixture assertion failed,The previous importer refused the packet join; the unsafe comparison is bare LLVM linking.
+initial missing call attribute control,fixture assertion failed,LLVM inherits a missing call attribute from its declaration; use a conflicting descriptor as the refusal control.
+fresh preparation 1,0/3 emitted,Native-marked imports remained unchecked and unrelated diagnostic loader definitions collided.
+fresh preparation 2,0/3 emitted,Native binding had discarded packet descriptions; final audit rejected the mismatched calls.
