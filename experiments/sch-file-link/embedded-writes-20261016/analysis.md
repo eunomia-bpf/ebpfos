@@ -63,5 +63,7 @@ The276-function `current-functions.json.gz` handoff retains all274 preceding
 artifact triples and adds two stable triples under `artifacts/`. Three
 archives retain exact compiler tools/sources, scoped source/intermediates and
 orchestration; inherited SDK binaries retain the preceding compiler archive
-as their source reference. [Archives](archives.csv). The owned build tree will
-be retired after the verified step is pushed.
+as their source reference. [Archives](archives.csv). After feature commit `2947a11bf` was pushed, all three archives passed
+readback and the owned build tree was removed. All828 artifact paths remain
+for276 functions; zero SCH build trees remain. [Retirement](retirement.csv).
+Borrowed artifacts remain in place; no reclaimed-byte claim is made.
