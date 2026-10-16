@@ -1,0 +1,8 @@
+cause,roots,owner
+trusted pointer required,4,U / V
+variable offset into typed object,2,U / V
+enclosing object at negative offset,1,U / V
+stack node stored in typed kernel field,1,U / V
+entry argument type/extent,1,U / V
+missing native callee BTF,1,P / SC
+pointer used as numeric hash input,1,U / V

@@ -281,3 +281,6 @@ The [BusyBox arrival readback/CSVs](../history/wk-runs/wk-busybox-open-scope-202
 
 
 The [both-loaded cold-choice control/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/cold-choice-readback.md) extends the independent-version case:the requested unlock's first graph really verifies lock,its second verifies unlock. Both load0 and share void(void) ABI,but only the second exports the requested ID. Keep named-body attribution and final target selection separate. Pair/first-only local−ENOENT issues0 kernel requests;one successful second-only request binds the second graph. Three offered pair-resolution failures do not mean three kernel refusals or lost names. The corrected281-name binding set is unchanged from the predecessor.
+
+
+The [31-caller provider readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/boundary-provider-readback.md) keeps44 refused loads separate:36 reject their actual named root,4 stop at wake_up_var's entry caller arguments,and4 have empty sugov_init verifier logs with a real missing-sugov_work libbpf error. The11 newly offered entries and10 body-only providers add0 admissions/links. Preserve the unchecked scopes and the different SCH7369 versus WK8459 graphs rather than overwriting WK's frozen572 primary causes with fresh runtime diagnoses.

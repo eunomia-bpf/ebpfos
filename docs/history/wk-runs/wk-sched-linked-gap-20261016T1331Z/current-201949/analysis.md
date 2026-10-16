@@ -31,3 +31,5 @@ Raw `results/wk-sched-compiler-refresh-20261016T201949Z/sched/` retains actual c
 [Latest P/PX2 handoffs](latest-handoffs.md) distinguish2 advanced source imports pending a coherent guest from the zero-gain70-load producer-word control. [Preparation/cache cost readback](../../wk-sched-compiler-refresh-20261016T201949Z/preparation-cache-readback.md) explains changed whole inputs and828 identical extracted outputs without changing cache keys.
 
 [Latest cold graph selection control](cold-choice-readback.md) recovers an eligible second unlock graph when both objects load but the first exports lock. Canonical281 names and all572 current gap rows stay unchanged;local missing exports,actual L1 entry refusals and named-body load rejections retain separate counts.
+
+[Next native-boundary provider pass](boundary-provider-readback.md):27 source-boundary advances,10 more real helper providers,11 offers/44 refusals;9 actual named-body stops+2 unchecked roots. U/V own10 next pointer/entry obligations,P/SC own the missing native BTF. The frozen WK572 causes remain unchanged.
