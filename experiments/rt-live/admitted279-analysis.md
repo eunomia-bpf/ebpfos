@@ -118,3 +118,11 @@ exact source/old-fresh contract archive and current full KVM outputs remain.
 Missing-export before-bug evidence and both arrival controls, and the older
 update_deadline refusal logs, are excluded from pruning. Two RT roots remain;
 no count, execution or cost result changes.
+
+After the successor [BusyBox arrival intake](busybox-arrivals-analysis.md) and
+extracts were pushed as `c35d435fc`, removed this run's superseded positive
+verifier/transport bulk:1,124 files/7,732,449 logical bytes. The complete
+pre-deletion inventory and [extract](busybox-arrivals-data/retirement.csv) are
+retained with the successor. update_deadline's accepted first/second verifier
+logs in both arms, old/fresh contract readback, source/code/caller artifacts,
+entry journals and exact source/tool archives remain. No result changes.

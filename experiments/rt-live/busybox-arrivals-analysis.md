@@ -122,3 +122,14 @@ code/caller dumps and canonical triples remain. Finished owned scratch and
 cited prior superseded positive verifier/transport bulk retire only after this
 analysis and extracts are pushed, with an inventory before deletion. Two RT
 build roots remain.
+
+After feature `c35d435fc` and extracts were pushed, removed finished
+busybox-arrivals scratch:2,214 files/461,706,450 logical bytes, plus cited prior
+admitted279 positive verifier/transport bulk:1,124 files/7,732,449 logical bytes.
+The [summary](busybox-arrivals-data/retirement.csv) totals3,338 files/469,438,899
+logical bytes. The complete per-file inventory was durable before deletion.
+All281 stable artifact triples, promoted tools, actual image, exact source/tools/
+producer/failed-object archive and full current KVM evidence remain. The fresh
+prior update_deadline acceptance logs, older update_deadline refusal logs, and
+missing-export before-bug/arrival controls are excluded from pruning. Two RT
+roots remain; no execution, count or cost result changes.
