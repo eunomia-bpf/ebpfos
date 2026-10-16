@@ -1,0 +1,13 @@
+metric,value
+new_native_interfaces,4
+source_bindings_examined,8418
+advanced_imports,2
+focused_import_losses,0
+source_admissions,pending coherent WK guest
+source_activations,0
+source_reported_KVM_pairs,16384
+source_reported_KVM_differences,0
+new_registry_IDs,8463
+old_registry_IDs,8459
+WK_guest_switched,False
+independent_raw_replay_by_WK,False

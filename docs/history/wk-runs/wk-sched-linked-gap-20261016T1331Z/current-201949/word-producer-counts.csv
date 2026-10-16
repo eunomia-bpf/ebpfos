@@ -1,0 +1,13 @@
+metric,value
+originals,827
+compiled,778
+known_admitted,290
+proof_admitted,151
+current_gains,0
+current_losses,0
+fresh_scoped_loads_reported,70
+complete_scoped_loads_reported,2
+changed_originals,6
+new_links,0
+new_timing_samples,0
+independent_raw_replay_by_WK,False

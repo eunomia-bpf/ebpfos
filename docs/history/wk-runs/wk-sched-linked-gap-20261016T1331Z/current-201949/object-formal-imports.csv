@@ -1,0 +1,11 @@
+function,arm,import_rc,root_definition_retained,first_failure,object_calls
+update_wall_time,before,-6,not-produced,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO,
+update_wall_time,after,0,True,,"{""native_object_formals"":1}"
+__timekeeping_advance,before,-6,not-produced,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO,
+__timekeeping_advance,after,0,True,,"{""native_object_formals"":1}"
+move_page_tables,before,-6,not-produced,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO,
+move_page_tables,after,-6,not-produced,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO,
+path_mount,before,-6,not-produced,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO,
+path_mount,after,-6,not-produced,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO,
+tlb_flush_mmu,before,-6,not-produced,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO,
+tlb_flush_mmu,after,-6,not-produced,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO,

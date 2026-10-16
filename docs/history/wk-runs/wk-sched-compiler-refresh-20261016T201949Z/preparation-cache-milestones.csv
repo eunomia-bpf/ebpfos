@@ -1,0 +1,10 @@
+artifact,raw_path,completion_UTC,seconds_since_run_name
+assembly catalog,results/wk-sched-compiler-refresh-20261016T201949Z/sched/assembly-catalog.gz,2026-10-16T20:20:05.336700+00:00,16.336700439453125
+assembly,results/wk-sched-compiler-refresh-20261016T201949Z/sched/assembly-files.gz,2026-10-16T20:20:50.126688+00:00,61.12668752670288
+call bindings,results/wk-sched-compiler-refresh-20261016T201949Z/sched/bindings.gz,2026-10-16T20:30:36.620544+00:00,647.6205444335938
+image preparation,results/wk-sched-compiler-refresh-20261016T201949Z/sched/prepare.gz,2026-10-16T20:32:00.286289+00:00,731.2862889766693
+first source extraction,results/wk-sched-compiler-refresh-20261016T201949Z/sched/extraction/4237.gz,2026-10-16T20:35:46.883066+00:00,957.8830664157867
+all original compilation receipts,results/wk-sched-compiler-refresh-20261016T201949Z/sched/root-compile-checkpoint.json.gz,2026-10-16T21:03:44.353289+00:00,2635.3532893657684
+dependency extraction,results/wk-sched-compiler-refresh-20261016T201949Z/sched/extraction/5064.gz,2026-10-16T21:03:53.086479+00:00,2644.086478948593
+field authority,results/wk-sched-compiler-refresh-20261016T201949Z/sched/field-authority.gz,2026-10-16T21:04:25.119169+00:00,2676.1191687583923
+joined result,results/wk-sched-compiler-refresh-20261016T201949Z/sched/result.json.gz,2026-10-16T21:10:03.520009+00:00,3014.5200085639954
