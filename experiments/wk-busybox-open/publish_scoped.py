@@ -479,7 +479,10 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
           ['callee', 'functions', 'cause', 'owner', 'source_edge_state'],
           uncompiled)
     counts = dict(roots=1012, compiled=result['compiled'], own_body_admitted=result['admitted'],
-        closure_complete=result['closure_complete'], failed_own_bodies=1012-result['admitted'],
+        closure_complete=result['closure_complete'], roots_without_own_body_admission=1012-result['admitted'],
+        named_own_body_rejections=sum(r.get('own_body_verdict')=='rejected' for r in roots),
+        own_body_unchecked=sum(r.get('own_body_verdict')=='not_checked' for r in roots),
+        compiler_failures=sum(not r['compiled'] for r in roots),
         admitted_but_unclosed=result['admitted']-result['closure_complete'],
         target=810, target_gap=max(0, 810-result['closure_complete']),
         real_units=result['real_units'], inventory_only_dependencies=result['inventory_only_dependencies'],

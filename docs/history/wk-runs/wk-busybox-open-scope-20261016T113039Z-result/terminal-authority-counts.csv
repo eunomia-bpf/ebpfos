@@ -1,0 +1,9 @@
+metric,value
+added_rows,768
+compiler_body_calls,0
+final_rows,731839
+kvm_calls,0
+other_function_rows_omitted,11
+prepared_rows,731071
+units_adding_rows,184
+units_analyzed,1826

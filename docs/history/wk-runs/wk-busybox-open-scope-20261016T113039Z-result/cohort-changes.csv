@@ -1,0 +1,42 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+__alloc_frozen_pages_noprof,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+__mmdrop,compiled,gained,False,True,,,loaded global bodies not admitted
+__vm_enough_memory,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__vmap_pages_range_noflush,compiled,gained,False,True,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,
+alloc_empty_file,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+alloc_file_pseudo,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+d_splice_alias_ops,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+do_dentry_open,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+do_execveat_common,compiled,gained,False,True,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,
+do_exit,compiled,gained,False,True,instruction: last insn is not an exit or jmp,U,
+dup_mm_exe_file,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+flush_tlb_one_user,compiled,gained,False,True,,,
+get_next_ino,compiled,gained,False,True,,,callee closure not complete
+gup_vma_lookup,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+i8042_handle_data,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+inode_init_always_gfp,compiled,gained,False,True,btf_metadata: pointer store: stored value is not a BTF pointer,V,
+load_elf_binary,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+may_expand_vm,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+note_interrupt,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+ps2pp_detect,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+pte_alloc_one,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg3,V,
+rcu_core,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+rcu_note_context_switch,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+rcu_sched_clock_irq,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+rcu_stall_kick_kthreads,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+sched_tick,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+setup_arg_pages,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+vm_area_free,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__mmdrop,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+flush_tlb_one_user,own_body_admitted,gained,False,True,,,
+generic_permission,own_body_admitted,gained,False,True,,,callee closure not complete
+get_next_ino,own_body_admitted,gained,False,True,,,callee closure not complete
+has_pid_permissions,own_body_admitted,gained,False,True,,,callee closure not complete
+may_create_dentry,own_body_admitted,gained,False,True,,,callee closure not complete
+sched_balance_trigger,own_body_admitted,gained,False,True,,,callee closure not complete
+set_task_cpu,own_body_admitted,gained,False,True,,,callee closure not complete
+setattr_should_drop_sgid,own_body_admitted,gained,False,True,,,callee closure not complete
+try_release_thread_stack_to_cache,own_body_admitted,gained,False,True,,,callee closure not complete
+ttwu_queue_wakelist,own_body_admitted,gained,False,True,,,callee closure not complete
+flush_tlb_one_user,closure_complete,gained,False,True,,,
+native_smp_send_reschedule,closure_complete,lost,True,False,,,callee closure not complete

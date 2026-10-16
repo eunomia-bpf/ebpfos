@@ -1,0 +1,5 @@
+cohort,function,compiled,own_body_admitted,closure_complete,callees,native_callees,indirect,loaded_global_bodies_not_admitted
+previous,native_smp_send_reschedule,True,True,True,__SCT__apic_call_send_IPI,__SCT__apic_call_send_IPI,0,False
+previous,flush_tlb_one_user,False,False,False,,,0,False
+current,native_smp_send_reschedule,True,True,False,"__SCT__apic_call_send_IPI,asm_exc_invalid_op,exc_invalid_op",__SCT__apic_call_send_IPI,0,False
+current,flush_tlb_one_user,True,True,True,,,0,False

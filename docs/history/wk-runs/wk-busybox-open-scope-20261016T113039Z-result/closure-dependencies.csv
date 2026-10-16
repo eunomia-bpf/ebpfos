@@ -1,0 +1,3 @@
+callee,compiled,admitted,compilation_attempted,own_body_verdict,compiler_cause,verifier_class,owner
+asm_exc_invalid_op,not retained,not retained,no recorded attempt,not retained,callee absent from retained verdict table,unavailable body or binding,P / U / V / SC (real callee or checked native binding)
+exc_invalid_op,True,False,True,not_checked,,,P / U / V / SC (real callee or checked native binding)

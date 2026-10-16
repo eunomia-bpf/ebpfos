@@ -1,0 +1,6 @@
+previous_phase,previous_cause,functions
+compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,24
+load_or_dependency,component_link: component unit ABI mismatch: <symbol>,4
+compiler,native-boundary: source ABI differs from matching-image FUNC_PROTO,1
+load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,1
+load_or_dependency,dependency not compiled,1
