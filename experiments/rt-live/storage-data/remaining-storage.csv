@@ -4,8 +4,6 @@ sched_core_sysctls,missing or ambiguous image VAR
 sched_fair_sysctls,missing or ambiguous image VAR
 __sched_clock_stable_early,missing or ambiguous image VAR
 task_index_to_char.state_char.7835,missing or ambiguous image VAR
-init_top_pgt,missing or ambiguous image VAR
-init_mm,unproved flexible allocation access
 off.24409,missing or ambiguous image VAR
 initialized,missing or ambiguous image VAR
 __ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture

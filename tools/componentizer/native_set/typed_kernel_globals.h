@@ -128,6 +128,12 @@ inline bool flexibleKernelStorageUses(llvm::GlobalVariable &global,uint64_t byte
       }
       if(auto *load=dyn_cast<LoadInst>(user)) {
         if(load->getPointerOperand()!=value || !within(offset,load->getType()))return false;
+      } else if(auto *atomic=dyn_cast<AtomicRMWInst>(user)) {
+        if(atomic->getPointerOperand()!=value ||
+            !within(offset,atomic->getValOperand()->getType()))return false;
+      } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(user)) {
+        if(atomic->getPointerOperand()!=value ||
+            !within(offset,atomic->getCompareOperand()->getType()))return false;
       } else if(auto *store=dyn_cast<StoreInst>(user)) {
         if(store->getPointerOperand()==value) {
           if(!within(offset,store->getValueOperand()->getType()))return false;

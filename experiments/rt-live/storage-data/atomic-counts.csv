@@ -1,0 +1,11 @@
+metric,value
+before_storage_refusals,10
+after_storage_refusals,8
+host_cases,26
+atomic_cases,8
+source_operation_comparisons,11
+lowered_function_differences,0
+originals_retained,827
+whole_module_active_together,0
+new_kvm_calls,0
+new_timing_samples,0

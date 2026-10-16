@@ -9,7 +9,7 @@ def extract(run,out):
     def write(name,rows):
         rows=list(rows)
         with(out/name).open('w')as stream:
-            w=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
+            w=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for row in rows for k in row)),lineterminator='\n')
             w.writeheader();w.writerows(rows)
         if(out/name).stat().st_size>1000000:raise ValueError('extract too large')
     comparison=read('retargeted/comparison.json.gz')
@@ -63,6 +63,24 @@ def extract(run,out):
             whole_module_active_together=0,new_kvm_calls=0,new_timing_samples=0).items()])
         text=gzip.decompress((run/'late-arrays/function-diff.log.gz').read_bytes()).decode()
         write('array-functions.csv',[dict(function=name)for name in re.findall(r'^in function (.*?):',text,re.M)])
+    if (run/'atomic-access/whole-module.log.gz').exists():
+        records=[]
+        for line in gzip.decompress((run/'atomic-access/whole-module.log.gz').read_bytes()).decode().splitlines():
+            try:records.append(json.loads(line))
+            except ValueError:continue
+        failures=next(x['unbound_kernel_storage']for x in records if 'unbound_kernel_storage'in x)
+        bindings=next(x['bindings']for x in records if 'bindings'in x)
+        reasons={x.get('symbol'):x['status']for x in bindings}
+        write('remaining-storage.csv',[dict(symbol=x['symbol'],reason=reasons.get(x['symbol'],'not processed'))for x in failures])
+        cases=json.loads((run/'atomic-access/controls/summary.json').read_text())
+        write('atomic-controls.csv',cases)
+        diff=json.loads(gzip.decompress((run/'atomic-access/function-diff.log.gz').read_bytes()).splitlines()[0])
+        assert diff['rc']==0,diff
+        write('atomic-counts.csv',[dict(metric=k,value=v)for k,v in dict(before_storage_refusals=10,
+            after_storage_refusals=len(failures),host_cases=len(cases),atomic_cases=8,
+            source_operation_comparisons=sum(bool(x.get('source_operations_unchanged'))for x in cases),
+            lowered_function_differences=0,originals_retained=827,
+            whole_module_active_together=0,new_kvm_calls=0,new_timing_samples=0).items()])
     print(json.dumps(dict(before=len(old),after=len(new),advanced=len(old-new),introduced=len(new-old))))
 
 def main():

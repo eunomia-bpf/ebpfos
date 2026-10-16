@@ -160,3 +160,34 @@ storage plugin/frozen tool links and matching native inputs; P's borrowed
 native provider and the historical executed-object baseline remain. RT has
 two build roots. The active tool directory now selects the verified late
 linker-array storage plugin.
+
+
+The flexible-allocation follow-up reduces **10→8** terminal storage refusals
+on the same complete assembly input and native image. Its bounds walk had
+recognized ordinary loads/stores, but refused the source's `atomicrmw add`
+on the prefix of `init_mm`. Constant-offset atomic read/modify/write and
+compare/exchange now use the same complete access-width and allocation-bound
+check. Dynamic offsets, overruns and non-address uses remain refused. No
+atomic instruction, volatility, ordering, source write or verifier check is
+changed. This is a compiler binding repair, not a new memory permission.
+
+`init_mm` now binds to its real 1,224-byte native allocation (1,216-byte nominal
+C record plus an eight-byte flexible tail). Its source initializer becomes
+unnecessary, so that initializer's `init_top_pgt` reference also leaves the
+live refusal set. The compiler does not fabricate or bind that missing VAR.
+All827 originals remain; **all860 lowered function bodies compare equal** to
+the preceding diagnostic, and both diagnostics pass LLVM verification.
+The strict pass still refuses eight allocations before code generation.
+
+The expanded flexible-storage fixture passes26 host cases, including eight
+new atomic cases: prefix/tail read-modify-write and compare/exchange bind;
+overrun/dynamic-offset counterparts refuse. All11 direct-access function
+comparisons preserve their complete operations. Existing section, type,
+lifetime, alias and allocation-extent refusals still pass. The projector's
+initial missing-libdw link failure is retained; the corrected build links the
+existing dependency explicitly. [Counts](storage-data/atomic-counts.csv),
+[controls](storage-data/atomic-controls.csv) and the updated
+[eight remaining storage bindings](storage-data/remaining-storage.csv) are
+committed; raw commands/source/identities are under `atomic-access/`.
+Whole-module active remains0/827; no new KVM, execution differential or timing
+study ran. The inputs are not ready for admission or activation.

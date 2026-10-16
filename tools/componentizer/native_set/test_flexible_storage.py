@@ -40,9 +40,19 @@ def main():
     (a.out/(label+'.c')).write_text(change(source));run(label+'-cc',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')]);result=json.loads(run(label,[a.bind,a.out/(label+'.bc'),complete,a.out/(label+'-out.bc')]));target=next(x for x in result if x['symbol']=='four');assert target['status']!='typed kernel symbol',result;rows.append(dict(case=label,accepted=0,executed_original=False))
   rows.append(dict(case=mode,accepted=len(names),executed_original=False))
  # Direct tail accesses use the actual allocation bound, including extern declarations.
- for label,body,accepted in [('tail-inside','return two.tail[1];',True),('tail-overrun','return two.tail[2];',False),('tail-dynamic','return two.tail[i];',False)]:
+ for label,body,accepted in [('tail-inside','return two.tail[1];',True),('tail-overrun','return two.tail[2];',False),('tail-dynamic','return two.tail[i];',False),
+     ('atomic-prefix','return __atomic_fetch_add(&two.count,i,__ATOMIC_SEQ_CST);',True),
+     ('atomic-tail','return __atomic_fetch_add(&two.tail[1],i,__ATOMIC_SEQ_CST);',True),
+     ('atomic-overrun','return __atomic_fetch_add(&two.tail[2],i,__ATOMIC_SEQ_CST);',False),
+     ('atomic-dynamic','return __atomic_fetch_add(&two.tail[i],1,__ATOMIC_SEQ_CST);',False),
+     ('cmpxchg-prefix','__atomic_compare_exchange_n(&two.count,&i,5,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);return i;',True),
+     ('cmpxchg-tail','__atomic_compare_exchange_n(&two.tail[1],&i,5,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);return i;',True),
+     ('cmpxchg-overrun','__atomic_compare_exchange_n(&two.tail[2],&i,5,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);return i;',False),
+     ('cmpxchg-dynamic','__atomic_compare_exchange_n(&two.tail[i],&i,5,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);return i;',False)]:
   text='struct record_two { unsigned long count; unsigned long tail[]; }; extern struct record_two two; unsigned long observe(unsigned long i){'+body+'}\n'
-  (a.out/(label+'.c')).write_text(text);run(label+'-cc',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')]);result=json.loads(run(label,[a.bind,a.out/(label+'.bc'),a.out/'complete.elf',a.out/(label+'-out.bc')]));bound=next(x for x in result if x['symbol']=='two')['status']=='typed kernel symbol';assert bound==accepted,(label,result);rows.append(dict(case=label,accepted=int(bound),executed_original=False))
+  (a.out/(label+'.c')).write_text(text);run(label+'-cc',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')]);result=json.loads(run(label,[a.bind,a.out/(label+'.bc'),a.out/'complete.elf',a.out/(label+'-out.bc')]));bound=next(x for x in result if x['symbol']=='two')['status']=='typed kernel symbol';assert bound==accepted,(label,result)
+  run(label+'-unchanged',['llvm-diff-18',a.out/(label+'.bc'),a.out/(label+'-out.bc'),'observe'])
+  rows.append(dict(case=label,accepted=int(bound),executed_original=False,source_operations_unchanged=True))
  # An overlapping ELF alias must invalidate allocation identity, independently of BTF.
  alias=a.out/'alias.c';alias.write_text(source+'extern struct record_two alias_two __attribute__((alias("two")));\n');run('alias-cc',['clang-18','-O0','-g','-no-pie',alias,'-o',a.out/'alias']);run('alias-btf',[generator,a.out/'alias','positive',a.out/'alias.old',a.out/'alias.fresh']);run('alias-image',['llvm-objcopy-18','--add-section=.BTF='+str(a.out/'alias.old'),a.out/'alias',a.out/'alias.elf']);names=run('alias-project',[a.projector,a.out/'alias.elf',a.out/'alias.fresh',a.out/'alias.btf']);assert b'two\t' not in names;rows.append(dict(case='alias',accepted=5,executed_original=False))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
