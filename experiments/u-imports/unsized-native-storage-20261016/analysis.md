@@ -19,3 +19,5 @@ The final encoder also rejects contradictory array-level strides or nonzero decl
 Both arms use the same actual native ELF SHA256 `30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb`, original retained BTF and frozen source/inspection tools. All 113 WK055349Z post-native inputs and seven compiler plugins are restored by their committed hashes from the shared cache after WK retired its build. Current storage inspection and the older recorded compiler plugin retain their separate outcomes. [Inputs](inputs.csv), [source hashes](sources.csv), [artifacts](artifacts.csv).
 
 Raw `results/u-unsized-storage-20261016/` holds the command logs, return codes, initial/corrected controls, scoped bodies and write/type graph checks. Build artifacts are `.build/u-unsized-storage-20261016/`. Borrowed WK/canonical inputs are retained. No whole-image function batch, new KVM load, admission, closure, entry replacement or per-call cost measurement is claimed.
+
+Removed 1476702208 allocated bytes of pushed U unsized-storage raw outputs and its completed build; zero U build trees remain, with no active reader or borrowed input removed. [Receipt](retirement.csv).
