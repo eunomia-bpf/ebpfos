@@ -16,6 +16,9 @@ account_system_time and calc_wheel_index are native-only observations.
 There are no compiled-only names. All driver entries remain unobserved.
 These are whole-guest fixed-phase observations, not path-complete execution,
 source equivalence, a complete scheduler or driver coverage.
+The linked set includes original instrumentation and forwarding bodies;
+these entry counts do not classify all selected functions as substantive
+compiled subsystem logic.
 
 All267 native and534 compiled counters attach successfully. Source counters
 are removable and excluded from ordinary overhead measurements. Guest file
