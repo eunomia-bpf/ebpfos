@@ -1,0 +1,20 @@
+stage,reason,functions
+image-link,image-link: native entry prototype changed,12
+emit,:native_entry_abi:logical_argument_layout,3
+,,2
+emit,no native entry emitted,2
+emit,requeue_task_rt:missing_compiled_body:,2
+emit,rto_next_cpu:compiled_call_abi:calling_convention,2
+,15: (85) call update_se#65797 | R2 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,25: (61) r1 = *(u32 *)(r1 -836) | R1 is ptr_list_head invalid negative access: off=-836 | processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,"43: (db) r0 = atomic64_fetch_and((u64 *)(r3 +0), r0) | R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,"64: (db) r0 = atomic64_fetch_or((u64 *)(r3 +0), r0) | R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 64 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",1
+,func#4 @62 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#9 @111 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+emit,__ebpfos_checked_status_p4963:native_dispatch_target_set:runtime_targets_unestablished; find_lock_lowest_rq:missing_compiled_body:; find_lowest_rq:missing_compiled_body:; get_push_task:missing_compiled_body:; pick_next_pushable_task:missing_compiled_body:,1
+emit,__ebpfos_checked_status_p5186:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,cpupri_set:missing_compiled_body:,1
+emit,emit: 1,1
+emit,enqueue_pushable_task:missing_compiled_body:,1
+emit,pull_rt_task:missing_compiled_body:,1
+image-link,image-link: CPU root use needs symbolic source emission,1
