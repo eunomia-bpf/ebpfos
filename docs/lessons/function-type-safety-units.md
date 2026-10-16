@@ -114,3 +114,12 @@ an anonymous fixed-memory writer contract. Preserve both real stock failures
 and their dependent roots; neither own-body admission nor equal physical
 register/layout shapes establishes every actual caller contract. U's real
 global storage cannot repair an incompatible compiled formal by itself.
+
+The [October16 scheduler instruction review](../../experiments/rt-live/machine-code-analysis.md)
+finds an ABI-identical native forwarding wrapper whose removal still changes
+admission. Both direct-call library copies reject `_raw_spin_lock` because
+`bpf_per_cpu_ptr` plus a real subobject offset lacks referenced/trusted origin
+at the native call; the intervening typed compiled boundary had supplied a
+contract. The optimization stays diagnostic. Preserve actual subobject trust
+through inlining before removing such boundaries; matching registers, source
+object addresses and unchanged native call metadata alone do not provide it.

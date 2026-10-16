@@ -154,8 +154,8 @@ substitute nor a new KOperation.
 [Loads](machine-code-data/loads.csv),
 [checks](machine-code-data/checks.csv) and the
 [100 edge-pair extract](machine-code-data/product-checks.csv) retain the key
-numbers. All 2,100 raw product pairs are in `wide-kvm-4/`. Earlier controls
-remain raw too: the first two socket-type attempts stop before instruction
+numbers. All 2,100 raw product pairs were collected in `wide-kvm-4/`. Earlier
+controls were also retained before the pushed cleanup below: the first two socket-type attempts stop before instruction
 verification on the minimal execution image; switching to its supported
 syscall type exposes a real nullable output-pointer refusal at 44/49
 instructions. The final arithmetic fixture keeps an explicit source NULL
@@ -174,3 +174,5 @@ committed control sources are `test_wide_integer.py`,
 libbpf paths. These are bounded arithmetic/admission checks. No source-state
 differential for the scheduler, new BusyBox switch, nanosecond saving or
 complete removal of the listed overhead follows from this review.
+
+After `6fa6faefd` and the earlier union checkpoint were pushed, removed the two cited raw result trees and 15 review build outputs (260907008 allocated bytes); [cleanup receipt](machine-code-data/cleanup.csv) retains exact paths. Shared native/provider inputs and retained source libraries remain available; one RT build root remains.
