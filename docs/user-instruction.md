@@ -339,3 +339,11 @@ Coordinator plan:
 > 中位数比原生多 0–120 纳秒。切换这一下本身的开销还没单独测。我觉得不需要测, 你看到就知道啥问题了? 让 assistant 直接去看代码 — 那么开销小得多?
 
 Coordinator: no further timing studies for now. Read the actual code instead: the JIT output and the call path of the functions with the largest gaps, compared instruction by instruction with the native function. Remove every extra instruction by design. Target: within a few nanoseconds of native.
+
+> 然后我们应该说一整个模块, 不是只有这几十个函数, 是不是应该 link 整个?
+
+> 不应该验证过后替换的时候不一定要走 ebpf 运行时
+
+Coordinator plan:
+- Link the whole module (all of kernel/sched) as one unit, not a subset of functions.
+- After the verifier accepts the code, the switched-in version runs as ordinary native code linked like a module. Calls do not pass through the eBPF program runtime.
