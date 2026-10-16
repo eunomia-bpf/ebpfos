@@ -52,8 +52,8 @@ def main():
     for name in sorted(native):
         code[('native',name)]=disassemble(['-d','--disassemble='+name,a.native])
     with (a.out/'instructions.csv').open('w') as f,(a.out/'calls.csv').open('w') as g:
-        writer=csv.writer(f);writer.writerow(['form','function','address','bytes','instruction'])
-        calls=csv.writer(g);calls.writerow(['form','caller','address','instruction','target'])
+        writer=csv.writer(f,lineterminator='\n');writer.writerow(['form','function','address','bytes','instruction'])
+        calls=csv.writer(g,lineterminator='\n');calls.writerow(['form','caller','address','instruction','target'])
         for (form,name),text in sorted(code.items()):
             (a.out/(form+'-'+name+'.asm')).write_text(text)
             for address,raw,insn in instructions(text):
