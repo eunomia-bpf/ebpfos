@@ -38,3 +38,7 @@ Exercise the actual sequential reader across multiple compressed members. Requir
 ## Related lessons
 
 [Repeated cached-log compression](cached-log-recompression.md), [text wrapper on tar streams](streaming-tar-text-wrapper.md), [exact offline reuse](offline-cache-validity.md), [partial stock cohorts](partial-stock-cohort-scope.md).
+
+## Named scheduler producer readback, October16
+
+The [80-function first-call readback](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/native-pointee-analysis.md) recurs on the current packed cached carrier: tar`r|gz` stops with `unexpected end of data` after its first gzip member. `gzip.open` plus tar`r|` recovers all requested primary witnesses and80 named body slices without changing receipts. Supplemental `4130.log-8388608.verifier` is a capacity diagnostic, not decimal primary load ID4130; skip it for the primary triplet map while preserving raw. Both failed readers and corrected extraction remain under `results/wk-current-native-exports-20261016T135856Z/native-pointee-gap-readback/`. No new KVM/compiler call, verdict movement or corruption claim follows.

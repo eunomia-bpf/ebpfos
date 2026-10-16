@@ -1,0 +1,5 @@
+producer_kind,functions,scheduler_logic
+rdonly_untrusted_mem,70,1
+bounded_memory,5,5
+scalar,4,4
+stack,1,1
