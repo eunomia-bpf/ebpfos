@@ -1,0 +1,3 @@
+path,allocated_bytes,files,analysis,pushed_analysis_commit,active_readers
+results/u-global-descriptions-20261016,124129280,2118,experiments/u-imports/native-union-storage-20261016/analysis.md,b75c8bd41de3aaec47b1c673274ef6e28cb6adbc,0
+.build/u-global-descriptions-20261016,822722560,3238,experiments/u-imports/native-union-storage-20261016/analysis.md,b75c8bd41de3aaec47b1c673274ef6e28cb6adbc,0
