@@ -709,3 +709,6 @@ The [SCH278 provider/entry readback](../history/wk-runs/wk-sched-linked-gap-2026
 
 
 The [RT278 WK intake readback](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/linked-278/rt-update-deadline.md) follows the separate own-admitted update_deadline into its real native-entry offer. All4 logs stop in imported avg_vruntime at instruction90 with an unwritable untrusted cfs_rq destination, despite declarations for the source writes. Report that imported-body load refusal, not a reversal of the root's own-body verdict. The former pending-offer row joins destination writability21→22 while compiled/own/closure and571 gap counts stay fixed.
+
+
+The [complete dispatch handoff/CSV](../history/wk-runs/wk-dispatch-catalog-20261016T143517Z/analysis.md) measures8459 registered IDs,8194 compiler declarations/8418 source mappings and19764 initialized native callables on the same image. These are distinct populations, not additional original eBPF admissions. All1085 added compiler exports and69 prior argument contracts survive the declaration readback; the4CPU/4GiB bootstrap adds0 original-body verification or linking credit.
