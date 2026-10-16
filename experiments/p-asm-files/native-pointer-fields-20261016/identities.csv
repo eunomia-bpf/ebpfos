@@ -1,0 +1,16 @@
+role,path,sha256
+exporter,/tmp/p-native-pointer-fields-20261016/export-final,1937f5edf8cef3e7a7942201a768cee41fbe5321ebc35a70acade2db70a14a41
+frozen importer,/tmp/p-native-pointer-fields-20261016/types.so,58568f3fa766549af82fd8ad804d8a68fa4675a9592feb6e7854ee1decec800a
+source IR,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/native.bc,51c49d0bfd5906a3d5c50eee6fddaba3939cb37b4ffddb8bce5f37a41939e3c9
+prior native IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/native.bc,26310ba1209914cab632075981e521bdb68574a0a9560b5b06d83e6b1cea4f76
+native IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-fields/native.bc,2ed6b6397ac72ece50735073c7bcd40c5f6881d10a7565a27cee617004d26bcd
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-fields/image/arch/x86/boot/bzImage,9a099aee6fc75d2aa8f66cba74270c3a006d97d9d3f44b53a35d068226934adb
+ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-fields/image/vmlinux,0ac29c845ff1d6dd777f0afa1f64e04ab625c0f2811168db1ba80cc798f64924
+compiler catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-fields/compiler.def,a9a418742916beb96b5cd2f7afcb09778fcdfd638674b08ae5ccfd36188e1d30
+registration catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-fields/registration.def,d7d13206231ee30bbfa286e7196aa1f749095b0d2862802c6c544ad999236c05
+family executable,/tmp/p-native-pointer-fields-20261016/family-final/family,94d6b81b136fae44435ee98f79d78946381d7c4d3aa5cd769a4236621024b1f6
+pahole1.31,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole.bin,fd3e5d6cc48cd5fc998cf4a24964731a2be0f3c99876a044be7518b34c513d15
+product source,/workspaces/repository/tools/componentizer/component_link/promoted_pointer_debug.h,f2f88313f839ba42cc49b6e401853f1342cfbd4436bcaf1149d755b09654cd56
+product source,/workspaces/repository/tools/componentizer/native_set/export_scalar_loads.cpp,f7c639b2be3e5d71957cd48c4a5d62722043d5aaed9daf725fa7bb4be4588cde
+product source,/workspaces/repository/tools/componentizer/native_set/test_promoted_pointer_fields.py,2c915bd577d29d39b6d6f01a48c94aec98c29cb6f4da46317ec2d7bf0584f04d
+frozen compiler source base,git,fc1aec45ae277e209334cd4f698fdf3347b019e0

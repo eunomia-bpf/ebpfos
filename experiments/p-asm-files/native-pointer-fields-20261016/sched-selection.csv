@@ -1,0 +1,24 @@
+function,compiler_cause,id,inventory_id
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,native-boundary: outside module function lacks a checked native binding,3989,3992
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,native-boundary: outside module function lacks a checked native binding,3988,3991
+housekeeping_init,native-boundary: outside module function lacks a checked native binding,4354,4357
+housekeeping_setup,native-boundary: outside module function lacks a checked native binding,4184,4187
+perf_trace_ipi_send_cpu,native-boundary: outside module function lacks a checked native binding,3597,3600
+perf_trace_ipi_send_cpumask,native-boundary: outside module function lacks a checked native binding,3595,3598
+perf_trace_sched_kthread_stop,native-boundary: outside module function lacks a checked native binding,3593,3596
+perf_trace_sched_kthread_stop_ret,native-boundary: outside module function lacks a checked native binding,3591,3594
+perf_trace_sched_kthread_work_execute_end,native-boundary: outside module function lacks a checked native binding,3589,3592
+perf_trace_sched_kthread_work_execute_start,native-boundary: outside module function lacks a checked native binding,3587,3590
+perf_trace_sched_kthread_work_queue_work,native-boundary: outside module function lacks a checked native binding,3585,3588
+perf_trace_sched_migrate_task,native-boundary: outside module function lacks a checked native binding,3583,3586
+perf_trace_sched_pi_setprio,native-boundary: outside module function lacks a checked native binding,3581,3584
+perf_trace_sched_prepare_exec,native-boundary: outside module function lacks a checked native binding,3579,3582
+perf_trace_sched_process_exec,native-boundary: outside module function lacks a checked native binding,3577,3580
+perf_trace_sched_process_exit,native-boundary: outside module function lacks a checked native binding,3575,3578
+perf_trace_sched_process_fork,native-boundary: outside module function lacks a checked native binding,3573,3576
+perf_trace_sched_process_template,native-boundary: outside module function lacks a checked native binding,3571,3574
+perf_trace_sched_process_wait,native-boundary: outside module function lacks a checked native binding,3569,3572
+perf_trace_sched_stat_runtime,native-boundary: outside module function lacks a checked native binding,3567,3570
+perf_trace_sched_switch,native-boundary: outside module function lacks a checked native binding,3565,3568
+perf_trace_sched_wake_idle_without_ipi,native-boundary: outside module function lacks a checked native binding,3563,3566
+sched_rt_handler,native-boundary: source ABI differs from matching-image FUNC_PROTO,3990,3993

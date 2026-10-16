@@ -1,0 +1,99 @@
+function,ordinal,offset,instruction
+pcpu_block_refresh_hint,1,0,endbr64
+pcpu_block_refresh_hint,2,4,"nopl	(%rax,%rax)"
+pcpu_block_refresh_hint,3,9,pushq	%r15
+pcpu_block_refresh_hint,4,b,pushq	%r14
+pcpu_block_refresh_hint,5,d,pushq	%r12
+pcpu_block_refresh_hint,6,f,pushq	%rbx
+pcpu_block_refresh_hint,7,10,"movq	0x50(%rdi), %rax"
+pcpu_block_refresh_hint,8,14,"movslq	%esi, %rdx"
+pcpu_block_refresh_hint,9,17,"movq	%rdx, %rcx"
+pcpu_block_refresh_hint,10,1a,"shlq	$0x5, %rcx"
+pcpu_block_refresh_hint,11,1e,"leaq	(%rax,%rcx), %rbx"
+pcpu_block_refresh_hint,12,22,"shlq	$0x7, %rdx"
+pcpu_block_refresh_hint,13,26,"movabsq	$0x1fffffffffffff80, %r14 # imm = 0x1FFFFFFFFFFFFF80"
+pcpu_block_refresh_hint,14,30,"andq	%rdx, %r14"
+pcpu_block_refresh_hint,15,33,"addq	0x48(%rdi), %r14"
+pcpu_block_refresh_hint,16,37,"movl	(%rax,%rcx), %edx"
+pcpu_block_refresh_hint,17,3a,"testl	%edx, %edx"
+pcpu_block_refresh_hint,18,3c,je	0x53 <pcpu_block_refresh_hint+0x53>
+pcpu_block_refresh_hint,19,3e,"movl	0x4(%rax,%rcx), %r15d"
+pcpu_block_refresh_hint,20,43,"movl	%r15d, 0xc(%rax,%rcx)"
+pcpu_block_refresh_hint,21,48,"addl	%edx, %r15d"
+pcpu_block_refresh_hint,22,4b,"movl	$0x0, (%rbx)"
+pcpu_block_refresh_hint,23,51,jmp	0x58 <pcpu_block_refresh_hint+0x58>
+pcpu_block_refresh_hint,24,53,"movl	0x18(%rax,%rcx), %r15d"
+pcpu_block_refresh_hint,25,58,"movl	%edx, 0x8(%rax,%rcx)"
+pcpu_block_refresh_hint,26,5c,"movl	$0x0, 0x14(%rax,%rcx)"
+pcpu_block_refresh_hint,27,64,"movl	%r15d, %edx"
+pcpu_block_refresh_hint,28,67,"movl	$0x400, %esi            # imm = 0x400"
+pcpu_block_refresh_hint,29,6c,"movq	%r14, %rdi"
+pcpu_block_refresh_hint,30,6f,callq	0x74 <pcpu_block_refresh_hint+0x74>
+pcpu_block_refresh_hint,31,74,"movq	%rax, %r12"
+pcpu_block_refresh_hint,32,77,"leal	0x1(%rax), %edx"
+pcpu_block_refresh_hint,33,7a,"movl	$0x400, %esi            # imm = 0x400"
+pcpu_block_refresh_hint,34,7f,"movq	%r14, %rdi"
+pcpu_block_refresh_hint,35,82,callq	0x87 <pcpu_block_refresh_hint+0x87>
+pcpu_block_refresh_hint,36,87,"testl	$0xfffffc00, %r12d      # imm = 0xFFFFFC00"
+pcpu_block_refresh_hint,37,8e,jne	0xa6 <pcpu_block_refresh_hint+0xa6>
+pcpu_block_refresh_hint,38,90,"movq	%rax, %r15"
+pcpu_block_refresh_hint,39,93,"movq	%rbx, %rdi"
+pcpu_block_refresh_hint,40,96,"movl	%r12d, %esi"
+pcpu_block_refresh_hint,41,99,"movl	%r15d, %edx"
+pcpu_block_refresh_hint,42,9c,callq	0xa1 <pcpu_block_refresh_hint+0xa1>
+pcpu_block_refresh_hint,43,a1,incl	%r15d
+pcpu_block_refresh_hint,44,a4,jmp	0x64 <pcpu_block_refresh_hint+0x64>
+pcpu_block_refresh_hint,45,a6,popq	%rbx
+pcpu_block_refresh_hint,46,a7,popq	%r12
+pcpu_block_refresh_hint,47,a9,popq	%r14
+pcpu_block_refresh_hint,48,ab,popq	%r15
+pcpu_block_refresh_hint,49,ad,retq
+__ebpfos_native_loads_pcpu_block_refresh_hint,1,0,endbr64
+__ebpfos_native_loads_pcpu_block_refresh_hint,2,4,"nopl	(%rax,%rax)"
+__ebpfos_native_loads_pcpu_block_refresh_hint,3,9,pushq	%r15
+__ebpfos_native_loads_pcpu_block_refresh_hint,4,b,pushq	%r14
+__ebpfos_native_loads_pcpu_block_refresh_hint,5,d,pushq	%r12
+__ebpfos_native_loads_pcpu_block_refresh_hint,6,f,pushq	%rbx
+__ebpfos_native_loads_pcpu_block_refresh_hint,7,10,"movq	%rdi, %rbx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,8,13,"movslq	%edx, %rdx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,9,16,"movq	%rdx, %rax"
+__ebpfos_native_loads_pcpu_block_refresh_hint,10,19,"shlq	$0x5, %rax"
+__ebpfos_native_loads_pcpu_block_refresh_hint,11,1d,"leaq	(%rsi,%rax), %r14"
+__ebpfos_native_loads_pcpu_block_refresh_hint,12,21,"shlq	$0x7, %rdx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,13,25,"movabsq	$0x1fffffffffffff80, %rcx # imm = 0x1FFFFFFFFFFFFF80"
+__ebpfos_native_loads_pcpu_block_refresh_hint,14,2f,"andq	%rdx, %rcx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,15,32,"movl	(%rsi,%rax), %edx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,16,35,"testl	%edx, %edx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,17,37,je	0x4f <__ebpfos_native_loads_pcpu_block_refresh_hint+0x4f>
+__ebpfos_native_loads_pcpu_block_refresh_hint,18,39,"movl	0x4(%rsi,%rax), %r15d"
+__ebpfos_native_loads_pcpu_block_refresh_hint,19,3e,"movl	%r15d, 0xc(%rsi,%rax)"
+__ebpfos_native_loads_pcpu_block_refresh_hint,20,43,"addl	%edx, %r15d"
+__ebpfos_native_loads_pcpu_block_refresh_hint,21,46,"movl	$0x0, (%r14)"
+__ebpfos_native_loads_pcpu_block_refresh_hint,22,4d,jmp	0x54 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x54>
+__ebpfos_native_loads_pcpu_block_refresh_hint,23,4f,"movl	0x18(%rsi,%rax), %r15d"
+__ebpfos_native_loads_pcpu_block_refresh_hint,24,54,"addq	%rcx, %rbx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,25,57,"movl	%edx, 0x8(%rsi,%rax)"
+__ebpfos_native_loads_pcpu_block_refresh_hint,26,5b,"movl	$0x0, 0x14(%rsi,%rax)"
+__ebpfos_native_loads_pcpu_block_refresh_hint,27,63,"movl	%r15d, %edx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,28,66,"movl	$0x400, %esi            # imm = 0x400"
+__ebpfos_native_loads_pcpu_block_refresh_hint,29,6b,"movq	%rbx, %rdi"
+__ebpfos_native_loads_pcpu_block_refresh_hint,30,6e,callq	0x73 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x73>
+__ebpfos_native_loads_pcpu_block_refresh_hint,31,73,"movq	%rax, %r12"
+__ebpfos_native_loads_pcpu_block_refresh_hint,32,76,"leal	0x1(%rax), %edx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,33,79,"movl	$0x400, %esi            # imm = 0x400"
+__ebpfos_native_loads_pcpu_block_refresh_hint,34,7e,"movq	%rbx, %rdi"
+__ebpfos_native_loads_pcpu_block_refresh_hint,35,81,callq	0x86 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x86>
+__ebpfos_native_loads_pcpu_block_refresh_hint,36,86,"testl	$0xfffffc00, %r12d      # imm = 0xFFFFFC00"
+__ebpfos_native_loads_pcpu_block_refresh_hint,37,8d,jne	0xa5 <__ebpfos_native_loads_pcpu_block_refresh_hint+0xa5>
+__ebpfos_native_loads_pcpu_block_refresh_hint,38,8f,"movq	%rax, %r15"
+__ebpfos_native_loads_pcpu_block_refresh_hint,39,92,"movq	%r14, %rdi"
+__ebpfos_native_loads_pcpu_block_refresh_hint,40,95,"movl	%r12d, %esi"
+__ebpfos_native_loads_pcpu_block_refresh_hint,41,98,"movl	%r15d, %edx"
+__ebpfos_native_loads_pcpu_block_refresh_hint,42,9b,callq	0xa0 <__ebpfos_native_loads_pcpu_block_refresh_hint+0xa0>
+__ebpfos_native_loads_pcpu_block_refresh_hint,43,a0,incl	%r15d
+__ebpfos_native_loads_pcpu_block_refresh_hint,44,a3,jmp	0x63 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x63>
+__ebpfos_native_loads_pcpu_block_refresh_hint,45,a5,popq	%rbx
+__ebpfos_native_loads_pcpu_block_refresh_hint,46,a6,popq	%r12
+__ebpfos_native_loads_pcpu_block_refresh_hint,47,a8,popq	%r14
+__ebpfos_native_loads_pcpu_block_refresh_hint,48,aa,popq	%r15
+__ebpfos_native_loads_pcpu_block_refresh_hint,49,ac,retq

@@ -1,0 +1,3 @@
+native,argument,bits,byte_offset,input,pointer
+__ebpfos_native_loads_pcpu_block_refresh_hint,0,64,80,1,True
+__ebpfos_native_loads_pcpu_block_refresh_hint,0,64,72,0,True

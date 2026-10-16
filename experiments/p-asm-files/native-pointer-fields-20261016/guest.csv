@@ -1,0 +1,2 @@
+scope,pairs,differences,exit_code,registered,registration_rc,replacement_rc,image_btf_sha256,guest_btf_sha256
+KVM userspace native ABI family,16384,0,0,7372,0,0,8ec5d98c829eac77f2ac98aeb4dc503d8040ebe46d0f2b965f6e07fa9e305f48,8ec5d98c829eac77f2ac98aeb4dc503d8040ebe46d0f2b965f6e07fa9e305f48

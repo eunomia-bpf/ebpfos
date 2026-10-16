@@ -1,0 +1,3 @@
+function,arm,rc,diagnostic
+pcpu_block_update_hint_alloc,before,-6,LLVM ERROR: native-set pcpu_block_refresh_hint: source ABI differs from matching-image FUNC_PROTO
+pcpu_block_update_hint_alloc,after,0,

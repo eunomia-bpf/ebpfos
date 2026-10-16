@@ -58,3 +58,8 @@ capability. Keep setup stderr beside the corrected negative control.
 [self-use dominance control](dominance-self-use-control.md),
 [zero-gain probes](zero-gain-probes.md),
 [loaded pointers remain scalars](loaded-pointer-is-scalar.md).
+
+
+## Empty value records in a boundary census
+
+The October16 [native pointer-field census/diagnostics](../../experiments/p-asm-files/native-pointer-fields-20261016/diagnostics.csv) aborts when `dyn_cast<Argument>` receives an empty `dbg.value` location. A one-location debug intrinsic can still have no value. `dyn_cast_or_null` retains a missing witness and its refusal; the valid empty-location control now completes. A separate conditional-load control initially had stale PHI predecessor labels and is corrected before its semantic refusal is counted. Raw failures and final controls are retained by the [analysis](../../experiments/p-asm-files/native-pointer-fields-20261016/analysis.md).

@@ -1,0 +1,9 @@
+kind,added,removed,evidence
+entry glue,0,0,same ENDBR; fentry nop; four pushes; four pops; return
+argument copy,1,0,"entry+0x10 movq rdi,rbx retains the passed bitmap across calls"
+field load instruction,0,1,"original+0x10 movq 0x50(rdi),rax removed"
+field load operand,0,0,"original+0x33 addq 0x48(rdi),r14 becomes register addq; one fewer memory read"
+spills,0,0,four preserved registers in each body; no stack slots
+checks,0,0,same original branch checks; no added checks
+boundary calls,0,0,same direct _find_next_zero_bit/_find_next_bit/pcpu_block_update; no forwarding entry
+global loads,0,0,no new global access; register allocation and branch offsets differ

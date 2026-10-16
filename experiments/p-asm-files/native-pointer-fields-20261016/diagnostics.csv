@@ -1,0 +1,7 @@
+attempt,result,reason
+first class scan,assertion; no output credited,dyn_cast<Argument> on empty debug value; dyn_cast_or_null retains a missing witness; negative control
+first conditional control,LLVM assembler rejected malformed test,splitting entry also requires updating PHI predecessor labels; corrected control refuses
+first class wrapper,Python error before generator,"--all is a string, not a names-file path; corrected argument only"
+first caller readback,withdrawn import progress,caller was itself in the native catalog; final run excludes it and asserts its body/two calls survive
+first per-CPU reader,236 OBJECTs equal; incomplete symbol selection,five retained NOTYPE boundary symbols complete the exact 241-symbol comparison
+native build warnings,image and registration succeed,configured header warnings and objtool .eh_frame !ENDBR diagnostics retained; no verifier result claimed

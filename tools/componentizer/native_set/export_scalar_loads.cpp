@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Give an optimized scalar-load projection its own checked C prototype.
+// Give an optimized load projection its own checked C prototype.
 // Original native functions are retained without changing their instructions.
 #include "declarations.h"
+#include "../component_link/promoted_pointer_debug.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -83,10 +84,10 @@ static bool project(Argument &argument, Type *scalar, const DataLayout &layout, 
   }
   return true;
 }
-// A retained record pointer may become several physical integer inputs.
-// Match each promoted value by its whole source-local debug binding, never by
-// SSA spelling, equal widths alone or argument position. The original pointer
-// use graph still has to consist entirely of unconditional entry loads.
+// A retained record pointer may become several physical inputs. Integer
+// values need whole source-local bindings; pointer fields need every real
+// caller's exact enclosing record and offset. Neither uses SSA spelling or
+// argument position. The native pointer uses must be unconditional entry loads.
 static bool wholeValue(DbgValueInst &d, Value *value) {
   if(isa<DbgAssignIntrinsic>(d) || d.getNumVariableLocationOps()!=1 || d.getValue()!=value)return false;
   if(d.getExpression()->getNumElements()==0)return true;
@@ -143,8 +144,9 @@ static bool entryFields(Argument &argument,SmallVectorImpl<LoadInst *> &loads) {
         pending.push_back(g);continue;
       }
       auto *l=dyn_cast<LoadInst>(user);int64_t offset=0;
-      if(!l || l->getPointerOperand()!=value || !l->getType()->isIntegerTy() ||
-          l->getType()->getIntegerBitWidth()>64 || l->isAtomic() || l->isVolatile() ||
+      if(!l || l->getPointerOperand()!=value ||
+          !(l->getType()->isPointerTy() || (l->getType()->isIntegerTy() && l->getType()->getIntegerBitWidth()<=64)) ||
+          (l->getType()->isPointerTy() && l->getType()->getPointerAddressSpace()) || l->isAtomic() || l->isVolatile() ||
           l->getParent()!=&argument.getParent()->getEntryBlock() ||
           GetPointerBaseWithConstantOffset(l->getPointerOperand(),offset,layout)!=&argument || offset<0)return false;
       for(Instruction &before:argument.getParent()->getEntryBlock()) {
@@ -178,12 +180,13 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
   for(Argument &a:source.args())if(!primitive(a.getType()) ||
       (a.getType()->isPointerTy() && a.getType()->getPointerAddressSpace()))return false;
   SmallVector<Argument *,5> direct(body.arg_size(),nullptr);
-  SmallVector<DILocalVariable *,5> variables(source.arg_size(),nullptr);
+  SmallVector<std::string,5> argumentNames(source.arg_size());
   DenseMap<LoadInst *,Argument *> projected;
   std::set<unsigned> used;
   auto signature=scope->getType()->getTypeArray();
   SmallVector<Metadata *,6> types(source.arg_size()+1,nullptr);
   SmallVector<AttributeSet,5> attrs(source.arg_size());types[0]=signature.size()?signature[0]:nullptr;
+  component_link::PointerSourceDescriptions pointerFields(*source.getParent());
   json::Array fields;
   for(Argument &a:body.args()) {
     auto nativeBindings=bindings(body,&a);DILocalVariable *formal=nullptr;
@@ -198,7 +201,8 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
       }
     if(match) {
       if(!used.insert(match->getArgNo()).second)return false;
-      direct[a.getArgNo()]=match;variables[match->getArgNo()]=formal;
+      direct[a.getArgNo()]=match;
+      argumentNames[match->getArgNo()]=formal->getName().str();
       types[match->getArgNo()+1]=signature[formal->getArg()];
       attrs[match->getArgNo()]=body.getAttributes().getParamAttrs(a.getArgNo());
       continue;
@@ -210,18 +214,33 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
     SmallVector<LoadInst *,4> loads;if(!entryFields(a,loads))return false;
     for(LoadInst *load:loads) {
       Argument *input=nullptr;DILocalVariable *identity=nullptr;
-      for(auto *v:bindings(body,load))if(!v->getArg())
+      DIType *field=nullptr;
+      int64_t offset=0;GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,module.getDataLayout());
+      if(load->getType()->isPointerTy()) {
+        // A load-result promise is a precondition of the projected input.
+        // Until explicitly transported, refuse it rather than dropping it.
+        SmallVector<std::pair<unsigned,MDNode *>,4> metadata;load->getAllMetadataOtherThanDebugLoc(metadata);
+        for(auto &[kind,node]:metadata)
+          if(kind!=LLVMContext::MD_tbaa && kind!=LLVMContext::MD_alias_scope && kind!=LLVMContext::MD_noalias)return false;
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(baseType(formal->getType()));
+        if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || pointer->getSizeInBits()!=64)return false;
+        for(Argument &candidate:source.args())if(candidate.getType()==load->getType()) {
+          auto *description=pointerFields.incomingField(candidate,pointer->getBaseType(),offset);
+          if(!description)continue;
+          if(input && input!=&candidate)return false;
+          input=&candidate;field=description;identity=formal;
+        }
+      } else for(auto *v:bindings(body,load))if(!v->getArg())
         for(Argument &candidate:source.args())if(candidate.getType()==load->getType())
           for(auto *s:bindings(source,&candidate))if(!s->getArg() && sameVariable(v,s)) {
             if(input && input!=&candidate)return false;input=&candidate;identity=v;
           }
       if(!input || !identity)return false;
-      auto *basic=dyn_cast_or_null<DIBasicType>(baseType(identity->getType()));
-      if(!basic || basic->getSizeInBits()!=load->getType()->getIntegerBitWidth() ||
+      auto *basic=field?nullptr:dyn_cast_or_null<DIBasicType>(baseType(identity->getType()));
+      if(!field && (!basic || basic->getSizeInBits()!=load->getType()->getIntegerBitWidth() ||
           (basic->getEncoding()!=dwarf::DW_ATE_signed && basic->getEncoding()!=dwarf::DW_ATE_unsigned &&
-           basic->getEncoding()!=dwarf::DW_ATE_signed_char && basic->getEncoding()!=dwarf::DW_ATE_unsigned_char))return false;
+           basic->getEncoding()!=dwarf::DW_ATE_signed_char && basic->getEncoding()!=dwarf::DW_ATE_unsigned_char)))return false;
       // Multiple observations may share one source input only for one exact cell.
-      int64_t offset=0;GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,module.getDataLayout());
       bool repeated=false;
       for(auto &[other,target]:projected)if(target==input) {
         repeated=true;
@@ -229,9 +248,11 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
         if(base!=&a || oldOffset!=offset || other->getType()!=load->getType())return false;
       }
       if(used.count(input->getArgNo()) && !repeated)return false;
-      used.insert(input->getArgNo());projected[load]=input;variables[input->getArgNo()]=identity;
-      types[input->getArgNo()+1]=debug.createBasicType("__ebpfos_projected_u"+std::to_string(load->getType()->getIntegerBitWidth()),load->getType()->getIntegerBitWidth(),dwarf::DW_ATE_unsigned);
-      fields.push_back(json::Object{{"argument",a.getArgNo()},{"input",input->getArgNo()},{"byte_offset",offset},{"bits",load->getType()->getIntegerBitWidth()}});
+      used.insert(input->getArgNo());projected[load]=input;
+      argumentNames[input->getArgNo()]=field?"__ebpfos_field_"+std::to_string(input->getArgNo()):identity->getName().str();
+      unsigned bits=field?module.getDataLayout().getPointerSizeInBits(0):load->getType()->getIntegerBitWidth();
+      types[input->getArgNo()+1]=field?field:debug.createBasicType("__ebpfos_projected_u"+std::to_string(bits),bits,dwarf::DW_ATE_unsigned);
+      fields.push_back(json::Object{{"argument",a.getArgNo()},{"input",input->getArgNo()},{"byte_offset",offset},{"bits",bits},{"pointer",bool(field)}});
     }
   }
   if(projected.empty() || used.size()!=source.arg_size())return false;
@@ -254,8 +275,8 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
   auto *location=DILocation::get(module.getContext(),scope->getLine(),0,description);
   for(Instruction &i:instructions(*entry))i.setDebugLoc(location);
   for(Argument &a:entry->args()) {
-    auto *v=variables[a.getArgNo()];a.setName(v->getName());
-    auto *parameter=debug.createParameterVariable(description,v->getName(),a.getArgNo()+1,scope->getFile(),scope->getLine(),cast<DIType>(types[a.getArgNo()+1]),true);
+    auto name=argumentNames[a.getArgNo()];a.setName(name);
+    auto *parameter=debug.createParameterVariable(description,name,a.getArgNo()+1,scope->getFile(),scope->getLine(),cast<DIType>(types[a.getArgNo()+1]),true);
     debug.insertDbgValueIntrinsic(&a,parameter,debug.createExpression(),location,&*entry->getEntryBlock().getFirstInsertionPt());
   }
   appendToCompilerUsed(module,{entry});
@@ -309,7 +330,7 @@ int main(int argc,char **argv) {
     SmallVector<DILocalVariable *,5> variables(body->arg_size(),nullptr); bool valid=signature.size()==body->arg_size()+1;
     for(Instruction &i:instructions(*body))if(auto *d=dyn_cast<DbgValueInst>(&i)) {
       if(d->getNumVariableLocationOps()!=1 || !d->getExpression()->getElements().empty())continue;
-      auto *a=dyn_cast<Argument>(d->getValue()); auto *v=d->getVariable();
+      auto *a=dyn_cast_or_null<Argument>(d->getValue()); auto *v=d->getVariable();
       if(!a || a->getParent()!=body || v->getScope()!=scope || !v->getArg())continue;
       if(v->getArg()!=a->getArgNo()+1 || (variables[a->getArgNo()] && variables[a->getArgNo()]!=v))valid=false;
       variables[a->getArgNo()]=v;

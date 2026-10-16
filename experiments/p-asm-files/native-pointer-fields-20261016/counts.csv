@@ -1,0 +1,15 @@
+metric,count,scope
+ABI mismatches screened,199,registered catalog versus prepared source; --all
+new exports,1,whole supported class
+refusals retained,198,same class
+advanced callers,1,strict import only; original body kept
+advanced native calls,2,source calls to projected pointer entry
+new admissions,0,no WK verdict yet; not a measured zero-gain batch
+prior contracts lost,0,7371 complete old BTF graphs and function tags
+host controls,52,25 pointer +16 multifield integer +11 scalar
+KVM differential pairs,16384,userspace native/native; one pointer family
+registered IDs,7372,real KVM startup
+per-CPU symbols unchanged,241,original section offsets and sizes
+per-CPU extent,159040,bytes
+native body instructions,49,actual allocated object
+projected body instructions,49,actual allocated object

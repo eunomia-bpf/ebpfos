@@ -275,5 +275,44 @@ public:
     llvm::SmallPtrSet<llvm::Value *, 16> active{&argument};
     return incoming(argument, active);
   }
+  // Stronger than a pointee description: every physical input must be an
+  // actual load of this exact enclosing source record and byte offset. This
+  // is used when exporting an argument-promoted native body. Equal pointer
+  // types alone cannot distinguish two fields of the same type.
+  llvm::DIType *incomingField(llvm::Argument &argument, llvm::DIType *object,
+                              uint64_t byteOffset) {
+    using namespace llvm;
+    auto *function=argument.getParent();auto *scope=function->getSubprogram();
+    if ((!function->hasLocalLinkage() && (!scope || !scope->isLocalToUnit())) ||
+        !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+        module.getDataLayout().getPointerSizeInBits(0)!=64 ||
+        module.getDataLayout().isNonIntegralAddressSpace(0) ||
+        byteOffset>UINT64_MAX/8 || function->use_empty())return nullptr;
+    SmallPtrSet<DIType *,8> seen;
+    DIType *field=pointerField(object,byteOffset*8,{},seen);
+    if (!field)return nullptr;
+    for (User *user:function->users()) {
+      auto *call=dyn_cast<CallInst>(user);
+      if (!call || call->getCalledOperand()!=function ||
+          call->getFunctionType()!=function->getFunctionType())return nullptr;
+      auto *load=dyn_cast<LoadInst>(call->getArgOperand(argument.getArgNo()));
+      if (!load || load->isVolatile() || load->isAtomic())return nullptr;
+      auto &source=bindings(*load->getFunction());Value *base=load->getPointerOperand();
+      uint64_t offset=0;
+      while (!source.count(base)) {
+        auto *gep=dyn_cast<GEPOperator>(base);APInt displacement(64,0);
+        if (!gep || gep->getPointerAddressSpace() ||
+            !gep->accumulateConstantOffset(module.getDataLayout(),displacement) ||
+            displacement.isNegative() || displacement.getZExtValue()>UINT64_MAX-offset)return nullptr;
+        offset+=displacement.getZExtValue();base=gep->getPointerOperand();
+      }
+      auto found=source.find(base);
+      std::set<std::pair<DIType *,DIType *>> pairs;
+      if (offset!=byteOffset || !found->second ||
+          !sameSourceType(unqualified(object),unqualified(found->second),pairs,
+                          zeroBasedSourceArrays(*function),true))return nullptr;
+    }
+    return field;
+  }
 };
 } // namespace component_link
