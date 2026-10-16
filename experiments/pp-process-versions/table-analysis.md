@@ -74,3 +74,10 @@ correctness of an arbitrary policy. The unchanged scheduler export is retained
 in private views and is not invoked through those views. The earlier
 [file-constructor analysis](factory-analysis.md) retains the shared-inode,
 read-only permission and ordinary file/VMA lifetime details.
+
+After evidence commit `e99e42a62` was pushed, all three owned build trees
+were removed with no live process references: 1,477,431,296 allocated regular-file
+bytes (1409.0 MiB), counted by unique inode rather than net filesystem
+reclamation. All 21 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](table-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.

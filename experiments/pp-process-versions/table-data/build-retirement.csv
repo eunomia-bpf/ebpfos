@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-table-plan-20261016-01,33,79011840,78900205,e99e42a6257b7d020f181f9ce753be08af807db7,0,1
+.build/pp-table-image-20261016-01,2311,909062144,931784833,e99e42a6257b7d020f181f9ce753be08af807db7,0,1
+.build/pp-table-20261016-01,2786,489357312,479649560,e99e42a6257b7d020f181f9ce753be08af807db7,0,1
