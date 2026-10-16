@@ -172,3 +172,12 @@ No borrowed image, SDK, runtime input or other lane’s build was removed.
 The initial cleanup publication reused the earlier follow-up CSV filename;
 repair commit `9e56abcde` restores that older extract byte-for-byte and names this
 cohort’s extract `union-cleanup.csv`. Both deletion records remain available.
+
+After result commits `8a71b49f5` and `097cab4cc` were pushed, the owned
+`ev-eval-20261016-07` build tree was removed: 2,212 files, 539,266,618 logical
+bytes and 545,624,064 allocated bytes. [Cleanup extract](budget-cleanup.csv).
+The raw directory retains 1,932 actually packaged component/manifest members,
+174 guest tools, compiler scratch, compiler binaries, executed sources and
+all guest output. Archived members were byte-checked before deletion. The
+reusable candidate remains directly available under `candidate/`; no borrowed
+image, SDK, RT input or other lane's build was removed.
