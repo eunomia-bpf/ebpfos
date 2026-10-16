@@ -22,6 +22,8 @@ authority or budget changes and no whole-image batch. This is one selected
 filesystem entry in partial native Linux, not whole-procfs or general security
 coverage. [Runner](proc_run.py), [reader](proc_report.py). The five RQs stay unchanged.
 
+After result commit `c363f3355` reached origin/main, cleanup archived and byte-checked 151 exact input files and removed only `.build/ev-eval-20261016-26` (167 regular files, 147,212,547 logical bytes). All eight guest inputs, including both initial counter binaries, remain under raw with the actual boot image. The complete reader JSON and all 16 CSVs reproduce byte-for-byte after removal. [Cleanup extract](proc-cleanup.csv).
+
 <!-- proc-end -->
 ## Earlier: packet delivery across switches
 
