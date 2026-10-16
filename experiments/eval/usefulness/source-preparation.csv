@@ -1,0 +1,3 @@
+version,source_lines,source_bytes,full_translation_unit_definitions,selected_source_functions,selected_direct_callees,selected_source_assembly_sites,nullable_checks,null_contract_conflicts,field_write_rows,elf_bytes,source,full_ir,admitted_loads,processed_instructions,root_jit_bytes
+original,3353,93696,50,1,0,0,5,0,0,210456,results/ev-eval-20261016-16/checked/original/vma.c,results/ev-eval-20261016-16/checked/original/vma.bc.gz,3,220,508
+revised,3365,94046,50,1,0,0,7,0,0,214048,results/ev-eval-20261016-16/checked/revised/vma.c,results/ev-eval-20261016-16/checked/revised/vma.bc.gz,3,279,720

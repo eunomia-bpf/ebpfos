@@ -1,0 +1,10 @@
+group,arm,window,systematic_sampling_period,samples,median_ns,p99_ns,maximum_sample_ns
+coverage,compiled-counted,outside-switch,64,15898,930.0,2020,131553
+coverage,compiled-counted,overlaps-switch,64,486,950.0,2460,23590
+coverage,native-counted,outside-switch,64,16384,2000.0,2760,14429325
+ordinary/repeat-00,compiled-plain,outside-switch,64,15955,910,4000,9104954
+ordinary/repeat-00,compiled-plain,overlaps-switch,64,429,930,3710,19369964
+ordinary/repeat-00,native-plain,outside-switch,64,16384,1890.0,8930,700926
+ordinary/repeat-01,compiled-plain,outside-switch,64,16037,890,1950,95511
+ordinary/repeat-01,compiled-plain,overlaps-switch,64,347,900,2380,27781
+ordinary/repeat-01,native-plain,outside-switch,64,16384,1920.0,2670,12077128

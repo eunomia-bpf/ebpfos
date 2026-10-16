@@ -1,0 +1,7 @@
+group,arm,sequence,active_version,admission_rc,admission_ns,entry_matched,reported_state
+coverage,compiled-counted,1,1,-13,246229853,1,1
+coverage,compiled-counted,2,2,-13,6372469,1,2
+ordinary/repeat-00,compiled-plain,1,1,-13,49321892,1,1
+ordinary/repeat-00,compiled-plain,2,2,-13,7387568,1,2
+ordinary/repeat-01,compiled-plain,1,1,-13,7833566,1,1
+ordinary/repeat-01,compiled-plain,2,2,-13,5649045,1,2

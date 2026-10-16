@@ -8,17 +8,18 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: one retained record process now spans live memory-policy
-updates and native rollback. Six KVM guests pass192 fixed jobs,6,979,626
-transactions,714 fork/COW snapshots and1,659 entry-byte checks. Streams span
-36/36 loaded requests(33 changes/3 controls); six active invalid-memory admissions refuse. Same-table
-stable batches retain66.1–66.4% benefit with two extra VMAs. Controlled whole-
-transaction medians14.48/3.29ms include deliberate waits and control work;
-changed-request medians are32.02/16.01ms. Native controls also have long stream
-tails. Stable-batch windows observe47 compiled entries; prior88 full-workload
-coverage keeps its scope. BusyBox1.006–1.144x/accounting1.091–1.957x native
-remain mixed costs. Earlier late-limit ENOMEM after code rollback remains.
-The synthetic table establishes bounded continuity, not stack drain, state
-migration or production benefit. Native changed-policy comparison, full
-modified-source compilation, all-entry per-call costs, full-subsystem execution
-and general state recovery remain open on the inherited2,048-subprogram image.
+Latest EV evidence: the complete original and modified mm/vma.c now supply
+both memory replacements; the earlier fragment-only compilation gap is closed
+for this function. Six successful KVM guests retain272 installed entries and
+pass192 fixed jobs,6,979,626 record transactions,714 fork/COW snapshots and
+1,659 entry-byte checks. Stable-batch reductions are62.1%/54.0%, with two extra
+closed-table VMAs. Streams span36 requests(33 changes/3 controls); ordinary
+changed-request medians28.11/16.00ms. Six active faulty admissions refuse.
+Batch windows observe47 compiled entries; earlier88 full-workload coverage
+keeps its scope. BusyBox1.010–1.049x/accounting1.254–1.813x native are mixed
+costs. Matching native/compiled-original roots contain51/171 instructions;
+these bodies have no new isolated per-call timing. The first omitted-pass
+recipe rejects both memory bodies and supplies no benefit. Earlier late-limit
+ENOMEM after code rollback remains. Native changed-policy comparison, broad
+applications, all-entry per-call costs, full-subsystem execution and general
+state recovery remain open on the inherited2,048-subprogram image.

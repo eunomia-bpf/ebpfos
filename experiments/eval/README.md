@@ -1,5 +1,49 @@
 # Evaluation, 2026-10-16
 
+The [five paper questions](../../docs/paper/STATUS.md) now include a complete
+modified-Linux C file as the source of the useful memory replacement.
+Clang compiles both mm/vma.c versions; the existing generic passes select and
+emit is_mergeable_anon_vma. Its other49 translation-unit definitions are not
+credited as admitted. The other271 installed objects and borrowed image stay
+fixed. Raw: `results/ev-eval-20261016-16/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage |272 installed;47 compiled entries observed in stable-batch windows | [Scope](coverage/source-analysis.md), [entries](coverage/source-entries.csv) |
+| Overhead | BusyBox1.010–1.049x native; native/compiled-original roots51/171 instructions; no new isolated per-call timing | [Costs and code](overhead/source-analysis.md), [ratios](overhead/source-ratios.csv), [code counts](overhead/source-code.csv) |
+| Switching | Streams span36 requests(33 changes/3 controls); ordinary changed-request medians28.11/16.00ms | [Disruption](switching/source-analysis.md), [requests](switching/source-requests.csv) |
+| Safety | Both full-source bodies admit; six active faulty admissions refuse;1,659 entry-byte checks pass | [Safety](safety/source-analysis.md), [admissions](safety/source-admissions.csv), [failed recipes](safety/source-recipe-refusals.csv) |
+| Usefulness | Same retained record process; original/revised3,721→1,410ns and2,157→992ns per transaction,62.1%/54.0% reductions | [Benefit and limits](usefulness/source-analysis.md), [batches](usefulness/source-benefit.csv), [compilation](usefulness/source-preparation.csv) |
+
+Six successful KVM guests complete192 fixed jobs,6,979,626 record transactions
+and714 fork/COW snapshots. The prior agent proposal remains ordinary memory
+code without an extension hook; this step compiles the full C file instead
+of inserting a condition into retained IR. Both versions have zero field-
+write rows; verification processes220/279 instructions. The focused recipe
+retains read-helper call overhead and differs from the earlier recipe.
+
+The first recipe omits the existing nullable-use pass and both new memory
+bodies refuse before publication. Only271 install and the controller detects
+failed residency; no memory-policy benefit is credited. Its raw output stays
+in `results/ev-eval-20261016-16-refused/`. Earlier host preparation failures and
+one CSV-reader format error are retained too. Exact configured headers, full
+IR, C sources, compiler identities, commands and executed bytes remain raw.
+[Compilation recipe](source_compile.py), [code reader](source_code.py).
+
+This closes complete-source compilation for one function. Native changed-
+policy comparison, broad applications, full-subsystem execution, all-entry
+per-call costs, frame drain and general state recovery remain open. Earlier
+fragmentation/ENOMEM after code rollback remains a counterexample. This is
+partial native Linux with the inherited2,048-subprogram cap versus upstream256
+and unchanged million-instruction limit; no whole-image batch was run.
+
+Extract with `python3 experiments/eval/live_records_report.py --raw
+results/ev-eval-20261016-16 --prefix source`, followed by
+`python3 experiments/eval/source_preparation_report.py --raw
+results/ev-eval-20261016-16 --refused results/ev-eval-20261016-16-refused`.
+
+## Previous retained-process experiment
+
 [Five paper questions](../../docs/paper/STATUS.md) now include a **single retained
 record process across live updates and native rollback**. Six KVM guests pass
 192 fixed jobs,6,979,626 transactions,714 fork/COW snapshots and1,659 matching

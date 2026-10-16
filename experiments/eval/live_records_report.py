@@ -10,7 +10,8 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--raw', type=Path, required=True)
-    raw = p.parse_args().raw
+    p.add_argument('--prefix', default='live-record', help='name this result without replacing earlier extracts')
+    args = p.parse_args(); raw = args.raw
     labels = {r['function']: r for r in rows(raw / 'cohort-labels.csv.gz')}
     complete, checks, work, loads, requests, gaps, events, refusals, calls, misses = [], [], [], [], [], [], [], [], [], []
     admissions, streams, overlap, sample_stats, batches, recovery, entries = [], [], [], [], [], [], {}
@@ -121,7 +122,7 @@ def main():
     for module in sorted({r['module'] for r in entries.values()}):
         rs = [r for r in entries.values() if r['module'] == module]
         modules.append(dict(module=module, installed=len(rs), native_batch_observed=sum(r['native_batch_calls'] > 0 for r in rs), compiled_batch_observed=sum(r['first_batch_calls'] + r['second_batch_calls'] > 0 for r in rs)))
-    for name, data in [('usefulness/live-record-events.csv', events), ('usefulness/live-record-batches.csv', batches), ('usefulness/live-record-benefit.csv', benefit), ('safety/live-record-completions.csv', complete), ('safety/live-record-checks.csv', checks), ('safety/live-record-admissions.csv', admissions), ('safety/live-record-refusals.csv', refusals), ('safety/live-record-recovery.csv', recovery), ('coverage/live-record-entries.csv', list(entries.values())), ('coverage/live-record-modules.csv', modules), ('coverage/live-record-calls.csv', calls), ('coverage/live-record-misses.csv', misses), ('overhead/live-record-workloads.csv', work), ('overhead/live-record-ratios.csv', ratios), ('overhead/live-record-streams.csv', streams), ('overhead/live-record-samples.csv', sample_stats), ('switching/live-record-requests.csv', requests), ('switching/live-record-summary.csv', summaries), ('switching/live-record-loads.csv', loads), ('switching/live-record-overlap.csv', overlap), ('switching/live-record-disruption.csv', gaps)]: write(HERE / name, data)
+    for name, data in [('usefulness/live-record-events.csv', events), ('usefulness/live-record-batches.csv', batches), ('usefulness/live-record-benefit.csv', benefit), ('safety/live-record-completions.csv', complete), ('safety/live-record-checks.csv', checks), ('safety/live-record-admissions.csv', admissions), ('safety/live-record-refusals.csv', refusals), ('safety/live-record-recovery.csv', recovery), ('coverage/live-record-entries.csv', list(entries.values())), ('coverage/live-record-modules.csv', modules), ('coverage/live-record-calls.csv', calls), ('coverage/live-record-misses.csv', misses), ('overhead/live-record-workloads.csv', work), ('overhead/live-record-ratios.csv', ratios), ('overhead/live-record-streams.csv', streams), ('overhead/live-record-samples.csv', sample_stats), ('switching/live-record-requests.csv', requests), ('switching/live-record-summary.csv', summaries), ('switching/live-record-loads.csv', loads), ('switching/live-record-overlap.csv', overlap), ('switching/live-record-disruption.csv', gaps)]: write(HERE / name.replace('live-record-', args.prefix + '-'), data)
     print(json.dumps(dict(outcomes=complete, fixed_jobs=len(work), record_transactions=sum(int(r['final_transactions']) for r in recovery), snapshots=sum(int(r['final_snapshots']) for r in recovery), entry_checks=sum(r['entry_checks'] for r in complete), streams=streams, benefit=benefit, recovery=recovery, modules=modules, active_refusals=len(refusals)), indent=2))
 
 

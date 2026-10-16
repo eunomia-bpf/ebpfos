@@ -1,0 +1,4 @@
+group,native_first_samples,native_first_ns_per_transaction,native_first_vmas,native_second_samples,native_second_ns_per_transaction,native_second_vmas,original_samples,original_ns_per_transaction,original_vmas,revised_samples,revised_ns_per_transaction,revised_vmas,restored_samples,restored_ns_per_transaction,restored_vmas,revised_over_original
+coverage,3,2346.6644897460938,3,3,2452.8789672851562,3,3,2788.8341674804688,3,3,1050.1279907226562,5,1,3168.1484985351562,3,0.3765473053105122
+ordinary/repeat-00,3,2183.9847412109375,3,3,2127.0541381835938,3,3,3721.0260620117188,3,3,1410.2394409179688,5,1,3729.1170654296875,3,0.37899208912166105
+ordinary/repeat-01,3,2151.4503173828125,3,3,2281.2388916015625,3,3,2156.7081909179688,3,3,992.0478515625,5,1,2414.5211791992188,3,0.45998241938342643

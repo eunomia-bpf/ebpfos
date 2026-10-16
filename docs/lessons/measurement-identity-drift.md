@@ -782,3 +782,21 @@ Five descriptors and ten encoded instructions change in each object; no GEP
 or write-authority table changes. Fresh admission is still required. Keep
 stale-reference and invalid-memory verdicts separate, and retain both the
 failed attempt and relocated inputs. Raw: `results/ev-eval-20261016-13/`.
+
+EV's [complete-source memory experiment/CSV](../../experiments/eval/usefulness/source-analysis.md)
+compiles both complete mm/vma.c files, but its first shortened recipe omits
+native-instrumentation lowering and then the existing nullable-use pass.
+The host backend initially fails on FENTRY_CALL; after lowering, real KVM
+rejects both memory bodies for arithmetic on mem_or_null after13 processed
+instructions. The controller installs271 rather than272 and fails residency,
+so the workload cannot establish memory-policy execution or benefit. Restoring
+the existing generic binding, instruction and nullable-use passes yields
+fresh220/279-instruction admissions and six successful guests. The older
+storage pass's global-binding refusal, wrong-tool CLI selection and a plain-
+CSV/gzip reader error remain raw under results/ev-eval-20261016-16/; the
+unsuccessful guest remains in results/ev-eval-20261016-16-refused/. No verifier
+semantics/budget, authority or JIT changes. Full-source original/revised root
+code differs from the prior retained-IR recipe, so its old per-call spans do
+not measure the new bodies. Full-file compilation supplies only the selected
+function, not admission of the other49 definitions or a native changed-policy
+oracle. The reader format repair changes no executable and reruns no guest.

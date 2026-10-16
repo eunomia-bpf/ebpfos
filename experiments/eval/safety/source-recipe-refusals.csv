@@ -1,0 +1,8 @@
+stage,version,rc,installed_entries,processed_instructions,reason,raw
+host-patch-layout,,,,,initial overlay lacked mm/; corrected source layout before compilation; exit code was not retained,results/ev-eval-20261016-16/initial-patch.log.gz
+host-native-entry-convention,,-6,,,native fentry remained because assembly lowering was omitted,results/ev-eval-20261016-16/original-emit.log.gz
+host-global-binding,,-6,,,older storage pass refused the live sysctl_max_map_count allocation,results/ev-eval-20261016-16/initial-lowering/revised-configured-storage.log.gz
+host-tool-selection,,1,,,load caller tool was selected instead of source-unit extractor,results/ev-eval-20261016-16/original-source-units.log.gz
+host-report-format,,1,,,plain extracted CSV was passed to a gzip-only reader; corrected without another guest run,results/ev-eval-20261016-16/initial-source-preparation-reader.log.gz
+KVM-cold-admission,1,-13,271,13,nullable-use compiler pass omitted; memory replacement never installed; no memory-policy performance result,results/ev-eval-20261016-16-refused/ordinary/repeat-00/compiled-plain/is_mergeable_anon_vma-first.verifier.gz
+KVM-cold-admission,2,-13,271,13,nullable-use compiler pass omitted; memory replacement never installed; no memory-policy performance result,results/ev-eval-20261016-16-refused/ordinary/repeat-00/compiled-plain/is_mergeable_anon_vma-second.verifier.gz
