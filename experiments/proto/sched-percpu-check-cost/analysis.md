@@ -83,3 +83,8 @@ The frozen source-write tool and source input come from WK062409Z's retained
 archive/cache. Every program uses the ordinary loader and unchanged verifier
 checks/budgets;2 functions need neither the historical2048 cap nor upstream's
 256 cap. There is no product/framework/kernel edit or whole-image batch.
+
+
+After the source, analysis and CSV push `17d2c60b2`, both completed raw trees
+were retired under the disk policy. All small extracts remain committed.
+[Removed paths, sizes and reader checks](retirement.md).

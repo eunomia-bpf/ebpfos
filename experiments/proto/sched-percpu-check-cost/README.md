@@ -90,3 +90,8 @@ python3 experiments/proto/sched-percpu-check-cost/report.py \
 The current runner emits all three forms. The first run's earlier two-form
 sources are retained with its raw outputs; comparisons are made within each
 guest, not by subtracting timings across guests.
+
+
+After the source, analysis and CSV push `17d2c60b2`, both completed raw trees
+were retired under the disk policy. All small extracts remain committed.
+[Removed paths, sizes and reader checks](retirement.md).
