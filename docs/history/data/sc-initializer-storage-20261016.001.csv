@@ -1,0 +1,336 @@
+member,line_in_preview,record,key,value
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv.length,6
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv[0],opt-18
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-initializer-storage-20261016/before.so
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-native.bc
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv[4],-o
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,argv[5],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-before.bc
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,rc,-6
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,seconds,0.5501682758331299
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/lapic-before.json.gz,0,json,stderr,"LLVM ERROR: native function lapic_timer_broadcast: unmaterialized native function address in global initializer lapic_clockevent
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-initializer-storage-20261016/before.so -passes=ebpfos-btf-object-types,verify /workspaces/repository/.build/sc-initializer-storage-20261016/lapic-native.bc -o /workspaces/repository/.build/sc-initializer-storage-20261016/lapic-before.bc
+#8 0x000079b52cf0160c (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x000079b52cf01164 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,argv.length,4
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,argv[0],/workspaces/repository/.build/sc-initializer-storage-20261016/class-reader
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-initializer-storage-20261016/class-inputs.tsv
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,argv[2],/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-initializer-storage-20261016/preparation-native.def
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,seconds,272.6558394432068
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,stdout,"""status"": ""physical layout mismatch"",
+""status"": ""source layout mismatch"",
+""symbol"": ""__tracepoint_x86_fpu_xstate_check_failed"",
+""cpu_show_spec_store_bypass"",
+""symbol"": ""dev_attr_spec_store_bypass"","
+sc-initializer-storage-20261016/existing-storage-whole-class.json.gz,0,json,stderr,168 hw_failure_emergency_action_func
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv.length,22
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[0],clang++-18
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[1],-O0
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[2],-shared
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[3],-fPIC
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/source/tools/componentizer/native_set/kernel_global_storage_pass.cpp
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[5],-o
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[6],/workspaces/repository/.build/sc-initializer-storage-20261016/storage.so
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[7],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/lib
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[8],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/include
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[9],-I/usr/lib/llvm-18/include
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[10],-std=c++17
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[11],-fno-exceptions
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[12],-funwind-tables
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[13],-D_GNU_SOURCE
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[14],-D__STDC_CONSTANT_MACROS
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[15],-D__STDC_FORMAT_MACROS
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[16],-D__STDC_LIMIT_MACROS
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[17],-L/usr/lib/llvm-18/lib
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[18],-lLLVM-18
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[19],-l:libbpf.so.1
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[20],-lelf
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,argv[21],-lz
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,seconds,19.65267586708069
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/current-storage-plugin-build.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv.length,23
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[0],clang++-18
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[1],-O0
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[2],-shared
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[3],-fPIC
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/candidate.cpp
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[5],-o
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[6],/workspaces/repository/.build/sc-initializer-storage-20261016/after.so
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[7],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/tools/componentizer
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[8],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/lib
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[9],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/include
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[10],-I/usr/lib/llvm-18/include
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[11],-std=c++17
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[12],-fno-exceptions
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[13],-funwind-tables
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[14],-D_GNU_SOURCE
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[15],-D__STDC_CONSTANT_MACROS
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[16],-D__STDC_FORMAT_MACROS
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[17],-D__STDC_LIMIT_MACROS
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[18],-L/usr/lib/llvm-18/lib
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[19],-lLLVM-18
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[20],-l:libbpf.so.1
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[21],-lelf
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,argv[22],-lz
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,rc,1
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,seconds,16.515075206756592
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/candidate-build.json.gz,0,json,stderr,"/workspaces/repository/.build/sc-initializer-storage-20261016/candidate.cpp:164:44: error: use of undeclared identifier 'matchesStorage'; did you mean 'x86_effects::matchesStorage'?
+/workspaces/repository/.build/sc-initializer-storage-20261016/candidate.cpp:175:44: error: use of undeclared identifier 'matchesStorage'; did you mean 'x86_effects::matchesStorage'?
+/workspaces/repository/.build/sc-initializer-storage-20261016/candidate.cpp:186:8: error: no matching function for call to 'matches'
+/workspaces/repository/.build/sc-initializer-storage-20261016/candidate.cpp:188:10: error: no matching function for call to 'matches'
+/workspaces/repository/.build/sc-initializer-storage-20261016/candidate.cpp:2044:21: error: use of undeclared identifier 'constantAddress'; did you mean 'x86_effects::constantAddress'?
+fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+sc-initializer-storage-20261016/class.json.gz,0,json,source,results/wk-20261015T143402Z/per-function.jsonl.gz
+sc-initializer-storage-20261016/class.json.gz,0,json,functions.length,485
+sc-initializer-storage-20261016/class.json.gz,0,json,stage,source extraction and stored-address proof only
+sc-initializer-storage-20261016/class.json.gz,0,json,full_run,false
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,argv.length,4
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,argv[0],python3
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,argv[1],-m
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,argv[2],unittest
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,argv[3],test_pipeline
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,seconds,0.2238447666168213
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/pipeline-controls.json.gz,0,json,stderr,".........
+----------------------------------------------------------------------
+Ran 9 tests in 0.021s
+
+OK
+"
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv.length,22
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[0],clang++-18
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[1],-O0
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[2],-shared
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[3],-fPIC
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/source/tools/componentizer/btf_type_pass.cpp
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[5],-o
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[6],/workspaces/repository/.build/sc-initializer-storage-20261016/before.so
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[7],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/lib
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[8],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/include
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[9],-I/usr/lib/llvm-18/include
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[10],-std=c++17
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[11],-fno-exceptions
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[12],-funwind-tables
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[13],-D_GNU_SOURCE
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[14],-D__STDC_CONSTANT_MACROS
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[15],-D__STDC_FORMAT_MACROS
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[16],-D__STDC_LIMIT_MACROS
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[17],-L/usr/lib/llvm-18/lib
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[18],-lLLVM-18
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[19],-l:libbpf.so.1
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[20],-lelf
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,argv[21],-lz
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,seconds,34.326443910598755
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/baseline-build.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv.length,6
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv[1],--input
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv[3],--out
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/units
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,argv[5],"--select-function=start_kernel,initcall_debug_enable,kernel_init_freeable,do_populate_rootfs,amd_ibs_init,icl_update_topdown_event,p4_pmu_set_period,__initstub__kmod_init__358_223_do_init_real_modeearly,x86_early_init_platform_quirks,__show_regs,__switch_to,do_arch_prctl_64,__initstub__kmod_irq__698_74_trace_init_perf_perm_irq_work_exitearly,default_do_nmi,__initstub__kmod_setup__486_210_init_x86_sysctl3,setup_arch,init_8259A,probe_8259A,make_8259A_irq,__initstub__kmod_i8259__319_455_i8259A_init_ops6,init_ISA_irqs,init_IRQ,native_init_IRQ,pit_timer_init,mark_tsc_unstable,init_tsc_clocksource,tsc_refine_calibration_work,native_calibrate_cpu_early,determine_cpu_tsc_frequencies,pit_hpet_ptimer_calibrate_cpu,tsc_init,check_system_tsc_reliable,update_persistent_clock64,read_persistent_clock64,arch_cpu_idle_dead,stop_this_cpu,restore_fpregs_from_fpstate,fpu__clear_user_states,copy_fpstate_to_sigframe,fpu__restore_sig,parse_topology,get_cpu_vendor,early_identify_cpu,identify_cpu,print_cpu_info,cpu_init_exception_handling,cpu_init,identify_boot_cpu,umwait_init,microcode_init,init_amd_microcode,acpi_isa_irq_to_gsi,acpi_generic_reduced_hw_init,acpi_parse_fadt,acpi_parse_ioapic,mp_config_acpi_legacy_irqs,mp_override_legacy_irq,acpi_parse_mp_wake,acpi_mp_setup_reset,native_machine_shutdown,machine_power_off,native_machine_restart,native_machine_halt,native_machine_power_off,machine_shutdown,machine_emergency_restart,machine_restart,machine_halt,crash_nmi_callback,native_stop_other_cpus,native_kick_ap,start_secondary,arch_cpuhp_cleanup_kick_cpu,arch_cpuhp_kick_ap_alive,arch_cpuhp_cleanup_dead_cpu,arch_cpuhp_sync_state_poll,smp_prepare_boot_cpu,native_smp_cpus_done,check_tsc_sync_source,MP_ioapic_info,construct_ioapic_table,setup_boot_APIC_clock,setup_APIC_timer,calibrate_APIC_clock,disable_local_APIC,lapic_shutdown,apic_intr_mode_init,setup_local_APIC,end_local_APIC_setup,init_apic_mappings,apic_read_boot_cpu_id,__irq_msi_compose_msg,apic_send_nmi_to_offline_cpu,print_PIC,print_local_APIC,arch_probe_nr_irqs,lapic_update_legacy_vectors,lapic_assign_system_vectors,x86_vector_select,x86_vector_free_irqs,apic_update_irq_cfg,apic_free_vector,x86_vector_msi_compose_msg,lapic_online,apic_setup_apic_calls,update_static_calls,apic_install_driver,restore_override_callbacks,ioapic_resume,ioapic_read_entry,mp_map_pin_to_irq,mp_check_pin_attr,arch_early_ioapic_init,startup_ioapic_irq,ioapic_irq_get_chip_state,io_apic_level_ack_pending,restore_boot_irq_mode,setup_IO_APIC,check_timer,mp_irqdomain_alloc,__x64_sys_uprobe,arch_uprobe_analyze_insn,switch_mm_irqs_off,flush_tlb_func,pat_pfn_immune_to_uc_mtrr,memtype_reserve_io,copy_process,vpanic,crash_smp_send_stop,__initstub__kmod_panic__364_221_kernel_panic_sysctls_init7,cpuhp_sysfs_init,cpu_smt_sysfs_init,fail_store,cpuhp_kick_ap_alive,takedown_cpu,take_cpu_down,cpuhp_wait_for_sync_state,__cpuhp_invoke_callback_range,cpuhp_invoke_callback,target_store,states_show,__cpuhp_state_remove_instance,cpuhp_issue_call,__cpuhp_state_add_instance_cpuslocked,__cpuhp_setup_state_cpuslocked,__cpuhp_remove_state_cpuslocked,cpuhp_threads_init,cpuhp_thread_fun,coredump_task_exit,__initstub__kmod_exit__715_105_kernel_exit_sysctls_init7,iomem_init_inode,sysctl_init_bases,init_signal_sysctls,__initstub__kmod_sys__491_211_init_overflow_sysctl2,__x64_sys_prctl,workqueue_sysfs_register,__initstub__kmod_workqueue__615_7555_wq_sysfs_init1,register_pidns_sysctls,ksysfs_init,kernel_restart,orderly_poweroff,kernel_power_off,kernel_halt,emergency_restart,reboot_ksysfs_init,__hw_protection_trigger,hw_failure_emergency_action_func,setup_userns_sysctls,__resched_curr,__schedule,kick_process,sched_fork,__setscheduler_class,rt_mutex_setprio,init_idle,sched_init,pick_next_task_fair,__sched_setscheduler,do_idle,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,clear_sched_clock_stable,set_sched_topology,build_sched_domains,__initstub__kmod_rtmutex_api__315_32_init_rtmutex_sysctl4,printk_late_init,printk_sysctl_init,alloc_desc,check_irq_resend,irq_set_chip,irq_domain_set_info,irq_domain_set_hwirq_and_chip,irq_domain_reset_irq_data,irq_domain_free_irqs_common,register_irq_proc,init_irq_proc,synchronize_rcu_tasks,call_rcu_tasks,show_rcu_tasks_classic_gp_kthread,rcu_tasks_torture_stats_print,rcu_barrier_tasks,get_rcu_tasks_gp_kthread,rcu_spawn_tasks_kthread,rcu_tasks_postscan,tasks_rcu_exit_srcu_stall,exit_tasks_rcu_start,exit_tasks_rcu_finish,show_rcu_tasks_gp_kthreads,tasks_cblist_init_generic,show_rcu_gp_kthreads,__initstub__kmod_tree__724_50_init_rcu_stall_sysctl4,__initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly,__initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly,read_persistent_wall_and_boot_offset,sync_hw_clock,clocksource_watchdog,__clocksource_unstable,alarmtimer_init,smp_call_on_cpu_callback,__smp_call_single_queue,__flush_smp_call_function_queue,smp_init,__initstub__kmod_kallsyms__556_937_kallsyms_init6,register_ftrace_direct,update_ftrace_direct_add,update_ftrace_direct_del,ftrace_create_filter_files,ftrace_pid_follow_fork,clear_ftrace_pids,ftrace_init_tracefs,pid_write,ftrace_init_dyn_tracefs,allocate_trace_buffer,init_tracer_tracefs,tracing_set_clock,tracing_splice_read_pipe,tracer_init_tracefs_work_func,__initstub__kmod_trace__451_175_init_trace_sysctls4,register_stat_tracer,init_trace_printk_function_export,tracing_start_sched_switch,tracing_stop_sched_switch,ftrace_create_function_files,register_ftrace_graph,unregister_ftrace_graph,event_create_dir,event_callback,trace_format_open,system_callback,trace_event_follow_fork,create_event_toplevel_files,events_callback,__ftrace_clear_event_pids,event_pid_write,event_trace_init,ftrace_event_is_function,perf_trace_event_init,process_preds,ftrace_profile_set_filter,event_trigger_open,trace_raw_output_pm_qos_update_flags,init_dynamic_event,find_fetch_type,init_uprobe_trace,probes_profile_seq_show,probes_open,probes_seq_show,create_or_delete_trace_uprobe,alloc_trace_uprobe,register_trace_uprobe,find_probe_event,create_local_trace_uprobe,bpf_fill_super,bpf_mkdir,bpf_mkmap,bpf_tramp_image_put,__bpf_tramp_image_release,__bpf_tramp_image_put_rcu_tasks,btf_vmlinux_init,perf_event_free_bpf_prog,_free_event,__initstub__kmod_core__571_615_init_events_core_sysctls1,__perf_event_set_bpf_prog,perf_ioctl,perf_event_init,pagecache_init,oom_init,page_writeback_init,swap_setup,kswapd_init,__shmem_file_setup,shmem_get_inode,shmem_symlink,shmem_fill_super,shmem_init,__initstub__kmod_util__484_898_init_vm_util_sysctls4,init_mm_internals,start_shepherd_timer,page_alloc_init_late,handle_mm_fault,__initstub__kmod_memory__547_144_init_mm_sysctl4,__x64_sys_mincore,_install_special_mapping,mmap_init,__vmalloc_node_range_noprof,page_alloc_sysctl_init,__initstub__kmod_file_table__446_176_init_fs_stat_sysctls5,init_pipe_fs,create_pipe_files,anon_pipe_write,__initstub__kmod_namei__483_1249_init_fs_namei_sysctls5,init_fs_dcache_sysctls,init_special_inode,__initstub__kmod_namespace__543_6532_init_fs_namespace_sysctls5,init_mount_tree,make_empty_dir_inode,nsfs_init,nsfs_init_fs_context,pidfs_init,pidfs_init_fs_context,mounts_open_common,anon_inode_init,create_elf_tables,__initstub__kmod_sysctls__82_37_init_fs_sysctlsearly,pid_maps_open,pid_smaps_open,smap_gather_stats,clear_refs_write,pagemap_read,do_pagemap_cmd,proc_get_inode,proc_fill_super,proc_root_getattr,proc_tgid_base_readdir,proc_map_files_instantiate,proc_task_instantiate,proc_tid_base_readdir,proc_tid_base_lookup,proc_pid_instantiate,proc_tgid_base_lookup,__xlate_proc_name,__proc_create,_proc_mkdir,proc_create_single_data,proc_create_reg,proc_create_seq_private,proc_fd_instantiate,proc_fdinfo_instantiate,__initstub__kmod_proc__348_28_proc_cpuinfo_init5,__initstub__kmod_proc__299_216_proc_stat_init5,proc_ns_instantiate,proc_ns_dir_lookup,proc_sys_init,proc_sys_make_inode,kernfs_get_tree,kernfs_get_inode,init_devpts_fs,ramfs_get_inode,tracefs_start_creating,tracefs_init,tracefs_remove,sha256_mod_init,acpi_os_signal,acpi_dev_present,acpi_dev_get_next_match_dev,acpi_bus_for_each_dev,acpi_bus_init,sb_notify_work,__acpi_bus_register_driver,acpi_scan_drop_device,acpi_init_device_object,acpi_ec_init,acpi_platform_device_remove_notify,__initstub__kmod_acpi__189_195_ged_driver_init6,acpi_sysfs_add_hotplug_profile,acpi_nondev_subnode_extract,acpi_ns_simple_repair,acpi_ns_complex_repairs,acpi_ac_init,acpi_button_init,__initstub__kmod_fan__222_697_acpi_fan_driver_init6,acpi_processor_driver_exit,acpi_processor_driver_init,container_device_attach,acpi_thermal_init,acpi_battery_init,tty_cdev_add,tty_open,tty_default_fops,tty_init,unix98_pty_init,uart_register_driver,serial8250_unregister_port,serial8250_setup_port,serial8250_init,serial8250_init_port,chr_dev_init,memory_open,__initstub__kmod_random__542_1711_random_sysctls_init6,device_del,device_remove_attrs,device_initialize,device_add,get_device_parent,device_add_attrs,device_link_add,devlink_class_init,device_links_driver_bound,fw_devlink_drivers_done,fw_devlink_probing_done,devices_init,device_change_owner,bus_register,bus_unregister,add_probe_files,remove_probe_files,bus_add_device,bus_remove_device,bus_add_driver,bus_remove_driver,buses_init,wait_for_device_probe,driver_deferred_probe_trigger,really_probe,device_remove,__initstub__kmod_dd__338_371_deferred_probe_initcall7,deferred_probe_timeout_work_func,deferred_probe_extend_timeout,platform_find_device_by_driver,platform_dev_attrs_visible,platform_device_add,__platform_register_drivers,__platform_driver_register,__platform_driver_probe,platform_bus_init,register_cpu,cpu_dev_init,cpu_register_vulnerabilities,driver_init,container_dev_init,swnode_register,faux_device_create_with_groups,faux_bus_init,auxiliary_device_init,__auxiliary_driver_register,auxiliary_bus_init,devtmpfs_init,serio_exit,serio_queue_event,__serio_register_port,drvctl_store,__serio_register_driver,serio_init,i8042_exit,i8042_init,input_exit,input_allocate_device,input_init,input_proc_init,psmouse_exit,psmouse_attr_show_helper,psmouse_attr_set_helper,psmouse_attr_set_protocol,psmouse_protocol_by_name,psmouse_switch_protocol,psmouse_apply_defaults,psmouse_try_protocol,psmouse_get_maxproto,__initstub__kmod_psmouse__335_2034_psmouse_init6,synaptics_init_ps2,synaptics_disconnect,ps2pp_detect,ps2pp_disconnect,trackpoint_detect,trackpoint_disconnect,trackpoint_is_attr_visible,cpufreq_unregister_driver,cpufreq_register_driver,cpufreq_core_init,amd_pstate_init,intel_pstate_sysfs_expose_params,cpuidle_add_interface,clockevent_i8253_init,kset_create_and_add,kobject_create_and_add"
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,seconds,161.43867135047913
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/extract-class.json.gz,0,json,stderr,"WK_EXTRACT_PEAK_KIB 2422744
+"
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv.length,6
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv[0],opt-18
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-initializer-storage-20261016/before.so
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-initializer-storage-20261016/units/2005.bc
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv[4],-o
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,argv[5],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-native.bc
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,seconds,0.2735626697540283
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-initializer-storage-20261016/lapic-native-import.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv.length,7
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[0],llc-18
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[3],-filetype=obj
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.bc
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[5],-o
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.o
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,rc,-6
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,seconds,0.24367856979370117
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/lapic-codegen.json.gz,0,json,stderr,"LLVM ERROR: Not supported instr: <MCInst 26>
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v4 -filetype=obj /workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.bc -o /workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.o
+1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.bc'.
+2.	Running pass 'BPF Assembly Printer' on function '@lapic_init_clockevent'"
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,argv.length,4
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,argv[0],llvm-diff-18
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-native.bc
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.bc
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,argv[3],lapic_init_clockevent
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,seconds,0.060639381408691406
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/lapic-instruction-diff.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/inputs.json.gz,0,json,head,44eeb3696b67228bba099678c237d5ad849f5373
+sc-initializer-storage-20261016/inputs.json.gz,0,json,kernel,956ca7dc8a4727c2f8a12385cffc9cccae393773
+sc-initializer-storage-20261016/inputs.json.gz,0,json,canonical_copies,0
+sc-initializer-storage-20261016/inputs.json.gz,0,json,selected_functions.length,1
+sc-initializer-storage-20261016/inputs.json.gz,0,json,selected_functions[0],lapic_init_clockevent
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv.length,21
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[0],clang++-18
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[1],-O0
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-initializer-storage-20261016/residual.cpp
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[3],-o
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/residual
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[5],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[6],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/lib
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[7],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/include
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[8],-I/usr/lib/llvm-18/include
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[9],-std=c++17
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[10],-fno-exceptions
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[11],-funwind-tables
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[12],-D_GNU_SOURCE
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[13],-D__STDC_CONSTANT_MACROS
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[14],-D__STDC_FORMAT_MACROS
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[15],-D__STDC_LIMIT_MACROS
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[16],-L/usr/lib/llvm-18/lib
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[17],-lLLVM-18
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[18],-l:libbpf.so.1
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[19],-lelf
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,argv[20],-lz
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,seconds,21.823375701904297
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/residual-reader-build.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv.length,7
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[0],opt-18
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-initializer-storage-20261016/storage.so
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[2],-load-pass-plugin=/workspaces/repository/.build/sc-initializer-storage-20261016/before.so
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[3],"-passes=ebpfos-native-kernel-globals,ebpfos-btf-object-types,verify"
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-native.bc
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[5],-o
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,argv[6],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-current.bc
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,seconds,1.196474313735962
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,stdout,"{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+sc-initializer-storage-20261016/lapic-current-order.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv.length,6
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv[1],--input
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv[3],--out
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/units
+sc-initializer-storage-20261016/extract.json.gz,0,json,argv[5],--select-function=lapic_init_clockevent
+sc-initializer-storage-20261016/extract.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/extract.json.gz,0,json,stdout,"2005
+"
+sc-initializer-storage-20261016/extract.json.gz,0,json,stderr,"WK_EXTRACT_PEAK_KIB 1371996
+"
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,argv.length,3
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,argv[0],python3
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,argv[1],-c
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,argv[2],"import unittest
+from unittest.mock import patch
+import test_pipeline,run
+original=run.stages
+def wrong(*args):
+    stages=original(*args)
+    storage=next(x for x in stages if x[0]=='kernel-globals')
+    stages=[x for x in stages if x[0]!='kernel-globals']
+    position=next(i for i,x in enumerate(stages) if x[0]=='types')
+    stages.insert(position+1,storage)
+    return stages
+with patch.object(run,'stages',side_effect=wrong):
+    result=unittest.TextTestRunner().run(unittest.TestSuite([test_pipeline.PipelineRecovery('test_callback_initializer_storage_precedes_native_address_rejection')]))
+    raise SystemExit(not result.wasSuccessful())
+"
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,rc,1
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,seconds,0.1688218116760254
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/ordering-negative-control.json.gz,0,json,stderr,"F
+======================================================================
+FAIL: test_callback_initializer_storage_precedes_native_address_rejection (test_pipeline.PipelineRecovery.test_callback_initializer_storage_precedes_native_address_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ""/workspaces/repository/.build/sc-initializer-storage-20261016/runner/experiments/wk-whole-kernel/test_pipeline.py"", line 94, in test_callback_initializer_storage_precedes_native_address_rejection
+    self.assertLess(storage[0],position)
+AssertionError: 8 not less than 7
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+"
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv.length,21
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[0],clang++-18
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[1],-O0
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[2],/tmp/sc-initializer-storage-class.cpp
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[3],-o
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/class-reader
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[5],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[6],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/lib
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[7],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/include
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[8],-I/usr/lib/llvm-18/include
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[9],-std=c++17
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[10],-fno-exceptions
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[11],-funwind-tables
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[12],-D_GNU_SOURCE
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[13],-D__STDC_CONSTANT_MACROS
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[14],-D__STDC_FORMAT_MACROS
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[15],-D__STDC_LIMIT_MACROS
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[16],-L/usr/lib/llvm-18/lib
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[17],-lLLVM-18
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[18],-l:libbpf.so.1
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[19],-lelf
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,argv[20],-lz
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,seconds,24.83588171005249
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/class-reader-build.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,argv.length,4
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,argv[0],/workspaces/repository/.build/sc-initializer-storage-20261016/inspect
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-initializer-storage-20261016/units/2005.bc
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,argv[2],/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-initializer-storage-20261016/lapic-bound.bc
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,seconds,0.5236644744873047
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,stdout,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":25815,""storage_view"":true,""symbol"":""lapic_timer_period"",""value"":71381,""var"":58665},{""status"":""typed kernel symbol"",""storage"":48857,""storage_view"":false,""symbol"":""lapic_clockevent"",""value"":48857,""var"":58653},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.19.2595""},{""status"":""source initializer only"",""symbol"":"".str.19.2595""}],""unbound"":[]}
+"
+sc-initializer-storage-20261016/lapic-existing-storage-proof.json.gz,0,json,stderr,
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv.length,21
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[0],clang++-18
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[1],-O0
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-initializer-storage-20261016/inspect.cpp
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[3],-o
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-initializer-storage-20261016/inspect
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[5],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[6],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/lib
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[7],-I/workspaces/repository/.build/sc-initializer-storage-20261016/source/kernel/tools/include
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[8],-I/usr/lib/llvm-18/include
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[9],-std=c++17
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[10],-fno-exceptions
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[11],-funwind-tables
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[12],-D_GNU_SOURCE
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[13],-D__STDC_CONSTANT_MACROS
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[14],-D__STDC_FORMAT_MACROS
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[15],-D__STDC_LIMIT_MACROS
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[16],-L/usr/lib/llvm-18/lib
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[17],-lLLVM-18
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[18],-l:libbpf.so.1
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[19],-lelf
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,argv[20],-lz
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,rc,0
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,seconds,18.441805124282837
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,stdout,
+sc-initializer-storage-20261016/inspect-build.json.gz,0,json,stderr,
+sc-initializer-storage-20261016:artifact-counts,0,json,regular_files,21
+sc-initializer-storage-20261016:artifact-counts,0,json,member_bytes,131483596
+sc-initializer-storage-20261016:artifact-counts,0,json,extensions..gz,21

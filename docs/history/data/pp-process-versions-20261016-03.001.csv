@@ -1,0 +1,48 @@
+member,line_in_preview,record,key,value
+pp-process-versions-20261016-03/gcc-version.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+pp-process-versions-20261016-03/gcc-version.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/gcc-version.log.gz,2,observation,text,gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+pp-process-versions-20261016-03/gcc-version.log.gz,3,observation,text,"Copyright (C) 2023 Free Software Foundation, Inc."
+pp-process-versions-20261016-03/gcc-version.log.gz,4,observation,text,This is free software; see the source for copying conditions.  There is NO
+pp-process-versions-20261016-03/gcc-version.log.gz,5,observation,text,warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+pp-process-versions-20261016-03/worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/pp-process-versions/worker.c"", ""-o"", ""/workspaces/repository/.build/pp-process-versions-20261016/worker""], ""rc"": 0}"
+pp-process-versions-20261016-03/worker-build.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/deny-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-DSPLIT_RESULT=-22"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-process-versions-20261016/deny.o""], ""rc"": 0}"
+pp-process-versions-20261016-03/deny-build.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/deny-build.log.gz,1,field,DSPLIT_RESULT,"-22"","
+pp-process-versions-20261016-03/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/pp-process-versions/control.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-process-versions-20261016/control""], ""rc"": 0}"
+pp-process-versions-20261016-03/control-build.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/context.json.gz,0,json,kernel_commit,956ca7dc8a4727c2f8a12385cffc9cccae393773
+pp-process-versions-20261016-03/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+pp-process-versions-20261016-03/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+pp-process-versions-20261016-03/context.json.gz,0,json,contract_sha256,d3166ec385fb02d8ab534eb96f27743785df21b1d87aab66a3e6c9426754d9a0
+pp-process-versions-20261016-03/context.json.gz,0,json,kernel_compile,"#define UTS_MACHINE		""x86_64""
+#define LINUX_COMPILE_BY	""root""
+#define LINUX_COMPILE_HOST	""coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5""
+#define LINUX_COMPILER		""gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42""
+"
+pp-process-versions-20261016-03/context.json.gz,0,json,scope,private VMA split policies; original may_split caller; RT cold function contract; no whole-image batch
+pp-process-versions-20261016-03/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/.build/pp-process-versions-20261016"", ""modules"", ""-j2""], ""rc"": 0}"
+pp-process-versions-20261016-03/module-build.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/module-build.log.gz,1,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64"","
+pp-process-versions-20261016-03/module-build.log.gz,1,field,M,"/workspaces/repository/.build/pp-process-versions-20261016"","
+pp-process-versions-20261016-03/allow-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-DSPLIT_RESULT=0"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-process-versions-20261016/allow.o""], ""rc"": 0}"
+pp-process-versions-20261016-03/allow-build.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/allow-build.log.gz,1,field,DSPLIT_RESULT,"0"","
+pp-process-versions-20261016-03/clang-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+pp-process-versions-20261016-03/clang-version.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/clang-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+pp-process-versions-20261016-03/clang-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+pp-process-versions-20261016-03/clang-version.log.gz,4,observation,text,Thread model: posix
+pp-process-versions-20261016-03/clang-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+pp-process-versions-20261016-03/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-process-versions-20261016/probe.o""], ""rc"": 0}"
+pp-process-versions-20261016-03/module-disassembly.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/module-disassembly.log.gz,880,observation,text,a7c: R_X86_64_PLT32	__stack_chk_fail-0x4
+pp-process-versions-20261016-03/deny-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-process-versions-20261016/deny.o""], ""rc"": 0}"
+pp-process-versions-20261016-03/deny-bytecode.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/allow-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-process-versions-20261016/allow.o""], ""rc"": 0}"
+pp-process-versions-20261016-03/allow-bytecode.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-03/failure.log.gz,9,observation,text,FileExistsError: [Errno 17] File exists: '/workspaces/repository/.build/pp-process-versions-20261016/compiled-guest/fs'
+pp-process-versions-20261016-03:artifact-counts,0,json,regular_files,25
+pp-process-versions-20261016-03:artifact-counts,0,json,member_bytes,2750716
+pp-process-versions-20261016-03:artifact-counts,0,json,extensions..gz,25

@@ -1,0 +1,141 @@
+member,line_in_preview,record,key,value
+pp-process-versions-20261016-01/matching-header-module-types.log.gz,1,observation,text,"{""argv"": [""pahole"", ""-C"", ""bpf_prog_aux"", "".build/pp-process-versions-20261016/probe.ko""], ""rc"": 0}"
+pp-process-versions-20261016-01/matching-header-module-types.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-01/module-build.log,7,repeated_observation,occurrences,2
+pp-process-versions-20261016-01/module-build.log,7,repeated_observation,last_source_line,10
+pp-process-versions-20261016-01/module-build.log,2,observation,text,probe.c:24:13: error: implicit declaration of function ‘btf_type_is_modifier’; did you mean ‘btf_type_skip_modifiers’? [-Werror=implicit-function-declaration]
+pp-process-versions-20261016-01/module-build.log,2,field,Werror,implicit-function-declaration]
+pp-process-versions-20261016-01/module-build.log,6,observation,text,probe.c:25:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+pp-process-versions-20261016-01/module-build.log,6,field,Werror,misleading-indentation]
+pp-process-versions-20261016-01/module-build.log,7,observation,text,25 |  if(result)*result=id;return t;
+pp-process-versions-20261016-01/module-build.log,7,field,result,id;return
+pp-process-versions-20261016-01/module-build.log,13,observation,text,probe.c:102:149: error: ‘no_llseek’ undeclared here (not in a function); did you mean ‘noop_llseek’?
+pp-process-versions-20261016-01/module-build.log,18,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+pp-process-versions-20261016-01/module-build.log,19,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+pp-process-versions-20261016-01/module-build.log,20,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+pp-process-versions-20261016-01/module-build.log,21,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+pp-process-versions-20261016-01/source-codegen.log,1,observation,text,llc-18: error: llc-18: .build/pp-process-versions-20261016/final-source-deny.bc: error: Could not open input file: No such file or directory
+pp-process-versions-20261016-01/runner-03.log,12,observation,text,FileExistsError: [Errno 17] File exists: '/workspaces/repository/.build/pp-process-versions-20261016/compiled-guest/fs'
+pp-process-versions-20261016-01/runner-07.log,8,observation,text,RuntimeError: compiled control rc=b'6'
+pp-process-versions-20261016-01/runner-07.log,8,field,rc,b'6'
+pp-process-versions-20261016-01/source-elf.log,1,observation,text,opt-18: .build/pp-process-versions-20261016/source-deny.bc: error: Could not open input file: No such file or directory
+pp-process-versions-20261016-01/runner-06.log,8,observation,text,RuntimeError: compiled control rc=b'7'
+pp-process-versions-20261016-01/runner-06.log,8,field,rc,b'7'
+pp-process-versions-20261016-01/image-types.log.gz,1,observation,text,"{""argv"": [""pahole"", ""-C"", ""bpf_prog_aux"", "".build/kvm-test-kernel-x86_64/vmlinux""], ""rc"": 0}"
+pp-process-versions-20261016-01/image-types.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-01/current-header-module-types.log.gz,1,observation,text,"{""argv"": [""pahole"", ""-C"", ""bpf_prog_aux"", "".build/pp-process-versions-20261016/wrong-header-probe.ko""], ""rc"": 0}"
+pp-process-versions-20261016-01/current-header-module-types.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,.length,6
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[0].section,.text
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[0].before_bytes,3705
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[0].after_bytes,3705
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[0].equal,true
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[1].section,.text.bpf_ebpfos_function_entries_open_many
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[1].before_bytes,112
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[1].after_bytes,112
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[1].equal,true
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[2].section,.text.bpf_ebpfos_function_entries_open
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[2].before_bytes,256
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[2].after_bytes,256
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[2].equal,true
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[3].section,.text.bpf_ebpfos_function_entries_switch
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[3].before_bytes,129
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[3].after_bytes,129
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[3].equal,true
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[4].section,.text.bpf_ebpfos_function_entries_state
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[4].before_bytes,114
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[4].after_bytes,114
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[4].equal,true
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[5].section,.init.text
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[5].before_bytes,23
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[5].after_bytes,23
+pp-process-versions-20261016-01/contract-code.json.gz,0,json,[5].equal,true
+pp-process-versions-20261016-01/runner-05.log,8,observation,text,RuntimeError: compiled control rc=b'7'
+pp-process-versions-20261016-01/runner-05.log,8,field,rc,b'7'
+pp-process-versions-20261016-01/runner-08.log,1,observation,text,compiled KVM passed
+pp-process-versions-20261016-01/contract-before.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-nostdinc"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/arch/x86/include"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/include"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/arch/x86/include/uapi"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi"", ""-include"", ""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/linux/compiler-version.h"", ""-include"", ""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/linux/kconfig.h"", ""-include"", ""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""--target=x86_64-linux-gnu"", ""-fintegrated-as"", ""-Werror=unknown-warning-option"", ""-Werror=ignored-optimization-argument"", ""-Werror=option-ignored"", ""-Werror=unused-command-line-argument"", ""-fmacro-prefix-map=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/="", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-common"", ""-fno-PIE"", ""-fno-strict-aliasing"", ""-std=gnu11"", ""-fms-extensions"", ""-Wno-gnu"", ""-Wno-microsoft-anon-tag"", ""-mno-sse"", ""-mno-mmx"", ""-mno-sse2"", ""-mno-3dnow"", ""-mno-avx"", ""-mno-sse4a"", ""-fcf-protection=branch"", ""-fno-jump-tables"", ""-m64"", ""-falign-loops=1"", ""-mno-80387"", ""-mno-fp-ret-in-387"", ""-mstack-alignment=8"", ""-mskip-rax-setup"", ""-march=x86-64"", ""-mtune=generic"", ""-mno-red-zone"", ""-mcmodel=kernel"", ""-Wno-sign-compare"", ""-fno-asynchronous-unwind-tables"", ""-fno-delete-null-pointer-checks"", ""-Os"", ""-fno-stack-protector"", ""-ftrivial-auto-var-init=zero"", ""-fno-stack-clash-protection"", ""-pg"", ""-mfentry"", ""-DCC_USING_NOP_MCOUNT"", ""-DCC_USING_FENTRY"", ""-fno-lto"", ""-fvisibility=hidden"", ""-falign-functions=16"", ""-fstrict-flex-arrays=3"", ""-fno-strict-overflow"", ""-fno-stack-check"", ""-fno-builtin-wcslen"", ""-Wall"", ""-Wextra"", ""-Wundef"", ""-Werror=implicit-function-declaration"", ""-Werror=implicit-int"", ""-Werror=return-type"", ""-Werror=strict-prototypes"", ""-Wno-format-security"", ""-Wno-trigraphs"", ""-Wno-frame-address"", ""-Wno-address-of-packed-member"", ""-Wmissing-declarations"", ""-Wmissing-prototypes"", ""-Wframe-larger-than=1280"", ""-Wno-format-overflow-non-kprintf"", ""-Wno-format-truncation-non-kprintf"", ""-Wno-type-limits"", ""-Wno-pointer-sign"", ""-Wcast-function-type"", ""-Wimplicit-fallthrough"", ""-Werror=date-time"", ""-Werror=incompatible-pointer-types"", ""-Wenum-conversion"", ""-Wunused"", ""-Wno-unused-but-set-variable"", ""-Wno-unused-const-variable"", ""-Wno-format-overflow"", ""-Wno-override-init"", ""-Wno-pointer-to-enum-cast"", ""-Wno-tautological-constant-out-of-range-compare"", ""-Wno-unaligned-access"", ""-Wno-enum-compare-conditional"", ""-Wno-missing-field-initializers"", ""-Wno-shift-negative-value"", ""-Wno-enum-enum-conversion"", ""-Wno-sign-compare"", ""-Wno-unused-parameter"", ""-g"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/kernel/ebpfos"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/kernel/ebpfos"", ""-DKBUILD_MODFILE=\""kernel/ebpfos/native_set\"""", ""-DKBUILD_BASENAME=\""native_set\"""", ""-DKBUILD_MODNAME=\""native_set\"""", ""-D__KBUILD_MODNAME=native_set"", ""-I/workspaces/repository/kernel/kernel/ebpfos"", ""-c"", ""/workspaces/repository/.build/pp-process-versions-20261016/contract-before.c"", ""-o"", ""/workspaces/repository/.build/pp-process-versions-20261016/contract-before.o""], ""rc"": 0}"
+pp-process-versions-20261016-01/contract-before.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,target,"x86_64-linux-gnu"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"unknown-warning-option"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"ignored-optimization-argument"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"option-ignored"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"unused-command-line-argument"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,fmacro-prefix-map,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/="","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,std,"gnu11"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,fcf-protection,"branch"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,falign-loops,"1"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,mstack-alignment,"8"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,march,"x86-64"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,mtune,"generic"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,mcmodel,"kernel"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,ftrivial-auto-var-init,"zero"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,fvisibility,"hidden"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,falign-functions,"16"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,fstrict-flex-arrays,"3"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"implicit-function-declaration"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"implicit-int"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"return-type"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"strict-prototypes"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Wframe-larger-than,"1280"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"date-time"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,Werror,"incompatible-pointer-types"","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,DKBUILD_MODFILE,"\""kernel/ebpfos/native_set\"""","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,DKBUILD_BASENAME,"\""native_set\"""","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,DKBUILD_MODNAME,"\""native_set\"""","
+pp-process-versions-20261016-01/contract-before.log.gz,1,field,D__KBUILD_MODNAME,"native_set"","
+pp-process-versions-20261016-01/module-build-02.log,2,observation,text,probe.c:24:14: error: implicit declaration of function ‘btf_type_is_mod’; did you mean ‘btf_type_is_fwd’? [-Werror=implicit-function-declaration]
+pp-process-versions-20261016-01/module-build-02.log,2,field,Werror,implicit-function-declaration]
+pp-process-versions-20261016-01/module-build-02.log,7,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+pp-process-versions-20261016-01/module-build-02.log,8,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+pp-process-versions-20261016-01/module-build-02.log,9,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+pp-process-versions-20261016-01/module-build-02.log,10,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+pp-process-versions-20261016-01/runner.log,1,observation,text,native KVM passed
+pp-process-versions-20261016-01/runner.log,9,observation,text,RuntimeError: compiled control rc=b'21'
+pp-process-versions-20261016-01/runner.log,9,field,rc,b'21'
+pp-process-versions-20261016-01/runner-10.log,1,observation,text,native KVM passed
+pp-process-versions-20261016-01/runner-10.log,9,observation,text,RuntimeError: compiled control rc=b'7'
+pp-process-versions-20261016-01/runner-10.log,9,field,rc,b'7'
+pp-process-versions-20261016-01/contract-after.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-nostdinc"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/arch/x86/include"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/include"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/arch/x86/include/uapi"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi"", ""-include"", ""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/linux/compiler-version.h"", ""-include"", ""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/linux/kconfig.h"", ""-include"", ""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""--target=x86_64-linux-gnu"", ""-fintegrated-as"", ""-Werror=unknown-warning-option"", ""-Werror=ignored-optimization-argument"", ""-Werror=option-ignored"", ""-Werror=unused-command-line-argument"", ""-fmacro-prefix-map=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/="", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-common"", ""-fno-PIE"", ""-fno-strict-aliasing"", ""-std=gnu11"", ""-fms-extensions"", ""-Wno-gnu"", ""-Wno-microsoft-anon-tag"", ""-mno-sse"", ""-mno-mmx"", ""-mno-sse2"", ""-mno-3dnow"", ""-mno-avx"", ""-mno-sse4a"", ""-fcf-protection=branch"", ""-fno-jump-tables"", ""-m64"", ""-falign-loops=1"", ""-mno-80387"", ""-mno-fp-ret-in-387"", ""-mstack-alignment=8"", ""-mskip-rax-setup"", ""-march=x86-64"", ""-mtune=generic"", ""-mno-red-zone"", ""-mcmodel=kernel"", ""-Wno-sign-compare"", ""-fno-asynchronous-unwind-tables"", ""-fno-delete-null-pointer-checks"", ""-Os"", ""-fno-stack-protector"", ""-ftrivial-auto-var-init=zero"", ""-fno-stack-clash-protection"", ""-pg"", ""-mfentry"", ""-DCC_USING_NOP_MCOUNT"", ""-DCC_USING_FENTRY"", ""-fno-lto"", ""-fvisibility=hidden"", ""-falign-functions=16"", ""-fstrict-flex-arrays=3"", ""-fno-strict-overflow"", ""-fno-stack-check"", ""-fno-builtin-wcslen"", ""-Wall"", ""-Wextra"", ""-Wundef"", ""-Werror=implicit-function-declaration"", ""-Werror=implicit-int"", ""-Werror=return-type"", ""-Werror=strict-prototypes"", ""-Wno-format-security"", ""-Wno-trigraphs"", ""-Wno-frame-address"", ""-Wno-address-of-packed-member"", ""-Wmissing-declarations"", ""-Wmissing-prototypes"", ""-Wframe-larger-than=1280"", ""-Wno-format-overflow-non-kprintf"", ""-Wno-format-truncation-non-kprintf"", ""-Wno-type-limits"", ""-Wno-pointer-sign"", ""-Wcast-function-type"", ""-Wimplicit-fallthrough"", ""-Werror=date-time"", ""-Werror=incompatible-pointer-types"", ""-Wenum-conversion"", ""-Wunused"", ""-Wno-unused-but-set-variable"", ""-Wno-unused-const-variable"", ""-Wno-format-overflow"", ""-Wno-override-init"", ""-Wno-pointer-to-enum-cast"", ""-Wno-tautological-constant-out-of-range-compare"", ""-Wno-unaligned-access"", ""-Wno-enum-compare-conditional"", ""-Wno-missing-field-initializers"", ""-Wno-shift-negative-value"", ""-Wno-enum-enum-conversion"", ""-Wno-sign-compare"", ""-Wno-unused-parameter"", ""-g"", ""-I/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/kernel/ebpfos"", ""-I/var/tmp/sc-native-inline-cr4-20261012/image/kernel/ebpfos"", ""-DKBUILD_MODFILE=\""kernel/ebpfos/native_set\"""", ""-DKBUILD_BASENAME=\""native_set\"""", ""-DKBUILD_MODNAME=\""native_set\"""", ""-D__KBUILD_MODNAME=native_set"", ""-I/workspaces/repository/kernel/kernel/ebpfos"", ""-c"", ""/workspaces/repository/.build/pp-process-versions-20261016/contract-after.c"", ""-o"", ""/workspaces/repository/.build/pp-process-versions-20261016/contract-after.o""], ""rc"": 0}"
+pp-process-versions-20261016-01/contract-after.log.gz,1,json_log_field,rc,0
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,target,"x86_64-linux-gnu"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"unknown-warning-option"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"ignored-optimization-argument"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"option-ignored"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"unused-command-line-argument"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,fmacro-prefix-map,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/kernel-source/="","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,std,"gnu11"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,fcf-protection,"branch"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,falign-loops,"1"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,mstack-alignment,"8"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,march,"x86-64"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,mtune,"generic"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,mcmodel,"kernel"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,ftrivial-auto-var-init,"zero"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,fvisibility,"hidden"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,falign-functions,"16"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,fstrict-flex-arrays,"3"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"implicit-function-declaration"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"implicit-int"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"return-type"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"strict-prototypes"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Wframe-larger-than,"1280"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"date-time"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,Werror,"incompatible-pointer-types"","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,DKBUILD_MODFILE,"\""kernel/ebpfos/native_set\"""","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,DKBUILD_BASENAME,"\""native_set\"""","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,DKBUILD_MODNAME,"\""native_set\"""","
+pp-process-versions-20261016-01/contract-after.log.gz,1,field,D__KBUILD_MODNAME,"native_set"","
+pp-process-versions-20261016-01/runner-04.log,8,observation,text,RuntimeError: compiled control rc=b'7'
+pp-process-versions-20261016-01/runner-04.log,8,field,rc,b'7'
+pp-process-versions-20261016-01/runner-09.log,1,observation,text,native KVM passed
+pp-process-versions-20261016-01/runner-09.log,2,observation,text,compiled KVM passed
+pp-process-versions-20261016-01/source-tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""experiments/pp-process-versions/source_policy.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-o"", "".build/pp-process-versions-20261016/source-policy""], ""rc"": 1}"
+pp-process-versions-20261016-01/source-tool-build.log.gz,1,json_log_field,rc,1
+pp-process-versions-20261016-01/source-tool-build.log.gz,1,field,std,"c++17"","
+pp-process-versions-20261016-01/source-tool-build.log.gz,1,field,std,"c++17"","
+pp-process-versions-20261016-01/source-tool-build.log.gz,2,observation,text,experiments/pp-process-versions/source_policy.cpp:48:19: error: use of undeclared identifier 'StripDeadDebugInfo'; did you mean 'StripDebugInfo'?
+pp-process-versions-20261016-01/source-tool-build.log.gz,9,observation,text,1 error generated.
+pp-process-versions-20261016-01:artifact-counts,0,json,regular_files,27
+pp-process-versions-20261016-01:artifact-counts,0,json,member_bytes,24306
+pp-process-versions-20261016-01:artifact-counts,0,json,extensions..log,20
+pp-process-versions-20261016-01:artifact-counts,0,json,extensions..gz,7
