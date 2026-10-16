@@ -1,0 +1,5 @@
+arm,version,windows,calls_per_window,total_calls,tsc_khz,median_cycles_per_call,median_ns_per_call,p99_window_ns_per_call,max_window_ns_per_call,scope
+native,0,1024,1024,1048576,2200000,28.466796875,12.939453125,67.021484375,543.57421875,existing indirect callback + loop; one resident copy; batch tail
+native,1,1024,1024,1048576,2200000,28.466796875,12.939453125,78.095703125,1384.74609375,existing indirect callback + loop; one resident copy; batch tail
+compiled,0,1024,1024,1048576,2200000,24.384765625,11.083984375,68.45703125,91.46484375,existing indirect callback + loop; one resident copy; batch tail
+compiled,1,1024,1024,1048576,2200000,24.384765625,11.083984375,69.16015625,115.673828125,existing indirect callback + loop; one resident copy; batch tail

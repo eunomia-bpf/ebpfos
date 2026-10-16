@@ -24,7 +24,8 @@ int main(int argc,char **argv)
  for(unsigned i=0;i<12288;i++)p[i]=(unsigned char)(i*17+3);
  if(write(ready,"r",1)!=1)return 4;char token;if(read(release,&token,1)!=1)return 5;
  unsigned tests=0;for(unsigned i=0;i<32;i++){
-  if(check(p,version)||munmap(p,12288))return 6;tests++;sched_yield();
+  cpu_set_t mask;CPU_ZERO(&mask);CPU_SET((i+getpid())%4,&mask);
+  if(sched_setaffinity(0,sizeof(mask),&mask) || check(p,version)||munmap(p,12288))return 6;tests++;sched_yield();
   p=mmap(NULL,12288,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);if(p==MAP_FAILED)return 10;
   for(unsigned j=0;j<12288;j++)p[j]=(unsigned char)(j*17+3);
  }

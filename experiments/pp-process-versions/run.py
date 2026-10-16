@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """Focused per-view VMA policy run; Python only builds, transports and reports."""
-import argparse,gzip,hashlib,io,json,shutil,subprocess,sys,tarfile,traceback
+import argparse,gzip,hashlib,io,json,shlex,shutil,subprocess,sys,tarfile,traceback
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 def packed(path,data):
  path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--arm',choices=['all','native','compiled'],default='all');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--arm',choices=['all','native','compiled'],default='all');p.add_argument('--source-bitcode',type=Path);p.add_argument('--elf-plugin',type=Path);a=p.parse_args()
+ if bool(a.source_bitcode)!=bool(a.elf_plugin):p.error('--source-bitcode and --elf-plugin are required together')
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);work=a.work.resolve();work.mkdir(parents=True,exist_ok=True)
  def command(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True);packed(out/(label+'.log.gz'),json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr)
   if r.returncode:raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
   return r.stdout
  try:
-  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py']:
+  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp']:
    packed(out/(name+'.gz'),(HERE/name).read_bytes())
   contract=ROOT/'kernel/kernel/ebpfos/function_contract.h';packed(out/'function_contract.h.gz',contract.read_bytes());shutil.copyfile(contract,work/'function_contract.h')
   for name in ['probe.c','abi.h']:shutil.copyfile(HERE/name,work/name)
@@ -36,6 +37,17 @@ def main():
   for label,result,extra in [('deny',-22,[]),('allow',0,[]),('helper',-22,['-DUSE_HELPER']),('wrong-return',-22,['-DRETURN_TYPE=long'])]:
    command(label+'-build',['clang-18','-target','bpf','-g','-O2','-I',ROOT/'kernel/tools/lib','-I','/usr/include/x86_64-linux-gnu','-DSPLIT_RESULT='+str(result),*extra,'-c',HERE/'policy.bpf.c','-o',work/(label+'.o')])
    command(label+'-bytecode',['llvm-objdump-18','-dr',work/(label+'.o')])
+  if a.source_bitcode:
+   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','ipo'],text=True))
+   command('source-tool-build',['clang++-18','-O2','-std=c++17',HERE/'source_policy.cpp',*flags,'-o',work/'source-policy'])
+   command('source-extract',['llvm-extract-18','--func=special_mapping_split',a.source_bitcode.resolve(),'-o',work/'original-split.bc'])
+   packed(out/'original-split.bc.gz',(work/'original-split.bc').read_bytes())
+   command('source-package',[work/'source-policy',work/'original-split.bc','special_mapping_split',work/'source-deny.bc'])
+   command('source-elf',['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.elf_plugin.resolve()),'-passes=ebpfos-component-elf,verify',work/'source-deny.bc','-o',work/'final-source-deny.bc'])
+   command('source-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',work/'final-source-deny.bc','-o',work/'deny.o'])
+   command('deny-bytecode',['llvm-objdump-18','-dr',work/'deny.o'])
+   packed(out/'source-deny.bc.gz',(work/'source-deny.bc').read_bytes())
+   packed(out/'source-input.json.gz',json.dumps(dict(native_ir=str(a.source_bitcode.resolve()),native_ir_sha256=hashlib.sha256(a.source_bitcode.read_bytes()).hexdigest(),elf_plugin=str(a.elf_plugin.resolve()),elf_plugin_sha256=hashlib.sha256(a.elf_plugin.read_bytes()).hexdigest(),source_symbol='special_mapping_split',source_body_supplied_by_driver=False,compiler_rule='existing lowerAddressValueArguments',variant='allow version remains an intentional private-page policy change')).encode())
   command('worker-build',['gcc','-O2','-static',HERE/'worker.c','-o',work/'worker'])
   command('control-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'control.cpp','/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'])
   for name in ['probe.ko','deny.o','allow.o','helper.o','wrong-return.o','worker','control']:packed(out/(name+'.gz'),(work/name).read_bytes())

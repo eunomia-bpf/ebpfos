@@ -1,0 +1,13 @@
+cohort,structure,field,offset,bytes
+image,bpf_prog_aux,func,296,8
+image,bpf_prog_aux,btf,1112,8
+image,bpf_prog_aux,func_info,1120,8
+image,bpf_prog_aux,func_info_aux,1128,8
+current-header-module,bpf_prog_aux,func,312,8
+current-header-module,bpf_prog_aux,btf,1128,8
+current-header-module,bpf_prog_aux,func_info,1136,8
+current-header-module,bpf_prog_aux,func_info_aux,1144,8
+matching-header-module,bpf_prog_aux,func,296,8
+matching-header-module,bpf_prog_aux,btf,1112,8
+matching-header-module,bpf_prog_aux,func_info,1120,8
+matching-header-module,bpf_prog_aux,func_info_aux,1128,8

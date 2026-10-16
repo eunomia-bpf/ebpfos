@@ -1,0 +1,5 @@
+run,result,cause
+results/pp-process-versions-20261016-10,cold binding refused,BTF invalid; optional BTF discarded; zero independently verified global records; no publication
+results/pp-process-versions-20261016-11,cold binding refused,WK compile-unit debug trimming reduces metadata but synthetic root parameter still unnamed; BTF discarded
+results/pp-process-versions-20261016-12,cold binding refused,named synthetic context accepted BTF; original static debug linkage prevents independent export verification
+results/pp-process-versions-20261016-13,native and compiled KVM pass,existing debug-linkage normalizer makes exported source independently checked; six refusal controls retained

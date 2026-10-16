@@ -159,3 +159,19 @@ and compressed failed objects keep the256→0 missing-name count explicit.
 The October16 [wide-division prototype/attempts](../../experiments/proto/sched-wide-digit-division/analysis.md) repeats this prerequisite in a C++ fixture: an unnamed context parameter emits `Invalid arg#1` and optional BTF fallback. Naming the parameter repairs BTF; an anonymous namespace-scope map type separately has static linkage, so the corrected fixture uses a named map type with external C linkage. These preparation failures execute no arithmetic. The later configured syscall fixture uses a named parameter and matches65,536 separate-native quotient/remainder records; initial receipts remain under results/proto-sched-wide-digit-division-20261016-01/.
 
 The October16 [scheduler word-extraction prototype](../../experiments/proto/sched-word-extraction-width/analysis.md) repeats both C++ fixture prerequisites. An anonymous map type first refuses at libbpf with `unsupported map linkage static`, before verification. A named external-C map then exposes an unnamed context argument: optional BTF is rejected while ordinary scalar bytecode still loads. The final fixture names the context, records a nonzero program BTF ID and matches8,192 separate-native records/65,536 output words per form. Executable sections are identical across the context-name repair; the superseded optional-BTF runs remain distinct from the final evidence. Its real scheduler objects keep their complete BTF/native replacement contracts throughout. Raw: `results/proto-sched-word-extraction-width-20261016-01/`.
+
+## PP extracted-source root, October 16
+
+The [private mapping source step](../../experiments/pp-process-versions/source-analysis.md)
+repeats the missing-name trap on an LLVM-created load root. Runs10/11 lose
+optional BTF; the cold RT contract refuses the loaded program, so no callback
+is published and no independent global verification is claimed. Trimming
+unrelated compile-unit metadata alone does not repair a nameless argument.
+A named context parameter, debug value and retained variable after finalization
+accept BTF in run12. That run still refuses because the original static Linux
+function keeps local debug linkage. The compiler's existing debug-linkage
+normalizer makes the deliberately exported function an independently checked
+global in run13, preserving types/source locations and all checks. The source
+before/after unused-pointer lowering remains one return of-22; the actual KVM
+VMA callbacks and separate native comparisons then pass. Keep these two
+successive preparation prerequisites distinct from verifier semantics.

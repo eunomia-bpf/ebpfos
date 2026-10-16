@@ -1,5 +1,8 @@
 # Private mapping policy versions, October 16
 
+The [source-backed continuation](source-analysis.md) replaces this first step's
+copied baseline body with the original retained Linux IR and adds CPU moves.
+
 Two BusyBox process groups concurrently use different verified versions of a
 VMA split policy in one four-CPU KVM kernel. Four workers and their four forked
 children complete136 policy/data checks. The deny policy returns EINVAL;
