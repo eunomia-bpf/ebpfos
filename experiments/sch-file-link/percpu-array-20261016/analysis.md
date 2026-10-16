@@ -53,4 +53,9 @@ P/RT still need the matching native per-CPU runqueues export: its declaration
 is present but the execution image has no definition;83 unresolved preparations
 stop there. [Affected files](missing-runqueues.csv). P/SC retain other ABI,
 layout and dispatch obligations; U/V retain typed memory/reference obligations.
-The remaining build tree retires after this analysis and extracts are pushed.
+After the feature push in `d10d4ab49`, the final SCH build tree was removed.
+Zero SCH `.build` trees remain and all255 handoff entries still resolve to
+retained artifacts. [Retirement](retirement.csv). The measured compiler is
+LLVM18.1.3/BPFv4; the verifier image is Linux7.1.8, build6, Clang/LLD18.1.3.
+[Actual toolchain strings](toolchain.csv). These identities do not turn the
+historical2,048-subprogram configuration into pristine upstream-budget evidence.

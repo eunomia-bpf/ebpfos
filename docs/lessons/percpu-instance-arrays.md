@@ -14,6 +14,15 @@ The 2026-10-10 WK compilation audit exposes the cost of retiring that representa
 
 The MC diagnostic identified the segmented opcode correctly, but WK assigned the missing typed-storage contract to P merely because it was reported as assembly. [WK routing](../../experiments/wk-whole-kernel/report.py) now assigns that contract to U, its owner in the implementation plan. This repairs ownership reporting; it restores no admission and does not justify reinstating the arrays.
 
+The [October16 SCH product replay](../../experiments/sch-file-link/percpu-array-20261016/analysis.md)
+keeps the original area and CPU selection instead: a checked scalar array
+index selects an existing instruction displacement with the unchanged template.
+The actual counter update now verifies and links, with ten source-derived
+write rows; identical ELF bytes reject when those rows are omitted. This
+recovers one original, not a general array/lifetime or performance proof.
+NULL checks and bounded indices remain separate from template provenance and
+current-CPU identity; no private instance storage is introduced.
+
 ## Options and trade-offs
 
 Per-variable arrays offer straightforward extents and low prototype effort, but lose Linux address arithmetic and need copies/migration with runtime cost. Keeping original areas and a typed section-base producer preserves semantic fidelity and avoids relocation overhead; obtaining a sound stock capability is harder and remains open. Design P4/P6 requires the latter, without verifier changes.
