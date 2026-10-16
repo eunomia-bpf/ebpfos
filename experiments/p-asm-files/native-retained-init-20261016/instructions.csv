@@ -1,0 +1,43 @@
+function,offset,bytes,instruction
+__register_sysctl_init,0,f3 0f 1e fa,endbr64
+__register_sysctl_init,4,0f 1f 44 00 00,"nopl	(%rax,%rax)"
+__register_sysctl_init,9,41 56,pushq	%r14
+__register_sysctl_init,11,53,pushq	%rbx
+__register_sysctl_init,12,48 89 d3,"movq	%rdx, %rbx"
+__register_sysctl_init,15,48 89 f2,"movq	%rsi, %rdx"
+__register_sysctl_init,18,49 89 fe,"movq	%rdi, %r14"
+__register_sysctl_init,21,48 c7 c7 00 00 00 00,"movq	$0x0, %rdi"
+__register_sysctl_init,28,4c 89 f6,"movq	%r14, %rsi"
+__register_sysctl_init,31,e8 00 00 00 00,callq	0x209f4 <__register_sysctl_init+0x24>
+__register_sysctl_init,36,48 85 c0,"testq	%rax, %rax"
+__register_sysctl_init,39,74 04,je	0x209fd <__register_sysctl_init+0x2d>
+__register_sysctl_init,41,5b,popq	%rbx
+__register_sysctl_init,42,41 5e,popq	%r14
+__register_sysctl_init,44,c3,retq
+__register_sysctl_init,45,48 c7 c7 00 00 00 00,"movq	$0x0, %rdi"
+__register_sysctl_init,52,48 89 de,"movq	%rbx, %rsi"
+__register_sysctl_init,55,4c 89 f2,"movq	%r14, %rdx"
+__register_sysctl_init,58,5b,popq	%rbx
+__register_sysctl_init,59,41 5e,popq	%r14
+__register_sysctl_init,61,e9 00 00 00 00,jmp	0x20a12 <__register_sysctl_init+0x42>
+__ebpfos_native_live___register_sysctl_init,0,f3 0f 1e fa,endbr64
+__ebpfos_native_live___register_sysctl_init,4,0f 1f 44 00 00,"nopl	(%rax,%rax)"
+__ebpfos_native_live___register_sysctl_init,9,41 56,pushq	%r14
+__ebpfos_native_live___register_sysctl_init,11,53,pushq	%rbx
+__ebpfos_native_live___register_sysctl_init,12,48 89 d3,"movq	%rdx, %rbx"
+__ebpfos_native_live___register_sysctl_init,15,48 89 f2,"movq	%rsi, %rdx"
+__ebpfos_native_live___register_sysctl_init,18,49 89 fe,"movq	%rdi, %r14"
+__ebpfos_native_live___register_sysctl_init,21,48 c7 c7 00 00 00 00,"movq	$0x0, %rdi"
+__ebpfos_native_live___register_sysctl_init,28,4c 89 f6,"movq	%r14, %rsi"
+__ebpfos_native_live___register_sysctl_init,31,e8 00 00 00 00,callq	0x24 <__ebpfos_native_live___register_sysctl_init+0x24>
+__ebpfos_native_live___register_sysctl_init,36,48 85 c0,"testq	%rax, %rax"
+__ebpfos_native_live___register_sysctl_init,39,74 04,je	0x2d <__ebpfos_native_live___register_sysctl_init+0x2d>
+__ebpfos_native_live___register_sysctl_init,41,5b,popq	%rbx
+__ebpfos_native_live___register_sysctl_init,42,41 5e,popq	%r14
+__ebpfos_native_live___register_sysctl_init,44,c3,retq
+__ebpfos_native_live___register_sysctl_init,45,48 c7 c7 00 00 00 00,"movq	$0x0, %rdi"
+__ebpfos_native_live___register_sysctl_init,52,48 89 de,"movq	%rbx, %rsi"
+__ebpfos_native_live___register_sysctl_init,55,4c 89 f2,"movq	%r14, %rdx"
+__ebpfos_native_live___register_sysctl_init,58,5b,popq	%rbx
+__ebpfos_native_live___register_sysctl_init,59,41 5e,popq	%r14
+__ebpfos_native_live___register_sysctl_init,61,e9 00 00 00 00,jmp	0x42 <__ebpfos_native_live___register_sysctl_init+0x42>

@@ -1,0 +1,8 @@
+metric,value
+registered_ids,7374
+registration_rc,0
+replacement_rc,0
+family_pairs,16384
+family_differences,0
+guest_BTF_matches_ELF,True
+BTF_sha256,cc7472fac65d11a19c6e39226bcc7921e36c694bc3f784bc8095baaadeab1f4d

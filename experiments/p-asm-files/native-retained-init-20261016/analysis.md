@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Retain expiring native code with live dependencies | WK pending; advanced 2 caller boundaries, lost 0 prior bindings | One family: 16,384 KVM userspace return/store pairs, 0 differences; 20 host controls |
+
+All3 outside APIs behind WK’s remaining4 scheduler binding stops are processed together. `__register_sysctl_init` gains a direct retained body; both memblock APIs remain unavailable. Expired/unknown dependencies, nested initializer references, assembly and nonlocal writes refuse. Source types, parameter contracts and original bodies stay. [Class](class.csv), [controls](controls.csv), [imports](imports.csv), [counts](counts.csv).
+
+KVM registers7,374 IDs; all7,373 previous prototype/contracts and241 per-CPU symbols/159,040 bytes agree. Original/retained native code is identical:21 instructions,66 bytes,5 relocations,0 extra instructions. Caller JIT, source admission, activation and cost remain unmeasured. [Guest](guest.csv), [prototypes](prototypes.csv), [per-CPU](percpu.csv), [instructions](instructions.csv), [relocations](relocations.csv), [extras](extra-instructions.csv), [IR](body-diffs.csv).
+
+WK/RT: replay `export_retained_code NATIVE_BC requests.def OUTPUT_BC exports.def` on current coherent native IR/L1, register the generated exports, then refresh WK’s cut. Older-P-substrate handoff: `.build/p-native-binding-bulk-20261014/retained-init-code/{native.bc,compiler.def,registration.def,image/}`. `pick_task_idle` remains unresolved. Raw `results/p-retained-init-code-20261016/` contains compressed build, family, guest and audit output. WK retires the borrowed110548 source before the final identity audit; the named extraction and both exact unit hashes survive. [Diagnostics](diagnostics.csv), [identities](identities.csv). No new timing study or whole-image batch.

@@ -1,0 +1,3 @@
+NATIVE_FUNCTION(__register_sysctl_init, __register_sysctl_init, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(__memblock_alloc_or_panic, __memblock_alloc_or_panic, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(memblock_free, memblock_free, KF_DESTRUCTIVE)

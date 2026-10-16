@@ -1,0 +1,16 @@
+role,path,sha256
+native input,/workspaces/repository/.build/p-native-binding-bulk-20261014/public-record-formals/native.bc,0c7aa2b225b1e669065eff879d0ff8b23207b76b8d4bec1124fcc18ac8c97fc3
+native output,/workspaces/repository/.build/p-native-binding-bulk-20261014/retained-init-code/native.bc,09585850426471fb70b8e5fc2c7f82293a0a5b6e264e3de49319016066c29652
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/retained-init-code/image/arch/x86/boot/bzImage,140864bf94ddb0169d6a7cbcab553e35e32219cdd21ddf7865d52a5068f0e7a4
+ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/retained-init-code/image/vmlinux,2d217097766f0dee05917f5deea42cd511d08902fb9ec78083d74008f7ec35fa
+native allocated object,/workspaces/repository/.build/p-native-binding-bulk-20261014/retained-init-code/vmlinux.o,e69365086bbf2b5b16370d93ac16458794a6da49b7c345836a72aead82e93054
+compiler definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/retained-init-code/compiler.def,9fc66b3c0d9b1e4e8fa159836fe12b254cf8958b21035fd6e3cd903de81003d2
+registration definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/retained-init-code/registration.def,348b44affa5825e417a4c0ce9c8d7c52ce43aa5cb0f793a9141404d745002559
+selected source unit,/tmp/p-init-boundary-20261016/units/3986.bc,fb318aeae1da9af6f2e6facf30c83f3e9f711c40a90e5fe17033153b903fc65a
+selected source unit,/tmp/p-init-boundary-20261016/units/3987.bc,c5c8d375bf64e7afa107ec5ec3a25b15bbd01c508ee2402dd221619b345670b6
+exporter,/tmp/p-init-boundary-20261016/export-complete,0b55f0f7dc877a82804bc8bf4f7f07b9c2ccc48a67ef5e8848a320f1e9092a38
+importer,/tmp/p-init-boundary-20261016/types.so,9a7f7a6cda1f5a1592163ac0bbea65bd9d107fbb51c975b08f1a1c325b8a9b6e
+family,/tmp/p-init-boundary-20261016/family-authoritative/family,f8deea4506726e83a6d8d504b6a842030947ed04be444e87ac8aaca86a46b40d
+source,/workspaces/repository/tools/componentizer/native_set/export_retained_code.cpp,4f848dab5433ece894ab88ecf6af36d4b6d7c0e788d699161db6566b5d4c6658
+source,/workspaces/repository/tools/componentizer/native_set/test_retained_code.py,75b04195fd28df02cd4786588396c06c4a6c26a00e7e8d5ba22aa59f2187b722
+frozen compiler base,git,1b74d8be66225f74bdfde6a2516eccd2ad5f8d24

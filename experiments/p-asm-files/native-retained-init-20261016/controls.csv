@@ -1,0 +1,21 @@
+control,status,reason
+live-dependencies,exported,
+exit-body,exported,
+unchanged-parameter-contract,exported,
+already-live,refused,body already has a live lifetime
+expired-data,refused,expired dependency: state (.init.data)
+exit-data,refused,expired dependency: state (.exit.data)
+discard-data,refused,expired dependency: state (.discard.data)
+unknown-data,refused,unknown dependency lifetime: state
+callee-init.text,refused,expired dependency: live (.init.text)
+callee-exit.text,refused,expired dependency: live (.exit.text)
+fastcc,refused,missing ordinary complete C interface
+varargs,refused,missing ordinary complete C interface
+missing-source-interface,refused,missing ordinary complete C interface
+special-parameter-convention,refused,missing ordinary complete C interface
+missing-value-witness,refused,missing ordinary complete C interface
+changed-scalar-width,refused,missing ordinary complete C interface
+assembly-dependency,refused,"unresolved assembly, block address, alias or ifunc dependency"
+nonlocal-write,refused,nonlocal write in expiring body
+nested-initializer-init.data,refused,expired dependency: dead (.init.data)
+nested-initializer-exit.data,refused,expired dependency: dead (.exit.data)

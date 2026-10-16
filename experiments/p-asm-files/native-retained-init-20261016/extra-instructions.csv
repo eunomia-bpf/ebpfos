@@ -1,0 +1,8 @@
+category,added,scope
+entry glue,0,actual retained native entry vs actual original; not caller JIT
+argument copies,0,actual retained native entry vs actual original; not caller JIT
+spills,0,actual retained native entry vs actual original; not caller JIT
+checks,0,actual retained native entry vs actual original; not caller JIT
+boundary calls,0,actual retained native entry vs actual original; not caller JIT
+global loads,0,actual retained native entry vs actual original; not caller JIT
+other,0,actual retained native entry vs actual original; not caller JIT

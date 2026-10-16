@@ -1,0 +1,14 @@
+metric,count,scope
+requested interfaces,3,all four current scheduler outside-binding stops
+new native entries,1,no wrapper or original modification
+advanced caller boundaries,2,strict imports; original definitions survive
+new source admissions,0,unmeasured; WK pending
+prior native bindings lost,0,7373 complete prototype/contract graphs unchanged
+host controls,20,one retained-code family
+KVM differential pairs,16384,complete userspace returns/stores; zero differences
+registered IDs,7374,actual kernel KVM registration
+native instructions,21,same original and retained entry
+native bytes,66,byte-for-byte equal
+native relocations,5,populated ELF RELA rows equal
+extra entry instructions,0,caller JIT not measured
+perCPU symbols,241,159040-byte original section unchanged

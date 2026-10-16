@@ -1,0 +1,7 @@
+diagnostic,scope,resolution
+initial alias control put debug metadata on an alias,LLVM parse refusal before control,replaced by valid nested initializer control; refusal checked
+initial nested control inserted instructions before entry label,LLVM parse refusal before control,insert after actual entry label
+llvm-extract externalized both selected state definitions,host linker multiple definition; no KVM credit,explicit independent oracle state names; no product global merged
+saved compiler flags include clang-18 executable,metadata build failed before link,reuse saved argv without adding a second compiler token
+borrowed WK110548 source tree retired before final identity hash,identity audit stopped; imports/extraction already complete,retain named manifest and two exact source-unit hashes; no full prepared-IR hash invented
+pick_task_idle remains typed-return rejection,earlier P/V regression,no scalarized pointer read or weakened global contract

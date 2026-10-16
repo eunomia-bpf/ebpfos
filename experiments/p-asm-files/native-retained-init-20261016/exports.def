@@ -1,0 +1,1 @@
+NATIVE_FUNCTION(__register_sysctl_init, __ebpfos_native_live___register_sysctl_init, KF_DESTRUCTIVE)

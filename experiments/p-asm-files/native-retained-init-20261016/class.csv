@@ -1,0 +1,4 @@
+function,status,target,reason
+__memblock_alloc_or_panic,refused,,expired dependency: memblock_alloc_try_nid (.init.text)
+__register_sysctl_init,exported,__ebpfos_native_live___register_sysctl_init,
+memblock_free,refused,,unknown dependency lifetime: phys_base

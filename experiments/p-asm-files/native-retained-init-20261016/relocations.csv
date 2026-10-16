@@ -1,0 +1,11 @@
+function,offset,type,symbol,addend
+__register_sysctl_init,5,0,__fentry__,-4
+__register_sysctl_init,24,11,.data.sysctl_table_root,0
+__register_sysctl_init,32,4,__register_sysctl_table,-4
+__register_sysctl_init,48,11,.rodata.str1.1,117724
+__register_sysctl_init,62,4,_printk,-4
+__ebpfos_native_live___register_sysctl_init,5,0,__fentry__,-4
+__ebpfos_native_live___register_sysctl_init,24,11,.data.sysctl_table_root,0
+__ebpfos_native_live___register_sysctl_init,32,4,__register_sysctl_table,-4
+__ebpfos_native_live___register_sysctl_init,48,11,.rodata.str1.1,117724
+__ebpfos_native_live___register_sysctl_init,62,4,_printk,-4

@@ -47,3 +47,6 @@ retains one source global. The corrected native C/native-entry KVM comparison
 matches12,288 complete return/store pairs. This diagnostic repair supplies no
 scheduler admission or source-storage authority. Raw failed and corrected
 commands remain in `results/p-native-literal-words-20261016/` until publication.
+
+
+The October16 [retained-code family/CSVs](../../experiments/p-asm-files/native-retained-init-20261016/analysis.md) repeats the host duplicate-definition trap: `llvm-extract --glob=state` makes the selected internal global externally visible in each independent oracle object. Linking both reports multiple definition of `state` before execution. Explicitly renaming the retained oracle’s state and live callee keeps the two intended independent states; no product source globals are merged or renamed. The corrected20-control family matches16,384 complete return/store pairs in KVM. The original linker refusal is preserved in `results/p-retained-init-code-20261016/third-family-commands.jsonl.gz`.
