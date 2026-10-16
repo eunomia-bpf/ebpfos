@@ -1,3 +1,5 @@
+Latest complete checked-mode source-table validation: **282 own-body admissions versus271 on the same778-compiled control**,11 logic gains/0 wrappers/0 losses. Raw retired; no independent witness replay. [All827 and fixture limits](refresh-readback.md). Older215/217 comparisons below retain their own compiler.
+
 Latest supplemental global-word prototype: **217 own-body admissions**, two more scheduler logic bodies,0 losses. [Independent nine-table readback and costs](word-readback.md). The215 comparison below is historical.
 
 # PX2 paired all827 scheduler readback

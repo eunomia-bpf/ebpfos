@@ -1,0 +1,12 @@
+metric,value
+originals,827
+compiled,778
+own_body_admitted,282
+baseline_own_body,271
+gains,11
+losses,0
+all_baseline_compile_and_own_flags_match,True
+raw_witness_replay,False
+fresh_compiler_calls,0
+fresh_KVM_calls,0
+original_raw_retired,True

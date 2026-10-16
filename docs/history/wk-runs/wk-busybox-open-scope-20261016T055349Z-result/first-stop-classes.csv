@@ -1,0 +1,5 @@
+previous_phase,previous_cause,functions
+compiler,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,305
+load_or_dependency,dependency not compiled,85
+load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),20
+load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,7

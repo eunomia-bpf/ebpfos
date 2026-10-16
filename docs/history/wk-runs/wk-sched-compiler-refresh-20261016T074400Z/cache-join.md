@@ -1,0 +1,7 @@
+# Completed cached scheduler refresh
+
+On compiler3637ae62a and unchanged image4523b5a21be1, all827 roots finish at **778 compiled/271 own-body admitted/80 closure-complete**: delta0/0/0 versus062409Z. All827 first stops are unchanged; wrapper and logic gains/losses are both0/0. [Counts and cache readback](cache-join.csv), [actual object receipts](object-audit.csv), [all first stops](first-stop-functions.csv). The strict cut inspects761 real load objects with0 outside originals; no placeholder callee receives credit.
+
+Of761 exact matching object/protocol/image verdicts, **760 are reused and1 program receives a fresh KVM check**. The independent joined audit records761 complete exact triplets and reproduces all own-body flags. Available final typed sources remain captured before generated units retire. No new admission, activation or per-call timing gain follows from compiler changes that leave this cohort's verdicts unchanged.
+
+Observed host wall time from the UTC launch-name boundary to the result-file write is about **54.6 minutes** (3273.100s), excluding publication waiting. This is an operational boundary observation, not a controlled worker-count speedup or proof that cycles are well under an hour. The guest remains four CPUs/4GiB and unchanged verifier limits. Raw current result/audit, cache-linked receipts and the readback metadata are under `results/wk-sched-compiler-refresh-20261016T074400Z/`.

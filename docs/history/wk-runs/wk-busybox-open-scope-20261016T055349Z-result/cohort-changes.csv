@@ -1,0 +1,429 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+___task_rq_lock,compiled,gained,False,True,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,
+__cleanup_sighand,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__d_lookup_unhash,compiled,gained,False,True,pointer_provenance: # pointer arithmetic with >>= operator prohibited,V,
+__dequeue_signal,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+__do_pipe_flags,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+__do_wait,compiled,gained,False,True,other: # is ptr_hlist_node invalid negative access: off=-#,V,
+__folio_batch_add_and_move,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+__fput,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+__fput_deferred,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+__free_frozen_pages,compiled,gained,False,True,pointer_provenance: # #-bit pointer arithmetic prohibited,V,
+__free_slab,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+__get_user_pages,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+__get_vm_area_node,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+__hrtimer_run_queues,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+__kernel_read,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+__kmalloc_node_noprof,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+__kmalloc_node_track_caller_noprof,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+__kmalloc_noprof,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+__kvmalloc_node_noprof,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+__local_bh_enable_ip,compiled,gained,False,True,,,callee closure not complete
+__mmap_complete,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+__ns_ref_active_get,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+__page_cache_release,compiled,gained,False,True,other: # type=scalar expected=fp,V,
+__ps2_command,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__pte_offset_map,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+__ptrace_may_access,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__put_cred,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__remove_shared_vm_struct,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+__send_signal_locked,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__set_current_blocked,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+__set_task_blocked,compiled,gained,False,True,,,callee closure not complete
+__task_pid_nr_ns,compiled,gained,False,True,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,
+__tlb_gather_mmu,compiled,gained,False,True,memory_alignment: misaligned access off (#; #)+# size #,V,
+__vm_munmap,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__vma_link_file,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+__vma_start_exclude_readers,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+__vma_start_write,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+__x64_sys_arch_prctl,compiled,gained,False,True,,,callee closure not complete
+__x64_sys_close,compiled,gained,False,True,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,V,
+__x64_sys_dup2,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__x64_sys_getppid,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+_raw_read_lock,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+_raw_read_unlock,compiled,gained,False,True,,,callee closure not complete
+_raw_spin_lock,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+_raw_spin_lock_irq,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+_raw_spin_lock_irqsave,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+_raw_spin_trylock,compiled,gained,False,True,,,callee closure not complete
+_raw_spin_unlock,compiled,gained,False,True,,,callee closure not complete
+_raw_spin_unlock_irq,compiled,gained,False,True,,,callee closure not complete
+_raw_spin_unlock_irqrestore,compiled,gained,False,True,,,callee closure not complete
+_raw_write_lock_irq,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+_raw_write_unlock_irq,compiled,gained,False,True,,,callee closure not complete
+acct_arg_size,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+alloc_bprm,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+alloc_fd,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+alloc_file,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+alloc_from_pcs,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+alloc_fs_context,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+alloc_pid,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+alloc_pipe_info,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+anon_pipe_read,compiled,gained,False,True,other: # cannot write into rdonly_untrusted_mem,V,
+anon_pipe_write,compiled,gained,False,True,other: # cannot write into rdonly_untrusted_mem,V,
+anon_vma_fork,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+arch_align_stack,compiled,gained,False,True,,,callee closure not complete
+arch_do_signal_or_restart,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+arch_pick_mmap_layout,compiled,gained,False,True,,,callee closure not complete
+arch_setup_new_exec,compiled,gained,False,True,,,callee closure not complete
+attach_recursive_mnt,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+bprm_execve,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+calculate_sigpending,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+cap_mmap_addr,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+cap_task_prctl,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+change_protection,compiled,gained,False,True,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,
+check_brk_limits,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,
+check_vma_flags,compiled,gained,False,True,,,callee closure not complete
+commit_creds,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+copy_creds,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+copy_files,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+copy_from_kernel_nofault,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+copy_fs,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+copy_mm,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+copy_namespaces,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+copy_oom_score_adj,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+copy_page_range,compiled,gained,False,True,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,
+copy_sighand,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+copy_signal,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+copy_strings,compiled,gained,False,True,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,
+copy_thread,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+count,compiled,gained,False,True,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,
+cpu_util,compiled,gained,False,True,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,
+create_init_stack_vma,compiled,gained,False,True,"other: # is ptr___btf_global_storage_6263 invalid variable offset: off=#, var_off=(#; #)",V,
+create_pipe_files,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+current_save_fsgs,compiled,gained,False,True,,,callee closure not complete
+d_alloc_parallel,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+d_path,compiled,gained,False,True,offset_bounds: value -# makes mem pointer be out of bounds,V,
+d_walk,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+delayed_put_task_struct,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+dequeue_entities,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+dequeue_signal,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+detach_task_ctx_data,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+devtmpfs_get_tree,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+direct_splice_actor,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+disassociate_ctty,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_add_mount,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+do_brk_flags,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+do_file_open,compiled,gained,False,True,btf_metadata: pointer store: stored value is not a BTF pointer,V,
+do_group_exit,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_mmap,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+do_mprotect_pkey,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_notify_parent,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_prlimit,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_sendfile,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+do_sigaction,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_sigaltstack,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+do_sys_openat2,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+do_task_dead,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+do_wait,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+down_read,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+down_read_killable,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+down_read_trylock,compiled,gained,False,True,pointer_provenance: # bitwise operator |= on pointer prohibited,V,
+down_write,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+down_write_killable,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+downgrade_write,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+dput,compiled,gained,False,True,,,callee closure not complete
+dput_to_list,compiled,gained,False,True,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,U,
+dup_mmap,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+dup_task_struct,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+evict,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+exec_mmap,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+exec_task_namespaces,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+exit_mmap,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+exit_tasks_rcu_finish,compiled,gained,False,True,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,
+exit_tasks_rcu_start,compiled,gained,False,True,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+expand_downwards,compiled,gained,False,True,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+expand_files,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+f_dupfd,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+fd_install,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+fdget,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+fdget_pos,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+fdget_raw,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+file_close_fd,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+file_tty_write,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+filemap_get_entry,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+filemap_map_pages,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+filename_lookup,compiled,gained,False,True,btf_metadata: pointer store: stored value is not a BTF pointer,V,
+finalize_exec,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+finish_dput,compiled,gained,False,True,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,U,
+finish_fault,compiled,gained,False,True,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,
+finish_rcuwait,compiled,gained,False,True,,,callee closure not complete
+finish_swait,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+finish_task_switch,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+finish_wait,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+flush_thread,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+flush_tlb_batched_pending,compiled,gained,False,True,,,callee closure not complete
+folio_add_file_rmap_ptes,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+folio_batch_move_lru,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+folio_mark_accessed,compiled,gained,False,True,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",V,
+folios_put_refs,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+fpregs_mark_activate,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+fput,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+fput_close,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+fput_close_sync,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+free_bprm,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+free_frozen_page_commit,compiled,gained,False,True,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,
+free_pgtables,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+free_to_pcs,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+free_unref_folios,compiled,gained,False,True,pointer_provenance: # #-bit pointer arithmetic prohibited,V,
+futex_cleanup_begin,compiled,gained,False,True,,,callee closure not complete
+futex_exec_release,compiled,gained,False,True,,,callee closure not complete
+futex_exit_release,compiled,gained,False,True,,,callee closure not complete
+get_mm_exe_file,compiled,gained,False,True,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,V,
+get_page_from_freelist,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+get_pid_task,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+get_random_bytes_user,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+get_sigframe,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+get_signal,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+get_task_pid,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+handle_mm_fault,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+handle_softirqs,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+igrab,compiled,gained,False,True,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,
+in_group_p,compiled,gained,False,True,,,callee closure not complete
+inode_newsize_ok,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+inode_wait_for_writeback,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+insert_vm_struct,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+invoke_rcu_core,compiled,gained,False,True,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",V,
+irq_can_handle_pm,compiled,gained,False,True,,,callee closure not complete
+irq_enter_rcu,compiled,gained,False,True,,,callee closure not complete
+irq_exit_rcu,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+iter_file_splice_write,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+kernel_wait4,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+kernfs_active,compiled,gained,False,True,,,callee closure not complete
+kernfs_dop_revalidate,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+kick_process,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+kill_fasync,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+kmem_cache_prefill_sheaf,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+kmem_cache_return_sheaf,compiled,gained,False,True,other: cannot access ptr member next with moff # in struct callback_head with off # size #,V,
+ksys_dup3,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+ksys_mmap_pgoff,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+ksys_read,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+ksys_write,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+ldsem_down_read,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+lock_vma_under_rcu,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+lookup_mnt,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+lookup_open,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+lru_add,compiled,gained,False,True,pointer_provenance: # bitwise operator &= on pointer prohibited,V,
+lru_add_drain,compiled,gained,False,True,,,callee closure not complete
+map_anon_folio_pte_nopf,compiled,gained,False,True,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,
+map_vdso,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+memalloc_apply_gfp_scope,compiled,gained,False,True,,,callee closure not complete
+mlock_drain_local,compiled,gained,False,True,,,callee closure not complete
+mlock_future_ok,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+mm_alloc,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+mm_init,compiled,gained,False,True,no_diagnostic_store,U,
+mmap_action_complete,compiled,gained,False,True,other: kernel function __ebpfos_checked_status_p8350 args## expected pointer to STRUCT file but #,V,
+mnt_drop_write,compiled,gained,False,True,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,
+mnt_get_write_access,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+mnt_put_write_access,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+mnt_want_write,compiled,gained,False,True,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,
+mntput_no_expire,compiled,gained,False,True,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",V,
+mount_capable,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+mount_too_revealing,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+mutex_trylock,compiled,gained,False,True,pointer_provenance: # bitwise operator |= on pointer prohibited,V,
+n_tty_write,compiled,gained,False,True,global_linkage: callback function not static,V,
+nd_jump_link,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+path_init,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+pcpu_alloc_area,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+pcpu_block_refresh_hint,compiled,gained,False,True,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,
+pcpu_block_update,compiled,gained,False,True,,,
+pcpu_chunk_relocate,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+pcpu_free_area,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+perf_event_comm,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+perf_event_exec,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+perf_event_exit_task,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+perf_event_exit_task_context,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+perf_event_fork,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,
+perf_event_init_task,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+perf_event_mmap,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+perf_event_task_tick,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+perf_lock_task_context,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+pick_next_task_fair,compiled,gained,False,True,,,loaded global bodies not admitted
+pid_revalidate,compiled,gained,False,True,other: # is ptr_inode invalid negative access: off=-#,V,
+pid_vnr,compiled,gained,False,True,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,
+pidfs_add_pid,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+pidfs_remove_pid,compiled,gained,False,True,no_diagnostic,V,
+pipe_lock,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+pipe_release,compiled,gained,False,True,memory_alignment: misaligned access off (#; #)+# size #,V,
+pipe_unlock,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+prep_new_page,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+prepare_creds,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+prepare_to_swait_event,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+prepare_to_wait_event,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+prepend_path,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+proc_invalidate_siblings_dcache,compiled,gained,False,True,other: # cannot write into rdonly_untrusted_mem,V,
+proc_pid_lookup,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+proc_pident_lookup,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+process_echoes,compiled,gained,False,True,other: # cannot write into rdonly_untrusted_mem,V,
+ps2_command,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+ps2_do_sendbyte,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+pte_offset_map_lock,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+put_fs_context,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+put_pid,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+put_task_stack,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+put_task_struct_rcu_user,compiled,gained,False,True,global_linkage: callback function not static,V,
+put_ucounts,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+randomize_stack_top,compiled,gained,False,True,,,callee closure not complete
+raw_irqentry_exit_cond_resched,compiled,gained,False,True,,,callee closure not complete
+rcu_gp_cleanup,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+rcu_gp_fqs_loop,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+rcu_gp_init,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+rcu_gp_kthread_wake,compiled,gained,False,True,,,callee closure not complete
+recalc_sigpending,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+release_task,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+restore_altstack,compiled,gained,False,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+restore_nameidata,compiled,gained,False,True,other: pointer store: stored value is untrusted or expired,V,
+ret_from_fork,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+sched_balance_softirq,compiled,gained,False,True,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,
+sched_exec,compiled,gained,False,True,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",V,
+sched_fork,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,
+sched_ttwu_pending,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+sched_use_asym_prio,compiled,gained,False,True,,,callee closure not complete
+schedule,compiled,gained,False,True,,,callee closure not complete
+schedule_tail,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+schedule_timeout,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+select_collect,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+select_task_rq_fair,compiled,gained,False,True,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",V,
+set_mm_exe_file,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+set_personality_64bit,compiled,gained,False,True,other: # cannot write into rdonly_untrusted_mem,V,
+set_root.14227,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+set_task_max_allowed_capacity,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+setattr_should_drop_suidgid,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+setup_mnt,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+setup_new_exec,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+shmem_get_unmapped_area,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+shmem_init_fs_context,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+shmem_reserve_inode,compiled,gained,False,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,
+shrink_dcache_tree,compiled,gained,False,True,global_linkage: callback function not static,V,
+shrink_dentry_list,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+signal_setup_done,compiled,gained,False,True,,,callee closure not complete
+slab_alloc_node,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+special_mapping_fault,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+splice_direct_to_actor,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+splice_folio_into_pipe,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+splice_from_pipe_next,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+start_dl_timer,compiled,gained,False,True,other: # is ptr_sched_dl_entity invalid negative access: off=-#,V,
+switch_fpu_return,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+switch_task_namespaces,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+task_dump_owner,compiled,gained,False,True,,,callee closure not complete
+task_work_add,compiled,gained,False,True,other: pointer store: stored value is untrusted or expired,V,
+task_work_run,compiled,gained,False,True,other: pointer store: immediate is not a nullable null pointer,V,
+tear_down_vmas,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+thread_group_cputime,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+tlb_finish_mmu,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+tlb_remove_table,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+tlb_table_flush,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+touch_atime,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+try_grab_folio,compiled,gained,False,True,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,
+try_release_thread_stack_to_cache,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+try_to_unlazy,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+try_to_wake_up,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+ttwu_do_activate,compiled,gained,False,True,,,callee closure not complete
+tty_kref_put,compiled,gained,False,True,global_linkage: callback function not static,V,
+tty_port_tty_get,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+tty_write_lock,compiled,gained,False,True,,,callee closure not complete
+unmapped_area_topdown,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+unshare_fd,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+unshare_files,compiled,gained,False,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+unwind_deferred_task_exit,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+up_read,compiled,gained,False,True,pointer_provenance: # invalid mem access '<symbol>',V,
+up_write,compiled,gained,False,True,,,callee closure not complete
+update_group_capacity,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+update_process_times,compiled,gained,False,True,,,callee closure not complete
+uprobe_clear_state,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,
+uprobe_copy_process,compiled,gained,False,True,dependency not compiled,P/U/V/SC (callees),
+uprobe_deny_signal,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+uprobe_end_dup_mmap,compiled,gained,False,True,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,
+uprobe_mmap,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+uprobe_start_dup_mmap,compiled,gained,False,True,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,
+vm_area_dup,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+vm_mmap_pgoff,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+vma_complete,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+vms_complete_munmap_vmas,compiled,gained,False,True,other: pointer store: destination is not writable,V,
+vms_gather_munmap_vmas,compiled,gained,False,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+wait_consider_task,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+wait_for_space,compiled,gained,False,True,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+workingset_activation,compiled,gained,False,True,,,callee closure not complete
+wq_worker_running,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+alloc_empty_file,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+d_splice_alias_ops,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+dup_mm_exe_file,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+flush_tlb_one_user,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+i8042_handle_data,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+note_interrupt,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+pte_alloc_one,compiled,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+__local_bh_enable_ip,own_body_admitted,gained,False,True,,,callee closure not complete
+__sched_fork,own_body_admitted,gained,False,True,,,callee closure not complete
+__set_task_blocked,own_body_admitted,gained,False,True,,,callee closure not complete
+__try_to_del_timer_sync,own_body_admitted,gained,False,True,,,callee closure not complete
+__x64_sys_arch_prctl,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_read_unlock,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_trylock,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_unlock,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_unlock_irq,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_spin_unlock_irqrestore,own_body_admitted,gained,False,True,,,callee closure not complete
+_raw_write_unlock_irq,own_body_admitted,gained,False,True,,,callee closure not complete
+account_process_tick,own_body_admitted,gained,False,True,,,callee closure not complete
+arch_align_stack,own_body_admitted,gained,False,True,,,callee closure not complete
+arch_pick_mmap_layout,own_body_admitted,gained,False,True,,,callee closure not complete
+arch_setup_new_exec,own_body_admitted,gained,False,True,,,callee closure not complete
+calc_global_load_tick,own_body_admitted,gained,False,True,,,callee closure not complete
+call_function_single_prep_ipi,own_body_admitted,gained,False,True,,,callee closure not complete
+check_vma_flags,own_body_admitted,gained,False,True,,,callee closure not complete
+clear_inode,own_body_admitted,gained,False,True,,,callee closure not complete
+cputime_adjust,own_body_admitted,gained,False,True,,,callee closure not complete
+current_save_fsgs,own_body_admitted,gained,False,True,,,callee closure not complete
+dequeue_task_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+do_truncate,own_body_admitted,gained,False,True,,,callee closure not complete
+dput,own_body_admitted,gained,False,True,,,callee closure not complete
+finish_rcuwait,own_body_admitted,gained,False,True,,,callee closure not complete
+flush_tlb_batched_pending,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_cleanup,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_cleanup_begin,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_exec_release,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_exit_release,own_body_admitted,gained,False,True,,,callee closure not complete
+has_pid_permissions,own_body_admitted,gained,False,True,,,callee closure not complete
+in_group_p,own_body_admitted,gained,False,True,,,callee closure not complete
+iput,own_body_admitted,gained,False,True,,,callee closure not complete
+irq_can_handle_pm,own_body_admitted,gained,False,True,,,callee closure not complete
+irq_enter_rcu,own_body_admitted,gained,False,True,,,callee closure not complete
+kernel_fpu_end,own_body_admitted,gained,False,True,,,
+kernfs_active,own_body_admitted,gained,False,True,,,callee closure not complete
+lru_add_drain,own_body_admitted,gained,False,True,,,callee closure not complete
+lru_add_drain_cpu,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+memalloc_apply_gfp_scope,own_body_admitted,gained,False,True,,,callee closure not complete
+migrate_task_rq_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+mlock_drain_local,own_body_admitted,gained,False,True,,,callee closure not complete
+mmap_read_lock_maybe_expand,own_body_admitted,gained,False,True,,,callee closure not complete
+pcpu_block_update,own_body_admitted,gained,False,True,,,
+pcpu_find_block_fit,own_body_admitted,gained,False,True,,,callee closure not complete
+pick_next_task_fair,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+ptrace_may_access,own_body_admitted,gained,False,True,,,callee closure not complete
+randomize_stack_top,own_body_admitted,gained,False,True,,,callee closure not complete
+raw_irqentry_exit_cond_resched,own_body_admitted,gained,False,True,,,callee closure not complete
+rcu_gp_kthread_wake,own_body_admitted,gained,False,True,,,callee closure not complete
+sched_cgroup_fork,own_body_admitted,gained,False,True,,,callee closure not complete
+sched_use_asym_prio,own_body_admitted,gained,False,True,,,callee closure not complete
+schedule,own_body_admitted,gained,False,True,,,callee closure not complete
+set_next_task_idle,own_body_admitted,gained,False,True,,,callee closure not complete
+signal_setup_done,own_body_admitted,gained,False,True,,,callee closure not complete
+swake_up_one,own_body_admitted,gained,False,True,,,callee closure not complete
+sync_lazytime,own_body_admitted,gained,False,True,,,callee closure not complete
+task_dead_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+task_dump_owner,own_body_admitted,gained,False,True,,,callee closure not complete
+task_fork_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+tick_periodic,own_body_admitted,gained,False,True,,,callee closure not complete
+truncate_inode_pages_final,own_body_admitted,gained,False,True,,,callee closure not complete
+ttwu_do_activate,own_body_admitted,gained,False,True,,,callee closure not complete
+tty_write_lock,own_body_admitted,gained,False,True,,,callee closure not complete
+up_write,own_body_admitted,gained,False,True,,,callee closure not complete
+update_other_load_avgs,own_body_admitted,gained,False,True,,,callee closure not complete
+update_process_times,own_body_admitted,gained,False,True,,,callee closure not complete
+wake_up_new_task,own_body_admitted,gained,False,True,,,callee closure not complete
+wakeup_preempt_idle,own_body_admitted,gained,False,True,,,callee closure not complete
+workingset_activation,own_body_admitted,gained,False,True,,,callee closure not complete
+flush_tlb_one_user,own_body_admitted,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,
+kernel_fpu_end,closure_complete,gained,False,True,,,
+mm_free_global_asid,closure_complete,gained,False,True,,,
+pcpu_block_update,closure_complete,gained,False,True,,,
+flush_tlb_one_user,closure_complete,lost,True,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,

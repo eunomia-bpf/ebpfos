@@ -1,0 +1,14 @@
+metric,value
+load_objects,761
+exact_verdicts_reused,760
+fresh_KVM_programs,1
+compiled,778
+own_body_admitted,271
+closure_complete,80
+first_stops_unchanged,827
+newly_admitted,0
+advanced,0
+regressed,0
+host_wall_from_run_name_to_result_mtime_seconds,3273.1
+verifier_guest_cpus,4
+verifier_guest_memory_mb,4096

@@ -1,0 +1,69 @@
+cause,functions,verdict_scope,owner
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,79,"{""rejected"": 79}",V
+dependency not compiled,77,"{""not_checked"": 77}",P/U/V/SC (callees)
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,47,"{""not_checked"": 43, ""rejected"": 4}",V
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",30,"{""rejected"": 30}",V
+other: pointer store: destination is not writable,27,"{""rejected"": 27}",V
+btf_prototype: arg## fixed memory cannot erase typed write authority,25,"{""not_checked"": 13, ""rejected"": 12}",V
+ownership: # must be referenced or trusted,24,"{""rejected"": 24}",U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,23,"{""not_compiled"": 23}",U
+native-boundary: outside module function lacks a checked native binding,22,"{""not_compiled"": 22}",P
+pointer_provenance: # invalid mem access 'scalar',19,"{""rejected"": 19}",V
+component_link: component unit ABI mismatch: <symbol>,15,"{""not_checked"": 15}",V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,"{""rejected"": 14}",V
+memory_bounds: access beyond BTF type bounds,11,"{""rejected"": 11}",V
+global_linkage: callback function not static,8,"{""rejected"": 8}",V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,"{""not_checked"": 8}",V
+btf_metadata: pointer store: stored value is not a BTF pointer,6,"{""rejected"": 6}",V
+other: pointer store: stored value is untrusted or expired,6,"{""rejected"": 6}",V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),6,"{""rejected"": 6}",V
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,"{""rejected"": 5}",V
+other: # type=scalar expected=fp,5,"{""rejected"": 5}",V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,5,"{""rejected"": 5}",V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,4,"{""rejected"": 4}",U
+"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",4,"{""rejected"": 4}",V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,4,"{""rejected"": 4}",V
+memory_alignment: misaligned access off (#; #)+# size #,3,"{""rejected"": 3}",V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,"{""rejected"": 3}",V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,3,"{""rejected"": 3}",V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,3,"{""rejected"": 3}",V
+other: # cannot write into rdonly_untrusted_mem,3,"{""rejected"": 3}",V
+other: # is ptr_list_head invalid negative access: off=-#,3,"{""rejected"": 3}",V
+other: # is ptr_sched_dl_entity invalid negative access: off=-#,3,"{""rejected"": 3}",V
+"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",3,"{""rejected"": 3}",V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,"{""rejected"": 3}",V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,"{""rejected"": 3}",V
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,2,"{""not_compiled"": 2}",V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,"{""rejected"": 2}",V
+global_linkage: load succeeded without independent global-root prototype verification,2,"{""not_checked"": 2}",V
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,"{""rejected"": 2}",V
+"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)",2,"{""rejected"": 2}",V
+"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",2,"{""rejected"": 2}",V
+other: # is ptr_wait_queue_entry invalid negative access: off=-#,2,"{""rejected"": 2}",V
+other: arg1 expected pointer to func,2,"{""rejected"": 2}",V
+other: pointer store: immediate is not a nullable null pointer,2,"{""rejected"": 2}",V
+btf_metadata: pointer store: incompatible BTF pointee,1,"{""rejected"": 1}",V
+codegen: BPF stack limit exceeded,1,"{""not_compiled"": 1}",U
+memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,"{""rejected"": 1}",V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1,"{""not_compiled"": 1}",P
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,"{""rejected"": 1}",V
+other,1,"{""rejected"": 1}",V
+other: # is ptr_callback_head invalid negative access: off=-#,1,"{""rejected"": 1}",V
+"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)",1,"{""rejected"": 1}",V
+"other: # is ptr_cpufreq_policy invalid variable offset: off=#, var_off=(#; #)",1,"{""rejected"": 1}",V
+"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",1,"{""rejected"": 1}",V
+"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",1,"{""rejected"": 1}",V
+other: # is ptr_hrtimer invalid negative access: off=-#,1,"{""rejected"": 1}",V
+other: # is ptr_sched_entity invalid negative access: off=-#,1,"{""rejected"": 1}",V
+"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)",1,"{""rejected"": 1}",V
+"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,"{""rejected"": 1}",V
+other: arg2 expected pointer to func,1,"{""rejected"": 1}",V
+other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,"{""rejected"": 1}",V
+other: pointer store: nullable value for nonnull field,1,"{""rejected"": 1}",V
+pointer_provenance: # invalid mem access '<symbol>',1,"{""rejected"": 1}",V
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,"{""rejected"": 1}",V
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,"{""rejected"": 1}",V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,"{""rejected"": 1}",V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,"{""rejected"": 1}",V
+assembly: inline asm,0,{},P
+codegen: unimplemented opcode,0,{},U

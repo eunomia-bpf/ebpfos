@@ -1,0 +1,12 @@
+id,function,kind,compiled,before,after,checks,fresh_program,cause,gain,loss
+3735,ttwu_queue_wakelist,scheduler logic and initialization,True,rejected,admitted,1,True,,True,False
+3737,set_task_cpu,scheduler logic and initialization,True,rejected,admitted,1,True,,True,False
+3795,resched_cpu,scheduler logic and initialization,True,rejected,admitted,1,True,,True,False
+3957,sched_balance_trigger,scheduler logic and initialization,True,rejected,admitted,1,True,,True,False
+4037,update_rt_rq_load_avg,scheduler logic and initialization,True,rejected,admitted,3,True,,True,False
+4039,__accumulate_pelt_segments,scheduler logic and initialization,True,rejected,admitted,2,True,,True,False
+4055,__update_load_avg_blocked_se,scheduler logic and initialization,True,rejected,admitted,3,True,,True,False
+4057,__update_load_avg_se,scheduler logic and initialization,True,rejected,admitted,3,True,,True,False
+4058,__update_load_avg_cfs_rq,scheduler logic and initialization,True,rejected,admitted,3,True,,True,False
+4060,update_dl_rq_load_avg,scheduler logic and initialization,True,rejected,admitted,3,True,,True,False
+4302,dirty_sched_domain_sysctl,scheduler logic and initialization,True,rejected,admitted,1,True,,True,False
