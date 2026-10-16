@@ -1,5 +1,27 @@
 # Evaluation, 2026-10-16
 
+<!-- inode-begin -->
+Concurrent filesystem evaluation reaches four already-linked ordinary entries:
+count_mounts, deactivate_super, get_next_ino and vfs_statx_path, in both copies.
+Six KVM guests pass 60 fixed jobs, 430,080 file creations and 84 mount/unmount
+cases. All 210 workers preserve data, link counts and live inode uniqueness.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | All four selected entries execute; ramfs inode allocation and both filesystems' statx run on CPUs 0/1/2/3 | [Scope](coverage/inode-analysis.md), [cases](coverage/inode-cases.csv), [CPU counts](coverage/inode-cpu-counts.csv) |
+| Overhead | Validated filesystem lifecycles and BusyBox/simple benchmarks retain large run/copy variation, including a 5.037x tmpfs case | [Costs/setup](overhead/inode-analysis.md), [case ratios](overhead/inode-case-ratios.csv) |
+| Switching | All 36 requests intersect creation/open-file intervals; 35 fit entirely within an unlinked open-file lifetime | [Limits](switching/inode-analysis.md), [requests](switching/inode-requests.csv), [overlap](switching/inode-overlap.csv) |
+| Safety | No duplicate live file inode within a mounted filesystem; hard-link/rename/unlink-open checks and 61,440 fresh restored-code creations pass | [Behavior](safety/inode-analysis.md), [lifetimes](safety/inode-lifetimes.csv), [completions](safety/inode-completions.csv) |
+| Usefulness | Unchanged filesystem bodies add no new policy benefit; existing memory proposal keeps its narrow gain and negative cases | [Existing proposal/results](usefulness/pool-analysis.md), [comparisons](usefulness/pool-benefit.csv) |
+
+Raw: `results/ev-eval-20261016-28/`. The four entries are a small selection
+from the historical 1,684-function VFS census; other code remains native.
+Tmpfs file creation has zero selected inode-allocator calls. This adds no new
+admission, complete filesystem claim, source policy or per-call timing.
+No kernel/product-runtime/verifier/JIT/authority/budget change or whole-image
+batch. [Runner](inode_run.py), [reader](inode_report.py). The five RQs stay unchanged.
+<!-- inode-end -->
+
 <!-- pool-begin -->
 The ordinary memory-policy usefulness test now includes pools of 1, 8, 32 and
 64 guarded libsodium allocations. Six KVM guests pass 60 fixed jobs,

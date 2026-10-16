@@ -1,0 +1,17 @@
+function,case,filesystem,workers,native_calls,native_observed_cpus,first_calls,first_observed_cpus,second_calls,second_observed_cpus
+count_mounts,0,ramfs,1,2,0,1,0,1,0
+count_mounts,1,ramfs,4,2,0,1,0,1,0
+count_mounts,2,tmpfs,1,2,0,1,0,1,0
+count_mounts,3,tmpfs,4,2,0,1,0,1,0
+deactivate_super,0,ramfs,1,4,0,2,0,2,0
+deactivate_super,1,ramfs,4,4,0,2,0,2,0
+deactivate_super,2,tmpfs,1,4,0,2,0,2,0
+deactivate_super,3,tmpfs,4,4,0,2,0,2,0
+vfs_statx_path,0,ramfs,1,20482,0,10241,0,10241,0
+vfs_statx_path,1,ramfs,4,81928,0|1|2|3,40964,0|1|2|3,40964,0|1|2|3
+vfs_statx_path,2,tmpfs,1,20482,0,10241,0,10241,0
+vfs_statx_path,3,tmpfs,4,81928,0|1|2|3,40964,0|1|2|3,40964,0|1|2|3
+get_next_ino,0,ramfs,1,4100,0,2050,0,2050,0
+get_next_ino,1,ramfs,4,16394,0|1|2|3,8197,0|1|2|3,8197,0|1|2|3
+get_next_ino,2,tmpfs,1,0,,0,,0,
+get_next_ino,3,tmpfs,4,0,,0,,0,

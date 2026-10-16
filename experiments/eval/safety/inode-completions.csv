@@ -1,0 +1,7 @@
+group,arm,functions,installed,errors,entry_checks
+coverage,compiled-counted,4,4,0,8
+coverage,native-counted,4,0,0,0
+ordinary/repeat-00,compiled-plain,4,4,0,8
+ordinary/repeat-00,native-plain,4,0,0,0
+ordinary/repeat-01,compiled-plain,4,4,0,8
+ordinary/repeat-01,native-plain,4,0,0,0

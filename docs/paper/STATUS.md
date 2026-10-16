@@ -8,16 +8,17 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: the existing ordinary memory-policy proposal now runs
-against pools of 1/8/32/64 libsodium allocations. Six KVM guests pass 60 jobs,
-2,752,512 updates, 336 COW checks and 882 access probes; all 4,410 allocations
-are freed. Unlocked size 8 costs 10.5–17.0% less in two runs; size-1 original
-cost varies 3.7x and its large observed gain is not a stable estimate. Sizes
-32/64 are slower, with returns matching the original above the map-count guard.
-Locked cases have 0 target calls. Of 36 loaded requests, 13 overlap timed pool
-loops; fresh native-restoration work passes. Analyses/CSVs:
-`experiments/eval/*/pool-*`; raw `results/ev-eval-20261016-27/`.
-This uses the earlier memory-policy image, not the later proc/driver image.
+Latest EV evidence: concurrent ramfs/tmpfs file lifetimes reach four existing
+filesystem entries in both copies, including previously unobserved mount
+counting. Six KVM guests pass 60 jobs, 430,080 creations, 210 workers and 84
+mount/unmount cases. Live inode uniqueness, hard-link/rename/link counts and
+unlinked open-file data pass. Ramfs inode allocation and both filesystems'
+statx execute on all four worker CPUs. All 36 loaded requests overlap creation
+and held-file intervals; 35 fit within a complete held-file lifetime. Native
+restoration is followed by 61,440 fresh creations. Analyses/CSVs:
+`experiments/eval/*/inode-*`; raw `results/ev-eval-20261016-28/`.
+These four selected entries do not establish a complete filesystem. Large
+timing variation and a 5.037x tmpfs case remain; no new per-call cost is claimed.
 
 Prior separate results retain 16 procfs credential/mount cases matching
 allow/EPERM/ENOENT, three observed ordinary driver entries, packet
@@ -26,10 +27,13 @@ entries/59 canonical BusyBox members. Proc observers retain an initial
 return-width mistake and corrected 743,706 returns. Per-call costs keep their
 original scopes; these are finite cases, not whole-subsystem/security coverage.
 
-The earlier single-allocation libsodium explicit-unlock result lowers batch
-cost 61.2–62.5%, with COW inside timing; it is separate from these pool loops.
-Real active faulty-body refusals and continued application work remain prior
-evidence; this run retests cold refusal. Full-subsystem execution,
+Usefulness remains the ordinary memory proposal: the pool-size extension has
+10.5–17.0% lower loop cost at eight unlocked allocations, larger-pool regressions,
+a variable size-1 baseline and zero calls in default locked cases. The earlier
+61.2–62.5% single-allocation gain includes COW in timing and stays separate.
+Those use an earlier image; no new filesystem source policy is proposed here.
+Actual faulty-memory-body refusals and continued application work remain prior
+evidence; this run rejects the small BPF control. Full-subsystem execution,
 broad application benefit, all-entry per-call costs and general state recovery remain open.
 Earlier ENOMEM after memory-code rollback and the inherited 2,048-subprogram
 cap remain. No scheduler policy is used for usefulness.
