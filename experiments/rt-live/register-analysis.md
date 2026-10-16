@@ -153,3 +153,11 @@ and retained candidate metadata. Actual JIT bytes/export addresses, all frontend
 and verifier diagnostics and native disassembly remain for the continuing code
 and contract audit. Kernel and cold publication controller code are unchanged;
 no new KOperation or whole-image eBPF batch is involved.
+
+After cb30f8c82 pushed this analysis and extracts, retire850,354,626 logical
+bytes of completed candidate/guest builds, duplicate source/control trees and
+the preceding cited refresh raw root ([retirement](register-data/retirement.csv)).
+Keep the current nine emitted object/IR/field inputs,140-entry JIT/refusal/code
+evidence, compiler suite, native images and shared SDK/provider inputs. Two
+owned RT build roots remain. Restore the existing build script's executable
+mode; its contents were already verified.
