@@ -9,7 +9,7 @@ using namespace llvm;
 int main(int argc,char **argv) {
  if(argc!=7)return 2;LLVMContext context;SMDiagnostic error;
  auto module=parseIRFile(argv[1],error,context);if(!module)return 3;
- auto *object=module->getGlobalVariable(argv[2]);if(!object)return 4;
+ auto *object=module->getGlobalVariable(argv[2],true);if(!object)return 4;
  unsigned long long offset=std::strtoull(argv[3],nullptr,0);
  unsigned width=std::strtoul(argv[4],nullptr,0);if(width!=1 && width!=8)return 4;
  StringRef name(argv[5]);

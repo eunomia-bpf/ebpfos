@@ -1,0 +1,3 @@
+arm,workload_rc,actual_btf_matches_host,kernel_fault,original_scheduler_replacements
+direct-native,0,True,False,0
+direct-updated,0,True,False,0

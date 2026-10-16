@@ -64,3 +64,40 @@ pass. The computed suite uses a coherent encoder/plugin from before that
 feature as its baseline. Early diagnostic attempts (including the initially
 incorrect mandatory character display bit) remain raw. These are host compiler
 controls, not source-function differentials.
+
+## KVM readback and interrupted allocation diagnostic
+
+Two separate four-CPU KVM guests subsequently boot the original and updated
+native images. Both complete the same BusyBox workload, CPU3 offline/online,
+eight RR scheduler workers and nine interval checks, exit zero and produce
+identical workload output. Each exports its actual running BTF, byte-identical
+to its respective host image. Both retain TSC and neither reports a kernel
+fault. These are native workload regression checks for a metadata image;
+there is no compiled scheduler execution or timing comparison.
+[Guest summary](direct-storage-data/initial-kvm-workload.csv).
+
+The generated read-only allocation diagnostics **all refuse before execution**.
+Eight in-bounds reads and one one-past candidate encounter the same earlier
+`eBPFOS component context range crosses a forbidden or differently-permissioned region`
+error when their generic test root stores the result to context word5. The
+loader omitted that root's result write-region description. Thus zero reads
+execute, and the one-past case has not reached the expected allocation-bound
+check. The real refusal and all nine cases are retained in
+[initial probe outcomes](direct-storage-data/initial-kvm-reads.csv),
+`direct-updated/read-*.verifier.gz` and the failed console receipt.
+This does not establish a flag-array verifier rejection or successful read.
+
+Preparing these diagnostics exposed an independent LLVM validity error:
+cloning a leaf and its global from different source compile units omitted a
+referenced CU from `llvm.dbg.cu`. The generic scalar test driver now registers
+all referenced source units before LLVM verification, retaining debug/type
+metadata and every instruction. The internal-global read fixture also permits
+lookup of actual internal objects. All1,572 host diagnostic pairs pass,
+including five mixed-CU scalar-global observations; unsupported result/global
+shapes still refuse. The first failed source-clone log is retained. The
+allocation runner is diagnostic transport only, with no source-entry binding.
+
+Operator changed the activation policy to on-demand linking after this run.
+The seven remaining full-source bindings stay recorded compiler obligations;
+they no longer serve as prerequisites for linking independently verified
+functions. No whole-module waiting or new timing study is required.

@@ -448,6 +448,16 @@ int main(int argc, char **argv) {
         GlobalValue::ExternalLinkage, ConstantDataArray::getString(c, "GPL"), "__v_license");
     license->setSection("license");
   }
+  // A source leaf and its globals can originate in different compile units.
+  // Cloning their debug scopes does not register each CU in named metadata.
+  // Retain every referenced source unit before LLVM checks the result.
+  DebugInfoFinder sourceDebug;
+  sourceDebug.processModule(*unit);
+  auto *compileUnits=unit->getOrInsertNamedMetadata("llvm.dbg.cu");
+  SmallPtrSet<MDNode *,8> registered;
+  for(auto *cu:compileUnits->operands())registered.insert(cu);
+  for(auto *cu:sourceDebug.compile_units())
+    if(registered.insert(cu).second)compileUnits->addOperand(cu);
   if (verifyModule(*unit, &errs())) return 1;
   std::error_code ec; raw_fd_ostream output(Out, ec);
   if (ec) return 1;

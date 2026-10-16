@@ -132,6 +132,22 @@ for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
     request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
     assert wrapped_call(request)==0 and list(request)==[0,word,0,0,0,word&0xffffffff]
     pairs += 1
+# A leaf and the definition it reads can originate in different compile units.
+# Keep both source scopes registered when the generic driver clones the leaf.
+mixed = args.out / 'other-unit.c'
+mixed.write_text('extern volatile unsigned long long diagnostic_word;\n'
+                 'unsigned long long mixed_cu_leaf(void){return diagnostic_word;}\n')
+run('mixed_source', ['clang-18','-O2','-g','-emit-llvm','-c',mixed,'-o',args.out/'other-unit.bc'])
+run('mixed_link', ['llvm-link-18',args.out/'source.bc',args.out/'other-unit.bc','-o',args.out/'mixed.bc'])
+run('mixed_driver', [args.driver,'--native','--input',args.out/'mixed.bc','--entry','mixed_cu_leaf',
+                     '--scalar-global-word=diagnostic_word=1','--out',args.out/'mixed-driver.bc'])
+run('mixed_build', ['clang-18','-O2','-shared','-fPIC',args.out/'mixed-driver.bc','-o',args.out/'mixed.so'])
+mixed_call=ctypes.CDLL(str((args.out/'mixed.so').resolve())).__v_scalar_driver
+mixed_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)];mixed_call.restype=ctypes.c_int
+for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
+    request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
+    assert mixed_call(request)==0 and list(request)==[0,word,0,0,0,word]
+    pairs += 1
 (args.out / 'summary.json').write_text(json.dumps({
     'host_diagnostic_pairs': pairs, 'differences': 0,
     'rejected_result_kinds': ['pointer', 'floating', 'over_five_output_words'],
