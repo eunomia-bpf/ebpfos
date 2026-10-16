@@ -1,0 +1,36 @@
+member,line_in_preview,record,key,value
+pp-export-prepare-20261016-01/source-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/shared-export.o""], ""rc"": 0}"
+pp-export-prepare-20261016-01/source-bytecode.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/split-package.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/pp-export-prepare-20261016-01/source-policy"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/original-split.bc"", ""special_mapping_split"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/split.bc""], ""rc"": 0}"
+pp-export-prepare-20261016-01/split-package.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/source-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=to_ratio"", ""results/pp-argument-integration-20261016-02/artifacts/to_ratio/component-final.bc"", ""-o"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/original.bc""], ""rc"": 0}"
+pp-export-prepare-20261016-01/source-extract.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/source-extract.log.gz,1,field,func,"to_ratio"","
+pp-export-prepare-20261016-01/llvm-flags.log.gz,1,observation,text,"{""argv"": [""llvm-config-18"", ""--cxxflags"", ""--ldflags"", ""--system-libs"", ""--libs"", ""core"", ""irreader"", ""bitwriter"", ""transformutils"", ""ipo""], ""rc"": 0}"
+pp-export-prepare-20261016-01/llvm-flags.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/packager-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""/workspaces/repository/experiments/pp-process-versions/source_policy.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-o"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/source-policy""], ""rc"": 0}"
+pp-export-prepare-20261016-01/packager-build.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/packager-build.log.gz,1,field,std,"c++17"","
+pp-export-prepare-20261016-01/packager-build.log.gz,1,field,std,"c++17"","
+pp-export-prepare-20261016-01/split-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/split.bc"", ""-o"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/split.o""], ""rc"": 0}"
+pp-export-prepare-20261016-01/split-emit.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/split-emit.log.gz,1,field,march,"bpf"","
+pp-export-prepare-20261016-01/split-emit.log.gz,1,field,mcpu,"v3"","
+pp-export-prepare-20261016-01/split-emit.log.gz,1,field,filetype,"obj"","
+pp-export-prepare-20261016-01/packager-dependency-result.json.gz,0,json,rebuilt_tool_identical,true
+pp-export-prepare-20261016-01/source-package.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/pp-export-prepare-20261016-01/source-policy"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/original.bc"", ""to_ratio"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/shared-export.bc""], ""rc"": 0}"
+pp-export-prepare-20261016-01/source-package.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/packager-dependencies.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-MMD"", ""-MF"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/source-policy.d"", ""/workspaces/repository/experiments/pp-process-versions/source_policy.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-o"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/source-policy-checked""], ""rc"": 0}"
+pp-export-prepare-20261016-01/packager-dependencies.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/packager-dependencies.log.gz,1,field,std,"c++17"","
+pp-export-prepare-20261016-01/packager-dependencies.log.gz,1,field,std,"c++17"","
+pp-export-prepare-20261016-01/failure.log.gz,6,observation,text,"subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/pp-process-versions/integrated_image.py', '--work', '.build/pp-export-image-20261016-01', '--out', 'results/pp-export-image-20261016-01', '--rt-image', 'results/rt-export-symbol-20261016-01/execution-image/vmlinux', '--rt-inputs', 'results/rt-export-symbol-20261016-01/inputs.zip', '--rt-commands', '/workspaces/repository/.build/pp-export-prepare-20261016-01/commands.json.gz', '--machine', '/workspaces/repository/.build/pp-export-prepare-20261016-01/native-machine.o', '--native-set', '/workspaces/repository/.build/pp-export-prepare-20261016-01/registration.def', '--source', '/tmp/p-native-coherent-20261015/source', '--field-policy', '--native-prototypes', '/workspaces/repository/.build/pp-export-prepare-20261016-01/native-extra.btf', '--service-source', '/workspaces/repository/.build/pp-export-prepare-20261016-01/services', '--type-appender', '/workspaces/repository/.build/pp-export-prepare-20261016-01/append_function_types.cpp']' returned non-zero exit status 1."
+pp-export-prepare-20261016-01/source-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/shared-export.bc"", ""-o"", ""/workspaces/repository/.build/pp-export-prepare-20261016-01/shared-export.o""], ""rc"": 0}"
+pp-export-prepare-20261016-01/source-emit.log.gz,1,json_log_field,rc,0
+pp-export-prepare-20261016-01/source-emit.log.gz,1,field,march,"bpf"","
+pp-export-prepare-20261016-01/source-emit.log.gz,1,field,mcpu,"v3"","
+pp-export-prepare-20261016-01/source-emit.log.gz,1,field,filetype,"obj"","
+pp-export-prepare-20261016-01:artifact-counts,0,json,regular_files,22
+pp-export-prepare-20261016-01:artifact-counts,0,json,member_bytes,5520645
+pp-export-prepare-20261016-01:artifact-counts,0,json,extensions..zip,1
+pp-export-prepare-20261016-01:artifact-counts,0,json,extensions..gz,21

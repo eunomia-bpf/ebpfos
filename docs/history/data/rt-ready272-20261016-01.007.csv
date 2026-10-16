@@ -1,0 +1,361 @@
+member,line_in_preview,record,key,value
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,rows,1
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,columns.length,4
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,columns[0],column_1
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,columns[1],column_2
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,columns[2],column_3
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,columns[3],column_4
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,malformed_rows,0
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,header_recognized,false
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,preface.length,0
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,schema_known,false
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,schema_source,unknown
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,outcomes.length,0
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,small_rows.length,1
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,small_rows[0].length,4
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,small_rows[0][0],wave
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,small_rows[0][1],new_functions
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,small_rows[0][2],total_functions
+rt-ready272-20261016-01/kvm/native/progress.csv.gz,0,json,small_rows[0][3],active_waves
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,rows,0
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns.length,11
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[0],module
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[1],function
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[2],load_first
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[3],load_second
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[4],cold_link
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[5],eligible
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[6],linked
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[7],per_call_median_ns
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[8],per_call_tail_ns
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[9],retained_first
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,columns[10],offered_cold_link
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,malformed_rows,0
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,header_recognized,true
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,preface.length,0
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,schema_known,true
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,schema_source,named header
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,outcomes.length,0
+rt-ready272-20261016-01/kvm/native/functions.csv.gz,0,json,small_rows.length,0
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,rows,1
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns.length,6
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns[0],column_1
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns[1],column_2
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns[2],column_3
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns[3],column_4
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns[4],column_5
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,columns[5],column_6
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,malformed_rows,0
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,header_recognized,false
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,preface.length,0
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,schema_known,false
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,schema_source,unknown
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,outcomes.length,0
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows.length,1
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0].length,6
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0][0],step
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0][1],transport_rc
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0][2],result
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0][3],active_version
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0][4],descriptor
+rt-ready272-20261016-01/kvm/native/journal.csv.gz,0,json,small_rows[0][5],recovery
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,compatible,1
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions.length,1
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].compiled_arguments,3
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].erased_address_formals,0
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].erased_trailing_formals,0
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].function,prio_changed_fair
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].native_arguments,3
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].native_btf_id,64770
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].pure,false
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,functions[0].status,compatible
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,members,1
+rt-ready272-20261016-01/artifacts/prio_changed_fair/native-abi.json,0,json,written,false
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,rows,0
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,columns.length,4
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,columns[0],function
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,columns[1],btf_id
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,columns[2],offset
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,columns[3],size
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,malformed_rows,0
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,header_recognized,true
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,preface.length,0
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,schema_known,true
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,schema_source,named header
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,outcomes.length,0
+rt-ready272-20261016-01/artifacts/prio_changed_fair/fields.tsv,0,json,small_rows.length,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,compatible,1
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions.length,1
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].compiled_arguments,1
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].erased_address_formals,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].erased_trailing_formals,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].function,swake_up_all_locked
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].native_arguments,1
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].native_btf_id,69077
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].pure,false
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,functions[0].status,compatible
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,members,1
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/native-abi.json,0,json,written,false
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,rows,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,columns.length,4
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,columns[0],function
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,columns[1],btf_id
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,columns[2],offset
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,columns[3],size
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,malformed_rows,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,header_recognized,true
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,preface.length,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,schema_known,true
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,schema_source,named header
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,outcomes.length,0
+rt-ready272-20261016-01/artifacts/swake_up_all_locked/fields.tsv,0,json,small_rows.length,0
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,compatible,1
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions.length,1
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].compiled_arguments,1
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].erased_address_formals,0
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].erased_trailing_formals,0
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].function,get_wchan
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].native_arguments,1
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].native_btf_id,56494
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].pure,false
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,functions[0].status,compatible
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,members,1
+rt-ready272-20261016-01/artifacts/get_wchan/native-abi.json,0,json,written,false
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,rows,0
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,columns.length,4
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,columns[0],function
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,columns[1],btf_id
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,columns[2],offset
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,columns[3],size
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,malformed_rows,0
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,header_recognized,true
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,preface.length,0
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,schema_known,true
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,schema_source,named header
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,outcomes.length,0
+rt-ready272-20261016-01/artifacts/get_wchan/fields.tsv,0,json,small_rows.length,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,compatible,1
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions.length,1
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].compiled_arguments,2
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].erased_address_formals,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].erased_trailing_formals,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].function,switched_to_fair
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].native_arguments,2
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].native_btf_id,69131
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].pure,false
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,functions[0].status,compatible
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,members,1
+rt-ready272-20261016-01/artifacts/switched_to_fair/native-abi.json,0,json,written,false
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,rows,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,columns.length,4
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,columns[0],function
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,columns[1],btf_id
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,columns[2],offset
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,columns[3],size
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,malformed_rows,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,header_recognized,true
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,preface.length,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,schema_known,true
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,schema_source,named header
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,outcomes.length,0
+rt-ready272-20261016-01/artifacts/switched_to_fair/fields.tsv,0,json,small_rows.length,0
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,compatible,1
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions.length,1
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].compiled_arguments,3
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].erased_address_formals,0
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].erased_trailing_formals,0
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].function,dequeue_task_fair
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].native_arguments,3
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].native_btf_id,51275
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].pure,false
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,functions[0].status,compatible
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,members,1
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/native-abi.json,0,json,written,false
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,rows,1
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,columns.length,4
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,columns[0],function
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,columns[1],btf_id
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,columns[2],offset
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,columns[3],size
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,malformed_rows,0
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,header_recognized,true
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,preface.length,0
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,schema_known,true
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,schema_source,named header
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,outcomes.length,0
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,small_rows.length,1
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,small_rows[0].length,4
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,small_rows[0][0],dequeue_task_fair
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,small_rows[0][1],66866
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,small_rows[0][2],312
+rt-ready272-20261016-01/artifacts/dequeue_task_fair/fields.tsv,0,json,small_rows[0][3],4
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries.length,1
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].argument_bits.length,3
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].argument_bits[0],0
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].argument_bits[1],0
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].argument_bits[2],64
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].entry_address,-2128538768
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].function,prio_changed_fair
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].native_btf_id,64770
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].result_bits,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].scalar_differential,false
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].status,prepared
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,entries[0].trace_address,-2128538764
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,refused.length,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.json.gz,0,json,selected,1
+rt-ready272-20261016-01/prepare/prio_changed_fair/abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/component-final.bc"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/entries"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/native-abi.json""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/abi.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/component-final.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/emit.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/emit.log.gz,1,field,march,"bpf"","
+rt-ready272-20261016-01/prepare/prio_changed_fair/emit.log.gz,1,field,mcpu,"v4"","
+rt-ready272-20261016-01/prepare/prio_changed_fair/emit.log.gz,1,field,filetype,"obj"","
+rt-ready272-20261016-01/prepare/prio_changed_fair/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/image-link-allocated"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/prio_changed_fair/component-final.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/component-final.bc""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/image-link.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/field-relocate-allocated"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/prio_changed_fair/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/fields.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/dump-handoff.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/handoff.text"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/prio_changed_fair/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/handoff-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/dump-handoff.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/dump-handoff.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/handoff.text"","
+rt-ready272-20261016-01/prepare/prio_changed_fair/dump-rebased.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/rebased.text"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/rebased-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/dump-rebased.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/prio_changed_fair/dump-rebased.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/rebased.text"","
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-points-emitted"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/native-abi.json"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/prio_changed_fair/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/prio_changed_fair/sites.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries.length,1
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].argument_bits.length,1
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].argument_bits[0],0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].entry_address,-2126798288
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].function,swake_up_all_locked
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].native_btf_id,69077
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].result_bits,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].scalar_differential,false
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].status,prepared
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,entries[0].trace_address,-2126798284
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,refused.length,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.json.gz,0,json,selected,1
+rt-ready272-20261016-01/prepare/swake_up_all_locked/abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/component-final.bc"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/entries"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/native-abi.json""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/abi.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/component-final.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/emit.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/emit.log.gz,1,field,march,"bpf"","
+rt-ready272-20261016-01/prepare/swake_up_all_locked/emit.log.gz,1,field,mcpu,"v4"","
+rt-ready272-20261016-01/prepare/swake_up_all_locked/emit.log.gz,1,field,filetype,"obj"","
+rt-ready272-20261016-01/prepare/swake_up_all_locked/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/image-link-allocated"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/swake_up_all_locked/component-final.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/component-final.bc""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/image-link.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/field-relocate-allocated"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/swake_up_all_locked/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/fields.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/dump-handoff.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/handoff.text"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/swake_up_all_locked/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/handoff-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/dump-handoff.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/dump-handoff.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/handoff.text"","
+rt-ready272-20261016-01/prepare/swake_up_all_locked/dump-rebased.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/rebased.text"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/rebased-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/dump-rebased.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/swake_up_all_locked/dump-rebased.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/rebased.text"","
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-points-emitted"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/native-abi.json"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/swake_up_all_locked/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/swake_up_all_locked/sites.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries.length,1
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].argument_bits.length,1
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].argument_bits[0],0
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].entry_address,-2127802208
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].function,get_wchan
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].native_btf_id,56494
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].result_bits,64
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].scalar_differential,false
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].status,prepared
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,entries[0].trace_address,-2127802204
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,refused.length,0
+rt-ready272-20261016-01/prepare/get_wchan/sites.json.gz,0,json,selected,1
+rt-ready272-20261016-01/prepare/get_wchan/abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/component-final.bc"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/entries"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/native-abi.json""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/abi.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/component-final.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/emit.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/emit.log.gz,1,field,march,"bpf"","
+rt-ready272-20261016-01/prepare/get_wchan/emit.log.gz,1,field,mcpu,"v4"","
+rt-ready272-20261016-01/prepare/get_wchan/emit.log.gz,1,field,filetype,"obj"","
+rt-ready272-20261016-01/prepare/get_wchan/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/image-link-allocated"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/get_wchan/component-final.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/component-final.bc""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/image-link.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/field-relocate-allocated"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/get_wchan/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/fields.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/dump-handoff.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/handoff.text"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/get_wchan/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/handoff-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/dump-handoff.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/dump-handoff.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/handoff.text"","
+rt-ready272-20261016-01/prepare/get_wchan/dump-rebased.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/rebased.text"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/rebased-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/dump-rebased.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/get_wchan/dump-rebased.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/rebased.text"","
+rt-ready272-20261016-01/prepare/get_wchan/sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-points-emitted"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/native-abi.json"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/get_wchan/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/get_wchan/sites.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries.length,1
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].argument_bits.length,2
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].argument_bits[0],0
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].argument_bits[1],0
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].entry_address,-2128538928
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].function,switched_to_fair
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].native_btf_id,69131
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].result_bits,0
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].scalar_differential,false
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].status,prepared
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,entries[0].trace_address,-2128538924
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,refused.length,0
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.json.gz,0,json,selected,1
+rt-ready272-20261016-01/prepare/switched_to_fair/abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/component-final.bc"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/entries"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/native-abi.json""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/abi.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/component-final.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/emit.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/emit.log.gz,1,field,march,"bpf"","
+rt-ready272-20261016-01/prepare/switched_to_fair/emit.log.gz,1,field,mcpu,"v4"","
+rt-ready272-20261016-01/prepare/switched_to_fair/emit.log.gz,1,field,filetype,"obj"","
+rt-ready272-20261016-01/prepare/switched_to_fair/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/image-link-allocated"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/switched_to_fair/component-final.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/component-final.bc""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/image-link.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/field-relocate-allocated"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/switched_to_fair/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/fields.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/dump-handoff.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/handoff.text"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/switched_to_fair/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/handoff-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/dump-handoff.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/dump-handoff.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/handoff.text"","
+rt-ready272-20261016-01/prepare/switched_to_fair/dump-rebased.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/rebased.text"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/rebased-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/dump-rebased.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/switched_to_fair/dump-rebased.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/rebased.text"","
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-points-emitted"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/native-abi.json"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/switched_to_fair/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/switched_to_fair/sites.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries.length,1
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].argument_bits.length,3
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].argument_bits[0],0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].argument_bits[1],0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].argument_bits[2],32
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].entry_address,-2128546400
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].function,dequeue_task_fair
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].native_btf_id,51275
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].result_bits,8
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].scalar_differential,false
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].status,prepared
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,entries[0].trace_address,-2128546396
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,refused.length,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.json.gz,0,json,selected,1
+rt-ready272-20261016-01/prepare/dequeue_task_fair/abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/component-final.bc"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/entries"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/native-abi.json""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/abi.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-march=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/component-final.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/emit.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/emit.log.gz,1,field,march,"bpf"","
+rt-ready272-20261016-01/prepare/dequeue_task_fair/emit.log.gz,1,field,mcpu,"v4"","
+rt-ready272-20261016-01/prepare/dequeue_task_fair/emit.log.gz,1,field,filetype,"obj"","
+rt-ready272-20261016-01/prepare/dequeue_task_fair/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/image-link-allocated"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/dequeue_task_fair/component-final.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/component-final.bc""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/image-link.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/field-relocate-allocated"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/dequeue_task_fair/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/fields.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/dump-handoff.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/handoff.text"", ""/workspaces/repository/results/sch-forward-contracts-20261016-01/artifacts/dequeue_task_fair/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/handoff-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/dump-handoff.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/dump-handoff.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/handoff.text"","
+rt-ready272-20261016-01/prepare/dequeue_task_fair/dump-rebased.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", "".text=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/rebased.text"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/component.o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/rebased-dump.elf""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/dump-rebased.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01/prepare/dequeue_task_fair/dump-rebased.log.gz,1,field,text,"/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/rebased.text"","
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/tools/entry-points-emitted"", ""/workspaces/repository/results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/native-abi.json"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ready272/units/dequeue_task_fair/component.o""], ""rc"": 0}"
+rt-ready272-20261016-01/prepare/dequeue_task_fair/sites.log.gz,1,json_log_field,rc,0
+rt-ready272-20261016-01:artifact-counts,0,json,regular_files,2378
+rt-ready272-20261016-01:artifact-counts,0,json,member_bytes,6622940
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..gz,2352
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..zip,1
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..bin,5
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..json,5
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..o,5
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..bc,5
+rt-ready272-20261016-01:artifact-counts,0,json,extensions..tsv,5
+rt-ready272-20261016-01:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,5

@@ -1,0 +1,98 @@
+member,line_in_preview,record,key,value
+pp-delegated-20261016-01/rebind-controller-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_VERIFIED_MANAGER"", ""-DPP_RT_MANAGER"", ""-DPP_PIPE_CHANNELS"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/rebind_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/rebind-controller.o""], ""rc"": 0}"
+pp-delegated-20261016-01/rebind-controller-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/rebind-controller-build.log.gz,1,field,std,"c++17"","
+pp-delegated-20261016-01/worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-DPP_PIPE_CHANNELS"", ""/workspaces/repository/experiments/pp-process-versions/process_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/worker""], ""rc"": 0}"
+pp-delegated-20261016-01/worker-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/file-controller-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_VERIFIED_MANAGER"", ""-DPP_RT_MANAGER"", ""-DPP_PIPE_CHANNELS"", ""-DPP_FILE_MAPPINGS"", ""-Dmain=pp_file_process_main"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/process_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/file-controller.o""], ""rc"": 0}"
+pp-delegated-20261016-01/file-controller-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/file-controller-build.log.gz,1,field,std,"c++17"","
+pp-delegated-20261016-01/file-controller-build.log.gz,1,field,Dmain,"pp_file_process_main"","
+pp-delegated-20261016-01/aligned-policy-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/aligned_policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/aligned.o""], ""rc"": 0}"
+pp-delegated-20261016-01/aligned-policy-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/aligned-policy-build.log.gz,1,field,mcpu,"v3"","
+pp-delegated-20261016-01/aligned-worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-DPP_LATE_VIEWS"", ""-pthread"", ""-DPP_DELEGATED_VIEWS"", ""/workspaces/repository/experiments/pp-process-versions/aligned_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/aligned-worker""], ""rc"": 0}"
+pp-delegated-20261016-01/aligned-worker-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-before-code.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", ""syscall=/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-before.code"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-before.o""], ""rc"": 0}"
+pp-delegated-20261016-01/default-before-code.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-before-code.log.gz,1,field,syscall,"/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-before.code"","
+pp-delegated-20261016-01/combined-manager-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/view-manager.o""], ""rc"": 0}"
+pp-delegated-20261016-01/combined-manager-bytecode.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-compatibility.json.gz,0,json,bytes,1104
+pp-delegated-20261016-01/default-compatibility.json.gz,0,json,instructions,138
+pp-delegated-20261016-01/default-compatibility.json.gz,0,json,unchanged,true
+pp-delegated-20261016-01/default-compatibility.json.gz,0,json,scope,existing manage program; RT_PROCESS_VIEWS disabled
+pp-delegated-20261016-01/inherited_control.cpp-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_VERIFIED_MANAGER"", ""-DPP_RT_MANAGER"", ""-DPP_PIPE_CHANNELS"", ""-Dmain=pp_shared_control_main"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/inherited_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/inherited_control.cpp.o""], ""rc"": 0}"
+pp-delegated-20261016-01/inherited_control.cpp-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/inherited_control.cpp-build.log.gz,1,field,std,"c++17"","
+pp-delegated-20261016-01/inherited_control.cpp-build.log.gz,1,field,Dmain,"pp_shared_control_main"","
+pp-delegated-20261016-01/process_control.cpp-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_VERIFIED_MANAGER"", ""-DPP_RT_MANAGER"", ""-DPP_PIPE_CHANNELS"", ""-Dmain=pp_process_control_main"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/process_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/process_control.cpp.o""], ""rc"": 0}"
+pp-delegated-20261016-01/process_control.cpp-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/process_control.cpp-build.log.gz,1,field,std,"c++17"","
+pp-delegated-20261016-01/process_control.cpp-build.log.gz,1,field,Dmain,"pp_process_control_main"","
+pp-delegated-20261016-01/combined-manager-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-DRT_PROCESS_VIEWS"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/rt-live/function_entries.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/view-manager.o""], ""rc"": 0}"
+pp-delegated-20261016-01/combined-manager-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/combined-manager-build.log.gz,1,field,mcpu,"v3"","
+pp-delegated-20261016-01/default-after-code.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", ""syscall=/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-after.code"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-after.o""], ""rc"": 0}"
+pp-delegated-20261016-01/default-after-code.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-after-code.log.gz,1,field,syscall,"/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-after.code"","
+pp-delegated-20261016-01/aligned-controller-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_RT_MANAGER"", ""-DPP_PIPE_CHANNELS"", ""-DPP_LATE_VIEWS"", ""-DPP_DELEGATED_VIEWS"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/aligned_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/aligned-controller.o""], ""rc"": 1}"
+pp-delegated-20261016-01/aligned-controller-build.log.gz,1,json_log_field,rc,1
+pp-delegated-20261016-01/aligned-controller-build.log.gz,1,field,std,"c++17"","
+pp-delegated-20261016-01/aligned-controller-build.log.gz,10,observation,text,/workspaces/repository/kernel/include/uapi/linux/capability.h:43:2: error: expected ';' after struct
+pp-delegated-20261016-01/aligned-controller-build.log.gz,13,observation,text,/workspaces/repository/kernel/include/uapi/linux/capability.h:43:3: error: unknown type name '__user'
+pp-delegated-20261016-01/aligned-controller-build.log.gz,16,observation,text,/workspaces/repository/kernel/include/uapi/linux/capability.h:50:45: error: expected ';' after top level declarator
+pp-delegated-20261016-01/shared-worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-DPP_PIPE_CHANNELS"", ""-DPP_INHERITED_OBJECTS"", ""/workspaces/repository/experiments/pp-process-versions/shared_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/shared-worker""], ""rc"": 0}"
+pp-delegated-20261016-01/shared-worker-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,50,repeated_observation,occurrences,2
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,50,repeated_observation,last_source_line,54
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,1,observation,text,"{""argv"": [""git"", ""show"", ""HEAD:experiments/rt-live/function_entries.bpf.c""], ""rc"": 0}"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,22,observation,text,"int result=-22,state=-1,recovery=0;"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,22,field,result,"-22,state=-1,recovery=0;"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,26,observation,text,if(resident>=0)result=-16;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,26,field,result,-16;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,29,observation,text,"result=bpf_ebpfos_function_entries_open_many(r->entries,count*sizeof(r->entries[0]));"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,29,field,result,"bpf_ebpfos_function_entries_open_many(r->entries,count*sizeof(r->entries[0]));"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,31,observation,text,"result=bpf_ebpfos_function_entries_open(r->first,r->second,r->entries,count*sizeof(r->entries[0]));"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,31,field,result,"bpf_ebpfos_function_entries_open(r->first,r->second,r->entries,count*sizeof(r->entries[0]));"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,33,observation,text,if(result>=0){resident=result;result=0;}
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,33,field,resident,result;result=0;}
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,35,observation,text,}else if(resident<0)result=-9;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,35,field,result,-9;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,39,observation,text,"result=bpf_ebpfos_function_entries_switch(resident,from,to);"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,39,field,result,"bpf_ebpfos_function_entries_switch(resident,from,to);"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,40,observation,text,if(result && state>=0){
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,46,observation,text,"result=bpf_probe_read_kernel(&r->probe_first,16,(const void *)r->probe_address);"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,46,field,result,"bpf_probe_read_kernel(&r->probe_first,16,(const"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,47,observation,text,r->probe_result=result;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,47,field,probe_result,result;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,50,observation,text,"result=state<0?state:bpf_ebpfos_function_entries_switch(resident,state,0);"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,50,field,result,"state<0?state:bpf_ebpfos_function_entries_switch(resident,state,0);"
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,51,observation,text,}else if(r->operation==2)result=0;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,51,field,operation,=2)result=0;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,55,observation,text,if(!result){result=bpf_sys_close(resident);if(!result)resident=-1;}
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,55,field,result,bpf_sys_close(resident);if(!result)resident=-1;}
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,57,observation,text,r->result=result;r->recovery=recovery;r->descriptor=resident;
+pp-delegated-20261016-01/previous-function_entries.bpf.c.log.gz,57,field,result,result;r->recovery=recovery;r->descriptor=resident;
+pp-delegated-20261016-01/file-worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-DPP_FILE_MAPPINGS"", ""/workspaces/repository/experiments/pp-process-versions/process_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/file-worker""], ""rc"": 0}"
+pp-delegated-20261016-01/file-worker-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-before.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/previous/function_entries.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-before.o""], ""rc"": 0}"
+pp-delegated-20261016-01/default-before.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-before.log.gz,1,field,mcpu,"v3"","
+pp-delegated-20261016-01/default-after.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/rt-live/function_entries.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/default-after.o""], ""rc"": 0}"
+pp-delegated-20261016-01/default-after.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/default-after.log.gz,1,field,mcpu,"v3"","
+pp-delegated-20261016-01/rebind-worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/pp-process-versions/rebind_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-delegated-20261016-01/runtime/rebind-worker""], ""rc"": 0}"
+pp-delegated-20261016-01/rebind-worker-build.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/failure.log.gz,7,observation,text,RuntimeError: aligned-controller-build: In file included from /workspaces/repository/experiments/pp-process-versions/aligned_control.cpp:2:
+pp-delegated-20261016-01/failure.log.gz,15,observation,text,/workspaces/repository/kernel/include/uapi/linux/capability.h:43:2: error: expected ';' after struct
+pp-delegated-20261016-01/failure.log.gz,18,observation,text,/workspaces/repository/kernel/include/uapi/linux/capability.h:43:3: error: unknown type name '__user'
+pp-delegated-20261016-01/failure.log.gz,21,observation,text,/workspaces/repository/kernel/include/uapi/linux/capability.h:50:45: error: expected ';' after top level declarator
+pp-delegated-20261016-01/previous-function_entries.h.log.gz,1,observation,text,"{""argv"": [""git"", ""show"", ""HEAD:experiments/rt-live/function_entries.h""], ""rc"": 0}"
+pp-delegated-20261016-01/previous-function_entries.h.log.gz,1,json_log_field,rc,0
+pp-delegated-20261016-01/previous-function_entries.h.log.gz,19,observation,text,"__s32 result, state, descriptor, recovery;"
+pp-delegated-20261016-01/previous-function_entries.h.log.gz,21,observation,text,__s32 probe_result;
+pp-delegated-20261016-01:artifact-counts,0,json,regular_files,50
+pp-delegated-20261016-01:artifact-counts,0,json,member_bytes,48786
+pp-delegated-20261016-01:artifact-counts,0,json,extensions..gz,50

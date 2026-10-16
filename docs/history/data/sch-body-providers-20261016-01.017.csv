@@ -1,0 +1,1035 @@
+member,line_in_preview,record,key,value
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[16].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[16].argv[5],-o
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[16].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[16].rc,0
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv.length,7
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[0],llc-18
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[2],-mcpu=v4
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[3],-filetype=obj
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[5],-o
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component.o
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[17].rc,0
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv.length,11
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[1],--input
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[3],--btf
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[4],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[5],--table
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/scalar.tsv
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[7],--report
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/writes.tsv
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[9],--load-table
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].argv[10],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/fields.tsv
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[18].rc,0
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].argv.length,5
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/entries
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[19].rc,0
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[20].argv.length,4
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[20].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[20].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[20].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[20].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component.o
+sch-body-providers-20261016-01/entry42/3722/component/commands.json.gz,0,json,[20].rc,0
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3722/component/fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3722/component/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-final.bc"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/scalar.tsv"", ""--report"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/writes.tsv"", ""--load-table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/fields.tsv""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/percpu-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"", ""-passes=ebpfos-checked-percpu-arrays,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-global-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-percpu-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/percpu-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/percpu-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"","
+sch-body-providers-20261016-01/entry42/3722/component/percpu-bounds-0.log.gz,1,field,passes,"ebpfos-checked-percpu-arrays,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/global-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""-passes=ebpfos-checked-global-words,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-contracts-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-global-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/global-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/global-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"","
+sch-body-providers-20261016-01/entry42/3722/component/global-bounds-0.log.gz,1,field,passes,"ebpfos-checked-global-words,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/c-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/private-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/private-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/private-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/storage-3722.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/3722.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/bound-units/3722.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/storage-3722.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/storage-3722.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"","
+sch-body-providers-20261016-01/entry42/3722/component/storage-3722.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/elf-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/load-component.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-final.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/elf-prepare.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/elf-prepare.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3722/component/elf-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"","
+sch-body-providers-20261016-01/entry42/3722/component/elf-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/site-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/site-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/bound-units/3722.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/link-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/members-0""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/c-exports-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,compatible,1
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions.length,1
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].compiled_arguments,2
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].erased_address_formals,0
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].erased_trailing_formals,0
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].function,__bpf_trace_pelt_irq_tp
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].native_arguments,2
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].native_btf_id,25456
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].pure,false
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,functions[0].status,compatible
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,members,1
+sch-body-providers-20261016-01/entry42/3722/component/native-abi.json.gz,0,json,written,false
+sch-body-providers-20261016-01/entry42/3722/component/provider-needs-0-0.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/provider-needs-0-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/abi-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/abi-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/abi-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/null-uses-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""-passes=ebpfos-checked-null-uses,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-percpu-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/null-uses-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/null-uses-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"","
+sch-body-providers-20261016-01/entry42/3722/component/null-uses-0.log.gz,1,field,passes,"ebpfos-checked-null-uses,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc"", ""-disable-output""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/verify.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/verify.log.gz,1,field,passes,"verify"","
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3722/component/rediscovered-fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3722/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/c-library-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/native-entry-sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/native-abi.json"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/native-entry-sites.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-final.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/codegen.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/codegen.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3722/component/codegen.log.gz,1,field,mcpu,"v4"","
+sch-body-providers-20261016-01/entry42/3722/component/codegen.log.gz,1,field,filetype,"obj"","
+sch-body-providers-20261016-01/entry42/3722/component/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc"", ""--entry-list"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/entries"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/load-component.bc"", ""--published-contracts""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/driver.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/selection.json.gz,0,json,.length,1
+sch-body-providers-20261016-01/entry42/3722/component/selection.json.gz,0,json,[0].function,__bpf_trace_pelt_irq_tp
+sch-body-providers-20261016-01/entry42/3722/component/selection.json.gz,0,json,[0].id,3722
+sch-body-providers-20261016-01/entry42/3722/component/selection.json.gz,0,json,[0].module,kernel/sched
+sch-body-providers-20261016-01/entry42/3722/component/selection.json.gz,0,json,[0].status,retained
+sch-body-providers-20261016-01/entry42/3722/component/selection.json.gz,0,json,[0].ir_sha256,db79f5128cd71f310ad985213c7c81447dbf09c579920645f1f99676520da4e1
+sch-body-providers-20261016-01/entry42/3722/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/bindings-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[],""descriptor_calls"":1,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""__bpf_trace_pelt_irq_tp"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":1,""native_direct_calls"":1,""unresolved_calls"":0}],""source_modified"":false}"
+sch-body-providers-20261016-01/entry42/3722/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,1
+sch-body-providers-20261016-01/entry42/3722/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+sch-body-providers-20261016-01/entry42/3722/component/native-entry-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/entries"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/native-abi.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/native-entry-abi.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/entry-sites.json.gz,0,json,entries.length,0
+sch-body-providers-20261016-01/entry42/3722/component/entry-sites.json.gz,0,json,refused.length,1
+sch-body-providers-20261016-01/entry42/3722/component/entry-sites.json.gz,0,json,refused[0].function,__bpf_trace_pelt_irq_tp
+sch-body-providers-20261016-01/entry42/3722/component/entry-sites.json.gz,0,json,refused[0].status,emitted_native_contract_argument_0
+sch-body-providers-20261016-01/entry42/3722/component/entry-sites.json.gz,0,json,selected,1
+sch-body-providers-20261016-01/entry42/3722/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-contracts-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3722/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"","
+sch-body-providers-20261016-01/entry42/3722/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+sch-body-providers-20261016-01/entry42/3722/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/component-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/register-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3722/component/register-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3722/component/register-entries-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/image.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/undefined.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/source/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720"", ""--storage-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""--publication-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""--audit-tool"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/source-fields.tsv"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--driver"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--elf-plugin"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""--field-tool"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--c-export"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""--register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""--provider-manifest"", ""/workspaces/repository/results/sch-cpu-nulls-20261016-01/current-functions.json.gz"", ""--entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""--entry-sites"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component"", ""--out"", ""/workspaces/repository/results/sch-body-providers-20261016-01/entry42/3720/component"", ""--null-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""--global-bounds-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""--percpu-bounds-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,2,observation,text,"{""selected"": 1, ""linked"": 1, ""active_together"": 0, ""admitted"": false}"
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,2,json_log_field,selected,1
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,2,json_log_field,linked,1
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,2,json_log_field,active_together,0
+sch-body-providers-20261016-01/entry42/3720/emit.log.gz,2,json_log_field,admitted,false
+sch-body-providers-20261016-01/entry42/3720/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/image-link-allocated"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/inputs/3720.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/producer-vmlinux"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/image.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/image-link.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/source-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-relocate-allocated"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/producer-vmlinux"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/original-fields.tsv"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/source-fields.tsv"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/source-fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/image.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/unit.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/native-boundary.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/native-boundary.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/types.so"","
+sch-body-providers-20261016-01/entry42/3720/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,.length,21
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv.length,6
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/3720.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv[4],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/bound-units/3720.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[0].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[1].argv.length,4
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/bound-units/3720.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[1].argv[2],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[1].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv.length,6
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-members-0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-report-0.json
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[2].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].argv.length,5
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-exports-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/members-0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[3].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].argv.length,5
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-exports-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].argv[3],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[4].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[5].argv.length,3
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[5].argv[0],llvm-nm-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[5].argv[1],--undefined-only
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[5].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].argv.length,5
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-members-0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-report-0.json
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[6].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv.length,6
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-library-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv[4],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-contracts-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[7].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv.length,6
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv[2],"-passes=ebpfos-checked-global-words,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-contracts-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv[4],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-global-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[8].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv.length,6
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv[2],"-passes=ebpfos-checked-percpu-arrays,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-global-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv[4],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-percpu-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[9].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv.length,6
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv[2],"-passes=ebpfos-checked-null-uses,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-percpu-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv[4],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[10].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[11].argv.length,3
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[11].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[11].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[11].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[11].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].argv.length,5
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/abi-members-0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/abi-selection-0.json
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[12].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[13].argv.length,3
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[13].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[13].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[13].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/abi-selection-0.json
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[13].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[14].argv.length,4
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[14].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[14].argv[1],-passes=verify
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[14].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[14].argv[3],-disable-output
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[14].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv.length,10
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[1],--input
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[3],--entry-list
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/entries
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[5],--btf
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[6],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[7],--out
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].argv[9],--published-contracts
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[15].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv.length,7
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[2],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[3],"-passes=ebpfos-component-elf,verify"
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[5],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[16].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv.length,7
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[0],llc-18
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[2],-mcpu=v4
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[3],-filetype=obj
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[5],-o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component.o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[17].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv.length,11
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[1],--input
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[3],--btf
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[4],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[5],--table
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/scalar.tsv
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[7],--report
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/writes.tsv
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[9],--load-table
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].argv[10],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/fields.tsv
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[18].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].argv.length,5
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/entries
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[19].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[20].argv.length,4
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[20].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[20].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[20].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[20].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component.o
+sch-body-providers-20261016-01/entry42/3720/component/commands.json.gz,0,json,[20].rc,0
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3720/component/fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3720/component/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-final.bc"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/scalar.tsv"", ""--report"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/writes.tsv"", ""--load-table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/fields.tsv""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/percpu-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"", ""-passes=ebpfos-checked-percpu-arrays,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-global-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-percpu-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/percpu-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/percpu-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"","
+sch-body-providers-20261016-01/entry42/3720/component/percpu-bounds-0.log.gz,1,field,passes,"ebpfos-checked-percpu-arrays,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/global-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""-passes=ebpfos-checked-global-words,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-contracts-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-global-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/global-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/global-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"","
+sch-body-providers-20261016-01/entry42/3720/component/global-bounds-0.log.gz,1,field,passes,"ebpfos-checked-global-words,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/storage-3720.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/3720.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/bound-units/3720.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/storage-3720.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/storage-3720.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"","
+sch-body-providers-20261016-01/entry42/3720/component/storage-3720.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/elf-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/load-component.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-final.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/elf-prepare.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/elf-prepare.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3720/component/elf-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"","
+sch-body-providers-20261016-01/entry42/3720/component/elf-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/site-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/site-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/bound-units/3720.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/link-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/members-0""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/c-exports-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,compatible,1
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions.length,1
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].compiled_arguments,2
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].erased_address_formals,0
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].erased_trailing_formals,0
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].function,__bpf_trace_pelt_se_tp
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].native_arguments,2
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].native_btf_id,25458
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].pure,false
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,functions[0].status,compatible
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,members,1
+sch-body-providers-20261016-01/entry42/3720/component/native-abi.json.gz,0,json,written,false
+sch-body-providers-20261016-01/entry42/3720/component/provider-needs-0-0.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/provider-needs-0-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/abi-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/abi-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/abi-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/null-uses-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""-passes=ebpfos-checked-null-uses,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-percpu-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/null-uses-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/null-uses-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"","
+sch-body-providers-20261016-01/entry42/3720/component/null-uses-0.log.gz,1,field,passes,"ebpfos-checked-null-uses,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc"", ""-disable-output""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/verify.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/verify.log.gz,1,field,passes,"verify"","
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3720/component/rediscovered-fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3720/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/c-library-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/native-entry-sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/native-abi.json"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/native-entry-sites.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-final.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/codegen.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/codegen.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3720/component/codegen.log.gz,1,field,mcpu,"v4"","
+sch-body-providers-20261016-01/entry42/3720/component/codegen.log.gz,1,field,filetype,"obj"","
+sch-body-providers-20261016-01/entry42/3720/component/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc"", ""--entry-list"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/entries"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/load-component.bc"", ""--published-contracts""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/driver.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/selection.json.gz,0,json,.length,1
+sch-body-providers-20261016-01/entry42/3720/component/selection.json.gz,0,json,[0].function,__bpf_trace_pelt_se_tp
+sch-body-providers-20261016-01/entry42/3720/component/selection.json.gz,0,json,[0].id,3720
+sch-body-providers-20261016-01/entry42/3720/component/selection.json.gz,0,json,[0].module,kernel/sched
+sch-body-providers-20261016-01/entry42/3720/component/selection.json.gz,0,json,[0].status,retained
+sch-body-providers-20261016-01/entry42/3720/component/selection.json.gz,0,json,[0].ir_sha256,922733338b6c59a4c445b717ab23d5e9c8fc102fcf6a9f1d9d5f54c69454107f
+sch-body-providers-20261016-01/entry42/3720/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/bindings-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[],""descriptor_calls"":1,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""__bpf_trace_pelt_se_tp"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":1,""native_direct_calls"":1,""unresolved_calls"":0}],""source_modified"":false}"
+sch-body-providers-20261016-01/entry42/3720/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,1
+sch-body-providers-20261016-01/entry42/3720/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+sch-body-providers-20261016-01/entry42/3720/component/native-entry-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/entries"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/native-abi.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/native-entry-abi.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/entry-sites.json.gz,0,json,entries.length,0
+sch-body-providers-20261016-01/entry42/3720/component/entry-sites.json.gz,0,json,refused.length,1
+sch-body-providers-20261016-01/entry42/3720/component/entry-sites.json.gz,0,json,refused[0].function,__bpf_trace_pelt_se_tp
+sch-body-providers-20261016-01/entry42/3720/component/entry-sites.json.gz,0,json,refused[0].status,emitted_native_contract_argument_0
+sch-body-providers-20261016-01/entry42/3720/component/entry-sites.json.gz,0,json,selected,1
+sch-body-providers-20261016-01/entry42/3720/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-contracts-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3720/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"","
+sch-body-providers-20261016-01/entry42/3720/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+sch-body-providers-20261016-01/entry42/3720/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/component-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3720/component/register-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3720/component/register-entries-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/image.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/undefined.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/source/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690"", ""--storage-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""--publication-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""--audit-tool"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/source-fields.tsv"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--driver"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--elf-plugin"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""--field-tool"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--c-export"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""--register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""--provider-manifest"", ""/workspaces/repository/results/sch-cpu-nulls-20261016-01/current-functions.json.gz"", ""--entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""--entry-sites"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component"", ""--out"", ""/workspaces/repository/results/sch-body-providers-20261016-01/entry42/3690/component"", ""--null-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""--global-bounds-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""--percpu-bounds-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,2,observation,text,"{""selected"": 1, ""linked"": 1, ""active_together"": 0, ""admitted"": false}"
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,2,json_log_field,selected,1
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,2,json_log_field,linked,1
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,2,json_log_field,active_together,0
+sch-body-providers-20261016-01/entry42/3690/emit.log.gz,2,json_log_field,admitted,false
+sch-body-providers-20261016-01/entry42/3690/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/image-link-allocated"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/inputs/3690.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/producer-vmlinux"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/image.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/image-link.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/source-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-relocate-allocated"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/producer-vmlinux"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/original-fields.tsv"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/source-fields.tsv"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/source-fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/image.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/unit.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/native-boundary.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/native-boundary.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/types.so"","
+sch-body-providers-20261016-01/entry42/3690/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,.length,21
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv.length,6
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/3690.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv[4],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/bound-units/3690.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[0].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[1].argv.length,4
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/bound-units/3690.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[1].argv[2],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[1].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv.length,6
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-members-0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-report-0.json
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[2].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].argv.length,5
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-exports-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/members-0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[3].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].argv.length,5
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-exports-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].argv[3],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[4].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[5].argv.length,3
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[5].argv[0],llvm-nm-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[5].argv[1],--undefined-only
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[5].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].argv.length,5
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-members-0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-report-0.json
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[6].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv.length,6
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-library-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv[4],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-contracts-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[7].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv.length,6
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv[2],"-passes=ebpfos-checked-global-words,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-contracts-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv[4],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-global-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[8].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv.length,6
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv[2],"-passes=ebpfos-checked-percpu-arrays,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-global-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv[4],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-percpu-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[9].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv.length,6
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv[2],"-passes=ebpfos-checked-null-uses,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-percpu-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv[4],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[10].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[11].argv.length,3
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[11].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[11].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[11].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[11].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].argv.length,5
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/abi-members-0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/abi-selection-0.json
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[12].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[13].argv.length,3
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[13].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[13].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[13].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/abi-selection-0.json
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[13].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[14].argv.length,4
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[14].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[14].argv[1],-passes=verify
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[14].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[14].argv[3],-disable-output
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[14].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv.length,10
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[1],--input
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[3],--entry-list
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/entries
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[5],--btf
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[6],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[7],--out
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].argv[9],--published-contracts
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[15].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv.length,7
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[2],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[3],"-passes=ebpfos-component-elf,verify"
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[5],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[16].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv.length,7
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[0],llc-18
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[2],-mcpu=v4
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[3],-filetype=obj
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[5],-o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component.o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[17].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv.length,11
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[1],--input
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[3],--btf
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[4],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[5],--table
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/scalar.tsv
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[7],--report
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/writes.tsv
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[9],--load-table
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].argv[10],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/fields.tsv
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[18].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].argv.length,5
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/entries
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[19].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[20].argv.length,4
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[20].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[20].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[20].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[20].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component.o
+sch-body-providers-20261016-01/entry42/3690/component/commands.json.gz,0,json,[20].rc,0
+sch-body-providers-20261016-01/entry42/3690/component/storage-3690.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/3690.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/bound-units/3690.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/storage-3690.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/storage-3690.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"","
+sch-body-providers-20261016-01/entry42/3690/component/storage-3690.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3690/component/fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3690/component/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-final.bc"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/scalar.tsv"", ""--report"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/writes.tsv"", ""--load-table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/fields.tsv""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/percpu-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"", ""-passes=ebpfos-checked-percpu-arrays,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-global-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-percpu-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/percpu-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/percpu-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"","
+sch-body-providers-20261016-01/entry42/3690/component/percpu-bounds-0.log.gz,1,field,passes,"ebpfos-checked-percpu-arrays,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/global-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""-passes=ebpfos-checked-global-words,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-contracts-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-global-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/global-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/global-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"","
+sch-body-providers-20261016-01/entry42/3690/component/global-bounds-0.log.gz,1,field,passes,"ebpfos-checked-global-words,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/elf-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/load-component.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-final.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/elf-prepare.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/elf-prepare.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3690/component/elf-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"","
+sch-body-providers-20261016-01/entry42/3690/component/elf-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/site-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/site-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/bound-units/3690.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/link-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/members-0""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/c-exports-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,compatible,1
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions.length,1
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].compiled_arguments,2
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].erased_address_formals,0
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].erased_trailing_formals,0
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].function,__bpf_trace_sched_wake_idle_without_ipi
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].native_arguments,2
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].native_btf_id,25500
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].pure,false
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,functions[0].status,compatible
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,members,1
+sch-body-providers-20261016-01/entry42/3690/component/native-abi.json.gz,0,json,written,false
+sch-body-providers-20261016-01/entry42/3690/component/provider-needs-0-0.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/provider-needs-0-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/abi-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/abi-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/abi-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/null-uses-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""-passes=ebpfos-checked-null-uses,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-percpu-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/null-uses-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/null-uses-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"","
+sch-body-providers-20261016-01/entry42/3690/component/null-uses-0.log.gz,1,field,passes,"ebpfos-checked-null-uses,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc"", ""-disable-output""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/verify.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/verify.log.gz,1,field,passes,"verify"","
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3690/component/rediscovered-fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3690/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/c-library-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/native-entry-sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/native-abi.json"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/native-entry-sites.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-final.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/codegen.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/codegen.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3690/component/codegen.log.gz,1,field,mcpu,"v4"","
+sch-body-providers-20261016-01/entry42/3690/component/codegen.log.gz,1,field,filetype,"obj"","
+sch-body-providers-20261016-01/entry42/3690/component/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc"", ""--entry-list"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/entries"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/load-component.bc"", ""--published-contracts""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/driver.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/selection.json.gz,0,json,.length,1
+sch-body-providers-20261016-01/entry42/3690/component/selection.json.gz,0,json,[0].function,__bpf_trace_sched_wake_idle_without_ipi
+sch-body-providers-20261016-01/entry42/3690/component/selection.json.gz,0,json,[0].id,3690
+sch-body-providers-20261016-01/entry42/3690/component/selection.json.gz,0,json,[0].module,kernel/sched
+sch-body-providers-20261016-01/entry42/3690/component/selection.json.gz,0,json,[0].status,retained
+sch-body-providers-20261016-01/entry42/3690/component/selection.json.gz,0,json,[0].ir_sha256,fa6a3a1ecc5121d1358225e82a498620e86848001e0679391db843230b607a7d
+sch-body-providers-20261016-01/entry42/3690/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/bindings-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[],""descriptor_calls"":1,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""__bpf_trace_sched_wake_idle_without_ipi"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":1,""native_direct_calls"":1,""unresolved_calls"":0}],""source_modified"":false}"
+sch-body-providers-20261016-01/entry42/3690/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,1
+sch-body-providers-20261016-01/entry42/3690/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+sch-body-providers-20261016-01/entry42/3690/component/native-entry-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/entries"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/native-abi.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/native-entry-abi.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/entry-sites.json.gz,0,json,entries.length,0
+sch-body-providers-20261016-01/entry42/3690/component/entry-sites.json.gz,0,json,refused.length,1
+sch-body-providers-20261016-01/entry42/3690/component/entry-sites.json.gz,0,json,refused[0].function,__bpf_trace_sched_wake_idle_without_ipi
+sch-body-providers-20261016-01/entry42/3690/component/entry-sites.json.gz,0,json,refused[0].status,emitted_native_contract_argument_0
+sch-body-providers-20261016-01/entry42/3690/component/entry-sites.json.gz,0,json,selected,1
+sch-body-providers-20261016-01/entry42/3690/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-contracts-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3690/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"","
+sch-body-providers-20261016-01/entry42/3690/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+sch-body-providers-20261016-01/entry42/3690/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/component-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3690/component/register-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3690/component/register-entries-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/image.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/undefined.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/source/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713"", ""--storage-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""--publication-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""--audit-tool"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/source-fields.tsv"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--driver"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--elf-plugin"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""--field-tool"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--c-export"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""--register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""--provider-manifest"", ""/workspaces/repository/results/sch-cpu-nulls-20261016-01/current-functions.json.gz"", ""--entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""--entry-sites"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component"", ""--out"", ""/workspaces/repository/results/sch-body-providers-20261016-01/entry42/3713/component"", ""--null-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""--global-bounds-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""--percpu-bounds-pass"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,2,observation,text,"{""selected"": 1, ""linked"": 1, ""active_together"": 0, ""admitted"": false}"
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,2,json_log_field,selected,1
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,2,json_log_field,linked,1
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,2,json_log_field,active_together,0
+sch-body-providers-20261016-01/entry42/3713/emit.log.gz,2,json_log_field,admitted,false
+sch-body-providers-20261016-01/entry42/3713/image-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/image-link-allocated"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/inputs/3713.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/producer-vmlinux"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/image.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/image-link.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/source-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-relocate-allocated"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/producer-vmlinux"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/original-fields.tsv"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/source-fields.tsv"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/source-fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/image.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/unit.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/native-boundary.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/native-boundary.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/types.so"","
+sch-body-providers-20261016-01/entry42/3713/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,.length,21
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv.length,6
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/3713.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv[4],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/bound-units/3713.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[0].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[1].argv.length,4
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/bound-units/3713.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[1].argv[2],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[1].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv.length,6
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-members-0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-report-0.json
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[2].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].argv.length,5
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-exports-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/members-0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[3].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].argv.length,5
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-exports-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].argv[3],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[4].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[5].argv.length,3
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[5].argv[0],llvm-nm-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[5].argv[1],--undefined-only
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[5].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].argv.length,5
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-members-0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-report-0.json
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[6].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv.length,6
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-library-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv[4],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-contracts-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[7].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv.length,6
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv[2],"-passes=ebpfos-checked-global-words,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-contracts-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv[4],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-global-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[8].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv.length,6
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv[2],"-passes=ebpfos-checked-percpu-arrays,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-global-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv[4],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-percpu-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[9].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv.length,6
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv[2],"-passes=ebpfos-checked-null-uses,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-percpu-bounds-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv[4],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].argv[5],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[10].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[11].argv.length,3
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[11].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[11].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[11].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[11].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].argv.length,5
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/abi-members-0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/abi-selection-0.json
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[12].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[13].argv.length,3
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[13].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[13].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[13].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/abi-selection-0.json
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[13].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[14].argv.length,4
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[14].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[14].argv[1],-passes=verify
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[14].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[14].argv[3],-disable-output
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[14].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv.length,10
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[1],--input
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[3],--entry-list
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/entries
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[5],--btf
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[6],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[7],--out
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].argv[9],--published-contracts
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[15].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv.length,7
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[0],opt-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[2],-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[3],"-passes=ebpfos-component-elf,verify"
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/load-component.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[5],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[16].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv.length,7
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[0],llc-18
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[1],-mtriple=bpf
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[2],-mcpu=v4
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[3],-filetype=obj
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[5],-o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component.o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[17].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv.length,11
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[1],--input
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-final.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[3],--btf
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[4],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[5],--table
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[6],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/scalar.tsv
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[7],--report
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[8],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/writes.tsv
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[9],--load-table
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].argv[10],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/fields.tsv
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[18].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].argv.length,5
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].argv[1],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].argv[2],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/entries
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].argv[4],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[19].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[20].argv.length,4
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[20].argv[0],/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[20].argv[1],/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[20].argv[2],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/native-abi.json
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[20].argv[3],/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component.o
+sch-body-providers-20261016-01/entry42/3713/component/commands.json.gz,0,json,[20].rc,0
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3713/component/fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3713/component/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/field-tool-published"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-final.bc"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/scalar.tsv"", ""--report"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/writes.tsv"", ""--load-table"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/fields.tsv""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/fields.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/percpu-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"", ""-passes=ebpfos-checked-percpu-arrays,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-global-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-percpu-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/percpu-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/percpu-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/percpu-bounds.so"","
+sch-body-providers-20261016-01/entry42/3713/component/percpu-bounds-0.log.gz,1,field,passes,"ebpfos-checked-percpu-arrays,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/global-bounds-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"", ""-passes=ebpfos-checked-global-words,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-contracts-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-global-bounds-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/global-bounds-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/global-bounds-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/global-bounds.so"","
+sch-body-providers-20261016-01/entry42/3713/component/global-bounds-0.log.gz,1,field,passes,"ebpfos-checked-global-words,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/private-arguments"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/elf-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/load-component.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-final.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/elf-prepare.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/elf-prepare.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3713/component/elf-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/prepare.so"","
+sch-body-providers-20261016-01/entry42/3713/component/elf-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/site-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/site-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/storage-3713.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/3713.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/bound-units/3713.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/storage-3713.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/storage-3713.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/storage-nulls.so"","
+sch-body-providers-20261016-01/entry42/3713/component/storage-3713.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/bound-units/3713.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/link-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/export-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/members-0""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/c-exports-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,compatible,1
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions.length,1
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].compiled_arguments,4
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].erased_address_formals,0
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].erased_trailing_formals,0
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].function,__bpf_trace_sched_dl_update_tp
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].native_arguments,4
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].native_btf_id,25477
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].pure,false
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,functions[0].status,compatible
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,members,1
+sch-body-providers-20261016-01/entry42/3713/component/native-abi.json.gz,0,json,written,false
+sch-body-providers-20261016-01/entry42/3713/component/provider-needs-0-0.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/provider-needs-0-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/abi-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/abi-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/abi-selection-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/abi-selection-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/null-uses-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"", ""-passes=ebpfos-checked-null-uses,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-percpu-bounds-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/null-uses-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/null-uses-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/null-after.so"","
+sch-body-providers-20261016-01/entry42/3713/component/null-uses-0.log.gz,1,field,passes,"ebpfos-checked-null-uses,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc"", ""-disable-output""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/verify.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/verify.log.gz,1,field,passes,"verify"","
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,rows,0
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,columns.length,4
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,columns[0],function
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,columns[1],btf_id
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,columns[2],offset
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,columns[3],size
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,malformed_rows,0
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,header_recognized,true
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,preface.length,0
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,schema_known,true
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,schema_source,named header
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,outcomes.length,0
+sch-body-providers-20261016-01/entry42/3713/component/rediscovered-fields.tsv.gz,0,json,small_rows.length,0
+sch-body-providers-20261016-01/entry42/3713/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/c-library-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/c-library-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/native-entry-sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-points-emitted"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/native-abi.json"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/native-entry-sites.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-final.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component.o""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/codegen.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/codegen.log.gz,1,field,mtriple,"bpf"","
+sch-body-providers-20261016-01/entry42/3713/component/codegen.log.gz,1,field,mcpu,"v4"","
+sch-body-providers-20261016-01/entry42/3713/component/codegen.log.gz,1,field,filetype,"obj"","
+sch-body-providers-20261016-01/entry42/3713/component/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/component-driver-current"", ""--input"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc"", ""--entry-list"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/entries"", ""--btf"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/load-component.bc"", ""--published-contracts""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/driver.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/selection.json.gz,0,json,.length,1
+sch-body-providers-20261016-01/entry42/3713/component/selection.json.gz,0,json,[0].function,__bpf_trace_sched_dl_update_tp
+sch-body-providers-20261016-01/entry42/3713/component/selection.json.gz,0,json,[0].id,3713
+sch-body-providers-20261016-01/entry42/3713/component/selection.json.gz,0,json,[0].module,kernel/sched
+sch-body-providers-20261016-01/entry42/3713/component/selection.json.gz,0,json,[0].status,retained
+sch-body-providers-20261016-01/entry42/3713/component/selection.json.gz,0,json,[0].ir_sha256,2a352b80a967977e4bc25a672a9c8cf52ba0168a0157525590f452ccbc5c4347
+sch-body-providers-20261016-01/entry42/3713/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/library-audit-dispatch"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/bindings-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[],""descriptor_calls"":1,""functions"":[{""arguments"":4,""checked_loop_branches"":0,""function"":""__bpf_trace_sched_dl_update_tp"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":1,""native_direct_calls"":1,""unresolved_calls"":0}],""source_modified"":false}"
+sch-body-providers-20261016-01/entry42/3713/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,1
+sch-body-providers-20261016-01/entry42/3713/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+sch-body-providers-20261016-01/entry42/3713/component/native-entry-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/entry-abi"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-null-uses-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/entries"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/native-abi.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/native-entry-abi.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/entry-sites.json.gz,0,json,entries.length,0
+sch-body-providers-20261016-01/entry42/3713/component/entry-sites.json.gz,0,json,refused.length,1
+sch-body-providers-20261016-01/entry42/3713/component/entry-sites.json.gz,0,json,refused[0].function,__bpf_trace_sched_dl_update_tp
+sch-body-providers-20261016-01/entry42/3713/component/entry-sites.json.gz,0,json,refused[0].status,emitted_native_contract_argument_0
+sch-body-providers-20261016-01/entry42/3713/component/entry-sites.json.gz,0,json,selected,1
+sch-body-providers-20261016-01/entry42/3713/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-contracts-0.bc""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01/entry42/3713/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/sch-body-providers-20261016-01/tools/publication-current.so"","
+sch-body-providers-20261016-01/entry42/3713/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+sch-body-providers-20261016-01/entry42/3713/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sch-body-providers-20261016-01/tools/register-entry"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/component-0.bc"", ""/workspaces/repository/results/sch-native-link-20261016-01/execution-image/vmlinux"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-members-0"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-library-0.bc"", ""/workspaces/repository/.build/sch-body-providers-20261016-01/entry42/3713/component/register-report-0.json""], ""rc"": 0}"
+sch-body-providers-20261016-01/entry42/3713/component/register-entries-0.log.gz,1,json_log_field,rc,0
+sch-body-providers-20261016-01:artifact-counts,0,json,regular_files,10188
+sch-body-providers-20261016-01:artifact-counts,0,json,member_bytes,1367098904
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..gz,9861
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..zip,3
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..py,10
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..txt,1
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..cpp,1
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..csv,1
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..json,2
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..bc,136
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..ll,74
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..o,44
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..c,7
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions.[no suffix],7
+sch-body-providers-20261016-01:artifact-counts,0,json,extensions..tsv,41
+sch-body-providers-20261016-01:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,44

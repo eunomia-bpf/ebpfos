@@ -1,0 +1,93 @@
+member,line_in_preview,record,key,value
+pp-argument-controls-20261016-01/buffer-count-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01"", ""-DPP_ARGUMENT_BUFFER"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/argument_policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/buffer-count.o""], ""rc"": 0}"
+pp-argument-controls-20261016-01/buffer-count-build.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/buffer-count-build.log.gz,1,field,mcpu,"v3"","
+pp-argument-controls-20261016-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/pp-process-versions/argument_control.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/argument-control""], ""rc"": 0}"
+pp-argument-controls-20261016-01/control-build.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/control-build.log.gz,1,field,std,"c++17"","
+pp-argument-controls-20261016-01/maximum-small-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01"", ""-DPP_ARGUMENT_MAX=\""65535\"""", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/argument_policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/maximum-small.o""], ""rc"": 0}"
+pp-argument-controls-20261016-01/maximum-small-build.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/maximum-small-build.log.gz,1,field,mcpu,"v3"","
+pp-argument-controls-20261016-01/maximum-small-build.log.gz,1,field,DPP_ARGUMENT_MAX,"\""65535\"""","
+pp-argument-controls-20261016-01/buffer-count-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/buffer-count.o""], ""rc"": 0}"
+pp-argument-controls-20261016-01/buffer-count-bytecode.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/maximum-zero-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/argument_policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/maximum-zero.o""], ""rc"": 0}"
+pp-argument-controls-20261016-01/maximum-zero-build.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/maximum-zero-build.log.gz,1,field,mcpu,"v3"","
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv.length,16
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[0],qemu-system-x86_64
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[1],-enable-kvm
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[2],-cpu
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[3],host
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[4],-smp
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[5],4
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[6],-m
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[7],2048
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[8],-kernel
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[9],/workspaces/repository/.build/pp-argument-controls-20261016-01/bzImage
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[10],-initrd
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[11],/workspaces/repository/.build/pp-argument-controls-20261016-01/guests/contracts-guest/initramfs.gz
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[12],-append
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[14],-nographic
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,argv[15],-no-reboot
+pp-argument-controls-20261016-01/contracts-command.json.gz,0,json,image_sha256,5bdf09857a2d4916ccd21ef728430c9463bbe98b6bfa95db2673ce0e9b7fa731
+pp-argument-controls-20261016-01/contracts-serial.log.gz,9,observation,text,RT_COMPONENT_RESULTS_BEGIN
+pp-argument-controls-20261016-01/contracts-serial.log.gz,173,observation,text,RT_COMPONENT_RESULTS_END
+pp-argument-controls-20261016-01/maximum-small-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/maximum-small.o""], ""rc"": 0}"
+pp-argument-controls-20261016-01/maximum-small-bytecode.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/maximum-zero-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-argument-controls-20261016-01/maximum-zero.o""], ""rc"": 0}"
+pp-argument-controls-20261016-01/maximum-zero-bytecode.log.gz,1,json_log_field,rc,0
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,rows,1
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns.length,7
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[0],column_1
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[1],column_2
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[2],column_3
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[3],column_4
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[4],column_5
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[5],column_6
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,columns[6],column_7
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,malformed_rows,0
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,header_recognized,false
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,preface.length,0
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,schema_known,false
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,schema_source,unknown
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,outcomes.length,0
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows.length,1
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0].length,7
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][0],0
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][1],5
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][2],21
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][3],1
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][4],12
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][5],2
+pp-argument-controls-20261016-01/contracts/manager-57.csv.gz,0,json,small_rows[0][6],8
+pp-argument-controls-20261016-01/contracts/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+pp-argument-controls-20261016-01/contracts/kernel.log.gz,157,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+pp-argument-controls-20261016-01/contracts/kernel.log.gz,159,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,rows,1
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,columns.length,5
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,columns[0],column_1
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,columns[1],column_2
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,columns[2],column_3
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,columns[3],column_4
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,columns[4],column_5
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,malformed_rows,0
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,header_recognized,false
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,preface.length,0
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,schema_known,false
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,schema_source,unknown
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,outcomes.length,0
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows.length,1
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows[0].length,5
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows[0][0],argument-loaded
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows[0][1],field
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows[0][2],3
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows[0][3],18
+pp-argument-controls-20261016-01/contracts/arguments.csv.gz,0,json,small_rows[0][4],2
+pp-argument-controls-20261016-01/contracts/control.log.gz,1,observation,text,libbpf: prog 'load_root': BPF program load failed: -EINVAL
+pp-argument-controls-20261016-01/contracts/control.log.gz,2,observation,text,libbpf: prog 'load_root': failed to load: -EINVAL
+pp-argument-controls-20261016-01/contracts/control.log.gz,3,observation,text,libbpf: failed to load object '/maximum-zero.o'
+pp-argument-controls-20261016-01:artifact-counts,0,json,regular_files,36
+pp-argument-controls-20261016-01:artifact-counts,0,json,member_bytes,2188972
+pp-argument-controls-20261016-01:artifact-counts,0,json,extensions..gz,36

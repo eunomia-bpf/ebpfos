@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+pp-field-20261016-01/after-split-caller.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-d"", ""--insn-width=16"", ""--disassemble=__split_vma"", ""/workspaces/repository/.build/pp-field-20261016-01/vmlinux""], ""rc"": 0}"
+pp-field-20261016-01/after-split-caller.log.gz,1,json_log_field,rc,0
+pp-field-20261016-01/after-split-caller.log.gz,1,field,insn-width,"16"","
+pp-field-20261016-01/after-split-caller.log.gz,1,field,disassemble,"__split_vma"","
+pp-field-20261016-01/type-header.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/pp-field-20261016-01/type-header"", ""/workspaces/repository/.build/pp-field-20261016-01/vmlinux"", ""vm_area_struct""], ""rc"": 0}"
+pp-field-20261016-01/type-header.log.gz,1,json_log_field,rc,0
+pp-field-20261016-01/policy-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-field-20261016-01/field.o""], ""rc"": 0}"
+pp-field-20261016-01/policy-bytecode.log.gz,1,json_log_field,rc,0
+pp-field-20261016-01/header-tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""/workspaces/repository/experiments/pp-process-versions/type_header.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-field-20261016-01/type-header""], ""rc"": 0}"
+pp-field-20261016-01/header-tool-build.log.gz,1,json_log_field,rc,0
+pp-field-20261016-01/policy-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/.build/pp-field-20261016-01"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/field_policy.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-field-20261016-01/field.o""], ""rc"": 0}"
+pp-field-20261016-01/policy-build.log.gz,1,json_log_field,rc,0
+pp-field-20261016-01/policy-build.log.gz,1,field,mcpu,"v3"","
+pp-field-20261016-01/before-split-caller.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-d"", ""--insn-width=16"", ""--disassemble=__split_vma"", ""/workspaces/repository/.build/pp-field-20261016-01/baseline-vmlinux""], ""rc"": 0}"
+pp-field-20261016-01/before-split-caller.log.gz,1,json_log_field,rc,0
+pp-field-20261016-01/before-split-caller.log.gz,1,field,insn-width,"16"","
+pp-field-20261016-01/before-split-caller.log.gz,1,field,disassemble,"__split_vma"","
+pp-field-20261016-01:artifact-counts,0,json,regular_files,13
+pp-field-20261016-01:artifact-counts,0,json,member_bytes,12719
+pp-field-20261016-01:artifact-counts,0,json,extensions..gz,13
