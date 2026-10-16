@@ -1,0 +1,38 @@
+function,load_stage,load_rc,own_body_verdict,actual_last_validated,instruction,normalized_cause,missing_real_callee,owner,new_admission,new_links
+___migrate_enable,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,open,-2,not_checked,,,dependency not compiled,sched_clock_init_late,U,0,0
+__sched_setaffinity,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+__set_cpus_allowed_ptr_locked,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+__x64_sys_sched_setaffinity,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+__x64_sys_sched_yield,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+build_sched_domains,load,-13,rejected,__wk_btf_6275696c645f73636865645f646f6d61696e73,27,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,U/V,0,0
+cpu_attach_domain,load,-13,rejected,__wk_btf_6370755f6174746163685f646f6d61696e,23,memory_bounds: access beyond BTF type bounds,,V/U,0,0
+cpu_startup_entry,open,-2,not_checked,,,dependency not compiled,do_idle,U,0,0
+do_sched_yield,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+do_task_dead,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+housekeeping_affine,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+housekeeping_isolcpus_setup,open,-2,not_checked,,,dependency not compiled,housekeeping_setup,P,0,0
+housekeeping_nohz_full_setup,open,-2,not_checked,,,dependency not compiled,housekeeping_setup,P,0,0
+migrate_enable,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+partition_sched_domains,load,-22,rejected,__wk_btf_706172746974696f6e5f73636865645f646f6d61696e73,45,ownership: # must be referenced or trusted,,U/V,0,0
+pick_next_task_fair,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+play_idle_precise,open,-2,not_checked,,,dependency not compiled,do_idle,U,0,0
+preempt_schedule,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+preempt_schedule_common,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+preempt_schedule_notrace,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+relax_compatible_cpus_allowed_ptr,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+rq_attach_root,load,-13,rejected,__wk_btf_72715f6174746163685f726f6f74,54,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",,V/SCH,0,0
+sched_balance_softirq,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+sched_cpu_activate,load,-13,rejected,__wk_btf_73636865645f6370755f6163746976617465,73,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",,V/SCH,0,0
+sched_cpu_deactivate,load,-13,rejected,__wk_btf_73636865645f6370755f64656163746976617465,29,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",,V/SCH,0,0
+sched_cpu_wait_empty,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+sched_init,load,-22,rejected,__wk_btf_73636865645f696e6974,172,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,,SCH/V,0,0
+sched_init_domains,load,-22,rejected,__wk_btf_73636865645f696e69745f646f6d61696e73,29,ownership: # must be referenced or trusted,,U/V,0,0
+sched_init_smp,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+sched_rt_handler,load,-22,not_checked,,11,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,P/V,0,0
+sched_setaffinity,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+set_cpus_allowed_ptr,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+show_state_filter,open,-2,not_checked,,,dependency not compiled,"sched_show_task,sysrq_sched_debug_show",U,0,0
+sugov_init,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+yield,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0
+yield_to,open,-2,not_checked,,,dependency not compiled,sched_balance_rq,SCH/U,0,0

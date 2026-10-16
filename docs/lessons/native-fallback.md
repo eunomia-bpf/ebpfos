@@ -94,3 +94,19 @@ The before final-snapshot control completes; its short receipt establishes a
 false feeder threshold, not an observed infinite wait. No new name, body
 optimization, per-function equivalence, hit or timing credit follows. The
 [WK independent readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/pending-arrival-readback.md) checks all4,431 before/current entry receipts and decodes3,588 compiled targets and reads the actual replacement bodies:the negative unlock offer verifies lock,then refuses its absent export locally with0 L1 requests. Keep offer delivery,named-body verification and callable publication separate.
+
+The [coherent-catalog runtime/CSVs](../../experiments/rt-live/catalog8459-analysis.md)
+relinks the existing RT substrate into SC's8459-interface/final-storage image,
+then actually admits and switches all281 retained names. The ten older native-
+boundary stops advance, but five new emitted graphs fail at one common typed-
+memory caller obligation, while four source-ABI and one result-ABI refusal
+remain. check_same_owner is already linked independently and has the same
+emitted task pointer type in each refused graph; that fact does not permit a
+typed caller to cross a writable byte-memory boundary and erase field authority.
+Keep the actual caller scope, PC and20 load receipts, not just the root name.
+Fresh-image links and prior-image observations/prices stay separate. The prior
+pending-offer report's boot-image hash was mislabeled ELF; correcting the label
+and recording both actual hashes changes neither files nor guest evidence.
+
+
+The [37-caller corrected-storage readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/callee-closure-readback.md) repeats the full-catalog trap:an initial llc0 replaced __schedule/set_rq_online/set_rq_offline bodies with native declarations. Corrected cut and actual definitions recover3 real unverified providers,not3 admissions. Actual37 attempts then give28 missing-real-dependency libbpf stops,8 named-root rejects,1 unchecked entry failure;0 new links. The22 observed sched_balance_rq first stops and545 overlapping source closures measure different scopes.

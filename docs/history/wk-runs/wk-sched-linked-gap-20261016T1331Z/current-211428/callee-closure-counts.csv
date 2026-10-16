@@ -1,0 +1,15 @@
+metric,value
+assigned_previous_cohort,37
+current_dependency_cohort,38
+not_selected_new_dependency,1
+real_recovered_providers,3
+KVM_boots,4
+complete_load_attempts,37
+missing_real_dependency_open_stops,28
+named_roots_rejected,8
+root_entry_unchecked,1
+new_own_admissions,0
+new_links,0
+last_scheduler_links,237
+largest_missing_sched_balance_rq,22
+new_WK_KVM_calls,0

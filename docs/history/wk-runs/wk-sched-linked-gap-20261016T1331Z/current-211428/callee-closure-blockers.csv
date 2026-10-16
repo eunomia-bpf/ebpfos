@@ -1,0 +1,6 @@
+callee,functions_blocked
+sched_balance_rq,22
+do_idle,2
+housekeeping_setup,2
+sched_clock_init_late,1
+sched_show_task,1
