@@ -1,0 +1,8 @@
+path,allocated_regular_file_bytes,scope
+results/wk-sched-compiler-refresh-20261016T110548Z/sched/objects,,automatic generated units/objects/build retirement
+results/wk-sched-compiler-refresh-20261016T110548Z/sched/units,,automatic generated units/objects/build retirement
+results/wk-sched-compiler-refresh-20261016T110548Z/sched/load-objects,,automatic generated units/objects/build retirement
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T110548Z/sched,,automatic generated units/objects/build retirement
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T110548Z,4096,finished top/controller sources; zipped before removal
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T110548Z-run.py,36864,finished top/controller sources; zipped before removal
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T110548Z-scoped.py,45056,finished top/controller sources; zipped before removal

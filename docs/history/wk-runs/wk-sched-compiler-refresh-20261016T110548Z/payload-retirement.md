@@ -1,0 +1,5 @@
+# Retire completed110548 build payloads
+
+After33013317a pushed the audited807/291/81 result and all CSVs, the persistent serial watcher removed generated raw objects/units/load objects and the completed child build. The remaining finished top directory and two frozen controller files were archived with a CRC-checked ZIP, then removed after checking no process command/file/cwd references them. [All7 paths](payload-retirement.csv). Earlier automatic removals have no measured byte claim; the CSV records allocated regular-file bytes only for the final3 paths observed before removal.
+
+Raw `results/wk-sched-compiler-refresh-20261016T110548Z/` retains the real KVM archives/serials, compressed per-function table, exact compiled/admitted sources, compiler-only/frontier/readback data, retirement receipt and completed-build-top.zip. The image symlink is archived as its target text; no canonical image/IR/BTF is copied. Current121809 scheduler uses SC c4e302 and compiler33013317a, which includes U's linked-write fix; four CPUs/4GiB and limits stay unchanged. No duplicate run or new admission/timing credit comes from retirement.

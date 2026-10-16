@@ -1,0 +1,14 @@
+metric,value
+compiler,33013317a1be78b8dca07061f85a400021aae4e4
+image,c4e3025fcf1302b1ce4425c9391d4b81e77eadc98d93ade2e6a7e1e850df664b
+baseline_compiled,807
+baseline_own_body,291
+baseline_closure,81
+registry_source,/workspaces/repository/results/wk-native-catalog-replay-20261016T1120Z/registry.json.gz
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0
