@@ -1,0 +1,13 @@
+group,arm,refusal_reason,active_version,attempt,admission_rc,admission_ns,before_work_rc,after_work_rc,reported_state,entry_matched,counter_rc,after_window_calls
+coverage,compiled-counted,stale-image-BTF,1,0,-22,51107648,0,0,1,1,0,404002
+coverage,compiled-counted,stale-image-BTF,1,1,-22,16928177,0,0,1,1,0,404002
+coverage,compiled-counted,stale-image-BTF,1,2,-22,18103253,0,0,1,1,0,404002
+coverage,compiled-counted,stale-image-BTF,2,0,-22,36406750,0,0,2,1,0,404002
+coverage,compiled-counted,stale-image-BTF,2,1,-22,7146229,0,0,2,1,0,404002
+coverage,compiled-counted,stale-image-BTF,2,2,-22,7158529,0,0,2,1,0,404002
+safety-fixed,compiled-counted,scalar-memory-access,1,0,-13,409623779,0,0,1,1,0,404002
+safety-fixed,compiled-counted,scalar-memory-access,1,1,-13,88427462,0,0,1,1,0,404002
+safety-fixed,compiled-counted,scalar-memory-access,1,2,-13,9157081,0,0,1,1,0,404002
+safety-fixed,compiled-counted,scalar-memory-access,2,0,-13,12726276,0,0,2,1,0,404002
+safety-fixed,compiled-counted,scalar-memory-access,2,1,-13,11369538,0,0,2,1,0,404002
+safety-fixed,compiled-counted,scalar-memory-access,2,2,-13,14429342,0,0,2,1,0,404002

@@ -1,0 +1,14 @@
+group,arm,window,samples,median_ns,p99_ns,maximum_ns
+coverage,compiled-counted,outside-switch,6516,4000719.0,12055328,522822954
+coverage,compiled-counted,overlaps-switch,46,4001084.0,11226040,11226040
+coverage,native-counted,outside-switch,6170,4000828.0,12770760,85305445
+ordinary/repeat-00,compiled-plain,outside-switch,5435,4000488,9849995,546302864
+ordinary/repeat-00,compiled-plain,overlaps-switch,27,4001547,6750017,6750017
+ordinary/repeat-00,native-plain,outside-switch,5941,3999839,8199552,112587475
+ordinary/repeat-01,compiled-plain,outside-switch,5495,4000330,12021957,43197912
+ordinary/repeat-01,compiled-plain,overlaps-switch,29,4000139,5137454,5137454
+ordinary/repeat-01,native-plain,outside-switch,5502,3999832.0,8240460,79241312
+rebased-preflight,compiled-plain,outside-switch,6257,4000703,9932700,185711493
+rebased-preflight,compiled-plain,overlaps-switch,17,4009843,7994216,7994216
+safety-fixed,compiled-counted,outside-switch,3077,4001104,8018248,385678017
+safety-fixed,compiled-counted,overlaps-switch,41,3999484,9158492,9158492

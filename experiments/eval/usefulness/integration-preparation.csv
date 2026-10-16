@@ -1,0 +1,9 @@
+stage,host_rc,changed_descriptors,changed_geps,instructions
+image-link,0,5,0,173
+fields,0,,,
+emit,0,,,
+abi,0,,,
+sites,0,,,
+faulty-image-link,0,5,0,127
+faulty-fields,0,,,
+faulty-emit,0,,,

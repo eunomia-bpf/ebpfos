@@ -1,5 +1,44 @@
 # Evaluation, 2026-10-16
 
+[Five paper questions](../../docs/paper/STATUS.md) now include the revised
+ordinary memory policy **integrated with RT's272-entry snapshot**. Eight
+successful four-vCPU/2GiB KVM guests complete432 fixed jobs,1,400 resource
+cases,224 threaded cases and3,278 matching entry-byte snapshots. One initial
+old-image object refusal is retained. Raw: `results/ev-eval-20261016-13/`.
+
+| Question | Current evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | 272 installed;88 compiled entries observed,58 scheduler originals and56 canonical BusyBox members; all85 previous observations retained | [Coverage](coverage/integration-analysis.md), [entries](coverage/integration-entries.csv), [modules](coverage/integration-modules.csv) |
+| Overhead | Two ordinary pairs: BusyBox0.970–1.018x native; accounting1.490–1.866x; memory policy retains59.0–60.1% lower protection-loop cost | [Costs and scope](overhead/integration-analysis.md), [ratios](overhead/integration-ratios.csv), [all jobs](overhead/integration-workloads.csv) |
+| Switching | Twelve ordinary272-entry requests per guest: medians5.87/3.46ms; ranges2.52–12.81/2.90–33.97ms | [Switching](switching/integration-analysis.md), [requests](switching/integration-requests.csv), [heartbeat intervals](switching/integration-disruption.csv) |
+| Safety | Six invalid-memory and six stale-image active refusals preserve valid code and data; each group has2,424,012 after-window calls | [Safety](safety/integration-analysis.md), [every reason](safety/integration-refusals.csv), [guest outcomes](safety/integration-completions.csv) |
+| Usefulness | Original/revised memory costs2201→878ns and2191→897ns per protection pair; threaded arenas retain their original counts | [Integration and limits](usefulness/integration-analysis.md), [benefit](usefulness/integration-benefit.csv), [thread summaries](usefulness/integration-thread-summary.csv) |
+
+Only is_mergeable_anon_vma differs across the272-entry versions; the other271
+objects are identical inputs. The agent's existing C policy is reused and
+relocated with frozen generic C++ image/field tools, then freshly admitted.
+An older object initially fails at image-specific BTF references. The same
+issue initially rejects the faulty control before its memory bug is checked;
+those results are explicitly stale-image refusals. After relocation the
+faulty body reaches real scalar-memory rejection. No verifier/authority rule
+or budget is weakened. [Preparation](usefulness/integration-preparation.csv),
+[encoded relocation changes](usefulness/integration-relocated-instructions.csv).
+
+Ordinary and counted guests remain separate. More observed entries are not
+attributed solely to five new bindings: this run also includes memory/thread/
+resource work, and RT's objects/image differ from EV267. Per-call memory spans
+remain the earlier one-entry result, not timings of all272 functions. Native
+changed-policy comparison, full modified-Linux translation-unit compilation,
+whole-subsystem execution and general state recovery remain open. Earlier
+fragmentation/ENOMEM after code rollback is still an observed limitation.
+This is partial native Linux on the inherited2,048-subprogram-cap image,
+versus upstream256, with the million-instruction limit unchanged. No kernel
+rebuild or whole-image compiler batch runs. Executed sources, commands,
+verifier logs and image identities are retained in raw. Extract with
+`python3 experiments/eval/integration_report.py --raw results/ev-eval-20261016-13`.
+
+## Previous single-user policy revision
+
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
 The latest follow-up compiles and switches a **new agent revision of the
 ordinary memory policy**. Seven KVM guests complete368 fixed jobs,800 static

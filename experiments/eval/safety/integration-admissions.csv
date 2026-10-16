@@ -1,0 +1,11 @@
+group,arm,version,root_jit_bytes,processed_instructions,instruction_limit
+coverage,compiled-counted,1,380,137,1000000
+coverage,compiled-counted,2,457,254,1000000
+ordinary/repeat-00,compiled-plain,1,380,137,1000000
+ordinary/repeat-00,compiled-plain,2,457,254,1000000
+ordinary/repeat-01,compiled-plain,1,380,137,1000000
+ordinary/repeat-01,compiled-plain,2,457,254,1000000
+rebased-preflight,compiled-plain,1,380,137,1000000
+rebased-preflight,compiled-plain,2,457,254,1000000
+safety-fixed,compiled-counted,1,380,137,1000000
+safety-fixed,compiled-counted,2,457,254,1000000

@@ -770,3 +770,15 @@ command before reusing its objects and site addresses; a familiar source
 checkout or function name does not make two execution images interchangeable.
 Keep the original refusals rather than relaxing contracts to accommodate the
 wrong image. Raw: `results/ev-eval-20261016-11/`.
+
+The [EV272 policy integration](../../experiments/eval/usefulness/integration-analysis.md)
+uses RT's actual current image but initially brings an older memory-policy
+object. Its first load refuses before publication: kernel btf_id34087 is not
+a function in this image. The faulty control has the same stale references;
+its early negative loads are image-reference refusals, not evidence that the
+verifier reached its scalar-memory bug. Existing frozen C++ image/field tools
+relocate both retained final IRs against their actual old/new execution ELFs.
+Five descriptors and ten encoded instructions change in each object; no GEP
+or write-authority table changes. Fresh admission is still required. Keep
+stale-reference and invalid-memory verdicts separate, and retain both the
+failed attempt and relocated inputs. Raw: `results/ev-eval-20261016-13/`.

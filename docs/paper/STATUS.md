@@ -8,13 +8,16 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: a new agent memory-policy revision adds a single-user
-condition, is verified and switched live, retains57.0–58.0% benefit in a
-single-thread process, and prevents arena growth in the measured threaded
-cases. Observed multi-user deferrals fall33,600→0 across84,800 calls per
-policy. Seven guests pass368 jobs,800 static resource cases and224 threaded
-cases;12 faulty live admissions refuse. Late fragmentation/ENOMEM still
-survives code rollback twice. The current whole-cohort result remains267
-installed/85 observed on its separate matching image. The revised C fragment
-is not a whole modified-kernel source build. Native changed-policy comparison,
-full-subsystem execution and general state recovery remain open.
+Latest EV evidence: the revised ordinary memory policy now runs with272
+selected linked functions. Eight successful KVM guests pass432 fixed jobs,
+1,400 resource cases,224 threaded cases and3,278 entry-byte snapshots.88
+compiled entries execute(58 scheduler/56 canonical BusyBox); all85 previous
+observations recur. Ordinary protection-loop benefit is59.0–60.1%; BusyBox
+cost is0.970–1.018x native, accounting1.490–1.866x. Whole-cohort switch medians
+are5.87/3.46ms. Six scalar-memory live refusals preserve valid code, with
+2,424,012 after-window calls; six earlier stale-image refusals stay separate.
+The policy retains extra single-thread VMAs, and prior fragmentation/ENOMEM
+still survives code rollback. Per-call costs for all entries, native changed-
+policy comparison, full modified-source compilation, full-subsystem execution
+and general state recovery remain open. This remains partial native Linux
+with the inherited2,048-subprogram cap, not pristine upstream-budget evidence.
