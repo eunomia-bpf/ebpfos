@@ -796,3 +796,12 @@ removes one exact registration while retaining a provider for an equivalent
 complete source prototype: that request remains a candidate. Adding a missing
 name to a definition alone still refuses image presence. Raw:
 `results/sc-provider-inventory-20261016/`; no source compilation or KVM.
+
+The [complete124-reference provider check/CSVs](../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+traces99 first prototype failures to `file` (canonical168B/native160B), including
+all nine missing scheduler getters. Canonical IR matches32/32 scheduler
+reference types; published P native IR matches23/32. The existing exporter
+emits all124 on canonical inputs and none on those native inputs. Preserve
+full graph checks; repair the native cohort instead of accepting equal register
+shapes or guessed record identities. Raw `results/sc-reference-declarations-20261016/`;
+369 controls and unchanged exporter decisions supply no KVM/admission credit.

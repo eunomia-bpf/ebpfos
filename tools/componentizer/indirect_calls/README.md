@@ -477,3 +477,8 @@ checks registration, image FUNC presence and executable symbol presence.
 Run `test_checked_provider_inventory.py --help` for the seven real-image metadata
 controls. The [complete provider gap table](../../../experiments/sc-static-calls/PROVIDER-GAPS-20261016.md)
 ranks source users separately from WK barrier and closure counts.
+
+`checkedExports` adds `prototype_mismatch` to an existing source-prototype
+refusal. It reports the innermost failed BTF/debug comparison (type, kind,
+name and size), without changing compatibility or export decisions. See the
+[complete124-reference comparison](../../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md).

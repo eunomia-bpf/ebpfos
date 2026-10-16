@@ -1,0 +1,5 @@
+path,bytes,sha256
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+/tmp/p-native-register-class-20261015/native-final.bc,135082964,eb6217751cb1c59c3760b27b31751a46b8cc90c3ff18ac8ed1641e46a91fff7f
+/workspaces/repository/experiments/sc-static-calls/provider-gaps-20261016.requests.json,20854,9e161ac51367f8ba6ae823d72d1225544d18500c63225e61124f5a4f13231901

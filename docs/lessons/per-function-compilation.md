@@ -687,3 +687,10 @@ The [checked-native image handoff/CSV](../history/wk-runs/wk-sched-compiler-refr
 
 The [complete scheduler link-input handoff](../history/wk-runs/wk-sched-compiler-refresh-20261015T225224Z/whole-module-inputs.md) separates the operator’s new827-original whole-module target from the former admitted-source archive. The retired662-compiled result can recover282 exact final inputs from its same-run admitted/failed archives;380 compiled inputs are missing and165 originals did not compile. Do not present the recovered subset as a whole module or borrow other-run/pre-lowering bodies. Capture all compiled module originals, including isolated refusals, before future unit retirement; retain every required member and missing state. Four host archive controls plus eight module-report controls pass without new compilation or KVM. Actual whole-module linking, verification and ordinary-native activation require separate evidence.
 The [October16 safe-path follow-up recovery/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/followup-recovery.md) catches a launcher path omitted from the whole-module retainer handoff: python -P cannot import module_inputs, so the waiter stops before capture and before retirement. Keep explicit helper paths for the actual safe-path launch, not only a unittest-discovery import. Ten follow-up controls pass after repair, including complete-module source retention and publication ordering; the real778 compiled inputs are retained with zero missing inputs and49 not compiled. This restores source handoff, not compilation/admission credit.
+
+The [reference-provider check/CSVs](../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+recurs with lazy function metadata: `materializeMetadata()` alone leaves the
+32 selected functions without attached subprogram descriptions. Materializing
+only those selected bodies restores canonical32/32 matches and the real native
+23/32 result. The initial all-false diagnostic is retained and receives no
+compiler or admission credit. Raw `results/sc-reference-declarations-20261016/`.

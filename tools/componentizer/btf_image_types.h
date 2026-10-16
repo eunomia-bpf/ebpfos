@@ -30,6 +30,8 @@ public:
   std::set<unsigned> declarationTags;
   std::set<unsigned> functionSignatureTags;
   std::map<std::pair<unsigned,unsigned>,std::vector<unsigned>> wrappers;
+  struct DescriptionMismatch { unsigned type; DIType *description; };
+  std::optional<DescriptionMismatch> *descriptionFailure=nullptr;
   std::vector<unsigned> pointers;
   std::map<unsigned,std::vector<unsigned>> recordPointers;
   DenseMap<DIType *,unsigned> enclosingIds;
@@ -141,6 +143,25 @@ public:
   bool describes(unsigned id,DIType *source,
                  std::set<std::pair<unsigned,DIType *>> &seen,
                  bool parameter=false, bool exactTags=false) {
+    bool matches=describesImpl(id,source,seen,parameter,exactTags);
+    // Capture the innermost failed comparison, before its pointer/record/
+    // prototype parents unwind. This explains an existing refusal only.
+    if(!matches && descriptionFailure && !*descriptionFailure)
+      *descriptionFailure=DescriptionMismatch{id,source};
+    return matches;
+  }
+  std::optional<DescriptionMismatch> describeMismatch(unsigned id,DIType *source,
+                 bool parameter=false,bool exactTags=false) {
+    std::optional<DescriptionMismatch> result;
+    auto *previous=descriptionFailure;descriptionFailure=&result;
+    std::set<std::pair<unsigned,DIType *>> seen;
+    describes(id,source,seen,parameter,exactTags);
+    descriptionFailure=previous;
+    return result;
+  }
+  bool describesImpl(unsigned id,DIType *source,
+                 std::set<std::pair<unsigned,DIType *>> &seen,
+                 bool parameter, bool exactTags) {
     if (!id)return !source;
     if (!source)return false;
     if (!seen.insert({id,source}).second)return true;

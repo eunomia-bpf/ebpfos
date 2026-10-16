@@ -72,6 +72,18 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
     } else {
       result["status"]="missing_or_incompatible_original_definition";
       result["reason"]=refusal.empty() ? "source prototype has no supported checked reference ABI" : refusal;
+      if(refusal=="original native source prototype differs from requested BTF")
+        if(auto mismatch=source.describeMismatch(unsigned(*id),scope->getType(),true,true)) {
+          auto *type=source.image.type(mismatch->type);auto *description=mismatch->description;
+          result["prototype_mismatch"]=json::Object{
+            {"source_btf_type",mismatch->type},
+            {"source_btf_kind",type ? btf_kind(type):0},
+            {"source_btf_name",type ? source.image.name(mismatch->type):"void"},
+            {"source_btf_bytes",type ? btf__resolve_size(source.image.data,mismatch->type):0},
+            {"native_debug_name",description ? description->getName():"void"},
+            {"native_debug_tag",description ? description->getTag():0},
+            {"native_debug_bits",description ? int64_t(description->getSizeInBits()):0}};
+        }
       if(target) {
         result["native_calling_convention"]=unsigned(target->getCallingConv());
         result["native_arguments"]=target->arg_size();

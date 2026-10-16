@@ -1,0 +1,7 @@
+group,reference_targets,source_functions,scheduler_functions,core_functions,busybox_executed_functions,current_native_exports,canonical_exports,advanced,admitted,lost_export_decisions
+file,99,85,13,2,9,0,99,0,WK pending,0
+no original native symbol,9,2,0,0,0,0,9,0,WK pending,0
+net_device,6,3,0,0,1,0,6,0,WK pending,0
+bpf_verifier_env,5,1,0,0,0,0,5,0,WK pending,0
+bpf_attach_type,3,1,0,0,0,0,3,0,WK pending,0
+btf_kfunc_kop_desc,2,11,0,0,0,0,2,0,WK pending,0

@@ -31,3 +31,10 @@ allocations match before three later source-unit rebuilds. No loaded code is
 rewritten for comparison, and the later image gets no byte-equality claim.
 Initial false differences and corrected audit remain under
 results/p-native-common-catalog-20261015/.
+
+The [reference-provider comparison/CSVs](../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+recurs when adding getter debug records renumbers printed metadata slots.
+The corrected in-memory diagnostic compares instruction, opcode, operand and
+subprogram identities:115 retained native bodies and124 canonical bodies stay
+unchanged. Exporter decisions and generated definition text also match. The
+initial false text comparison remains under `results/sc-reference-declarations-20261016/`.

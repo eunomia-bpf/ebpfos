@@ -1,0 +1,8 @@
+check,cases,passed,scope
+existing checked dispatch controls,369,1,LLVM and host metadata; no KVM
+complete native class exporter decisions identical before/after,124,1,new diagnostic field excluded only
+native original bodies and operands unchanged,115,1,same instruction/subprogram/operand identities
+canonical exporter decisions/definitions identical before/after,124,1,same requests;124 emitted references
+canonical original bodies and operands unchanged,124,1,same instruction/subprogram/operand identities
+canonical scheduler reference prototypes match,32,1,scoped materialized definitions
+native scheduler reference prototypes,32,1,23 match/9 legitimate refusals; all nine leaf=file

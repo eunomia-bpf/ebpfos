@@ -1094,3 +1094,12 @@ BPF callers validate this ABI only; actual-image registration, original source
 admission and closure remain WK/P obligations. No new KOperation or verifier change.
 
 SC scheduler static bindings, 2026-10-16: [28 existing per-entry choices](../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016-entries.csv) retain P's original mutable assembly trampolines; no stock BPF helper implements these binding-specific updates and dispatch semantics. No new registration is requested. [The scoped check/CSVs](../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016.md) resolves30 final-unit calls only after source initializer obligations clear; ordinary image/ABI/contract checks and verifier checks remain required.
+
+SC reference-provider layout handoff, 2026-10-16:
+[All124 missing references and normalized groups](../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+retain their original native/getter choices and every refusal.99 first fail
+at `file`: canonical168B versus published P native IR160B, including all nine
+scheduler getters (13 source callers/14 uses). The same existing exporter
+emits124/124 on matching canonical IR/BTF and0/124 on that P native IR. P must
+repair native source/layout compatibility before provider generation and
+registration; no metadata-only declaration or prototype relaxation supplies it.

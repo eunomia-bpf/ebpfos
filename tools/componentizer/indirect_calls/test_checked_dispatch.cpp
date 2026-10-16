@@ -98,6 +98,17 @@ int main(int argc,char **argv) {
     auto *member=cast<DIDerivedType>(record->getElements()[0]);
     auto *pointer=cast<DIDerivedType>(member->getBaseType());
     require(types.supported && pointer->getBaseType()==record);
+    require(!source.describeMismatch(recursivePointer,pointer,true,true));
+    auto *wrong=debug.createStructType(file,"recursive_node",file,1,64,64,
+      DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
+    auto *wrongPointer=debug.createPointerType(wrong,64);
+    auto mismatch=source.describeMismatch(recursivePointer,wrongPointer,true,true);
+    require(mismatch && mismatch->type==unsigned(recursive) && mismatch->description==wrong);
+    // Explaining a refusal must neither alter later verdicts nor retain the
+    // prior diagnostic sink after this call (including recursive graphs).
+    require(!source.describeMismatch(recursivePointer,pointer,true,true));
+    std::set<std::pair<unsigned,DIType *>> seen;
+    require(source.describes(recursivePointer,pointer,seen,true,true));
     debug.finalize();
   }
   {
