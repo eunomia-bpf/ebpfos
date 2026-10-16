@@ -1,0 +1,9 @@
+case,pairs,differences,producer_calls_per_case,scope
+cleanup-edge,4608,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+missing-nonnull-edge,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+late-source-check,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+late-mutable-offsets,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+late-unbound-offsets,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+late-source-layout,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+late-physical-layout,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects
+late-offset-tag,9216,0,1,bounded host LLVM fixture; return/call-count/cleanup effects

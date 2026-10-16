@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Retained source NULL tests must reuse only the same checked CPU producer.
-#include "cpu_instance_nulls.h"
+#include "bound_cpu_nulls.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/FileSystem.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include <fstream>
 using namespace llvm;
 int main(int argc,char **argv) {
@@ -14,11 +16,13 @@ int main(int argc,char **argv) {
      "wrong-array","nonzero-head","other-offset-array","interior","negative","padding","crossed-allocation",
      "missing-root-identity","wrong-root-identity","wrong-extent","local-root","root-initializer",
      "wrong-return","signed-argument","wide-argument","wrong-prototype-id","ordered-comparison",
-     "missing-nonnull-edge","wrong-nonnull-edge","attribute-only"}) {
+     "missing-nonnull-edge","wrong-nonnull-edge","attribute-only",
+     "late-source-check","late-mutable-offsets","late-unbound-offsets",
+     "late-source-layout","late-physical-layout","late-offset-tag"}) {
   LLVMContext context;Module module(mode,context);module.setTargetTriple("bpf");
   module.setDataLayout("e-p:64:64-i64:64-n32:64-S128");
   btf *raw=btf__new_empty();assert(raw);
-  unsigned word=btf__add_int(raw,"word",8,0),u32=btf__add_int(raw,"unsigned int",4,0);
+  unsigned word=btf__add_int(raw,"unsigned long",8,0),u32=btf__add_int(raw,"unsigned int",4,0);
   unsigned s32=btf__add_int(raw,"int",4,BTF_INT_SIGNED);
   unsigned object=btf__add_struct(raw,"sample",16);btf__add_field(raw,"value",word,0,0);
   unsigned other=btf__add_struct(raw,"different",16);btf__add_field(raw,"value",word,0,0);
@@ -26,6 +30,12 @@ int main(int argc,char **argv) {
   if(mode=="crossed-allocation")btf__add_field(raw,"overlap",other,16*8,0);
   unsigned variable=btf__add_var(raw,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,rootType);
   unsigned section=btf__add_datasec(raw,".data..percpu",64);btf__add_datasec_var_info(raw,variable,0,64);
+  unsigned offsetsType=btf__add_array(raw,u32,word,8);
+  unsigned offsetsVariable=btf__add_var(raw,"__per_cpu_offset",BTF_VAR_GLOBAL_ALLOCATED,offsetsType);
+  unsigned offsetsSection=btf__add_datasec(raw,mode=="late-mutable-offsets"?".data":
+      mode=="late-unbound-offsets"?".init.data":".data..ro_after_init",64);
+  btf__add_datasec_var_info(raw,offsetsVariable,0,64);
+  if(mode=="late-offset-tag")btf__add_decl_tag(raw,"ownership",offsetsVariable,-1);
   unsigned pointer=btf__add_ptr(raw,mode=="wrong-return"?other:object);
   unsigned prototype=btf__add_func_proto(raw,pointer);btf__add_func_param(raw,"cpu",mode=="signed-argument"?s32:mode=="wide-argument"?word:u32);
   auto nativeName=ebpfos::native_set::cpuInstanceName("object");
@@ -41,8 +51,17 @@ int main(int argc,char **argv) {
   auto number=[&](uint64_t x){return ConstantAsMetadata::get(ConstantInt::get(i32,x));};
   if(mode!="missing-root-identity")root->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{number(variable),number(rootType+(mode=="wrong-root-identity"))}));
   root->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,number(mode=="wrong-extent"?63:64)));
-  auto *array=ArrayType::get(i64,mode=="wrong-array"?9:8);
+  auto *array=ArrayType::get(i64,mode=="wrong-array" || mode=="late-physical-layout"?9:8);
   auto *offsets=new GlobalVariable(module,array,false,GlobalValue::ExternalLinkage,nullptr,"__per_cpu_offset");offsets->setSection(".ksyms");
+  if(mode.starts_with("late-")) {
+   DIBuilder debug(module);auto *file=debug.createFile("cpu-offset-control.c","/");
+   debug.createCompileUnit(dwarf::DW_LANG_C11,file,"cpu-offset-control",false,"",0);
+   auto *wordType=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+   auto *description=debug.createArrayType(64*8,64,wordType,
+       debug.getOrCreateArray({debug.getOrCreateSubrange(0,mode=="late-source-layout"?7:8)}));
+   offsets->addDebugInfo(debug.createGlobalVariableExpression(file,"__per_cpu_offset",
+       "__per_cpu_offset",file,1,description,false,false));debug.finalize();
+  }
   auto *foreign=new GlobalVariable(module,array,false,GlobalValue::ExternalLinkage,nullptr,"foreign_offsets");foreign->setSection(".ksyms");
   auto *native=Function::Create(FunctionType::get(ptr,{i32},false),GlobalValue::ExternalLinkage,nativeName,module);native->setSection(".ksyms");
   auto *witness=MDNode::get(context,{MDString::get(context,nativeName),MDString::get(context,nativeName),number(nativeId),number(prototype+(mode=="wrong-prototype-id"))});
@@ -59,7 +78,7 @@ int main(int argc,char **argv) {
   if(selected && mode!="no-witness")ebpfos::native_set::markNativeCall(*selected,witness);
   if(selected && mode=="stale-witness")selected->setMetadata("ebpfos.native.entry",MDNode::get(context,{MDString::get(context,nativeName),MDString::get(context,nativeName),number(nativeId+1),number(prototype)}));
   if(selected && mode=="attribute-only")selected->addRetAttr(Attribute::NonNull);
-  if(selected && mode!="no-dominance" && mode!="missing-nonnull-edge" && mode!="attribute-only") {
+  if(selected && !mode.starts_with("late-") && mode!="no-dominance" && mode!="missing-nonnull-edge" && mode!="attribute-only") {
    auto *invalid=BasicBlock::Create(context,"invalid",function),*valid=BasicBlock::Create(context,"valid",function);
    auto *condition=mode=="wrong-nonnull-edge"?builder.CreateIsNotNull(selected):builder.CreateIsNull(selected);
    builder.CreateCondBr(condition,invalid,valid);
@@ -91,6 +110,31 @@ int main(int argc,char **argv) {
   if(mode=="cleanup-edge")save("-before.bc");
   if(mode=="missing-nonnull-edge")save("-unguarded-before.bc");
   unsigned blocks=function->size();
+  if(mode.starts_with("late-")) {
+   ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
+   auto storageMatches=[&](Type *physical,unsigned id) {
+    auto *native=types.image.type(types.image.strip(id));
+    auto *shape=dyn_cast<ArrayType>(physical);
+    return native && btf_is_array(native) && shape &&
+        shape->getElementType()->isIntegerTy(64) &&
+        shape->getNumElements()==btf_array(native)->nelems;
+   };
+   assert(!ebpfos::native_set::reuseBoundCpuInstanceNullComparisons(module,types,path.c_str(),storageMatches));
+   save("-"+mode.str()+"-early.bc");
+   // The existing source-use pass supplies this checked edge after early
+   // storage binding. Its failure path remains present during reconciliation.
+   IRBuilder<> check(cast<Instruction>(comparison));
+   auto *invalid=check.CreateIsNull(selected);
+   auto *end=SplitBlockAndInsertIfThen(invalid,cast<Instruction>(comparison),true);
+   IRBuilder<> failure(end);failure.CreateRet(check.getTrue());end->eraseFromParent();
+   save("-"+mode.str()+"-before.bc");
+   unsigned expected=mode=="late-source-check";
+   unsigned changed=ebpfos::native_set::reuseBoundCpuInstanceNullComparisons(module,types,path.c_str(),storageMatches);
+   assert(changed==expected);assert(!verifyModule(module,&errs()));
+   assert(!ebpfos::native_set::reuseBoundCpuInstanceNullComparisons(module,types,path.c_str(),storageMatches));
+   save("-"+mode.str()+"-after.bc");
+   csv<<mode.str()<<','<<expected<<','<<changed<<",1\n";++controls;continue;
+  }
   unsigned changed=ebpfos::native_set::reuseCpuInstanceNullComparisons(module,image,*offsets,8);
   bool expected=mode=="equal" || mode=="unequal" || mode=="swapped" || mode=="constant-expression" || mode=="cleanup-edge" || mode=="live-offset" || mode=="live-template";
   assert(changed==unsigned(expected));assert(!verifyModule(module,&errs()));assert(function->size()==blocks);

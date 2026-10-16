@@ -1,0 +1,4 @@
+function,llvm_diff_rc,scope
+sched_balance_softirq,1,executable LLVM bodies; ignores metadata ordering
+yield_to,0,executable LLVM bodies; ignores metadata ordering
+housekeeping_affine,0,executable LLVM bodies; ignores metadata ordering

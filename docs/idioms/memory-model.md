@@ -566,6 +566,15 @@ count keep their original comparison unless that branch excludes NULL.
 The existing producer retains its nullable result. This introduces no new
 address, pointer capability, lifetime, trust or field-write assertion.
 
+Early storage binding and late native reconciliation share these allocation
+checks. Late reconciliation can reuse a producer only after the existing
+source-use checks have supplied the required non-NULL branch; it rechecks the
+actual immutable offset allocation rather than trusting retained annotations.
+[The paired scheduler check](../../experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md)
+removes `sched_balance_softirq`'s offset stop and exposes its unchanged write
+permission refusal: zero complete graph admissions/new links. Forty compiler
+controls and69,120 bounded host pairs preserve return/call/cleanup effects.
+
 Only the replaced operands' trivially dead ordinary chains are removed.
 Independent uses and volatile/atomic loads retain their operations; unknown
 producers, different CPU operands and non-dominating calls do not qualify.

@@ -1,0 +1,5 @@
+function,source_file,prior_diagnostic,record,record_bytes,pointer_fields,mutable_source_fields,owner,decision,newly_linked_in_place
+___migrate_enable,kernel/sched/core.c,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",affinity_context,24,2,new_mask;user_mask,U/P/V,retain typed reference and field-value/write-authority checks,0
+migrate_enable,kernel/sched/core.c,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",affinity_context,24,2,new_mask;user_mask,U/P/V,retain typed reference and field-value/write-authority checks,0
+relax_compatible_cpus_allowed_ptr,kernel/sched/core.c,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",affinity_context,24,2,new_mask;user_mask,U/P/V,retain typed reference and field-value/write-authority checks,0
+set_cpus_allowed_ptr,kernel/sched/core.c,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",affinity_context,24,2,new_mask;user_mask,U/P/V,retain typed reference and field-value/write-authority checks,0

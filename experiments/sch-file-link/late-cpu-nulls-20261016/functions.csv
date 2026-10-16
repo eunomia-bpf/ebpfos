@@ -1,0 +1,7 @@
+function,source_file,arm,load_id,load_rc,own_body_verdict,failed_subprogram,comparisons_reused,instruction,diagnostic,owner,object_sha256,newly_linked_in_place
+sched_balance_softirq,kernel/sched/fair.c,before,1,-22,rejected,sched_balance_softirq,0,15,math between ptr_ pointer and register with unbounded min value is not allowed,SCH/V,6baf1e01cd16f7001f56b7621962753572732c86380d1091eb58700791fa1135,0
+sched_balance_softirq,kernel/sched/fair.c,after,2,-13,rejected,sched_balance_softirq,1,125,pointer store: destination is not writable,U/V,9a6e3ffaf11a648d79584613ed73b3389e4764c5c1900e7f8394d3ad60fc4369,0
+yield_to,kernel/sched/syscalls.c,before,3,-22,rejected,yield_to,0,23,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,SCH/SC/U,fe70f6dcbbface8fd513cca240b395a824c749a59d209ddd6ba047da36fad9fd,0
+yield_to,kernel/sched/syscalls.c,after,4,-22,rejected,yield_to,0,23,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,SCH/SC/U,2001eb9b57de824ee11373661cf335bb45dcb35669a0e126ed63446f35380e4f,0
+housekeeping_affine,kernel/sched/isolation.c,before,5,-13,rejected,housekeeping_affine,0,32,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",SCH/V,69adf5b9e2504854427a843183f5d1e7b33e513fb54b2273cf5449fd43baf215,0
+housekeeping_affine,kernel/sched/isolation.c,after,6,-13,rejected,housekeeping_affine,0,32,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",SCH/V,aa7e741bc44d3645589f55b7570ab092b42d1db1457195b8c0d4e9faa133af59,0

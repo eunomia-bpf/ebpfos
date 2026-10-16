@@ -4,6 +4,7 @@
 #include "btf_image_types.h"
 #include "btf_debug_types.h"
 #include "native_set/call_witness.h"
+#include "native_set/bound_cpu_nulls.h"
 #include "native_set/call_sites.h"
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
@@ -1094,11 +1095,15 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           auto *type=inputTypes.get(id);return inputTypes.supported ? type : nullptr;
         },true);
     inputDebug.finalize();
+    unsigned cpuNulls=sourceFrames ? 0 :
+        ebpfos::native_set::reuseBoundCpuInstanceNullComparisons(module,types,imagePath,
+            [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     if(verifyModule(module,&errs()))report_fatal_error("native-set produced invalid LLVM IR");
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
           <<",\"erased_object_inputs\":"<<erasedInputs
+          <<",\"cpu_instance_null_comparisons\":"<<cpuNulls
           <<",\"native_addressable_memory_free\":"<<nativeMemoryFree
           <<",\"stock_helper_reads\":"<<stockReads
           <<",\"native_deferred_initializers\":"<<deferredInitializers
