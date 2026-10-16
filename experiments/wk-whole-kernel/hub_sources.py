@@ -16,6 +16,11 @@ PREFIXES = ('tools/componentizer', 'tools/ownership',
             'experiments/wk-whole-kernel', 'experiments/p-asm-files',
             'tools/kvm_guest.py')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
+# These are execution/pass inputs, not inputs to compiling the host tools.
+# Compiler/shared LLVM, libbpf, argv, source/header and library bytes remain.
+HOST_BUILD_UNCONSUMED = frozenset({'image', 'btf', 'ir', 'source_btf',
+    'source_table', 'features', 'native_set', 'preparation_native_set',
+    'native-inline.bc'})
 
 
 @dataclass(frozen=True)
@@ -136,12 +141,14 @@ def assembly_passes(runner):
 
 
 def normalized_build_recipe(recipe, source_root, repository):
-    """Normalize path spelling only; keep every actual consumed-input hash.
+    """Normalize host build paths and omit only known execution-only context.
 
     This operates on the recipe, never the argv sent to Clang or its validation
     closure. Input labels embed absolute source paths in WK's build recipes;
     changing only argv would leave those labels cold across private snapshots.
     Only build receipts use this translation, with a path-boundary check.
+    LLVM/libbpf context, unknown fields and every actual source/header/library
+    hash remain; pass and verifier recipes are unchanged.
     """
     if not recipe.get('kind', '').startswith('build/'):
         return recipe
@@ -160,6 +167,9 @@ def normalized_build_recipe(recipe, source_root, repository):
     result = dict(recipe)
     result['argv'] = [path(arg) for arg in recipe.get('argv', [])]
     result['inputs'] = {path(label): digest for label, digest in recipe.get('inputs', {}).items()}
+    if 'context' in recipe:
+        result['context'] = {name: value for name, value in recipe['context'].items()
+                             if name not in HOST_BUILD_UNCONSUMED}
     if 'environment' in recipe:
         result['environment'] = {name: path(value) for name, value in recipe['environment'].items()}
     return result
@@ -185,8 +195,22 @@ def build_sources(runner, captured, repository):
         runner.HERE = source / 'experiments/wk-whole-kernel'
         if cache is not None:
             def command(recipe, *args, **kwargs):
-                return original_command(normalized_build_recipe(recipe, source, repository),
-                                        *args, **kwargs)
+                if not recipe.get('kind', '').startswith('build/'):
+                    return original_command(recipe, *args, **kwargs)
+                from cache import key
+                normalized = normalized_build_recipe(recipe, source, repository)
+                legacy = dict(normalized, context=recipe.get('context', {}))
+                if (legacy != normalized and cache.read(key(normalized)) is None
+                        and cache.read(key(legacy)) is not None):
+                    # Restore/validate actual output bytes through the existing
+                    # cache command before aliasing an exact-context receipt.
+                    result = original_command(legacy, *args, **kwargs)
+                    saved = cache.read(key(legacy))
+                    validate = kwargs.get('validate', args[7] if len(args) > 7 else None)
+                    if saved is not None and (validate is None or validate()):
+                        cache.put(key(normalized), *saved)
+                    return result
+                return original_command(normalized, *args, **kwargs)
             cache.command = command
         yield source
     finally:

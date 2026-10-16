@@ -173,6 +173,50 @@ class PrivateBuildRecipes(unittest.TestCase):
                 self.command(self.private, self.root / 'first.so')
             self.assertEqual(len(list((self.cache.root / 'records').rglob('*.zip'))), 0)
 
+    def test_host_build_reuses_changed_guest_context_but_consumed_inputs_miss(self):
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', self.invoke):
+            with build_sources(run, Snapshot('fixture', self.private), self.repository):
+                self.command(self.private, self.root/'first.so')
+                self.cache.context.update(image='new image', btf='new descriptors',
+                    ir='new canonical IR', source_btf='new source BTF', source_table='new source table',
+                    features='new features', native_set='new native bindings',
+                    preparation_native_set='new preparation bindings', **{'native-inline.bc':'new runtime bodies'})
+                self.command(self.private, self.root/'second.so')
+                self.assertEqual(len(self.calls), 1)
+                self.assertEqual((self.root/'first.so').read_bytes(), (self.root/'second.so').read_bytes())
+                for context in ('llvm', 'libbpf', 'future_unknown_input'):
+                    self.cache.context[context] = 'changed '+context
+                    self.command(self.private, self.root/(context+'.so'))
+                self.assertEqual(len(self.calls), 4)
+                self.compiler.write_bytes(b'changed actual host compiler')
+                self.command(self.private, self.root/'compiler.so')
+                (self.private/'tools/componentizer/idioms/rule.h').write_bytes(b'changed actual header')
+                self.command(self.private, self.root/'header.so')
+                self.assertEqual(len(self.calls), 6)
+
+    def test_legacy_build_alias_survives_later_image_change(self):
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', self.invoke):
+            self.command(self.repository, self.root/'old.so')
+            original = (self.root/'build.log.gz').read_bytes()
+            with build_sources(run, Snapshot('fixture', self.private), self.repository):
+                self.command(self.private, self.root/'migrated.so')
+                self.cache.context['image'] = 'next image'
+                self.command(self.private, self.root/'warm.so')
+            self.assertEqual(len(self.calls), 1)
+            self.assertEqual((self.root/'old.so').read_bytes(), (self.root/'warm.so').read_bytes())
+            self.assertEqual((self.root/'build.log.gz').read_bytes(), original)
+
+    def test_nonbuild_context_in_private_wrapper_is_not_relaxed(self):
+        source = self.private/'tools/componentizer/idioms/pass.cpp'
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', self.invoke):
+            with build_sources(run, Snapshot('fixture', self.private), self.repository):
+                for image in ('first', 'second'):
+                    self.cache.context['image'] = image
+                    output = self.root/(image+'.bc')
+                    run.cached_command('image/preparation', [self.compiler, source, output],
+                        self.root/'prepare.log.gz', {'unit':source}, {'unit':output})
+            self.assertEqual(len(self.calls), 2)
+
     def test_path_boundaries_nonbuild_receipts_and_context_hashes_are_not_normalized(self):
         p = str(self.private)
         recipe = {'kind': 'build/pass', 'argv': [p + '/source', '$INPUT:' + p + '/rule', p + '-other/file'],

@@ -1,0 +1,17 @@
+metric,value
+source_capture_controls,14
+existing_cache_controls,39
+total_host_controls,53
+baseline_builds_for_two_contexts,2
+fixed_builds_for_two_contexts,1
+legacy_builds_for_three_restores,1
+actual_host_compiler_invocations,10
+host_executable_runs,13
+KVM_calls,0
+new_admissions,0
+new_links,0
+pass_or_verdict_recipe_changes,0
+canonical_inputs_copied,0
+completed_host_build_files_removed,45
+completed_host_build_allocated_file_bytes_removed,339968
+raw_outputs_removed,0
