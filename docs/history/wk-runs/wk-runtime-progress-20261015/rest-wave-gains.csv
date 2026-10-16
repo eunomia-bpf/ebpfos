@@ -1,0 +1,5 @@
+kind,newly_linked_in_SCH_wave,lost_from_own_baseline
+scheduler logic and initialization,23,0
+trace-forwarding wrappers,0,0
+tracepoint/perf instrumentation,0,0
+boot initstub wrappers,0,0

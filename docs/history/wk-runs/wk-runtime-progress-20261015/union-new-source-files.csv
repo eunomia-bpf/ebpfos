@@ -1,0 +1,9 @@
+source_file,newly_linked
+kernel/sched/completion.c,9
+kernel/sched/deadline.c,4
+kernel/sched/idle.c,4
+kernel/sched/pelt.c,1
+kernel/sched/rt.c,2
+kernel/sched/stop_task.c,1
+kernel/sched/syscalls.c,1
+kernel/sched/wait.c,2

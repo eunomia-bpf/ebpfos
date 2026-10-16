@@ -1,3 +1,7 @@
+Latest tested retained RT switch: **224 together;182 scheduler/42 other modules,60 BusyBox and5 VFS members**. All RT200 names retained;24 logic arrivals/0 wrapper gains/0 losses. Hits/per-call costs unmeasured. [Eight-table union readback](union-readback.md). Earlier223 fork and200 switches below retain their separate membership.
+
+Latest tested SCH switch: **223 together;182 scheduler/41 other modules,59 BusyBox and5 VFS members**. Its starting200 differs from RT200:199 shared names,24 scheduler names present only here, and RT200's `internal_add_timer` absent. Hits/per-call costs unmeasured;224-name union untested. [Six-table replay and named delta](rest-readback.md). Earlier waves below retain their own baselines.
+
 Latest tested retained switch: **200 linked together;158 scheduler/42 other modules,56 BusyBox and5 VFS-core members**. Gains13 logic/2 trace-forwarders,0 losses versus RT185. Hits/per-call costs unmeasured. [Independent table and instruction readback](utility-readback.md). Earlier waves below are historical.
 
 Latest reported switch: **185 linked together;143 scheduler/42 other modules,52 canonical BusyBox and5 VFS-core members**. Current hits/per-call costs unmeasured. [Latest source-table readback](c-import-readback.md); [independently replayed184 predecessor](provider-readback.md). Earlier arrival waves below are historical.

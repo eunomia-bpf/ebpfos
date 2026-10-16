@@ -1,0 +1,26 @@
+function,module,movement,kind,canonical_BusyBox_member
+add_wait_queue_exclusive,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+add_wait_queue_priority_exclusive,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+complete,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+complete_on_current_cpu,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+dl_scaled_delta_exec,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+dl_server_stop,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+enqueue_task_stop,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+push_dl_tasks,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+push_rt_tasks,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+put_prev_task_idle,kernel/sched,present only in SCH223,scheduler logic and initialization,True
+set_user_nice,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+task_tick_idle,kernel/sched,present only in SCH223,scheduler logic and initialization,True
+task_woken_dl,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+task_woken_rt,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+update_curr_idle,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+update_other_load_avgs,kernel/sched,present only in SCH223,scheduler logic and initialization,True
+wait_for_completion,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wait_for_completion_interruptible,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wait_for_completion_interruptible_timeout,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wait_for_completion_killable,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wait_for_completion_killable_timeout,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wait_for_completion_state,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wait_for_completion_timeout,kernel/sched,present only in SCH223,scheduler logic and initialization,False
+wakeup_preempt_idle,kernel/sched,present only in SCH223,scheduler logic and initialization,True
+internal_add_timer,kernel/time,absent from SCH223; present in RT200,outside scheduler,True

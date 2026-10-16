@@ -702,3 +702,9 @@ The excluded attempt, actual list hashes and compressed archive remain in its
 raw evidence. A frozen compiler binary does not make two different native-call
 lists one compiler recipe; do not report the apparent139 extra emissions as
 check gains.
+
+## The later223-entry switch starts a different200 (October16)
+
+The [SCH223 readback](../history/wk-runs/wk-runtime-progress-20261015/rest-readback.md) repeats the ready-set fork after RT's corrected200-entry switch. SCH's recorded command still starts its earlier deadline200 manifest. Actual linked names share199 with RT200, add24 scheduler names and omit RT200's `internal_add_timer`; the producer's23 successful arrivals use its own different200 baseline. The224-name union is untested. The named membership CSV and raw prefix/manifests under `results/wk-sched-compiler-refresh-20261016T074400Z/sch-rest-readback/` preserve the difference without inventing a timer load rejection or monotonic activation gain. All six primary tables reproduce with the actual19 per-file preparation roots; the initial aggregate-root recipe preserved all827 compile/link flags but missed121 detailed reasons. Counts or aggregate tables alone do not identify a resident set or the locations of its diagnostic inputs. No compiler/KVM rerun follows from this readback.
+
+The later [RT224 union readback](../history/wk-runs/wk-runtime-progress-20261015/union-readback.md) independently reproduces eight tables from a fresh paired switch retaining all RT200 names plus the24 SCH-only names. It establishes the previously untested union by new primary KVM evidence, not by adding the two older counts. All3,440 entry-byte checks pass; individual hits/per-call costs remain unmeasured.

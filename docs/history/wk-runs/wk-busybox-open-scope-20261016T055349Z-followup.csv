@@ -1,6 +1,6 @@
 metric,value
 previous,results/wk-busybox-open-scope-20261016T055349Z
-compiler,3637ae62ab737938b6d4b015d36f7d60e2a41a09
+compiler,66e3256608b210754b39554beb7c0b7ea5835432
 functions,1012
 guest_cpus,4
 guest_memory_mb,4096
@@ -18,3 +18,7 @@ coalesced_dispatch_commit,89d8f208e
 new_compile_KVM_calls,0
 superseded_unexecuted_compiler_2,0147e3fa76a0bacfc88a6cb1de41eba63c8e765b
 coalesced_compiler_2,3637ae62ab737938b6d4b015d36f7d60e2a41a09
+superseded_unexecuted_compiler_3,3637ae62ab737938b6d4b015d36f7d60e2a41a09
+coalesced_compiler_3,66e3256608b210754b39554beb7c0b7ea5835432
+compile_workers,4
+load_preparation_workers,4
