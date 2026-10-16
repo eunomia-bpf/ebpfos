@@ -11,6 +11,9 @@
 #include <stdlib.h>
 #include "abi.h"
 #include "rebind.h"
+#ifdef PP_SPLIT_REBIND
+#include "split_callers.h"
+#endif
 #ifdef PP_CONCURRENT_REBIND
 #include <pthread.h>
 #include <stdatomic.h>
@@ -178,6 +181,9 @@ int main(int argc,char **argv)
  }
 #ifdef PP_CONCURRENT_REBIND
  if(concurrent_rebind(device,views,measured,group,previous,vmas))return 23;
+#endif
+#ifdef PP_SPLIT_REBIND
+ if(split_rebind(device,views,group,previous,vmas))return 24;
 #endif
  close(views[0]);close(views[1]);close(PP_PROCESS_VIEW_FD);
  if(send_token(output,'m')||token(input,'m'))return 19;

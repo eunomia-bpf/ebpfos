@@ -1,0 +1,21 @@
+arm,version,windows,calls_per_window,median_ns_per_call,p99_window_ns_per_call,max_window_ns_per_call,extra_version_selection_instructions,scope,group,phase
+native,1,128,1024,1.5234714318637097,3.7012543120278587,45.39163599552899,0,real VMA callback plus loop after rebind; lookup outside bracket,0,0
+native,0,128,1024,1.5234714318637097,3.9356345323145834,10.06858362981721,0,real VMA callback plus loop after rebind; lookup outside bracket,0,1
+native,1,128,1024,1.5234714318637097,3.7891468946353806,8.076351757380051,0,real VMA callback plus loop after rebind; lookup outside bracket,0,2
+native,1,128,1024,1.5234714318637097,4.043058799945999,4.170014752601308,0,real VMA callback plus loop after rebind; lookup outside bracket,0,3
+native,0,128,1024,1.5234714318637097,3.554766674348656,3.6133617294203373,0,real VMA callback plus loop after rebind; lookup outside bracket,0,4
+native,0,128,1024,1.5234714318637097,3.7989127371473272,3.9161028472906896,0,real VMA callback plus loop after rebind; lookup outside bracket,1,0
+native,0,128,1024,1.5234714318637097,3.7012543120278587,3.8575077922190086,0,real VMA callback plus loop after rebind; lookup outside bracket,1,1
+native,1,128,1024,1.5234714318637097,3.711020154539806,3.750083524587593,0,real VMA callback plus loop after rebind; lookup outside bracket,1,2
+native,0,128,1024,1.5234714318637097,3.5059374617889216,8.925980055919426,0,real VMA callback plus loop after rebind; lookup outside bracket,1,3
+native,1,128,1024,1.5234714318637097,3.691488469515912,3.7012543120278587,0,real VMA callback plus loop after rebind; lookup outside bracket,1,4
+compiled,1,128,1024,2.1875636382149297,4.843890913190202,48.56586595019128,0,real VMA callback plus loop after rebind; lookup outside bracket,0,0
+compiled,0,128,1024,2.1485000018182348,2.226627274611625,12.031600010182114,0,real VMA callback plus loop after rebind; lookup outside bracket,0,1
+compiled,1,128,1024,2.172914774566169,9.80497273557049,34.405297756389274,0,real VMA callback plus loop after rebind; lookup outside bracket,0,2
+compiled,1,128,1024,2.1680318200165822,2.177797729115756,2.275456820107494,0,real VMA callback plus loop after rebind; lookup outside bracket,0,3
+compiled,0,128,1024,2.138734092719061,2.6758590931736195,2.6758590931736195,0,real VMA callback plus loop after rebind; lookup outside bracket,0,4
+compiled,0,128,1024,2.138734092719061,4.316531821834817,4.345829549132338,0,real VMA callback plus loop after rebind; lookup outside bracket,1,0
+compiled,0,128,1024,2.2461590928099726,2.8125818205620527,8.79908409835559,0,real VMA callback plus loop after rebind; lookup outside bracket,1,1
+compiled,1,128,1024,2.1582659109174087,2.1680318200165822,2.8223477296612267,0,real VMA callback plus loop after rebind; lookup outside bracket,1,2
+compiled,0,128,1024,2.1485000018182348,2.2461590928099726,26.74882502263702,0,real VMA callback plus loop after rebind; lookup outside bracket,1,3
+compiled,1,128,1024,2.1680318200165822,9.541293189892796,25.850361385513033,0,real VMA callback plus loop after rebind; lookup outside bracket,1,4

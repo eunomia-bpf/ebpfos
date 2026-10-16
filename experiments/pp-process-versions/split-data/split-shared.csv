@@ -1,0 +1,5 @@
+arm,group,shared_bytes_checked,groups_ready,groups_completed,shared_markers_checked,errors
+native,0,8388608,2,2,4,0
+native,1,8388608,2,2,4,0
+compiled,0,8388608,2,2,4,0
+compiled,1,8388608,2,2,4,0

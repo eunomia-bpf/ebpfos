@@ -1,0 +1,9 @@
+arm,group,thread,stable_deny,stable_allow,racing_deny,racing_allow,policy_attempts,permission_restores,errors
+native,0,0,129,128,128,128,513,256,0
+native,0,1,129,128,128,128,513,256,0
+native,1,0,128,129,129,127,513,256,0
+native,1,1,128,129,136,120,513,249,0
+compiled,0,0,129,128,128,128,513,256,0
+compiled,0,1,129,128,128,128,513,256,0
+compiled,1,0,128,129,133,123,513,252,0
+compiled,1,1,128,129,126,130,513,259,0

@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'image', 'runtime']:
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--mprotect-callers', action='store_true', help='use original Linux split callers at fresh pages')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -28,12 +29,15 @@ def main():
     try:
         for name in ['concurrent_run.py', 'rebind_worker.c', 'rebind.h', 'abi.h']:
             pack(name, (HERE / name).read_bytes())
+        if a.mprotect_callers:
+            pack('split_callers.h', (HERE / 'split_callers.h').read_bytes())
         files = {}
         for name in ['rt-control', 'worker', 'process-worker', 'shared-worker', 'file-worker',
                      'view-manager.o', 'deny.o', 'allow.o', 'helper.o', 'wrong-return.o']:
             files[name] = work / name
             files[name].write_bytes(gzip.decompress((a.runtime / (name + '.gz')).read_bytes()))
-        command = ['gcc', '-O2', '-static', '-pthread', '-DPP_CONCURRENT_REBIND',
+        command = ['gcc', '-O2', '-static', '-pthread',
+                   '-DPP_SPLIT_REBIND' if a.mprotect_callers else '-DPP_CONCURRENT_REBIND',
                    str(HERE / 'rebind_worker.c'), '-o', str(work / 'rebind-worker')]
         r = subprocess.run(command, capture_output=True)
         pack('worker-build.log', json.dumps(dict(argv=command, rc=r.returncode)).encode() + b'\n' + r.stdout + r.stderr)
@@ -47,18 +51,21 @@ def main():
         pack('context.json', json.dumps(dict(
             image=str(a.image.resolve()), image_sha256=hashlib.sha256(a.image.read_bytes()).hexdigest(),
             runtime=str(a.runtime), parent=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-            scope='two caller threads per BusyBox group; 256 shared-mm updates each; retained RT binary and kernel')).encode())
+            scope='two caller threads per BusyBox group; 256 shared-mm updates each; retained RT binary and kernel',
+            callers='mprotect' if a.mprotect_callers else 'measurement ioctl')).encode())
         pack('call-prefix-comparison.json', gzip.decompress((a.runtime / 'call-prefix-comparison.json.gz').read_bytes()))
         sys.path.insert(0, str(ROOT / 'experiments/rt-live'))
         from component_run import guest
         for arm in ['native', 'compiled']:
             launch = ('/bin/busybox mkdir /file-store\n'
                       '/bin/busybox mount -t ramfs ramfs /file-store > /output/file-mount.log 2>&1\n'
-                      'echo $? > /output/file-mount.rc\n'
-                      '/rt-control ' + arm + ' > /output/rt-control.log 2>&1\n'
-                      'echo $? > /output/rt-control.rc\n')
+                      'echo $? > /output/file-mount.rc\n')
+            if a.mprotect_callers:
+                launch += ('/bin/busybox dd if=/dev/zero of=/file-store/split-policy bs=1048576 count=8 > /output/split-init.log 2>&1\n'
+                           'echo $? > /output/split-init.rc\n')
+            launch += '/rt-control ' + arm + ' > /output/rt-control.log 2>&1\necho $? > /output/rt-control.rc\n'
             guest(work / 'guests', out, a.image.resolve(), files, launch, arm)
-            for step in ['rt-control', 'control', 'shared', 'file', 'file-mount', 'rebind']:
+            for step in ['rt-control', 'control', 'shared', 'file', 'file-mount', 'rebind'] + (['split-init'] if a.mprotect_callers else []):
                 code = gzip.decompress((out / arm / (step + '.rc.gz')).read_bytes()).strip()
                 if code != b'0':
                     raise RuntimeError(arm + ' ' + step + ' rc=' + repr(code))
