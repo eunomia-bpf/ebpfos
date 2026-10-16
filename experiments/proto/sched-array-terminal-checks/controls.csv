@@ -1,0 +1,11 @@
+case,transformed_accesses,constant_copies,scope
+void_store,1,4,host shape only
+bool_load,1,4,host shape only
+pointer_load,1,4,host shape only
+integer_skip,0,0,host shape only
+constant_skip,0,0,host shape only
+stack_skip,0,0,host shape only
+large_skip,0,0,host shape only
+narrow_skip,0,0,host shape only
+escaping_address,1,4,host shape only
+repeat identity,0,0,host shape only

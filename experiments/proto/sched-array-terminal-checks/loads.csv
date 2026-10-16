@@ -1,0 +1,209 @@
+arm,id,rc,errno,stage,slots,functions,log_full,processed,limit,cause,raw
+before,4070,-22,22,load,2071,0,False,47,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4038,-13,13,load,1688,0,False,10,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4067,-13,13,load,1238,0,False,254,1000000,R0 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4072,-22,22,load,374,0,False,81,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4065,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4031,-22,22,load,1238,0,False,35,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4034,-13,13,load,1186,0,False,180,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4036,-13,13,load,738,0,False,18,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4030,-22,22,load,2031,0,False,45,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4025,-22,22,load,1714,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4029,-22,22,load,1218,0,False,28,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4023,-22,22,load,2067,0,False,49,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4009,-13,13,load,1678,0,False,25,1000000,R6 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4020,-13,13,load,1229,0,False,243,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4008,-13,13,load,1791,0,False,63,1000000,"invalid access to memory, mem_size=32 off=32 size=4",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3969,-22,22,load,2259,0,False,70,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3967,-22,22,load,1017,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3939,-22,22,load,1261,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3961,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [147] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3934,-13,13,load,319,0,False,33,1000000,pointer store: destination is not writable,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3868,-13,13,load,1536,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3903,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3890,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3889,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3852,-22,22,load,1066,0,False,4,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3865,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3831,-22,22,load,1667,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3863,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3827,-22,22,load,1661,0,False,23,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3820,-13,13,load,2089,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3842,-13,13,load,383,0,False,25,1000000,R7 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3812,-22,22,load,914,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3821,-22,22,load,219,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3814,-22,22,load,306,0,False,10,1000000,math between ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3809,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5782] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3803,-22,22,load,561,0,False,52,1000000,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3801,-13,13,load,301,0,False,22,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3808,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5336] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3792,-13,13,load,2121,0,False,12,1000000,pointer store: destination is not writable,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3778,-13,13,load,2098,0,False,13,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3799,-13,13,load,296,0,False,17,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3800,-13,13,load,295,0,False,16,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3796,-22,22,load,65,0,False,20,1000000,math between ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3767,-22,22,load,873,0,False,8,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3773,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5072] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3755,-13,13,load,2484,0,False,29,1000000,R1 type=scalar expected=fp,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3756,-22,22,load,768,0,False,86,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3772,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5074] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3754,-22,22,load,819,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3762,-13,13,load,851,0,False,14,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3753,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [4592] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3751,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5070] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3750,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5305] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3744,-13,13,load,645,0,False,9,1000000,R7 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3741,-22,22,load,1238,0,False,262,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3742,-13,13,load,942,0,False,33,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3743,-13,13,load,436,0,False,30,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3738,-22,22,load,724,0,False,44,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3736,-13,13,load,1368,0,False,17,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3739,-13,13,load,305,0,False,25,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3729,-22,22,load,2089,0,False,145,1000000,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3728,-13,13,load,2087,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3564,-22,22,load,152,0,False,4,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,3733,-22,22,load,260,0,False,46,1000000,math between ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/0.tar.gz
+before,4333,-22,22,load,1955,0,False,5,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4332,-22,22,load,1961,0,False,10,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4354,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4349,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [1246] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4316,-13,13,load,2130,0,False,14,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4348,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4346,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4315,-13,13,load,2134,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4248,-13,13,load,2134,0,False,42,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4247,-13,13,load,2134,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4246,-13,13,load,2138,0,False,53,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4234,-13,13,load,2115,0,False,14,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4239,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5309] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4232,-13,13,load,2161,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4212,-13,13,load,2164,0,False,25,1000000,pointer store: destination is not writable,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4237,-13,13,load,25,0,False,17,1000000,"R3 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4235,-13,13,load,69,0,False,28,1000000,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4211,-13,13,load,2114,0,False,16,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4189,-13,13,load,2103,0,False,19,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4195,-13,13,load,2196,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4210,-13,13,load,2125,0,False,27,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4167,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5904] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4138,-13,13,load,1306,0,False,104,1000000,access beyond struct __btf_global_storage_5960 at off 248 size 8,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4147,-22,22,load,1081,0,False,41,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4166,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5885] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4165,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5548] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4160,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4137,-13,13,load,748,0,False,11,1000000,R9 is ptr_hrtimer invalid negative access: off=-84,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4126,-13,13,load,935,0,False,8,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4134,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4136,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4097,-22,22,load,1655,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4117,-22,22,load,692,0,False,16,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4098,-22,22,load,1643,0,False,4,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4095,-13,13,load,1176,0,False,158,1000000,R0 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4114,-13,13,load,541,0,False,26,1000000,R7 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4081,-22,22,load,2247,0,False,60,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4080,-22,22,load,1582,0,False,60,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4073,-22,22,load,1686,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+before,4083,-22,22,load,1236,0,False,33,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/before/kvm/1.tar.gz
+after,4070,-22,22,load,2161,0,False,47,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4067,-13,13,load,1328,0,False,254,1000000,R0 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4038,-13,13,load,1778,0,False,10,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4072,-22,22,load,464,0,False,81,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4065,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4034,-13,13,load,1276,0,False,180,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4031,-22,22,load,1328,0,False,35,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4036,-13,13,load,828,0,False,18,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4030,-22,22,load,2121,0,False,45,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4029,-22,22,load,1308,0,False,28,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4023,-22,22,load,2157,0,False,49,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4025,-22,22,load,1804,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4020,-13,13,load,1319,0,False,243,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4009,-13,13,load,1768,0,False,25,1000000,R6 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4008,-13,13,load,1881,0,False,63,1000000,"invalid access to memory, mem_size=32 off=32 size=4",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3969,-22,22,load,2802,0,False,70,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3967,-22,22,load,1560,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3939,-22,22,load,1351,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3934,-13,13,load,451,0,False,33,1000000,pointer store: destination is not writable,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3961,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [147] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3868,-13,13,load,1626,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3903,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3890,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3889,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3852,-22,22,load,1156,0,False,4,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3865,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3831,-22,22,load,1757,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3863,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3827,-22,22,load,1751,0,False,23,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3842,-13,13,load,473,0,False,25,1000000,R7 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3820,-13,13,load,2179,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3812,-22,22,load,1004,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3821,-22,22,load,672,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3814,-13,13,load,348,0,False,79,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3803,-22,22,load,651,0,False,52,1000000,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3809,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5782] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3808,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5336] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3792,-13,13,load,2211,0,False,12,1000000,pointer store: destination is not writable,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3801,-13,13,load,391,0,False,22,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3778,-13,13,load,2188,0,False,13,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3800,-13,13,load,385,0,False,16,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3799,-13,13,load,386,0,False,17,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3796,-13,13,load,518,0,False,69,1000000,pointer store: field authority missing for func#1 type=68271 off=136 size=8,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3767,-22,22,load,963,0,False,8,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3773,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5072] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3755,-13,13,load,2574,0,False,29,1000000,R1 type=scalar expected=fp,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3762,-13,13,load,941,0,False,14,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3772,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5074] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3756,-22,22,load,858,0,False,86,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3754,-22,22,load,909,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3753,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [4592] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3750,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5305] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3751,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5070] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3744,-13,13,load,735,0,False,9,1000000,R7 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3741,-22,22,load,1328,0,False,262,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3742,-13,13,load,1032,0,False,33,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3743,-13,13,load,526,0,False,30,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3739,-13,13,load,395,0,False,25,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3728,-13,13,load,2177,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3736,-13,13,load,1458,0,False,17,1000000,R1 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3738,-22,22,load,814,0,False,44,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3729,-22,22,load,2179,0,False,145,1000000,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3733,-22,22,load,350,0,False,55,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,3564,-22,22,load,171,0,False,4,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/0.tar.gz
+after,4354,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4349,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [1246] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4332,-22,22,load,2051,0,False,10,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4333,-22,22,load,2045,0,False,5,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4348,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4316,-13,13,load,2220,0,False,14,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4346,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4315,-13,13,load,2224,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4247,-13,13,load,2224,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4248,-13,13,load,2224,0,False,42,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4246,-13,13,load,2228,0,False,53,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4239,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5309] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4234,-13,13,load,2205,0,False,14,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4232,-13,13,load,2251,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4212,-13,13,load,2254,0,False,25,1000000,pointer store: destination is not writable,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4237,-22,22,load,45,0,False,24,1000000,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4235,-13,13,load,89,0,False,40,1000000,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4211,-13,13,load,2204,0,False,16,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4195,-13,13,load,2286,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4210,-13,13,load,2215,0,False,27,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4189,-13,13,load,2193,0,False,19,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4167,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5904] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4138,-22,22,load,1348,0,False,157,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4147,-22,22,load,1624,0,False,41,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4165,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5548] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4166,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5885] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4137,-13,13,load,838,0,False,11,1000000,R9 is ptr_hrtimer invalid negative access: off=-84,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4160,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4126,-13,13,load,1067,0,False,8,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4136,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4098,-22,22,load,1733,0,False,4,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4134,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4117,-22,22,load,782,0,False,16,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4097,-22,22,load,1745,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4095,-13,13,load,1266,0,False,158,1000000,R0 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4114,-13,13,load,631,0,False,26,1000000,R7 invalid mem access 'scalar',results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4073,-22,22,load,1776,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4081,-22,22,load,2337,0,False,60,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4083,-22,22,load,1326,0,False,33,1000000,callback function not static,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz
+after,4080,-22,22,load,1672,0,False,60,1000000,R1 must be referenced or trusted,results/proto-sched-array-terminal-checks-20261016-01/after/kvm/1.tar.gz

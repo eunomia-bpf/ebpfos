@@ -737,3 +737,20 @@ The first reader also compared a raw `.BTF` digest with WK's whole-ELF `btf`
 input digest and stopped before accepting results. The corrected reader checks
 the whole ELF and records the raw-section digest separately; compressed failed
 and corrected receipts remain in `results/sc-callback-blocker-20261016/`.
+
+
+## Identical LLVM input did not imply identical BTF numbering (October16)
+
+The [scheduler terminal-array prototype](../../experiments/proto/sched-array-terminal-checks/analysis.md)
+initially refuses old control ELF hashes. Restoring the omitted frozen native
+registration input is necessary for the recipe, but does not recover raw byte
+identity. Three emissions of the exact same driver bitcode produce two ELF
+hashes; the examined pair differs only in BTF type numbering/references, with
+identical instruction and relocation sections. That observation alone proves
+no whole-type-graph equivalence. Keep the raw objects, restore the actual
+compiler inputs and freshly check the affected before programs. Unaffected
+program witnesses are retained from their original checks, not re-emitted or
+silently replaced. The first104 unpaired candidate loads and two host hash
+refusals are explicitly excluded; an incomplete scratch archive is retained
+alongside all persistent outputs. Do not turn raw hash variation into a
+compiler admission gain, a checker bypass or a preferred-output selection.

@@ -1,0 +1,6 @@
+attempt,kvm_loads,included,reason
+initial unpaired after,104,False,driver environment lacked frozen native registration list; retained under attempts/without-registry-after
+initial and repeated before,0,False,raw ELF identity assertion stopped both attempts; repeated llc shows BTF numbering differs for identical driver IR
+scratch archive,0,False,partial archive after transient scratch disappearance; persistent outputs retained separately
+path replay,0,False,changing input path did not restore earlier raw hash
+corrected paired run,208,True,frozen registration input restored; actual before controls freshly verified

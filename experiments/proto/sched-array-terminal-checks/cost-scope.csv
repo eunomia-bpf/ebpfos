@@ -1,0 +1,4 @@
+form,timed_calls,source,scope
+new terminal array checks,0,this experiment,no new timing; whole Linux bodies unexecuted
+related integer-error fixed-array selection,,../sched-explicit-checks/cost-summary.csv,earlier fixture; valid median addition 0.625-1.875ns; not this terminal policy
+NULL check,,../sched-explicit-checks/cost-summary.csv,earlier fixture; paired median addition 0.3125ns
