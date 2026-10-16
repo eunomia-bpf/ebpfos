@@ -1,6 +1,6 @@
 # Current scheduler gap after the8459-interface census
 
-**281 linked total /237 scheduler /72 BusyBox members** remains the largest coherent switch; current individual hits and per-call cost remain unmeasured. WK151203 has **809 compiled /307 own-admitted /81 closure-complete**. Exact function-name joining leaves **572 compiled-but-unlinked names**:333 named WK rejections,121 unchecked and118 own-admitted with separate runtime obligations.48 linked names lack own admission under this WK recipe: images, provider graphs and entry contracts differ, so these are not one sequential funnel. [Counts](counts.csv), [all572 function/cause/PC/scope/owner rows](functions.csv), [current census readback](../../wk-sched-compiler-refresh-20261016T151203Z/joined-readback.md).
+**281 linked total /237 scheduler /72 BusyBox members** remains the largest coherent switch; subsequent EV281 fixed windows observe60 scheduler names;per-call scheduler costs remain unmeasured. WK151203 has **809 compiled /307 own-admitted /81 closure-complete**. Exact function-name joining leaves **572 compiled-but-unlinked names**:333 named WK rejections,121 unchecked and118 own-admitted with separate runtime obligations.48 linked names lack own admission under this WK recipe: images, provider graphs and entry contracts differ, so these are not one sequential funnel. [Counts](counts.csv), [all572 function/cause/PC/scope/owner rows](functions.csv), [current census readback](../../wk-sched-compiler-refresh-20261016T151203Z/joined-readback.md).
 
 | Normalized first stop | Functions | Logic | Owners |
 |---|---:|---:|---|
@@ -35,3 +35,5 @@ Raw `results/wk-sched-compiler-refresh-20261016T151203Z/sched/linked-gap-readbac
 [Latest coherent RT281 readback](linked281-readback.md):237 scheduler/72 BusyBox/6 VFS-core entries. All prior279 names survive;2 extra non-scheduler names are report catch-up. replenish_dl_new_period passes actual RT verification but cold linking refuses ENOENT(no ftrace site). Its572-member gap remains unchanged; current individual hits/costs remain unmeasured.
 
 [New compiler handoffs](compiler-handoffs.md):U advances33 frozen helper-link cases to missing sched_balance_rq BTF,0 own admissions;SCH refuses10 offers with0 new links;SC retains101/131 original-contract reference imports and refuses30 file-layout mismatches. Both serial cuts detect all3 changes. [Three real context-diagnostic repairs](context-diagnostic-readback.md) change no admission or primary WK gap count.
+
+[Current EV281 execution/cost readback](../../wk-runtime-progress-20261015/ev23-readback.md):92 observed functions,60 scheduler,59 BusyBox members,5 VFS-core. Costs cover2 filesystem entries only;the572-name admission/link gap is unchanged.

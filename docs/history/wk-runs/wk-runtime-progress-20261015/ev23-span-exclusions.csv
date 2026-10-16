@@ -1,0 +1,7 @@
+function,version,samples,omitted,unpaired,migrated,switched,entry_lost,residual
+get_next_ino,0,1984,0,0,0,0,0,0
+has_pid_permissions,0,1920,0,0,0,0,0,0
+get_next_ino,1,992,0,0,0,0,0,0
+get_next_ino,2,992,0,0,0,0,0,0
+has_pid_permissions,1,960,0,0,0,0,0,0
+has_pid_permissions,2,960,0,0,0,0,0,0

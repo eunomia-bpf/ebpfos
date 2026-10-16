@@ -1,0 +1,5 @@
+function,version,native_samples,compiled_samples,native_median_ns,compiled_median_ns,median_difference_ns,native_p99_ns,compiled_p99_ns
+get_next_ino,1,1984,992,55.0,130.0,75.0,590,830
+get_next_ino,2,1984,992,55.0,60.0,5.0,590,870
+has_pid_permissions,1,1920,960,100.0,130.0,30.0,420,570
+has_pid_permissions,2,1920,960,100.0,130.0,30.0,420,750

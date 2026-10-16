@@ -1,0 +1,16 @@
+metric,value
+linked_total,281
+linked_scheduler,237
+linked_BusyBox,72
+linked_VFS_core,6
+observed_total,92
+observed_scheduler,60
+observed_BusyBox,59
+observed_VFS_core,5
+new_WK_compiler_KVM_link_calls,0
+KVM_guests,8
+complete_fixed_jobs,256
+entry_byte_checks,2248
+measured_per_call_functions,2
+retained_paired_spans,7808
+per_call_exclusions,0
