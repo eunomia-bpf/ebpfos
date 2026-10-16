@@ -1,0 +1,4 @@
+function,caller,address,bytes,instruction
+set_cpus_allowed_common,set_cpus_allowed_fair,0xffffffff8120ef4d,e84ef40400,call   ffffffff8125e3a0 <set_cpus_allowed_common>
+set_cpus_allowed_common,set_cpus_allowed_dl,0xffffffff812da186,e91542f8ff,jmp    ffffffff8125e3a0 <set_cpus_allowed_common>
+set_cpus_allowed_common,init_idle,0xffffffff81d21896,e805cb53ff,call   ffffffff8125e3a0 <set_cpus_allowed_common>

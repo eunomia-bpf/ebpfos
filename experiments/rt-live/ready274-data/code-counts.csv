@@ -1,0 +1,6 @@
+root,function,form,symbol_present,instructions,bytes
+set_cpus_allowed_common,set_cpus_allowed_common,jit,True,82,302
+set_cpus_allowed_common,set_cpus_allowed_common,native,True,25,93
+set_cpus_allowed_common,set_cpus_allowed_common,execution-native,True,25,93
+set_cpus_allowed_common,__sw_hweight64,native,True,24,94
+set_cpus_allowed_common,__sw_hweight64,execution-native,True,24,94

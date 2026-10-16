@@ -1,0 +1,7 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+set_cpus_allowed_common,1,13,3,39085,39085,b73d8a090000000085400000ad980000
+set_cpus_allowed_common,7,13,3,39085,39085,b73d8a090000000085400000ad980000
+set_cpus_allowed_common,11,13,3,39085,39085,b73d8a090000000085400000ad980000
+set_cpus_allowed_common,16,13,3,39085,39085,b73d8a090000000085400000ad980000
+set_cpus_allowed_common,20,13,3,39085,39085,b73d8a090000000085400000ad980000
+set_cpus_allowed_common,26,13,3,39085,39085,b73d8a090000000085400000ad980000

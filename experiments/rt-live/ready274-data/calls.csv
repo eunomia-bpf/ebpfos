@@ -1,0 +1,6 @@
+root,caller,form,offset,target,compiled_internal
+set_cpus_allowed_common,set_cpus_allowed_common,jit,62,0xffffffffa003353c,False
+set_cpus_allowed_common,set_cpus_allowed_common,jit,115,0xffffffffa0033489,False
+set_cpus_allowed_common,set_cpus_allowed_common,jit,169,0xffffffffa00334bf,False
+set_cpus_allowed_common,set_cpus_allowed_common,native,52,__sw_hweight64,False
+set_cpus_allowed_common,set_cpus_allowed_common,execution-native,52,__sw_hweight64,False

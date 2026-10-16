@@ -1,0 +1,83 @@
+function,jit_index,jit_offset,bytes,instruction,category
+set_cpus_allowed_common,0,0,f30f1efa,endbr64,entry/frame
+set_cpus_allowed_common,1,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry/frame
+set_cpus_allowed_common,2,9,0f1f00,nopl   (%rax),entry/frame
+set_cpus_allowed_common,3,12,55,push   %rbp,entry/frame
+set_cpus_allowed_common,4,13,4889e5,"mov    %rsp,%rbp",entry/frame
+set_cpus_allowed_common,5,16,f30f1efa,endbr64,entry/frame
+set_cpus_allowed_common,6,20,4885f6,"test   %rsi,%rsi",nullable-object/value check or terminal
+set_cpus_allowed_common,7,23,7502,jne    0xffffffffa003342b,nullable-object/value check or terminal
+set_cpus_allowed_common,8,25,0f0b,ud2,nullable-object/value check or terminal
+set_cpus_allowed_common,9,27,8b5610,"mov    0x10(%rsi),%edx",flag selection
+set_cpus_allowed_common,10,30,83e206,"and    $0x6,%edx",flag selection
+set_cpus_allowed_common,11,33,85d2,"test   %edx,%edx",flag selection
+set_cpus_allowed_common,12,35,741e,je     0xffffffffa0033453,flag selection
+set_cpus_allowed_common,13,37,4885ff,"test   %rdi,%rdi",nullable-object/value check or terminal
+set_cpus_allowed_common,14,40,7502,jne    0xffffffffa003343c,nullable-object/value check or terminal
+set_cpus_allowed_common,15,42,0f0b,ud2,nullable-object/value check or terminal
+set_cpus_allowed_common,16,44,488b7600,"mov    0x0(%rsi),%rsi",source memory/control
+set_cpus_allowed_common,17,48,4885f6,"test   %rsi,%rsi",nullable-object/value check or terminal
+set_cpus_allowed_common,18,51,7502,jne    0xffffffffa0033447,nullable-object/value check or terminal
+set_cpus_allowed_common,19,53,0f0b,ud2,nullable-object/value check or terminal
+set_cpus_allowed_common,20,55,4889b718030000,"mov    %rsi,0x318(%rdi)",source memory/control
+set_cpus_allowed_common,21,62,e9e9000000,jmp    0xffffffffa003353c,source memory/control
+set_cpus_allowed_common,22,67,4885ff,"test   %rdi,%rdi",nullable-object/value check or terminal
+set_cpus_allowed_common,23,70,7502,jne    0xffffffffa003345a,nullable-object/value check or terminal
+set_cpus_allowed_common,24,72,0f0b,ud2,nullable-object/value check or terminal
+set_cpus_allowed_common,25,74,488b5600,"mov    0x0(%rsi),%rdx",source memory/control
+set_cpus_allowed_common,26,78,4885d2,"test   %rdx,%rdx",nullable-object/value check or terminal
+set_cpus_allowed_common,27,81,7502,jne    0xffffffffa0033465,nullable-object/value check or terminal
+set_cpus_allowed_common,28,83,0f0b,ud2,nullable-object/value check or terminal
+set_cpus_allowed_common,29,85,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",probe address check/zero path
+set_cpus_allowed_common,30,92,4989d3,"mov    %rdx,%r11",probe address check/zero path
+set_cpus_allowed_common,31,95,4d29d3,"sub    %r10,%r11",probe address check/zero path
+set_cpus_allowed_common,32,98,49ba0000a00000800000,"movabs $0x800000a00000,%r10",probe address check/zero path
+set_cpus_allowed_common,33,108,4d39d3,"cmp    %r10,%r11",probe address check/zero path
+set_cpus_allowed_common,34,111,7704,ja     0xffffffffa0033485,probe address check/zero path
+set_cpus_allowed_common,35,113,31d2,"xor    %edx,%edx",probe address check/zero path
+set_cpus_allowed_common,36,115,eb04,jmp    0xffffffffa0033489,probe address check/zero path
+set_cpus_allowed_common,37,117,488b5200,"mov    0x0(%rdx),%rdx",source memory/control
+set_cpus_allowed_common,38,121,48899728030000,"mov    %rdx,0x328(%rdi)",source memory/control
+set_cpus_allowed_common,39,128,488b5600,"mov    0x0(%rsi),%rdx",source memory/control
+set_cpus_allowed_common,40,132,4885d2,"test   %rdx,%rdx",nullable-object/value check or terminal
+set_cpus_allowed_common,41,135,7502,jne    0xffffffffa003349b,nullable-object/value check or terminal
+set_cpus_allowed_common,42,137,0f0b,ud2,nullable-object/value check or terminal
+set_cpus_allowed_common,43,139,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",probe address check/zero path
+set_cpus_allowed_common,44,146,4989d3,"mov    %rdx,%r11",probe address check/zero path
+set_cpus_allowed_common,45,149,4d29d3,"sub    %r10,%r11",probe address check/zero path
+set_cpus_allowed_common,46,152,49ba0000a00000800000,"movabs $0x800000a00000,%r10",probe address check/zero path
+set_cpus_allowed_common,47,162,4d39d3,"cmp    %r10,%r11",probe address check/zero path
+set_cpus_allowed_common,48,165,7704,ja     0xffffffffa00334bb,probe address check/zero path
+set_cpus_allowed_common,49,167,31d2,"xor    %edx,%edx",probe address check/zero path
+set_cpus_allowed_common,50,169,eb04,jmp    0xffffffffa00334bf,probe address check/zero path
+set_cpus_allowed_common,51,171,488b5200,"mov    0x0(%rdx),%rdx",source memory/control
+set_cpus_allowed_common,52,175,4889d1,"mov    %rdx,%rcx",inlined software population count
+set_cpus_allowed_common,53,178,4881e1ff000000,"and    $0xff,%rcx",inlined software population count
+set_cpus_allowed_common,54,185,48d1ea,"shr    $1,%rdx",inlined software population count
+set_cpus_allowed_common,55,188,4883e255,"and    $0x55,%rdx",inlined software population count
+set_cpus_allowed_common,56,192,4829d1,"sub    %rdx,%rcx",inlined software population count
+set_cpus_allowed_common,57,195,49b83333333333333333,"movabs $0x3333333333333333,%r8",inlined software population count
+set_cpus_allowed_common,58,205,4889ca,"mov    %rcx,%rdx",inlined software population count
+set_cpus_allowed_common,59,208,4c21c2,"and    %r8,%rdx",inlined software population count
+set_cpus_allowed_common,60,211,48c1e902,"shr    $0x2,%rcx",inlined software population count
+set_cpus_allowed_common,61,215,4c21c1,"and    %r8,%rcx",inlined software population count
+set_cpus_allowed_common,62,218,4801ca,"add    %rcx,%rdx",inlined software population count
+set_cpus_allowed_common,63,221,4889d1,"mov    %rdx,%rcx",inlined software population count
+set_cpus_allowed_common,64,224,48c1e904,"shr    $0x4,%rcx",inlined software population count
+set_cpus_allowed_common,65,228,4801ca,"add    %rcx,%rdx",inlined software population count
+set_cpus_allowed_common,66,231,48b90f0f0f0f0f0f0f0f,"movabs $0xf0f0f0f0f0f0f0f,%rcx",inlined software population count
+set_cpus_allowed_common,67,241,4821ca,"and    %rcx,%rdx",inlined software population count
+set_cpus_allowed_common,68,244,48b90101010101010101,"movabs $0x101010101010101,%rcx",inlined software population count
+set_cpus_allowed_common,69,254,480fafd1,"imul   %rcx,%rdx",inlined software population count
+set_cpus_allowed_common,70,258,48c1ea38,"shr    $0x38,%rdx",inlined software population count
+set_cpus_allowed_common,71,262,899710030000,"mov    %edx,0x310(%rdi)",source memory/control
+set_cpus_allowed_common,72,268,8b5610,"mov    0x10(%rsi),%edx",flag selection
+set_cpus_allowed_common,73,271,83e208,"and    $0x8,%edx",flag selection
+set_cpus_allowed_common,74,274,85d2,"test   %edx,%edx",flag selection
+set_cpus_allowed_common,75,276,7416,je     0xffffffffa003353c,flag selection
+set_cpus_allowed_common,76,278,488b9720030000,"mov    0x320(%rdi),%rdx",source memory/control
+set_cpus_allowed_common,77,285,488b4e08,"mov    0x8(%rsi),%rcx",source memory/control
+set_cpus_allowed_common,78,289,48898f20030000,"mov    %rcx,0x320(%rdi)",source memory/control
+set_cpus_allowed_common,79,296,48895608,"mov    %rdx,0x8(%rsi)",source memory/control
+set_cpus_allowed_common,80,300,c9,leave,return/frame
+set_cpus_allowed_common,81,301,c3,ret,return/frame

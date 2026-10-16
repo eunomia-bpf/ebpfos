@@ -1,0 +1,2 @@
+function,module,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+set_cpus_allowed_common,kernel/sched,480,480,True,True

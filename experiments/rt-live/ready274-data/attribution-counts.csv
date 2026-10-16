@@ -1,0 +1,8 @@
+category,instructions,bytes
+entry/frame,6,20
+nullable-object/value check or terminal,18,42
+flag selection,8,20
+source memory/control,13,67
+probe address check/zero path,16,64
+inlined software population count,19,87
+return/frame,2,2

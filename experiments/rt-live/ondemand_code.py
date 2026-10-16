@@ -93,15 +93,27 @@ def main():
             dumped.add(name)
             text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
                 '--disassemble=' + name, str(args.native)], text=True)
+            native_bodies = [list(instructions(text))]
             (code / (root + '-native-' + name + '.asm.gz')).write_bytes(
                 gzip.compress(text.encode()))
             record(root, name, 'native', text)
             if args.execution_image:
                 text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
                     '--disassemble=' + name, str(args.execution_image)], text=True)
+                native_bodies.append(list(instructions(text)))
                 (code / (root + '-execution-native-' + name + '.asm.gz')).write_bytes(
                     gzip.compress(text.encode()))
                 record(root, name, 'execution-native', text)
+            # A compiled body can inline a helper that the native compiler
+            # leaves out of line. Include the direct native callees of the
+            # compared bodies too; root-only counts would hide that work.
+            # Keep this a one-hop census, not an unbounded native closure.
+            if name in names:
+                for native_body in native_bodies:
+                    for _, _, instruction in native_body:
+                        match = re.search(r'^call\s.*<([^>+]+)>', instruction)
+                        if match and match[1] not in dumped:
+                            pending.append(match[1])
             # Follow a straight-line native tail forwarder to its real body.
             # Do not present its four setup instructions as the whole slow path.
             body = list(instructions(text))
