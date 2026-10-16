@@ -1,0 +1,2 @@
+path,bytes,sha256,contents
+results/sc-reference-import-20261016/diagnostics.tar.gz,15492366,e2c05cbc4414da72a9e2b646caccb6693bf74e25ea2c542cd6d076d14bf99877,"frozen compiler/test sources, derived mutated BTF, diagnostic drivers; canonical inputs borrowed"

@@ -42,6 +42,10 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     auto list=checkedRegistrations(listPath);
     DIBuilder debug(module,true);auto *file=debug.createFile("checked_dispatch","compiler");
     ebpfos::DebugTypes sourceDebug(sourceTypes,debug,file,true),imageDebug(image,debug,file,true);
+    // An integer-returning getter carries no target prototype in its public
+    // ABI. Re-check the original symbol against the complete source graph;
+    // declaration-only forward pointees cannot establish that correspondence.
+    ebpfos::DebugTypes referenceDebug(sourceTypes,debug,file,false);
     CheckedIndirectSites sites(source);auto &calls=sites.calls;auto &references=sites.references;
     auto callbackReachable=component_link::exceptionCallbackClosure(module);
     bool unwinder=component_link::hasStockExceptionUnwinder(imagePath);
@@ -159,12 +163,39 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       auto *instruction=dyn_cast<Instruction>(use->getUser());if(!instruction)continue;
       auto row=source.site(instruction);row["prototype"]=prototype;row["symbol"]=target->getName();
       auto name="__ebpfos_function_ref_"+target->getName().str();
-      auto *getter=prototype ? import(name,FunctionType::get(Type::getInt64Ty(module.getContext()),false),referenceSignature) : nullptr;
+      bool compatible=prototype && ebpfos::CheckedDispatch::nativeABI(*target,sourceTypes,prototype);
+      std::string reason=compatible ? "native_reference_prototype" : "source_reference_abi";
+      auto originals=image.image.find(BTF_KIND_FUNC,target->getName());
+      if(compatible && originals.size()==1) {
+        referenceDebug.supported=true;
+        auto *signature=dyn_cast_or_null<DISubroutineType>(referenceDebug.get(prototype));
+        std::set<std::pair<unsigned,DIType *>> matched;
+        compatible=signature && referenceDebug.supported &&
+          image.describes(image.image.type(originals[0])->type,signature,matched,true,true);
+        if(signature && !compatible) {
+          row["source_graph_supported"]=referenceDebug.supported;
+          if(auto mismatch=image.describeMismatch(image.image.type(originals[0])->type,signature,true,true)) {
+            auto *type=image.image.type(mismatch->type);auto *description=mismatch->description;
+            row["native_mismatch_type"]=type ? image.image.name(mismatch->type):"void";
+            row["native_mismatch_bytes"]=type ? btf__resolve_size(image.image.data,mismatch->type):0;
+            row["source_mismatch_type"]=description ? description->getName():"void";
+            row["source_mismatch_bits"]=description ? int64_t(description->getSizeInBits()):0;
+          }
+        }
+        auto *expected=sourceTypes.image.type(prototype);
+        auto *actual=image.image.type(image.image.type(originals[0])->type);
+        if(compatible)for(unsigned i=0;i<btf_vlen(expected);++i) {
+          StringRef a=btf__name_by_offset(sourceTypes.image.data,btf_params(expected)[i].name_off);
+          StringRef b=btf__name_by_offset(image.image.data,btf_params(actual)[i].name_off);
+          if((a.contains("__") || b.contains("__")) && a!=b)compatible=false;
+        }
+      } else compatible=false;
+      auto *getter=compatible ? import(name,FunctionType::get(Type::getInt64Ty(module.getContext()),false),referenceSignature) : nullptr;
       if(getter && target->getCallingConv()==CallingConv::C &&
          ebpfos::CheckedDispatch::replaceReference(*use,*getter)) {
         ++addresses;
         row["status"]="typed_function_reference";row["entry"]=getter->getName();
-      } else row["status"]="unchanged";
+      } else {row["status"]="unchanged";row["reason"]=compatible ? "reference_getter_unavailable" : reason;}
       referenceRows.push_back(std::move(row));
     }
     for(auto &[old,prototype]:calls) {

@@ -1,0 +1,13 @@
+cohort,mode,published_getters,mutated,imported,unchanged,operand_checks,original_admissions_measured,original_bodies_executed,kvm_runs
+before,baseline,131,0,131,0,0,0,0,0
+before,arity,131,131,131,0,0,0,0,0
+before,contract,131,126,131,0,0,0,0,0
+before,layout,131,83,131,0,0,0,0,0
+verified,baseline,131,0,101,30,131,0,0,0
+verified,arity,131,131,0,131,131,0,0,0
+verified,contract,131,126,5,126,131,0,0,0
+verified,layout,131,83,48,83,131,0,0,0
+coherent,baseline,131,0,131,0,131,0,0,0
+coherent,arity,131,131,0,131,131,0,0,0
+coherent,contract,131,126,5,126,131,0,0,0
+coherent,layout,131,83,48,83,131,0,0,0

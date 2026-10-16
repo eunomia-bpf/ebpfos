@@ -563,3 +563,12 @@ unit controls are `native_set/test_refresh_internal_unit.py`;
 `test_checked_image_types.cpp` compares prior registration graphs across BTF
 renumbering. `test_checked_registration*.cpp` exercise only a catalogued no-op
 type witness, target refusals and the ordinary capability load check.
+
+
+Function-reference imports also validate the original native FUNC against the
+current source function’s physical ABI, complete BTF type graph and contract
+parameter names. An integer-returning getter alone cannot establish its target
+prototype. A mismatch leaves the original operand unchanged and records a reason.
+`test_checked_reference_imports.cpp SOURCE_IR SOURCE_BTF NATIVE_ELF DEF OUTPUT_JSON
+MODE` checks every published getter; MODE is `baseline`, `arity`, `contract` or
+`layout`. These host diagnostics execute no original function bodies.
