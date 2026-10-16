@@ -146,7 +146,10 @@ After result commit `2c7556162` was pushed, the owned build tree was removed: 16
 After follow-up result commit `d633b4509` was pushed, its owned build tree was removed: 5,863 files, 822,432,246 logical bytes (839,737,344 allocated bytes). [Follow-up cleanup extract](followup-cleanup.csv). The compressed raw guests, source snapshots, executed tools and arithmetic inputs remain in `results/ev-eval-20261016-02/`; the optimized runtime candidate remains directly available under its `candidate/` directory. No borrowed RT/SCH input was removed.
 
 After result commit `43dc44657` was pushed, the owned `ev-eval-20261016-06`
-build tree was removed. [Cleanup extract](followup-cleanup.csv). Raw guest
+build tree was removed. [Cleanup extract](union-cleanup.csv). Raw guest
 logs, sources, all 2,726 actually packaged component/manifest members and
 executed tools remain compressed and were byte-checked before deletion.
 No borrowed image, SDK, runtime input or other lane’s build was removed.
+The initial cleanup publication reused the earlier follow-up CSV filename;
+the next commit restores that older extract byte-for-byte and names this
+cohort’s extract `union-cleanup.csv`. Both deletion records remain available.
