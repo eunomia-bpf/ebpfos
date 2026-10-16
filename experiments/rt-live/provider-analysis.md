@@ -130,3 +130,13 @@ matching complete workload blocks; its forced tail is199 bytes. Every compiled
 arm reports zero controller errors and no kernel fault signatures. Extract
 the follow-ups with `provider_review.py --phase dependent` or `--phase public`.
 No additional timing samples or individually observed source calls are added.
+
+After both publications are pushed, retire **424,627,738 logical bytes** of
+completed provider guest/preparation/diagnostic builds and the preceding
+pushed scheduler-arrival raw. [Retirement](provider-data/retirement.csv).
+Keep all184 current ELF/field pairs in `providers/current-functions.json`,
+current KVM logs/JITs, `source-inputs.zip` and `followup-inputs.zip`, and the
+earlier poison/native caller handoff plus distinct-version code evidence in
+`prior-poison/`, `prior-native-callers/`, `prior-arrival-code/` and
+`prior-arrival-inputs.zip`. Only two RT build roots remain; shared SDK/provider
+and native images remain available. No active guest reads the removed files.

@@ -129,3 +129,11 @@ evidence, nine compressed source inputs and prepared IR in
 caller dumps in `prior-native-callers/`. Only two RT build roots remain. The
 shared SDK/provider and native image are retained; no active run uses the
 removed staging files.
+
+After the [needed-provider step](provider-analysis.md) is pushed, this run's
+remaining raw directory is retired. Its committed extracts remain, with the
+small source/fault and native-caller handoff moved to
+`results/rt-provider-closure-20261016-01/prior-poison/` and
+`prior-native-callers/`. Distinct-version machine-code dumps and retained
+inputs move to that run's `prior-arrival-code/` and `prior-arrival-inputs.zip`.
+The successor's [retirement CSV](provider-data/retirement.csv) records removal.

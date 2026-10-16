@@ -146,7 +146,9 @@ roots remain; the shared SDK/provider and native image remain available.
 After the [scheduler arrival step](arrivals-analysis.md) is pushed, the remaining
 raw directory for this step is retired; its committed CSV evidence remains.
 The source/fault handoff is retained at
-`results/rt-scheduler-arrivals-20261016-01/prior-poison/`, and complete native
+`results/rt-provider-closure-20261016-01/prior-poison/`, and complete native
 caller dumps at that run's `prior-native-callers/`. The successor also retains
 actual old/new JIT dumps from one running guest and the current182 artifacts.
 Its [retirement record](arrivals-data/retirement.csv) includes this removal.
+The later [provider retirement](provider-data/retirement.csv) moves the small
+handoff and distinct-version code forward again before retiring arrival raw.

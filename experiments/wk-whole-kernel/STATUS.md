@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **141/827**:99 logic/42 instrumentation | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Target kernel/sched | **143/827**:101 logic/42 instrumentation | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | VFS core fs/*.c | **5/1,684** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
-| Whole image (same RT switch) | **182/20,965**;141 scheduler/41 other modules | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
-| BusyBox paths | **49/1,012** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Whole image (same RT switch) | **184/20,965**;143 scheduler/41 other modules | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| BusyBox paths | **51/1,012** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 
-Latest RT switch:182 active together in two arrival waves; one new scheduler logic link/0 wrapper gains/0 losses. BusyBox49 and VFS core5 unchanged. Individual hits/per-call costs unmeasured; one direct entry JMP. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest retained RT switch:184 active together in two arrival waves; two new scheduler logic links/0 wrapper gains/0 losses. BusyBox51, VFS core5. Individual hits/per-call costs remain unmeasured; one direct entry JMP. A later public-export diagnostic reaches only183 and is withdrawn, with its failures preserved. [Execution, refusals and costs](../rt-live/provider-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
