@@ -147,3 +147,10 @@ CSVs remain committed; its deleted raw is not reused for a new claim. All200
 ELF/field/final-IR inputs still exist. Two RT build roots remain for the active
 cohort, borrowed SDK/provider and images; shared lane builds and the retained
 U/V forwarding-refusal handoff are untouched.
+
+The following [224-entry combined switch](union-analysis.md) keeps every200
+binding from this step and adds24 completed scheduler arrivals. After both
+analyses/CSV sets were pushed, this step's remaining KVM/initial-KVM/code bulk
+raw was retired. Its five active artifact triples, compiler/source/refusal
+handoffs and publication records remain; the224 step retains the current
+separate-native, normal/forced KVM and actual JIT/caller evidence.

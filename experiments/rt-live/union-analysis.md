@@ -131,3 +131,12 @@ The final224 manifest and its24 new ELF/authority/final-IR triples are retained
 under current-functions.json.gz and artifacts/. They are the next cohort's
 inputs. Old code graphs remain held and imported compiled dependencies remain
 immutable; changing a provider still requires relinking its dependent graph.
+
+After this analysis and its extracts were pushed, retire **197,452,871 logical
+bytes across4,048 files**: the completed union build subtree and preceding
+published200-entry KVM/code bulk raw. [Removal record](union-data/retirement.csv).
+Keep this224-entry KVM/native/code evidence, all224 executable/authority/final-IR
+inputs, arrival source archive, current scanner handoff, and the prior typed
+source/refusal archives at their existing paths. Two RT build roots remain
+for active artifacts and the shared borrowed SDK/provider/images. No foreign
+lane build, canonical input or active guest input is removed.
