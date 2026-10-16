@@ -28,6 +28,7 @@ def main():
     p.add_argument('--compose-views', action='store_true', help='derive process views by importing checked exports')
     p.add_argument('--private-enter', action='store_true', help='check private-mm process entry, shared-mm refusal and exec')
     p.add_argument('--evolve-views', action='store_true', help='derive from the selected view inside the process update lock')
+    p.add_argument('--creation-views', action='store_true', help='serialize object construction against view update and rollback')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -67,12 +68,16 @@ def main():
             names += ['private_enter_control.cpp', 'private_enter_exec.c', 'process_launch_worker.c']
         if a.evolve_views:
             names += ['evolve_control.cpp', 'evolve_worker.cpp']
+        if a.creation_views:
+            names += ['creation_control.cpp', 'creation_worker.c', 'process_updates.cpp']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
             pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
-        if a.process_updates or a.evolve_views:
+        if a.process_updates or a.evolve_views or a.creation_views:
             pack('rt-function_view_update.h', (ROOT/'experiments/rt-live/function_view_update.h').read_bytes())
+        if a.creation_views:
+            pack('rt-function_view_create.h', (ROOT/'experiments/rt-live/function_view_create.h').read_bytes())
         if a.compose_views or a.evolve_views:
             for name in ['function_view_compose.h', 'function_view_compose.bpf.c', 'function_view_compose_client.h']:
                 pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
@@ -156,6 +161,9 @@ def main():
         if a.evolve_views:
             flags.append('-DPP_EVOLVE_VIEWS')
             extra_sources.append(HERE/'evolve_control.cpp')
+        if a.creation_views:
+            flags.append('-DPP_CREATION_VIEWS')
+            extra_sources.append(HERE/'creation_control.cpp')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
@@ -189,6 +197,9 @@ def main():
         if a.process_updates:
             run('updates-worker-build', ['gcc', '-O2', '-static', '-pthread', HERE/'process_updates_worker.c', '-o', work/'process-updates-worker'])
             files['process-updates-worker'] = work/'process-updates-worker'
+        if a.creation_views:
+            run('creation-worker-build', ['gcc', '-O2', '-static', '-pthread', HERE/'creation_worker.c', '-o', work/'creation-worker'])
+            files['creation-worker'] = work/'creation-worker'
         if a.shared_export:
             files['shared-export.o'] = a.shared_export.resolve()
         for name in ['deny.o', 'allow.o', 'aligned.o']:

@@ -107,3 +107,31 @@ experimental native VMA owner. The manager's request map shares the writer
 owner, import descriptors stay stable, and ordinary policy calls take no new
 lock or lookup. Publication privilege and the callback's no-change-on-failure
 contract remain in force; general object rollback is not supplied.
+
+## Object creation can retain a refused view, 2026-10-16
+
+The [PP construction run](../../experiments/pp-process-versions/creation-analysis.md)
+exercises the other user of the selected descriptor: a constructor. While an
+update owns the writer lock and has selected its candidate, a second thread
+creates four VMAs. The callback then refuses without modifying the old objects.
+Restoring the old selector leaves those new objects carrying the rejected
+view's operations. Native and compiled KVM each reproduce 48 such objects and
+32 wrong policy decisions; some versions agree on individual inputs. The
+objects still hold valid code leases, so this is a rollback-semantics failure,
+not evidence of memory corruption.
+
+RT's C creation client shares the existing process owner with updates and
+composition. The same six version transitions then retain no rejected-view
+objects, on both refusal and success. Constructors execute as UID 1000 with
+no capabilities. Each mode checks 192 real split requests, 96 alias and 96 COW
+observations per guest. An anonymous-object binding refusal preserves errno
+and permits subsequent construction; all three compiled policy IDs retire.
+Raw: `results/pp-creation-20261016-01/`.
+
+The owner protects cooperating construction and binding, while callbacks own
+partial-allocation cleanup and successful publication. Existing objects retain
+their own leases. This adds no ordinary-call lookup or lock and does not add
+automatic kernel attachment or rollback of arbitrary shared objects. Both
+processes rendezvous after each refusal/success pair; individual refusal
+snapshots are not a simultaneous two-process observation. Existing C/C++
+update and composition regressions also pass after factoring the owner lock.

@@ -1,0 +1,5 @@
+arm,mode,busybox_process_groups,writer_threads,reader_threads,rounds_per_group,completed_updates,actual_split_requests,requested_result_mismatches,shared_alias_checks,private_cow_checks,timed_writer_calls,reader_calls,failed_update_cases,retained_split_checks,errors
+native,0,2,4,2,6,24,96,32,48,48,786432,12288,0,0,0
+native,1,2,4,2,6,24,96,0,48,48,786432,12288,6,48,0
+compiled,0,2,4,2,6,24,96,32,48,48,786432,12288,0,0,0
+compiled,1,2,4,2,6,24,96,0,48,48,786432,12288,6,48,0

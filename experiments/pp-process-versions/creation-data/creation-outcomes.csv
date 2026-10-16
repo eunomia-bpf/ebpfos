@@ -1,0 +1,9 @@
+arm,mode,success,busybox_groups,updates,constructed_objects,uncommitted_objects,wrong_policy_results,actual_split_requests,shared_alias_checks,private_cow_checks,timed_calls,errors
+native,0,0,2,12,48,48,32,96,48,48,786432,0
+native,0,1,2,12,48,0,0,96,48,48,786432,0
+native,1,0,2,12,48,0,0,96,48,48,786432,0
+native,1,1,2,12,48,0,0,96,48,48,786432,0
+compiled,0,0,2,12,48,48,32,96,48,48,786432,0
+compiled,0,1,2,12,48,0,0,96,48,48,786432,0
+compiled,1,0,2,12,48,0,0,96,48,48,786432,0
+compiled,1,1,2,12,48,0,0,96,48,48,786432,0

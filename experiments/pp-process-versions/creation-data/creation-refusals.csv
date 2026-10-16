@@ -1,0 +1,5 @@
+arm,group,constructor_result,constructor_errno,retained_version,following_constructor_succeeds
+native,0,-1,95,0,1
+native,1,-1,95,1,1
+compiled,0,-1,95,0,1
+compiled,1,-1,95,1,1
