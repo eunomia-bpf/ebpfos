@@ -105,3 +105,10 @@ in `imports/current-functions.json`, current KVM/code evidence,
 its source/forwarding-refusal archives and small poison/native caller handoff
 at their existing paths. Only two RT build roots remain, including the shared
 SDK/provider and native images; no active guest uses the removed files.
+
+The following [200-entry arrival step](utility-analysis.md) supersedes this
+185-entry runtime snapshot and retains internal_add_timer's artifact in the
+merged cohort. After both analyses/CSV extracts were pushed, this run's
+remaining raw tree was retired; its entries/diagnostics remain represented by
+the committed C-import tables and product controls. The new step retains its
+current KVM/native oracle, code dumps and source/refusal archives.

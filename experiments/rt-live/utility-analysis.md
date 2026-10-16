@@ -135,3 +135,15 @@ is unchanged; older graphs stay held for suspended frames. Entry rollback
 neither reverses source effects nor proves full scheduler-stack quiescence,
 physical code retirement or layout migration. Dependent compiled graphs still
 need relinking when an imported provider changes.
+
+After the analysis/extracts above were pushed, retire **408,507,550 logical
+bytes across8,455 files**: the finished utility build subtree, preceding
+published C-import raw tree and duplicate initial197 compiled/failure raw.
+[Removal record](utility-data/retirement.csv). Keep the final200 KVM pair and
+separate native oracle, actual JIT/caller dumps, final200 artifact manifest,
+five retained new artifact triples, compiler source/binaries/reproduction
+receipts, selected source archive and refused-input handoff archive. Initial197
+CSVs remain committed; its deleted raw is not reused for a new claim. All200
+ELF/field/final-IR inputs still exist. Two RT build roots remain for the active
+cohort, borrowed SDK/provider and images; shared lane builds and the retained
+U/V forwarding-refusal handoff are untouched.
