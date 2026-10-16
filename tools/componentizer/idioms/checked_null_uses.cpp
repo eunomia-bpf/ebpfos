@@ -4,6 +4,9 @@
 #include "../btf_debug_types.h"
 #include "image_nonnull_arguments.h"
 #include "percpu_store_footprint.h"
+#include "atomic_memory_footprint.h"
+#include "locked_bits_footprint.h"
+#include "nonnull_pointer_fields.h"
 #include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Object/ObjectFile.h"
 #include "../plan/koperation_binding.h"
@@ -72,6 +75,13 @@ bool unreachableByConstantBranch(Instruction &use,DominatorTree &dominance) {
   return false;
 }
 bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &types) {
+  // The existing decoders identify the actual memory operand of mandatory
+  // atomic instructions. Their compiler NULL check belongs before the proof
+  // sequence, just as for an ordinary LLVM atomic; fault-recovering memory
+  // operations retain their own source failure path.
+  if(index==0 && isa<InlineAsm>(call.getCalledOperand()) &&
+      (ebpfos::atomicMemoryFootprint(call,types.image) ||
+       ebpfos::lockedBitsFootprint(call,types.image)))return true;
   // Lifted per-CPU stores/arithmetic consume the same non-NULL template as
   // the selector in their verifier proof. Reuse the checked descriptor and
   // footprint decoder; metadata alone grants no pointer or write capability.
@@ -136,11 +146,16 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     // and every compiled callee it reaches. LLVM retention roots alone are
     // not callback uses. No function-name list or caller trust is introduced.
     auto callbackReachable=component_link::exceptionCallbackClosure(module);
-    SmallVector<std::pair<Instruction *,Value *>,32> uses;
+    struct RequiredUse { Instruction *instruction;Value *pointer;bool contract=false; };
+    SmallVector<RequiredUse,32> uses;
     for (Function &function:module)for (Instruction &instruction:instructions(function)) {
       Value *pointer=nullptr;
       if (auto *load=dyn_cast<LoadInst>(&instruction))pointer=load->getPointerOperand();
-      else if (auto *store=dyn_cast<StoreInst>(&instruction))pointer=store->getPointerOperand();
+      else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+        pointer=store->getPointerOperand();
+        if(ebpfos::requiredStoredPointer(*store,types))
+          uses.push_back({store,store->getValueOperand(),true});
+      }
       else if (auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
       else if (auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
       else if (auto *gep=dyn_cast<GetElementPtrInst>(&instruction)) {
@@ -155,7 +170,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
         for (unsigned index=0;index<call->arg_size();++index) {
           Value *actual=call->getArgOperand(index);
           if (actual->getType()->isPointerTy() && requiredCallArgument(*call,index,types))
-            uses.push_back({call,actual});
+            uses.push_back({call,actual,true});
         }
       if (pointer)uses.push_back({&instruction,pointer});
     }
@@ -163,7 +178,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     DenseMap<Function *,unsigned> inserted,comparisons,proven,conflicting;
     unsigned count=0,conflicts=0;
     Function *exception=nullptr;bool exitResolved=false;
-    for (auto [use,pointer]:uses) {
+    for (auto [use,pointer,contract]:uses) {
       // Use the same zero-offset identity for emitting and reusing a guard.
       pointer=pointer->stripPointerCasts();
       if (pointer->getType()->getPointerAddressSpace())continue;
@@ -172,10 +187,10 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       if (!tree->isReachableFromEntry(use->getParent()))continue;
       if (unreachableByConstantBranch(*use,*tree))continue;
       if (sourceNonnull(pointer,*use,*tree)) {++proven[function];continue;}
-      // A source call deliberately passing NULL conflicts with this boundary's
-      // nonnullable prototype. Keep the ordinary call/checker refusal visible;
+      // A source operation deliberately supplying NULL conflicts with this
+      // nonnullable contract. Keep the operation/checker refusal visible;
       // an always-trapping replacement would conceal a live source operation.
-      if (isa<ConstantPointerNull>(pointer) && isa<CallBase>(use)) {
+      if (isa<ConstantPointerNull>(pointer) && contract) {
         ++conflicts;++conflicting[function];continue;
       }
       IRBuilder<> before(use);

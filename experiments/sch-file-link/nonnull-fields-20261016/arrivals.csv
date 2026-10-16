@@ -1,0 +1,5 @@
+function,source_file,preparation,load_first,load_second,linked_in_place,diagnostic
+set_cpus_allowed_common,kernel/sched/core.c,emitted,0,0,True,Func#1 ('set_cpus_allowed_common') is safe for any args that match its prototype
+destroy_sched_domain,kernel/sched/topology.c,emitted,-13,-13,False,Caller passes invalid args into func#1 ('destroy_sched_domain')
+sched_put_rd,kernel/sched/topology.c,emitted,-22,-22,False,arg1 expected pointer to func
+__wake_up_pollfree,kernel/sched/wait.c,emitted,-22,-22,False,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar"

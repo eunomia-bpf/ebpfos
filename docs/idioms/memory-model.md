@@ -55,10 +55,23 @@ Every pointer field has one image-wide nullability fact shared by its readers
 and writers. Non-null requires every writer to store a verified non-null
 pointee. Initializers, partial/bulk/assembly writes and unresolved aliases must
 be included; an unverified writer makes the field nullable. NULL or maybe-NULL
-cannot enter a published non-null field. A nullable reload stays maybe-NULL;
-a write through it requires the **source's** NULL check. The compiler inserts
-no check, mask or substitute representation. Exact type/field authority alone
+cannot enter a published non-null field. A nullable reload stays maybe-NULL.
+A dominating source check can discharge the NULL obligation; otherwise V's
+existing checked-failure pass emits an explicit check at the required use.
+It supplies no pointee, trust, lifetime or write authority. A literal NULL
+that conflicts with a field/call contract retains the operation and verifier
+refusal, rather than becoming an always-trapping replacement. No mask or
+substitute representation is introduced. Exact type/field authority alone
 never establishes a valid destination.
+
+[Scheduler store and atomic checks](../../experiments/sch-file-link/nonnull-fields-20261016/analysis.md)
+extend that pass to values stored into the matching image's existing non-null
+pointer fields and to the actual memory operands of decoded atomic/locked
+instructions. Field selection reconciles the real constant address, typed
+root and complete pointer slot; unions, partial/unknown cells and stale access
+descriptions establish no obligation. Existing image non-null tags and stock
+read-side schemas remain checked writer requirements, never inferred read
+facts. Fault-recovering memory operations retain their source failure paths.
 
 Fresh, exclusively owned, unpublished objects may contain NULL during
 construction; publication requires every non-null field initialized and

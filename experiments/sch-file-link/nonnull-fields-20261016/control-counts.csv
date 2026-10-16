@@ -1,0 +1,4 @@
+suite,controls,passed,repeat_checks
+field-contract lookup,20,20,
+full NULL pass on field fixtures,20,20,0
+existing NULL checks,16,16,0

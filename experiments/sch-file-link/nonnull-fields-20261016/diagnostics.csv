@@ -1,0 +1,4 @@
+attempt,result,reason
+field-fixture1,refused,raw BTF did not retain pointer size; standard unsigned-long BTF spelling fixes fixture inference
+field-fixture2,17 pass,before adding full-pass controls
+null-controls-original,refused,typed source original has no registered terminal descriptor; rerun with prepared matching-image module passes16

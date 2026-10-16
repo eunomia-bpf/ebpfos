@@ -1,0 +1,6 @@
+run,arm,offer,function,null_pass,load_first,load_second,eligible
+controlled-kvm,compiled,1,set_cpus_allowed_common,old,-13,-13,0
+controlled-kvm,compiled,2,set_cpus_allowed_common,new,0,0,1
+controlled-kvm,failure,1,set_cpus_allowed_common,old,-13,-13,0
+controlled-kvm,failure,2,set_cpus_allowed_common,new,0,0,1
+before-kvm,compiled,1,set_cpus_allowed_common,old,-13,-13,0
