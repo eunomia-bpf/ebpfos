@@ -1,3 +1,5 @@
+Current retained switch: **273 linked/231 scheduler/69 BusyBox/5 VFS**; sole new logic initializer,0 wrappers. Latest independent EV272 readback: **88 observed/58 scheduler/56 BusyBox/4 VFS**, all18 tables reproduce. Current273 hits/costs unmeasured. [RT273 consistency](rt273-readback.md), [EV272 raw replay/cost scopes](ev13-readback.md). Earlier records retain their cohorts below.
+
 Current retained switch: **272 linked;230 scheduler (185 logic/42 instrumentation/3 forwarders),42 other modules;69 BusyBox/5 VFS**. All5 arrivals are logic. Current hits/per-call costs unmeasured; EV267 observations below retain their cohort. [Source-table/manifest readback](rt272-readback.md).
 
 Current267-entry execution: **85 observed/55 scheduler originals/55 BusyBox/4 VFS**. All14 new evaluator tables independently reproduce. Ordinary accounting1.31–1.60×native persists; RR ranking reverses across pairs, and whole-cohort per-call costs remain unmeasured. [Counts, wrong-image exclusions and concurrent-policy limits](ev267-readback.md). Earlier cohorts below remain historical.

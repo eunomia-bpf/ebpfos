@@ -1,0 +1,9 @@
+# 273 installed, with272-cohort execution kept separate
+
+**273 linked together:231 scheduler/42 other modules;69 canonical BusyBox members/5 VFS-core.** The sole new name is init_dl_rq (scheduler logic), preserving all272 prior names. Classification is186 logic/42 instrumentation/3 forwarding wrappers. All273 committed source-table module/name pairs match RT's retained manifest. Source compiled arms each admit/link/restore273 with0 load/cold/controller errors; all5766 source entry-byte checks match. [Counts](rt273-readback.csv), [RT KVM evidence/CSVs](../../../../experiments/rt-live/ready273-analysis.md).
+
+This is source-table/manifest consistency readback, not a new WK KVM or an independent machine-byte replay. The actual zero aligned direct native caller census remains valid: linking the initializer during BusyBox does not establish that it executes. init_dl_rq's21 JIT instructions versus13 native and its helper's96 versus33 are static code counts, not timing. Original scalar globals exposed through struct VAR views retain stock probe-check work; no permission/trust/check is removed here.
+
+Current273 hits/per-function costs remain unmeasured. EV's distinct272-entry cohort now observes88 originals (58 scheduler/56 canonical BusyBox/4 VFS); [the18-table raw replay](ev13-readback.md) keeps those observations with that cohort. The latest initializer receives no execution/timing credit. Direct-jump on-demand activation and retained old graphs remain; full stack drain, physical retirement and general state migration stay open.
+
+Source raw `results/rt-ready273-20261016-01/` retains its selected triples, manifest and KVM output. WK raw `results/wk-native-catalog-replay-20261016T1120Z/rt273-source-readback.json.gz` retains the seven consumed committed source tables, manifest projection, reader and checks. Additional WK compilations/KVM runs/linked entries/timing samples are0.

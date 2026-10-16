@@ -1,0 +1,17 @@
+metric,value
+linked_cohort,272
+source_report_tables_reproduced,18
+compiled_entries_observed,88
+scheduler_observed,58
+canonical_BusyBox_observed,56
+VFS_core_observed,4
+previous_EV267_observations_recurred,85
+new_observations,3
+workload_jobs,432
+resource_cases,1400
+live_faulty_refusals,12
+entry_byte_checks,3278
+source_raw_input_files_read,751
+additional_WK_compiler_calls,0
+additional_WK_KVM_runs,0
+additional_WK_timing_samples,0

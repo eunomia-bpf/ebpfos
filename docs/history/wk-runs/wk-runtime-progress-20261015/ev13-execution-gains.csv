@@ -1,0 +1,4 @@
+function,module,newly_linked,canonical_BusyBox_member,first_fixed_calls,second_fixed_calls
+set_user_nice,kernel/sched,False,False,0,1
+dequeue_task_fair,kernel/sched,True,True,15405,14176
+prio_changed_fair,kernel/sched,True,False,196,198

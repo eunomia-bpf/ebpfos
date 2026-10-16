@@ -1,0 +1,17 @@
+metric,value
+linked_in_place,273
+kernel_sched_linked,231
+scheduler_logic,186
+trace_instrumentation,42
+trace_forwarders,3
+VFS_core_linked,5
+canonical_BusyBox_members,69
+new_logic_arrivals,1
+new_wrapper_arrivals,0
+source_entry_byte_checks,5766
+source_entry_byte_checks_passed,5766
+aligned_direct_native_caller_edges_to_new_root,0
+new_WK_KVM_runs,0
+new_WK_timing_samples,0
+current_273_hits_measured,False
+current_273_per_call_cost_measured,False
