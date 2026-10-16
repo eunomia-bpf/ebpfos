@@ -8,6 +8,26 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from zipfile import ZipFile
+
+
+def typed_input(raw, index, function):
+    source = raw / 'units' / (str(index) + '.bc.gz')
+    if source.is_file():
+        return gzip.decompress(source.read_bytes()), 'units'
+    # WK retires generated unit directories after retaining these same-run
+    # compiler products. Read that archive; never borrow a different run.
+    for name in ['module-sources.zip', 'admitted-sources.zip']:
+        source = raw / name
+        if not source.is_file():
+            continue
+        with ZipFile(source) as archive:
+            rows = json.loads(archive.read('manifest.json'))
+            row = next((r for r in rows if r['function'] == function and r['id'] == index
+                        and r['status'] == 'retained'), None)
+            if row:
+                return gzip.decompress(archive.read(row['member'])), name
+    return None, 'missing same-run typed input'
 
 
 def source_files(members, inventory):
@@ -54,10 +74,11 @@ def main():
                       compiler_stage=row['compiler_stage'],
                       compiler_message=row['compiler_message'])
         if row['compiled'] and name not in linked:
-            data = gzip.decompress((a.raw / 'units' / (str(index) + '.bc.gz')).read_bytes())
-            (units / (str(index) + '.bc')).write_bytes(data)
-            retained.append(dict(function=name, id=index, module='kernel/sched',
-                                 status='retained', ir_sha256=hashlib.sha256(data).hexdigest()))
+            data, record['input_source'] = typed_input(a.raw, index, name)
+            if data is not None:
+                (units / (str(index) + '.bc')).write_bytes(data)
+                retained.append(dict(function=name, id=index, module='kernel/sched',
+                                     status='retained', ir_sha256=hashlib.sha256(data).hexdigest()))
         records.append(record)
     (out / 'source-members.json.gz').write_bytes(gzip.compress(json.dumps(records).encode(), mtime=0))
     manifest = work / 'manifest.json.gz'

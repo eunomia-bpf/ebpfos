@@ -1,5 +1,16 @@
 # Canonical inputs disappeared from /tmp
 
+SCH's [remaining-file run/CSVs](../../experiments/sch-file-link/rest-20261016/analysis.md)
+loses WK062409's loose typed units and compiler build during its file loop.
+The initial syscalls.c reader stops without a compiler verdict. Reading the
+same run's retained module/admitted source archives by function and ID
+restores234 checked original inputs byte for byte; two exact compiler
+binaries come from the experiment cache. No canonical IR/BTF/image is copied.
+The file runner records a truly absent input and continues unaffected roots,
+rather than substituting another run or dropping its denominator. The original
+failure, source readback and tool recovery remain under
+`results/sch-rest-20261016-01/`; this recovery is not new execution evidence.
+
 The [P boundary screen/CSVs](../../experiments/p-asm-files/native-boundary-screen-20261015.md)
 first borrows15 WK source-unit paths already retired by their producer. Those
 missing-input results receive no ABI verdict. Extract the selected63 bodies

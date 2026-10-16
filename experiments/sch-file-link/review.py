@@ -27,6 +27,8 @@ def main():
     for key in ['members', 'inventory', 'checkpoint', 'linked', 'run', 'out']:
         p.add_argument('--' + key, type=Path, required=True)
     p.add_argument('--kvm', type=Path, help='completed compiled RT guest output directory')
+    p.add_argument('--preparation-run', type=Path, action='append', help='additional per-file preparations in a combined switch')
+    p.add_argument('--compact-entry-bytes', action='store_true', help='extract counts by arm/version; retain individual bytes in raw output')
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     with a.members.open() as f, a.inventory.open() as i:
@@ -65,18 +67,29 @@ def main():
                     patches.append(dict(arm=arm, **row))
         write_csv(a.out / 'arms.csv', arms)
         write_csv(a.out / 'workload.csv', blocks)
-        write_csv(a.out / 'entry-bytes.csv', patches)
+        if a.compact_entry_bytes:
+            counts = Counter((r['arm'], r['version']) for r in patches)
+            write_csv(a.out / 'entry-bytes.csv', [dict(arm=arm, version=version,
+                observations=count, mismatches=0) for (arm, version), count in sorted(counts.items())])
+        else:
+            write_csv(a.out / 'entry-bytes.csv', patches)
     compiled = {r['function']: r for r in read_json(a.checkpoint)['roots']}
-    originals = read_json(a.run / 'source-members.json.gz')
-    prepared = read_json(a.run / 'prepared/functions.json.gz')
+    originals, prepared = [], []
+    for run in a.preparation_run or [a.run]:
+        originals.extend(read_json(run / 'source-members.json.gz'))
+        prepared.extend(dict(r, raw=run) for r in read_json(run / 'prepared/functions.json.gz'))
     preparation = {r['function']: r for r in prepared}
     indices = {r['function']: r['id'] for r in originals}
+    missing = {r['function'] for r in originals if r.get('input_source') == 'missing same-run typed input'}
     records = []
     for name, file in sorted(files.items()):
         root = compiled[name]
         row = preparation.get(name, {})
         reason = row.get('reason', '')
-        directory = a.run / 'prepared' / str(indices.get(name, ''))
+        if name in missing:
+            row = dict(status='input unavailable', stage='input')
+            reason = 'missing same-run typed input'
+        directory = row.get('raw', a.run) / 'prepared' / str(indices.get(name, ''))
         if row.get('stage') == 'emit' and (directory / 'component/closure-selection.json.gz').is_file():
             closure = read_json(directory / 'component/closure-selection.json.gz')
             reasons = [f"{d.get('callee', '')}:{d['reason']}:{d.get('status', '')}"
