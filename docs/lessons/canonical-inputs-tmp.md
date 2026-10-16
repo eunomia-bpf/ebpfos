@@ -322,3 +322,6 @@ identity-preserving: the first resulting registry refuses, and a separate
 corrected KVM pair is required. Keep both failures distinct from the final
 execution claim. Raw preparations: `results/pp-field-image-20261016-01/`
 through `-03/`.
+
+
+The [October16 whole-image input-loss readback/CSV](../history/wk-runs/wk-full-input-loss-20261016.md) records a borrowed active P packet-class image disappearing during load preparation. The whole-image watcher retains17739 compiled originals/427 auxiliaries and ready compressed loads,but stops before production verification because vmlinux ed05559246d73a and bzImage b2893972db36 are absent. Resume must restore those exact originals:compiled kfunc IDs,prototypes and addresses cannot transfer to another image. Keep an active reader's canonical inputs until it finishes,even when the producer has pushed its own step;do not satisfy a disk-retention target by deleting them. Existing failure/resume handling preserves the interrupted cohort;no extra gate or identity scheme is added. Surviving source IR and a different producer ELF do not establish restoration.

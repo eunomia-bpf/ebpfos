@@ -1,0 +1,17 @@
+scope,metric,value,expected_sha256,path
+required exact input,vmlinux,missing,ed05559246d73a54388fc91daef460656a9325456ad6fd5fe7af2aaca2b7d64a,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/vmlinux
+required exact input,arch/x86/boot/bzImage,missing,b2893972db36dc4b745cdcc32abcbaa793c48a6770f3a4061d5883b8db19eeba,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/arch/x86/boot/bzImage
+interrupted whole image,retained_original_compile_rows,20965,,results/wk-20261016T054519Z
+interrupted whole image,compiled_originals,17739,,results/wk-20261016T054519Z
+interrupted whole image,compiled_auxiliaries,427,,results/wk-20261016T054519Z
+interrupted whole image,compiled_total,18166,,results/wk-20261016T054519Z
+interrupted whole image,raw_compiler_rows,22812,,results/wk-20261016T054519Z
+interrupted whole image,retained_terminal_objects,18166,,results/wk-20261016T054519Z
+interrupted whole image,retained_ready_load_objects,6031,,results/wk-20261016T054519Z
+interrupted whole image,completed_summary,0,,results/wk-20261016T054519Z
+interrupted whole image,completed_KVM_directory,0,,results/wk-20261016T054519Z
+interrupted whole image,new_WK_compiler_calls,0,,results/wk-20261016T054519Z
+interrupted whole image,new_WK_KVM_calls,0,,results/wk-20261016T054519Z
+interrupted whole image,canonical_copies,0,,results/wk-20261016T054519Z
+surviving different input,vmlinux,not substituted,dbc002d96f2bb3babf1d26932d1d37fe903460a568c774521a5eb8cc530ff068,/workspaces/repository/.build/pp-table-plan-20261016-01/vmlinux
+surviving different input,vmlinux,not substituted,2c41a879a1ea063c693a4de2819b9d394c4aabe5834df1647a4d521d021302f5,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox8459/source-producer/vmlinux
