@@ -36,6 +36,11 @@ static unsigned description(int fd,unsigned native,unsigned *generation)
   if(sscanf(line,"function: %u %u",&id,&value)==2&&id==native)program=value;
   if(sscanf(line,"policy_program: %u",&value)==1)program=value;
  }
+ rewind(input);unsigned bytes,slots,preserved,passed;
+ while(fgets(line,sizeof(line),input))if(sscanf(line,"policy_table: %u %u %u %u",&bytes,&slots,&preserved,&passed)==4){
+  CHECK(passed==1&&bytes==112&&slots==1&&preserved==104);
+  printf("factory-table,%u,%u,%u,%u,%u,%u,1\n",group,phase,generation?*generation:0,bytes,slots,preserved);
+ }
  fclose(input);return program;
 }
 static int construct(void *argument)

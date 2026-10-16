@@ -18,6 +18,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--skip-initcalls', action='store_true', help='omit the historical factory refresh comparison')
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='pp-factory-report-') as temporary:
@@ -32,8 +33,8 @@ def main():
     initcalls = []
     with tempfile.TemporaryDirectory(prefix='pp-factory-initcalls-') as temporary:
         image = Path(temporary)/'vmlinux'
-        for stage, directory in [('stopped', Path('results/pp-factory-image-20261016-03')),
-                                 ('final', Path(inputs['image_run']))]:
+        for stage, directory in ([] if a.skip_initcalls else [
+                ('stopped', Path('results/pp-factory-image-20261016-03')), ('final', Path(inputs['image_run']))]):
             image.write_bytes(gzip.decompress((directory/'vmlinux.gz').read_bytes()))
             symbols = {}
             for line in subprocess.check_output(['llvm-nm-18', '-n', str(image)], text=True).splitlines():
@@ -47,10 +48,11 @@ def main():
             assert inside == int(stage == 'final')
             initcalls.append(dict(stage=stage, raw=str(directory), symbol=name, address=hex(address),
                                   level_start=hex(start), level_end=hex(end), inside_initcall_range=inside))
-    with (a.out/'initcall-binding.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(initcalls[0]), lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(initcalls)
+    if initcalls:
+        with (a.out/'initcall-binding.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(initcalls[0]), lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(initcalls)
     tables = {name: [] for name in ['identities', 'children', 'programs', 'controls', 'objects', 'checks',
                                   'samples', 'costs', 'lifetimes', 'busybox', 'outcomes', 'coexistence']}
     for arm in ['native', 'compiled']:

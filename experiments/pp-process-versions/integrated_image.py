@@ -24,6 +24,7 @@ def main():
     p.add_argument('--service-source', type=Path, default=ROOT/'kernel/kernel/ebpfos', help='native linker/view service source directory')
     p.add_argument('--type-appender', type=Path, default=HERE/'append_function_types.cpp', help='C++ type appender source, including retained snapshots')
     p.add_argument('--compose-views', action='store_true', help='append the cold view-composition kfunc prototype too')
+    p.add_argument('--operations-bindings', action='store_true', help='compile typed construction-time operations bindings')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -62,12 +63,26 @@ def main():
         saved = next(r['argv'] for r in commands if r['label'] == 'compile-entry')
         flags = saved[:saved.index('-c')]
         flags[1] = '-I'+str(native)
+        if a.operations_bindings:
+            compiler = ROOT/'tools/componentizer/plan/ops_bindings.cpp'
+            pack('ops_bindings.cpp', compiler.read_bytes())
+            llvm = run('ops-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'support']).decode().split()
+            run('ops-compiler-build', ['clang++-18', '-O2', compiler, '-I', ROOT/'kernel/tools/lib', *llvm,
+                                     '-std=c++17', '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
+                                     '-lelf', '-lz', '-lzstd', '-o', native/'ops-bindings'])
+            run('ops-compile', [native/'ops-bindings', '--btf', a.rt_image, '--record', 'vm_operations_struct',
+                               '--bind', 'may_split=special_mapping_split', '--out', native/'operations_bindings.h',
+                               '--report', native/'operations_bindings.json'])
+            for name in ['operations_bindings.h', 'operations_bindings.json', 'ops-bindings']:
+                pack(name, (native/name).read_bytes())
         for name in ['function_entries', 'function_views', 'probe']:
             args = [*flags, '-MD', '-MF', native/(name+'.d'), '-c', native/(name+'.c'), '-o', native/(name+'.o')]
             if name == 'probe':
                 args[1:1] = ['-DPP_BUILTIN', '-DPP_PROCESS_VIEWS']
                 if a.field_policy:
                     args[1:1] = ['-DPP_FIELD_POLICY']
+                if a.operations_bindings:
+                    args[1:1] = ['-DPP_OPERATIONS_BINDINGS']
             run(name+'-build', args)
             pack(name+'.o', (native/(name+'.o')).read_bytes())
             pack(name+'.d', (native/(name+'.d')).read_bytes())

@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'baseline-image-run', 'rt-run', 'machine-archive', 'source']:
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--operations-bindings', action='store_true')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -52,6 +53,8 @@ def main():
                    '--native-set', work/'registration.def', '--source', a.source, '--field-policy', '--compose-views',
                    '--native-prototypes', work/'native-extra.btf', '--service-source', services,
                    '--type-appender', work/'append_function_types.cpp']
+        if a.operations_bindings:
+            command.append('--operations-bindings')
         subprocess.run(list(map(str, command)), check=True)
         (out/'prepare-inputs.json.gz').write_bytes(gzip.compress(json.dumps(vars(a), default=str, indent=2).encode()))
     except BaseException:

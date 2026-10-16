@@ -1,0 +1,8 @@
+stage,raw,rc,scope
+initial prototype inspection,results/pp-table-plan-20261016-01,1,host diagnostic; prototype IDs differ only by argument names; initial source/executable not archived
+final compiler controls,results/pp-table-plan-20261016-01,0,12 host controls; 10 refused requests and 2 successful checks
+real table plans,results/pp-table-plan-20261016-01,0,three host plans emit four binding entries; scheduler code neither admitted nor invoked
+first image,results/pp-table-image-20261016-01,0,focused native-owner relink; earlier compiler snapshot; no KVM
+final image,results/pp-table-image-20261016-02,0,refresh with tested compiler; regenerate initcall selectors; actual KVM image
+native KVM,results/pp-table-20261016-01/native,0,4 vCPU 2 GiB; 96 split requests; 1572864 timed callback calls
+compiled KVM,results/pp-table-20261016-01/compiled,0,4 vCPU 2 GiB; 96 split requests; 1572864 timed callback calls; 272 shared bindings

@@ -30,6 +30,10 @@ def main():
         replaced = {'bzImage.gz', 'vmlinux.gz', 'probe.o.gz', 'probe.d.gz', 'probe.c.gz', 'abi.h.gz',
                     'probe-build.log.gz', 'extra.lds.gz', 'extra-archive.log.gz', 'extra-initcalls.log.gz',
                     'append-machine.log.gz', 'native-link.log.gz', 'failure.log.gz'}
+        operations = (a.base_run/'operations_bindings.h.gz').exists()
+        if operations:
+            replaced.update({name+'.gz' for name in ['ops_bindings.cpp', 'ops-bindings', 'operations_bindings.h',
+                            'operations_bindings.json', 'ops-compiler-build.log', 'ops-compile.log']})
         for path in a.base_run.glob('*.gz'):
             if path.name not in replaced:
                 shutil.copyfile(path, out/path.name)
@@ -39,7 +43,10 @@ def main():
             (work/'image-build/native'/name).write_bytes(data)
             pack(name, data)
         image = work/'image-build'/out.name
-        for label in ['probe-build', 'extra-archive', 'extra-initcalls', 'append-machine', 'native-link']:
+        if operations:
+            pack('ops_bindings.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_bindings.cpp').read_bytes())
+        for label in (['ops-compiler-build', 'ops-compile'] if operations else [])+[
+                'probe-build', 'extra-archive', 'extra-initcalls', 'append-machine', 'native-link']:
             command = json.loads(gzip.decompress((a.base_run/(label+'.log.gz')).read_bytes()).split(b'\n', 1)[0])['argv']
             if label == 'native-link':
                 command[command.index('--raw')+1] = str(out/'image')
@@ -54,6 +61,9 @@ def main():
             r.check_returncode()
             if label == 'probe-build':
                 for name in ['probe.o', 'probe.d']:
+                    pack(name, (work/'image-build/native'/name).read_bytes())
+            if label == 'ops-compile':
+                for name in ['ops-bindings', 'operations_bindings.h', 'operations_bindings.json']:
                     pack(name, (work/'image-build/native'/name).read_bytes())
             if label == 'extra-initcalls':
                 order = re.sub(r'(\.initcall[0-9a-z]+\.init\s*:\s*\{)',

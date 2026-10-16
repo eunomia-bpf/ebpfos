@@ -1,0 +1,5 @@
+arm,group,pid,parent_pid,inherited_mapping_ranges,only_vma_references_before_release
+native,0,326,321,16,1
+native,1,325,322,16,1
+compiled,0,8045,8040,16,1
+compiled,1,8044,8041,16,1

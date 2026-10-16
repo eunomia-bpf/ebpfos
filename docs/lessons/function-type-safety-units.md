@@ -202,3 +202,14 @@ restriction is applied to pure views rather than silently regressing RT's
 existing compiler-audited entry path. Exact contract matching is conservative;
 carrying caller-derived facts is separate future work. Raw final controls:
 `results/pp-argument-controls-20261016-03/`.
+
+The [typed operations binding compiler](../../experiments/pp-process-versions/table-analysis.md)
+extends this boundary to construction-time stores. BTF uses separate function
+prototype records when parameter names differ: the retained slot and original
+function have identical return/argument type IDs but different prototype IDs.
+Compare those type IDs while ignoring parameter names; do not reduce pointees
+to equal register widths. Argument declaration contracts or reserved parameter
+naming need caller evidence beyond a field prototype and remain refused. The
+emitted C also checks the consumed header's full slot type and layout. This
+compiles attachment stores; it establishes neither object ownership nor that
+an arbitrary callback's policy is correct for its callers.

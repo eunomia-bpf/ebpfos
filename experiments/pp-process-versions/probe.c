@@ -40,6 +40,9 @@ static const struct btf_type *pp_skip(const struct btf *b,u32 id,u32 *result)
 #include "function_contract.h"
 #ifdef PP_PROCESS_VIEWS
 #include "function_views.h"
+#ifdef PP_OPERATIONS_BINDINGS
+#include "operations_bindings.h"
+#endif
 #endif
 #undef btf_type_skip_modifiers
 #undef btf_name_by_offset
@@ -205,18 +208,32 @@ static void policy_file_fdinfo(struct seq_file *output,struct file *file)
  const struct ebpfos_function_view_member *member=ebpfos_function_view_find(view,split_native_id);
  seq_printf(output,"policy_generation: %llu\npolicy_program: %u\n",
   view->generation,member->binding.program?member->binding.program->aux->id:0);
+#ifdef PP_OPERATIONS_BINDINGS
+ seq_printf(output,"policy_table: %zu %u %u %u\n",sizeof(owner->mapping_operations),
+  ebpfos_operations_bound_slots,ebpfos_operations_preserved_bytes,
+  ebpfos_operations_preserved(&owner->mapping_operations,&generic_file_vm_ops));
+#endif
 }
 static int create_policy_file(const struct pp_file_create *request)
 {
- const struct ebpfos_function_binding *binding;struct policy_file *owner;
+ const struct ebpfos_function_binding *binding __maybe_unused;struct policy_file *owner;
  struct file *source,*file;int descriptor,error;
  source=fget(request->source);if(!source)return -EBADF;
  if(source->f_op!=&ramfs_file_operations){fput(source);return -EOPNOTSUPP;}
  owner=kzalloc(sizeof(*owner),GFP_KERNEL);if(!owner){fput(source);return -ENOMEM;}
+#ifdef PP_OPERATIONS_BINDINGS
+ owner->view=ebpfos_function_view_get(PP_PROCESS_VIEW_FD);
+#else
  owner->view=current_view(&binding);
+#endif
  if(IS_ERR(owner->view)){error=PTR_ERR(owner->view);goto free_owner;}
+#ifdef PP_OPERATIONS_BINDINGS
+ error=ebpfos_bind_operations(&owner->mapping_operations,&generic_file_vm_ops,ebpfos_function_view_data(owner->view));
+ if(error)goto put_view;
+#else
  owner->mapping_operations=generic_file_vm_ops;
  owner->mapping_operations.may_split=(void *)binding->address;
+#endif
  /* dentry_open retains the real path, mapping and normal VFS open checks.
   * Copying access flags cannot amplify a read-only source descriptor. */
  file=dentry_open(&source->f_path,source->f_flags,current_cred());
