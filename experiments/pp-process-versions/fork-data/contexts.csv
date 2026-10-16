@@ -1,0 +1,5 @@
+arm,stage,rt_workload_phase,shared_bindings,pp_controller_pid,passed
+native,before,1,0,287,1
+native,after,1,0,287,1
+compiled,before,272,272,8005,1
+compiled,after,272,272,8005,1

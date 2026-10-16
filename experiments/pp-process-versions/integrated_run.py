@@ -21,6 +21,7 @@ def main():
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--prepared', action='store_true', help='reuse a manifest already rebased to this image')
     p.add_argument('--field-policy', type=Path, help='use this typed VMA-field policy as version 2')
+    p.add_argument('--fork-views', action='store_true', help='exercise inherited VMA views and independent mm updates')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -44,6 +45,10 @@ def main():
                  'three_policy_callers.h', 'aligned.h', 'late_view.h', 'delegated_view.h', 'view_courier.c',
                  'abi.h', 'channels.h', 'manager_client.h', 'view_manager.h', 'view_manager.bpf.c',
                  'field_callers.h', 'field_policy.bpf.c', 'field_policy.h']
+        if a.fork_views:
+            if not a.field_policy:
+                raise ValueError('--fork-views requires --field-policy')
+            names.append('fork_callers.h')
         for name in names:
             pack(name, (HERE/name).read_bytes())
         tools = work/'tools'
@@ -104,6 +109,8 @@ def main():
         flags = ['-DPP_RT_MANAGER', '-DPP_PIPE_CHANNELS', '-DPP_LATE_VIEWS', '-DPP_DELEGATED_VIEWS', '-DPP_THREE_VIEWS']
         if a.field_policy:
             flags.append('-DPP_FIELD_POLICY')
+        if a.fork_views:
+            flags.append('-DPP_FORK_VIEWS')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp',
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',

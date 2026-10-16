@@ -116,6 +116,9 @@ static unsigned char *mapping(int device,int aligned_argument)
 #ifdef PP_FIELD_POLICY
 #include "field_callers.h"
 #endif
+#ifdef PP_FORK_VIEWS
+#include "fork_callers.h"
+#endif
 static int policy(unsigned char *p,unsigned version,unsigned page)
 {
  unsigned long address=(unsigned long)p+page*4096;
@@ -177,6 +180,10 @@ int main(int argc,char **argv)
 #endif
 #ifdef PP_FIELD_POLICY
  if(field_cases(device,views,group,input,output))return 21;
+#endif
+#ifdef PP_FORK_VIEWS
+ int fork_error=fork_cases(device,views,group,previous);
+ if(fork_error){printf("fork-error,%u,worker,%d\n",group,fork_error);return 22;}
 #endif
  for(unsigned i=0;i<3;i++)close(views[i]);close(PP_PROCESS_VIEW_FD);
  if(rendezvous(input,output,'m'))return 12;

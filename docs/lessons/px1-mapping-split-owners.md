@@ -60,3 +60,23 @@ its merge behavior to mappings without close hooks.
 ## Related lessons
 
 [Mapped readers](px1-scm-rights-cycle-mapped-reader.md), [inherited mappings](px1-scm-rights-cycle-inherited-mapping.md), [exec outcomes](px1-scm-rights-cycle-mapping-exec.md), [effect-removal order](px1-effect-removal-order.md), [performance attribution](performance-attribution.md).
+
+## Reusing a split boundary bypassed the policy test, 2026-10-16
+
+The [PP fork run](../../experiments/pp-process-versions/fork-analysis.md)
+repeated this trap: a successful `mprotect` followed by protection restoration
+left the close-hook VMAs split. After rebinding, a request at those same
+boundaries succeeded without needing `__split_vma` or its `may_split` callback.
+The direct callback measurement already returned the new policy's correct
+answer; treating the syscall as a fresh policy decision was the test error.
+The first native run stops after four complete cases; no compiled arm runs.
+Raw: `results/pp-fork-20261016-01/`.
+
+Each corrected observation uses disjoint interior boundaries, retaining the
+original VMA base separately to check fork inheritance. Permission restoration
+still follows Linux's original behavior. The next separate native/compiled
+KVM pair passes all216 decision requests per guest, without kernel, policy,
+verifier or JIT changes. Raw: `results/pp-fork-20261016-02/` and the linked
+analysis/CSV. When testing a split policy repeatedly, ensure the next request
+actually needs a split; equal protection or a successful syscall alone does
+not establish that the policy ran.
