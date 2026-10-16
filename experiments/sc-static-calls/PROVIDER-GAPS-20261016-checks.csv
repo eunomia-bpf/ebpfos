@@ -1,0 +1,8 @@
+check,passed,scope
+repeatable complete1342 request readback,1,provider metadata; no compiler or KVM
+presence does not assert ABI or admission,1,provider metadata; no compiler or KVM
+empty definition removes all availability,1,provider metadata; no compiler or KVM
+unbuilt declaration cannot fabricate image FUNC,1,provider metadata; no compiler or KVM
+equivalent complete-source prototype remains a candidate,1,provider metadata; no compiler or KVM
+legacy ABI request refused,1,provider metadata; no compiler or KVM
+duplicate entry request refused,1,provider metadata; no compiler or KVM

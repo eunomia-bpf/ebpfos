@@ -788,3 +788,11 @@ agree. The entire recorded11-site class loses two missing prototypes;49 prior
 image imports and six references survive. The untyped fallback symbol still
 refuses, so this is no admission. Five generic witnesses and seven refusal
 shapes pass; raw `results/sc-callback-context-20261016/`.
+
+The [complete provider inventory/CSVs](../../experiments/sc-static-calls/PROVIDER-GAPS-20261016.md)
+finds127 unregistered requests among1,342 on the current image. Presence remains
+ABI-unchecked; source-user counts are not WK blocked-root counts. A control
+removes one exact registration while retaining a provider for an equivalent
+complete source prototype: that request remains a candidate. Adding a missing
+name to a definition alone still refuses image presence. Raw:
+`results/sc-provider-inventory-20261016/`; no source compilation or KVM.

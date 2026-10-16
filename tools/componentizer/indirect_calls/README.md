@@ -468,3 +468,12 @@ unchanged. P consumes the JSON through `checkedExports` in the original native
 unit and publishes the resulting matching image/definition. Requests do not
 register a symbol or bypass normal import, memory or verifier obligations.
 See the [complete scheduler class check](../../../experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md).
+
+`checked_provider_inventory.cpp` reads `REQUESTS_JSON SOURCE_BTF NATIVE_DEF IMAGE_ELF`
+and reports all requested entries without compiling source or emitting bindings.
+It retains equivalent complete-source prototype candidates and independently
+checks registration, image FUNC presence and executable symbol presence.
+`present_abi_unchecked` requires the ordinary importer and verifier afterward.
+Run `test_checked_provider_inventory.py --help` for the seven real-image metadata
+controls. The [complete provider gap table](../../../experiments/sc-static-calls/PROVIDER-GAPS-20261016.md)
+ranks source users separately from WK barrier and closure counts.

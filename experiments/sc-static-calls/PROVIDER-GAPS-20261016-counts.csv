@@ -1,0 +1,3 @@
+group,entries,selected_source_functions,scheduler_functions,core_functions,busybox_executed_functions,advanced,admitted,measurement
+unregistered dispatch,3,5,0,0,0,0,0,metadata readback; source-user counts overlap; not current WK blocked roots
+unregistered references,124,103,13,2,10,0,0,metadata readback; source-user counts overlap; not current WK blocked roots

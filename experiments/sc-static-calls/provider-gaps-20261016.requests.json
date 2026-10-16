@@ -1,0 +1,1173 @@
+{
+  "checked_status": true,
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 6407,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11825,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 11837,
+      "result": "i32"
+    }
+  ],
+  "references": [
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13887,
+      "result": "i32",
+      "symbol": "__driver_attach"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14192,
+      "result": "void",
+      "symbol": "__perf_event_period"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14217,
+      "result": "void",
+      "symbol": "__pollwait"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_perf_event_disable"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_perf_event_enable"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_perf_event_reset"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "_x86_pmu_read"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 14823,
+      "result": "i32",
+      "symbol": "acpi_battery_get_property"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14832,
+      "result": "i32",
+      "symbol": "acpi_bus_attach"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14846,
+      "result": "i32",
+      "symbol": "acpi_bus_post_eject"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14888,
+      "result": "i32",
+      "symbol": "acpi_dev_for_one_check"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 15501,
+      "result": "i32",
+      "symbol": "acpi_scan_check_and_detach"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15806,
+      "result": "void",
+      "symbol": "alps_disconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "alps_poll"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15818,
+      "result": "i32",
+      "symbol": "alps_process_byte"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "alps_reconnect"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16690,
+      "result": "i32",
+      "symbol": "bpf_sock_convert_ctx_access"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16690,
+      "result": "i32",
+      "symbol": "bpf_tcp_sock_convert_ctx_access"
+    },
+    {
+      "parameters": [
+        "i32",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16690,
+      "result": "i32",
+      "symbol": "bpf_xdp_sock_convert_ctx_access"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16876,
+      "result": "void",
+      "symbol": "btf_seq_show"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16876,
+      "result": "void",
+      "symbol": "btf_snprintf_show"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 17009,
+      "result": "void",
+      "symbol": "card_remove"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 17009,
+      "result": "void",
+      "symbol": "card_remove_first"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17620,
+      "result": "i32",
+      "symbol": "device_check_offline"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17649,
+      "result": "i32",
+      "symbol": "device_match_name"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_attr_group_remove"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17692,
+      "result": "i32",
+      "symbol": "devm_input_device_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_input_device_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_input_device_unregister"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_kfree_strarray"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17694,
+      "result": "i32",
+      "symbol": "devm_memremap_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_memremap_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13699,
+      "result": "void",
+      "symbol": "devm_platform_get_irqs_affinity_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17723,
+      "result": "i32",
+      "symbol": "devm_region_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_region_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17700,
+      "result": "i32",
+      "symbol": "devm_resource_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17733,
+      "result": "void",
+      "symbol": "devm_resource_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "devm_unregister_reboot_notifier"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17764,
+      "result": "i32",
+      "symbol": "direct_splice_actor"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17723,
+      "result": "i32",
+      "symbol": "dmam_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17723,
+      "result": "i32",
+      "symbol": "dmam_pool_match"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "dmam_pool_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "dmam_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18119,
+      "result": "void",
+      "symbol": "ebpfos_fops_bridge_poll"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 17538,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_llseek"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18128,
+      "result": "i32",
+      "symbol": "ebpfos_fops_route_poll"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 16082,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_read"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18129,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_read_iter"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 16695,
+      "result": "i32",
+      "symbol": "ebpfos_fops_route_release"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 17142,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_write"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18129,
+      "result": "i64",
+      "symbol": "ebpfos_fops_route_write_iter"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14200,
+      "result": "i32",
+      "symbol": "event_function.11313"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18292,
+      "result": "ptr",
+      "symbol": "fair_server_pick_task"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18508,
+      "result": "ptr",
+      "symbol": "folio_lock_anon_vma_read"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 18511,
+      "result": "i32",
+      "symbol": "folio_not_mapped"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18823,
+      "result": "i32",
+      "symbol": "generic_parse_monolithic"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14029,
+      "result": "void",
+      "symbol": "hidinput_close"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19070,
+      "result": "i32",
+      "symbol": "hidinput_getkeycode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "prototype": 16038,
+      "result": "i32",
+      "symbol": "hidinput_input_event"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19074,
+      "result": "i32",
+      "symbol": "hidinput_open"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19076,
+      "result": "i32",
+      "symbol": "hidinput_setkeycode"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "hw_perf_event_destroy"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "hw_perf_lbr_event_destroy"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19070,
+      "result": "i32",
+      "symbol": "input_default_getkeycode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19076,
+      "result": "i32",
+      "symbol": "input_default_setkeycode"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 19293,
+      "result": "i32",
+      "symbol": "input_handle_events_default"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 19293,
+      "result": "i32",
+      "symbol": "input_handle_events_filter"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 19293,
+      "result": "i32",
+      "symbol": "input_handle_events_null"
+    },
+    {
+      "parameters": [
+        "i64",
+        "ptr"
+      ],
+      "prototype": 19094,
+      "result": "i32",
+      "symbol": "lapic_next_deadline"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19971,
+      "result": "void",
+      "symbol": "lru_add"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13610,
+      "result": "void",
+      "symbol": "perf_event_addr_filters_apply"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14195,
+      "result": "void",
+      "symbol": "perf_event_mmap_output"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14805,
+      "result": "i32",
+      "symbol": "platform_probe_fail"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_map_files_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_ns_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_pid_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_pident_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 20982,
+      "result": "ptr",
+      "symbol": "proc_task_instantiate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21041,
+      "result": "i32",
+      "symbol": "propagate_has_child_subreaper"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15806,
+      "result": "void",
+      "symbol": "ps2pp_disconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15818,
+      "result": "i32",
+      "symbol": "ps2pp_process_byte"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 18491,
+      "result": "void",
+      "symbol": "ps2pp_set_resolution"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "psmouse_poll"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8",
+        "i32"
+      ],
+      "prototype": 16039,
+      "result": "i32",
+      "symbol": "psmouse_pre_receive_byte"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15818,
+      "result": "i32",
+      "symbol": "psmouse_process_byte"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i8"
+      ],
+      "prototype": 16040,
+      "result": "void",
+      "symbol": "psmouse_receive_byte"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 17505,
+      "result": "void",
+      "symbol": "psmouse_set_rate"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 18491,
+      "result": "void",
+      "symbol": "psmouse_set_resolution"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 18492,
+      "result": "void",
+      "symbol": "psmouse_set_scale"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16953,
+      "result": "void",
+      "symbol": "pull_dl_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16953,
+      "result": "void",
+      "symbol": "pull_rt_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13804,
+      "result": "void",
+      "symbol": "push_dl_tasks"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13804,
+      "result": "void",
+      "symbol": "push_rt_tasks"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21017,
+      "result": "i64",
+      "symbol": "redirected_tty_write"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21441,
+      "result": "void",
+      "symbol": "rgb_background"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 21441,
+      "result": "void",
+      "symbol": "rgb_foreground"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21514,
+      "result": "i1",
+      "symbol": "rt_task_fits_capacity"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14062,
+      "result": "void",
+      "symbol": "rto_push_irq_work_func"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 18045,
+      "result": "i32",
+      "symbol": "serial8250_tx_threshold_handle_irq"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 14902,
+      "result": "i32",
+      "symbol": "serial_match_port"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19702,
+      "result": "i32",
+      "symbol": "set_anon_super_fc"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_find_vma_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_loop_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_map_elem_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_timer_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21706,
+      "result": "i32",
+      "symbol": "set_user_ringbuf_callback_state"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 21840,
+      "result": "i64",
+      "symbol": "shmem_get_unmapped_area"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16142,
+      "result": "void",
+      "symbol": "sugov_irq_work"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13825,
+      "result": "void",
+      "symbol": "sugov_work"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 17698,
+      "result": "void",
+      "symbol": "thermal_cooling_device_release"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13852,
+      "result": "void",
+      "symbol": "thermal_zone_device_critical"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 22303,
+      "result": "i32",
+      "symbol": "this_tty"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 18205,
+      "result": "i32",
+      "symbol": "trace_uprobe_register"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 22553,
+      "result": "void",
+      "symbol": "tracing_spd_release_pipe"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15806,
+      "result": "void",
+      "symbol": "trackpoint_disconnect"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15807,
+      "result": "i32",
+      "symbol": "trackpoint_reconnect"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 18515,
+      "result": "i1",
+      "symbol": "try_to_unmap_one"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64"
+      ],
+      "prototype": 19127,
+      "result": "i64",
+      "symbol": "tty_ioctl"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 19131,
+      "result": "i64",
+      "symbol": "tty_write"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 22814,
+      "result": "i1",
+      "symbol": "uprobe_multi_link_filter"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 22811,
+      "result": "i32",
+      "symbol": "uprobe_multi_link_handler"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 22815,
+      "result": "i32",
+      "symbol": "uprobe_multi_link_ret_handler"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15729,
+      "result": "i32",
+      "symbol": "x86_perf_event_set_period"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19360,
+      "result": "i64",
+      "symbol": "x86_perf_event_update"
+    }
+  ]
+}

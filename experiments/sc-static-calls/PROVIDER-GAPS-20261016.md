@@ -1,0 +1,9 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---|---|
+| Complete provider inventory:1,342 requests;1,215 present with ABI unchecked,127 unregistered (124 references/3 dispatch types) | 0; compiler unchanged; WK pending | Seven metadata controls pass, including equivalent-prototype reuse and rejection of an unbuilt registration |
+
+Missing references affect 103 selected source functions: 13 scheduler, 2 CORE and 10 executed BusyBox users (overlapping). Scheduler first: nine getters,14 address uses; their prior native/source prototype refusals remain. Three missing dispatch types6407/11825/11837 affect 5 selected functions. This inventory grants no bindings and does not establish ABI compatibility, current WK barrier counts or closure gains.
+
+[Complete priority table](PROVIDER-GAPS-20261016-entries.csv), [group sizes](PROVIDER-GAPS-20261016-counts.csv), [controls](PROVIDER-GAPS-20261016-checks.csv), [identities](PROVIDER-GAPS-20261016-inputs.csv), [complete missing-request subset](provider-gaps-20261016.requests.json). P must regenerate against original definitions with existing full prototype/ABI checks; metadata additions alone cannot supply missing executable symbols. Static bindings remain ranked separately by [WK roots and saved-source reach](SCHEDULER-STATIC-NATIVE-20261016-ranking.csv): IPI130 scheduler roots/1,588 CORE reach/14,931 image reach; state32/1,587/14,930. Those are historical barriers/reach, not new admissions.
+
+Read-only image `7619d6a242d9`, compiler source 06383c0e9e77; LLVM18.1.3. Raw `results/sc-provider-inventory-20261016/`, scratch `.build/sc-provider-inventory-20261016/`; canonical IR was not read and BTF/image were borrowed. No new KVM or compiler batch. No old SC payload remained before this step; retire these two paths after the analysis and CSVs are pushed.
