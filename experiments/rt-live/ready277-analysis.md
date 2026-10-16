@@ -93,3 +93,9 @@ All277 stable triples, promoted tools, images, current full KVM output and
 four readback-tested runtime/intake archives remain. Rebind's negative/legacy
 controls are retained. The next arrival run uses its own copied inputs and
 reads no removed scratch. Two RT roots remain; no execution/cost result changes.
+
+After [ready278](ready278-analysis.md) feature9ca91e50d and its extracts were
+pushed, its prior-inventory cleanup retired this run's superseded main-arm
+verifier/transport bulk:1,112 files/7,659,618 logical bytes. Source/code/input
+archives, all selected graphs and WK intake diagnostics remain. The successor
+keeps the latest complete KVM outputs. No result changes.

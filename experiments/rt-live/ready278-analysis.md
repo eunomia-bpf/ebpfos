@@ -96,3 +96,13 @@ SCH/RT archives. Promoted controller/manager use
 `.build/rt-whole-scheduler-20261016-01/arrivals/ready278/`; actual image stays
 `results/rt-rebind-20261016-01/execution-image/`. Finished scratch and preceding
 superseded raw bulk retire after analysis/extracts push, with prior inventory.
+
+After feature9ca91e50d and its extracts were pushed, retired finished ready279
+scratch:1,747 files/255,431,921 logical bytes, plus prior ready277 main-arm
+superseded verifier/transport bulk:1,112 files/7,659,618 logical bytes.
+The [inventory summary](ready278-data/retirement.csv) totals2,859 files/
+263,091,539 logical bytes; complete per-file inventory preceded deletion.
+All278 selected triples, promoted capacity279 tools, actual image, frozen
+source/graphs, latest complete KVM output and update_deadline failure logs
+remain. Prior WK intake/negative diagnostics remain. Two RT roots remain;
+no execution, count or cost result changes.
