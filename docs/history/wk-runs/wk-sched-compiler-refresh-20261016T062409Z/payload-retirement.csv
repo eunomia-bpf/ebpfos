@@ -1,0 +1,10 @@
+path,allocated_bytes,kind,removed
+.build/wk-whole-kernel/provider-readback-0730,3330048,published rebuildable scratch,True
+.build/wk-whole-kernel/word-readback-0735,294912,published rebuildable scratch,True
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T062409Z,12288,published rebuildable scratch,True
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T062409Z-run.py,36864,published rebuildable scratch,True
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T062409Z-scoped.py,45056,published rebuildable scratch,True
+results/wk-sched-compiler-refresh-20261016T062409Z/sched/objects,,published scheduler units/load objects,True
+results/wk-sched-compiler-refresh-20261016T062409Z/sched/units,,published scheduler units/load objects,True
+results/wk-sched-compiler-refresh-20261016T062409Z/sched/load-objects,,published scheduler units/load objects,True
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T062409Z/sched,,published scheduler units/load objects,True

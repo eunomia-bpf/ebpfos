@@ -27,7 +27,7 @@ def coalesced_revision(requested):
              'experiments/wk-whole-kernel/hub_sources.py','experiments/wk-busybox-open/scoped.py',
              'experiments/wk-whole-kernel/terminal_authority.py'}
     changed=any(path in recipes or (path.startswith(('tools/componentizer/','tools/ownership/'))
-        and Path(path).suffix in {'.c','.cpp','.h','.inc','.def'}
+        and Path(path).suffix in {'.c','.cpp','.h','.inc','.def','.py'}
         and not Path(path).name.startswith('test_')) for path in paths)
     return head if changed else requested
 
@@ -77,11 +77,15 @@ def carry_native_inline(previous, work, raw, image):
     return receipt
 
 
-def launch(state,revision,evidence):
+def retire(state,evidence):
     import importlib.util
     spec=importlib.util.spec_from_file_location('scoped_publication',ROOT/'experiments/wk-busybox-open/publish_scoped.py')
     report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report)
     report.retire_intermediates(Path(state['raw'])/'sched',evidence,build=Path(state['build'])/'sched')
+
+
+def launch(state,revision,evidence):
+    retire(state,evidence)
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     name='wk-sched-compiler-refresh-'+stamp
     build=Path(state['build']).parent/name;raw=ROOT/'results'/name;output=ROOT/'docs/history/wk-runs'/name
@@ -131,20 +135,38 @@ def launch(state,revision,evidence):
         status.write_text(text.replace(target,target+f" Incremental compiler refresh `{revision[:9]}` is pending: [setup](../../{(output/'setup.md').relative_to(ROOT)})."))
     submit(ROOT,[str((output/name).relative_to(ROOT)) for name in ['setup.md','setup.csv']]+['experiments/wk-whole-kernel/STATUS.md'])
     print('launched committed scheduler follow-up',process.pid,revision,flush=True)
+    return next_state
+
+
+def next_revision(state, requested, watch=False):
+    selected=coalesced_revision(state['revision'] if watch else requested)
+    while watch and selected==state['revision']:
+        time.sleep(30)
+        selected=coalesced_revision(state['revision'])
+    return selected
+
+
+def follow(state, revision, watch=False):
+    while True:
+        packed(Path(state['raw'])/'queued-followup.json.gz',dict(revision=revision,predecessor=state['name']))
+        evidence=wait_for_publication(state)
+        if watch:retire(state,evidence)
+        selected=next_revision(state,revision,watch)
+        packed(Path(state['raw'])/'queued-followup.json.gz',dict(requested_revision=revision,
+            selected_revision=selected,predecessor=state['name']))
+        state=launch(state,selected,evidence)
+        if not watch:return
+        revision=selected
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--state',type=Path,required=True)
     parser.add_argument('--revision',required=True)
+    parser.add_argument('--watch',action='store_true',help='continue serially when committed compiler inputs change')
     args=parser.parse_args();state=json.loads(args.state.read_text())
     revision=subprocess.check_output(['git','rev-parse','--verify',args.revision+'^{commit}'],cwd=ROOT,text=True).strip()
-    packed(Path(state['raw'])/'queued-followup.json.gz',dict(revision=revision,predecessor=state['name']))
-    evidence=wait_for_publication(state)
-    selected=coalesced_revision(revision)
-    packed(Path(state['raw'])/'queued-followup.json.gz',dict(requested_revision=revision,
-        selected_revision=selected,predecessor=state['name']))
-    launch(state,selected,evidence)
+    follow(state,revision,args.watch)
 
 
 if __name__=='__main__':main()

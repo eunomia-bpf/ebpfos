@@ -29,3 +29,5 @@ The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/un
 [Complete required module link inputs](whole-module-inputs.md): all originals remain required, including compiled bodies whose isolated own-body check failed. The complete member/input manifest retains uncompiled and missing states before retirement; no admitted subset, placeholder or native original substitutes for the whole module. This handoff adds no whole-module verification or ordinary-native activation credit.
 
 The labelled `*-terminal-authority-counts.csv` tables retain supplemental write declarations from real terminal units, derived by the existing field tool before loading. Prepared-source declarations remain; unit-local helper names contribute no merged permissions. No source value, lifetime, bounds or NULL proof follows from these destination declarations.
+
+Removed pushed generated units/load objects, completed scheduler build/scripts and two readback scratch trees (3,719,168 measured bytes; earlier generated-directory sizes unmeasured); active inputs and compressed source/verdict archives retained. [Paths and push condition](payload-retirement.md).

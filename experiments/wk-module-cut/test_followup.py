@@ -91,6 +91,40 @@ class FollowupPublication(unittest.TestCase):
         with patch.object(module.subprocess,'check_output',side_effect=['new-head\n','tools/componentizer/idioms/writer_argument_contracts.h\n']):
             self.assertEqual(module.coalesced_revision('requested'),'new-head')
 
+    def test_compiler_orchestration_changes_trigger_a_refresh(self):
+        with patch.object(module.subprocess,'check_output',side_effect=['new-head\n','tools/componentizer/component_link/component.py\n']):
+            self.assertEqual(module.coalesced_revision('requested'),'new-head')
+
+    def test_watch_waits_through_unchanged_compiler_before_selecting_arrival(self):
+        with patch.object(module,'coalesced_revision',side_effect=['current','current','arrival']) as select, \
+             patch.object(module.time,'sleep') as sleep:
+            self.assertEqual(module.next_revision(dict(revision='current'),'current',True),'arrival')
+        self.assertEqual(sleep.call_count,2)
+        self.assertEqual([call.args[0] for call in select.call_args_list],['current']*3)
+
+    def test_watch_uses_current_compiler_instead_of_an_older_requested_pin(self):
+        with patch.object(module,'coalesced_revision',return_value='arrival') as select:
+            self.assertEqual(module.next_revision(dict(revision='current'),'old-pin',True),'arrival')
+        select.assert_called_once_with('current')
+
+    def test_watch_joins_each_predecessor_before_launching_the_next(self):
+        class Finished(Exception):pass
+        first=dict(name='first',raw='/host-fixture/first',revision='first-pin')
+        second=dict(name='second',raw='/host-fixture/second',revision='second-pin')
+        events=[]
+        def wait(state):
+            events.append(('join',state['name']))
+            if state is second:raise Finished()
+            return {'pushed':'first'}
+        def launch(state,revision,evidence):
+            events.append(('launch',state['name'],revision,evidence));return second
+        with patch.object(module,'packed'),patch.object(module,'retire'), \
+             patch.object(module,'wait_for_publication',side_effect=wait), \
+             patch.object(module,'next_revision',return_value='second-pin'), \
+             patch.object(module,'launch',side_effect=launch):
+            with self.assertRaises(Finished):module.follow(first,'first-pin',True)
+        self.assertEqual(events,[('join','first'),('launch','first','second-pin',{'pushed':'first'}),('join','second')])
+
     def test_audited_result_waits_for_actual_analysis_publication(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);raw=root/'results/run';output=root/'docs/run'

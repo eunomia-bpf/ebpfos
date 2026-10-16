@@ -1,0 +1,5 @@
+# Retire published scheduler and readback intermediates
+
+Removed the completed062409 scheduler unit/load-object directories, its remaining build tree/frozen scripts and the completed provider/word readback scratch after their analyses and small extracts were pushed in3637ae62a; measured remaining scratch release **3,719,168 allocated bytes**, with earlier generated-directory sizes unmeasured. [Every path](payload-retirement.csv). The active074400 scheduler reads the stable final-BTF provider directly, not the retired image symlink; BusyBox, VFS and the sole full watcher retain their live inputs. Zero canonical files removed/copied, zero compiler/KVM calls.
+
+Raw receipts and compressed retired controller/scripts: `results/wk-sched-compiler-refresh-20261016T062409Z/`, including `sched/intermediate-retirement.json.gz`. Pushed analyses cite both the scheduler and replay evidence; admitted/module/regression typed-source archives and compressed per-function verdicts remain for runtime consumers.

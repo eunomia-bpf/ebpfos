@@ -1,0 +1,12 @@
+metric,value
+host_controls,14
+host_controls_passed,14
+compile_calls,0
+KVM_calls,0
+active_scheduler_restarted,False
+current_compiler,3637ae62ab737938b6d4b015d36f7d60e2a41a09
+selected_functions,827
+compiler_workers,4
+load_preparation_workers,4
+guest_cpus,4
+guest_memory_mb,4096
