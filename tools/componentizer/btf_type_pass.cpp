@@ -672,6 +672,8 @@ struct ClosedImageNonnull : PassInfoMixin<ClosedImageNonnull> {
 // Its ABI and debug prototype come from the matching, augmented image FUNC;
 // the list is never a source for a manufactured function signature.
 struct NativeSet : PassInfoMixin<NativeSet> {
+  bool preparation;
+  explicit NativeSet(bool preparation=false):preparation(preparation) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *listPath=std::getenv("EBPFOS_NATIVE_SET");
     if (!listPath)return PreservedAnalyses::all();
@@ -734,6 +736,30 @@ struct NativeSet : PassInfoMixin<NativeSet> {
             attribute.hasAttribute(Attribute::SwiftError))return false;
       return true;
     };
+    auto registerValue=[](Type *type,bool result=false) {
+      return (result && type->isVoidTy()) ||
+          (type->isPointerTy() && !type->getPointerAddressSpace()) ||
+          (type->isIntegerTy() && type->getIntegerBitWidth()<=64);
+    };
+    if(preparation)for(auto at=list.sources.begin();at!=list.sources.end();) {
+      auto *source=module.getFunction(at->first);
+      if(!source){++at;continue;}
+      auto ids=types.image.find(BTF_KIND_FUNC,at->second);
+      auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
+      bool compatible=proto && btf_is_func_proto(proto) && !source->isVarArg() &&
+          source->arg_size()<=5 && registerValue(source->getReturnType(),true) &&
+          llvm::all_of(source->args(),[&](Argument &arg){return registerValue(arg.getType());}) &&
+          matches(types,*source,proto) &&
+          !source->getAddressSpace() && supportedConvention(source->getCallingConv()) &&
+          nativeAttributes(source->getAttributes());
+      if(compatible || source->getMetadata("ebpfos.native.entry")){++at;continue;}
+      // No binding or permission is granted. Preserve this source and its
+      // calls for normal lowering; the strict per-unit import and module-cut
+      // checks still refuse an unavailable outside dependency.
+      errs()<<"native preparation deferred "<<at->first<<" -> "<<at->second
+            <<": source requires a checked ABI adapter\n";
+      at=list.sources.erase(at);
+    }
     // Import a declared boundary's calls after its stored source value has
     // a supported representation. Deleting that body first loses the source
     // producer graph and leaves an unrelocatable kfunc address in data.
@@ -2705,6 +2731,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
         if (name=="ebpfos-closed-image-nonnull")passes.addPass(ClosedImageNonnull());
         else if (name=="ebpfos-native-set")passes.addPass(NativeSet());
+        else if (name=="ebpfos-native-preparation")passes.addPass(NativeSet(true));
         else if (name=="ebpfos-native-global-declarations")passes.addPass(NativeGlobalDeclarations());
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());

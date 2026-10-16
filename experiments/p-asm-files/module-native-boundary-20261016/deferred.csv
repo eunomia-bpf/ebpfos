@@ -1,0 +1,10 @@
+source,native,reason
+_printk,_printk,source requires a checked ABI adapter
+_printk_deferred,_printk_deferred,source requires a checked ABI adapter
+do_proc_dointvec,do_proc_dointvec,source requires a checked ABI adapter
+kobject_init_and_add,kobject_init_and_add,source requires a checked ABI adapter
+kthread_create_on_node,kthread_create_on_node,source requires a checked ABI adapter
+panic,panic,source requires a checked ABI adapter
+perf_trace_run_bpf_submit,perf_trace_run_bpf_submit,source requires a checked ABI adapter
+snprintf,snprintf,source requires a checked ABI adapter
+trace_event_printf,trace_event_printf,source requires a checked ABI adapter

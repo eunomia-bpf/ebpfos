@@ -699,6 +699,44 @@ __MANY_NATIVE_CALLS__
     print('native_inline_promoted_memory_facts_are_not_erased PASS')
 
 
+def preparation_catalog_controls(work, plugin, env):
+    source = '''struct item { long value; struct item *next; };
+enum choice { FIRST, LAST, CHOICE_COUNT };
+extern long source_step(long);
+long source_alias(const struct item *p, enum choice n) { return source_step(p->value) + n; }
+long native_bool(unsigned long a, unsigned long b) { return source_step(a + b); }
+long caller(const struct item *p, enum choice n) { return source_alias(p,n) + native_bool(n,n); }
+'''
+    (work/'catalog.c').write_text(source)
+    run('clang','-O1','-g','-fno-inline','-emit-llvm','-c',work/'catalog.c','-o',work/'catalog.bc')
+    before=run('llvm-dis',work/'catalog.bc','-o','-').stdout
+    (work/'catalog.def').write_text('NATIVE_FUNCTION(source_alias, native_read, KF_TRUSTED_ARGS)\n'
+                                 'NATIVE_ARG(native_read, 0, "arg:untrusted")\n'
+                                 'NATIVE_FUNCTION(native_bool, native_bool, 0)\n')
+    env=dict(env,EBPFOS_NATIVE_SET=str(work/'catalog.def'))
+    strict=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'catalog.bc',
+               '-o',work/'strict.bc',env=env,good=False)
+    assert 'source ABI differs from matching-image FUNC_PROTO' in strict.stderr
+    result=run('opt',plugin,'-passes=ebpfos-native-preparation,verify',work/'catalog.bc',
+               '-o',work/'catalog-import.bc',env=env)
+    assert 'native preparation deferred native_bool' in result.stderr
+    after=run('llvm-dis',work/'catalog-import.bc','-o','-').stdout
+    assert re.search(r'declare .*@native_read\(.*section ".ksyms"',after)
+    assert '!"arg:untrusted"' in after
+    body=lambda text:re.sub(r'!\d+','!slot',re.search(r'^define [^\n]*@native_bool\([^\n]*\{\n(.*?)^}',text,re.M|re.S)[1])
+    assert body(before)==body(after)
+    assert not re.search(r'declare .*@native_bool\(.*section ".ksyms"',after)
+    retry=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'catalog-import.bc',
+              '-o',work/'strict-retry.bc',env=env,good=False)
+    assert 'source ABI differs from matching-image FUNC_PROTO' in retry.stderr
+    (work/'catalog.def').write_text('NATIVE_FUNCTION(source_alias, native_read, KF_TRUSTED_ARGS)\n'
+                                 'NATIVE_ARG(native_read, 10, "arg:untrusted")\n')
+    rejected=run('opt',plugin,'-passes=ebpfos-native-preparation,verify',work/'catalog.bc',
+                 '-disable-output',env=env,good=False)
+    assert 'contract argument index is invalid' in rejected.stderr
+    print('preparation_checked_import_deferred_body_and_strict_retry PASS')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
@@ -740,6 +778,7 @@ def main():
         run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         env = {**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'native.o'),
                'EBPFOS_NATIVE_SET': str(work / 'set.def')}
+        preparation_catalog_controls(work, plugin, env)
         from test_discarded_addressability import controls as addressability_controls
         addressability_controls(work, plugin, env)
         result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',

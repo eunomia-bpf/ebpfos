@@ -1,0 +1,14 @@
+metric,value
+historical_binding_first_stops,185
+historical_now_compiled,145
+historical_now_admitted,13
+selected_current_union,188
+baseline_catalog,1336
+complete_outside_catalog,6727
+checked_calls_before,22
+checked_calls_after,356
+new_checked_bindings,112
+callers_advanced,152
+checked_calls_lost,0
+deferred_interfaces,9
+new_admissions,pending WK

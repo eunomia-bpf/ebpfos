@@ -1,0 +1,10 @@
+check,cases,result
+module/BusyBox boundary controller tests,16,pass
+compiler pipeline tests,7,pass
+new preparation ABI/body/contract/strict-retry controls,1,"pass, grouped checks"
+existing selected native inline suites,4,pass
+full native test suite,1,stops at void-inline byte identity assertion; baseline also fails
+strict importer 188-source comparison,188,byte identical to frozen importer
+checked source call receipts,334,334 added; 0 prior checked calls lost
+KVM/native-body execution,0,not run; no image or native body changes
+publication import shadowing,1,PyInit_types before staging; foreign index unchanged

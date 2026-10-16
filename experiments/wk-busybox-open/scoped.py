@@ -143,6 +143,14 @@ def previous_boundary_exclusions(previous, allowed, roots):
             and not set(row['arguments'][:2])&set(roots)}
 
 
+def preparation_boundary(data, path, roots, admitted, baseline_symbols, *, module_mode=False):
+    # A module cut uses its complete registered outside boundary from the first
+    # source pass. Applying the historical BusyBox subset here lets outside
+    # bodies specialize before per-unit imports can recognize their originals.
+    return definition(data, path, excluded=set(roots) | set(admitted),
+                      allowed=None if module_mode else baseline_symbols)
+
+
 def initial_support(parent, previous, allowed, roots):
     from audit import previous_value
     parent=Path(parent)
@@ -225,12 +233,12 @@ def outside_bpf_unit(records, members, originals):
     return sorted(outside)
 
 
-def prepare(runner, build, raw):
+def prepare(runner, build, raw, *, module_mode=False):
     """Same full-source preparation inputs as WK, without a full compile batch."""
     rc,text=runner.invoke(['python3',runner.ROOT/'experiments/p-asm-files/prepare-batch.py',
         '--out',build/'assembly-catalog.json'],raw/'assembly-catalog.gz')
     if rc:raise RuntimeError(text[-2000:])
-    source=runner.prepare_native_set(build,raw,runner.CANONICAL/'linked-ir.bc')
+    source=runner.prepare_native_set(build,raw,runner.CANONICAL/'linked-ir.bc',catalog=module_mode)
     sys.path.insert(0,str(runner.ROOT/'experiments/p-asm-files'))
     from image_input import read_original_elf
     image=read_original_elf(ROOT/'results/p-asm-files-20261007.tar.gz',
@@ -322,7 +330,8 @@ def measure(args):
         packed(raw/'legacy-support-readback.json.gz',support_receipt)
     if args.admitted_baseline and not module_mode:
         admitted.update(admitted_support(args.admitted_baseline))
-    definition(provided,build/'inputs/native-set.def',excluded=roots|admitted,allowed=baseline_symbols)
+    preparation_boundary(provided,build/'inputs/native-set.def',roots,admitted,
+                         baseline_symbols,module_mode=module_mode)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
     if resumed is not None:
@@ -359,7 +368,7 @@ def measure(args):
     try:
         build_all(runner,captured,ROOT,build,raw,args.jobs);runner.TOOLS=captured.root/'tools/componentizer'
         runner.ROOT=captured.root
-        prepared=prepare(runner,build,raw)
+        prepared=prepare(runner,build,raw,module_mode=module_mode)
         runner.ROOT=ROOT
         rc,text=runner.inventory_table(build,prepared,build/'inventory',raw/'inventory.gz','busybox/prepared-inventory')
         if rc:raise RuntimeError(text[-2000:])

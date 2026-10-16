@@ -458,7 +458,7 @@ def assembly_passes():
     return 'ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify'
 
 
-def prepare_native_set(build, run, source):
+def prepare_native_set(build, run, source, *, catalog=False):
     if not NATIVE_SET:
         return source
     declaration = build/'inputs/native-preparation.def' if NATIVE_PREPARATION_SET else build/'inputs/native-set.def'
@@ -471,7 +471,8 @@ def prepare_native_set(build, run, source):
         inputs['native-inline'] = inline
     rc, text = cached_command('image/native-set',
         ['opt-18', '-load-pass-plugin='+str(build/'types.so'),
-         '-passes=ebpfos-closed-image-nonnull,ebpfos-native-set,verify', source, '-o', output],
+         '-passes=ebpfos-closed-image-nonnull,'+
+         ('ebpfos-native-preparation' if catalog else 'ebpfos-native-set')+',verify', source, '-o', output],
         run/'native-set.gz', inputs,
         {'unit':output}, env, timeout=1800)
     if rc: raise RuntimeError('whole-image native imports: '+text[-2000:])

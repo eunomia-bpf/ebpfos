@@ -13,6 +13,27 @@ import scoped
 
 
 class SerializedRerun(unittest.TestCase):
+    def test_module_preparation_uses_complete_boundary_before_specialization(self):
+        data={'entries':[
+            dict(macro='NATIVE_FUNCTION',arguments=[n,n,'KF_DESTRUCTIVE'])
+            for n in ['inside','historical','outside']],
+            'sources':[dict(source='source_alias',native='outside')],
+            'contracts':[dict(macro='NATIVE_ARG',arguments=['outside','0','arg:nullable'])]}
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'native.def'
+            selected=scoped.preparation_boundary(data,path,{'inside'},set(),{'historical'},module_mode=True)
+            self.assertEqual(selected,{'historical','outside'})
+            self.assertNotIn('inside',path.read_text())
+            self.assertIn('NATIVE_ALIAS(source_alias, outside)',path.read_text())
+            self.assertIn('NATIVE_ARG(outside, 0, "arg:nullable")',path.read_text())
+            self.assertEqual(selected,scoped.definition(data,Path(directory)/'unit.def',excluded={'inside'}))
+            self.assertEqual(path.read_bytes(),(Path(directory)/'unit.def').read_bytes())
+            # BusyBox keeps its historical support exclusions and subset.
+            selected=scoped.preparation_boundary(data,path,{'inside'},set(),{'historical'})
+            self.assertEqual(selected,{'historical'})
+            self.assertNotIn('source_alias',path.read_text())
+            self.assertNotIn('arg:nullable',path.read_text())
+
     def test_historical_boundary_retains_registered_checked_substrate(self):
         support=['__ebpfos_checked_p7', '__ebpfos_checked_status_p8',
                  '__ebpfos_function_ref_callback']

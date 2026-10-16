@@ -158,3 +158,9 @@ The [October15 nested BusyBox build launch/controls](../history/wk-runs/wk-busyb
 The [October15 constant/packet check](../../experiments/p-asm-files/constant-packets-20261015.md) repeats the private publisher collision with LLVM types.so. The import fails before staging; python3 -P publishes the same verified products. Raw: results/p-constant-packet-20261015/publication-shadowing.log.gz.
 
 The [bound object-consumer group/CSVs](../../experiments/u-imports/bound-object-consumers-20261015/analysis.md) repeats PyInit_types when the final scoped controller shares its directory with a diagnostic LLVM types.so. The import stops before any KVM boot. Renaming that diagnostic plugin and launching the unchanged controller with python3 -P repairs lookup; only the subsequent complete guest supplies final ODR-form verdicts. Raw initial import and final commands remain under results/u-native-members-20261015/.
+
+The [module-boundary publication/CSVs](../../experiments/p-asm-files/module-native-boundary-20261016/analysis.md)
+repeats `PyInit_types` on October16 before staging. The private commit helper
+sits beside its LLVM `types.so`; `python3 -P` removes that unsafe search entry.
+Raw `results/p-module-native-boundary-20261016/publication-import.log.gz`
+retains the failure and the check confirms foreign staging is unchanged.

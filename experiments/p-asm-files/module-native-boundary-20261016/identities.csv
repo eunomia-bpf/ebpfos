@@ -1,0 +1,4 @@
+role,path,sha256
+native image/BTF,.build/p-native-binding-bulk-20261014/cpu-instances/image-04/vmlinux,89bcf8846eac5a1489b03b50e4a7ceebc9a9f924464cb06f87a571ef5d98698f
+frozen importer,.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T032528Z/sched/types.so,9df94f32a9497ef3a938e6c8c936649e8190384e11cdabafea590d38fa9ee694
+candidate importer,/tmp/p-module-native-boundary-20261016/types-final.so,05c85032ac9694536dd6480a759e56e08823e083c51b847477f66b3cfda24ad4

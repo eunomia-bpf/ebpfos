@@ -4,6 +4,19 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [module-preparation catalog repair/CSVs](../../experiments/p-asm-files/module-native-boundary-20261016/analysis.md)
+finds the old BusyBox subset applied before the complete scheduler boundary.
+Outside bodies specialize before the later importer can identify them. Select
+all registered outside entries from preparation, importing only compatible
+ABIs and retaining strict final refusals. One188-original source replay adds
+334 checked call witnesses across152 callers with zero lost witnesses; no
+new admission is claimed. A diagnostic runner initially omitted its environment:
+`ebpfos-native-set` deliberately returns success without importing anything
+when `EBPFOS_NATIVE_SET` is absent. Forward the environment and inspect the
+binding receipt; a successful `opt,verify` alone is not a binding result.
+The raw directory retains that no-op, the full-catalog `_printk` refusal and
+both corrected imports; default strict output stays byte-identical.
+
 The [October15 typed-record boundary/CSVs](../../experiments/p-asm-files/pointer-record-abi-20261015.md)
 first emits correct typed pointer prototypes but disassembly reveals a tail
 jump from each C export to the original body. Matching physical registers do

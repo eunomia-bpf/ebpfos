@@ -1,0 +1,186 @@
+function,previous_compiled,published_compiled,published_admitted,published_cause
+___migrate_enable,False,True,False,dependency not compiled
+__balance_push_cpu_stop,False,True,False,dependency not compiled
+__dequeue_entity,False,False,False,native-boundary: outside module function lacks a checked native binding
+__do_trace_cpu_idle,False,True,False,dependency not compiled
+__do_trace_ipi_send_cpu,False,True,False,dependency not compiled
+__do_trace_pelt_cfs_tp,False,True,False,dependency not compiled
+__do_trace_pelt_cfs_tp.4967,False,True,False,dependency not compiled
+__do_trace_pelt_dl_tp,False,True,False,dependency not compiled
+__do_trace_pelt_rt_tp,False,True,False,dependency not compiled
+__do_trace_pelt_se_tp,False,True,False,dependency not compiled
+__do_trace_sched_cpu_capacity_tp,False,True,False,dependency not compiled
+__do_trace_sched_dl_replenish_tp,False,True,False,dependency not compiled
+__do_trace_sched_dl_server_start_tp,False,True,False,dependency not compiled
+__do_trace_sched_dl_server_stop_tp,False,True,False,dependency not compiled
+__do_trace_sched_dl_throttle_tp,False,True,False,dependency not compiled
+__do_trace_sched_dl_update_tp,False,True,False,dependency not compiled
+__do_trace_sched_entry_tp,False,True,False,dependency not compiled
+__do_trace_sched_exit_tp,False,True,False,dependency not compiled
+__do_trace_sched_migrate_task,False,True,False,dependency not compiled
+__do_trace_sched_pi_setprio,False,True,False,dependency not compiled
+__do_trace_sched_set_need_resched_tp,False,True,False,dependency not compiled
+__do_trace_sched_set_state_tp,False,True,False,dependency not compiled
+__do_trace_sched_stat_runtime,False,True,False,dependency not compiled
+__do_trace_sched_switch,False,True,False,dependency not compiled
+__do_trace_sched_update_nr_running_tp,False,True,False,dependency not compiled
+__do_trace_sched_util_est_cfs_tp,False,True,False,dependency not compiled
+__do_trace_sched_util_est_se_tp,False,True,False,dependency not compiled
+__do_trace_sched_wait_task,False,True,False,dependency not compiled
+__do_trace_sched_wake_idle_without_ipi,False,True,False,dependency not compiled
+__do_trace_sched_wakeup,False,True,False,dependency not compiled
+__do_trace_sched_wakeup_new,False,True,False,dependency not compiled
+__do_trace_sched_waking,False,True,False,dependency not compiled
+__enqueue_entity,False,False,False,native-boundary: outside module function lacks a checked native binding
+__finish_swait,False,True,False,dependency not compiled
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,False,False,False,native-boundary: outside module function lacks a checked native binding
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,False,False,False,native-boundary: outside module function lacks a checked native binding
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__prepare_to_swait,False,True,False,other: pointer store: stored value is untrusted or expired
+__resched_curr,False,True,False,dependency not compiled
+__sched_setscheduler,False,True,False,dependency not compiled
+__schedule_bug,False,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+__set_cpus_allowed_ptr_locked,False,True,False,dependency not compiled
+__trace_set_current_state,False,True,False,dependency not compiled
+__x64_sys_nice,False,True,False,dependency not compiled
+__x64_sys_sched_getaffinity,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getattr,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getparam,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getscheduler,False,True,True,admitted
+__x64_sys_sched_rr_get_interval,False,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+__x64_sys_sched_setattr,False,True,False,dependency not compiled
+bit_wait,False,True,False,dependency not compiled
+bit_wait_io,False,True,False,dependency not compiled
+bit_wait_timeout,False,True,True,admitted
+call_cpuidle,False,True,True,admitted
+can_nice,False,True,False,ownership: # must be referenced or trusted
+check_same_owner,False,True,True,admitted
+cpu_idle_poll,False,True,False,dependency not compiled
+cpu_startup_entry,False,True,False,dependency not compiled
+cpu_util,False,True,False,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed
+default_idle_call,False,True,False,dependency not compiled
+dl_rq_change_utilization,False,True,False,ownership: # must be referenced or trusted
+dl_task_timer,False,True,False,dependency not compiled
+do_idle,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+do_sched_setscheduler,False,True,False,dependency not compiled
+do_task_dead,False,True,False,dependency not compiled
+do_wait_intr,False,True,False,dependency not compiled
+do_wait_intr_irq,False,True,False,dependency not compiled
+dump_cpu_task,False,False,False,native-boundary: outside module function lacks a checked native binding
+enqueue_task_dl,False,True,False,dependency not compiled
+find_get_task,False,True,False,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+finish_swait,False,True,False,dependency not compiled
+finish_task_switch,False,True,False,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+finish_wait,False,True,False,dependency not compiled
+get_wchan,False,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+housekeeping_init,False,False,False,native-boundary: outside module function lacks a checked native binding
+housekeeping_setup,False,False,False,native-boundary: outside module function lacks a checked native binding
+idle_inject_timer_fn,False,True,False,dependency not compiled
+inactive_task_timer,False,True,False,other: # is ptr_hrtimer invalid negative access: off=-#
+init_wait_entry,False,True,False,btf_metadata: pointer store: incompatible BTF pointee
+init_wait_var_entry,False,True,False,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+io_schedule,False,True,False,dependency not compiled
+io_schedule_finish,False,True,True,admitted
+io_schedule_prepare,False,True,True,admitted
+io_schedule_timeout,False,True,True,admitted
+kick_process,False,True,False,dependency not compiled
+migrate_disable,False,True,True,admitted
+migrate_enable,False,True,False,dependency not compiled
+migrate_task_rq_dl,False,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+out_of_line_wait_on_bit,False,True,False,dependency not compiled
+out_of_line_wait_on_bit_lock,False,True,False,dependency not compiled
+out_of_line_wait_on_bit_timeout,False,True,False,dependency not compiled
+partition_sched_domains,False,True,False,dependency not compiled
+perf_trace_ipi_send_cpu,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_ipi_send_cpumask,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_stop,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_stop_ret,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_work_execute_end,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_work_execute_start,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_work_queue_work,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_migrate_task,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_pi_setprio,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_prepare_exec,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_exec,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_exit,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_fork,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_template,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_wait,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_stat_runtime,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_switch,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_wake_idle_without_ipi,False,False,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_wakeup_template,False,True,False,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+play_idle_precise,False,True,False,dependency not compiled
+preempt_schedule_common,False,True,False,dependency not compiled
+preempt_schedule_irq,False,True,False,dependency not compiled
+preempt_schedule_notrace,False,True,False,dependency not compiled
+prepare_to_swait_event,False,True,False,dependency not compiled
+prepare_to_swait_exclusive,False,True,False,dependency not compiled
+prepare_to_wait,False,True,False,dependency not compiled
+prepare_to_wait_event,False,True,False,dependency not compiled
+prepare_to_wait_exclusive,False,True,False,dependency not compiled
+push_cpu_stop,False,True,False,dependency not compiled
+push_dl_task,False,True,False,dependency not compiled
+push_rt_task,False,True,False,dependency not compiled
+rt_mutex_post_schedule,False,True,True,admitted
+rt_mutex_pre_schedule,False,True,True,admitted
+rt_mutex_schedule,False,True,False,dependency not compiled
+sched_cpu_dying,False,True,False,dependency not compiled
+sched_cpu_wait_empty,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_domains_mutex_lock,False,True,True,admitted
+sched_domains_mutex_unlock,False,True,True,admitted
+sched_exec,False,False,False,native-boundary: outside module function lacks a checked native binding
+sched_fork,False,True,True,admitted
+sched_getaffinity,False,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+sched_init,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_init_debug,False,True,False,btf_metadata: pointer store: stored value is not a BTF pointer
+sched_init_smp,False,True,False,dependency not compiled
+sched_rr_handler,False,False,False,native-boundary: outside module function lacks a checked native binding
+sched_rt_handler,False,False,False,native-boundary: outside module function lacks a checked native binding
+sched_setaffinity,False,True,False,dependency not compiled
+sched_tick,False,True,False,dependency not compiled
+schedule,False,True,False,dependency not compiled
+schedule_idle,False,True,False,dependency not compiled
+schedule_tail,False,True,False,dependency not compiled
+select_task_rq_fair,False,True,False,dependency not compiled
+set_cpus_allowed_force,False,True,False,dependency not compiled
+show_state_filter,False,False,False,native-boundary: outside module function lacks a checked native binding
+sugov_exit,False,True,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+sugov_init,False,True,False,dependency not compiled
+sugov_limits,False,True,False,other: # cannot write into rdonly_untrusted_mem
+sugov_work,False,True,False,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+switched_to_dl,False,True,False,dependency not compiled
+sysrq_sched_debug_show,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+task_contending,False,True,False,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#"
+thread_group_cputime,False,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+trace_cpu_idle,False,True,False,dependency not compiled
+trace_event_raw_event_sched_process_wait,False,True,False,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_switch,False,True,False,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_raw_output_ipi_send_cpu,False,True,False,memory_bounds: access beyond BTF type bounds
+trace_raw_output_ipi_send_cpumask,False,True,False,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported
+trace_raw_output_sched_kthread_stop,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_kthread_stop_ret,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_kthread_work_execute_end,False,True,False,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_kthread_work_execute_start,False,True,False,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_kthread_work_queue_work,False,True,False,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_migrate_task,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_pi_setprio,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_prepare_exec,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_exec,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_exit,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_fork,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_template,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_wait,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_stat_runtime,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_switch,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+trace_raw_output_sched_wake_idle_without_ipi,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_wakeup_template,False,True,False,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+try_to_wake_up,False,True,False,dependency not compiled
+wait_for_common,False,True,False,dependency not compiled
+wait_for_common_io,False,True,False,dependency not compiled
+wait_task_inactive,False,True,False,dependency not compiled
+wait_woken,False,True,False,dependency not compiled
+wake_q_add_safe,False,False,False,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_up_q,False,True,False,dependency not compiled
+yield,False,True,False,dependency not compiled
