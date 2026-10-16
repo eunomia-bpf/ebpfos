@@ -1,0 +1,3 @@
+arm,function,first_load,offered_second_load,selected_cold_link,retained_first,selected_first_and_second_target_equal,actual_JIT_and_export_bytes_equal,offered_version_activated,all_residents
+compiled,sched_domains_mutex_lock,0,-22,0,True,True,True,False,254
+failure,sched_domains_mutex_lock,0,-22,0,True,True,True,False,254

@@ -43,6 +43,18 @@ def main():
     kvm = args.run / 'kvm'
     links = {r['function']: r for r in records(kvm / 'compiled/linked.csv.gz')
              if r['linked'] == '1'}
+    loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
+    retained = {name for name, row in loads.items()
+                if row.get('retained_first') == '1' and name in links}
+    # The offered update may have failed admission. Select the actual retained
+    # first graph, never publish the rejected second artifact as current.
+    selected_rows = {}
+    for row in prepared:
+        row = dict(row)
+        if row['function'] in retained:
+            row.pop('next_object', None)
+            row.pop('next_fields', None)
+        selected_rows[row['function']] = row
     assert old <= links.keys()
     total, new = len(links), links.keys() - old
     prior_rows = {r['function']: r for r in baseline}
@@ -50,7 +62,7 @@ def main():
     # Retain the tested second artifact, rather than silently exporting the
     # resident first version again after a successful paired update.
     updated = set()
-    for row in prepared:
+    for row in selected_rows.values():
         name = row['function']
         if row['status'] != 'emitted' or name not in old or name not in links:
             continue
@@ -75,9 +87,22 @@ def main():
             r['load_first'] != '0' or r['load_second'] != '0' for r in loads)
         own = {r['function']: r for r in records(folder / 'linked.csv.gz')
                if r['linked'] == '1'}
+        kept = {r['function'] for r in loads if r.get('retained_first') == '1'}
+        assert summary.get('retained_residents', 0) == len(kept)
         journal = records(folder / 'journal.csv.gz')
         if arm != 'native':
             assert own.keys() == links.keys()
+            assert kept == retained
+            versions = {r['function']: r for r in records(folder / 'versions.csv.gz')}
+            for name in kept:
+                load = next(r for r in loads if r['function'] == name)
+                assert load['load_first'] == load['cold_link'] == '0'
+                assert load['load_second'] != '0'
+                assert own[name]['first_target'] == own[name]['second_target']
+                version = versions[name]
+                assert version['first_object'] == version['second_object']
+                assert version['first_fields'] == version['second_fields']
+                assert version['first_btf_id'] == version['second_btf_id']
             assert summary['linked_in_place'] == summary['peak_active'] == total
             assert summary['rolled_back'] == total
             for wave in range(summary['waves']):
@@ -132,7 +157,8 @@ def main():
 
     members = {r['function'] for r in records(args.busybox)}
     write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,
-        updated=name in updated, jit_version=2 if name in updated else 1,
+        updated=name in updated, retained_first=name in retained,
+        jit_version=2 if name in updated and name not in retained else 1,
         canonical_BusyBox_member=name in members, execution_hits='not measured',
         per_function_differential='not measured', per_call_median_ns='',
         per_call_tail_ns='', binding_jump_instructions=1)
@@ -141,6 +167,7 @@ def main():
     prior = Counter(r['module'] for r in baseline)
     write(args.out / 'modules.csv', [dict(module=m, prior_linked=prior[m],
         linked_in_place=n, newly_linked=n-prior[m],
+        retained_first=sum(links[name]['module'] == m for name in retained),
         updated=sum(links[name]['module'] == m for name in updated), new_timing_samples=0)
         for m, n in sorted(modules.items())])
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
@@ -164,18 +191,22 @@ def main():
                     errors = [line for line in lines
                               if line.startswith(('image-link:', 'LLVM ERROR:'))]
                     reason = ' | '.join(errors or lines[-3:])
-        if name in loads and name not in links:
-            log = kvm / 'compiled' / (name + '-first.verifier.gz')
+        if name in loads and (name not in links or name in retained):
+            log = kvm / 'compiled' / (name + ('-second' if name in retained else '-first') + '.verifier.gz')
             if log.is_file():
                 reason = ' | '.join(read(log).decode(errors='replace').strip().splitlines()[-6:])
         outcomes.append(dict(function=name, source_file=candidates[name].get('source_file', ''),
             emitted=row['status'] == 'emitted', linked=name in links,
             newly_linked=name in new, updated=name in updated,
+            retained_first=name in retained,
+            offered_update='next_object' in row,
+            offered_update_accepted=(name in links and name not in retained)
+                if 'next_object' in row else '',
             stage=row.get('stage', ''), load_first=load.get('load_first', ''),
             load_second=load.get('load_second', ''), reason=reason))
     write(args.out / 'candidates.csv', outcomes)
     current = {r['function']: r for r in baseline}
-    for row in prepared:
+    for row in selected_rows.values():
         if row['function'] not in new | updated:
             continue
         source = Path(row.get('next_object', row['object'])).parent

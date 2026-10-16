@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+sched_domains_mutex_lock,6,rbx,0,0,0,0,False,False
+sched_domains_mutex_lock,7,r13,0,0,0,0,False,False
+sched_domains_mutex_lock,8,r14,0,0,0,0,False,False
+sched_domains_mutex_lock,9,r15,0,0,0,0,False,False

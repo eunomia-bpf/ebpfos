@@ -16,18 +16,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ['run', 'out', 'native']:
         parser.add_argument('--' + key, type=Path, required=True)
+    parser.add_argument('--execution-image', type=Path,
+                        help='Resolve JIT native calls in the actual L1 ELF; defaults to --native.')
     args = parser.parse_args()
     code = args.run / 'code'
     code.mkdir(exist_ok=True)
     with (args.out / 'functions.csv').open() as stream:
         roots = {r['function']: r.get('jit_version', '1') for r in csv.DictReader(stream)
-                 if r['newly_linked'] == 'True' or r.get('updated') == 'True'}
+                 if r['newly_linked'] == 'True' or r.get('updated') == 'True'
+                 or r.get('retained_first') == 'True'}
     native_symbols = {}
     for line in subprocess.check_output(
             ['llvm-nm-18', '-n', '--defined-only', str(args.native)], text=True).splitlines():
         cells = line.split()
         if len(cells) == 3 and cells[1] in ['t', 'T']:
             native_symbols[int(cells[0], 16)] = cells[2]
+    execution_symbols = {}
+    for line in subprocess.check_output(
+            ['llvm-nm-18', '-n', '--defined-only', str(args.execution_image or args.native)], text=True).splitlines():
+        cells = line.split()
+        if len(cells) == 3 and cells[1] in ['t', 'T']:
+            execution_symbols[int(cells[0], 16)] = cells[2]
     counts, rows, calls = [], [], []
 
     def record(root, name, form, text, size=None, addresses=None):
@@ -39,11 +48,12 @@ def main():
         for address, raw, instruction in body:
             target = ''
             encoded = bytes.fromhex(raw)
-            if len(encoded) == 5 and encoded[0] in [0xe8, 0xe9]:
-                destination = (address + 5 + int.from_bytes(
-                    encoded[1:5], 'little', signed=True)) % 2**64
+            if (len(encoded) == 5 and encoded[0] in [0xe8, 0xe9]) or (len(encoded) == 2 and encoded[0] == 0xeb):
+                destination = (address + len(encoded) + int.from_bytes(
+                    encoded[1:], 'little', signed=True)) % 2**64
+                image_symbols = execution_symbols if form.startswith('jit') or form == 'execution-native' else native_symbols
                 target = (addresses or {}).get(destination,
-                    native_symbols.get(destination, hex(destination)))
+                    image_symbols.get(destination, hex(destination)))
                 calls.append(dict(root=root, caller=name, form=form,
                     offset=address-base, target=target,
                     compiled_internal=destination in (addresses or {})))
@@ -73,13 +83,34 @@ def main():
                 binary.with_suffix('.asm.gz').write_bytes(gzip.compress(text.encode()))
                 record(root, name, form, text, size, addresses)
         names.update(r['target'] for r in calls if r['root'] == root and
-                     r['form'] in ['jit', 'jit-before'] and r['target'] in native_symbols.values())
-        for name in sorted(names):
+                     r['form'] in ['jit', 'jit-before'] and r['target'] in execution_symbols.values())
+        pending = sorted(names)
+        dumped = set()
+        while pending:
+            name = pending.pop(0)
+            if name in dumped:
+                continue
+            dumped.add(name)
             text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
                 '--disassemble=' + name, str(args.native)], text=True)
             (code / (root + '-native-' + name + '.asm.gz')).write_bytes(
                 gzip.compress(text.encode()))
             record(root, name, 'native', text)
+            if args.execution_image:
+                text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
+                    '--disassemble=' + name, str(args.execution_image)], text=True)
+                (code / (root + '-execution-native-' + name + '.asm.gz')).write_bytes(
+                    gzip.compress(text.encode()))
+                record(root, name, 'execution-native', text)
+            # Follow a straight-line native tail forwarder to its real body.
+            # Do not present its four setup instructions as the whole slow path.
+            body = list(instructions(text))
+            if body and re.match(r'jmp\s', body[-1][2]) and all(
+                    not re.match(r'(j\w*|call\w*|ret\w*)\s', instruction)
+                    for _, _, instruction in body[:-1]):
+                match = re.search(r'<([^>+]+)>', body[-1][2])
+                if match and match[1] not in dumped:
+                    pending.append(match[1])
 
     # Decode instruction boundaries before crediting caller edges. A raw E8
     # byte inside another instruction is not a call site.
@@ -101,6 +132,10 @@ def main():
         text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
             '--disassemble=' + name, str(args.native)], text=True)
         (code / ('caller-' + name + '.asm.gz')).write_bytes(gzip.compress(text.encode()))
+        if args.execution_image:
+            text = subprocess.check_output(['objdump', '-d', '--insn-width=16',
+                '--disassemble=' + name, str(args.execution_image)], text=True)
+            (code / ('caller-execution-' + name + '.asm.gz')).write_bytes(gzip.compress(text.encode()))
     for name, data in [('code-counts', counts), ('instructions', rows),
                        ('calls', calls), ('native-callers', callers)]:
         assert data, name

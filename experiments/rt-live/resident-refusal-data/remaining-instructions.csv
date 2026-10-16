@@ -1,0 +1,20 @@
+function,offset,bytes,instruction,origin,path,removed
+sched_domains_mutex_lock,0,f30f1efa,endbr64,duplicate landing after retained native-entry landing,both mutex branches,False
+sched_domains_mutex_lock,9,0f1f00,nopl   (%rax),stock JIT padding,both mutex branches,False
+sched_domains_mutex_lock,12,55,push   %rbp,stock JIT frame push,both mutex branches,False
+sched_domains_mutex_lock,13,4889e5,"mov    %rsp,%rbp",stock JIT frame setup,both mutex branches,False
+sched_domains_mutex_lock,16,f30f1efa,endbr64,additional JIT landing,both mutex branches,False
+sched_domains_mutex_lock,29,4889c7,"mov    %rax,%rdi",argument/register copy,both mutex branches,False
+sched_domains_mutex_lock,32,48c7c65821e081,"mov    $0xffffffff81e02158,%rsi",absolute global address instead of native RIP-relative operand,both mutex branches,False
+sched_domains_mutex_lock,47,4885c0,"test   %rax,%rax",explicit comparison instead of native atomic flags,both mutex branches,False
+sched_domains_mutex_lock,64,c9,leave,stock JIT frame teardown,both mutex branches,False
+__ebpfos_native_member___mutex_lock_slowpath,0,f30f1efa,endbr64,independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,9,0f1f00,nopl   (%rax),independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,12,55,push   %rbp,independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,13,4889e5,"mov    %rsp,%rbp",independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,16,f30f1efa,endbr64,independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,20,e8f7d65ae1,call   0xffffffff815d6160,independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,25,c9,leave,independently checked native forwarding boundary,slow path only,False
+__ebpfos_native_member___mutex_lock_slowpath,26,c3,ret,independently checked native forwarding boundary,slow path only,False
+original source entry,4,E9 rel32 (actual bytes in entry-bytes.csv),direct JMP to retained verified code,binding resolved at cold switch,both mutex branches,False
