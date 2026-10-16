@@ -1,0 +1,11 @@
+check,count,result
+retained scheduler units,30,30 checked imports; 30 normalized body diffs zero; 30 BPF objects; no bound relocations
+initializer/import/ABI controls,80,pass; five unrelated inline-assembly suites and static_call_controls excluded
+pipeline and graph controls,7,pass
+registry fixtures,3,"pass; 3/4/4 bindings, source keys and target metadata preserved"
+publication states,3,add/xor/add: executable IR identical for seven functions each
+legacy pointer registry,1,republication passes
+native-host differential,8,16 outputs; zero differences; diagnostic only
+aggregate static suite,1,baseline formal-metadata completeness assertion also fails; baseline/candidate JSON equal
+aggregate native suite,1,unchanged importer fails inline-control byte-idempotence assertion before static plugin runs
+KVM admission and closure,0,not run; WK owns next measurement

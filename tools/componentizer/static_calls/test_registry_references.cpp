@@ -39,7 +39,12 @@ int main(int argc,char **argv) {
  auto *array=cast<ArrayType>(bindings->getValueType());
  for(unsigned index=0;index<array->getNumElements();++index) {
    auto *row=cast<ConstantStruct>(bindings->getInitializer()->getAggregateElement(index));
-   auto *entry=cast<Function>(row->getOperand(0));
+   auto *entryReference=cast<ConstantStruct>(row->getOperand(0));
+   auto identity=cast<ConstantInt>(entryReference->getOperand(0))->getZExtValue();
+   auto prototype=cast<ConstantInt>(entryReference->getOperand(1))->getZExtValue();
+   if(!references.count(identity) || references.at(identity).first!=prototype)return 1;
+   auto *entry=references.at(identity).second;
+   if(prototype!=cast<ConstantInt>(row->getOperand(4))->getZExtValue())return 1;
    auto *key=cast<GlobalVariable>(row->getOperand(1));
    if(!sourceKeys.count(key) || sourceKeys.at(key)!=key->getInitializer())return 1;
    auto *list=cast<GlobalVariable>(row->getOperand(6));
@@ -62,7 +67,7 @@ int main(int argc,char **argv) {
    ++rows;
  }
  for(auto [identity,reference]:references)if(auto *global=ebpfos::native_set::nativeDataInitializer(*reference.second))
-   if(global->getSection()==".ebpfos.binding.targets")return 1;
+   if(global->getSection()==".ebpfos.binding.targets" || global==bindings)return 1;
  if(verifyModule(*module,&errs()) || !rows || !targets)return 1;
  outs()<<formatv("{0}\n",json::Value(json::Object{{"bindings",rows},{"targets",targets},
    {"references",int64_t(references.size())},{"empty_target_sets",empty},

@@ -1092,3 +1092,5 @@ and [complete 1,087-dispatch/255-reference requests](../experiments/sc-static-ca
 retain every earlier request. Six native C cases/1,542 host pairs and generated
 BPF callers validate this ABI only; actual-image registration, original source
 admission and closure remain WK/P obligations. No new KOperation or verifier change.
+
+SC scheduler static bindings, 2026-10-16: [28 existing per-entry choices](../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016-entries.csv) retain P's original mutable assembly trampolines; no stock BPF helper implements these binding-specific updates and dispatch semantics. No new registration is requested. [The scoped check/CSVs](../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016.md) resolves30 final-unit calls only after source initializer obligations clear; ordinary image/ABI/contract checks and verifier checks remain required.

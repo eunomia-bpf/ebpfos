@@ -1,0 +1,12 @@
+path,bytes,sha256
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux,71578000,7e8b1c36b54005bf70ae32abb0fec8da9dc9558c9fe7a76dbb90065b404019db
+/workspaces/repository/.build/sc-binding-registry-20261016/types.so,8435872,5997719bb9f31f6e52e2fabc919111066fc90a6c3232fa35a4924f232a1eb61b
+/workspaces/repository/.build/sc-binding-registry-20261016/bindings.so,9706288,560bb29b806b9ed5d3b71cbd7e03e4ab2a7606c629ee67415cdaa8becd5599b6
+/workspaces/repository/.build/sc-binding-registry-20261016/native.def,4241,bd91b2d4a7cc28a23418c9a0cf5651582cf69761f021c8008f03dff9407c0245
+/workspaces/repository/.build/sc-binding-registry-20261016/source/tools/componentizer/btf_type_pass.cpp,167526,fb8d98ddaab4f05386bfcce5ccc8e6f9c4f91c660788c8230f10130d0f68af71
+/workspaces/repository/.build/sc-binding-registry-20261016/source/tools/componentizer/static_calls/pass.cpp,174995,5708c254747f9116f481c224f0d7bddcc3b9da541e1d3c4b5e0f79497c0fc56d
+/workspaces/repository/experiments/wk-whole-kernel/run.py,101912,d8469d1d21c1e76a8d87ced49c885742f3e04e916607e7e945c406619903b7c7
+/workspaces/repository/experiments/wk-whole-kernel/per_function_native.py,3913,7b5eb4ace0fb851142809226ac766adac707636ee2694a5733e557723c7354d7
+/workspaces/repository/experiments/wk-whole-kernel/test_pipeline.py,8534,6df44e973d83ebdd0e8c86f3494a840a6dbcedecc4c947b21c56f3d290e0b202

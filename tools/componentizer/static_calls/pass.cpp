@@ -2790,7 +2790,8 @@ struct Lower:PassInfoMixin<Lower> {
     // BTF prototype, selected initial target and every candidate dependency.
     // Publication consumes this data; calls do not load or look up the table.
     auto *ptr=PointerType::getUnqual(c);
-    auto *record=StructType::create(c,{ptr,ptr,ptr,ptr,Type::getInt32Ty(c),Type::getInt32Ty(c),ptr,Type::getInt32Ty(c)},"ebpfos.binding.entry");
+    ebpfos::StaticTargetReferences targetReferences(m);
+    auto *record=StructType::create(c,{targetReferences.type,ptr,ptr,ptr,Type::getInt32Ty(c),Type::getInt32Ty(c),ptr,Type::getInt32Ty(c)},"ebpfos.binding.entry");
     SmallVector<Constant *> table;
     SmallVector<GlobalVariable *> candidateTables;
     unsigned lowered=0,blocked=0;json::Array bindingRows;
@@ -2840,7 +2841,11 @@ struct Lower:PassInfoMixin<Lower> {
       targetTable->setSection(".ebpfos.binding.targets");
       candidateTables.push_back(targetTable);
       Constant *initial=b.initial && isa<Constant>(b.initial) ? cast<Constant>(b.initial) : ConstantPointerNull::get(ptr);
-      table.push_back(ConstantStruct::get(record,{entry,key,initial,initial,integer(b.proto),integer(complete),targetTable,integer(pointers.size())}));
+      // Registry bookkeeping names a code export, not a runtime stored
+      // function address. In particular it must not create an initializer
+      // obligation for a binding subsequently imported as a native kfunc.
+      // Actual source stores/references still name the function itself.
+      table.push_back(ConstantStruct::get(record,{targetReferences.reference(*entry,b.proto),key,initial,initial,integer(b.proto),integer(complete),targetTable,integer(pointers.size())}));
       for(auto *call:b.calls) {
         if(call->getFunctionType()!=entry->getFunctionType() || call->getCallingConv()!=entry->getCallingConv())report_fatal_error("static-call site differs from binding prototype");
         call->setCalledFunction(entry);call->setMetadata("ebpfos.binding",description);++lowered;
@@ -2854,7 +2859,6 @@ struct Lower:PassInfoMixin<Lower> {
     for(auto [trampoline,entry]:references)ebpfos::replaceBindingReferences(*trampoline,*entry);
     // Build dependency references after replacing trampoline values: a
     // candidate can itself denote another binding and must name that entry.
-    ebpfos::StaticTargetReferences targetReferences(m);
     targetReferences.replaceTargetArrays(candidateTables,[&](Function *target){return a.prototype(target);});
     targetReferences.publish();
     if(const char *report=std::getenv("EBPFOS_STATIC_BINDINGS_OUT")) {
@@ -2912,7 +2916,12 @@ struct Bind:PassInfoMixin<Bind> {
         for(auto &row:array->operands()) {
           auto *record=cast<ConstantStruct>(row);SmallVector<Constant *> fields;
           for(auto &field:record->operands())fields.push_back(cast<Constant>(field));
-          if(fields[0]==entry)fields[3]=target;
+          bool selects=fields[0]==entry; // Previously serialized registries.
+          if(auto *reference=dyn_cast<ConstantStruct>(fields[0]))
+            selects=reference==ConstantStruct::get(reference->getType(),{
+              ConstantInt::get(Type::getInt64Ty(m.getContext()),ebpfos::sourceFunctionIdentity(*entry)),
+              fields[4]});
+          if(selects)fields[3]=target;
           rows.push_back(ConstantStruct::get(cast<StructType>(record->getType()),fields));
         }
         table->setInitializer(ConstantArray::get(cast<ArrayType>(array->getType()),rows));

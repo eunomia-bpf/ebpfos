@@ -161,3 +161,7 @@ leave the ledger; callback producer records and source operands stay identical.
 Nine controls retain unknown public ranges and cyclic paths. The producer's
 separate symbol failure and image target-set openness remain, with no KVM gain.
 Raw: `results/sc-public-effect-guards-20261014/`.
+
+## Publication pointers delayed valid native bindings, 2026-10-16
+
+The [28-binding scheduler check/CSVs](../../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016.md) finds two distinct stored-address obligations: generated publication-entry pointers and live source tracepoint initializers. Emit the former as the existing typed export references; keep the latter refused until normal kernel-storage lowering retires their source allocation. Retry the unchanged image/ABI/contract importer afterwards and refresh the actual native graph. All30 retained final units resolve their registered mutable trampolines, preserve executable IR modulo that validated alias and generate BPF objects. The80 importer controls retain live-initializer/ABI refusals. This is host compiler evidence; WK admission and closure remain pending. Raw `results/sc-binding-registry-20261016/`.

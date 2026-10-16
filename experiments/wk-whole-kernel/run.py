@@ -526,7 +526,14 @@ def stages(build, source, work):
         # Emit stock BPF escapes after source-x86 checks and proven loop
         # bounds. Preserve whole-function state; unknown loops fail explicitly.
         *([('loop-checks', ['loop-counts'], 'ebpfos-checked-loop-backedges,verify')] if KERNEL_BUILD else []),
-    ]
+    ] + ([
+        # Source function addresses can initially occur in live Linux object
+        # initializers. Kernel-storage lowering later redirects those users
+        # to the original allocation and retires the source witness. Retry
+        # the ordinary image/ABI/contract checks after that obligation clears;
+        # a still-live initializer remains refused by the same importer.
+        ('native-reconcile', ['types'], 'ebpfos-native-set,verify'),
+    ] if NATIVE_SET or NATIVE_UNITS else [])
 
 
 def lower(build, source, work, logdir, planned=None, stage_complete=None):

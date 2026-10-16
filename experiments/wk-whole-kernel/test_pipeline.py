@@ -4,12 +4,45 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from pipeline import recorded_stages, discard_changed_preparations
 import run
 
 
 class PipelineRecovery(unittest.TestCase):
+    def test_native_retry_follows_initializer_retirement(self):
+        # Module cuts provide their own per-function subsets and do not use
+        # NativeUnits. The registered native set still needs the late retry.
+        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/set.def')),patch.object(run,'NATIVE_UNITS',None):
+            stages=run.stages(None,None,None)
+        self.assertEqual(stages[-1],('native-reconcile',['types'],'ebpfos-native-set,verify'))
+        self.assertLess([s[0] for s in stages].index('kernel-globals'),len(stages)-1)
+        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',None),patch.object(run,'NATIVE_UNITS',None):
+            self.assertNotIn('native-reconcile',[s[0] for s in run.stages(None,None,None)])
+
+    def test_native_graph_observes_late_checked_import(self):
+        from per_function_native import NativeUnits
+        boundary=NativeUnits.__new__(NativeUnits)
+        boundary.names={7:'caller'};boundary.local=SimpleNamespace(graph=None)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def inventory(build,output,directory,log,kind):
+                directory.mkdir(exist_ok=True)
+                callee='bound' if output.name=='early.bc' else 'registered'
+                native='' if callee=='bound' else callee
+                (directory/'functions-0.tsv').write_text(
+                    'function\tcallees\tnative_callees\tnative_entry\n'+
+                    f'caller\t{callee}\t{native}\t\n')
+                return 0,''
+            runner=SimpleNamespace(inventory_table=inventory,packed=lambda *args:None)
+            completed=boundary.capture_graph(runner,root,root,root/'7')
+            completed('native-boundary',root/'early.bc')
+            self.assertEqual(boundary.local.graph['callees'],'bound')
+            completed('native-reconcile',root/'late.bc')
+            self.assertEqual(boundary.local.graph['native_callees'],'registered')
+            self.assertEqual(boundary.local.graph['id'],'7')
+
     def test_kernel_storage_follows_assembly_and_precedes_optimization(self):
         with patch.object(run,'FROZEN_STAGES',None):
             stages=run.stages(None,None,None)
