@@ -57,3 +57,8 @@ snapshot, actual tools, native linker object and definitions; `orchestration.zip
 contains orchestration and runtime binaries. Both producer images are retained
 compressed. Archive readback passes. Setup failures and the corrected source
 snapshot/plugin path are retained; none receives admission credit.
+
+After the verified result was pushed in `ef19bc937`, the sole owned SCH build
+tree was removed. All267 handoff triples and the execution image remain present;
+zero SCH build trees remain. [Retirement](retirement.csv). Borrowed P/RT builds
+are untouched. File-path counts do not claim reclaimed filesystem bytes.
