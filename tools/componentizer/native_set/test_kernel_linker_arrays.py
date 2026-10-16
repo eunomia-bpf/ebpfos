@@ -28,11 +28,14 @@ def main():
     cases=[('count-'+str(n),n)for n in (1,2,3,5,7,9)]
     cases += [('writable',3)]
     cases += [('defined-objects',3),('defined-missing-var',3)]
+    cases += [('mixed-defined-'+str(n),n)for n in (2,3,5,7,9)]
+    cases += [('mixed-writable',3),('mixed-missing-var',3)]
     cases += [(n,3)for n in ('gap','alias','executable','wrong-size','wrong-offset','missing-var','different-type','variable-contract','source-contract','source-layout','step-two','extra-step-use','signed-bound','nonempty-boundary')]
     rows=[]
     for mode,n in cases:
-        d=a.out/mode;d.mkdir(exist_ok=True);positive=mode.startswith('count-')or mode in ('writable','defined-objects')
-        asm=['.section .data.walk,"aw"'if mode=='writable'else '.section .text.walk,"ax"'if mode=='executable'else '.section .rodata.walk,"a"','.balign 8','.global walk_begin','walk_begin:']
+        d=a.out/mode;d.mkdir(exist_ok=True);positive=mode.startswith(('count-','mixed-defined-'))or mode in ('writable','defined-objects','mixed-writable')
+        writable=mode in ('writable','mixed-writable')
+        asm=['.section .data.walk,"aw"'if writable else '.section .text.walk,"ax"'if mode=='executable'else '.section .rodata.walk,"a"','.balign 8','.global walk_begin','walk_begin:']
         for i in range(n):
             if mode=='gap'and i==1:asm.append('.quad 0')
             asm += [f'.local item_{i}',f'.type item_{i},@object',f'item_{i}:',f'.quad {i+1}',f'.size item_{i},8']
@@ -62,9 +65,9 @@ def main():
         other=add('different_entry',4,8,struct.pack('<III',string('value'),word,0),1)
         cells=[]
         for i in range(n):
-            if mode in ('missing-var','defined-missing-var')and i==1:continue
+            if mode in ('missing-var','defined-missing-var','mixed-missing-var')and i==1:continue
             name=f'item_{i}';section,offset,size=syms[name]
-            var=add(name,14,other if mode=='different-type'and i==1 else record if mode=='writable'else qualified,struct.pack('<I',0))
+            var=add(name,14,other if mode=='different-type'and i==1 else record if writable else qualified,struct.pack('<I',0))
             if mode=='variable-contract'and i==1:add('additional_contract',17,var,struct.pack('<i',-1))
             cells.append((var,offset+(1 if mode=='wrong-offset'and i==1 else 0),size-(1 if mode=='wrong-size'and i==1 else 0)))
         add(section,15,sections[section][0][5],b''.join(struct.pack('<III',*c)for c in cells),len(cells))
@@ -78,7 +81,7 @@ def main():
         boundary=1 if mode=='nonempty-boundary'else 0
         annotation=', annotations: !20'if mode=='source-contract'else ''
         operation = ('%next_value = add i64 %value, 1\n store i64 %next_value, ptr %field'
-            if mode=='writable'else '%extra = load i64, ptr %field\n %term = add i64 %value, %extra'
+            if writable else '%extra = load i64, ptr %field\n %term = add i64 %value, %extra'
             if mode=='count-9'else '%odd = and i64 %value, 1\n %take = icmp ne i64 %odd, 0\n %term = select i1 %take, i64 %value, i64 0'
             if mode=='count-7'else '')
         expected = (n-1)*n//2 if mode=='count-3'else 16 if mode=='count-7'else n*(n+1) if mode=='count-9'else n*(n+1)//2
@@ -123,7 +126,7 @@ exit:
 !4 = !{{!5}}
 !5 = !DIDerivedType(tag: DW_TAG_member, name: "value", scope: !3, baseType: !2, size: 64)
 !6 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !3)
-!7 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !{3 if mode=='writable'else 6}, size: 64)
+!7 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !{3 if writable else 6}, size: 64)
 !8 = !DISubroutineType(types: !9)
 !9 = !{{!2}}
 !10 = distinct !DISubprogram(name: "walk", scope: !1, file: !1, line: 1, type: !8, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)
@@ -134,18 +137,20 @@ exit:
 !21 = !{{!"btf_decl_tag", !"extra contract"}}
 !22 = !DILocation(line: 1, column: 1, scope: !10)
 '''
-        if mode.startswith('defined-'):
+        if mode.startswith(('defined-','mixed-')):
             # A whole unit owns definitions; the earlier per-function cut
             # supplied declarations. Native storage must still win over the
             # deliberately different source initializers before loop lowering.
-            declarations=''.join(f'@item_{i} = internal constant %struct.entry {{ i64 999 }}, !dbg !{100+i}\n'for i in range(n))
-            declarations+='@llvm.compiler.used = appending global ['+str(n)+' x ptr] ['+', '.join(f'ptr @item_{i}'for i in range(n))+'], section "llvm.metadata"\n'
+            defined=1 if mode.startswith('mixed-')else n
+            qualifier='global'if writable else 'constant'
+            declarations=''.join(f'@item_{i} = internal {qualifier} %struct.entry {{ i64 999 }}, !dbg !{100+i}\n'for i in range(defined))
+            declarations+='@llvm.compiler.used = appending global ['+str(defined)+' x ptr] ['+', '.join(f'ptr @item_{i}'for i in range(defined))+'], section "llvm.metadata"\n'
             source=source.replace('declare void @llvm.dbg.value',declarations+'declare void @llvm.dbg.value',1)
             source=source.replace('emissionKind: FullDebug)','emissionKind: FullDebug, globals: !90)',1)
-            source+='\n!90 = !{'+', '.join('!'+str(100+i)for i in range(n))+'}\n'
-            for i in range(n):
+            source+='\n!90 = !{'+', '.join('!'+str(100+i)for i in range(defined))+'}\n'
+            for i in range(defined):
                 source+=f'!{100+i} = !DIGlobalVariableExpression(var: !{200+i}, expr: !DIExpression())\n'
-                source+=f'!{200+i} = distinct !DIGlobalVariable(name: "item_{i}", scope: !0, file: !1, line: 1, type: !6, isLocal: true, isDefinition: true)\n'
+                source+=f'!{200+i} = distinct !DIGlobalVariable(name: "item_{i}", scope: !0, file: !1, line: 1, type: !{3 if writable else 6}, isLocal: true, isDefinition: true)\n'
         (d/'source.ll').write_text(source)
         env=dict(os.environ,EBPFOS_TYPE_BTF=str((d/'image').resolve()))
         result=run(mode+'-transform',['opt-18','-load-pass-plugin='+str(a.plugin),'-passes=ebpfos-native-kernel-globals,verify',d/'source.ll','-o',d/'after.bc'],True,env)
@@ -156,16 +161,18 @@ exit:
         if positive:
             run(mode+'-text',['llvm-dis-18',d/'after.bc','-o',d/'after.ll'])
             after=(d/'after.ll').read_text();assert after.count('section ".ksyms"')==n
-            if mode=='writable':assert after.count('external global %struct.entry')==n
+            if writable:assert after.count('external global %struct.entry')==n
             assert 'kernel.object.index = phi i32'in after and 'kernel.object.next = add nuw i32'in after
             assert f'icmp {predicate} i32 %kernel.object.next, {n}'in after
             assert not any('load'in x and ('@walk_begin'in x or '@walk_end'in x)for x in after.splitlines())
+            run(mode+'-repeat',['opt-18','-load-pass-plugin='+str(a.plugin),'-passes=ebpfos-native-kernel-globals,verify',d/'after.bc','-o',d/'repeat.bc'],env=env)
+            run(mode+'-idempotent',['llvm-diff-18',d/'after.bc',d/'repeat.bc'])
             # A host differential checks transformation semantics only. It is
             # never reported as kernel execution or verifier admission.
             (d/'renamed.ll').write_text(after.replace('@walk(', '@after_walk('))
             run(mode+'-original-object',['llc-18','-filetype=obj',d/'source.ll','-o',d/'original.o'])
             run(mode+'-after-object',['llc-18','-filetype=obj',d/'renamed.ll','-o',d/'after.o'])
-            if mode=='writable':
+            if writable:
                 declarations=''.join(f'extern unsigned long item_{i};'for i in range(n))
                 reset=''.join(f'item_{i}={i+1};'for i in range(n))
                 checks=''.join(f'if(item_{i}!={i+2})return 2;'for i in range(n))

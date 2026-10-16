@@ -1,0 +1,16 @@
+symbol,section,var,btf_offset,btf_size,elf_offset,elf_size,matches
+__mod_device_table__kmod_psmouse__serio__psmouse_serio_ids,.data,31620,880764,12,,,missing symbol
+__mod_device_table__kmod_ac__acpi__ac_device_ids,.rodata,31609,602560,64,,,missing symbol
+__mod_device_table__kmod_button__acpi__button_device_ids,.rodata,31612,602816,192,,,missing symbol
+__mod_device_table__kmod_fan__acpi__fan_device_ids,.rodata,31613,603392,352,,,missing symbol
+__mod_device_table__kmod_processor__acpi__processor_device_ids,.rodata,31619,603856,96,,,missing symbol
+__mod_device_table__kmod_thermal__acpi__thermal_device_ids,.rodata,31621,604384,64,,,missing symbol
+__mod_device_table__kmod_battery__acpi__battery_device_ids,.rodata,31611,604880,96,,,missing symbol
+__mod_device_table__kmod_keyboard__input__kbd_ids,.rodata,31618,620272,600,,,missing symbol
+__mod_device_table__kmod_8250__acpi__acpi_platform_serial_table,.rodata,31607,632992,64,,,missing symbol
+__mod_device_table__kmod_8250__pnp__pnp_dev_table,.rodata,31608,633280,2464,,,missing symbol
+__mod_device_table__kmod_i8042__pnp__pnp_kbd_devids,.rodata,31616,646416,256,,,missing symbol
+__mod_device_table__kmod_i8042__pnp__pnp_aux_devids,.rodata,31615,646672,192,,,missing symbol
+__mod_device_table__kmod_atkbd__serio__atkbd_serio_ids,.rodata,31610,647824,16,,,missing symbol
+__mod_device_table__kmod_intel_pstate__x86cpu__intel_pstate_cpu_ids,.rodata,31617,655312,696,,,missing symbol
+__mod_device_table__kmod_hid_generic__hid__hid_table,.rodata,31614,670304,48,,,missing symbol

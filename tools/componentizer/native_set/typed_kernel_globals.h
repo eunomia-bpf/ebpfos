@@ -18,6 +18,7 @@
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/ValueMap.h"
 #include "llvm/Support/JSON.h"
 
 namespace ebpfos::native_set {
@@ -248,11 +249,13 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   SmallVector<DIGlobalVariableExpression *,16> added;
   bool boundCpuOffsets=false;
   SmallPtrSet<GlobalVariable *,16> boundGlobals;
-  for(GlobalVariable &global:make_early_inc_range(module.globals())) {
+  ValueMap<GlobalVariable *,bool> inspected;
+  auto bindGlobal=[&](GlobalVariable &global) {
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
     if(source.empty() || global.use_empty() || global.getSection()==".ksyms" ||
-        global.getSection().contains("percpu") || global.getSection()==".maps")continue;
+        global.getSection().contains("percpu") || global.getSection()==".maps")return;
+    if(!inspected.insert({&global,true}).second)return;
     std::string refusal;
     std::string symbol=global.getName().str();bool capture=false;
     if(auto *record=ebpfos::sourceGlobalMetadata(global,"ebpfos.runtime.capture")) {
@@ -333,7 +336,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       }
     }
     if(!refusal.empty()) {
-      rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});continue;
+      rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});return;
     }
     GlobalVariable *bound=&global;
     if(view) {
@@ -378,6 +381,17 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       row->insert({"checked_loads",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->loads.size()):0});
       row->insert({"widened_stores",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->stores.size()):0});
     }
+  };
+  for(GlobalVariable &global:make_early_inc_range(module.globals()))bindGlobal(global);
+  // Binding a definition can make a linker span available. Its lowering may
+  // introduce further declarations, which need these same storage checks.
+  // Each successful lowering consumes a source pointer induction and creates
+  // only a scalar index, so this work finishes without an iteration cap.
+  // Already-inspected refusals are not promoted or counted again. ValueMap
+  // follows replacement/deletion when a storage view replaces a global.
+  while(unsigned linked=lowerKernelLinkerArrays(module,types,imagePath,storageMatches)) {
+    rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linked}});
+    for(GlobalVariable &global:make_early_inc_range(module.globals()))bindGlobal(global);
   }
   if(!exceptional.empty())component_link::invalidateFailureEffects(module,exceptional);
   debug.finalize();
@@ -390,11 +404,6 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       unit->replaceGlobalVariables(MDTuple::get(module.getContext(),retained));
     }
   }
-  // Whole units retain their own table definitions until the storage walk
-  // binds them. Revisit linker spans with those actual native declarations;
-  // keep every existing identity, extent, layout and loop check unchanged.
-  if(unsigned linked=lowerKernelLinkerArrays(module,types,imagePath,storageMatches))
-    rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linked}});
   if(cpuSources || boundCpuOffsets) {
     bool immutableOffsets=false;
     auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");

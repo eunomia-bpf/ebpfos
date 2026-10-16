@@ -1,0 +1,8 @@
+case,before_rc,after_passed
+mixed-defined-2,-6,True
+mixed-defined-3,-6,True
+mixed-defined-5,-6,True
+mixed-defined-7,-6,True
+mixed-defined-9,-6,True
+mixed-missing-var,-6,False
+mixed-writable,-6,True

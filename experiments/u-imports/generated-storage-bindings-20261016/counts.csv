@@ -1,0 +1,4 @@
+scope,roots,advanced,new_admissions_observed,lost_typed_bindings,before_errors,after_errors,before_storage_complete,after_storage_complete,body_appearances_equal
+sched,23,1,0,0,13,10,12,13,28
+current,13,0,0,0,16,16,0,0,18
+busybox,92,0,0,0,52,52,42,42,189
