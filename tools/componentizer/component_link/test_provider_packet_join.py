@@ -7,6 +7,7 @@ import os
 import subprocess
 from pathlib import Path
 from test_packet_imports import META
+from test_packet_layout_imports import sources as layout_sources
 
 
 def main():
@@ -95,6 +96,56 @@ int main(void) { for (unsigned long i=0;i<257;++i) {
         failures = json.loads(audit.stdout)['dependency_failures']
         assert failures == ([] if accepted else [dict(function='root', callee='provider',
                                                        reason='compiled_call_abi', status='packet_transport')])
+    # Independent BPF compilation exports C registers even when LLVM selected
+    # fastcc for the source's private call. Restore source positions first.
+    fast = caller.replace('call i64 @provider', 'call fastcc i64 @provider').replace(
+        '!13 i64 @provider', '!13 fastcc i64 @provider')
+    check('previous-fast-packet', fast, provider, False, a.previous)
+    direct = check('fast-packet-to-c', fast, provider, True)
+    text = run(['llvm-dis-18', direct / 'joined.bc', '-o', '-']).stdout
+    assert 'call i64 @provider(ptr %a, ptr %b, ptr %c, ptr %d)' in text
+    assert 'fastcc' not in text and 'inttoptr' not in text
+    (direct / 'oracle.c').write_text(oracle)
+    run(['clang-18', '-Wno-override-module', direct / 'linked.bc', direct / 'oracle.c', '-o', direct / 'native'])
+    run([direct / 'native'])
+    run(['llc-18', '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', direct / 'linked.bc', '-o', direct / 'program.o'])
+    host_pairs = 514
+    # The same proof also handles ordinary->packet and packet->packet layouts.
+    for label, before, after in [('ordinary', None, [0, 2]),
+                                  ('packet', [1], [0, 2]),
+                                  ('other-packet', [0, 2], [1])]:
+        source, body, chosen = layout_sources(3, before, after, 64)
+        source = source.replace('call i64 @provider', 'call fastcc i64 @provider').replace(
+            '!13 i64 @provider', '!13 fastcc i64 @provider')
+        d = check('fast-' + label + '-to-c-packet', source, body, True)
+        text = run(['llvm-dis-18', d / 'joined.bc', '-o', '-']).stdout
+        assert 'fastcc' not in text and 'inttoptr' not in text
+        run(['llvm-diff-18', d / 'provider.bc', d / 'linked.bc', 'provider'])
+        harness = '''extern unsigned long root(unsigned long *, unsigned long *, unsigned long);
+unsigned long produce(unsigned long x) { return x; }
+int main(void) { for(unsigned long i=0;i<257;++i) {
+ unsigned long a=i*37, b=i*59, x=i*18446744073709551557UL;
+ unsigned long old=CHOSEN;
+ if(root(&a,&b,x)!=old+(unsigned long)&a+(unsigned long)&b+x ||
+    a!=i*37+FIRST || b!=i*59+SECOND) return 1;
+} return 0; }
+'''.replace('CHOSEN', 'a' if chosen == 0 else 'b').replace(
+            'FIRST', str(int(chosen == 0))).replace('SECOND', str(int(chosen == 1)))
+        (d / 'oracle.c').write_text(harness)
+        run(['clang-18', '-O2', '-Wno-override-module', d / 'linked.bc', d / 'oracle.c', '-o', d / 'native'])
+        run([d / 'native'])
+        host_pairs += 257
+    for label, source, body in [
+        ('fast-native-boundary', fast.replace(') #0\nattributes', ') #0 section ".ksyms"\nattributes'), provider),
+        ('fast-host-boundary', fast.replace('target triple = "bpf"', 'target triple = "x86_64"'),
+         provider.replace('target triple = "bpf"', 'target triple = "x86_64"')),
+        ('fast-source-convention', fast.replace('!DISubroutineType(types:', '!DISubroutineType(cc: DW_CC_nocall, types:'),
+         provider.replace('!DISubroutineType(types:', '!DISubroutineType(cc: DW_CC_nocall, types:')),
+        ('reverse-convention', caller, provider.replace('define i64 @provider', 'define fastcc i64 @provider')),
+        ('fast-unknown-address', fast.replace('store i64 %word', 'store i64 17'), provider),
+        ('fast-site-convention', caller.replace('!13 i64 @provider', '!13 fastcc i64 @provider'), provider),
+    ]:
+        check(label, source, body, False, replace_native=True)
     for label, source, body in [
         ('missing-store', caller.replace(' store i64 %word, ptr %slot, align 8\n', ''), provider),
         ('scalar-address', caller.replace('store i64 %word', 'store i64 17'), provider),
@@ -133,9 +184,9 @@ int main(void) { for (unsigned long i=0;i<257;++i) {
                 assert '"ebpfos.scalar-tail"="r1,2,3;0:i64;"' in text
                 assert 'section ".ksyms"' not in text
             records.append(dict(case=mode, accepted=accepted, message=(result.stdout + result.stderr).strip()))
-    (a.out / 'summary.json').write_text(json.dumps(dict(controls=records, host_return_and_memory_pairs=257,
+    (a.out / 'summary.json').write_text(json.dumps(dict(controls=records, host_return_and_memory_pairs=host_pairs,
                                                      unchecked_join_semantics_failed=True, stock_BPF_codegen=True)))
-    print(json.dumps(dict(controls=len(records), host_return_and_memory_pairs=257)))
+    print(json.dumps(dict(controls=len(records), host_return_and_memory_pairs=host_pairs)))
 
 
 if __name__ == '__main__':

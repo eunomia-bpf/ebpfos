@@ -1,0 +1,54 @@
+group,case,expected,passed,detail
+packet-provider,previous-equal-pointer-list,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+packet-provider,restored,accept,True,"restored_packet_import provider calls=1
+compiled_import provider"
+packet-provider,previous-fast-packet,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+packet-provider,fast-packet-to-c,accept,True,"restored_packet_import provider calls=1
+compiled_import provider"
+packet-provider,fast-ordinary-to-c-packet,accept,True,"repacked_packet_import provider calls=1
+compiled_import provider"
+packet-provider,fast-packet-to-c-packet,accept,True,"repacked_packet_import provider calls=1
+compiled_import provider"
+packet-provider,fast-other-packet-to-c-packet,accept,True,"repacked_packet_import provider calls=1
+compiled_import provider"
+packet-provider,fast-native-boundary,refuse,True,incompatible compiled packet transport: provider
+packet-provider,fast-host-boundary,refuse,True,incompatible compiled packet transport: provider
+packet-provider,fast-source-convention,refuse,True,incompatible compiled packet transport: provider
+packet-provider,reverse-convention,refuse,True,incompatible compiled packet transport: provider
+packet-provider,fast-unknown-address,refuse,True,incompatible compiled packet transport: provider
+packet-provider,fast-site-convention,refuse,True,incompatible compiled packet transport: provider
+packet-provider,missing-store,refuse,True,incompatible compiled packet transport: provider
+packet-provider,scalar-address,refuse,True,incompatible compiled packet transport: provider
+packet-provider,volatile-store,refuse,True,incompatible compiled packet transport: provider
+packet-provider,captured-packet,refuse,True,incompatible compiled packet transport: provider
+packet-provider,source-mismatch,refuse,True,incompatible compiled packet transport: provider
+packet-provider,missing-source,refuse,True,incompatible compiled packet transport: provider
+packet-provider,site-descriptor,refuse,True,incompatible compiled packet transport: provider
+packet-provider,native-provider,accept,True,"restored_packet_import provider calls=1
+compiled_import provider"
+packet-provider,native-provider-bad-packet,refuse,True,incompatible compiled packet transport: provider
+packet-provider,unused-duplicate-loader,accept,True,"restored_packet_import provider calls=1
+compiled_import provider"
+packet-provider,needed-duplicate-provider,refuse,True,ambiguous compiled provider: provider
+ordinary-c,previous,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,direct,accept,True,"compiled_c_import provider calls=1
+compiled_import provider"
+ordinary-c,address-escape,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,source-field,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+ordinary-c,source-missing,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,source-convention,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,musttail,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,bundled,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,site-extension,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+ordinary-c,provider-extension,refuse,True,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1
+ordinary-c,native-boundary,accept,True,
+ordinary-c,same-fast,accept,True,compiled_import provider
+call-audit,equal,accept,True,[]
+call-audit,argument_order,refuse,True,"[{""callee"": ""callee"", ""function"": ""caller"", ""reason"": ""compiled_call_abi"", ""status"": ""physical_prototype""}]"
+call-audit,result_width,refuse,True,"[{""callee"": ""callee"", ""function"": ""caller"", ""reason"": ""compiled_call_abi"", ""status"": ""physical_prototype""}]"
+call-audit,arity,refuse,True,"[{""callee"": ""callee"", ""function"": ""caller"", ""reason"": ""compiled_call_abi"", ""status"": ""physical_prototype""}]"
+call-audit,calling_convention,refuse,True,"[{""callee"": ""callee"", ""function"": ""caller"", ""reason"": ""compiled_call_abi"", ""status"": ""calling_convention""}]"
+call-audit,__ebpfos_checked_status_p4990,refuse,True,"[{""callee"": ""__ebpfos_checked_status_p4990"", ""function"": ""caller"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]"
+call-audit,__ebpfos_checked_p4990,refuse,True,"[{""callee"": ""__ebpfos_checked_p4990"", ""function"": ""caller"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]"
+call-audit,__ebpfos_function_ref_native,accept,True,[]
+call-audit,ordinary_native,accept,True,[]

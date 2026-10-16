@@ -1,0 +1,5 @@
+function,input_id,source_file,before_join_rc,after_join_rc,calls_restored,caller_first_rc,provider_first_rc,bpf_codegen_rc,native_audit_rc,provider_body_diff_rc,input_sha256
+entity_eligible,3879,kernel/sched/fair.c,1,0,1,0,0,0,0,0,491b8e8a02af689701bc677c242b400f2564a3d8c17903969a5b24b189a7584e
+yield_task_fair,3889,kernel/sched/fair.c,1,0,1,0,0,0,0,0,079ea48434afbf7a01f369b882b90780eb9a66dc30d1e136beb64b206fabdd30
+can_migrate_task,3936,kernel/sched/fair.c,1,0,1,0,0,0,0,0,67a05410b81811a8d5d0573615e3884f557ad51c44207741a6caa452dbfc6fa1
+pick_next_entity,3941,kernel/sched/fair.c,1,0,5,0,0,0,0,0,cb9d67860ee375283aeb2f9675fddc31bcdd60b84a2611b05667dff27d5c65fb

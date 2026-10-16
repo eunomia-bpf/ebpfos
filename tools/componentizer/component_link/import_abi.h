@@ -348,7 +348,7 @@ static bool normalizeArgumentExtensions(Function &declaration,const Function &pr
 // unused words or private packet values can change their physical transport.
 inline Function *adapt(Function &declaration,Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
-    declaration.getCallingConv()!=provider.getCallingConv() ||
+    !packetCallingConvention(declaration,provider) ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
     !declaration.getSubprogram() || !provider.getSubprogram())return nullptr;
  bool complete=completeArgumentRecords(declaration) && completeArgumentRecords(provider);

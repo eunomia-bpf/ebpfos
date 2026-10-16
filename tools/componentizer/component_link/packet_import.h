@@ -29,6 +29,27 @@ static DISubroutineType *packetInputSignature(const Function &old,const Function
  }
  return logical[0]->getTypeArray().size()==logical[1]->getTypeArray().size() ? logical[1]:nullptr;
 }
+// LLVM may select fastcc for a private source call while its independently
+// compiled BPF provider exports C registers. Reconstruct the private packet
+// before changing that transport; an equal opaque-pointer list is insufficient.
+// Both retained source signatures must describe ordinary C. Native interfaces,
+// non-C source conventions and the reverse transition keep their exact ABI.
+static bool packetCallingConvention(const Function &old,const Function &provider) {
+ if(old.getCallingConv()==provider.getCallingConv())return true;
+ if(old.getCallingConv()!=CallingConv::Fast || provider.getCallingConv()!=CallingConv::C ||
+    old.isVarArg() || provider.isVarArg() || old.getAddressSpace() || provider.getAddressSpace() ||
+    old.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
+    !Triple(old.getParent()->getTargetTriple()).isBPF() ||
+    !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+    old.getFnAttribute("ebpfos.scalar-tail")==provider.getFnAttribute("ebpfos.scalar-tail") ||
+    (!old.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail")) ||
+    old.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs"))return false;
+ for(auto *function:{&old,&provider}) {
+  auto *signature=logicalSignature(*function);
+  if(!signature || signature->getCC()!=0)return false;
+ }
+ return true;
+}
 // A compiled BPF global normalizes its own narrow inputs. A caller's old
 // extension promise may therefore be stronger than that real provider needs,
 // including after packet selection changed argument positions. Keep InReg,
@@ -172,7 +193,7 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
  }
  if(proofs.empty())return nullptr;
  auto *entry=Function::Create(provider.getFunctionType(),old.getLinkage(),old.getAddressSpace(),"",old.getParent());
- entry->takeName(&old);entry->setCallingConv(old.getCallingConv());entry->setVisibility(old.getVisibility());
+ entry->takeName(&old);entry->setCallingConv(provider.getCallingConv());entry->setVisibility(old.getVisibility());
  entry->setDSOLocal(old.isDSOLocal());entry->setAttributes(provider.getAttributes());
  auto *scope=provider.getSubprogram();
  entry->setSubprogram(DISubprogram::get(old.getContext(),scope->getScope(),scope->getName(),
@@ -196,7 +217,7 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
     if(provider.getAttributes().hasParamAttr(index,kind))abi.addAttribute(kind);
    attrs[index]=AttributeSet::get(old.getContext(),abi);
   }
-  auto *next=builder.CreateCall(entry,args);next->setCallingConv(call->getCallingConv());
+  auto *next=builder.CreateCall(entry,args);next->setCallingConv(entry->getCallingConv());
   next->setAttributes(AttributeList::get(old.getContext(),
     call->getAttributes().getFnAttrs().removeAttribute(old.getContext(),"ebpfos.scalar-tail"),
     call->getAttributes().getRetAttrs(),attrs));
@@ -324,7 +345,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
  }
  if(proofs.empty())return nullptr;
  auto *entry=Function::Create(provider.getFunctionType(),old.getLinkage(),old.getAddressSpace(),"",old.getParent());
- entry->takeName(&old);entry->setCallingConv(old.getCallingConv());entry->setVisibility(old.getVisibility());
+ entry->takeName(&old);entry->setCallingConv(provider.getCallingConv());entry->setVisibility(old.getVisibility());
  entry->setDSOLocal(old.isDSOLocal());entry->setAttributes(provider.getAttributes());
  auto *scope=provider.getSubprogram();
  entry->setSubprogram(DISubprogram::get(old.getContext(),scope->getScope(),scope->getName(),
@@ -363,7 +384,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
   args.push_back(packet);AttrBuilder packetAttrs(old.getContext());
   packetAttrs.addAttribute(Attribute::ReadOnly);packetAttrs.addAttribute(Attribute::NoCapture);
   attrs.push_back(AttributeSet::get(old.getContext(),packetAttrs));
-  auto *next=builder.CreateCall(entry,args);next->setCallingConv(call->getCallingConv());
+  auto *next=builder.CreateCall(entry,args);next->setCallingConv(entry->getCallingConv());
   next->setAttributes(AttributeList::get(old.getContext(),call->getAttributes().getFnAttrs(),call->getAttributes().getRetAttrs(),attrs));
   next->removeFnAttr("ebpfos.scalar-tail");next->addFnAttr(provider.getFnAttribute("ebpfos.scalar-tail"));
   next->removeFnAttr(Attribute::Speculatable);next->removeFnAttr(Attribute::NoReturn);

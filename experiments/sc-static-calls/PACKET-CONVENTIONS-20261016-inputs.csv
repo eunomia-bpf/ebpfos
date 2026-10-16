@@ -1,0 +1,16 @@
+role,path,member,bytes,sha256
+caller_terminal_unit,.build/sc-packet-conventions-20261016/inputs/3879.bc,results/sch-entry-inputs-20261016-01/inputs.zip:frontier/3879/component/component-0.bc,17588,491b8e8a02af689701bc677c242b400f2564a3d8c17903969a5b24b189a7584e
+caller_terminal_unit,.build/sc-packet-conventions-20261016/inputs/3889.bc,results/sch-entry-inputs-20261016-01/inputs.zip:frontier/3889/component/component-0.bc,695216,079ea48434afbf7a01f369b882b90780eb9a66dc30d1e136beb64b206fabdd30
+caller_terminal_unit,.build/sc-packet-conventions-20261016/inputs/3936.bc,results/sch-entry-inputs-20261016-01/inputs.zip:frontier/3936/component/component-0.bc,609172,67a05410b81811a8d5d0573615e3884f557ad51c44207741a6caa452dbfc6fa1
+caller_terminal_unit,.build/sc-packet-conventions-20261016/inputs/3941.bc,results/sch-entry-inputs-20261016-01/inputs.zip:frontier/3941/component/component-0.bc,374532,cb9d67860ee375283aeb2f9675fddc31bcdd60b84a2611b05667dff27d5c65fb
+compiled_provider,results/sch-native-link-20261016-01/artifacts/vruntime_eligible/component-final.bc,,19848,b57a2e8db94802cf47dd65dccb7f6e13d4fec900cfca38ba6a0c0330deb5c008
+matching_native_ELF,results/sch-native-link-20261016-01/execution-image/vmlinux,,74406072,20746965c34b94bdb942648ed127f23402a1fdb207b14ba43b256196015b48ae
+compiled-imports-before,.build/sc-packet-conventions-20261016/compiled-imports-before,,180864,0d96748172b080ea1695bfbe9d19e69898446c0b804f14b3bc7d7dd39d3b5c02
+compiled-imports,.build/sc-packet-conventions-20261016/compiled-imports,,180864,0b0faf525d06414945525643e3233b48c041b7f6feb8fe1fc78fccdfb2ff405c
+component-link,.build/sc-packet-conventions-20261016/component-link,,681456,94ef81905519cfc11972babc26b297494a0da938eb50ccdaf7762875ec9cc978
+library-audit,.build/sc-packet-conventions-20261016/library-audit,,223312,74913a549853793bea4d8e4998a6d2c829a24a5152a95c9e53267495a495b3f6
+baseline_source,.build/sc-packet-conventions-20261016/import_abi.h.before,,22431,31450d3a11a9a114ec2a6e94261313f2e5bca489b7f8876a256da16d9c06ffa5
+baseline_source,.build/sc-packet-conventions-20261016/packet_import.h.before,,24553,729bbd7333e854d79319aa5ef27e9c221be7a3cf267113d4dc1783cfa5b8abf8
+tested_source,.build/sc-packet-conventions-20261016/source/tools/componentizer/component_link/import_abi.h,,22422,e500202e88995b0a6232eabe8289e35855e08ac04ccb4aef4bea6eda87205df5
+tested_source,.build/sc-packet-conventions-20261016/source/tools/componentizer/component_link/packet_import.h,,25946,6d671ffa74972ee78a615cdee82fb76d6cd54c9daded0442986642c2313a69ef
+tested_source,.build/sc-packet-conventions-20261016/source/tools/componentizer/component_link/test_provider_packet_join.py,,11347,0893dfb51f09d281a17d48e826dc87ef41a27a9dd1b77399f726fd87803a727f

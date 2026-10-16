@@ -1,0 +1,3 @@
+diagnostic,attempts,original_rc,resolution
+missing frozen libbpf headers,2,1,Freeze kernel/tools/lib and kernel/tools/include headers before build; both corrected tools build rc0
+canonical source BTF used for runtime library audit,4,5,Matching SCH native ELF supplies actual instruction bindings; all four final audits return0; original failures retained

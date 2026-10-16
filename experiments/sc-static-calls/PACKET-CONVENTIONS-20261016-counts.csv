@@ -1,0 +1,12 @@
+metric,value,scope
+functions_advanced,4,scoped compiled join
+call_sites_restored,8,four scheduler callers
+functions_newly_admitted_measured,0,no verifier run; WK pending
+control_regressions,0,45 controls
+controls_passed,45,24 packet/provider +12 C imports +9 audit
+host_return_store_pairs,5382,1285 packet +4097 ordinary C; no KVM
+caller_provider_orders_passed,8,4 pairs in both orders
+native_image_audits_passed,4,same retained SCH execution image
+provider_llvm_differences,0,vruntime_eligible in all four libraries
+SC_owned_BusyBox_first_stop_regressions,0,18 regressions in WK084744 completed run
+historical_scheduler_indirect_compiler_stops_remaining,0,historical98; WK100321 completed readback; runtime coverage separate
