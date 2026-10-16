@@ -1,0 +1,15 @@
+table,rows,byte_identical
+coverage/ready267-entries.csv,267,True
+coverage/ready267-modules.csv,12,True
+coverage/ready267-attachments.csv,1228,True
+coverage/ready267-observer-misses.csv,13,True
+overhead/ready267-workloads.csv,448,True
+overhead/ready267-ratios.csv,44,True
+safety/ready267-completions.csv,14,True
+safety/ready267-checks.csv,1923,True
+safety/ready267-entry-bytes.csv,1926,True
+switching/ready267-requests.csv,182,True
+switching/ready267-loads.csv,2674,True
+switching/ready267-disruption.csv,20,True
+usefulness/thread-samples.csv,128,True
+usefulness/thread-benefit.csv,8,True

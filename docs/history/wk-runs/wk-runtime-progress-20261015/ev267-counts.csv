@@ -1,0 +1,13 @@
+metric,value
+primary_workloads,352
+primary_entry_matches,1606
+reproduced_tables,14
+consumed_input_files,557
+linked_in_place,267
+compiled_entries_observed,85
+scheduler_observed,55
+BusyBox_observed,55
+VFS_observed,4
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0
+additional_WK_timings,0

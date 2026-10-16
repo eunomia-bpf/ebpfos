@@ -1,3 +1,5 @@
+Current267-entry execution: **85 observed/55 scheduler originals/55 BusyBox/4 VFS**. All14 new evaluator tables independently reproduce. Ordinary accounting1.31–1.60×native persists; RR ranking reverses across pairs, and whole-cohort per-call costs remain unmeasured. [Counts, wrong-image exclusions and concurrent-policy limits](ev267-readback.md). Earlier cohorts below remain historical.
+
 Latest per-call evidence: **one unchanged real memory entry,30→40 ns (previous merge) and30→30 ns (next merge)** in two observed native/compiled pairs. All14 tables independently reproduce; tracing/field warming and10 ns granularity remain. No new links or267-cohort census. [State-stratified costs and ordinary policy effects](ev-state-readback.md).
 
 Latest retained switch: **267 together;225 scheduler/42 other modules,68 BusyBox/5 VFS**. Twelve logic arrivals/0 wrappers/0 losses versus255; all4074 primary entry-byte witnesses independently match. Hits/per-call costs unmeasured. [Raw set/byte readback and refusals](sch267-readback.md). Earlier switches retain their own scopes below.

@@ -1,0 +1,15 @@
+group,arm,primary,functions,status,controller_rc,errors,entry_checks,entry_matches,image_sha256
+coverage,compiled-counted,0,80,controller-failed,1,267,160,80,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage,native-counted,0,267,complete,0,0,0,0,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage267,compiled-counted,1,267,complete,0,0,534,534,81e06acbfc5de8504ab82a7d753cefd1435a5d205a4a8076dd9b41180915dc47
+coverage267,native-counted,1,267,complete,0,0,0,0,81e06acbfc5de8504ab82a7d753cefd1435a5d205a4a8076dd9b41180915dc47
+ordinary267/repeat-00,compiled-plain,0,80,controller-failed,1,267,160,80,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+ordinary267-fixed/repeat-00,compiled-plain,1,267,complete,0,0,534,534,81e06acbfc5de8504ab82a7d753cefd1435a5d205a4a8076dd9b41180915dc47
+ordinary267-fixed/repeat-00,native-plain,1,267,complete,0,0,0,0,81e06acbfc5de8504ab82a7d753cefd1435a5d205a4a8076dd9b41180915dc47
+ordinary267-fixed/repeat-01,compiled-plain,1,267,complete,0,0,534,534,81e06acbfc5de8504ab82a7d753cefd1435a5d205a4a8076dd9b41180915dc47
+ordinary267-fixed/repeat-01,native-plain,1,267,complete,0,0,0,0,81e06acbfc5de8504ab82a7d753cefd1435a5d205a4a8076dd9b41180915dc47
+threads/repeat-00,native-plain,0,,incomplete,,,0,0,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+threads-bounded/repeat-00,compiled-plain,1,1,complete,0,0,2,2,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+threads-bounded/repeat-00,native-plain,1,1,complete,0,0,0,0,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+threads-bounded/repeat-01,compiled-plain,1,1,complete,0,0,2,2,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+threads-bounded/repeat-01,native-plain,1,1,complete,0,0,0,0,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f

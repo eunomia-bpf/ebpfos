@@ -4,13 +4,13 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **225/827**; prior225 classification:180 logic/42 instrumentation/3 forwarders | 42 logic observed (230-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
-| VFS core fs/*.c | **5/1,684** | 4 observed (230-entry cohort) | Unmeasured per function |
-| Whole image (same scoped switch) | **267/20,965**;225 scheduler/42 other modules | 72 observed (230-entry cohort) | 267 cohort unmeasured; separate memory entry30→40/30ns by branch (observed) |
-| BusyBox paths | **68/1,012** | 47 observed (230-entry cohort) | Unmeasured per function |
+| Target kernel/sched | **225/827**;180 logic/42 instrumentation/3 forwarders | 55 originals observed (267-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
+| VFS core fs/*.c | **5/1,684** | 4 observed (267-entry cohort) | Unmeasured per function |
+| Whole image (same scoped switch) | **267/20,965**;225 scheduler/42 other modules | 85 observed (267-entry cohort) | 267 cohort unmeasured; separate memory entry30→40/30ns by branch (observed) |
+| BusyBox paths | **68/1,012** | 55 members observed (267-entry cohort) | Unmeasured per function |
 
-Installed:SCH267;12 logic/0 wrapper arrivals versus255. EV254 switches254 but counting stalls; current hits/per-call costs unmeasured. Ordinary RR1.41–2.39×/accounting1.35–1.69× native are workload ratios. Observed72 total/42 logic/47 BusyBox/4 VFS remain historical230; scheduler spans use the unpaired224 observer. Separate memory spans include tracing/field warming; [state-cost readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev-state-readback.md). [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
-RT retains267 across cold-refusal repair, with0 arrivals/losses. An offered refusal stays visible while independent cold recheck recovers the eligible resident; unchanged triples,4,074 entry-byte checks and complete BusyBox blocks pass. Current hits/state differentials/per-call costs remain unmeasured. [RT result/CSVs](../rt-live/cold-resident-analysis.md).
+Installed:SCH267;12 logic/0 wrapper arrivals versus255. EV267 observes85 total/55 scheduler originals/55 canonical BusyBox members/4 VFS;6 of13 arrivals sinceEV254 execute. Ordinary BusyBox0.946–1.018×/accounting1.310–1.595×native are workload ratios; RR ranking reverses across repeats. Whole-cohort per-call costs remain unmeasured. Older224 scheduler and separate memory30→40/30ns observed spans retain their contexts. [Execution/cost readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev267-readback.md).
+RT retains267 across cold-refusal repair,0 arrivals/losses;4,074 entry checks and complete BusyBox blocks pass. Its repair adds no counter/timing study; EV267 above uses separate matching-image guests. [RT result/CSVs](../rt-live/cold-resident-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
