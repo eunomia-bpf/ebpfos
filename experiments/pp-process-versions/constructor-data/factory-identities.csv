@@ -1,0 +1,5 @@
+arm,group,pid,parent_pid,process_group,uid,effective_caps
+native,0,321,287,321,1000,0
+native,1,322,287,322,1000,0
+compiled,0,7586,7552,7586,1000,0
+compiled,1,7587,7552,7587,1000,0

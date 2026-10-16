@@ -1,0 +1,11 @@
+stage,raw,rc,scope
+initial host fixture,results/pp-constructor-20261016-01,0,five checks completed; initial constant-global fixture source/log names overwritten by final refinement; not independently replayable
+initial image lowering,results/pp-constructor-image-20261016-01,1,temporary LLVM type name differs; no linked image or KVM
+repaired source-identity image,results/pp-constructor-image-20261016-02,0,focused image build; original table store retargeted; no KVM
+earlier compiler global projection,results/pp-constructor-20261016-01,0,wrong global-rooted projection accepted by earlier compiler; no execution; exact accepted bitcode retained
+final host controls,results/pp-constructor-20261016-01,0,one valid projection/three refusals; 64 source-result/effect comparisons
+final image refresh,results/pp-constructor-image-20261016-03,0,argument-origin check added; valid constructor/projection/owner objects identical to image02; final KVM image
+native KVM,results/pp-constructor-kvm-20261016-01/native,0,4 vCPU 2 GiB; 96 splits 48 shared-alias 48 private-COW; 1572864 timed calls
+compiled KVM,results/pp-constructor-kvm-20261016-01/compiled,0,4 vCPU 2 GiB; same checks; 272 shared RT bindings restore; 35 matching complete BusyBox blocks
+initial report,results/pp-constructor-kvm-20261016-01,1,text reader applied to binary object; UnicodeDecodeError after 21 inherited tables; KVM already passed
+corrected read-only report,results/pp-constructor-kvm-20261016-01,0,24 generated tables reproduce; binary data read as bytes

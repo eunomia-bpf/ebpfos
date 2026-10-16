@@ -18,6 +18,7 @@ def main():
     for name in ['work', 'out', 'baseline-image-run', 'rt-run', 'machine-archive', 'source']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--operations-bindings', action='store_true')
+    p.add_argument('--constructor-bitcode', type=Path)
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -55,6 +56,8 @@ def main():
                    '--type-appender', work/'append_function_types.cpp']
         if a.operations_bindings:
             command.append('--operations-bindings')
+        if a.constructor_bitcode:
+            command += ['--constructor-bitcode', a.constructor_bitcode.resolve()]
         subprocess.run(list(map(str, command)), check=True)
         (out/'prepare-inputs.json.gz').write_bytes(gzip.compress(json.dumps(vars(a), default=str, indent=2).encode()))
     except BaseException:

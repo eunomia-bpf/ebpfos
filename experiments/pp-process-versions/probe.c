@@ -183,12 +183,12 @@ static int create_shared_object(void)
  * Restrict this diagnostic factory to ramfs, whose methods use no private data
  * and have no open/release state to interpose. Keep the actual inode/path,
  * access flags, mapping and all non-mmap file operations. */
-struct policy_file {
- struct file *view;
- struct vm_operations_struct mapping_operations;
-};
+#include "factory_owner.h"
 /* __fput reads f_op after release, so this table must outlive the file owner. */
 static struct file_operations policy_file_operations;
+#ifdef PP_CONSTRUCTOR_BINDINGS
+extern int pp_owned_mmap_prepare(struct vm_area_desc *description);
+#else
 static int policy_file_prepare(struct vm_area_desc *description)
 {
  struct policy_file *owner=description->file->private_data;
@@ -196,6 +196,7 @@ static int policy_file_prepare(struct vm_area_desc *description)
  if(!error)description->vm_ops=&owner->mapping_operations;
  return error;
 }
+#endif
 static int policy_file_release(struct inode *inode,struct file *file)
 {
  struct policy_file *owner=file->private_data;
@@ -491,7 +492,11 @@ static int __init pp_init(void){
 #if defined(PP_BUILTIN) && defined(PP_PROCESS_VIEWS)
  policy_file_operations=ramfs_file_operations;
  policy_file_operations.owner=THIS_MODULE;
+#ifdef PP_CONSTRUCTOR_BINDINGS
+ policy_file_operations.mmap_prepare=pp_owned_mmap_prepare;
+#else
  policy_file_operations.mmap_prepare=policy_file_prepare;
+#endif
  policy_file_operations.release=policy_file_release;
  policy_file_operations.show_fdinfo=policy_file_fdinfo;
 #endif

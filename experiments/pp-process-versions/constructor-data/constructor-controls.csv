@@ -1,0 +1,6 @@
+case,rc,accepted,diagnostic
+valid,0,1,
+wrong-record,1,0,ops-constructor: projection record differs from table
+writes,1,0,ops-constructor: projection has effects or unsupported instructions
+global,1,0,ops-constructor: projection must derive from constructor arguments
+64 differential cases including NULL owner on refused path,0,1,host execution only; source effects and refused paths match

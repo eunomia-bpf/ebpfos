@@ -43,3 +43,12 @@ link supplies the new image. The failed attempt retains the old files under
 `base-` names and its actual partial objects under `executed-` names; nothing
 is deleted to hide the stopped stage. This reuses headers and service objects
 without turning file existence into evidence of a new executable.
+
+In the [PP constructor follow-up](../../experiments/pp-process-versions/constructor-analysis.md),
+a host fixture refinement reused its result directory before publication. This
+overwrote the initial global-record variant's source/log names. The analysis
+records that gap; current files describe the final controls, and the refined
+global-pointer counterexample has a separately retained earlier-compiler
+acceptance. Initial fixture success is not treated as independently replayable
+evidence. The final image, KVM and source/control outputs remain separate raw
+roots. The raw-retention requirement remains in AGENTS.md.

@@ -213,3 +213,14 @@ naming need caller evidence beyond a field prototype and remain refused. The
 emitted C also checks the consumed header's full slot type and layout. This
 compiles attachment stores; it establishes neither object ownership nor that
 an arbitrary callback's policy is correct for its callers.
+
+The [constructor-store follow-up](../../experiments/pp-process-versions/constructor-analysis.md)
+finds that parsing two modules into one LLVMContext renames an identified record
+even when its source identity and layout agree. Use the source record declaration
+and the linked record layout rather than comparing those temporary IR names.
+An equally sized unrelated record still refuses. A read-only pointer projection
+can also be rooted in a global rather than the constructor object: the earlier
+compiler actually accepts that counterexample. The repaired argument-origin
+walk refuses it and leaves the valid native constructor object byte-identical.
+This supplies no ownership proof; the owner still establishes the table and
+view lifetime.

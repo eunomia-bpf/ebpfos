@@ -25,6 +25,7 @@ def main():
     p.add_argument('--type-appender', type=Path, default=HERE/'append_function_types.cpp', help='C++ type appender source, including retained snapshots')
     p.add_argument('--compose-views', action='store_true', help='append the cold view-composition kfunc prototype too')
     p.add_argument('--operations-bindings', action='store_true', help='compile typed construction-time operations bindings')
+    p.add_argument('--constructor-bitcode', type=Path, help='retarget the original mmap preparation store with LLVM')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -50,7 +51,7 @@ def main():
             data = (a.service_source/name).read_bytes()
             (native/name).write_bytes(data)
             pack(name, data)
-        for name in ['probe.c', 'abi.h', 'append_function_types.cpp', 'field_policy.h']:
+        for name in ['probe.c', 'abi.h', 'append_function_types.cpp', 'field_policy.h', 'factory_owner.h', 'factory_projection.c']:
             data = (a.type_appender if name == 'append_function_types.cpp' else HERE/name).read_bytes()
             (native/name).write_bytes(data)
             pack(name, data)
@@ -75,6 +76,28 @@ def main():
                                '--report', native/'operations_bindings.json'])
             for name in ['operations_bindings.h', 'operations_bindings.json', 'ops-bindings']:
                 pack(name, (native/name).read_bytes())
+        objects = [native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]
+        if a.constructor_bitcode:
+            compiler = ROOT/'tools/componentizer/plan/ops_constructor.cpp'
+            pack('ops_constructor.cpp', compiler.read_bytes())
+            pack('debug_linkage.h', (ROOT/'tools/componentizer/debug_linkage.h').read_bytes())
+            pack('constructor-original.bc', a.constructor_bitcode.read_bytes())
+            llvm = run('constructor-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
+                       'core', 'irreader', 'bitwriter', 'transformutils', 'linker', 'ipo', 'analysis']).decode().split()
+            run('constructor-compiler-build', ['clang++-18', '-O2', compiler, *llvm, '-std=c++17', '-o', native/'ops-constructor'])
+            run('constructor-projection-build', [*flags, '-emit-llvm', '-MD', '-MF', native/'factory_projection.d',
+                '-c', native/'factory_projection.c', '-o', native/'factory_projection.bc'])
+            for name in ['ops-constructor', 'factory_projection.bc', 'factory_projection.d']:
+                pack(name, (native/name).read_bytes())
+            run('constructor-lower', [native/'ops-constructor', '--input', a.constructor_bitcode,
+                '--projection', native/'factory_projection.bc', '--function', 'generic_file_mmap_prepare',
+                '--table', 'generic_file_vm_ops', '--lens', 'pp_factory_operations', '--name', 'pp_owned_mmap_prepare',
+                '--out', native/'constructor.bc', '--report', native/'constructor.json'])
+            run('constructor-emit', ['llc-18', '-filetype=obj', '-code-model=kernel', '-relocation-model=static',
+                native/'constructor.bc', '-o', native/'constructor.o'])
+            objects.append(native/'constructor.o')
+            for name in ['ops-constructor', 'factory_projection.bc', 'factory_projection.d', 'constructor.bc', 'constructor.json', 'constructor.o']:
+                pack(name, (native/name).read_bytes())
         for name in ['function_entries', 'function_views', 'probe']:
             args = [*flags, '-MD', '-MF', native/(name+'.d'), '-c', native/(name+'.c'), '-o', native/(name+'.o')]
             if name == 'probe':
@@ -83,6 +106,8 @@ def main():
                     args[1:1] = ['-DPP_FIELD_POLICY']
                 if a.operations_bindings:
                     args[1:1] = ['-DPP_OPERATIONS_BINDINGS']
+                if a.constructor_bitcode:
+                    args[1:1] = ['-DPP_CONSTRUCTOR_BINDINGS']
             run(name+'-build', args)
             pack(name+'.o', (native/(name+'.o')).read_bytes())
             pack(name+'.d', (native/(name+'.d')).read_bytes())
@@ -104,7 +129,7 @@ def main():
                                      *(['bpf_ebpfos_function_view_compose'] if a.compose_views else [])])
         pack('seed.btf', (native/'seed.btf').read_bytes())
         archive = work/'extra.a'
-        run('extra-archive', ['llvm-ar-18', 'cDPrST', archive, *[native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]])
+        run('extra-archive', ['llvm-ar-18', 'cDPrST', archive, *objects])
         order = run('extra-initcalls', ['perl', a.source/'scripts/generate_initcall_order.pl', 'extra.a'],
                     cwd=work, env=dict(os.environ, NM='llvm-nm-18', objtree=str(work), PARALLELISM='1')).decode()
         order = re.sub(r'(\.initcall[0-9a-z]+\.init\s*:\s*\{)',
@@ -114,7 +139,7 @@ def main():
         pack('extra.lds', order.encode())
         run('append-machine', ['ld.lld-18', '--threads=1', '-m', 'elf_x86_64', '-mllvm', '-import-instr-limit=5',
                                '-z', 'noexecstack', '-r', '-T', script, '-o', work/'vmlinux.o', a.machine,
-                               *[native/(n+'.o') for n in ['function_entries', 'function_views', 'probe']]])
+                               *objects])
         frozen = work/'frozen'
         with zipfile.ZipFile(a.rt_inputs) as archive:
             for name in archive.namelist():

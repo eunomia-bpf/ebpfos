@@ -31,21 +31,33 @@ def main():
                     'probe-build.log.gz', 'extra.lds.gz', 'extra-archive.log.gz', 'extra-initcalls.log.gz',
                     'append-machine.log.gz', 'native-link.log.gz', 'failure.log.gz'}
         operations = (a.base_run/'operations_bindings.h.gz').exists()
+        constructor = (a.base_run/'constructor.bc.gz').exists()
         if operations:
             replaced.update({name+'.gz' for name in ['ops_bindings.cpp', 'ops-bindings', 'operations_bindings.h',
                             'operations_bindings.json', 'ops-compiler-build.log', 'ops-compile.log']})
+        if constructor:
+            replaced.update({name+'.gz' for name in ['ops_constructor.cpp', 'debug_linkage.h', 'ops-constructor',
+                'factory_projection.c', 'factory_projection.bc', 'factory_projection.d', 'constructor.bc', 'constructor.json',
+                'constructor.o', 'constructor-compiler-build.log', 'constructor-projection-build.log',
+                'constructor-lower.log', 'constructor-emit.log']})
         for path in a.base_run.glob('*.gz'):
             if path.name not in replaced:
                 shutil.copyfile(path, out/path.name)
         pack('factory_refresh.py', Path(__file__).read_bytes())
-        for name in ['probe.c', 'abi.h']:
+        for name in ['probe.c', 'abi.h', 'factory_owner.h']:
             data = (HERE/name).read_bytes()
             (work/'image-build/native'/name).write_bytes(data)
             pack(name, data)
+        if constructor:
+            name='factory_projection.c'
+            data=(HERE/name).read_bytes();(work/'image-build/native'/name).write_bytes(data);pack(name,data)
+            pack('ops_constructor.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_constructor.cpp').read_bytes())
+            pack('debug_linkage.h', (HERE.parents[1]/'tools/componentizer/debug_linkage.h').read_bytes())
         image = work/'image-build'/out.name
         if operations:
             pack('ops_bindings.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_bindings.cpp').read_bytes())
-        for label in (['ops-compiler-build', 'ops-compile'] if operations else [])+[
+        for label in (['ops-compiler-build', 'ops-compile'] if operations else [])+(
+                ['constructor-compiler-build', 'constructor-projection-build', 'constructor-lower', 'constructor-emit'] if constructor else [])+[
                 'probe-build', 'extra-archive', 'extra-initcalls', 'append-machine', 'native-link']:
             command = json.loads(gzip.decompress((a.base_run/(label+'.log.gz')).read_bytes()).split(b'\n', 1)[0])['argv']
             if label == 'native-link':
@@ -64,6 +76,12 @@ def main():
                     pack(name, (work/'image-build/native'/name).read_bytes())
             if label == 'ops-compile':
                 for name in ['ops-bindings', 'operations_bindings.h', 'operations_bindings.json']:
+                    pack(name, (work/'image-build/native'/name).read_bytes())
+            if label == 'constructor-projection-build':
+                for name in ['ops-constructor', 'factory_projection.bc', 'factory_projection.d']:
+                    pack(name, (work/'image-build/native'/name).read_bytes())
+            if label == 'constructor-emit':
+                for name in ['constructor.bc', 'constructor.json', 'constructor.o']:
                     pack(name, (work/'image-build/native'/name).read_bytes())
             if label == 'extra-initcalls':
                 order = re.sub(r'(\.initcall[0-9a-z]+\.init\s*:\s*\{)',

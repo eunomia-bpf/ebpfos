@@ -1,0 +1,3 @@
+stage,target,call_relocations
+constructor native code; outside policy timer,__fentry__,1
+constructor native code; outside policy timer,touch_atime,1

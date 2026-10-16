@@ -1,0 +1,2 @@
+byte_offset,member,native_btf_id,native_function,pointer_bytes,prototype_btf_id,record,record_bytes
+24,may_split,68555,special_mapping_split,8,746,vm_operations_struct,112
