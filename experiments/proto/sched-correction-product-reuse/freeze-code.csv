@@ -1,0 +1,2 @@
+function,before_freeze_instructions,final_instructions,before_freeze_jit_bytes,final_jit_bytes,same_normalized_machine_code,initial_status,final_status
+cputime_adjust,362,362,1167,1167,True,withdrawn generic transform; missing shared freeze,shared frozen factor; x used once; semantic control passes

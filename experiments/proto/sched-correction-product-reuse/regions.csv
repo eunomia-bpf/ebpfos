@@ -1,0 +1,13 @@
+form,source_attribution,instructions,scope
+shared,complete unsigned product,27,debug location with ordinary scheduling; not strict causal or executed count
+shared,"dividend/divisor normalization, digit extraction or reconstruction",91,debug location with ordinary scheduling; not strict causal or executed count
+shared,normalization decision/value/count,22,debug location with ordinary scheduling; not strict causal or executed count
+shared,quotient estimate and up to two corrections,91,debug location with ordinary scheduling; not strict causal or executed count
+shared,retained64-round fallback,33,debug location with ordinary scheduling; not strict causal or executed count
+shared,"source fields/control, access checks, ABI or register allocation",105,debug location with ordinary scheduling; not strict causal or executed count
+reuse,complete unsigned product,27,debug location with ordinary scheduling; not strict causal or executed count
+reuse,"dividend/divisor normalization, digit extraction or reconstruction",90,debug location with ordinary scheduling; not strict causal or executed count
+reuse,normalization decision/value/count,22,debug location with ordinary scheduling; not strict causal or executed count
+reuse,quotient estimate and up to two corrections,85,debug location with ordinary scheduling; not strict causal or executed count
+reuse,retained64-round fallback,33,debug location with ordinary scheduling; not strict causal or executed count
+reuse,"source fields/control, access checks, ABI or register allocation",105,debug location with ordinary scheduling; not strict causal or executed count

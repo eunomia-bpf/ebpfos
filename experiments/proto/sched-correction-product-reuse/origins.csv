@@ -1,0 +1,21 @@
+form,origin,instructions
+shared,JIT entry and patch slots,4
+shared,"frame, register save or fixed-register DIV save/restore",28
+shared,ordinary word DIV,5
+shared,retained NULL check,6
+shared,retained protected read,26
+shared,source or product/division integer arithmetic and operand copies,197
+shared,"source, access or arithmetic condition",34
+shared,source/arithmetic/JIT branch,42
+shared,spill or reload,25
+shared,unchanged source native lock/unlock call,2
+reuse,JIT entry and patch slots,4
+reuse,"frame, register save or fixed-register DIV save/restore",28
+reuse,ordinary word DIV,5
+reuse,retained NULL check,6
+reuse,retained protected read,26
+reuse,source or product/division integer arithmetic and operand copies,195
+reuse,"source, access or arithmetic condition",34
+reuse,source/arithmetic/JIT branch,42
+reuse,spill or reload,20
+reuse,unchanged source native lock/unlock call,2

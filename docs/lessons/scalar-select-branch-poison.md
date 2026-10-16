@@ -85,3 +85,25 @@ message. Fixed input buffers and source predicates on their reads isolate the
 state-transport rule;2,048 final separate-native pairs match. The pointer-select
 lowering remains unresolved. Both topologies and raw failures are retained in
 `results/v-private-integer-state-20261013/`.
+
+## October16: a duplicated arithmetic input needs a shared undef choice
+
+The [PX2 quotient-correction prototype](../../experiments/proto/sched-correction-product-reuse/analysis.md)
+extends the same LLVM semantic obligation to distribution. Replacing
+`(x-1)*y` with `x*y-y` duplicates y: for x1/y undef the original must return0,
+while independent undef uses can produce another result. LLVM18's optimized
+control returns0 for original/final and undef for the deliberately broken
+no-freeze variant; this is a compiler diagnostic, not Linux poison execution.
+The first source-input KVM dump is retained as withdrawn generic compiler
+evidence, not promoted by its defined-input results.
+
+Freeze only the repeated factor once unless LLVM already proves it defined;
+x has one replacement use and needs no extra freeze. A correct conservative
+two-input freeze emits367 instructions/ten slots; factor-only freeze emits362/
+nine slots on the same source. Do not copy nuw/nsw to a product speculated
+across its guard. Fourteen compiler controls/1.4million host comparisons and
+separate native/BPF65,536-record arithmetic runs retain their different scopes.
+The [semantic control CSV](../../experiments/proto/sched-correction-product-reuse/undef-control.csv)
+and raw `results/proto-sched-correction-product-reuse-20261016-01/` retain the
+initial variant, repair and exact emitted-code differences. No verifier check
+or limit changes, scheduler-state differential or timing claim follows.

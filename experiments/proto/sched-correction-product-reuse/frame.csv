@@ -1,0 +1,3 @@
+form,frame_bytes,rbp_spill_accesses,push_instructions,pop_instructions,static_word_divides,static_multiplies,scope
+shared,80,25,13,12,5,13,"static instruction sites, not executed counts"
+reuse,72,20,13,12,5,11,"static instruction sites, not executed counts"

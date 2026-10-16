@@ -1,0 +1,3 @@
+form,status,instructions,jit_bytes,rbp_spill_accesses,stack_slots
+both-inputs-frozen,correct conservative variant,367,1189,24,10
+factor-only-freeze,final; unchanged x has no duplicated use,362,1167,20,9

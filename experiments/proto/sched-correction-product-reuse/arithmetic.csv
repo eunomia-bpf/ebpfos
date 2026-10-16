@@ -1,0 +1,4 @@
+arm,form,cases,zero_high,small_divisor,normalized,invalid_rejected,checksum
+native,native,65536,9908,4942,50686,0,17153853288906396352
+base,compiled,65536,9908,4942,50686,3,17153853288906396352
+reuse,compiled,65536,9908,4942,50686,3,17153853288906396352

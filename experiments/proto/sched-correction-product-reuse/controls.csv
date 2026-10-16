@@ -1,0 +1,15 @@
+case,expected_reuses,actual_reuses,shared_freezes,verified,host_pairs,errors
+sibling_decrement,1,1,1,1,100000,0
+sibling_increment,1,1,1,1,100000,0
+explicit_subtract,1,1,1,1,100000,0
+commuted_multiply,1,1,1,1,100000,0
+flagged_base,1,1,1,1,100000,0
+flagged_adjustment,1,1,1,1,100000,0
+same_block,1,1,1,1,100000,0
+undef_factor_zero_result,1,1,1,1,100000,0
+undef_x_zero_factor,1,1,1,1,100000,0
+noundef_factor,1,1,0,1,100000,0
+wrong_delta,0,0,0,1,100000,0
+wrong_factor,0,0,0,1,100000,0
+no_base,0,0,0,1,100000,0
+different_phi_value,0,0,0,1,100000,0

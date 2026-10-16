@@ -1,0 +1,9 @@
+caller,target,address,bytes,mnemonic,assembly
+do_task_stat,cputime_adjust,18446744071581802568,e8 f3 0b 00 00,call,call   ffffffff812d2c40 <cputime_adjust>
+do_task_stat,cputime_adjust,18446744071581802637,e8 ae 0b 00 00,call,call   ffffffff812d2c40 <cputime_adjust>
+thread_group_cputime_adjusted,cputime_adjust,18446744071581804813,e8 2e 03 00 00,call,call   ffffffff812d2c40 <cputime_adjust>
+task_cputime_adjusted,cputime_adjust,18446744071581804896,e8 db 02 00 00,call,call   ffffffff812d2c40 <cputime_adjust>
+wait_consider_task,cputime_adjust,18446744071582023342,e8 8d ad fc ff,call,call   ffffffff812d2c40 <cputime_adjust>
+getrusage,cputime_adjust,18446744071582025119,e8 9c a6 fc ff,call,call   ffffffff812d2c40 <cputime_adjust>
+getrusage,cputime_adjust,18446744071582025315,e8 d8 a5 fc ff,call,call   ffffffff812d2c40 <cputime_adjust>
+__x64_sys_times,cputime_adjust,18446744071582409280,e8 fb c9 f6 ff,call,call   ffffffff812d2c40 <cputime_adjust>
