@@ -2,7 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Bind the complete compatible registered outside catalog before specialization | Pending WK;152 caller boundaries advance,0 checked-call losses | ABI/body/contract/strict-retry controls;188 strict-mode outputs byte-identical to frozen importer |
+| Bind the complete compatible registered outside catalog before specialization | Pending WK;152 caller boundaries advance,0 checked-call losses | ABI/body/contract/strict-retry controls;188-body strict-mode aggregate byte-identical to frozen importer |
 
 One aggregate source replay covers the historical185 binding failures plus all32 current first-stop failures (188 originals in the union). Early preparation previously selected1,336 native symbols while per-unit imports used the complete catalog. The missing early bindings allowed outside bodies to specialize into new BPF names before strict native import. Module preparation now selects the same complete6,727-symbol outside catalog, preserving all827 scheduler roots. BusyBox's historical subset stays unchanged.
 
