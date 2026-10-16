@@ -1,0 +1,7 @@
+metric,value,status
+allocated_bytes,17601368064,planned; not removed
+directories,9327,planned; not removed
+logical_bytes,17439914199,planned; not removed
+regular_files,57101,planned; not removed
+symlinks,0,planned; not removed
+active_open_readers,0,checked

@@ -1,0 +1,23 @@
+function,own_body_verdict,failed_subprogram,instruction,normalized_cause,mechanism,owner,linked_before,linked_after
+___migrate_enable,rejected,___migrate_enable,14,stack reference passed to trusted/reference formal,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",U / V,238,238
+__set_cpus_allowed_ptr_locked,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+do_task_dead,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+migrate_enable,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+preempt_schedule,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+preempt_schedule_common,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+preempt_schedule_notrace,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+relax_compatible_cpus_allowed_ptr,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+sched_cpu_wait_empty,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+sched_init_smp,rejected,sched_init_smp,12,native _Bool pointer argument contract unsupported,kernel function __do_once_start args#0 pointer type INT _Bool is not supported,P / V,238,238
+set_cpus_allowed_ptr,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+pick_next_task_fair,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+sched_balance_softirq,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+__sched_setaffinity,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+__x64_sys_sched_setaffinity,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+__x64_sys_sched_yield,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+do_sched_yield,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+sched_setaffinity,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+yield,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+yield_to,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+sugov_init,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238
+housekeeping_affine,not_checked,,,component unit data type mismatch,__percpu_area physical type join,SCH / U,238,238

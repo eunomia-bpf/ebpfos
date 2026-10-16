@@ -1,0 +1,17 @@
+metric,value
+affected_callers,22
+real_provider_compiled,1
+provider_frame_bytes,488
+unchanged_frame_limit,512
+emitted_caller_graphs,2
+physical_type_join_refusals,20
+named_root_rejections,2
+logical_final_verdicts,2
+additional_log_saturation_load_attempts,4
+total_loader_receipts,6
+new_original_admissions,0
+new_closures,0
+new_links,0
+current_coherent_scheduler_links,238
+new_WK_KVM_calls,0
+canonical_copies,0

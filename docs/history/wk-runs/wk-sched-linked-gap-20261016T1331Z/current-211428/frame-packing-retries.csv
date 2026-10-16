@@ -1,0 +1,5 @@
+receipt,rc,verifier_log_capacity,verifier_log_bytes,own_body_verdict,cause
+3867.log-16777216,-28,16777216,16777215,diagnostic retry; no final verdict,ENOSPC capture saturation
+3771.log-16777216,-28,16777216,16777215,diagnostic retry; no final verdict,ENOSPC capture saturation
+3867.log-8388608,-28,8388608,8388607,diagnostic retry; no final verdict,ENOSPC capture saturation
+3771.log-8388608,-28,8388608,8388607,diagnostic retry; no final verdict,ENOSPC capture saturation

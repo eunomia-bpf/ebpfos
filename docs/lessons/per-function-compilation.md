@@ -718,3 +718,6 @@ The [SCH279 WK readback](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/c
 
 
 The [balanced-RCU paired readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/atomic-rcu-readback.md) checks46 actual named validation blocks. Rejected loads report global_functions=0 while their final Validating block explicitly checks the original root and supplies its instruction and terminal rejection. That receipt count is not evidence that the root was unchecked;use named per-subprogram logs. Two successful controls also retain their named safe-for-any-matching-prototype results. Six matched-rule advances still reject at field authority or stored-pointer typing,so they add0 admissions/closures/links.
+
+
+The [scheduler frame-layout readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/frame-packing-readback.md) selects2 planned numeric final receipts from a guest archive that also contains4 ID.log-SIZE ENOSPC diagnostic retries. The final root checks are complete at32MiB capture capacity;8/16MiB captures saturate. Report2 final logical verdicts and6 loader attempts,not6 selected functions or only2 actual attempts. Capture size is not the verifier work/stack budget. Real provider emission488B<512B still leaves20 caller type-join refusals and2 named root rejections,with0 admissions/links.

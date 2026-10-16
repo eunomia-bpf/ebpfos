@@ -1,0 +1,9 @@
+# Retire rebuildable scratch after the whole-image input interruption
+
+The interrupted054519 load-preparation scratch contains57101 regular files in9327 directories:17439914199 logical bytes/17601368064 allocated file bytes. There are no symlinks and no open /proc file-descriptor readers. **This is a pushed retirement plan;removal is pending.** [Key inventory](wk-full-input-loss-scratch-20261016.csv),[actual missing-input constraint](wk-full-input-loss-20261016.md).
+
+Only `.build/wk-whole-kernel/20261016T054519Z/loads/` is eligible. The existing resume_loads implementation unconditionally deletes that exact subtree before rebuilding it from completed rows and cached preparations. It is generated driver/join scratch,not canonical input or the retained terminal compiler output. It no longer has an executing producer;the sole full watcher waits for its missing P image. Restoring the exact image can reuse the saved compiler and preparation caches whether this disposable directory is present or absent.
+
+Retain all22812 compiler rows,18166 terminal object paths and6031 ready compressed load objects under `results/wk-20261016T054519Z/`,plus compile.zip,source/calldata tables,compiler tools,identity/failure receipts and CAS records. No original IR,BTF,image,raw final load,scoped scheduler/BusyBox artifact or another lane's build is selected. The two full raw directories stay. The compressed57101-row per-path inventory and plan are under `results/wk-20261016T054519Z/input-loss-readback/`;this analysis and adjacent small CSV cover those added records.
+
+After this plan/extract are pushed,read-check the retained compile archive,verify the inputs remain missing and no reader has arrived,then retire only this scratch and publish an actual receipt. Allocated file bytes describe the selected inventory;concurrent lanes can make filesystem free-space movement differ. No compiler,verifier,KVM,admission,closure,link or timing result is changed by cleanup.

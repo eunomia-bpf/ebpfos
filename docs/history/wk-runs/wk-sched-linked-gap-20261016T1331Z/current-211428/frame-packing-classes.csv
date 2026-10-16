@@ -1,0 +1,4 @@
+normalized_cause,functions,owner
+component unit data type mismatch,20,SCH / U
+native _Bool pointer argument contract unsupported,1,P / V
+stack reference passed to trusted/reference formal,1,U / V
