@@ -1,0 +1,3 @@
+path,allocated_bytes,files,analysis,pushed_analysis_commit,active_readers
+results/u-encoded-values-20261016,14368768,1596,experiments/u-imports/encoded-values-20261016/analysis.md,265272977e47aed30245dba3dd2e3047725f2560,0
+.build/u-encoded-values-20261016,369340416,2721,experiments/u-imports/encoded-values-20261016/analysis.md,265272977e47aed30245dba3dd2e3047725f2560,0
