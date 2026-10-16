@@ -20,6 +20,13 @@ Tmpfs file creation has zero selected inode-allocator calls. This adds no new
 admission, complete filesystem claim, source policy or per-call timing.
 No kernel/product-runtime/verifier/JIT/authority/budget change or whole-image
 batch. [Runner](inode_run.py), [reader](inode_report.py). The five RQs stay unchanged.
+
+After result commit `69f104673` reached origin/main, cleanup archived and
+byte-checked 166 exact input files from all six guest trees, then removed only
+`.build/ev-eval-20261016-28` (178 regular files, 116,989,255 logical bytes).
+Raw outputs, build sources, component/tool archives and borrowed images/SDKs
+remain. All 19 CSVs and the JSON summary reproduce after cleanup.
+[Cleanup extract](inode-cleanup.csv).
 <!-- inode-end -->
 
 <!-- pool-begin -->
