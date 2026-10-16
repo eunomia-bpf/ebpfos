@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Diagnostic VMA owner. Linux's unmodified __split_vma calls may_split. */
+#ifdef PP_BUILTIN
+/* The retained image registers its existing out-of-line header instance by
+ * name. Give this extra translation unit's private instance its own name. */
+#define mmap_write_unlock pp_file_mmap_write_unlock
+#endif
 #include <linux/module.h>
 #include <linux/miscdevice.h>
 #include <linux/mm.h>
@@ -10,6 +15,9 @@
 #include <linux/uaccess.h>
 #include <linux/filter.h>
 #include <linux/btf.h>
+#ifdef PP_BUILTIN
+#include <linux/ramfs.h>
+#endif
 #include <asm/tsc.h>
 #include "abi.h"
 /* These unexported metadata readers are resolved once in the test image.
@@ -144,6 +152,71 @@ static int create_shared_object(void)
  if(fd<0){fput(object->view);vfree(object->pages);kfree(object);}
  return fd;
 }
+#ifdef PP_BUILTIN
+/* Experimental owner for an existing regular-file VMA. Keep its vm_file,
+ * private data and every original fault operation. Anonymous and shmem VMAs
+ * use vm_ops identity as a classification tag and cannot take this route.
+ * The ordinary VMA open/close protocol owns the immutable code lease.
+ */
+struct file_mapping {
+ refcount_t references;
+ struct file *view;
+ struct vm_operations_struct operations;
+};
+static void file_mapping_open(struct vm_area_struct *vma)
+{
+ struct file_mapping *mapping=container_of(vma->vm_ops,struct file_mapping,operations);
+ refcount_inc(&mapping->references);
+}
+static void file_mapping_close(struct vm_area_struct *vma)
+{
+ struct file_mapping *mapping=container_of(vma->vm_ops,struct file_mapping,operations);
+ if(refcount_dec_and_test(&mapping->references)){fput(mapping->view);kfree(mapping);}
+}
+static int bind_file_mapping(const struct pp_file_bind *request)
+{
+ const struct ebpfos_function_view *view;
+ struct vm_area_struct *vma;
+ struct file_mapping *mapping;
+ unsigned long address=request->address,length=request->length;
+ int error;
+ if(!length || address>ULONG_MAX-length)return -EINVAL;
+ mapping=kzalloc(sizeof(*mapping),GFP_KERNEL);if(!mapping)return -ENOMEM;
+ mapping->view=current_view(&view);
+ if(IS_ERR(mapping->view)){error=PTR_ERR(mapping->view);kfree(mapping);return error;}
+ error=mmap_write_lock_killable(current->mm);if(error)goto fail;
+ vma=find_vma(current->mm,address);
+ if(!vma || vma->vm_start!=address || vma->vm_end!=address+length){error=-EINVAL;goto unlock;}
+ if(!vma->vm_file || vma->vm_ops!=&generic_file_vm_ops){error=-EOPNOTSUPP;goto unlock;}
+ mapping->operations=*vma->vm_ops;
+ mapping->operations.open=file_mapping_open;
+ mapping->operations.close=file_mapping_close;
+ mapping->operations.may_split=(void *)view->members[0].binding.address;
+ refcount_set(&mapping->references,1);
+ vma_start_write(vma);
+ vma->vm_ops=&mapping->operations;
+ mmap_write_unlock(current->mm);return 0;
+unlock:
+ mmap_write_unlock(current->mm);
+fail:
+ fput(mapping->view);kfree(mapping);return error;
+}
+static int measure_file_mapping(struct pp_file_measure *request)
+{
+ struct vm_area_struct *vma;unsigned i;u64 begin;
+ int (*split)(struct vm_area_struct *,unsigned long);
+ if(mmap_read_lock_killable(current->mm))return -EINTR;
+ vma=find_vma(current->mm,request->address);
+ if(!vma || vma->vm_start!=request->address || !vma->vm_ops ||
+    vma->vm_ops->close!=file_mapping_close){mmap_read_unlock(current->mm);return -EINVAL;}
+ split=vma->vm_ops->may_split;
+ request->result=(struct pp_measure){.calls=1024,.tsc_khz=tsc_khz};
+ preempt_disable();begin=rdtsc_ordered();
+ for(i=0;i<request->result.calls;i++)request->result.sum+=split(vma,vma->vm_start+PAGE_SIZE);
+ request->result.cycles=rdtsc_ordered()-begin;preempt_enable();
+ mmap_read_unlock(current->mm);return 0;
+}
+#endif
 #endif
 static int pp_open(struct inode *inode,struct file *file)
 {struct selection *s=kzalloc(sizeof(*s),GFP_KERNEL);if(!s)return -ENOMEM;mutex_init(&s->lock);s->bound.split=native_deny;file->private_data=s;return 0;}
@@ -153,6 +226,19 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
 {
  struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
 #ifdef PP_PROCESS_VIEWS
+#ifdef PP_BUILTIN
+ if(command==PP_FILE_BIND){
+  struct pp_file_bind bind;
+  if(copy_from_user(&bind,(void __user*)arg,sizeof(bind)))return -EFAULT;
+  return bind_file_mapping(&bind);
+ }
+ if(command==PP_FILE_MEASURE){
+  struct pp_file_measure measure;
+  if(copy_from_user(&measure,(void __user*)arg,sizeof(measure)))return -EFAULT;
+  error=measure_file_mapping(&measure);if(error)return error;
+  return copy_to_user((void __user*)arg,&measure,sizeof(measure))?-EFAULT:0;
+ }
+#endif
  if(command==PP_OBJECT_CREATE){
   struct pp_object_create response;int fd;
   /* No request pointers or addresses enter the object. Holding a prepared

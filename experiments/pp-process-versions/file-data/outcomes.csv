@@ -1,0 +1,3 @@
+arm,busybox_groups,phases,new_private_mapping_checks,older_mapping_checks,shared_final_child_policy_checks,cow_child_checks,cow_write_bytes,shared_alias_bytes_checked,unique_shared_bytes,backing_file_bytes_checked,binding_refusals,prior_policy_regression_checks,errors
+native,2,5,360,10,2,20,81920,122880,12288,24576,6,630,0
+compiled,2,5,360,10,2,20,81920,122880,12288,24576,6,630,0

@@ -1,0 +1,13 @@
+arm,case,result,passed
+native,missing-view,-9,1
+native,unrelated-view,-22,1
+native,partial-vma,-22,1
+native,already-bound,-95,1
+native,anonymous-vma,-95,1
+native,shmem-vma,-95,1
+compiled,missing-view,-9,1
+compiled,unrelated-view,-22,1
+compiled,partial-vma,-22,1
+compiled,already-bound,-95,1
+compiled,anonymous-vma,-95,1
+compiled,shmem-vma,-95,1

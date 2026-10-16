@@ -1,0 +1,5 @@
+arm,group,shared_vma_version,sharing_phases,shared_bytes_checked,last_child_policy_checks,passed
+native,0,0,5,61440,1,1
+native,1,1,5,61440,1,1
+compiled,0,0,5,61440,1,1
+compiled,1,1,5,61440,1,1

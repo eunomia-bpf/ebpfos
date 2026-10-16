@@ -15,6 +15,9 @@
 #include "../rt-live/function_entries.h"
 int pp_process_control_main(int,char **);
 int pp_shared_control_main(int,char **);
+#ifdef PP_FILE_VIEWS
+int pp_file_control_main(int,char **);
+#endif
 bpf_object *pp_rt_manager=nullptr;
 static bpf_object *load(const char *path,bool component,const char *label)
 {
@@ -110,8 +113,15 @@ int main(int argc,char **argv)
  {std::ofstream("/output/control.rc")<<process<<'\n';}if(process)return 14;
  if(compiled){if(!inspect("after-process-views",1))return 15;request.operation=1;request.from=1;request.to=2;if(transact("switch")||request.state!=2||!inspect("second-prefix",2))return 16;}
  if(!freopen("/output/shared.csv","w",stdout))return 17;
- int sharing=pp_shared_control_main(argc,argv);fflush(stdout);if(dup2(output,STDOUT_FILENO)<0)return 18;close(output);
+ int sharing=pp_shared_control_main(argc,argv);fflush(stdout);if(dup2(output,STDOUT_FILENO)<0)return 18;
  {std::ofstream("/output/shared.rc")<<sharing<<'\n';}if(sharing)return 19;
+#ifdef PP_FILE_VIEWS
+ if(!freopen("/output/file-cases.csv","w",stdout))return 25;
+ int files=pp_file_control_main(argc,argv);fflush(stdout);if(dup2(output,STDOUT_FILENO)<0)return 26;
+ {std::ofstream("/output/file.rc")<<files<<'\n';}if(files)return 27;
+ if(compiled&&!inspect("after-file-views",2))return 28;
+#endif
+ close(output);
  result=vvar();journal<<"ordinary-vvar-after,"<<result<<",0,0,0,"<<(result==-EINVAL)<<'\n';if(result!=-EINVAL)return 20;
  if(compiled){
   if(!inspect("after-shared-views",2))return 21;

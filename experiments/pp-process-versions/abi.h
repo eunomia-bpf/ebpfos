@@ -23,3 +23,8 @@ struct pp_view_batch {
 
 #define PP_OBJECT_CREATE 0x505005
 struct pp_object_create { __s32 descriptor; __u32 reserved; };
+
+#define PP_FILE_BIND 0x505006
+struct pp_file_bind { __u64 address, length; };
+#define PP_FILE_MEASURE 0x505007
+struct pp_file_measure { struct pp_measure result; __u64 address; };

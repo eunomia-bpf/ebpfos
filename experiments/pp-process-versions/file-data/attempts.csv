@@ -1,0 +1,5 @@
+raw,stage,result
+results/pp-file-image-20261016-01,native link,duplicate header-local mmap_write_unlock; no execution
+results/pp-file-image-20261016-02,native link,private diagnostic helper namespaced; image ready
+results/pp-file-views-20261016-01,native and compiled KVM,all checks pass; file verifier/JIT output names still overlap earlier cohort
+results/pp-file-views-20261016-02,native and compiled KVM,all checks pass; file and earlier cohort outputs retained separately

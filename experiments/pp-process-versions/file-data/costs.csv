@@ -1,0 +1,5 @@
+arm,version,windows,calls_per_window,median_ns_per_call,p99_window_ns_per_call,max_window_ns_per_call,extra_version_selection_instructions,scope
+native,0,1024,1024,1.5234714318637097,2.4316947854747673,23.08645169824237,0,callback plus loop on real generic-file VMA; lock/lookup outside bracket
+native,1,1024,1024,2.4219289429628206,3.0274111787035256,50.31362062155021,0,callback plus loop on real generic-file VMA; lock/lookup outside bracket
+compiled,0,1024,1024,2.343802202867246,4.25790733520883,29.76628797641402,0,callback plus loop on real generic-file VMA; lock/lookup outside bracket
+compiled,1,1024,1024,2.451226470498661,4.238375650184936,59.17123977988601,0,callback plus loop on real generic-file VMA; lock/lookup outside bracket

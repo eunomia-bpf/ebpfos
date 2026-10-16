@@ -132,3 +132,17 @@ A declaration embedded in an owning C unit can supply assembly prototype metadat
 only after stripping unrelated code/data/asm and refusing an actual C definition.
 All 5895 IDs register in KVM, but strict prior graph differences and the unsupported
 stock exception load remain explicit. Raw: results/p-native-common-catalog-20261015/.
+
+## An appended diagnostic duplicated a header-local function, 2026-10-16
+
+The [PP file-mapping run/CSVs](../../experiments/pp-process-versions/file-analysis.md)
+first fails native BTF linking at `missing original code symbol mmap_write_unlock`.
+The appended diagnostic and retained aggregate both emit a local definition
+under that name; the retained native declaration expects its existing instance.
+Raw `results/pp-file-image-20261016-01/` keeps both symbol inventories and the
+failed link. Namespacing only the diagnostic's private header instance before
+compilation leaves the retained definition/registration intact. Image `-02/`
+links and the separate native/compiled guests pass. Do not resolve this sort
+of collision by choosing an arbitrary same-named local function or dropping
+an existing registration. This is diagnostic translation-unit naming, not a
+change to the compiled policy or a verifier relaxation.
