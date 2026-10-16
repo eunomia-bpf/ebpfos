@@ -69,3 +69,5 @@ triples remain raw for the next compiler/runtime step.
 An initial host progress edit stopped before publication because EV had replaced the old RT summary label. The corrected edit preserves EV's committed224-cohort observations and appends only this RT replay; no KVM or timing result belongs to that documentation refusal. Raw doc-update-refusal.json.gz retains the stop.
 
 After the correction/CSV push, removed198610447 logical bytes across2542 files: finished stability scratch and published prior atomic-run verifier/transport bulk. All230 current triples, latest complete KVM/code, exact controls/compiler inputs, prior JIT/export dumps and open failure handoffs remain. Two RT build roots remain for active inputs. [Removal inventory](atomic-stability-data/retirement.csv).
+
+After the [254-entry successor](ready254-analysis.md) pushed, its [removal inventory](ready254-data/retirement.csv) retires this run's published verifier/transport bulk. Actual JIT/export/code, compiler/controls and referenced source triples remain; latest full KVM output belongs to that successor.
