@@ -117,3 +117,18 @@ JIT/code readback. Reusable capacity281 controller/manager are promoted under
 `.build/rt-whole-scheduler-20261016-01/arrivals/second-arrival/`. Finished scratch
 retires after analysis/CSV push and a complete before-deletion inventory;
 two RT build roots remain.
+
+After feature `3b1c5c641` and extracts were pushed, removed the finished
+second-arrival scratch:2,341 files/354,535,586 logical bytes.
+The complete per-file inventory preceded deletion. All281 canonical triples,
+actual image, promoted tools, source/negative-input archive, full current and
+before KVM and code readback remain. Two RT build roots remain.
+[Retirement](second-arrival-data/retirement.csv).
+
+Separately published EV evidence on the same281-entry handoff observes92
+compiled originals (60 scheduler/59 canonical BusyBox members). Its existing
+get_next_ino copies have medians130/60ns versus55ns native, and
+has_pid_permissions130/130ns versus100ns native; other279 costs remain
+unmeasured. This step adds no hit/timing observation. The full copy spread,
+tracing overhead and ordinary accounting slowdown1.660–1.814x remain in
+[WK's independent EV readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
