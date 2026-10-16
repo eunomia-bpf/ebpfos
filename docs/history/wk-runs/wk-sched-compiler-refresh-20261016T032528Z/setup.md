@@ -1,0 +1,9 @@
+# Scheduler compiler follow-up
+
+All827 scheduler originals are selected on committed compiler `1b25d387c18053f4c8c417a22715b6ad14b5255e`, using registered image `4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [wk-sched-compiler-refresh-20261016T013806Z](../wk-sched-compiler-refresh-20261016T013806Z/analysis.md).
+
+This follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.
+
+Raw: `results/wk-sched-compiler-refresh-20261016T032528Z/`. Native registry metadata reuses the finalized7,321-ID candidate's measured bootstrap ([image handoff](../wk-btf-finalized-cpu-image-20261016T0307Z/analysis.md)); this scheduler run claims no separate registration boot. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.
+
+Cleanup: after predecessor analysis/CSV push, removed its objects/units/load objects and full013806Z build tree (controller log and image symlink: two remaining paths, 8192 allocated file bytes); all778 compiled originals and both regression inputs remain compressed in the cited predecessor raw. Exact retirement and process/link readback: `results/wk-sched-compiler-refresh-20261016T013806Z/complete-build-retirement.json.gz`.

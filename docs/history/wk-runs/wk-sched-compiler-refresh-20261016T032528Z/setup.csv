@@ -1,0 +1,14 @@
+metric,value
+compiler,1b25d387c18053f4c8c417a22715b6ad14b5255e
+image,4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a
+baseline_compiled,778
+baseline_own_body,251
+baseline_closure,83
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+canonical_inputs_copied,0
+predecessor_remaining_build_paths_removed,2
+predecessor_allocated_file_bytes_removed,8192
+predecessor_compiled_originals_retained,778
