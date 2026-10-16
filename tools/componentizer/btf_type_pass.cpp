@@ -4,6 +4,7 @@
 #include "btf_image_types.h"
 #include "btf_debug_types.h"
 #include "native_set/call_witness.h"
+#include "native_set/call_sites.h"
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
@@ -52,6 +53,7 @@
 #include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
 #include "native_set/constant_formal_calls.h"
+#include "native_set/null_formal_calls.h"
 #include "native_set/nullable_result_calls.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
@@ -697,6 +699,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned nativeConstantFormals=ebpfos::native_set::bindConstantFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeConstantFormals)outs()<<"{\"native_constant_formals\":"<<nativeConstantFormals<<"}\n";
+    unsigned nativeNullFormals=ebpfos::native_set::bindNullFormalCalls(module,list,types,
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+    if(nativeNullFormals)outs()<<"{\"native_null_formals\":"<<nativeNullFormals<<"}\n";
     unsigned nativeScalarResults=ebpfos::native_set::bindScalarResultCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);},
         [](ImageTypes &types,Type *value,unsigned id){return matchesStorage(types,value,id);});
@@ -834,12 +839,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
            !supportedConvention(existing->getCallingConv()) || existing->getAddressSpace()!=0 ||
            !nativeAttributes(existing->getAttributes())))
         fail(mapping.second,"native symbol already has an incompatible LLVM ABI");
-      for(Function &caller:module)for(Instruction &instruction:instructions(caller))
-        if(auto *call=dyn_cast<CallBase>(&instruction);call &&
-            call->getCalledOperand()->stripPointerCasts()==source &&
-            (call->getFunctionType()!=source->getFunctionType() ||
+      for(auto *call:ebpfos::native_set::directCallSites(*source))
+        if(call->getFunctionType()!=source->getFunctionType() ||
              call->getCallingConv()!=source->getCallingConv() || !nativeAttributes(call->getAttributes()) ||
-             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall())))
+             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall()))
           fail(mapping.first,"callsite ABI differs from matching-image FUNC_PROTO");
       for(auto &contract:list.contracts) {
         auto &args=contract.arguments;if(args[0]!=mapping.second)continue;

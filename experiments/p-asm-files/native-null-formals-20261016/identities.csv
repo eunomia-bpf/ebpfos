@@ -1,0 +1,5 @@
+role,path,sha256
+compiler_base,,23b86d6a3f198d052f30271c8dce60609ae9f3d7
+family,/tmp/p-null-formals-20261016/family/family,ffd9a957f77f4d2c6b1dc7e065616bd1474f766b1b482d34f9adfdd2d0ec9b8c
+native_input,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/native.bc,0dccf2ad50f678523f7d1338b5af67bf326d45976c58ea78d7e10b191662e1e4
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/image/arch/x86/boot/bzImage,6332cbb5a27a5e46f669c5eedd43719549388595fd2e1c3d1d4e1966f2c63c70

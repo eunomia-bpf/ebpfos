@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// One NULL-formal/scalar-tail boundary family, including complete refusals.
+#include "null_formal_calls.h"
+#include "scalar_packet_calls.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Support/FileSystem.h"
+#include <fstream>
+using namespace llvm;
+int main(int argc,char **argv) {
+ if(argc!=2)return 2;
+ for(StringRef mode:{"plain","repeat","direct","nonnull_value","poison","undef",
+     "missing_original","missing_projection","wrong_result","wrong_pointee","wrong_name",
+     "contract","projected_contract","nonnull_attr","nonnull_call_attr","address","musttail","bundle","bad_mask"}) {
+  LLVMContext c;Module m("null-formals",c);m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");m.setTargetTriple("x86_64-unknown-linux-gnu");
+  auto *word=Type::getInt64Ty(c);auto *ptr=PointerType::getUnqual(c);
+  SmallVector<Type *,8> args{ptr,word,word,ptr,word,ptr,ptr,ptr};
+  auto *source=Function::Create(FunctionType::get(word,args,false),GlobalValue::ExternalLinkage,"operation",m);
+  if(mode=="nonnull_attr")source->addParamAttr(7,Attribute::NonNull);
+  auto *caller=Function::Create(FunctionType::get(word,ArrayRef<Type *>(args).drop_back(),false),GlobalValue::ExternalLinkage,"before_lowered",m);
+  IRBuilder<> b(BasicBlock::Create(c,"entry",caller));SmallVector<Value *,8> values;
+  for(auto &arg:caller->args())values.push_back(&arg);
+  values.push_back(mode=="nonnull_value"?static_cast<Value *>(caller->getArg(0)):mode=="poison"?static_cast<Value *>(PoisonValue::get(ptr)):mode=="undef"?static_cast<Value *>(UndefValue::get(ptr)):ConstantPointerNull::get(ptr));
+  SmallVector<OperandBundleDef,1> bundles;if(mode=="bundle")bundles.emplace_back("deopt",ArrayRef<Value *>({caller->getArg(1)}));
+  auto *site=b.CreateCall(source,values,bundles);b.CreateRet(site);
+  if(mode=="nonnull_call_attr")site->addParamAttr(7,Attribute::NonNull);
+  if(mode=="musttail")site->setTailCallKind(CallInst::TCK_MustTail);
+  if(mode=="address")new GlobalVariable(m,ptr,false,GlobalValue::ExternalLinkage,source,"stored");
+  auto save=[&](StringRef suffix){std::error_code ec;raw_fd_ostream out(std::string(argv[1])+"/"+mode.str()+suffix.str(),ec);if(ec)return false;WriteBitcodeToFile(m,out);return true;};
+  if(mode=="plain"&&!save("-before.bc"))return 2;
+  btf *image=btf__new_empty();int w=btf__add_int(image,"unsigned long",8,0),p=btf__add_ptr(image,w),small=btf__add_int(image,"unsigned int",4,0),other=btf__add_ptr(image,small);
+  auto proto=[&](bool projection) {
+   int id=btf__add_func_proto(image,projection&&mode=="wrong_result"?small:w);
+   for(unsigned i=0;i<(projection?7:8);++i)btf__add_func_param(image,projection&&i==0&&mode=="wrong_name"?"other":("p"+std::to_string(i)).c_str(),args[i]->isPointerTy()?(projection&&i==0&&mode=="wrong_pointee"?other:p):w);
+   return id;
+  };
+  int originalProto=proto(false),original=btf__add_func(image,mode=="missing_original"?"other_original":"operation",BTF_FUNC_GLOBAL,originalProto);
+  if(mode=="contract")btf__add_decl_tag(image,"arg:nullable",original,7);
+  int projectedProto=proto(true),projected=btf__add_func(image,mode=="missing_projection"?"other_projection":"__ebpfos_native_null_128_operation",BTF_FUNC_GLOBAL,projectedProto);
+  if(mode=="projected_contract")btf__add_decl_tag(image,"arg:trusted",projected,0);
+  int record=btf__add_struct(image,"__ebpfos_native_scalar_tail_3",24);for(unsigned i=0;i<3;++i)btf__add_field(image,("slot"+std::to_string(i)).c_str(),w,i*64,0);
+  int rp=btf__add_ptr(image,record),packed=btf__add_func_proto(image,w);for(unsigned i:{0,3,5,6})btf__add_func_param(image,("p"+std::to_string(i)).c_str(),p);btf__add_func_param(image,"tail",rp);
+  btf__add_func(image,"__ebpfos_native_packet___ebpfos_native_null_128_operation",BTF_FUNC_GLOBAL,packed);
+  unsigned bytes;const void *data=btf__raw_data(image,&bytes);std::string path=std::string(argv[1])+"/"+mode.str()+".btf";std::ofstream out(path,std::ios::binary);out.write(static_cast<const char *>(data),bytes);out.close();btf__free(image);
+  ebpfos::ImageTypes types(path.c_str(),m.getDataLayout());ebpfos::native_set::List list;
+  list.sources["operation"]=mode=="direct"?"operation":mode=="bad_mask"?"__ebpfos_native_packet___ebpfos_native_null_256_operation":"__ebpfos_native_packet___ebpfos_native_null_128_operation";
+  auto match=[](ebpfos::ImageTypes &t,Function &f,const btf_type *proto) {
+   auto physical=[&](Type *a,unsigned id){auto *v=t.image.type(t.image.strip(id));return v&&((a->isPointerTy()&&btf_is_ptr(v))||(a->isIntegerTy(64)&&btf_is_int(v)&&v->size==8));};
+   if(btf_vlen(proto)!=f.arg_size()||!physical(f.getReturnType(),proto->type))return false;for(auto &arg:f.args())if(!physical(arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;return true;
+  };
+  unsigned reduced=ebpfos::native_set::bindNullFormalCalls(m,list,types,match);
+  unsigned bound=ebpfos::native_set::bindScalarPacketCalls(m,list,types,match);
+  bool ok=mode=="plain"||mode=="repeat";
+  if(reduced!=unsigned(ok)||bound!=unsigned(ok)){errs()<<mode<<" reduced="<<reduced<<" packed="<<bound<<'\n';return 1;}
+  // musttail deliberately has an invalid source signature; refusals retain it.
+  if(mode!="musttail"&&verifyModule(m,&errs()))return 1;
+  if(mode=="repeat"&&ebpfos::native_set::bindNullFormalCalls(m,list,types,match))return 1;
+  if(mode=="plain") {
+   auto *entry=m.getFunction("operation");if(!entry||!entry->isDeclaration()||entry->arg_size()!=5)return 1;
+   entry->setName("__ebpfos_native_packet___ebpfos_native_null_128_operation");caller->setName("after_lowered");if(!save("-after.bc"))return 2;
+  }
+  outs()<<mode<<",pass\n";
+ }
+}

@@ -4,6 +4,16 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [literal NULL native-ABI projection/CSVs](../../experiments/p-asm-files/native-null-formals-20261016/analysis.md)
+finds that five live pointer positions cannot enter a scalar-only tail. Retain
+only the pointers actually passed: a source literal NULL can become a fixed
+native-body formal before the existing scalar packet pass. Check both image
+prototypes and every changed call; poison, undef, non-NULL values and dropped
+or reindexed contracts must refuse. Copy the actual native body with its target
+attributes instead of adding a forwarding call. Two actual wide interfaces
+export; one KVM family agrees on8,192 complete result/store pairs, while image
+registration and scheduler admission remain separate pending work.
+
 The [late-import phase repair/CSV](../../experiments/p-asm-files/native-reconcile-20261016/analysis.md)
 finds234 scheduler inputs replaying x86 inline-frame reconstruction after
 source assembly already changed the target to BPF. Debug frames survive that

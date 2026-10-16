@@ -1,0 +1,2 @@
+rule,actual_native_interfaces,remaining_perf_callers,advanced,admitted,lost,activated,new_timing_studies
+checked literal NULL projection before scalar packing,2,18,WK pending,WK pending,WK pending,0,0

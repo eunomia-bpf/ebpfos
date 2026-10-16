@@ -1,0 +1,3 @@
+function,native_symbol,null_mask,remaining_formals,status
+perf_trace_run_bpf_submit,__ebpfos_native_null_128_perf_trace_run_bpf_submit,128,7,exported
+do_proc_dointvec,__ebpfos_native_null_32_do_proc_dointvec,32,5,exported

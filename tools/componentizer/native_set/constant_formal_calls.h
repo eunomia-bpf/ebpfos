@@ -3,6 +3,7 @@
 #include "declarations.h"
 #include "../btf_image_types.h"
 #include "../native_constant_formals.h"
+#include "null_formal_name.h"
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
 template<class Match>
@@ -22,8 +23,9 @@ inline unsigned bindConstantFormalCalls(llvm::Module &module,const List &list,Im
     auto *signature=facts && facts->getNumOperands()==2?dyn_cast_or_null<DISubroutineType>(facts->getOperand(0)):nullptr;
     auto *bindings=facts && facts->getNumOperands()==2?dyn_cast_or_null<MDNode>(facts->getOperand(1)):nullptr;
     StringRef original(target);bool packet=original.consume_front("__ebpfos_native_packet_");
+    unsigned nullMask=0;bool nullProjection=nullFormalName(original,nullMask);
     if(!signature || !bindings || bindings->getNumOperands()<=source->arg_size() ||
-       bindings->getNumOperands()>(packet?ebpfos::nativeConstantFormalLimit:5) ||
+       bindings->getNumOperands()>((packet || nullProjection)?ebpfos::nativeConstantFormalLimit:5) ||
        source->isVarArg() || source->getAddressSpace() || source->hasFnAttribute(Attribute::Naked) || source->hasFnAttribute("ebpfos.asm.register-abi") ||
        (source->getCallingConv()!=CallingConv::C && source->getCallingConv()!=CallingConv::Fast))continue;
     // Restore the original C interface before packing it. The following packet

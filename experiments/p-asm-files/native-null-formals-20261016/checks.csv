@@ -1,0 +1,8 @@
+check,passed
+NULL caller refusal/identity controls,19
+native exporter controls,8
+existing constant/packet controls,11
+complete result/store pairs in KVM,8192
+aliased-pointer cases in KVM,7424
+KVM differences,0
+native forwarding calls in family entries,0
