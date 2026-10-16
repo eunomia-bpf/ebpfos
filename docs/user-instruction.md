@@ -358,3 +358,12 @@ Coordinator plan: lanes now hedge across different directions instead of all ser
 - Route A, on-demand linking of verified functions in kernel/sched: RT links, P and SC remove compile blockers, U and V apply the class mechanisms.
 - Route B, explicit checks everywhere: PX2 compiles every kernel/sched function with an explicit check wherever a fact is unproven, and measures how many functions become admissible and at what per-call cost.
 - Route C, a second target: WK also measures the VFS core cut, so another module is ready if the scheduler stalls.
+
+> 这个能不能进一步加快一点? 多分配一点资源? — 你可以自己判断分配啥资源, 但要显著推进?
+
+> 我们怎么证明我们的方案最终有用? 是不是现在也开始做一些别的实验? OSDI 的 RQ 是啥? 你想想? 我们是不是要为了 agent 自我演化设计, 比如说不同的 process 可以不同的 os, 共享一部分, 另一部分不同? 你去看看? — 不需要回答我,自己去做
+
+Coordinator plan: three new assistant lanes.
+- SCH links kernel/sched end to end on demand, file by file.
+- EV defines the research questions and runs the evaluation experiments now.
+- PP builds per-process component versions for agent self-evolution: different processes bind different versions of a component and share the rest.
