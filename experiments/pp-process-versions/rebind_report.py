@@ -13,6 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--additional-views', type=int, default=0)
+    parser.add_argument('--image-run', default='results/pp-rebind-image-20261016-01')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -89,7 +91,7 @@ def main():
                     assert next(r for r in data if r[:4] == ['rebind-lifetime', str(version), loaded[2], phase])[4:] == ['1']
                     lifetimes.append(dict(version=version, program_id=loaded[2], phase=phase, passed=1))
         journal = rows(root, 'rt-integration.csv', True)
-        assert len(journal) == (22 if arm == 'compiled' else 2)
+        assert len(journal) == (22 + (2 if args.additional_views else 0) if arm == 'compiled' else 2)
         assert all(r['checked'] == '1' and r['result'] == ('-22' if r['phase'].startswith('ordinary-vvar') else '0') for r in journal)
         journals.extend(dict(arm=arm, **r) for r in journal)
         outcomes.append(dict(arm=arm, process_groups=2, update_phases=5, real_updates=8, same_view_noops=2,
@@ -104,7 +106,7 @@ def main():
         for r in rows(root, path.name[:-3]):
             assert r[1] == programs[1]['id'] and r[2] == '21'
             requests.append(dict(manager_id=r[1], processed_instructions=r[2], count=r[3], source_bytes=r[4], generation=r[5], result=r[6], published=int(r[6]) >= 0))
-    assert len(requests) == 18 and sum(r['published'] for r in requests) == 8
+    assert len(requests) == 18+args.additional_views and sum(r['published'] for r in requests) == 8+args.additional_views
     targets = rows(root, 'rt-source-exports.csv')
     journal = {r['phase']: r for r in rows(root, 'rt-integration.csv', True)}
     assert journal['after-rebind-views-target']['target'] == targets[1][4] == journal['second-prefix-target']['target']
@@ -114,7 +116,7 @@ def main():
     for name, data in [('outcomes', outcomes), ('phases', phases), ('costs', costs), ('phase-costs', phase_costs),
                        ('refusals', refusals), ('lifetime', lifetimes), ('rt-integration', journals), ('requests', requests), ('manager-programs', programs)]:
         write(name, data)
-    write('attempts', [dict(raw='results/pp-rebind-image-20261016-01', stage='native image', result='two C objects appended and Linux relink succeeds'),
+    write('attempts', [dict(raw=args.image_run, stage='native image', result='two C objects appended and Linux relink succeeds'),
                        dict(raw=str(args.run), stage='native and compiled KVM', result='all update/isolation/lifetime checks and 1002 prior policy checks pass per arm')])
 
 

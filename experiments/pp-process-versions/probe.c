@@ -55,6 +55,9 @@ extern int pp_native_allow(struct vm_area_struct *,unsigned long);
 #else
 static noinline int native_deny(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return -EINVAL;}
 static noinline int native_allow(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return 0;}
+#ifdef PP_BUILTIN
+static noinline int native_aligned(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v):"memory");return (a&65535)?-EINVAL:0;}
+#endif
 #endif
 static void binding_put(struct binding *b){if(b->program)bpf_prog_put(b->program);memset(b,0,sizeof(*b));}
 static __maybe_unused int binding_get(const struct pp_select *request,struct binding *out)
@@ -97,7 +100,13 @@ static int create_view(const struct pp_select *request)
 {
  struct btf *types=((struct btf *(*)(void))btf_address)();
  const struct btf_type *native;
- if(IS_ERR_OR_NULL(types)||request->version>1)return -EINVAL;
+ if(IS_ERR_OR_NULL(types)||request->version>
+#ifdef PP_BUILTIN
+  2
+#else
+  1
+#endif
+ )return -EINVAL;
  native=btf_type_by_id(types,request->native_function);
  if(!native || !btf_type_is_func(native) || strcmp(pp_name(types,native->name_off),"special_mapping_split"))return -EPROTOTYPE;
  if(request->program<0){
@@ -108,6 +117,9 @@ static int create_view(const struct pp_select *request)
   view->count=1;view->generation=request->version;
   view->members[0].native_function=request->native_function;
   view->members[0].binding.address=(unsigned long)(request->version?native_allow:native_deny);
+#ifdef PP_BUILTIN
+  if(request->version==2)view->members[0].binding.address=(unsigned long)native_aligned;
+#endif
   fd=ebpfos_function_view_publish(view);if(fd<0)kvfree(view);return fd;
  }else{
   struct ebpfos_function_view_source source={request->program,request->native_function,request->compiled_function};

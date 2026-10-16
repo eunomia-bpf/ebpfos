@@ -113,7 +113,7 @@ int main(int argc,char **argv)
    errno=0;if(create(device,bad)!=-1||errno!=expected)return 13;refusals++;
   }
  }
- pp_select bad=requests[0];bad.version=2;errno=0;if(create(device,bad)!=-1||errno!=EINVAL)return 14;refusals++;
+ pp_select bad=requests[0];bad.version=~0U;errno=0;if(create(device,bad)!=-1||errno!=EINVAL)return 14;refusals++;
 #ifdef PP_FILE_MAPPINGS
  if(dup2(views[0],PP_PROCESS_VIEW_FD)<0 || pp_file_controls(device))return 24;
  unsigned char *measured[2];

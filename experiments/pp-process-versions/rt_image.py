@@ -8,7 +8,7 @@ import argparse,gzip,io,json,shlex,shutil,subprocess,tarfile,traceback
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--pahole',type=Path,required=True,help='encoder matching the retained kernel configuration');a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  base=Path('/var/tmp/sc-native-inline-cr4-20261012/image');retained=ROOT/'.build/rt-scheduler-frontier-20261015-07';source=retained/'kernel-source';coherent=retained/'coherent-substrate-image'
  def pack(name,data):(o/(name+'.gz')).write_bytes(gzip.compress(data))
  def run(label,args,**kwargs):
@@ -46,7 +46,7 @@ def main():
   machine=w/'vmlinux.o'
   run('append-native',['ld.lld-18','--threads=1','-m','elf_x86_64','-mllvm','-import-instr-limit=5','-z','noexecstack','-r','-o',machine,'-T',script,coherent/'vmlinux.o','--whole-archive',extra,'--no-whole-archive'])
   run('objtool',[base/'tools/objtool/objtool','--hacks=jump_label','--hacks=noinstr','--ibt','--mcount','--mnop','--static-call','--uaccess','--link',machine])
-  args=['python3',linker,'--base',base,'--source',source,'--native-set',coherent/'native-list/linux/ebpfos_native_set.def','--machine-object',machine,'--output',w/'image','--raw',o/'image','--pahole',ROOT/'.build/p-entry-callbacks-20261015/pahole-build/pahole']
+  args=['python3',linker,'--base',base,'--source',source,'--native-set',coherent/'native-list/linux/ebpfos_native_set.def','--machine-object',machine,'--output',w/'image','--raw',o/'image','--pahole',a.pahole.resolve()]
   if (w/'image').exists():
    if (w/'image/arch/x86/boot/bzImage').exists():raise RuntimeError('completed image already exists; reuse it')
    shutil.rmtree(w/'image')

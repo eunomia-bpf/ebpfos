@@ -4,7 +4,7 @@ import argparse,gzip,hashlib,json,shutil,subprocess,sys,traceback
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];RT=ROOT/'experiments/rt-live'
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--image',type=Path,required=True);p.add_argument('--reuse-objects',type=Path,required=True);p.add_argument('--arm',choices=['native','compiled','all'],default='all');p.add_argument('--file-mappings',action='store_true');p.add_argument('--rebind-mappings',action='store_true',help='update existing VMAs; includes the file-mapping regression');a=p.parse_args();a.file_mappings=a.file_mappings or a.rebind_mappings;w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--image',type=Path,required=True);p.add_argument('--reuse-objects',type=Path,required=True);p.add_argument('--arm',choices=['native','compiled','all'],default='all');p.add_argument('--file-mappings',action='store_true');p.add_argument('--rebind-mappings',action='store_true',help='update existing VMAs; includes the file-mapping regression');p.add_argument('--aligned-mappings',action='store_true',help='exercise address-dependent split policy; includes VMA regressions');a=p.parse_args();a.rebind_mappings=a.rebind_mappings or a.aligned_mappings;a.file_mappings=a.file_mappings or a.rebind_mappings;w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  def pack(name,data):(o/(name+'.gz')).write_bytes(gzip.compress(data))
  def run(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True);pack(label+'.log',json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr)
@@ -14,6 +14,7 @@ def main():
   names=['rt_control.cpp','process_control.cpp','shared_control.cpp','manager_client.h','view_manager.h','process_worker.c','shared_worker.c','shared_transport.h','channels.h','inherited_control.cpp','abi.h','rt_run.py']
   if a.file_mappings:names+=['file_mapping.h','file_control.cpp']
   if a.rebind_mappings:names+=['rebind.h','rebind_worker.c','rebind_control.cpp']
+  if a.aligned_mappings:names+=['aligned.h','aligned_worker.c','aligned_control.cpp','aligned_policy.bpf.c']
   for name in names:pack(name,(HERE/name).read_bytes())
   for name in ['function_entries.h','function_entries.bpf.c','function_views.h','function_views.bpf.c','function_views_client.h','entry_build.py']:pack('rt-'+name,(RT/name).read_bytes())
   includes=['-I',ROOT/'kernel/include/uapi','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I','/usr/include/x86_64-linux-gnu']
@@ -28,6 +29,7 @@ def main():
   before=(w/'default-before.code').read_bytes();after=(w/'default-after.code').read_bytes();assert before==after
   pack('default-compatibility.json',json.dumps(dict(bytes=len(before),instructions=len(before)//8,unchanged=before==after,scope='existing manage program; RT_PROCESS_VIEWS disabled')).encode())
   for label in ['deny','allow','helper','wrong-return']:(w/(label+'.o')).write_bytes(gzip.decompress((a.reuse_objects/(label+'.o.gz')).read_bytes()))
+  if a.aligned_mappings:run('aligned-policy-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-c',HERE/'aligned_policy.bpf.c','-o',w/'aligned.o'])
   for source,name in [('process_worker.c','worker'),('shared_worker.c','shared-worker')]:run(name+'-build',['gcc','-O2','-static','-DPP_PIPE_CHANNELS',*(['-DPP_INHERITED_OBJECTS']if name=='shared-worker'else[]),HERE/source,'-o',w/name])
   for source,entry in [('process_control.cpp','pp_process_control_main'),('inherited_control.cpp','pp_shared_control_main')]:
    run(source+'-build',['clang++-18','-O2','-std=c++17','-DPP_VERIFIED_MANAGER','-DPP_RT_MANAGER','-DPP_PIPE_CHANNELS','-Dmain='+entry,*includes,'-c',HERE/source,'-o',w/(source+'.o')])
@@ -40,10 +42,15 @@ def main():
    run('rebind-worker-build',['gcc','-O2','-static',HERE/'rebind_worker.c','-o',w/'rebind-worker'])
    run('rebind-controller-build',['clang++-18','-O2','-std=c++17','-DPP_VERIFIED_MANAGER','-DPP_RT_MANAGER','-DPP_PIPE_CHANNELS',*includes,'-c',HERE/'rebind_control.cpp','-o',w/'rebind-controller.o'])
    extra+=['-DPP_REBIND_VIEWS',w/'rebind-controller.o']
+  if a.aligned_mappings:
+   run('aligned-worker-build',['gcc','-O2','-static',HERE/'aligned_worker.c','-o',w/'aligned-worker'])
+   run('aligned-controller-build',['clang++-18','-O2','-std=c++17','-DPP_RT_MANAGER','-DPP_PIPE_CHANNELS',*includes,'-c',HERE/'aligned_control.cpp','-o',w/'aligned-controller.o'])
+   extra+=['-DPP_ALIGNED_VIEWS',w/'aligned-controller.o']
   run('rt-control-build',['clang++-18','-O2','-static','-std=c++17',*includes,HERE/'rt_control.cpp',w/'process_control.cpp.o',w/'inherited_control.cpp.o',*extra,'/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'rt-control'])
   files={name:w/name for name in ['rt-control','worker','shared-worker','view-manager.o','deny.o','allow.o','helper.o','wrong-return.o']};files['process-worker']=w/'worker'
   if a.file_mappings:files['file-worker']=w/'file-worker'
   if a.rebind_mappings:files['rebind-worker']=w/'rebind-worker'
+  if a.aligned_mappings:files.update({'aligned-worker':w/'aligned-worker','aligned.o':w/'aligned.o'})
   for name,path in files.items():pack(name,path.read_bytes())
   image=a.image.resolve();pack('context.json',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),parent=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scope='combined RT entry manager and per-process memory views; retained native pair API; no whole-image batch')).encode())
   sys.path.insert(0,str(RT));from component_run import guest
@@ -51,7 +58,7 @@ def main():
    launch='/rt-control '+arm+' > /output/rt-control.log 2>&1\necho $? > /output/rt-control.rc\n'
    if a.file_mappings:launch='/bin/busybox mkdir /file-store\n/bin/busybox mount -t ramfs ramfs /file-store > /output/file-mount.log 2>&1\necho $? > /output/file-mount.rc\n'+launch
    guest(w/'guests'/o.name,o,image,files,launch,arm)
-   for step in ['rt-control','control','shared']+(['file','file-mount']if a.file_mappings else[])+(['rebind']if a.rebind_mappings else[]):
+   for step in ['rt-control','control','shared']+(['file','file-mount']if a.file_mappings else[])+(['rebind']if a.rebind_mappings else[])+(['aligned']if a.aligned_mappings else[]):
     code=gzip.decompress((o/arm/(step+'.rc.gz')).read_bytes()).strip()
     if code!=b'0':raise RuntimeError(arm+' '+step+' rc='+repr(code))
    print(arm+' combined RT KVM passed',flush=True)
