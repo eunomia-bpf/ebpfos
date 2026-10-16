@@ -1,3 +1,7 @@
+Latest retained switch: **267 together;225 scheduler/42 other modules,68 BusyBox/5 VFS**. Twelve logic arrivals/0 wrappers/0 losses versus255; all4074 primary entry-byte witnesses independently match. Hits/per-call costs unmeasured. [Raw set/byte readback and refusals](sch267-readback.md). Earlier switches retain their own scopes below.
+
+Latest retained switch: **264 together;222 scheduler/42 other modules,68 BusyBox/5 VFS**. Nine logic arrivals/0 wrappers/0 losses versus255; all4044 primary entry-byte witnesses independently match. Hits/per-call costs unmeasured. [Raw set/byte readback and refusals](sch264-readback.md). Earlier switches retain their own scopes below.
+
 Latest evaluator: **254 installed,212 scheduler; whole-cohort compiled hits unmeasured because counting stalls**. Two ordinary pairs show RR1.41–2.39× and accounting1.35–1.69× native; no per-call price is isolated. All12 report tables independently reproduce. [Costs, incomplete counting and persistent-state rollback](ev254-readback.md). Latest retained link set remainsSCH255 below.
 
 Latest retained activation: **255 together;213 scheduler/42 other modules,65 BusyBox and5 VFS**. Product per-CPU selection adds1 logic function/0 wrappers/0 losses versus254. EV230 observes72 entries/42 scheduler logic; current255-cohort hits/costs remain unmeasured. [Source-table/set validation and negative authority control](sch255-readback.md).

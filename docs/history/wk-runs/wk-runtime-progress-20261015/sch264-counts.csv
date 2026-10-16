@@ -1,0 +1,15 @@
+metric,value
+linked,264
+scheduler,222
+scheduler_logic,177
+scheduler_instrumentation,42
+scheduler_forwarders,3
+other_modules,42
+BusyBox,68
+VFS,5
+new_logic,9
+new_wrappers,0
+losses,0
+entry_byte_checks,4044
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0
