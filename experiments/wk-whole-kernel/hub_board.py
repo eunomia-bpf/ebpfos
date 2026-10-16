@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
 MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
-                      'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'VFS core **', 'BusyBox worklist', 'Cache bound:',
+                      'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'VFS core **', 'PX2 paired scheduler', 'BusyBox worklist', 'Cache bound:',
                       '**Verifier limit caveat:**', 'Linking:')
 EXECUTION_START, EXECUTION_END = '<!-- WK REAL ENTRY -->', '<!-- END WK REAL ENTRY -->'
 HUBS = {
@@ -20,6 +20,9 @@ HUBS = {
 
 
 def render(board):
+    if board['rows'] and all(not row['compiled'] and row['own_body_verdict']=='native'
+                             for row in board['rows']):
+        return '\n'.join([START,board['note'],END])
     lines = [START, '| Hub | Compiled | Own body | Current blocking reason | Owner |',
              '|---|---|---|---|---|']
     for row in board['rows']:
@@ -72,7 +75,7 @@ def preserve(text):
     status = HERE/'STATUS.md'
     if status.exists():
         saved = status.read_text().splitlines()
-        for label in ('Active BusyBox ', 'Completed BusyBox ', 'Target **', 'VFS core **', 'Scoped open boundary BusyBox:',
+        for label in ('Active BusyBox ', 'Completed BusyBox ', 'Target **', 'VFS core **', 'PX2 paired scheduler', 'Scoped open boundary BusyBox:',
                       'Cache bound:', '**Verifier limit caveat:**', 'Linking:'):
             if not any(line.startswith(label) for line in text.splitlines()):
                 measured = next((line for line in saved if line.startswith(label)), None)

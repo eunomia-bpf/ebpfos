@@ -1,0 +1,3 @@
+row,root,version,offset,current_ELF_bytes,primary_dump_bytes,current_ELF_instruction,primary_dump_instruction
+100,apic_ack_irq,native,0xffffffff81338a91,0f84912c2a00,0f84512e2a00,je     ffffffff815db728 <__SCT__apic_call_eoi>,je     ffffffff815db8e8 <__SCT__apic_call_eoi>
+102,apic_ack_irq,native,0xffffffff81338a9c,e9872c2a00,e9472e2a00,jmp    ffffffff815db728 <__SCT__apic_call_eoi>,jmp    ffffffff815db8e8 <__SCT__apic_call_eoi>

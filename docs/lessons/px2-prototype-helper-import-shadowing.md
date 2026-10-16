@@ -171,3 +171,12 @@ also starts its first helper before `types.so` exists, then encounters
 control is retained as `native-call-sites-readback/unsafe-import-control.log.gz`
 under that run; `python3 -P` removes the unsafe script-directory lookup.
 The import failure precedes any compiler/KVM call in that attempt.
+
+The [October16 RT arrival readback/CSV](../history/wk-runs/wk-runtime-progress-20261015/arrivals-readback.md)
+also shows the converse safe-path constraint: python3 -P removes the script's
+sibling search entry, so arrivals_review.py cannot import machine_code even
+for --help. The report wrapper explicitly adds the RT helper directory while
+retaining -P; all13 saved-result tables then reproduce. This is a report-only
+lookup repair, not a compiler/verifier refusal or a new guest run. The negative
+import output, explicit wrapper and successful replay are compressed under
+results/wk-vfs-core-once-20261016T063735Z/rt-arrivals-readback/.

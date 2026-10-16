@@ -1,0 +1,13 @@
+program,function,bpf_instructions,conditional_jumps,jit_bytes
+four_before,four_before,29,3,154
+four_before,read4_before,9,1,57
+four_after,four_after,29,3,154
+four_after,read4_after,22,4,115
+thirtytwo_before,thirtytwo_before,29,3,154
+thirtytwo_before,read32_before,9,1,57
+thirtytwo_after,thirtytwo_after,29,3,154
+thirtytwo_after,read32_after,163,32,972
+pointer_before,pointer_before,28,3,148
+pointer_before,null_before,2,0,26
+pointer_after,pointer_after,33,4,173
+pointer_after,null_after,4,1,38

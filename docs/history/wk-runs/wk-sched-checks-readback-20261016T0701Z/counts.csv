@@ -1,0 +1,3 @@
+arm,originals,compiled,prepared,loader_attempts,instruction_checks,complete_loads,own_admitted,own_rejected,own_not_checked,max_elf_functions,above_upstream_function_limit,new_real_entries
+proof,827,562,562,562,415,113,118,281,163,48,0,0
+checked,827,562,562,562,415,203,215,184,163,48,0,0

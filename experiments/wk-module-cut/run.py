@@ -365,6 +365,8 @@ def main():
     for name in ['build','raw','output','kernel-build','native-set','definition-json','module-source-reader']:
         ap.add_argument('--'+name,type=Path,required=True)
     ap.add_argument('--revision',required=True)
+    ap.add_argument('--jobs',type=int,default=2,help='host compilation workers; guest configuration and verifier limits stay fixed')
+    ap.add_argument('--load-jobs',type=int,default=4,help='host load-object preparation workers')
     ap.add_argument('--inventory-reader',type=Path)
     ap.add_argument('--members',type=Path,default=ROOT/'experiments/wk-module-cut/large-members.csv')
     scope=ap.add_mutually_exclusive_group()
@@ -380,7 +382,7 @@ def main():
     controller=ROOT/'.build/wk-whole-kernel'/(a.raw.name+'-scoped.py')
     if not controller.exists():controller.write_bytes((ROOT/'experiments/wk-busybox-open/scoped.py').read_bytes())
     (a.raw/'scoped.py.gz').write_bytes(gzip.compress(controller.read_bytes(),mtime=0))
-    packed(a.raw/'launch.json.gz',dict(revision=a.revision,image=str(image),native_set=str(definition),guest_cpus=4,guest_memory_mb=4096,scope='; '.join(module for _,module in MODULES)+'; no new whole-image batch',entries_executed=False))
+    packed(a.raw/'launch.json.gz',dict(revision=a.revision,image=str(image),native_set=str(definition),guest_cpus=4,guest_memory_mb=4096,compile_workers=a.jobs,load_preparation_workers=a.load_jobs,scope='; '.join(module for _,module in MODULES)+'; no new whole-image batch',entries_executed=False))
     for label,module in MODULES:
         arm=a.raw/label;work=a.build/label;arm.mkdir(exist_ok=True);work.mkdir(exist_ok=True)
         if not (arm/'result.json.gz').exists():
@@ -394,7 +396,7 @@ def main():
                     time.sleep(2)
                 if not (arm/'result.json.gz').exists():raise RuntimeError('adopted module arm stopped without completed result: '+module)
             else:
-                argv=[sys.executable,'-P',str(controller),'--build',str(work),'--raw',str(arm),'--kernel-build',str(image),'--native-set',str(definition),'--definition-json',str(metadata),'--revision',a.revision,'--jobs','2','--load-jobs','4','--module-members',str(a.members),'--module-name',module,'--original-inventory','/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv','--module-source-reader',str(a.module_source_reader)]
+                argv=[sys.executable,'-P',str(controller),'--build',str(work),'--raw',str(arm),'--kernel-build',str(image),'--native-set',str(definition),'--definition-json',str(metadata),'--revision',a.revision,'--jobs',str(a.jobs),'--load-jobs',str(a.load_jobs),'--module-members',str(a.members),'--module-name',module,'--original-inventory','/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv','--module-source-reader',str(a.module_source_reader)]
                 if a.inventory_reader:argv += ['--inventory-reader',str(a.inventory_reader)]
                 packed(arm/'command.json.gz',dict(argv=argv))
                 with (work/'controller.log').open('ab') as log:p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)

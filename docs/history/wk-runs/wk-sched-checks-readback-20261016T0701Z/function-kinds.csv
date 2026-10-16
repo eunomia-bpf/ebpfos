@@ -1,0 +1,5 @@
+kind,originals,proof_admitted,checked_admitted,gains,losses
+trace-forwarding wrappers,42,2,41,39,0
+tracepoint/perf instrumentation,173,44,44,0,0
+boot initstub wrappers,8,1,2,1,0
+scheduler logic and initialization,604,71,128,57,0

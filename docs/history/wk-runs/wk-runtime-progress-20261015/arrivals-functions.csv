@@ -1,0 +1,183 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,distinct_version_objects,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,kind
+kernel/sched,__checkparam_dl,1,18446744072098939720,18446744072098940368,18446744071581831316,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__cond_resched_lock,1,18446744072098941068,18446744072098941320,18446744071582429572,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__init_swait_queue_head,1,18446744072098941600,18446744072098941872,18446744071581071684,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__init_waitqueue_head,1,18446744072098942160,18446744072098942436,18446744071581859540,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__probestub_ipi_send_cpu,1,18446744072098942664,18446744072098941964,18446744071582225236,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_ipi_send_cpumask,1,18446744072098943000,18446744072098943268,18446744071581142484,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_pelt_cfs_tp,1,18446744072098943060,18446744072098943652,18446744071582228484,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_pelt_dl_tp,1,18446744072098943436,18446744072098944028,18446744071581838772,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_pelt_hw_tp,1,18446744072098943832,18446744072098944336,18446744071584880388,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_pelt_irq_tp,1,18446744072098944604,18446744072098944392,18446744071584880308,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_pelt_rt_tp,1,18446744072098944924,18446744072098945104,18446744071581489924,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_pelt_se_tp,1,18446744072098945368,18446744072098945624,18446744071582231268,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_cpu_capacity_tp,1,18446744072098945864,18446744072098946080,18446744071581481492,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_dl_replenish_tp,1,18446744072098946312,18446744072098945432,18446744071581335988,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_dl_server_start_tp,1,18446744072098946716,18446744072098945688,18446744071582245956,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_dl_server_stop_tp,1,18446744072098947092,18446744072098945168,18446744071581669124,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_dl_throttle_tp,1,18446744072098946120,18446744072098946896,18446744071581335876,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_dl_update_tp,1,18446744072098947732,18446744072098946508,18446744071581331396,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_entry_tp,1,18446744072098948060,18446744072098947556,18446744071581337748,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_exit_tp,1,18446744072098948432,18446744072098948232,18446744071581075940,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_kthread_stop,1,18446744072098948744,18446744072098949016,18446744071581499124,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_kthread_stop_ret,1,18446744072098948808,18446744072098949408,18446744071581499044,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_kthread_work_execute_end,1,18446744072098949196,18446744072098949784,18446744071581671348,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_kthread_work_execute_start,1,18446744072098949592,18446744072098950156,18446744071581671428,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_kthread_work_queue_work,1,18446744072098949960,18446744072098950496,18446744071581136676,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_migrate_task,1,18446744072098950692,18446744072098950884,18446744071580995700,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_overutilized_tp,1,18446744072098951112,18446744072098950932,18446744071584880212,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_pi_setprio,1,18446744072098951516,18446744072098951308,18446744071581840148,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_prepare_exec,1,18446744072098951836,18446744072098952100,18446744071584880196,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_process_exec,1,18446744072098952344,18446744072098952588,18446744071582140340,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_process_exit,1,18446744072098951884,18446744072098952144,18446744071582137268,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_process_fork,1,18446744072098952392,18446744072098953236,18446744071582040292,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_process_free,1,18446744072098952776,18446744072098953572,18446744071581076964,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_process_wait,1,18446744072098953824,18446744072098953620,18446744071582032836,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_set_need_resched_tp,1,18446744072098954212,18446744072098953992,18446744071582225348,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_set_state_tp,1,18446744072098954520,18446744072098954708,18446744071581072132,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_stat_runtime,1,18446744072098954904,18446744072098955096,18446744071582225524,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_switch,1,18446744072098955356,18446744072098955148,18446744071581327828,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_update_nr_running_tp,1,18446744072098955660,18446744072098955848,18446744071581334820,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_util_est_cfs_tp,1,18446744072098956052,18446744072098956296,18446744071582244836,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_util_est_se_tp,1,18446744072098956132,18446744072098956684,18446744071582230292,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_wait_task,1,18446744072098956512,18446744072098957028,18446744071581452244,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_wake_idle_without_ipi,1,18446744072098957196,18446744072098957400,18446744071581006740,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_wakeup,1,18446744072098957648,18446744072098957452,18446744071582246468,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_wakeup_new,1,18446744072098958032,18446744072098958300,18446744071581590324,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__probestub_sched_waking,1,18446744072098958496,18446744072098958732,18446744071582246548,False,False,False,not measured,not measured,,,1,tracepoint/perf instrumentation
+kernel/sched,__setparam_dl,1,18446744072098958932,18446744072098959496,18446744071581832660,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__setparam_fair,1,18446744072098960088,18446744072098960628,18446744071581832804,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__x64_sys_sched_get_priority_max,1,18446744072098960996,18446744072098961180,18446744071582435220,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__x64_sys_sched_get_priority_min,1,18446744072098961392,18446744072098961616,18446744071582435284,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,account_guest_time,1,18446744072098961968,18446744072098962384,18446744071581693908,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,account_idle_ticks,1,18446744072098962824,18446744072098963300,18446744071582432340,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,account_idle_time,1,18446744072098963688,18446744072098964080,18446744071582432292,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,account_steal_time,1,18446744072098964432,18446744072098964792,18446744071582432260,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,account_user_time,1,18446744072098965096,18446744072098965424,18446744071584896020,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,arch_cpu_idle_exit,1,18446744072098965576,18446744072098965724,18446744071581448564,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,arch_cpu_idle_prepare,1,18446744072098965904,18446744072098965972,18446744071581447460,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,avg_vruntime,1,18446744072098966152,18446744072098966860,18446744071581407236,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,balance_idle,1,18446744072098967564,18446744072098967816,18446744071581327956,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,balance_push_set,1,18446744072098968008,18446744072098968664,18446744071581472164,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,balance_stop,1,18446744072098969224,18446744072098969548,18446744071582246148,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,calc_global_load,1,18446744072098969736,18446744072098970316,18446744071581696180,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,calc_global_load_tick,1,18446744072098971056,18446744072098971444,18446744071581688292,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,calc_load_fold_active,1,18446744072098971808,18446744072098972072,18446744071581668852,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,calc_load_n,1,18446744072098972300,18446744072098972640,18446744071582437092,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,completion_done,1,18446744072098972896,18446744072098973084,18446744071582436452,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpu_cluster_flags,1,18446744072098973268,18446744072098973384,18446744071581491444,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpu_core_flags,1,18446744072098973524,18446744072098973716,18446744071581491492,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpu_idle_poll_ctrl,1,18446744072098973904,18446744072098974164,18446744071582432068,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpu_in_idle,1,18446744072098974408,18446744072098974700,18446744071581287636,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpu_smt_flags,1,18446744072098974792,18446744072098974920,18446744071581491396,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpufreq_remove_update_util_hook,1,18446744072098975208,18446744072098975484,18446744071582436356,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpus_equal_capacity,1,18446744072098975712,18446744072098976400,18446744071582429828,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpus_share_cache,1,18446744072098977120,18446744072098977484,18446744071582233428,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cpus_share_resources,1,18446744072098977880,18446744072098978252,18446744071582235620,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,cputime_adjust,1,18446744072098978640,18446744072098979492,18446744071581805636,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,dl_bw_alloc,1,18446744072098974988,18446744072098980496,18446744071582432804,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,dl_bw_deactivate,1,18446744072098980744,18446744072098980948,18446744071581472132,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,dl_bw_free,1,18446744072098980304,18446744072098980556,18446744071582432836,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,dl_bw_visited,1,18446744072098981392,18446744072098981816,18446744071582432404,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,dl_clear_root_domain,1,18446744072098982040,18446744072098984352,18446744071584406548,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,dl_param_changed,1,18446744072098986644,18446744072098987340,18446744071584896548,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,double_rq_lock,1,18446744072098988068,18446744072098988556,18446744071581483908,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,effective_cpu_util,1,18446744072098989088,18446744072098989980,18446744071582291092,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,get_rr_interval_fair,1,18446744072098990900,18446744072098991324,18446744071581005572,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,get_rr_interval_rt,1,18446744072098991780,18446744072098992084,18446744071581486884,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,housekeeping_enabled,1,18446744072098992400,18446744072098992652,18446744071581134836,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,idle_cpu,1,18446744072098992912,18446744072098993436,18446744071581688836,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,in_sched_functions,1,18446744072098993928,18446744072098994192,18446744071581740548,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,init_cfs_rq,1,18446744072098994476,18446744072098994708,18446744071582430628,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,init_dl_bw,1,18446744072098994836,18446744072098995168,18446744071581481716,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,init_dl_rq_bw_ratio,1,18446744072098995540,18446744072098996044,18446744071584406912,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,init_rt_rq,1,18446744072098996628,18446744072098997016,18446744071582432100,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,local_clock,1,18446744072098997280,18446744072098997488,18446744071581196068,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,nr_context_switches,1,18446744072098997712,18446744072098998432,18446744071582430052,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,nr_context_switches_cpu,1,18446744072098999188,18446744072098999444,18446744071581693124,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,nr_iowait,1,18446744072098999640,18446744072099000340,18446744071582430180,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,nr_iowait_cpu,1,18446744072099001112,18446744072099001352,18446744071582430148,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,nr_running,1,18446744072099001616,18446744072099002260,18446744071582429956,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,post_init_entity_util_avg,1,18446744072099003084,18446744072099004064,18446744071582039892,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,prio_changed_idle,1,18446744072099004944,18446744072099005196,18446744071581328468,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,prio_changed_stop,1,18446744072099005452,18446744072099005708,18446744071582246356,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,proc_sched_set_task,1,18446744072099003856,18446744072099002900,18446744071581811620,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,raw_spin_rq_lock_nested,1,18446744072099006240,18446744072099006576,18446744071581336516,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,raw_spin_rq_trylock,1,18446744072099006856,18446744072099007208,18446744071584894948,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,rq_offline_fair,1,18446744072099007504,18446744072099008016,18446744071581003700,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,rq_online_fair,1,18446744072099008464,18446744072099008916,18446744071581003620,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,rto_next_cpu,1,18446744072099009224,18446744072099009812,18446744071581482864,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sched_cancel_fork,1,18446744072099010452,18446744072099010632,18446744071582048900,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sched_cpu_starting,1,18446744072099010860,18446744072099011228,18446744071581466548,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sched_get_rd,1,18446744072099011528,18446744072099011668,18446744071581489044,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sched_post_fork,1,18446744072099011864,18446744072099012040,18446744071582047012,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sched_task_on_rq,1,18446744072099012308,18446744072099012568,18446744071584895012,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sched_update_scaling,1,18446744072099012828,18446744072099013324,18446744071582430420,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,select_task_rq_idle,1,18446744072099013832,18446744072099014088,18446744071581328276,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,select_task_rq_stop,1,18446744072099014368,18446744072099014608,18446744071582246308,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,set_next_task_stop,1,18446744072099014856,18446744072099015212,18446744071582246276,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,single_task_running,1,18446744072099015400,18446744072099015600,18446744071582429140,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sugov_effective_cpu_perf,1,18446744072099015928,18446744072099016184,18446744071582436948,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sugov_iowait_apply,1,18446744072099016424,18446744072099016732,18446744071582290784,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sugov_iowait_boost,1,18446744072099017076,18446744072099017400,18446744071582290576,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,switching_to_idle,1,18446744072099013220,18446744072099017828,18446744071581328452,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,switching_to_stop,1,18446744072099018012,18446744072099018260,18446744071582246340,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,task_can_attach,1,18446744072099018452,18446744072099018708,18446744071584895988,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,task_fork_dl,1,18446744072099018080,18446744072099019152,18446744071581836260,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,task_prio,1,18446744072099019344,18446744072099019616,18446744071581804916,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,task_tick_stop,1,18446744072099018952,18446744072099020000,18446744071582246324,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,to_ratio,1,18446744072099020276,18446744072099020516,18446744071581482116,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,try_wait_for_completion,1,18446744072099020720,18446744072099021000,18446744071581071716,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,update_curr_stop,1,18446744072099020044,18446744072099020896,18446744071582246388,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,update_max_interval,1,18446744072099021556,18446744072099021820,18446744071581668900,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,update_rq_avg_idle,1,18446744072099022104,18446744072099022448,18446744071581336404,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,vruntime_eligible,1,18446744072099022744,18446744072099023788,18446744071581404256,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,wakeup_preempt_stop,1,18446744072099024800,18446744072099024988,18446744071582246132,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,yield_task_stop,1,18446744072099025188,18446744072099025440,18446744071582246116,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__cond_resched_rwlock_read,1,18446744072099025496,18446744072099025672,18446744071582429508,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,__cond_resched_rwlock_write,1,18446744072099025876,18446744072099026008,18446744071582429444,False,False,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,sd_degenerate,1,18446744072099026284,18446744072099026852,18446744071581491600,False,True,False,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,task_fork_fair,1,18446744072099027400,18446744072099027672,18446744071581004132,False,False,True,not measured,not measured,,,1,scheduler logic and initialization
+kernel/sched,group_balance_cpu,1,18446744072099027868,18446744072099028260,18446744071582242356,False,True,False,not measured,not measured,,,1,scheduler logic and initialization
+arch/x86,__x64_sys_mmap,1,18446744072099028624,18446744072099029076,18446744071582344724,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel,__x64_sys_rseq,1,18446744072099027724,18446744072099029788,18446744071584544084,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,arch_scale_freq_tick,1,18446744072099029868,18446744072099030116,18446744071581687892,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,apic_ack_irq,1,18446744072099030236,18446744072099030580,18446744071582222980,False,True,True,not measured,not measured,,,1,outside scheduler
+kernel/time,calc_wheel_index,1,18446744072099030960,18446744072099031508,18446744071581012368,False,False,True,not measured,not measured,,,1,outside scheduler
+fs,bprm_stack_limits,1,18446744072099032020,18446744072099032276,18446744071582138016,False,False,True,not measured,not measured,,,1,outside scheduler
+fs,count_mounts,1,18446744072099032636,18446744072099033356,18446744071581647988,False,True,True,not measured,not measured,,,1,outside scheduler
+fs,deactivate_super,1,18446744072099034036,18446744072099034364,18446744071581251188,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,default_send_IPI_single_phys,1,18446744072099034720,18446744072099035028,18446744071581013716,False,False,True,not measured,not measured,,,1,outside scheduler
+drivers/base,devtmpfs_init_fs_context,1,18446744072099035304,18446744072099035500,18446744071583209540,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,fault_in_kernel_space,1,18446744072099035760,18446744072099036008,18446744071582380372,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel,flush_smp_call_function_queue,1,18446744072099036240,18446744072099036596,18446744071581434404,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/time,hrtimer_active,1,18446744072099037016,18446744072099037800,18446744071581335716,False,False,True,not measured,not measured,,,1,outside scheduler
+drivers/input,i8042_aux_write,1,18446744072099038636,18446744072099039180,18446744071583201076,False,True,True,not measured,not measured,,,1,outside scheduler
+drivers/input,i8042_wait_write,1,18446744072099039568,18446744072099040264,18446744071583199156,False,False,True,not measured,not measured,,,1,outside scheduler
+fs,inode_just_drop,1,18446744072099036104,18446744072099041308,18446744071583247028,False,False,True,not measured,not measured,,,1,outside scheduler
+drivers/tty,io_serial_in,1,18446744072099041488,18446744072099041804,18446744071583307364,False,False,True,not measured,not measured,,,1,outside scheduler
+drivers/tty,io_serial_out,1,18446744072099042168,18446744072099042532,18446744071583307636,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,irq_fpu_usable,1,18446744072099042784,18446744072099043032,18446744071581374452,False,False,True,not measured,not measured,,,1,outside scheduler
+mm,is_mergeable_anon_vma,1,18446744072099043368,18446744072099044448,18446744071583678320,False,True,True,not measured,not measured,,,1,outside scheduler
+kernel/time,ktime_expiry_to_cycles,1,18446744072099045388,18446744072099046480,18446744071581684612,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/time,ktime_get_coarse_real_ts64_mg,1,18446744072099047512,18446744072099048336,18446744071581314612,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,native_send_call_func_single_ipi,1,18446744072099049224,18446744072099049436,18446744071581008628,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,lapic_next_deadline,1,18446744072099049608,18446744072099049900,18446744071581696404,False,False,True,not measured,not measured,,,1,outside scheduler
+arch/x86,native_smp_send_reschedule,1,18446744072099050152,18446744072099050444,18446744071581007156,False,False,True,not measured,not measured,,,1,outside scheduler
+fs/proc,pid_delete_dentry,1,18446744072099050716,18446744072099051096,18446744071581729988,False,True,True,not measured,not measured,,,1,outside scheduler
+mm,randomize_page,1,18446744072099051552,18446744072099051860,18446744071581718308,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/rcu,rcu_core_si,1,18446744072099052192,18446744072099052368,18446744071582470468,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/rcu,rcu_gp_slow,1,18446744072099052564,18446744072099053104,18446744071584397908,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/rcu,rcu_gpnum_ovf,1,18446744072099053580,18446744072099054044,18446744071581025888,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/rcu,rcu_is_cpu_rrupt_from_idle,1,18446744072099054352,18446744072099054548,18446744071581293936,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel,recalc_sigpending_tsk,1,18446744072099054732,18446744072099055248,18446744071582039824,False,True,True,not measured,not measured,,,1,outside scheduler
+kernel/time,set_normalized_timespec64,1,18446744072099055828,18446744072099056276,18446744071581316036,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel,sigaction_compat_abi,1,18446744072099056088,18446744072099056848,18446744071584421396,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/time,tick_handle_periodic,1,18446744072099056920,18446744072099057244,18446744071581685028,False,False,True,not measured,not measured,,,1,outside scheduler
+fs/tracefs,tracefs_d_revalidate,1,18446744072099057616,18446744072099058212,18446744071583598020,False,True,True,not measured,not measured,,,1,outside scheduler
+drivers/tty,tty_port_default_wakeup,1,18446744072099058576,18446744072099058760,18446744071583340596,False,False,True,not measured,not measured,,,1,outside scheduler
+drivers/tty,uart_flush_chars,1,18446744072099058960,18446744072099059088,18446744071583342260,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/time,update_vsyscall,1,18446744072099059248,18446744072099062308,18446744071581460980,False,False,True,not measured,not measured,,,1,outside scheduler
+fs,vfs_statx_path,1,18446744072099065440,18446744072099066124,18446744071583772516,False,True,True,not measured,not measured,,,1,outside scheduler
+mm,vm_unmapped_area,1,18446744072099066776,18446744072099067088,18446744071581718516,False,False,True,not measured,not measured,,,1,outside scheduler
+kernel/sched,dequeue_task_stop,1,18446744072099068140,18446744072099068488,18446744071582246068,True,False,False,not measured,not measured,,,1,scheduler logic and initialization

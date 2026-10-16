@@ -10,6 +10,18 @@ readback remain compressed, with no new product identity gate.
 
 Counts from different images, compiler recipes, root sets or workload windows cannot be treated as the effect of one lowering rule.
 
+The [October16 RT arrival readback/CSV](../history/wk-runs/wk-runtime-progress-20261015/arrivals-readback.md)
+finds that a boot-image argument does not identify the native ELF used for a
+producer's disassembly. The assumed adjacent current vmlinux reproduces12
+extractor tables, but two native apic_ack_irq branch encodings differ from the
+primary instruction table while naming the same APIC symbol at different
+addresses. The producer's ELF pathname is unestablished; no in-place mutation
+cause is inferred. All13 tables reproduce using the11 saved primary native
+disassemblies and fresh decoding of retained JIT bytes. The initial mismatch,
+exact rows and diagnostic reader change remain compressed under
+results/wk-vfs-core-once-20261016T063735Z/rt-arrivals-readback/. No current ELF
+bytes replace the primary observations, and no compiler or guest is rerun.
+
 ## What happened
 
 The [parser scalar-outlining prototype/CSVs](../../experiments/proto/parser-outlined-overflow/analysis.md)

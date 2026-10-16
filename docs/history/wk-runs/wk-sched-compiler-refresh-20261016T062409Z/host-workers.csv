@@ -1,0 +1,14 @@
+metric,value
+at,2026-10-16T07:07:43.565802+00:00
+MemTotal,33652011008
+MemAvailable,23493185536
+current_cgroup_bytes,20419469312
+current_compile_workers,2
+next_compile_workers,4
+next_load_preparation_workers,4
+guest_cpus,4
+guest_memory_mb,4096
+next_selected_functions,827
+followup_host_controls,10
+report_controls,11
+new_compiler_KVM_calls,0

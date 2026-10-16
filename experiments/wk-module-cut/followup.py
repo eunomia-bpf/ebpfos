@@ -95,6 +95,8 @@ def launch(state,revision,evidence):
     carry_native_inline(previous,build/'sched',raw,image)
     definition=inputs.get('definition',state['definition'])
     image_sha=inputs.get('image_sha256',state['image_sha256'])
+    compile_jobs=state.get('compile_jobs',4)
+    load_jobs=state.get('load_jobs',4)
     parent=ROOT/'.build/wk-whole-kernel'/(name+'-run.py')
     parent.write_bytes((ROOT/'experiments/wk-module-cut/run.py').read_bytes())
     controller=ROOT/'.build/wk-whole-kernel'/(name+'-scoped.py')
@@ -104,11 +106,12 @@ def launch(state,revision,evidence):
     rows=[dict(metric=key,value=value) for key,value in dict(compiler=revision,image=image_sha,
         baseline_compiled=baseline['compiled'],baseline_own_body=baseline['own_body_admitted'],
         baseline_closure=baseline['closure_complete'],functions=827,compiled='pending',own_body='pending',
-        closure='pending',canonical_inputs_copied=0).items()]
+        closure='pending',compile_workers=compile_jobs,load_preparation_workers=load_jobs,canonical_inputs_copied=0).items()]
     with (output/'setup.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=['metric','value'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
     (output/'setup.md').write_text(f'''# Scheduler compiler follow-up\n\nAll827 scheduler originals are selected on committed compiler `{revision}`, using registered image `{image_sha}` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [{Path(state['output']).name}](../{Path(state['output']).name}/analysis.md).\n\nThis follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.\n\nRaw: `results/{name}/`. Native registry metadata reuses the predecessor's measured bootstrap; no fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.\n''')
     next_state=dict(state,name=name,build=str(build),raw=str(raw),output=str(output),revision=revision,
+                    compile_jobs=compile_jobs,load_jobs=load_jobs,
                     previous_output=state['output'],previous_raw=state['raw'],image=str(image_view),
                     definition=definition,image_sha256=image_sha,
                     provider_image=inputs.get('provider_image',state.get('provider_image',str(image))))
@@ -116,7 +119,7 @@ def launch(state,revision,evidence):
     packed(raw/'setup.json.gz',next_state)
     argv=['python3','-P',str(parent),'--build',str(build),'--raw',str(raw),'--output',str(output),
         '--kernel-build',str(image_view),'--native-set',definition,'--definition-json',str(raw/'candidate-definition.json.gz'),
-        '--module-source-reader',state['source_reader'],'--revision',revision,'--scheduler-only','--previous-output',state['output']]
+        '--module-source-reader',state['source_reader'],'--revision',revision,'--jobs',str(compile_jobs),'--load-jobs',str(load_jobs),'--scheduler-only','--previous-output',state['output']]
     with (build/'controller.log').open('ab') as log:
         process=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
     next_state['pid']=process.pid

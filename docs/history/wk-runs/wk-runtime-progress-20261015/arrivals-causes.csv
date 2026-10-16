@@ -1,0 +1,10 @@
+cause,functions
+dependency not compiled,2
+ownership: R1 must be referenced or trusted,2
+checked dispatch: runtime target set unestablished,1
+image-link: instruction disagrees with source binding,1
+native entry: source or entry unavailable,1
+newly linked,1
+replacement result interface requires scalar or void,1
+inline assembly,0
+unimplemented opcode,0

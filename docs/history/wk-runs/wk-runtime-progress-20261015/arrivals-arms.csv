@@ -1,0 +1,5 @@
+arm,controller_rc,linked_in_place,kernel_sched,peak_active,waves,admitted,load_failures,cold_failures,duplicate_observations,rolled_back,errors,workload_ok,injected_failure,new_timing_samples
+native,0,0,0,0,0,0,0,0,0,0,0,True,False,0
+compiled,0,182,141,182,2,182,3,0,181,182,0,True,False,0
+failure,0,182,141,182,2,182,3,0,362,182,0,False,True,0
+invalid-pair/compiled,1,181,140,181,1,181,0,0,0,181,1,False,False,0

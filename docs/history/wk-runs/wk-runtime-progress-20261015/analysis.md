@@ -1,5 +1,9 @@
 # Real-entry execution and per-call cost
 
+Latest tested switch: **182 linked together;141 scheduler/41 other modules,49 canonical BusyBox and5 VFS-core members**. One new logic link,0 wrapper gains/0 losses. Individual hits and per-call costs remain unmeasured. [Arrival readback/refusals](arrivals-readback.md).
+
+The following181-entry wave is historical.
+
 Latest tested switch: **181 linked together,140 scheduler/41 other modules;49 canonical BusyBox and5 VFS-core members**. Individual hits/per-call costs remain unmeasured. [Current KVM readback/counts](private-readback.md).
 
 The following140-total register wave is historical.
