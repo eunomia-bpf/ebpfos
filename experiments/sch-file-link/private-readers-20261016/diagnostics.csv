@@ -1,0 +1,4 @@
+attempt,result,resolution
+strong fixture first expectation,LLVM only-needed reused a strong definition rather than refusing it,retain actual result and require existing call-ABI audit to reject; final control passes
+first closure diagnostic,missing-body rows lacked status key,read optional status without inventing it; retain all actual dependency rows
+final helper qualification,exclude escaped reader addresses,rebuild and reprepare all14; every status and actual guest object/table stays identical

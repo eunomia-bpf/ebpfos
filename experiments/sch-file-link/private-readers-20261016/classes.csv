@@ -1,0 +1,6 @@
+version,cause,roots
+before,compiled_call_abi,2
+before,native_dispatch_target_set,1
+before,missing_compiled_body,1
+final,native_dispatch_target_set,1
+final,missing_compiled_body,1

@@ -180,6 +180,17 @@ packet storage from the affected callers, before final field analysis and ELF
 emission. Source values and caller/provider contract checks stay intact. Duplicate
 providers and source differences refuse; `.ksyms` declarations retain the
 kernel prototype. This does not supply verification or code ownership.
+`--link` performs the ordinary LLVM only-needed join after those checks.
+Compiler-generated ODR readers with `ebpfos.checked.read`, no escaped address
+and a distinct debug definition receive an input-local symbol before joining.
+Separately lowered readers can have different physical argument lists; they
+must keep their actual bodies rather than silently share one definition.
+LLVM/BTF linkage, source argument descriptions, annotations and instructions
+stay intact. Other functions retain ordinary linking and the existing call-ABI
+audit. The component runner uses this combined checked join; the default mode
+still prepares declarations for callers that perform their own LLVM link.
+The [scheduler reader join](../../../experiments/sch-file-link/private-readers-20261016/analysis.md)
+retains real mismatched inputs and the subsequent verifier refusal.
 For constant-specialized source functions, the C export retains
 `ebpfos.native.constant-formals`. A Fast-to-C import may use that record only
 when both sides describe the same complete original signature and the same

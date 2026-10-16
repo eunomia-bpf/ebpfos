@@ -1,0 +1,15 @@
+source_file,function,selection,before_status,before_reason,after_status,after_reason,load_first,load_second,linked_in_place,diagnostic
+kernel/sched/core.c,__probestub_sched_compute_energy_tp,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: needs_register_abi_lowering
+kernel/sched/core.c,__bpf_trace_sched_compute_energy_tp,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: needs_register_abi_lowering
+kernel/sched/fair.c,entity_lag,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: missing_source_or_native_entry
+kernel/sched/fair.c,sched_use_asym_prio,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: used_pointer_became_scalar
+kernel/sched/core.c,migration_cpu_stop,private reader physical ABI,native,emit: 1,emitted,,-13,-13,False,R1 type=scalar expected=fp
+kernel/sched/fair.c,update_protect_slice,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: missing_source_or_native_entry
+kernel/sched/rt.c,unregister_rt_sched_group,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: logical_argument_layout
+kernel/sched/rt.c,free_rt_sched_group,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: logical_argument_layout
+kernel/sched/rt.c,alloc_rt_sched_group,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: logical_argument_layout
+kernel/sched/deadline.c,pull_dl_task,private reader physical ABI,native,emit: 1,native,emit: 1,,,False,incompatible compiled packet transport: pick_earliest_pushable_dl_task
+kernel/sched/idle.c,cpu_idle_poll,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: physical_result_register
+kernel/sched/deadline.c,enqueue_dl_entity,private reader physical ABI,native,emit: 1,native,emit: 1,,,False,native_dispatch_target_set: __ebpfos_checked_status_p5186 runtime_targets_unestablished; missing_compiled_body: task_contending; missing_compiled_body: cpudl_set
+kernel/sched/build_policy.c,task_rq_unlock.4934,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: missing_source_or_native_entry
+kernel/sched/build_policy.c,trace_cpu_idle,native entry ABI,native,emit: 1,native,emit: 1,,,False,native_entry_abi: missing_source_or_native_entry

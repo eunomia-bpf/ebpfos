@@ -1,0 +1,4 @@
+archive,members,uncompressed_bytes,archive_bytes,crc_readback
+compiler.zip,3757,91335454,23942873,True
+inputs.zip,1067,206420540,112989436,True
+orchestration.zip,17,7774657,3222089,True

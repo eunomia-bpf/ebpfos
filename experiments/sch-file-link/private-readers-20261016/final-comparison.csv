@@ -1,0 +1,15 @@
+function,status,same_guest_object_and_fields
+__probestub_sched_compute_energy_tp,native,
+__bpf_trace_sched_compute_energy_tp,native,
+entity_lag,native,
+sched_use_asym_prio,native,
+migration_cpu_stop,emitted,True
+update_protect_slice,native,
+unregister_rt_sched_group,native,
+free_rt_sched_group,native,
+alloc_rt_sched_group,native,
+pull_dl_task,native,
+cpu_idle_poll,native,
+enqueue_dl_entity,native,
+task_rq_unlock.4934,native,
+trace_cpu_idle,native,

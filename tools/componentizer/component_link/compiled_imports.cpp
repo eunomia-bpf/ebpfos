@@ -10,6 +10,7 @@
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Linker/Linker.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
@@ -67,9 +68,14 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
 
 int main(int argc,char **argv)
 {
- unsigned first=1;bool replaceNative=argc>1 && StringRef(argv[1])=="--replace-native";
- if(replaceNative)++first;
- if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports [--replace-native] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
+ unsigned first=1;bool replaceNative=false,join=false;
+ while(first<unsigned(argc)) {
+  if(StringRef(argv[first])=="--replace-native")replaceNative=true;
+  else if(StringRef(argv[first])=="--link")join=true;
+  else break;
+  ++first;
+ }
+ if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports [--replace-native] [--link] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto caller=parseIRFile(argv[first],diagnostic,context);
  if(!caller){diagnostic.print(argv[0],errs());return 1;}
@@ -133,6 +139,27 @@ int main(int argc,char **argv)
   // Preserve the logical signature for another compilation/publication step.
   if(auto *original=provider->getMetadata("ebpfos.source.value-abi"))function->setMetadata("ebpfos.source.value-abi",original);
   outs()<<"compiled_import "<<function->getName()<<'\n';
+ }
+ if(join) {
+  // Lowering can specialize an ODR read helper differently in each input.
+  // Keep its real definition and global argument contracts in that input's
+  // namespace instead of letting opaque-pointer linking merge unlike ABIs.
+  // This changes symbols only: calls still target the same complete body.
+  auto scopeReaders=[](Module &module,unsigned ordinal) {
+   for(Function &function:module) {
+    if(function.isDeclaration() || function.hasAddressTaken() || !function.hasLinkOnceODRLinkage() ||
+       !function.hasFnAttribute("ebpfos.checked.read"))continue;
+    auto *scope=function.getSubprogram();
+    if(!scope || !scope->isDistinct())continue;
+    function.setName(function.getName()+".ebpfos.unit"+Twine(ordinal));
+    scope->replaceLinkageName(MDString::get(module.getContext(),function.getName()));
+   }
+  };
+  scopeReaders(*caller,0);
+  for(unsigned i=0;i<providers.size();++i)scopeReaders(*providers[i],i+1);
+  Linker linker(*caller);
+  for(auto &provider:providers)
+   if(linker.linkInModule(std::move(provider),Linker::Flags::LinkOnlyNeeded))return 1;
  }
  if(verifyModule(*caller,&errs()))return 1;
  std::error_code error;raw_fd_ostream output(argv[first+1],error,sys::fs::OF_None);

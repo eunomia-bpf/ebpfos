@@ -1,5 +1,20 @@
 # A compiler helper had instructions but no callable ELF symbol
 
+The [October16 scheduler reader join](../../experiments/sch-file-link/private-readers-20261016/analysis.md)
+finds another symbol defect: independently lowered read helpers kept the same
+ODR name after one interface had been compacted from five arguments to one.
+Opaque-pointer LLVM linking merged the definitions; LLVM verification accepted
+the result while the existing compiled-call audit correctly refused it.
+The checked linker now gives private compiler readers input-local names before
+the ordinary LLVM join, retaining their actual global contracts and bodies.
+It does not cast mismatched calls or make the helpers static to gain admission.
+Two current ABI-first-stop roots advance; one emits and then retains a real
+KVM scalar-address refusal. The third historical root already has a different
+first stop under the refreshed provider pool. Ten join controls cover ordinary
+and volatile memory/result pairs, strong/unmarked interfaces and a malformed
+existing call. A control initially expected LLVM's only-needed link to reject
+the strong mismatch itself; LLVM instead leaves it for the unchanged ABI audit.
+
 A compiler-created private helper can have executable bytes and valid call instructions yet lack the ELF FUNC symbol libbpf needs to relocate the BPF subprogram call. The resulting loader error can misleadingly suggest that `.text` is absent. [LK private-subprogram report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
 ## What happened

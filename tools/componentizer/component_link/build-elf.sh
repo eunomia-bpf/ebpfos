@@ -16,7 +16,7 @@ llvm_config=${LLVM_CONFIG:-llvm-config-18}
   -std=c++17 -O2 -fPIC -shared -Wall -Wextra -Wno-unused-parameter \
   -o "$output/elf-prepare.so"
 "$cxx" "$root/tools/componentizer/component_link/compiled_imports.cpp" \
-  $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader bitwriter scalaropts analysis transformutils) \
+  $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader bitwriter scalaropts analysis transformutils linker) \
   -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter \
   -o "$output/compiled-imports"
 "$cxx" "$root/tools/componentizer/component_link/export_abi.cpp" \

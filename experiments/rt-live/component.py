@@ -126,9 +126,8 @@ def main():
                 if not a.compiled_imports:
                     raise ValueError('needed compiled providers require compiled-imports to check argument transport')
                 checked=w/('provider-imports'+suffix+'-'+ordinal+'.bc')
-                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),'--replace-native',source,checked,*[providers[name]['ir']for name in needed]])
-                source=checked
-                command('providers'+suffix+'-'+ordinal,['llvm-link-18','--only-needed',source,*[providers[name]['ir']for name in needed],'-o',library])
+                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),'--replace-native','--link',source,checked,*[providers[name]['ir']for name in needed]])
+                library=checked
                 imported.update({name:providers[name]for name in needed})
             (o/('providers'+suffix+'.json.gz')).write_bytes(gzip.compress(json.dumps(imported).encode()))
         if a.private_arguments:
