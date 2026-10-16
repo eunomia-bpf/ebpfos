@@ -81,6 +81,7 @@ static void protocol_controls(void)
   printf("resolve-protocol,%u,%u,%d,%d,1\n",group,test,result,error);
  }
 }
+#include "resolver_recovery.h"
 static void observe(unsigned program)
 {
  for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++){
@@ -113,14 +114,15 @@ int main(int argc,char **argv)
  CHECK(!syscall(SYS_capget,&header,caps)&&getuid()==1000&&geteuid()==1000&&getgid()==1000&&getegid()==1000&&
   !getgroups(0,NULL)&&!caps[0].effective&&!caps[1].effective&&!caps[0].permitted&&!caps[1].permitted&&!caps[0].inheritable&&!caps[1].inheritable);
  printf("resolve-identity,%u,%d,%d,%d,1000,1000,0\n",group,getpid(),getppid(),getpgrp());
- protocol_controls();CHECK(rt_function_view_create(&owner,construct,NULL)==4);
+ protocol_controls();CHECK(rt_function_view_create(&owner,construct,NULL)==4);resolver_recovery();
  unsigned unchanged=describe(scheduler_id,NULL),old_generation=0;describe(memory_id,&old_generation);
  CHECK(old_generation==0&&token(output,'r',1)&&token(input,'g',0));
  for(phase=0;phase<4;phase++){
   unsigned desired=phase==1?3:phase==2?2-group:group+1;
   int flags=phase%2;CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,flags));apply_calls=0;
-  struct rt_function_view_resolver resolver={.request_fd=request_fd,.response_fd=response_fd,.request={memory_id,desired,100+phase}};
+  struct rt_function_view_resolver resolver={.request_fd=request_fd,.response_fd=response_fd,.request={memory_id,desired,100+phase},.timeout_ms=20000};
   errno=0;int result=rt_function_view_update_prepared(&owner,rt_function_view_resolve,&resolver,apply,NULL),error=errno;
+  CHECK(!resolver.failed);
   if(phase==1)CHECK(result==-1&&(error==EACCES||error==EINVAL)&&!apply_calls);
   else if(phase==3)CHECK(result==-1&&error==EIO&&apply_calls==1);
   else{CHECK(result>=4&&apply_calls==1);version=desired;old_generation=100+phase;}

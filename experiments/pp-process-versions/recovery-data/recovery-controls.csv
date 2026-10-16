@@ -1,0 +1,5 @@
+arm,group,child_pid,termination_signal
+native,0,323,13
+native,1,326,13
+compiled,0,7814,13
+compiled,1,7815,13

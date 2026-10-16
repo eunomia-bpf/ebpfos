@@ -56,3 +56,30 @@ provide the evidence. Lane LS maintains the lesson index.
 ## Related lessons
 
 [Sleeping inherited objects](px1-sleeping-pipe-views.md), [futex restart mapping state](px1-futex-restart-mapping-state.md), [relative timeout replay](futex-relative-timeout-replay.md), [callback entry snapshots](px1-callback-entry-snapshot.md).
+
+## A resolver pipe failure can kill its requester, 2026-10-16
+
+The [PP resolver recovery experiment](../../experiments/pp-process-versions/recovery-analysis.md)
+tests another distinction between a syscall error and signal delivery. A raw
+write to a pipe whose reader has exited terminates the control child with
+SIGPIPE; merely checking write's return value cannot recover that client.
+This occurs on the private runtime protocol, independently of the verified
+policy and its object leases. It does not justify changing Linux application
+I/O or the compiled kernel's signal semantics.
+
+RT's transport blocks SIGPIPE in the writing thread, remembers whether it was
+already pending, and consumes a newly generated signal on EPIPE before restoring
+the old mask. It preserves an earlier pending signal and the installed handler.
+It also accepts one monotonic deadline for the full request/offer/ack exchange.
+A partial message cannot restart that deadline. Transport failure marks the
+connection unusable: a late offer cannot be consumed as a later request's reply.
+The caller still owns its pipes and must supply a new connection. A completely
+acknowledged verifier refusal does not invalidate that connection.
+
+The process update owner is released on failure. No selector or object is
+changed during preparation; an obtained descriptor is closed if acknowledgement
+fails. Recovery needs its own permission/lifetime, partial-offer, pending-signal
+and following-request controls, rather than an assumption that all failed reads
+are ordinary admission refusals. This remains a cold userspace protocol with
+the diagnostic native VMA owner; it adds no ordinary policy-call work or general
+daemon supervision. Raw runs and exact counts are in the linked analysis.

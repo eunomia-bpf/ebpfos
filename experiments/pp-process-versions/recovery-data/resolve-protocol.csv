@@ -1,0 +1,13 @@
+arm,group,test,result,error,descriptor_cleanup_passed
+native,0,0,-1,9,1
+native,0,1,-1,1,1
+native,0,2,-1,104,1
+native,1,0,-1,9,1
+native,1,1,-1,1,1
+native,1,2,-1,104,1
+compiled,0,0,-1,9,1
+compiled,0,1,-1,1,1
+compiled,0,2,-1,104,1
+compiled,1,0,-1,9,1
+compiled,1,1,-1,1,1
+compiled,1,2,-1,104,1

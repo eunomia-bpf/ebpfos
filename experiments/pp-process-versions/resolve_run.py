@@ -24,7 +24,7 @@ def main():
         (out/(name+'.gz')).write_bytes(gzip.compress(data))
 
     try:
-        for name in ['resolve_run.py', 'resolve_report.py', 'fork_report.py', 'field_report.py',
+        for name in ['resolve_run.py', 'resolve_report.py', 'recovery_report.py', 'fork_report.py', 'field_report.py',
                      'integrated_report.py', 'three_policy_report.py', 'aligned_report.py', 'file_report.py']:
             pack(name, (HERE/name).read_bytes())
         for name in ['bzImage', 'vmlinux']:

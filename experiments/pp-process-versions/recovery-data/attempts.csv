@@ -1,0 +1,4 @@
+run,native,compiled,timeout_offer_prefix_bytes,real_request_timeout_ms,deadline_rounding,analysis_scope
+results/pp-recovery-20261016-01,pass,pass,0,0,separate-second-and-nanosecond-rounding,initial-control
+results/pp-recovery-20261016-02,pass,pass,4,20000,separate-second-and-nanosecond-rounding,partial-offer-control
+results/pp-recovery-20261016-03,pass,pass,4,20000,normalize-nanoseconds-before-rounding,final

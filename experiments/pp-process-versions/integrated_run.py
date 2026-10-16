@@ -72,7 +72,7 @@ def main():
         if a.creation_views:
             names += ['creation_control.cpp', 'creation_worker.c', 'process_updates.cpp']
         if a.resolve_views:
-            names += ['resolve_control.cpp', 'resolve_worker.c', 'resolve_courier.c', 'resolve_rejected.bpf.c']
+            names += ['resolve_control.cpp', 'resolve_worker.c', 'resolve_courier.c', 'resolve_rejected.bpf.c', 'resolver_recovery.h']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
