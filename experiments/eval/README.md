@@ -43,6 +43,13 @@ instruction limit. Executed inputs, compiler identities, commands, verifier
 logs and reader's initial startup failure are retained. Extract with
 `python3 experiments/eval/live_records_report.py --raw results/ev-eval-20261016-15`.
 
+After result commit `39bf49f3d` reached origin/main, cleanup archived and
+byte-checked3,300 component/manifest files plus85 other inputs/tools. Only
+`.build/ev-eval-20261016-15` was removed:3,397 files,537MB logical/547MB allocated.
+Raw logs/transaction blocks, six executed guest inputs, source snapshots and
+both archives remain in `results/ev-eval-20261016-15/`.
+[Cleanup counts](live-record-cleanup.csv). Borrowed RT images and objects remain.
+
 ## Previous protected-record lifetime work
 
 [Five paper questions](../../docs/paper/STATUS.md) now include a protected-record
