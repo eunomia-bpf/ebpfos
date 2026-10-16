@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generic native scalar-tail controls, retaining complete original C bodies."""
-import argparse, json, subprocess
+import argparse, json, re, subprocess
 from pathlib import Path
 
 SOURCE = r'''
@@ -22,6 +22,7 @@ __attribute__((noinline,used)) word direct_original(word seed,struct box *box) {
 def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument('--exporter', type=Path, required=True)
+    p.add_argument('--inliner', type=Path)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -62,6 +63,39 @@ def main():
     run('bulk-packet-unchanged',['llvm-diff-18',a.out/'source.bc',a.out/'bulk.bc','packet_original'])
     exported_ir=run('bulk-ir',['llvm-dis-18',a.out/'bulk.bc','-o','-'])
     assert '__ebpfos_native_packet_direct_original' not in exported_ir
+    entry=re.search(r'^define [^\n]*@__ebpfos_native_packet_packet_original\([^\n]*\{\n(.*?)^}',
+                    exported_ir,re.M|re.S)
+    assert entry and '@packet_original(' not in entry[1], 'native boundary still forwards'
+    if a.inliner:
+        # Replay the previously generated ABI, including its noinline body,
+        # rather than assuming fresh exports cover existing registered entries.
+        (a.out/'legacy.c').write_text(SOURCE+r'''
+struct scalar_tail { word slot[3]; };
+__attribute__((noinline,used))
+word __ebpfos_native_packet_packet_original(word seed,struct box *box,
+ unsigned salt,int direction,const struct scalar_tail *tail) {
+ return packet_original(seed,box,salt,direction,(short)tail->slot[0],tail->slot[1],tail->slot[2]);
+}
+''')
+        run('legacy-source',['clang-18','-O1','-g','-mno-sse','-mno-sse2','-msoft-float',
+                             '-emit-llvm','-c',a.out/'legacy.c','-o',a.out/'legacy.bc'])
+        (a.out/'legacy.def').write_text('NATIVE_FUNCTION(packet_original, __ebpfos_native_packet_packet_original, 0)\n'
+                                      'NATIVE_FUNCTION(direct_original, direct_original, 0)\n')
+        refreshed=json.loads(run('refresh',[a.inliner,a.out/'legacy.bc',a.out/'legacy.def',a.out/'refreshed.bc']))
+        assert refreshed['changed']==1 and refreshed['entries'][0]['status']=='inlined',refreshed
+        refreshed_ir=run('refresh-ir',['llvm-dis-18',a.out/'refreshed.bc','-o','-'])
+        attrs=dict(re.findall(r'^attributes #(\d+) = (.*)$',refreshed_ir,re.M))
+        original_attrs=re.search(r'^define [^\n]*@packet_original\([^\n]* #(\d+)',refreshed_ir,re.M)[1]
+        entry_attrs=re.search(r'^define [^\n]*@__ebpfos_native_packet_packet_original\([^\n]* #(\d+)',refreshed_ir,re.M)[1]
+        assert 'noimplicitfloat' in attrs[entry_attrs]
+        for key in ['target-cpu','target-features']:
+            pattern=r'"'+key+r'"="[^"]*"'
+            assert re.search(pattern,attrs[original_attrs])[0]==re.search(pattern,attrs[entry_attrs])[0]
+        for name in ['packet_original','direct_original']:
+            run('refresh-unchanged-'+name,['llvm-diff-18',a.out/'legacy.bc',a.out/'refreshed.bc',name])
+        again=json.loads(run('refresh-repeat',[a.inliner,a.out/'refreshed.bc',a.out/'legacy.def',a.out/'refreshed-twice.bc']))
+        assert again['changed']==0 and again['entries'][0]['status']=='already direct body',again
+        run('refresh-idempotent',['llvm-diff-18',a.out/'refreshed.bc',a.out/'refreshed-twice.bc'])
     (a.out/'bulk-next.def').write_text((a.out/'bulk-export.def').read_text()+
                                       'NATIVE_FUNCTION(direct_original, direct_original, 0)\n')
     repeated=json.loads(run('bulk-repeat',[a.exporter,a.out/'bulk.bc',a.out/'bulk-next.def','--all',

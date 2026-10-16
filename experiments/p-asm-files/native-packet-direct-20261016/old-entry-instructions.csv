@@ -1,0 +1,1686 @@
+entry,address,instruction,origin
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdb0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdb4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdb7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdbb,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdbf,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdc2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdc4,callq	0xfdc9 <__ebpfos_native_packet___bpf_trace_alloc_vmap_area+0x19>,boundary call or return
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,000000000000fdc5,R_X86_64_PLT32	__bpf_trace_alloc_vmap_area-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdc9,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_alloc_vmap_area,fdcd,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdd0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdd4,"movzbl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdd8,"movzbl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fddd,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fde1,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fde5,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fde9,"andl	$0x1, %r10d",argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fded,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdf0,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdf2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdf4,callq	0xfdf9 <__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf+0x29>,boundary call or return
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,000000000000fdf5,R_X86_64_PLT32	__bpf_trace_amd_pstate_epp_perf-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdf9,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,fdfd,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe00,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe04,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe07,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe0a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe0e,"movl	0x20(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe12,"movl	0x28(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe16,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe1a,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe1c,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe1e,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe21,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe24,callq	0xfe29 <__ebpfos_native_packet___bpf_trace_amd_pstate_perf+0x29>,boundary call or return
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,000000000000fe25,R_X86_64_PLT32	__bpf_trace_amd_pstate_perf-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe29,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_amd_pstate_perf,fe2d,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe30,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe34,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe37,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe3a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe3e,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe41,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe44,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe47,callq	0xfe4c <__ebpfos_native_packet___bpf_trace_balance_dirty_pages+0x1c>,boundary call or return
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,000000000000fe48,R_X86_64_PLT32	__bpf_trace_balance_dirty_pages-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe4c,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_balance_dirty_pages,fe50,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_cap_capable,fe60,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_cap_capable,fe64,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_cap_capable,fe67,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_cap_capable,fe6b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_cap_capable,fe6e,callq	0xfe73 <__ebpfos_native_packet___bpf_trace_cap_capable+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_cap_capable,000000000000fe6f,R_X86_64_PLT32	__bpf_trace_cap_capable-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_cap_capable,fe73,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe80,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe84,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe87,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe8a,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe8d,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe91,"movl	%ecx, %esi",argument copies
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe93,"movl	%r8d, %ecx",argument copies
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe96,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe99,callq	0xfe9e <__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter+0x1e>,boundary call or return
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,000000000000fe9a,R_X86_64_PLT32	__bpf_trace_cpuhp_multi_enter-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,fe9e,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,fea0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,fea4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,fea7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,feaa,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,feae,"movl	0x10(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,feb2,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,feb5,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,feb7,callq	0xfebc <__ebpfos_native_packet___bpf_trace_dma_alloc_class+0x1c>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,000000000000feb8,R_X86_64_PLT32	__bpf_trace_dma_alloc_class-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,febc,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_alloc_class,fec0,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,fed0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,fed4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,fed7,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,feda,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,fede,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,fee1,callq	0xfee6 <__ebpfos_native_packet___bpf_trace_dma_alloc_sgt+0x16>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,000000000000fee2,R_X86_64_PLT32	__bpf_trace_dma_alloc_sgt-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,fee6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,feea,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_free_class,fef0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_free_class,fef4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_dma_free_class,fef7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_free_class,fefa,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_free_class,fefe,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_free_class,ff01,callq	0xff06 <__ebpfos_native_packet___bpf_trace_dma_free_class+0x16>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_free_class,000000000000ff02,R_X86_64_PLT32	__bpf_trace_dma_free_class-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_free_class,ff06,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_free_class,ff0a,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_map,ff10,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_map,ff14,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_dma_map,ff17,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_map,ff1a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_map,ff1e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_map,ff21,callq	0xff26 <__ebpfos_native_packet___bpf_trace_dma_map+0x16>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_map,000000000000ff22,R_X86_64_PLT32	__bpf_trace_dma_map-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_map,ff26,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_map,ff2a,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff30,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff34,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff37,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff3a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff3e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff41,callq	0xff46 <__ebpfos_native_packet___bpf_trace_dma_map_sg+0x16>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_map_sg,000000000000ff42,R_X86_64_PLT32	__bpf_trace_dma_map_sg-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff46,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_map_sg,ff4a,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff50,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff54,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff57,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff5a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff5e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff61,callq	0xff66 <__ebpfos_native_packet___bpf_trace_dma_map_sg_err+0x16>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,000000000000ff62,R_X86_64_PLT32	__bpf_trace_dma_map_sg_err-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff66,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_dma_map_sg_err,ff6a,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_unmap,ff70,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_unmap,ff74,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_unmap,ff77,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_unmap,ff7b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_dma_unmap,ff7e,callq	0xff83 <__ebpfos_native_packet___bpf_trace_dma_unmap+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_unmap,000000000000ff7f,R_X86_64_PLT32	__bpf_trace_dma_unmap-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_unmap,ff83,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,ff90,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,ff94,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,ff97,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,ff9b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,ff9e,callq	0xffa3 <__ebpfos_native_packet___bpf_trace_dma_unmap_sg+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,000000000000ff9f,R_X86_64_PLT32	__bpf_trace_dma_unmap_sg-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_dma_unmap_sg,ffa3,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_kmalloc,ffb0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_kmalloc,ffb4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_kmalloc,ffb7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_kmalloc,ffbb,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_kmalloc,ffbf,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_kmalloc,ffc2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_kmalloc,ffc4,callq	0xffc9 <__ebpfos_native_packet___bpf_trace_kmalloc+0x19>,boundary call or return
+__ebpfos_native_packet___bpf_trace_kmalloc,000000000000ffc5,R_X86_64_PLT32	__bpf_trace_kmalloc-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_kmalloc,ffc9,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_kmalloc,ffcd,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,ffd0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,ffd4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,ffd7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,ffdb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,ffde,callq	0xffe3 <__ebpfos_native_packet___bpf_trace_kmem_cache_alloc+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,000000000000ffdf,R_X86_64_PLT32	__bpf_trace_kmem_cache_alloc-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,ffe3,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,fff0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,fff4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,fff7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,fffa,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,fffe,"movl	0x18(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,10002,"movl	0x20(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,10006,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,10008,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,1000a,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,1000d,callq	0x10012 <__ebpfos_native_packet___bpf_trace_mm_migrate_pages+0x22>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,000000000001000e,R_X86_64_PLT32	__bpf_trace_mm_migrate_pages-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,10012,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_migrate_pages,10016,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,10020,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,10024,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,10027,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,1002b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,1002e,callq	0x10033 <__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,000000000001002f,R_X86_64_PLT32	__bpf_trace_mm_page_alloc_extfrag-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,10033,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10040,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10044,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10047,"movq	%rdx, %r10",argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,1004a,"movl	(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,1004d,"movq	0x8(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10051,"movq	0x10(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10055,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10057,"movl	%r11d, %ecx",argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,1005a,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,1005c,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,1005f,callq	0x10064 <__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end+0x24>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,0000000000010060,R_X86_64_PLT32	__bpf_trace_mm_shrink_slab_end-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10064,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,10068,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10070,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10074,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10077,"movq	%rcx, %r10",argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,1007a,"movq	(%r8), %rcx",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,1007d,"movq	0x8(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10081,"movq	0x10(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10085,"movl	0x20(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10089,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,1008b,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,1008d,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10090,callq	0x10095 <__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start+0x25>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,0000000000010091,R_X86_64_PLT32	__bpf_trace_mm_shrink_slab_start-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10095,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,10099,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100a0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100a4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100a7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100aa,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100ae,"movl	0x18(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100b2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100b4,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100b7,callq	0x100bc <__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate+0x1c>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,00000000000100b8,R_X86_64_PLT32	__bpf_trace_mm_vmscan_lru_isolate-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100bc,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,100c0,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100d0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100d4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100d7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100db,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100df,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100e3,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100e6,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100e8,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100ea,callq	0x100ef <__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active+0x1f>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,00000000000100eb,R_X86_64_PLT32	__bpf_trace_mm_vmscan_lru_shrink_active-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100ef,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,100f3,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10100,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10104,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10107,"movq	(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,1010a,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,1010e,"movl	0x10(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10112,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10114,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10117,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,1011a,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,1011d,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,1011f,callq	0x10124 <__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive+0x24>,boundary call or return
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,0000000000010120,R_X86_64_PLT32	__bpf_trace_mm_vmscan_lru_shrink_inactive-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10124,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,10128,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_pstate_sample,10130,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_pstate_sample,10134,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___bpf_trace_pstate_sample,10137,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_pstate_sample,1013a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_pstate_sample,1013e,"movl	0x20(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_pstate_sample,10142,"movl	0x28(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_pstate_sample,10146,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_pstate_sample,10148,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_pstate_sample,1014a,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_pstate_sample,1014d,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___bpf_trace_pstate_sample,10150,callq	0x10155 <__ebpfos_native_packet___bpf_trace_pstate_sample+0x25>,boundary call or return
+__ebpfos_native_packet___bpf_trace_pstate_sample,0000000000010151,R_X86_64_PLT32	__bpf_trace_pstate_sample-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_pstate_sample,10155,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_pstate_sample,10159,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10160,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10164,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10167,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,1016b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,1016f,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10173,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10177,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,1017a,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,1017c,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,1017e,callq	0x10183 <__ebpfos_native_packet___bpf_trace_reclaim_retry_zone+0x23>,boundary call or return
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,000000000001017f,R_X86_64_PLT32	__bpf_trace_reclaim_retry_zone-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10183,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,10187,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,10190,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,10194,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,10197,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,1019b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,1019e,callq	0x101a3 <__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,000000000001019f,R_X86_64_PLT32	__bpf_trace_sched_compute_energy_tp-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,101a3,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_signal_generate,101b0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_signal_generate,101b4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_signal_generate,101b7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_signal_generate,101bb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_signal_generate,101be,callq	0x101c3 <__ebpfos_native_packet___bpf_trace_signal_generate+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_signal_generate,00000000000101bf,R_X86_64_PLT32	__bpf_trace_signal_generate-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_signal_generate,101c3,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,101d0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,101d4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,101d7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,101db,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,101de,callq	0x101e3 <__ebpfos_native_packet___bpf_trace_task_prctl_unknown+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,00000000000101df,R_X86_64_PLT32	__bpf_trace_task_prctl_unknown-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_task_prctl_unknown,101e3,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_vector_mod,101f0,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_vector_mod,101f4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_vector_mod,101f7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_vector_mod,101fb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_vector_mod,101fe,callq	0x10203 <__ebpfos_native_packet___bpf_trace_vector_mod+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_vector_mod,00000000000101ff,R_X86_64_PLT32	__bpf_trace_vector_mod-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_vector_mod,10203,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10210,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10214,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10217,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,1021a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,1021e,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10220,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10222,"movl	%eax, %ecx",argument copies
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10224,callq	0x10229 <__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread+0x19>,boundary call or return
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,0000000000010225,R_X86_64_PLT32	__bpf_trace_xdp_cpumap_kthread-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,10229,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,10230,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,10234,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,10237,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,1023b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,1023e,callq	0x10243 <__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit+0x13>,boundary call or return
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,000000000001023f,R_X86_64_PLT32	__bpf_trace_xdp_devmap_xmit-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,10243,retq,boundary call or return
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10250,endbr64,entry glue
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10254,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10257,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,1025b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,1025f,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10263,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10266,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10268,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,1026a,callq	0x1026f <__ebpfos_native_packet___bpf_trace_xdp_redirect_template+0x1f>,boundary call or return
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,000000000001026b,R_X86_64_PLT32	__bpf_trace_xdp_redirect_template-0x4,argument copies
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,1026f,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___bpf_trace_xdp_redirect_template,10273,retq,boundary call or return
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,10280,endbr64,entry glue
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,10284,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,10287,"movq	%rsi, %r10",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,1028a,"movq	%rdi, %rsi",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,1028d,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,10290,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,10294,"andl	$0x1, %edx",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,10297,"andl	$0x1, %r9d",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,1029b,"movl	%ecx, %edi",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,1029d,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,102a0,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,102a3,callq	0x102a8 <__ebpfos_native_packet___cpuhp_setup_state_cpuslocked+0x28>,boundary call or return
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,00000000000102a4,R_X86_64_PLT32	__cpuhp_setup_state_cpuslocked-0x4,argument copies
+__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,102a8,retq,boundary call or return
+__ebpfos_native_packet___do_trace_alloc_vmap_area,102b0,endbr64,entry glue
+__ebpfos_native_packet___do_trace_alloc_vmap_area,102b4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___do_trace_alloc_vmap_area,102b7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___do_trace_alloc_vmap_area,102bb,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___do_trace_alloc_vmap_area,102be,callq	0x102c3 <__ebpfos_native_packet___do_trace_alloc_vmap_area+0x13>,boundary call or return
+__ebpfos_native_packet___do_trace_alloc_vmap_area,00000000000102bf,R_X86_64_PLT32	__do_trace_alloc_vmap_area-0x4,argument copies
+__ebpfos_native_packet___do_trace_alloc_vmap_area,102c3,retq,boundary call or return
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102d0,endbr64,entry glue
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102d4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102d7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102da,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102de,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102e1,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102e4,callq	0x102e9 <__ebpfos_native_packet___do_trace_balance_dirty_pages+0x19>,boundary call or return
+__ebpfos_native_packet___do_trace_balance_dirty_pages,00000000000102e5,R_X86_64_PLT32	__do_trace_balance_dirty_pages-0x4,argument copies
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102e9,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet___do_trace_balance_dirty_pages,102ed,retq,boundary call or return
+__ebpfos_native_packet___do_trace_kmalloc,af90,endbr64,entry glue
+__ebpfos_native_packet___do_trace_kmalloc,af94,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___do_trace_kmalloc,af97,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___do_trace_kmalloc,af9b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___do_trace_kmalloc,af9e,callq	0xafa3 <__ebpfos_native_packet___do_trace_kmalloc+0x13>,boundary call or return
+__ebpfos_native_packet___do_trace_kmalloc,000000000000af9f,R_X86_64_PLT32	__do_trace_kmalloc-0x4,argument copies
+__ebpfos_native_packet___do_trace_kmalloc,afa3,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,11200,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,11204,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,11207,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,1120b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,1120f,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,11212,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,11214,callq	0x11219 <__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node+0x19>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,0000000000011215,R_X86_64_PLT32	__ebpfos_native_abi___kernfs_new_node-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,11219,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,1121d,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fd0,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fd4,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fd5,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fd8,"movq	%rdi, %r10",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fdb,"movq	(%r8), %r11",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fde,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fe2,"movq	0x10(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fe6,"movl	0x20(%rax), %ebx",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fe9,"movq	%rsi, %rdi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fec,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7fef,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7ff2,"movq	%r11, %rcx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7ff5,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7ff7,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7ff8,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,7ffb,callq	0x8000 <__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof+0x30>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,0000000000007ffc,R_X86_64_PLT32	__ebpfos_native_abi___vmalloc_node_range_noprof-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,8000,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,8004,popq	%rbx,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,8005,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11220,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11224,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11227,"movq	(%r8), %r11",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,1122a,"movl	0x8(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,1122e,"movl	0x10(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11232,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11234,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11237,"movq	%r11, %rcx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,1123a,"movl	%r10d, %r8d",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,1123d,pushq	%rax,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,1123e,callq	0x11243 <__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr+0x23>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,000000000001123f,R_X86_64_PLT32	__ebpfos_native_abi_change_page_attr_set_clr-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11243,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,11247,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11250,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11254,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11257,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,1125a,"movq	%rdi, %rsi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,1125d,"movq	(%r8), %rdx",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11260,"movq	0x8(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11264,"movl	0x10(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11268,"movq	%rcx, %rdi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,1126b,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,1126e,pushq	%rax,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,1126f,callq	0x11274 <__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf+0x24>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,0000000000011270,R_X86_64_PLT32	__ebpfos_native_abi_gup_fast_pud_leaf-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11274,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,11278,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,11280,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,11284,"movq	%rcx, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,11287,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,1128a,"movzwl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,1128e,"movl	0x8(%r8), %ecx",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,11292,"movl	0x10(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,11296,pushq	%rax,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,11297,callq	0x1129c <__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns+0x1c>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,0000000000011298,R_X86_64_PLT32	__ebpfos_native_abi_kernfs_create_dir_ns-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,1129c,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,112a0,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,112b0,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,112b4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,112b7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,112bb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,112be,callq	0x112c3 <__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node+0x13>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,00000000000112bf,R_X86_64_PLT32	__ebpfos_native_abi_kernfs_new_node-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,112c3,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112d0,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112d4,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112d7,"movl	(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112da,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112de,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112e1,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112e4,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112e7,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112ea,callq	0x112ef <__ebpfos_native_packet___ebpfos_native_abi_populate_pmd+0x1f>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,00000000000112eb,R_X86_64_PLT32	__ebpfos_native_abi_populate_pmd-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,112ef,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,112f0,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,112f4,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,112f7,"movl	(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,112fa,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,112fe,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,11301,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,11304,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,11307,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,1130a,callq	0x1130f <__ebpfos_native_packet___ebpfos_native_abi_populate_pte+0x1f>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,000000000001130b,R_X86_64_PLT32	__ebpfos_native_abi_populate_pte-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_populate_pte,1130f,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,11310,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,11314,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,11317,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,1131b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,1131e,callq	0x11323 <__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc+0x13>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,000000000001131f,R_X86_64_PLT32	__ebpfos_native_abi_radix_tree_node_alloc-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,11323,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,54f0,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,54f4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,54f7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,54fb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,54fe,jmp	0x5503 <__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode+0x13>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,00000000000054ff,R_X86_64_PLT32	__ebpfos_native_abi_shmem_get_inode-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,11330,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,11334,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,11337,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,1133b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,1133e,callq	0x11343 <__ebpfos_native_packet___ebpfos_native_abi_static_protections+0x13>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,000000000001133f,R_X86_64_PLT32	__ebpfos_native_abi_static_protections-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_static_protections,11343,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11350,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11354,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11357,"movq	(%r8), %r11",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,1135a,"movl	0x8(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,1135e,"movl	0x10(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11362,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11364,"movq	%r11, %rcx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11367,"movl	%r10d, %r8d",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,1136a,pushq	%rax,stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,1136b,callq	0x11370 <__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns+0x20>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,000000000001136c,R_X86_64_PLT32	__ebpfos_native_abi_sysfs_add_bin_file_mode_ns-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11370,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,11374,retq,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,11380,endbr64,entry glue
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,11384,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,11387,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,1138a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,1138e,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,11390,"movl	%eax, %ecx",argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,11392,callq	0x11397 <__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns+0x17>,boundary call or return
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,0000000000011393,R_X86_64_PLT32	__ebpfos_native_abi_sysfs_add_file_mode_ns-0x4,argument copies
+__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,11397,retq,boundary call or return
+__ebpfos_native_packet___free_one_page,102f0,endbr64,entry glue
+__ebpfos_native_packet___free_one_page,102f4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___free_one_page,102f7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___free_one_page,102fb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___free_one_page,102fe,callq	0x10303 <__ebpfos_native_packet___free_one_page+0x13>,boundary call or return
+__ebpfos_native_packet___free_one_page,00000000000102ff,R_X86_64_PLT32	__free_one_page-0x4,argument copies
+__ebpfos_native_packet___free_one_page,10303,retq,boundary call or return
+__ebpfos_native_packet___get_unmapped_area,70a0,endbr64,entry glue
+__ebpfos_native_packet___get_unmapped_area,70a4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet___get_unmapped_area,70a7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___get_unmapped_area,70ab,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___get_unmapped_area,70ae,jmp	0x70b3 <__ebpfos_native_packet___get_unmapped_area+0x13>,boundary call or return
+__ebpfos_native_packet___get_unmapped_area,00000000000070af,R_X86_64_PLT32	__get_unmapped_area-0x4,argument copies
+__ebpfos_native_packet___get_user_pages,5d60,endbr64,entry glue
+__ebpfos_native_packet___get_user_pages,5d64,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet___get_user_pages,5d67,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___get_user_pages,5d6a,"movq	(%r8), %rdx",typed scalar-tail load
+__ebpfos_native_packet___get_user_pages,5d6d,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___get_user_pages,5d71,"movq	%rcx, %rsi",argument copies
+__ebpfos_native_packet___get_user_pages,5d74,"movl	%r8d, %ecx",argument copies
+__ebpfos_native_packet___get_user_pages,5d77,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___get_user_pages,5d7a,jmp	0x5d7f <__ebpfos_native_packet___get_user_pages+0x1f>,boundary call or return
+__ebpfos_native_packet___get_user_pages,0000000000005d7b,R_X86_64_PLT32	__get_user_pages-0x4,argument copies
+__ebpfos_native_packet___get_vm_area_node,10310,endbr64,entry glue
+__ebpfos_native_packet___get_vm_area_node,10314,pushq	%r14,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,10316,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,10317,"movq	%rdi, %rax",argument copies
+__ebpfos_native_packet___get_vm_area_node,1031a,"movq	(%r8), %r11",typed scalar-tail load
+__ebpfos_native_packet___get_vm_area_node,1031d,"movq	0x8(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet___get_vm_area_node,10321,"movq	0x10(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet___get_vm_area_node,10325,"movl	0x18(%r8), %ebx",typed scalar-tail load
+__ebpfos_native_packet___get_vm_area_node,10329,"movl	0x20(%r8), %r14d",typed scalar-tail load
+__ebpfos_native_packet___get_vm_area_node,1032d,"movq	%rsi, %rdi",argument copies
+__ebpfos_native_packet___get_vm_area_node,10330,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet___get_vm_area_node,10333,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___get_vm_area_node,10336,"movq	%r11, %rcx",argument copies
+__ebpfos_native_packet___get_vm_area_node,10339,"movq	%r10, %r8",argument copies
+__ebpfos_native_packet___get_vm_area_node,1033c,pushq	%rax,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,1033d,pushq	%r14,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,1033f,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,10340,callq	0x10345 <__ebpfos_native_packet___get_vm_area_node+0x35>,boundary call or return
+__ebpfos_native_packet___get_vm_area_node,0000000000010341,R_X86_64_PLT32	__get_vm_area_node-0x4,argument copies
+__ebpfos_native_packet___get_vm_area_node,10345,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,10349,popq	%rbx,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,1034a,popq	%r14,stack argument transfer
+__ebpfos_native_packet___get_vm_area_node,1034c,retq,boundary call or return
+__ebpfos_native_packet___gup_longterm_locked,10350,endbr64,entry glue
+__ebpfos_native_packet___gup_longterm_locked,10354,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet___gup_longterm_locked,10357,"movq	%rsi, %r10",argument copies
+__ebpfos_native_packet___gup_longterm_locked,1035a,"movq	(%r8), %rdx",typed scalar-tail load
+__ebpfos_native_packet___gup_longterm_locked,1035d,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___gup_longterm_locked,10361,"movq	%rcx, %rsi",argument copies
+__ebpfos_native_packet___gup_longterm_locked,10364,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet___gup_longterm_locked,10367,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___gup_longterm_locked,1036a,callq	0x1036f <__ebpfos_native_packet___gup_longterm_locked+0x1f>,boundary call or return
+__ebpfos_native_packet___gup_longterm_locked,000000000001036b,R_X86_64_PLT32	__gup_longterm_locked-0x4,argument copies
+__ebpfos_native_packet___gup_longterm_locked,1036f,retq,boundary call or return
+__ebpfos_native_packet___irq_alloc_descs,10370,endbr64,entry glue
+__ebpfos_native_packet___irq_alloc_descs,10374,"movl	%edx, %r10d",argument copies
+__ebpfos_native_packet___irq_alloc_descs,10377,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet___irq_alloc_descs,1037a,"movq	%rdi, %rax",argument copies
+__ebpfos_native_packet___irq_alloc_descs,1037d,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet___irq_alloc_descs,10380,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___irq_alloc_descs,10384,"movl	%r10d, %edi",argument copies
+__ebpfos_native_packet___irq_alloc_descs,10387,"movl	%ecx, %esi",argument copies
+__ebpfos_native_packet___irq_alloc_descs,10389,"movl	%r8d, %ecx",argument copies
+__ebpfos_native_packet___irq_alloc_descs,1038c,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___irq_alloc_descs,1038f,callq	0x10394 <__ebpfos_native_packet___irq_alloc_descs+0x24>,boundary call or return
+__ebpfos_native_packet___irq_alloc_descs,0000000000010390,R_X86_64_PLT32	__irq_alloc_descs-0x4,argument copies
+__ebpfos_native_packet___irq_alloc_descs,10394,retq,boundary call or return
+__ebpfos_native_packet___irq_domain_alloc_irqs,103a0,endbr64,entry glue
+__ebpfos_native_packet___irq_domain_alloc_irqs,103a4,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103a7,"movq	%rsi, %r11",argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103aa,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet___irq_domain_alloc_irqs,103ad,"movl	0x8(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___irq_domain_alloc_irqs,103b1,"movl	0x10(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___irq_domain_alloc_irqs,103b5,"andl	$0x1, %r9d",argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103b9,"movl	%ecx, %esi",argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103bb,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103be,"movq	%r11, %r8",argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103c1,pushq	%rax,stack argument transfer
+__ebpfos_native_packet___irq_domain_alloc_irqs,103c2,callq	0x103c7 <__ebpfos_native_packet___irq_domain_alloc_irqs+0x27>,boundary call or return
+__ebpfos_native_packet___irq_domain_alloc_irqs,00000000000103c3,R_X86_64_PLT32	__irq_domain_alloc_irqs-0x4,argument copies
+__ebpfos_native_packet___irq_domain_alloc_irqs,103c7,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet___irq_domain_alloc_irqs,103cb,retq,boundary call or return
+__ebpfos_native_packet___rmap_walk_file,103d0,endbr64,entry glue
+__ebpfos_native_packet___rmap_walk_file,103d4,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet___rmap_walk_file,103d7,"movq	(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet___rmap_walk_file,103da,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___rmap_walk_file,103de,"andl	$0x1, %r9d",argument copies
+__ebpfos_native_packet___rmap_walk_file,103e2,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet___rmap_walk_file,103e5,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet___rmap_walk_file,103e8,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___rmap_walk_file,103eb,callq	0x103f0 <__ebpfos_native_packet___rmap_walk_file+0x20>,boundary call or return
+__ebpfos_native_packet___rmap_walk_file,00000000000103ec,R_X86_64_PLT32	__rmap_walk_file-0x4,argument copies
+__ebpfos_native_packet___rmap_walk_file,103f0,retq,boundary call or return
+__ebpfos_native_packet___rmqueue_pcplist,9da0,endbr64,entry glue
+__ebpfos_native_packet___rmqueue_pcplist,9da4,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet___rmqueue_pcplist,9da7,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet___rmqueue_pcplist,9daa,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet___rmqueue_pcplist,9dad,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet___rmqueue_pcplist,9db1,"movl	%ecx, %esi",argument copies
+__ebpfos_native_packet___rmqueue_pcplist,9db3,"movl	%r8d, %ecx",argument copies
+__ebpfos_native_packet___rmqueue_pcplist,9db6,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet___rmqueue_pcplist,9db9,callq	0x9dbe <__ebpfos_native_packet___rmqueue_pcplist+0x1e>,boundary call or return
+__ebpfos_native_packet___rmqueue_pcplist,0000000000009dba,R_X86_64_PLT32	__rmqueue_pcplist-0x4,argument copies
+__ebpfos_native_packet___rmqueue_pcplist,9dbe,retq,boundary call or return
+__ebpfos_native_packet___trace_define_field,10400,endbr64,entry glue
+__ebpfos_native_packet___trace_define_field,10404,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet___trace_define_field,10405,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet___trace_define_field,10408,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet___trace_define_field,1040c,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet___trace_define_field,10410,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet___trace_define_field,10414,"movl	0x20(%r8), %ebx",typed scalar-tail load
+__ebpfos_native_packet___trace_define_field,10418,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet___trace_define_field,1041b,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet___trace_define_field,1041c,pushq	%r11,stack argument transfer
+__ebpfos_native_packet___trace_define_field,1041e,pushq	%r10,stack argument transfer
+__ebpfos_native_packet___trace_define_field,10420,callq	0x10425 <__ebpfos_native_packet___trace_define_field+0x25>,boundary call or return
+__ebpfos_native_packet___trace_define_field,0000000000010421,R_X86_64_PLT32	__trace_define_field-0x4,argument copies
+__ebpfos_native_packet___trace_define_field,10425,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet___trace_define_field,10429,popq	%rbx,stack argument transfer
+__ebpfos_native_packet___trace_define_field,1042a,retq,boundary call or return
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,10430,endbr64,entry glue
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,10434,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,10437,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,1043a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,1043e,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,10440,"movl	%eax, %ecx",argument copies
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,10442,callq	0x10447 <__ebpfos_native_packet_acpi_ev_address_space_dispatch+0x17>,boundary call or return
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,0000000000010443,R_X86_64_PLT32	acpi_ev_address_space_dispatch-0x4,argument copies
+__ebpfos_native_packet_acpi_ev_address_space_dispatch,10447,retq,boundary call or return
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,10450,endbr64,entry glue
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,10454,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,10457,"movl	(%r8), %ecx",typed scalar-tail load
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,1045a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,1045e,callq	0x10463 <__ebpfos_native_packet_acpi_fwnode_get_reference_args+0x13>,boundary call or return
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,000000000001045f,R_X86_64_PLT32	acpi_fwnode_get_reference_args-0x4,argument copies
+__ebpfos_native_packet_acpi_fwnode_get_reference_args,10463,retq,boundary call or return
+__ebpfos_native_packet_acpi_ns_check_package_elements,10470,endbr64,entry glue
+__ebpfos_native_packet_acpi_ns_check_package_elements,10474,"movzbl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_check_package_elements,10478,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_check_package_elements,1047c,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_check_package_elements,10480,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_acpi_ns_check_package_elements,10483,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_acpi_ns_check_package_elements,10485,callq	0x1048a <__ebpfos_native_packet_acpi_ns_check_package_elements+0x1a>,boundary call or return
+__ebpfos_native_packet_acpi_ns_check_package_elements,0000000000010486,R_X86_64_PLT32	acpi_ns_check_package_elements-0x4,argument copies
+__ebpfos_native_packet_acpi_ns_check_package_elements,1048a,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_acpi_ns_check_package_elements,1048e,retq,boundary call or return
+__ebpfos_native_packet_acpi_ns_check_sorted_list,10490,endbr64,entry glue
+__ebpfos_native_packet_acpi_ns_check_sorted_list,10494,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet_acpi_ns_check_sorted_list,10497,"movl	(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_check_sorted_list,1049a,"movl	0x8(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_check_sorted_list,1049e,"movzbl	0x10(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104a3,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104a5,"movl	%r11d, %ecx",argument copies
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104a8,"movl	%r10d, %r8d",argument copies
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104ab,pushq	%rax,stack argument transfer
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104ac,callq	0x104b1 <__ebpfos_native_packet_acpi_ns_check_sorted_list+0x21>,boundary call or return
+__ebpfos_native_packet_acpi_ns_check_sorted_list,00000000000104ad,R_X86_64_PLT32	acpi_ns_check_sorted_list-0x4,argument copies
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104b1,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_acpi_ns_check_sorted_list,104b5,retq,boundary call or return
+__ebpfos_native_packet_acpi_ns_lookup,104c0,endbr64,entry glue
+__ebpfos_native_packet_acpi_ns_lookup,104c4,"movq	%rcx, %rax",argument copies
+__ebpfos_native_packet_acpi_ns_lookup,104c7,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet_acpi_ns_lookup,104ca,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_lookup,104cd,"movl	0x8(%r8), %ecx",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_lookup,104d1,"movl	0x10(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_lookup,104d5,pushq	%rax,stack argument transfer
+__ebpfos_native_packet_acpi_ns_lookup,104d6,callq	0x104db <__ebpfos_native_packet_acpi_ns_lookup+0x1b>,boundary call or return
+__ebpfos_native_packet_acpi_ns_lookup,00000000000104d7,R_X86_64_PLT32	acpi_ns_lookup-0x4,argument copies
+__ebpfos_native_packet_acpi_ns_lookup,104db,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_acpi_ns_lookup,104df,retq,boundary call or return
+__ebpfos_native_packet_acpi_ns_search_and_enter,104e0,endbr64,entry glue
+__ebpfos_native_packet_acpi_ns_search_and_enter,104e4,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,104e7,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,104ea,"movq	%rdi, %rsi",argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,104ed,"movl	(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_search_and_enter,104f0,"movl	0x8(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_search_and_enter,104f4,"movl	0x10(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ns_search_and_enter,104f8,"movl	%ecx, %edi",argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,104fa,"movl	%r11d, %ecx",argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,104fd,"movl	%r10d, %r8d",argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,10500,pushq	%rax,stack argument transfer
+__ebpfos_native_packet_acpi_ns_search_and_enter,10501,callq	0x10506 <__ebpfos_native_packet_acpi_ns_search_and_enter+0x26>,boundary call or return
+__ebpfos_native_packet_acpi_ns_search_and_enter,0000000000010502,R_X86_64_PLT32	acpi_ns_search_and_enter-0x4,argument copies
+__ebpfos_native_packet_acpi_ns_search_and_enter,10506,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_acpi_ns_search_and_enter,1050a,retq,boundary call or return
+__ebpfos_native_packet_acpi_tb_install_standard_table,10510,endbr64,entry glue
+__ebpfos_native_packet_acpi_tb_install_standard_table,10514,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,10517,"movq	%rdi, %rax",argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,1051a,"movzbl	(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_acpi_tb_install_standard_table,1051e,"movzbl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_acpi_tb_install_standard_table,10523,"movq	%rdx, %rdi",argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,10526,"movl	%ecx, %esi",argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,10528,"movq	%rax, %rdx",argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,1052b,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,1052e,callq	0x10533 <__ebpfos_native_packet_acpi_tb_install_standard_table+0x23>,boundary call or return
+__ebpfos_native_packet_acpi_tb_install_standard_table,000000000001052f,R_X86_64_PLT32	acpi_tb_install_standard_table-0x4,argument copies
+__ebpfos_native_packet_acpi_tb_install_standard_table,10533,retq,boundary call or return
+__ebpfos_native_packet_acpi_ut_method_error,10540,endbr64,entry glue
+__ebpfos_native_packet_acpi_ut_method_error,10544,"movq	%rcx, %rax",argument copies
+__ebpfos_native_packet_acpi_ut_method_error,10547,"movq	%rdx, %rcx",argument copies
+__ebpfos_native_packet_acpi_ut_method_error,1054a,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_acpi_ut_method_error,1054d,"movl	(%r8), %esi",typed scalar-tail load
+__ebpfos_native_packet_acpi_ut_method_error,10550,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_acpi_ut_method_error,10554,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_acpi_ut_method_error,10557,callq	0x1055c <__ebpfos_native_packet_acpi_ut_method_error+0x1c>,boundary call or return
+__ebpfos_native_packet_acpi_ut_method_error,0000000000010558,R_X86_64_PLT32	acpi_ut_method_error-0x4,argument copies
+__ebpfos_native_packet_acpi_ut_method_error,1055c,retq,boundary call or return
+__ebpfos_native_packet_alloc_vmap_area,8010,endbr64,entry glue
+__ebpfos_native_packet_alloc_vmap_area,8014,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_alloc_vmap_area,8017,"movq	%rdi, %r10",argument copies
+__ebpfos_native_packet_alloc_vmap_area,801a,"movq	(%r8), %r11",typed scalar-tail load
+__ebpfos_native_packet_alloc_vmap_area,801d,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_alloc_vmap_area,8021,"movl	0x10(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_alloc_vmap_area,8025,"movq	%rsi, %rdi",argument copies
+__ebpfos_native_packet_alloc_vmap_area,8028,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet_alloc_vmap_area,802b,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet_alloc_vmap_area,802e,"movq	%r11, %rcx",argument copies
+__ebpfos_native_packet_alloc_vmap_area,8031,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_alloc_vmap_area,8033,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_alloc_vmap_area,8036,callq	0x803b <__ebpfos_native_packet_alloc_vmap_area+0x2b>,boundary call or return
+__ebpfos_native_packet_alloc_vmap_area,0000000000008037,R_X86_64_PLT32	alloc_vmap_area-0x4,argument copies
+__ebpfos_native_packet_alloc_vmap_area,803b,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_alloc_vmap_area,803f,retq,boundary call or return
+__ebpfos_native_packet_arch_get_unmapped_area_topdown,1d0,endbr64,entry glue
+__ebpfos_native_packet_arch_get_unmapped_area_topdown,1d4,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_arch_get_unmapped_area_topdown,1d7,jmp	0x1dc <__ebpfos_native_packet_arch_get_unmapped_area_topdown+0xc>,boundary call or return
+__ebpfos_native_packet_arch_get_unmapped_area_topdown,00000000000001d8,R_X86_64_PLT32	arch_get_unmapped_area_topdown-0x4,argument copies
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,10560,endbr64,entry glue
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,10564,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,10567,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,1056b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,1056e,callq	0x10573 <__ebpfos_native_packet_bitmap_find_next_zero_area_off+0x13>,boundary call or return
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,000000000001056f,R_X86_64_PLT32	bitmap_find_next_zero_area_off-0x4,argument copies
+__ebpfos_native_packet_bitmap_find_next_zero_area_off,10573,retq,boundary call or return
+__ebpfos_native_packet_bpf_trace_run10,10580,endbr64,entry glue
+__ebpfos_native_packet_bpf_trace_run10,10584,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_bpf_trace_run10,10587,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run10,1058a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run10,1058e,pushq	0x30(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run10,10591,pushq	0x28(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run10,10594,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run10,10597,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run10,1059a,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run10,1059d,callq	0x105a2 <__ebpfos_native_packet_bpf_trace_run10+0x22>,boundary call or return
+__ebpfos_native_packet_bpf_trace_run10,000000000001059e,R_X86_64_PLT32	bpf_trace_run10-0x4,argument copies
+__ebpfos_native_packet_bpf_trace_run10,105a2,"addq	$0x28, %rsp",stack argument transfer
+__ebpfos_native_packet_bpf_trace_run10,105a6,retq,boundary call or return
+__ebpfos_native_packet_bpf_trace_run5,105b0,endbr64,entry glue
+__ebpfos_native_packet_bpf_trace_run5,105b4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run5,105b7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run5,105bb,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_bpf_trace_run5,105be,callq	0x105c3 <__ebpfos_native_packet_bpf_trace_run5+0x13>,boundary call or return
+__ebpfos_native_packet_bpf_trace_run5,00000000000105bf,R_X86_64_PLT32	bpf_trace_run5-0x4,argument copies
+__ebpfos_native_packet_bpf_trace_run5,105c3,retq,boundary call or return
+__ebpfos_native_packet_bpf_trace_run6,105d0,endbr64,entry glue
+__ebpfos_native_packet_bpf_trace_run6,105d4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_bpf_trace_run6,105d7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run6,105da,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run6,105de,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run6,105e1,callq	0x105e6 <__ebpfos_native_packet_bpf_trace_run6+0x16>,boundary call or return
+__ebpfos_native_packet_bpf_trace_run6,00000000000105e2,R_X86_64_PLT32	bpf_trace_run6-0x4,argument copies
+__ebpfos_native_packet_bpf_trace_run6,105e6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_bpf_trace_run6,105ea,retq,boundary call or return
+__ebpfos_native_packet_bpf_trace_run7,105f0,endbr64,entry glue
+__ebpfos_native_packet_bpf_trace_run7,105f4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_bpf_trace_run7,105f7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run7,105fa,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run7,105fe,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run7,10601,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run7,10604,callq	0x10609 <__ebpfos_native_packet_bpf_trace_run7+0x19>,boundary call or return
+__ebpfos_native_packet_bpf_trace_run7,0000000000010605,R_X86_64_PLT32	bpf_trace_run7-0x4,argument copies
+__ebpfos_native_packet_bpf_trace_run7,10609,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_bpf_trace_run7,1060d,retq,boundary call or return
+__ebpfos_native_packet_bpf_trace_run8,10610,endbr64,entry glue
+__ebpfos_native_packet_bpf_trace_run8,10614,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_bpf_trace_run8,10617,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run8,1061a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run8,1061e,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run8,10621,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run8,10624,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run8,10627,callq	0x1062c <__ebpfos_native_packet_bpf_trace_run8+0x1c>,boundary call or return
+__ebpfos_native_packet_bpf_trace_run8,0000000000010628,R_X86_64_PLT32	bpf_trace_run8-0x4,argument copies
+__ebpfos_native_packet_bpf_trace_run8,1062c,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet_bpf_trace_run8,10630,retq,boundary call or return
+__ebpfos_native_packet_bpf_trace_run9,10640,endbr64,entry glue
+__ebpfos_native_packet_bpf_trace_run9,10644,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_bpf_trace_run9,10647,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run9,1064a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_bpf_trace_run9,1064e,pushq	0x28(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run9,10651,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run9,10654,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run9,10657,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_bpf_trace_run9,1065a,callq	0x1065f <__ebpfos_native_packet_bpf_trace_run9+0x1f>,boundary call or return
+__ebpfos_native_packet_bpf_trace_run9,000000000001065b,R_X86_64_PLT32	bpf_trace_run9-0x4,argument copies
+__ebpfos_native_packet_bpf_trace_run9,1065f,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet_bpf_trace_run9,10663,retq,boundary call or return
+__ebpfos_native_packet_do_mmap,70c0,endbr64,entry glue
+__ebpfos_native_packet_do_mmap,70c4,pushq	%rbx,stack argument transfer
+__ebpfos_native_packet_do_mmap,70c5,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_do_mmap,70c8,"movq	%rdx, %r10",argument copies
+__ebpfos_native_packet_do_mmap,70cb,"movq	%rsi, %r11",argument copies
+__ebpfos_native_packet_do_mmap,70ce,"movq	(%r8), %rdx",typed scalar-tail load
+__ebpfos_native_packet_do_mmap,70d1,"movq	0x8(%r8), %rbx",typed scalar-tail load
+__ebpfos_native_packet_do_mmap,70d5,"movq	0x10(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_do_mmap,70d9,"movq	0x18(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_do_mmap,70dd,"movq	%rcx, %rsi",argument copies
+__ebpfos_native_packet_do_mmap,70e0,"movq	%rbx, %rcx",argument copies
+__ebpfos_native_packet_do_mmap,70e3,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_do_mmap,70e5,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_do_mmap,70e7,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet_do_mmap,70ea,callq	0x70ef <__ebpfos_native_packet_do_mmap+0x2f>,boundary call or return
+__ebpfos_native_packet_do_mmap,00000000000070eb,R_X86_64_PLT32	do_mmap-0x4,argument copies
+__ebpfos_native_packet_do_mmap,70ef,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet_do_mmap,70f3,popq	%rbx,stack argument transfer
+__ebpfos_native_packet_do_mmap,70f4,retq,boundary call or return
+__ebpfos_native_packet_do_new_mount,10670,endbr64,entry glue
+__ebpfos_native_packet_do_new_mount,10674,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_do_new_mount,10677,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet_do_new_mount,1067a,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet_do_new_mount,1067d,"movl	0x8(%r8), %ecx",typed scalar-tail load
+__ebpfos_native_packet_do_new_mount,10681,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_do_new_mount,10684,callq	0x10689 <__ebpfos_native_packet_do_new_mount+0x19>,boundary call or return
+__ebpfos_native_packet_do_new_mount,0000000000010685,R_X86_64_PLT32	do_new_mount-0x4,argument copies
+__ebpfos_native_packet_do_new_mount,10689,retq,boundary call or return
+__ebpfos_native_packet_do_vmi_munmap,8db0,endbr64,entry glue
+__ebpfos_native_packet_do_vmi_munmap,8db4,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet_do_vmi_munmap,8db7,"movq	(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet_do_vmi_munmap,8dba,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_do_vmi_munmap,8dbe,"andl	$0x1, %r9d",argument copies
+__ebpfos_native_packet_do_vmi_munmap,8dc2,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet_do_vmi_munmap,8dc5,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet_do_vmi_munmap,8dc8,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_do_vmi_munmap,8dcb,jmp	0x8dd0 <__ebpfos_native_packet_vma_modify_flags>,boundary call or return
+__ebpfos_native_packet_do_vmi_munmap,0000000000008dcc,R_X86_64_PLT32	do_vmi_munmap-0x4,argument copies
+__ebpfos_native_packet_elf_load,10690,endbr64,entry glue
+__ebpfos_native_packet_elf_load,10694,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_elf_load,10697,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_elf_load,1069b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_elf_load,1069e,callq	0x106a3 <__ebpfos_native_packet_elf_load+0x13>,boundary call or return
+__ebpfos_native_packet_elf_load,000000000001069f,R_X86_64_PLT32	elf_load-0x4,argument copies
+__ebpfos_native_packet_elf_load,106a3,retq,boundary call or return
+__ebpfos_native_packet_find_next_res,106b0,endbr64,entry glue
+__ebpfos_native_packet_find_next_res,106b4,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet_find_next_res,106b7,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_find_next_res,106ba,"movq	0x8(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_find_next_res,106be,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet_find_next_res,106c1,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet_find_next_res,106c4,"movq	%rax, %rcx",argument copies
+__ebpfos_native_packet_find_next_res,106c7,callq	0x106cc <__ebpfos_native_packet_find_next_res+0x1c>,boundary call or return
+__ebpfos_native_packet_find_next_res,00000000000106c8,R_X86_64_PLT32	find_next_res-0x4,argument copies
+__ebpfos_native_packet_find_next_res,106cc,retq,boundary call or return
+__ebpfos_native_packet_free_frozen_page_commit,9dc0,endbr64,entry glue
+__ebpfos_native_packet_free_frozen_page_commit,9dc4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_free_frozen_page_commit,9dc7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_free_frozen_page_commit,9dcb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_free_frozen_page_commit,9dce,callq	0x9dd3 <__ebpfos_native_packet_free_frozen_page_commit+0x13>,boundary call or return
+__ebpfos_native_packet_free_frozen_page_commit,0000000000009dcf,R_X86_64_PLT32	free_frozen_page_commit-0x4,argument copies
+__ebpfos_native_packet_free_frozen_page_commit,9dd3,retq,boundary call or return
+__ebpfos_native_packet_get_perf_callchain,106d0,endbr64,entry glue
+__ebpfos_native_packet_get_perf_callchain,106d4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_get_perf_callchain,106d7,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_get_perf_callchain,106da,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_get_perf_callchain,106de,"andl	$0x1, %r8d",argument copies
+__ebpfos_native_packet_get_perf_callchain,106e2,"andl	$0x1, %r9d",argument copies
+__ebpfos_native_packet_get_perf_callchain,106e6,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_get_perf_callchain,106e9,callq	0x106ee <__ebpfos_native_packet_get_perf_callchain+0x1e>,boundary call or return
+__ebpfos_native_packet_get_perf_callchain,00000000000106ea,R_X86_64_PLT32	get_perf_callchain-0x4,argument copies
+__ebpfos_native_packet_get_perf_callchain,106ee,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_get_perf_callchain,106f2,retq,boundary call or return
+__ebpfos_native_packet_get_user_pages_remote,5d80,endbr64,entry glue
+__ebpfos_native_packet_get_user_pages_remote,5d84,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet_get_user_pages_remote,5d87,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet_get_user_pages_remote,5d8a,"movq	(%r8), %rdx",typed scalar-tail load
+__ebpfos_native_packet_get_user_pages_remote,5d8d,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_get_user_pages_remote,5d91,"movq	%rcx, %rsi",argument copies
+__ebpfos_native_packet_get_user_pages_remote,5d94,"movl	%r8d, %ecx",argument copies
+__ebpfos_native_packet_get_user_pages_remote,5d97,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_get_user_pages_remote,5d9a,jmp	0x5d9f <__ebpfos_native_packet_get_user_pages_remote+0x1f>,boundary call or return
+__ebpfos_native_packet_get_user_pages_remote,0000000000005d9b,R_X86_64_PLT32	get_user_pages_remote-0x4,argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,10700,endbr64,entry glue
+__ebpfos_native_packet_hex_dump_to_buffer,10704,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,10707,"movl	(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_hex_dump_to_buffer,1070a,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_hex_dump_to_buffer,1070e,"movl	0x10(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_hex_dump_to_buffer,10712,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,10716,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,10719,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,1071b,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,1071e,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,10721,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_hex_dump_to_buffer,10723,callq	0x10728 <__ebpfos_native_packet_hex_dump_to_buffer+0x28>,boundary call or return
+__ebpfos_native_packet_hex_dump_to_buffer,0000000000010724,R_X86_64_PLT32	hex_dump_to_buffer-0x4,argument copies
+__ebpfos_native_packet_hex_dump_to_buffer,10728,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_hex_dump_to_buffer,1072c,retq,boundary call or return
+__ebpfos_native_packet_input_print_modalias_bits,10730,endbr64,entry glue
+__ebpfos_native_packet_input_print_modalias_bits,10734,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_input_print_modalias_bits,10737,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_input_print_modalias_bits,1073b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_input_print_modalias_bits,1073e,callq	0x10743 <__ebpfos_native_packet_input_print_modalias_bits+0x13>,boundary call or return
+__ebpfos_native_packet_input_print_modalias_bits,000000000001073f,R_X86_64_PLT32	input_print_modalias_bits-0x4,argument copies
+__ebpfos_native_packet_input_print_modalias_bits,10743,retq,boundary call or return
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10750,endbr64,entry glue
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10754,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10757,"movq	%rsi, %r11",argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,1075a,"movl	(%r8), %edx",typed scalar-tail load
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,1075d,"movl	0x8(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10761,"movl	0x10(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10765,"andl	$0x1, %r9d",argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10769,"movl	%ecx, %esi",argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,1076b,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,1076e,"movq	%r11, %r8",argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10771,pushq	%rax,stack argument transfer
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10772,callq	0x10777 <__ebpfos_native_packet_irq_domain_alloc_irqs_locked+0x27>,boundary call or return
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,0000000000010773,R_X86_64_PLT32	irq_domain_alloc_irqs_locked-0x4,argument copies
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,10777,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_irq_domain_alloc_irqs_locked,1077b,retq,boundary call or return
+__ebpfos_native_packet_ksys_mmap_pgoff,7100,endbr64,entry glue
+__ebpfos_native_packet_ksys_mmap_pgoff,7104,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_ksys_mmap_pgoff,7107,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_ksys_mmap_pgoff,710b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_ksys_mmap_pgoff,710e,jmp	0x7113 <__ebpfos_native_packet_ksys_mmap_pgoff+0x13>,boundary call or return
+__ebpfos_native_packet_ksys_mmap_pgoff,000000000000710f,R_X86_64_PLT32	ksys_mmap_pgoff-0x4,argument copies
+__ebpfos_native_packet_mempool_init_node,10780,endbr64,entry glue
+__ebpfos_native_packet_mempool_init_node,10784,"movq	%rcx, %rax",argument copies
+__ebpfos_native_packet_mempool_init_node,10787,"movq	%rdx, %rcx",argument copies
+__ebpfos_native_packet_mempool_init_node,1078a,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_mempool_init_node,1078d,"movl	(%r8), %esi",typed scalar-tail load
+__ebpfos_native_packet_mempool_init_node,10790,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_mempool_init_node,10794,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_mempool_init_node,10798,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_mempool_init_node,1079b,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_mempool_init_node,1079d,callq	0x107a2 <__ebpfos_native_packet_mempool_init_node+0x22>,boundary call or return
+__ebpfos_native_packet_mempool_init_node,000000000001079e,R_X86_64_PLT32	mempool_init_node-0x4,argument copies
+__ebpfos_native_packet_mempool_init_node,107a2,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_mempool_init_node,107a6,retq,boundary call or return
+__ebpfos_native_packet_mm_get_unmapped_area_vmflags,7120,endbr64,entry glue
+__ebpfos_native_packet_mm_get_unmapped_area_vmflags,7124,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_mm_get_unmapped_area_vmflags,7127,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_mm_get_unmapped_area_vmflags,712b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_mm_get_unmapped_area_vmflags,712e,jmp	0x7133 <__ebpfos_native_packet_mm_get_unmapped_area_vmflags+0x13>,boundary call or return
+__ebpfos_native_packet_mm_get_unmapped_area_vmflags,000000000000712f,R_X86_64_PLT32	mm_get_unmapped_area_vmflags-0x4,argument copies
+__ebpfos_native_packet_mmap_region,107b0,endbr64,entry glue
+__ebpfos_native_packet_mmap_region,107b4,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet_mmap_region,107b7,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_mmap_region,107ba,"movq	0x8(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_mmap_region,107be,"movq	%rdx, %rsi",argument copies
+__ebpfos_native_packet_mmap_region,107c1,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet_mmap_region,107c4,"movq	%rax, %rcx",argument copies
+__ebpfos_native_packet_mmap_region,107c7,callq	0x107cc <__ebpfos_native_packet_mmap_region+0x1c>,boundary call or return
+__ebpfos_native_packet_mmap_region,00000000000107c8,R_X86_64_PLT32	mmap_region-0x4,argument copies
+__ebpfos_native_packet_mmap_region,107cc,retq,boundary call or return
+__ebpfos_native_packet_mp_map_pin_to_irq,107d0,endbr64,entry glue
+__ebpfos_native_packet_mp_map_pin_to_irq,107d4,"movq	%rdi, %r9",argument copies
+__ebpfos_native_packet_mp_map_pin_to_irq,107d7,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_mp_map_pin_to_irq,107da,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_mp_map_pin_to_irq,107de,"movl	%esi, %edi",argument copies
+__ebpfos_native_packet_mp_map_pin_to_irq,107e0,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet_mp_map_pin_to_irq,107e2,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_mp_map_pin_to_irq,107e4,"movl	%eax, %ecx",argument copies
+__ebpfos_native_packet_mp_map_pin_to_irq,107e6,callq	0x107eb <__ebpfos_native_packet_mp_map_pin_to_irq+0x1b>,boundary call or return
+__ebpfos_native_packet_mp_map_pin_to_irq,00000000000107e7,R_X86_64_PLT32	mp_map_pin_to_irq-0x4,argument copies
+__ebpfos_native_packet_mp_map_pin_to_irq,107eb,retq,boundary call or return
+__ebpfos_native_packet_mprotect_fixup,107f0,endbr64,entry glue
+__ebpfos_native_packet_mprotect_fixup,107f4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_mprotect_fixup,107f7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_mprotect_fixup,107fa,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_mprotect_fixup,107fe,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_mprotect_fixup,10801,callq	0x10806 <__ebpfos_native_packet_mprotect_fixup+0x16>,boundary call or return
+__ebpfos_native_packet_mprotect_fixup,0000000000010802,R_X86_64_PLT32	mprotect_fixup-0x4,argument copies
+__ebpfos_native_packet_mprotect_fixup,10806,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_mprotect_fixup,1080a,retq,boundary call or return
+__ebpfos_native_packet_mtree_alloc_cyclic,ebb0,endbr64,entry glue
+__ebpfos_native_packet_mtree_alloc_cyclic,ebb4,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_mtree_alloc_cyclic,ebb7,"movq	(%r8), %rcx",typed scalar-tail load
+__ebpfos_native_packet_mtree_alloc_cyclic,ebba,"movq	0x8(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_mtree_alloc_cyclic,ebbe,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_mtree_alloc_cyclic,ebc2,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_mtree_alloc_cyclic,ebc5,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_mtree_alloc_cyclic,ebc7,callq	0xebcc <__ebpfos_native_packet_mtree_alloc_cyclic+0x1c>,boundary call or return
+__ebpfos_native_packet_mtree_alloc_cyclic,000000000000ebc8,R_X86_64_PLT32	mtree_alloc_cyclic-0x4,argument copies
+__ebpfos_native_packet_mtree_alloc_cyclic,ebcc,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_mtree_alloc_cyclic,ebd0,retq,boundary call or return
+__ebpfos_native_packet_perf_tp_event,10810,endbr64,entry glue
+__ebpfos_native_packet_perf_tp_event,10814,"movq	%rcx, %rax",argument copies
+__ebpfos_native_packet_perf_tp_event,10817,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet_perf_tp_event,1081a,"movq	%rsi, %r10",argument copies
+__ebpfos_native_packet_perf_tp_event,1081d,"movq	%rdi, %rdx",argument copies
+__ebpfos_native_packet_perf_tp_event,10820,"movzwl	(%r8), %edi",typed scalar-tail load
+__ebpfos_native_packet_perf_tp_event,10824,"movq	0x8(%r8), %rsi",typed scalar-tail load
+__ebpfos_native_packet_perf_tp_event,10828,"movl	0x10(%r8), %ecx",typed scalar-tail load
+__ebpfos_native_packet_perf_tp_event,1082c,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_tp_event,10830,"movq	%r10, %r8",argument copies
+__ebpfos_native_packet_perf_tp_event,10833,pushq	%rax,stack argument transfer
+__ebpfos_native_packet_perf_tp_event,10834,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_tp_event,10836,callq	0x1083b <__ebpfos_native_packet_perf_tp_event+0x2b>,boundary call or return
+__ebpfos_native_packet_perf_tp_event,0000000000010837,R_X86_64_PLT32	perf_tp_event-0x4,argument copies
+__ebpfos_native_packet_perf_tp_event,1083b,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_tp_event,1083f,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,10840,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,10844,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,10847,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,1084b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,1084f,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,10852,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,10854,callq	0x10859 <__ebpfos_native_packet_perf_trace_alloc_vmap_area+0x19>,boundary call or return
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,0000000000010855,R_X86_64_PLT32	perf_trace_alloc_vmap_area-0x4,argument copies
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,10859,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_alloc_vmap_area,1085d,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10860,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10864,"movzbl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10868,"movzbl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,1086d,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10871,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10875,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10879,"andl	$0x1, %r10d",argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,1087d,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10880,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10882,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10884,callq	0x10889 <__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf+0x29>,boundary call or return
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,0000000000010885,R_X86_64_PLT32	perf_trace_amd_pstate_epp_perf-0x4,argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,10889,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,1088d,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,10890,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,10894,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,10897,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,1089a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,1089e,"movl	0x20(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108a2,"movl	0x28(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108a6,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108aa,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108ac,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108ae,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108b1,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108b4,callq	0x108b9 <__ebpfos_native_packet_perf_trace_amd_pstate_perf+0x29>,boundary call or return
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,00000000000108b5,R_X86_64_PLT32	perf_trace_amd_pstate_perf-0x4,argument copies
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108b9,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_amd_pstate_perf,108bd,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108c0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108c4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108c7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108ca,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108ce,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108d1,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108d4,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108d7,callq	0x108dc <__ebpfos_native_packet_perf_trace_balance_dirty_pages+0x1c>,boundary call or return
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,00000000000108d8,R_X86_64_PLT32	perf_trace_balance_dirty_pages-0x4,argument copies
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108dc,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_balance_dirty_pages,108e0,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_cap_capable,108f0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_cap_capable,108f4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_cap_capable,108f7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_cap_capable,108fb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_cap_capable,108fe,callq	0x10903 <__ebpfos_native_packet_perf_trace_cap_capable+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_cap_capable,00000000000108ff,R_X86_64_PLT32	perf_trace_cap_capable-0x4,argument copies
+__ebpfos_native_packet_perf_trace_cap_capable,10903,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10910,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10914,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10917,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_alloc_class,1091a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_alloc_class,1091e,"movl	0x10(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10922,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10925,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10927,callq	0x1092c <__ebpfos_native_packet_perf_trace_dma_alloc_class+0x1c>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_alloc_class,0000000000010928,R_X86_64_PLT32	perf_trace_dma_alloc_class-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_alloc_class,1092c,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_alloc_class,10930,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,10940,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,10944,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,10947,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,1094a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,1094e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,10951,callq	0x10956 <__ebpfos_native_packet_perf_trace_dma_alloc_sgt+0x16>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,0000000000010952,R_X86_64_PLT32	perf_trace_dma_alloc_sgt-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,10956,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_alloc_sgt,1095a,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_free_class,10960,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_free_class,10964,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_dma_free_class,10967,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_free_class,1096a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_free_class,1096e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_free_class,10971,callq	0x10976 <__ebpfos_native_packet_perf_trace_dma_free_class+0x16>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_free_class,0000000000010972,R_X86_64_PLT32	perf_trace_dma_free_class-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_free_class,10976,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_free_class,1097a,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_map,10980,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_map,10984,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_dma_map,10987,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_map,1098a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_map,1098e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_map,10991,callq	0x10996 <__ebpfos_native_packet_perf_trace_dma_map+0x16>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_map,0000000000010992,R_X86_64_PLT32	perf_trace_dma_map-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_map,10996,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_map,1099a,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_map_sg,109a0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_map_sg,109a4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_dma_map_sg,109a7,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_map_sg,109aa,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_map_sg,109ae,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_map_sg,109b1,callq	0x109b6 <__ebpfos_native_packet_perf_trace_dma_map_sg+0x16>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_map_sg,00000000000109b2,R_X86_64_PLT32	perf_trace_dma_map_sg-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_map_sg,109b6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_map_sg,109ba,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109c0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109c4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109c7,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109ca,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109ce,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109d1,callq	0x109d6 <__ebpfos_native_packet_perf_trace_dma_map_sg_err+0x16>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,00000000000109d2,R_X86_64_PLT32	perf_trace_dma_map_sg_err-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109d6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_dma_map_sg_err,109da,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_unmap,109e0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_unmap,109e4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_unmap,109e7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_unmap,109eb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_dma_unmap,109ee,callq	0x109f3 <__ebpfos_native_packet_perf_trace_dma_unmap+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_unmap,00000000000109ef,R_X86_64_PLT32	perf_trace_dma_unmap-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_unmap,109f3,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,10a00,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,10a04,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,10a07,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,10a0b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,10a0e,callq	0x10a13 <__ebpfos_native_packet_perf_trace_dma_unmap_sg+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,0000000000010a0f,R_X86_64_PLT32	perf_trace_dma_unmap_sg-0x4,argument copies
+__ebpfos_native_packet_perf_trace_dma_unmap_sg,10a13,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_kmalloc,10a20,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_kmalloc,10a24,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_kmalloc,10a27,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_kmalloc,10a2b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_kmalloc,10a2f,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_perf_trace_kmalloc,10a32,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_kmalloc,10a34,callq	0x10a39 <__ebpfos_native_packet_perf_trace_kmalloc+0x19>,boundary call or return
+__ebpfos_native_packet_perf_trace_kmalloc,0000000000010a35,R_X86_64_PLT32	perf_trace_kmalloc-0x4,argument copies
+__ebpfos_native_packet_perf_trace_kmalloc,10a39,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_kmalloc,10a3d,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,10a40,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,10a44,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,10a47,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,10a4b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,10a4e,callq	0x10a53 <__ebpfos_native_packet_perf_trace_kmem_cache_alloc+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,0000000000010a4f,R_X86_64_PLT32	perf_trace_kmem_cache_alloc-0x4,argument copies
+__ebpfos_native_packet_perf_trace_kmem_cache_alloc,10a53,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a60,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a64,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a67,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a6a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a6e,"movl	0x18(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a72,"movl	0x20(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a76,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a78,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a7a,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a7d,callq	0x10a82 <__ebpfos_native_packet_perf_trace_mm_migrate_pages+0x22>,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,0000000000010a7e,R_X86_64_PLT32	perf_trace_mm_migrate_pages-0x4,argument copies
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a82,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_migrate_pages,10a86,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,10a90,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,10a94,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,10a97,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,10a9b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,10a9e,callq	0x10aa3 <__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,0000000000010a9f,R_X86_64_PLT32	perf_trace_mm_page_alloc_extfrag-0x4,argument copies
+__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,10aa3,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ab0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ab4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ab7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10aba,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10abe,"movl	0x18(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ac2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ac4,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ac7,callq	0x10acc <__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate+0x1c>,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,0000000000010ac8,R_X86_64_PLT32	perf_trace_mm_vmscan_lru_isolate-0x4,argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10acc,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,10ad0,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10ae0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10ae4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10ae7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10aeb,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10aef,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10af3,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10af6,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10af8,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10afa,callq	0x10aff <__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active+0x1f>,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,0000000000010afb,R_X86_64_PLT32	perf_trace_mm_vmscan_lru_shrink_active-0x4,argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10aff,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,10b03,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b10,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b14,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b17,"movq	(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b1a,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b1e,"movl	0x10(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b22,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b24,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b27,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b2a,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b2d,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b2f,callq	0x10b34 <__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive+0x24>,boundary call or return
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,0000000000010b30,R_X86_64_PLT32	perf_trace_mm_vmscan_lru_shrink_inactive-0x4,argument copies
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b34,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,10b38,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_pstate_sample,10b40,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_pstate_sample,10b44,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_perf_trace_pstate_sample,10b47,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_pstate_sample,10b4a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_pstate_sample,10b4e,"movl	0x20(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_pstate_sample,10b52,"movl	0x28(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_pstate_sample,10b56,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_pstate_sample,10b58,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_pstate_sample,10b5a,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_pstate_sample,10b5d,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_perf_trace_pstate_sample,10b60,callq	0x10b65 <__ebpfos_native_packet_perf_trace_pstate_sample+0x25>,boundary call or return
+__ebpfos_native_packet_perf_trace_pstate_sample,0000000000010b61,R_X86_64_PLT32	perf_trace_pstate_sample-0x4,argument copies
+__ebpfos_native_packet_perf_trace_pstate_sample,10b65,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_pstate_sample,10b69,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b70,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b74,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b77,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b7b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b7f,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b83,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b87,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b8a,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b8c,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b8e,callq	0x10b93 <__ebpfos_native_packet_perf_trace_reclaim_retry_zone+0x23>,boundary call or return
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,0000000000010b8f,R_X86_64_PLT32	perf_trace_reclaim_retry_zone-0x4,argument copies
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b93,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_reclaim_retry_zone,10b97,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_signal_generate,10ba0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_signal_generate,10ba4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_signal_generate,10ba7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_signal_generate,10bab,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_signal_generate,10bae,callq	0x10bb3 <__ebpfos_native_packet_perf_trace_signal_generate+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_signal_generate,0000000000010baf,R_X86_64_PLT32	perf_trace_signal_generate-0x4,argument copies
+__ebpfos_native_packet_perf_trace_signal_generate,10bb3,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,10bc0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,10bc4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,10bc7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,10bcb,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,10bce,callq	0x10bd3 <__ebpfos_native_packet_perf_trace_task_prctl_unknown+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,0000000000010bcf,R_X86_64_PLT32	perf_trace_task_prctl_unknown-0x4,argument copies
+__ebpfos_native_packet_perf_trace_task_prctl_unknown,10bd3,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_vector_mod,10be0,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_vector_mod,10be4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_vector_mod,10be7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_vector_mod,10beb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_vector_mod,10bee,callq	0x10bf3 <__ebpfos_native_packet_perf_trace_vector_mod+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_vector_mod,0000000000010bef,R_X86_64_PLT32	perf_trace_vector_mod-0x4,argument copies
+__ebpfos_native_packet_perf_trace_vector_mod,10bf3,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c00,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c04,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c07,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c0a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c0e,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c10,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c12,"movl	%eax, %ecx",argument copies
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c14,callq	0x10c19 <__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread+0x19>,boundary call or return
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,0000000000010c15,R_X86_64_PLT32	perf_trace_xdp_cpumap_kthread-0x4,argument copies
+__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,10c19,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,10c20,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,10c24,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,10c27,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,10c2b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,10c2e,callq	0x10c33 <__ebpfos_native_packet_perf_trace_xdp_devmap_xmit+0x13>,boundary call or return
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,0000000000010c2f,R_X86_64_PLT32	perf_trace_xdp_devmap_xmit-0x4,argument copies
+__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,10c33,retq,boundary call or return
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c40,endbr64,entry glue
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c44,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c47,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c4b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c4f,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c53,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c56,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c58,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c5a,callq	0x10c5f <__ebpfos_native_packet_perf_trace_xdp_redirect_template+0x1f>,boundary call or return
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,0000000000010c5b,R_X86_64_PLT32	perf_trace_xdp_redirect_template-0x4,argument copies
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c5f,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_perf_trace_xdp_redirect_template,10c63,retq,boundary call or return
+__ebpfos_native_packet_print_hex_dump,10c70,endbr64,entry glue
+__ebpfos_native_packet_print_hex_dump,10c74,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_print_hex_dump,10c77,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet_print_hex_dump,10c7a,"movl	(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_print_hex_dump,10c7d,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_print_hex_dump,10c81,"movl	0x18(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_print_hex_dump,10c85,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_print_hex_dump,10c89,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_print_hex_dump,10c8b,"movl	%r10d, %ecx",argument copies
+__ebpfos_native_packet_print_hex_dump,10c8e,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_print_hex_dump,10c90,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_print_hex_dump,10c93,callq	0x10c98 <__ebpfos_native_packet_print_hex_dump+0x28>,boundary call or return
+__ebpfos_native_packet_print_hex_dump,0000000000010c94,R_X86_64_PLT32	print_hex_dump-0x4,argument copies
+__ebpfos_native_packet_print_hex_dump,10c98,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_print_hex_dump,10c9c,retq,boundary call or return
+__ebpfos_native_packet_proc_create_seq_private,10ca0,endbr64,entry glue
+__ebpfos_native_packet_proc_create_seq_private,10ca4,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_proc_create_seq_private,10ca7,"movq	%rdx, %rcx",argument copies
+__ebpfos_native_packet_proc_create_seq_private,10caa,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_proc_create_seq_private,10cad,"movzwl	(%r8), %esi",typed scalar-tail load
+__ebpfos_native_packet_proc_create_seq_private,10cb1,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_proc_create_seq_private,10cb5,callq	0x10cba <__ebpfos_native_packet_proc_create_seq_private+0x1a>,boundary call or return
+__ebpfos_native_packet_proc_create_seq_private,0000000000010cb6,R_X86_64_PLT32	proc_create_seq_private-0x4,argument copies
+__ebpfos_native_packet_proc_create_seq_private,10cba,retq,boundary call or return
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cc0,endbr64,entry glue
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cc4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cc7,"movq	%rcx, %r8",argument copies
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cca,"movq	%rdx, %rcx",argument copies
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10ccd,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cd0,"movl	(%rax), %esi",typed scalar-tail load
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cd2,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cd6,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cd9,callq	0x10cde <__ebpfos_native_packet_proc_doulongvec_minmax_conv+0x1e>,boundary call or return
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,0000000000010cda,R_X86_64_PLT32	proc_doulongvec_minmax_conv-0x4,argument copies
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10cde,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_proc_doulongvec_minmax_conv,10ce2,retq,boundary call or return
+__ebpfos_native_packet_request_threaded_irq,10cf0,endbr64,entry glue
+__ebpfos_native_packet_request_threaded_irq,10cf4,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_request_threaded_irq,10cf7,"movq	%rdx, %rax",argument copies
+__ebpfos_native_packet_request_threaded_irq,10cfa,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_request_threaded_irq,10cfd,"movq	%rdi, %rsi",argument copies
+__ebpfos_native_packet_request_threaded_irq,10d00,"movl	(%r8), %edi",typed scalar-tail load
+__ebpfos_native_packet_request_threaded_irq,10d03,"movq	0x8(%r8), %rcx",typed scalar-tail load
+__ebpfos_native_packet_request_threaded_irq,10d07,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_request_threaded_irq,10d0a,callq	0x10d0f <__ebpfos_native_packet_request_threaded_irq+0x1f>,boundary call or return
+__ebpfos_native_packet_request_threaded_irq,0000000000010d0b,R_X86_64_PLT32	request_threaded_irq-0x4,argument copies
+__ebpfos_native_packet_request_threaded_irq,10d0f,retq,boundary call or return
+__ebpfos_native_packet_simple_xattr_set,10d10,endbr64,entry glue
+__ebpfos_native_packet_simple_xattr_set,10d14,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_simple_xattr_set,10d17,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_simple_xattr_set,10d1b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_simple_xattr_set,10d1e,callq	0x10d23 <__ebpfos_native_packet_simple_xattr_set+0x13>,boundary call or return
+__ebpfos_native_packet_simple_xattr_set,0000000000010d1f,R_X86_64_PLT32	simple_xattr_set-0x4,argument copies
+__ebpfos_native_packet_simple_xattr_set,10d23,retq,boundary call or return
+__ebpfos_native_packet_software_node_get_reference_args,10d30,endbr64,entry glue
+__ebpfos_native_packet_software_node_get_reference_args,10d34,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_software_node_get_reference_args,10d37,"movl	(%r8), %ecx",typed scalar-tail load
+__ebpfos_native_packet_software_node_get_reference_args,10d3a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_software_node_get_reference_args,10d3e,callq	0x10d43 <__ebpfos_native_packet_software_node_get_reference_args+0x13>,boundary call or return
+__ebpfos_native_packet_software_node_get_reference_args,0000000000010d3f,R_X86_64_PLT32	software_node_get_reference_args-0x4,argument copies
+__ebpfos_native_packet_software_node_get_reference_args,10d43,retq,boundary call or return
+__ebpfos_native_packet_string_escape_mem,10d50,endbr64,entry glue
+__ebpfos_native_packet_string_escape_mem,10d54,"movq	%rdx, %r9",argument copies
+__ebpfos_native_packet_string_escape_mem,10d57,"movq	%rsi, %rdx",argument copies
+__ebpfos_native_packet_string_escape_mem,10d5a,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_string_escape_mem,10d5d,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_string_escape_mem,10d61,"movq	%rcx, %rsi",argument copies
+__ebpfos_native_packet_string_escape_mem,10d64,"movq	%rax, %rcx",argument copies
+__ebpfos_native_packet_string_escape_mem,10d67,callq	0x10d6c <__ebpfos_native_packet_string_escape_mem+0x1c>,boundary call or return
+__ebpfos_native_packet_string_escape_mem,0000000000010d68,R_X86_64_PLT32	string_escape_mem-0x4,argument copies
+__ebpfos_native_packet_string_escape_mem,10d6c,retq,boundary call or return
+__ebpfos_native_packet_trace_define_field,10d70,endbr64,entry glue
+__ebpfos_native_packet_trace_define_field,10d74,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_define_field,10d77,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_define_field,10d7b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_define_field,10d7f,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_define_field,10d82,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_define_field,10d84,callq	0x10d89 <__ebpfos_native_packet_trace_define_field+0x19>,boundary call or return
+__ebpfos_native_packet_trace_define_field,0000000000010d85,R_X86_64_PLT32	trace_define_field-0x4,argument copies
+__ebpfos_native_packet_trace_define_field,10d89,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_define_field,10d8d,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10d90,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10d94,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10d97,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10d9b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10d9f,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10da2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10da4,callq	0x10da9 <__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area+0x19>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,0000000000010da5,R_X86_64_PLT32	trace_event_raw_event_alloc_vmap_area-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10da9,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,10dad,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10db0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10db4,"movzbl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10db8,"movzbl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dbd,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dc1,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dc5,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dc9,"andl	$0x1, %r10d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dcd,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dd0,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dd2,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dd4,callq	0x10dd9 <__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf+0x29>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,0000000000010dd5,R_X86_64_PLT32	trace_event_raw_event_amd_pstate_epp_perf-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10dd9,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,10ddd,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10de0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10de4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10de7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10dea,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10dee,"movl	0x20(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10df2,"movl	0x28(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10df6,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10dfa,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10dfc,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10dfe,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10e01,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10e04,callq	0x10e09 <__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf+0x29>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,0000000000010e05,R_X86_64_PLT32	trace_event_raw_event_amd_pstate_perf-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10e09,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,10e0d,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e10,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e14,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e17,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e1a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e1e,pushq	0x20(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e21,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e24,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e27,callq	0x10e2c <__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages+0x1c>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,0000000000010e28,R_X86_64_PLT32	trace_event_raw_event_balance_dirty_pages-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e2c,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,10e30,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,10e40,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,10e44,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,10e47,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,10e4b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,10e4e,callq	0x10e53 <__ebpfos_native_packet_trace_event_raw_event_cap_capable+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,0000000000010e4f,R_X86_64_PLT32	trace_event_raw_event_cap_capable-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_cap_capable,10e53,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e60,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e64,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e67,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e6a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e6e,"movl	0x10(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e72,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e75,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e77,callq	0x10e7c <__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class+0x1c>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,0000000000010e78,R_X86_64_PLT32	trace_event_raw_event_dma_alloc_class-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e7c,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,10e80,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10e90,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10e94,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10e97,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10e9a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10e9e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10ea1,callq	0x10ea6 <__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt+0x16>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,0000000000010ea2,R_X86_64_PLT32	trace_event_raw_event_dma_alloc_sgt-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10ea6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,10eaa,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10eb0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10eb4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10eb7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10eba,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10ebe,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10ec1,callq	0x10ec6 <__ebpfos_native_packet_trace_event_raw_event_dma_free_class+0x16>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,0000000000010ec2,R_X86_64_PLT32	trace_event_raw_event_dma_free_class-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10ec6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_free_class,10eca,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10ed0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10ed4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10ed7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10eda,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10ede,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10ee1,callq	0x10ee6 <__ebpfos_native_packet_trace_event_raw_event_dma_map+0x16>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_map,0000000000010ee2,R_X86_64_PLT32	trace_event_raw_event_dma_map-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10ee6,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_map,10eea,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10ef0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10ef4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10ef7,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10efa,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10efe,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10f01,callq	0x10f06 <__ebpfos_native_packet_trace_event_raw_event_dma_map_sg+0x16>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,0000000000010f02,R_X86_64_PLT32	trace_event_raw_event_dma_map_sg-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10f06,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,10f0a,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f10,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f14,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f17,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f1a,"movl	0x8(%rax), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f1e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f21,callq	0x10f26 <__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err+0x16>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,0000000000010f22,R_X86_64_PLT32	trace_event_raw_event_dma_map_sg_err-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f26,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,10f2a,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,10f30,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,10f34,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,10f37,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,10f3b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,10f3e,callq	0x10f43 <__ebpfos_native_packet_trace_event_raw_event_dma_unmap+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,0000000000010f3f,R_X86_64_PLT32	trace_event_raw_event_dma_unmap-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap,10f43,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,10f50,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,10f54,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,10f57,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,10f5b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,10f5e,callq	0x10f63 <__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,0000000000010f5f,R_X86_64_PLT32	trace_event_raw_event_dma_unmap_sg-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,10f63,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f70,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f74,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f77,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f7b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f7f,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f82,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f84,callq	0x10f89 <__ebpfos_native_packet_trace_event_raw_event_kmalloc+0x19>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,0000000000010f85,R_X86_64_PLT32	trace_event_raw_event_kmalloc-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f89,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_kmalloc,10f8d,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,10f90,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,10f94,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,10f97,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,10f9b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,10f9e,callq	0x10fa3 <__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,0000000000010f9f,R_X86_64_PLT32	trace_event_raw_event_kmem_cache_alloc-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,10fa3,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fb0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fb4,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fb7,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fba,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fbe,"movl	0x18(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fc2,"movl	0x20(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fc6,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fc8,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fca,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fcd,callq	0x10fd2 <__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages+0x22>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,0000000000010fce,R_X86_64_PLT32	trace_event_raw_event_mm_migrate_pages-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fd2,"addq	$0x18, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,10fd6,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,10fe0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,10fe4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,10fe7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,10feb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,10fee,callq	0x10ff3 <__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,0000000000010fef,R_X86_64_PLT32	trace_event_raw_event_mm_page_alloc_extfrag-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,10ff3,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11000,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11004,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11007,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,1100a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,1100e,"movl	0x18(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11012,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11014,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11017,callq	0x1101c <__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate+0x1c>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,0000000000011018,R_X86_64_PLT32	trace_event_raw_event_mm_vmscan_lru_isolate-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,1101c,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,11020,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11030,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11034,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11037,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,1103b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,1103f,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11043,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11046,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11048,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,1104a,callq	0x1104f <__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active+0x1f>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,000000000001104b,R_X86_64_PLT32	trace_event_raw_event_mm_vmscan_lru_shrink_active-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,1104f,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,11053,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11060,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11064,"movq	%rsi, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11067,"movq	(%r8), %r10",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1106a,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1106e,"movl	0x10(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11072,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11074,"movq	%rcx, %rdx",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11077,"movq	%r10, %rcx",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1107a,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1107d,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1107f,callq	0x11084 <__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive+0x24>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,0000000000011080,R_X86_64_PLT32	trace_event_raw_event_mm_vmscan_lru_shrink_inactive-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11084,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,11088,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,11090,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,11094,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,11097,"movl	(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,1109a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,1109e,"movl	0x20(%rax), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110a2,"movl	0x28(%rax), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110a6,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110a8,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110aa,pushq	0x18(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110ad,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110b0,callq	0x110b5 <__ebpfos_native_packet_trace_event_raw_event_pstate_sample+0x25>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,00000000000110b1,R_X86_64_PLT32	trace_event_raw_event_pstate_sample-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110b5,"addq	$0x20, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_pstate_sample,110b9,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110c0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110c4,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110c7,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110cb,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110cf,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110d3,"andl	$0x1, %r11d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110d7,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110da,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110dc,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110de,callq	0x110e3 <__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone+0x23>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,00000000000110df,R_X86_64_PLT32	trace_event_raw_event_reclaim_retry_zone-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110e3,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,110e7,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,110f0,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,110f4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,110f7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,110fb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,110fe,callq	0x11103 <__ebpfos_native_packet_trace_event_raw_event_signal_generate+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,00000000000110ff,R_X86_64_PLT32	trace_event_raw_event_signal_generate-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_signal_generate,11103,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,11110,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,11114,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,11117,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,1111b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,1111e,callq	0x11123 <__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,000000000001111f,R_X86_64_PLT32	trace_event_raw_event_task_prctl_unknown-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,11123,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,11130,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,11134,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,11137,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,1113b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,1113e,callq	0x11143 <__ebpfos_native_packet_trace_event_raw_event_vector_mod+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,000000000001113f,R_X86_64_PLT32	trace_event_raw_event_vector_mod-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_vector_mod,11143,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11150,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11154,"movq	%rsi, %r9",argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11157,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,1115a,"movl	0x8(%r8), %r8d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,1115e,"movl	%edx, %esi",argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11160,"movl	%ecx, %edx",argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11162,"movl	%eax, %ecx",argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11164,callq	0x11169 <__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread+0x19>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,0000000000011165,R_X86_64_PLT32	trace_event_raw_event_xdp_cpumap_kthread-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,11169,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,11170,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,11174,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,11177,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,1117b,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,1117e,callq	0x11183 <__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit+0x13>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,000000000001117f,R_X86_64_PLT32	trace_event_raw_event_xdp_devmap_xmit-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,11183,retq,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,11190,endbr64,entry glue
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,11194,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,11197,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,1119b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,1119f,"movl	0x18(%r8), %r11d",typed scalar-tail load
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,111a3,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,111a6,pushq	%r11,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,111a8,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,111aa,callq	0x111af <__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template+0x1f>,boundary call or return
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,00000000000111ab,R_X86_64_PLT32	trace_event_raw_event_xdp_redirect_template-0x4,argument copies
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,111af,"addq	$0x10, %rsp",stack argument transfer
+__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,111b3,retq,boundary call or return
+__ebpfos_native_packet_tracing_log_err,111c0,endbr64,entry glue
+__ebpfos_native_packet_tracing_log_err,111c4,"movzbl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_tracing_log_err,111c8,"movzwl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_tracing_log_err,111cd,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_tracing_log_err,111d0,callq	0x111d5 <__ebpfos_native_packet_tracing_log_err+0x15>,boundary call or return
+__ebpfos_native_packet_tracing_log_err,00000000000111d1,R_X86_64_PLT32	tracing_log_err-0x4,argument copies
+__ebpfos_native_packet_tracing_log_err,111d5,retq,boundary call or return
+__ebpfos_native_packet_try_to_claim_block,9d80,endbr64,entry glue
+__ebpfos_native_packet_try_to_claim_block,9d84,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_try_to_claim_block,9d87,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_try_to_claim_block,9d8b,"movl	0x10(%r8), %r10d",typed scalar-tail load
+__ebpfos_native_packet_try_to_claim_block,9d8f,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_try_to_claim_block,9d92,pushq	%r10,stack argument transfer
+__ebpfos_native_packet_try_to_claim_block,9d94,callq	0x9d99 <__ebpfos_native_packet_try_to_claim_block+0x19>,boundary call or return
+__ebpfos_native_packet_try_to_claim_block,0000000000009d95,R_X86_64_PLT32	try_to_claim_block-0x4,argument copies
+__ebpfos_native_packet_try_to_claim_block,9d99,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_try_to_claim_block,9d9d,retq,boundary call or return
+__ebpfos_native_packet_uart_set_options,111e0,endbr64,entry glue
+__ebpfos_native_packet_uart_set_options,111e4,"movl	(%r8), %eax",typed scalar-tail load
+__ebpfos_native_packet_uart_set_options,111e7,"movl	0x8(%r8), %r9d",typed scalar-tail load
+__ebpfos_native_packet_uart_set_options,111eb,"movl	%eax, %r8d",argument copies
+__ebpfos_native_packet_uart_set_options,111ee,callq	0x111f3 <__ebpfos_native_packet_uart_set_options+0x13>,boundary call or return
+__ebpfos_native_packet_uart_set_options,00000000000111ef,R_X86_64_PLT32	uart_set_options-0x4,argument copies
+__ebpfos_native_packet_uart_set_options,111f3,retq,boundary call or return
+__ebpfos_native_packet_va_alloc,8040,endbr64,entry glue
+__ebpfos_native_packet_va_alloc,8044,"movq	%r8, %rax",argument copies
+__ebpfos_native_packet_va_alloc,8047,"movq	(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_va_alloc,804a,"movq	0x8(%rax), %r9",typed scalar-tail load
+__ebpfos_native_packet_va_alloc,804e,pushq	0x10(%rax),stack argument transfer
+__ebpfos_native_packet_va_alloc,8051,callq	0x8056 <__ebpfos_native_packet_va_alloc+0x16>,boundary call or return
+__ebpfos_native_packet_va_alloc,0000000000008052,R_X86_64_PLT32	va_alloc-0x4,argument copies
+__ebpfos_native_packet_va_alloc,8056,"addq	$0x8, %rsp",stack argument transfer
+__ebpfos_native_packet_va_alloc,805a,retq,boundary call or return
+__ebpfos_native_packet_vm_mmap_pgoff,5510,endbr64,entry glue
+__ebpfos_native_packet_vm_mmap_pgoff,5514,"movq	(%r8), %rax",typed scalar-tail load
+__ebpfos_native_packet_vm_mmap_pgoff,5517,"movq	0x8(%r8), %r9",typed scalar-tail load
+__ebpfos_native_packet_vm_mmap_pgoff,551b,"movq	%rax, %r8",argument copies
+__ebpfos_native_packet_vm_mmap_pgoff,551e,jmp	0x5523 <__ebpfos_native_packet_vm_mmap_pgoff+0x13>,boundary call or return
+__ebpfos_native_packet_vm_mmap_pgoff,000000000000551f,R_X86_64_PLT32	vm_mmap_pgoff-0x4,argument copies
+__ebpfos_native_packet_vma_modify_flags,8dd0,endbr64,entry glue
+__ebpfos_native_packet_vma_modify_flags,8dd4,"movq	%rcx, %r9",argument copies
+__ebpfos_native_packet_vma_modify_flags,8dd7,"movq	(%r8), %rcx",typed scalar-tail load
+__ebpfos_native_packet_vma_modify_flags,8dda,"movq	0x8(%r8), %r8",typed scalar-tail load
+__ebpfos_native_packet_vma_modify_flags,8dde,jmp	0x8de3 <__ebpfos_native_packet_vma_modify_flags+0x13>,boundary call or return
+__ebpfos_native_packet_vma_modify_flags,0000000000008ddf,R_X86_64_PLT32	vma_modify_flags-0x4,argument copies

@@ -1,0 +1,9 @@
+check,value,result
+scalar tail exporter and existing-entry controls,17,pass
+constant-formal/packet composition controls,11,pass
+LLVM original body comparisons,165,unchanged
+KVM userspace native result/store pairs,8192,0 differences
+KVM pairs aliasing global inputs,5461,0 differences
+new selected native SIMD operands,0,pass
+scheduler verifier admissions,unmeasured,WK pending
+new timings,0,not run

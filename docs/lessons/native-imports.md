@@ -4,6 +4,17 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [October16 scalar-tail refresh/CSVs](../../experiments/p-asm-files/native-packet-direct-20261016/analysis.md)
+finds165 generated entries forwarding to the original body. Inlining those
+bodies removes the extra boundary, but the first native disassembly introduces
+SIMD: the forwarding entry had no kernel target attributes. Preserve the
+original target/float attributes when copying executable code; add the new
+tail reads to memory effects, and discard the old formals' AllocSize and
+speculatable attributes. The final165-entry machine-code replay has zero SIMD
+operands and unchanged original bodies; one KVM userspace family matches8,192
+complete return/store pairs. This does not establish scheduler admission or
+activation. The initial and final disassemblies remain in the cited raw.
+
 The [module-preparation catalog repair/CSVs](../../experiments/p-asm-files/module-native-boundary-20261016/analysis.md)
 finds the old BusyBox subset applied before the complete scheduler boundary.
 Outside bodies specialize before the later importer can identify them. Select

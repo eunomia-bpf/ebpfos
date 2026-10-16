@@ -4,6 +4,7 @@
 #include "declarations.h"
 #include "debug_scalar_arguments.h"
 #include "scalar_packet_layout.h"
+#include "inline_packet_body.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -164,6 +165,12 @@ int main(int argc,char **argv) {
       retained.push_back(v);
     }
     entryScope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+    auto inlined=ebpfos::native_set::inlinePacketBody(*call);
+    if(!inlined.isSuccess()) {
+      entry->eraseFromParent();row["status"]="refused";
+      row["reason"]=(Twine("actual native body cannot inline: ")+inlined.getFailureReason()).str();
+      rows.push_back(std::move(row));continue;
+    }
     appendToCompilerUsed(*module,{entry});
     fragment<<"NATIVE_FUNCTION("<<name<<", "<<symbol<<", "<<list.entries.at(mapping->second).arguments.back()<<")\n";
     for(auto contract:list.contracts)if(contract.arguments[0]==mapping->second) {
