@@ -989,4 +989,8 @@ registers7,370 IDs and the existing7 guard controls match. Retained-BTF storage
 completion re-interns string offsets: a byte-prefix reader failed, while decoded
 names/types/tags and all63,651 nonstorage records preserve their IDs. Keep both
 failed reader expectations; compare semantic records rather than string-table
-byte prefixes. The newer7,371-ID WK input requires its own coherent replay.
+byte prefixes. The [7,371-ID replay](../../experiments/sc-static-calls/CATALOG-CURRENT-20261016.md)
+retains the same15,519 candidate targets with0 losses,all24,668 native FUNC
+records and241 per-CPU symbols;its7 inherited guard controls pass in KVM.
+The8,931 additions are one expansion measured on two coherent inputs,not
+cumulative gains. Original admissions and runtime publication remain pending WK.

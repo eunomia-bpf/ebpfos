@@ -1,0 +1,9 @@
+check,result,detail
+native catalog producer,pass,6588 prior permissions revalidated;8931 added;all15519 earlier candidate names retained
+native bodies,pass,24664 structural hashes/types/calling conventions unchanged
+decoded BTF records,pass,63670 nonstorage records retain IDs/names/types/tags;includes24668 FUNCs
+perCPU layout,pass,241 symbols/159040 bytes unchanged
+KVM,pass,7371 registrations;7 inherited guard controls match;0 new BPF loads
+actual guest descriptor,pass,BTF SHA matches linked ELF;90 target symbols all at expected addresses
+effect boundary,pass,79 of90 ops targets included;11 KF_DESTRUCTIVE remain excluded
+shared member extract,pass,byte-identical to CATALOG-REPLAY-20261016-members.csv;no cumulative extra8931 claim

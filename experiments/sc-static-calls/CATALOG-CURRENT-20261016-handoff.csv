@@ -1,0 +1,7 @@
+role,path,sha256
+native_IR,/workspaces/repository/.build/sc-catalog-current-20261016/native.bc,30cc63a0c8d72b813a7e48a57a3987f929c72ec349a72c9e537773a6e570f4b7
+kernel_image,/workspaces/repository/.build/sc-catalog-current-20261016/image/arch/x86/boot/bzImage,c4e3025fcf1302b1ce4425c9391d4b81e77eadc98d93ade2e6a7e1e850df664b
+native_ELF_BTF,/workspaces/repository/.build/sc-catalog-current-20261016/image/vmlinux,e2653f5d6c3e267068b646fead3ed89a1af49a379534c210c19691eea79497ff
+compiler_definition,/workspaces/repository/.build/sc-catalog-current-20261016/compiler.def,77f1b169f742c8ce8d7cfa939e1cccfebb0ce49adb67e7a2df44aea96662d785
+registration_definition,/workspaces/repository/.build/sc-catalog-current-20261016/registration.def,6757c9f5425a9c57f3c70c15e1f14d0f52d6340f7daec5eb861441d4e20ca52d
+native_inline_frame,/workspaces/repository/.build/sc-catalog-current-20261016/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629

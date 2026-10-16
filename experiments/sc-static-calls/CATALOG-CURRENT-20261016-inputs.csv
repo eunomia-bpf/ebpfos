@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+source_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+native_ir_before,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/native.bc,135963220,26310ba1209914cab632075981e521bdb68574a0a9560b5b06d83e6b1cea4f76
+native_ir_after,/workspaces/repository/.build/sc-catalog-current-20261016/native.bc,136014088,30cc63a0c8d72b813a7e48a57a3987f929c72ec349a72c9e537773a6e570f4b7
+native_ELF_before,/workspaces/repository/.build/wk-typed-store-callback-final-btf-20261016T1052Z/image/vmlinux,74291968,6b4195fe679b505a8b51b96b378fab9b03dc2da87357db2d46df58a92ddfa306
+native_ELF_after,/workspaces/repository/.build/sc-catalog-current-20261016/image/vmlinux,74290560,e2653f5d6c3e267068b646fead3ed89a1af49a379534c210c19691eea79497ff
+kernel_image_before,/workspaces/repository/.build/wk-typed-store-callback-final-btf-20261016T1052Z/image/arch/x86/boot/bzImage,3388416,72623b5c3df3f9e73eeec42140d545591ab919d0a5536d10ba27d26c775aad39
+kernel_image_after,/workspaces/repository/.build/sc-catalog-current-20261016/image/arch/x86/boot/bzImage,3404800,c4e3025fcf1302b1ce4425c9391d4b81e77eadc98d93ade2e6a7e1e850df664b
+compiler_def,/workspaces/repository/.build/sc-catalog-current-20261016/compiler.def,624031,77f1b169f742c8ce8d7cfa939e1cccfebb0ce49adb67e7a2df44aea96662d785
+registration_def,/workspaces/repository/.build/sc-catalog-current-20261016/registration.def,661708,6757c9f5425a9c57f3c70c15e1f14d0f52d6340f7daec5eb861441d4e20ca52d
+native_inline_frame,/workspaces/repository/.build/sc-catalog-current-20261016/image/kernel/ebpfos/native_inline.o,232832,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+runtime_type_comparator,/workspaces/repository/.build/sc-catalog-current-20261016/source/kernel/kernel/ebpfos/checked_dispatch_types.h,2718,2441fb4e4c9b84d08d4f79220960b95c9c2f81d7d4bd647f3691156ab7988606
