@@ -1,0 +1,27 @@
+normalized_cause,functions,owner,scope
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,2652,U,original compiler failure
+native-boundary: source ABI differs from matching-image FUNC_PROTO,305,P,original compiler failure
+dependency not compiled,201,callee compiler owners;see direct-blocking-callees.csv,actual emitted-call screen;compiled originals;5 auxiliaries separate
+codegen: unsupported argument ABI,73,V,original compiler failure
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,55,SC,original compiler failure
+codegen: BPF stack limit exceeded,30,U,original compiler failure
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,V,original compiler failure
+native-reconcile: source ABI differs from matching-image FUNC_PROTO,14,V,original compiler failure
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P,original compiler failure
+assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,V,original compiler failure
+assembly: typed CPU/context storage binding required,6,U,original compiler failure
+unimplemented opcode,4,U,original compiler failure
+assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P,original compiler failure
+codegen: aggregate returns are not supported,3,V,original compiler failure
+codegen: only small returns supported,3,V,original compiler failure
+codegen: unsupported dynamic stack allocation,3,U,original compiler failure
+assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P,original compiler failure
+assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P,original compiler failure
+assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,P,original compiler failure
+assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P,original compiler failure
+assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,P,original compiler failure
+assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V,original compiler failure
+assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,P,original compiler failure
+"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P,original compiler failure
+assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P,original compiler failure
+inline assembly: raw LLVM rejection,0,P,assembly lowering failures remain separately named above
