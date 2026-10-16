@@ -86,3 +86,10 @@ responsibility. Existing objects retain their operations until explicitly
 updated; the experimental native VMA owner still implements attachment and
 rebinding. General task-entry routing, automatic attachment, larger private
 components, layout migration and arbitrary-object rollback remain open.
+
+After evidence commit `6ee16d731` was pushed, both owned build trees were
+removed with no live process references:583,254,016 allocated regular-file
+bytes (556.2MiB). This counts unique file inodes, not net filesystem
+reclamation. [Retirement](private-data/build-retirement.csv) records both
+paths. Raw and borrowed inputs remain. All13 generated CSVs reproduce
+byte-for-byte after deletion; concurrent source edits remain untouched.
