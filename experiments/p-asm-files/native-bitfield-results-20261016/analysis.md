@@ -11,3 +11,5 @@ KVM registers 7,370 IDs, registration/replacement 0; all 7,369 prior prototype/c
 [Diagnostics](diagnostics.csv) retain the incomplete operand-printing query, EXDEV relocation, overly broad root exclusion and mistaken one-call assertion; corrected receipts get the credit. Latest WK084732 has 11 gains/0 losses, unrelated to this rule. `pick_task_idle`'s earlier typed-return regression remains unresolved.
 
 WK/RT: apply `export-body-abi --all` and `merge-exports` to current coherent inputs, append new registrations, regenerate initcall selectors and relink current L1. P's `.build/p-native-binding-bulk-20261014/bitfield-results/image` validates boundaries on the retained P substrate. Raw `results/p-native-frontier-20261016-02/` contains compressed outputs. [Counts](counts.csv), [fragment](bitfields.def). No separate verification batch.
+
+After publication,removed the cited raw run,finished own scratch and redundant unstripped ELF: 1696 paths/291508224 allocated regular-file bytes,0 active readers;the handoff native IR/image and both shared P build roots remain. [Retirement](retirement.csv).

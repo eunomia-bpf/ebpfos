@@ -1,0 +1,4 @@
+path,paths,allocated_regular_bytes,active_readers,published_analysis_commit
+/workspaces/repository/results/p-native-frontier-20261016-02,113,7380992,0,427337f1f24618f146daa50886d9796e55def1d6
+/tmp/p-native-frontier-20261016-02,1582,214257664,0,427337f1f24618f146daa50886d9796e55def1d6
+/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/image/vmlinux.unstripped,1,69869568,0,427337f1f24618f146daa50886d9796e55def1d6
