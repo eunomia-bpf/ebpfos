@@ -1,0 +1,11 @@
+# Complete scheduler refresh independently joined
+
+**810 compiled /307 own-body admitted /81 closure-complete of827** on compilerb67ab9757e65, guest image9d510de9c0eb. Against121809:compile+3/−0, own+1/−0, closure+0/−0. [All counts](joined-readback.csv), [named changes](joined-admission-changes.csv), [logic/forwarder/instrumentation/init split](joined-admission-kinds.csv). No native-entry, individual execution or call-cost credit follows from these load checks.
+
+All775 actual object/protocol audit rows match complete KVM triplets and exact receipts:0 reused/775 fresh this measurement. [Function-name input join](verdict-input-delta.csv), [input classes](verdict-input-counts.csv). Physical keys use the actual image, BTF, ELF, loader and object-specific authority protocol; changed image/BTF require matching verdicts. Identity fields changed:image, btf. These compiler/image/boundary changes do not isolate one causal rule.
+
+Every827 root flag matches an independent descending-set closure fixed point in4 rounds, requiring real admitted compiled callees except recorded caller-local native imports. Unchecked loaded globals and open indirect edges exclude closure. Outside original module bodies remain governed by the measured strict-cut audit; no placeholder source is used.
+
+First stops:1 newly admitted/11 phase advances/0 regressions;34 unordered cause changes/14 unordered PC changes/767 unchanged. [Every name/cause/position](first-stop-functions.csv). Prior classes advanced:dependency not compiled 8; kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage 3. Named own-body rejection PCs agree with retained raw verdicts. Timing from the run-name timestamp to result publication is75.31min, below-hour target false; this is elapsed measurement metadata, not a speed comparison or CPU time.
+
+Raw `results/wk-sched-compiler-refresh-20261016T134827Z/sched/` retains measured KVM verdicts, compressed per-function data and actual sources. `joined-readback/` retains this independent host reader and compact checks. This readback adds0 compilation/KVM/link/timing calls. FourCPUs/4GiB, empty configuration delta and historical2048-versus-upstream256 subprogram distinction remain. The next serial8459 dispatch image is a separate pending run; current execution sources are not silently replaced with newer kernel HEAD.

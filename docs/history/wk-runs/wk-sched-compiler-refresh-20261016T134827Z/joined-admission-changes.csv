@@ -1,0 +1,5 @@
+function,gradient,movement,kind
+__schedule,compiled,gained,scheduler logic and initialization
+set_rq_offline,compiled,gained,scheduler logic and initialization
+set_rq_online,compiled,gained,scheduler logic and initialization
+replenish_dl_new_period,own_body_admitted,gained,scheduler logic and initialization

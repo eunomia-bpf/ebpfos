@@ -1,0 +1,14 @@
+metric,value
+compiled,810
+own_body_admitted,307
+closure_complete,81
+linked_all_modules,279
+linked_scheduler,237
+compiled_not_linked,573
+named_WK_rejections,341
+unchecked_WK_bodies,114
+own_admitted_unlinked,118
+linked_without_same_recipe_own_admission,48
+duplicate_global_gap,22
+new_readback_compile,0
+new_readback_KVM,0

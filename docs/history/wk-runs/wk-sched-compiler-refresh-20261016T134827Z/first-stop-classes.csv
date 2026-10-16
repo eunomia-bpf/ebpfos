@@ -1,0 +1,3 @@
+previous_phase,previous_cause,functions
+load_or_dependency,dependency not compiled,8
+compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,3

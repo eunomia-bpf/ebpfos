@@ -23,3 +23,8 @@ The historical linker coalesced only equivalent retained copies and kept explici
 ## Notice it early
 
 Link two genuine cuts sharing a helper, then vary its body and callback inventory independently. Check unchanged caches, source results and actual kernel function-info copies, rather than multiplying fixture loads into unique function counts. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
+
+
+## Scheduler CPU-helper composition, October16
+
+The [current WK gap/CSV](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-134827/analysis.md) records33 actual component-link refusals naming __ebpfos_cpu_native____perf_sw_event;22 are in the compiled-but-unlinked set and11 are already linked under another runtime recipe. Newly emitted __schedule is among the22. These are unchecked body-preparation failures, not verifier rejections. U/SCH need the actual source/physical contracts and body/metadata equivalence (or legitimate unit-private identity) when repairing this one generic helper-import class. Repeated spelling alone does not prove equivalence, and dropping a real callee or inserting a dummy body cannot close it. Exact33 census rows,22 named gap errors and retained real units identify the scope without claiming any rule is already fixed.

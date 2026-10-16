@@ -1,0 +1,23 @@
+function,helper,diagnostic,own_body_verdict,owner
+___migrate_enable,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+__sched_setaffinity,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+__schedule,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+__set_cpus_allowed_ptr_locked,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+__x64_sys_sched_setaffinity,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+__x64_sys_sched_yield,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+do_sched_yield,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+do_task_dead,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+force_compatible_cpus_allowed_ptr,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+housekeeping_affine,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+migrate_enable,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+preempt_schedule,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+preempt_schedule_common,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+preempt_schedule_notrace,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+relax_compatible_cpus_allowed_ptr,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+sched_cpu_wait_empty,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+sched_init_smp,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+sched_setaffinity,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+set_cpus_allowed_ptr,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+sugov_init,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+yield,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
+yield_to,__ebpfos_cpu_native____perf_sw_event,error: Linking globals named '__ebpfos_cpu_native____perf_sw_event': symbol multiply defined!,not_checked,U / SCH
