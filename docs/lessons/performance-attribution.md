@@ -312,3 +312,6 @@ prefixes distinct from steady-workload distributions, and retain per-CPU totals,
 excluded spans, instrumentation costs and the ordinary application result.
 Reservoir samples still do not establish exhaustive tails or call-count-weighted
 all-CPU quantiles. No original prefix result is discarded or promoted to a proof.
+
+
+The [WK record-word readback/CSVs](../history/wk-runs/wk-sched-checks-readback-20261016T0701Z/record-checks-readback.md) recomputes all18 summary and18 paired medians from1134 windows. The guard's−0.303..+0.625ns differences coexist with−0.303..+0.313ns differences between byte-identical reference workers, so one short-window value cannot be a universal check price. This is one volatile task-field load fragment, excluding its scheduler body, and neither worker is native. The first reader incorrectly required36 total load rows; the source table also contains six intentionally refused callers with zero loaded functions. Correctly separate36 positive independently checked programs from those six negative contracts without dropping either. The corrected source-table arithmetic readback adds no KVM execution, production admission or real-entry price.
