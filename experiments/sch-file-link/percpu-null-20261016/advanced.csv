@@ -1,0 +1,2 @@
+function,before_stop,before_processed,after_stop,after_processed,admitted,new_links
+do_task_dead,nullable per-CPU template at bpf_this_cpu_ptr,39,checked trace callback opaque argument,57,False,0

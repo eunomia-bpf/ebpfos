@@ -3,6 +3,7 @@
 #include "../btf_image_types.h"
 #include "../btf_debug_types.h"
 #include "image_nonnull_arguments.h"
+#include "percpu_store_footprint.h"
 #include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Object/ObjectFile.h"
 #include "../plan/koperation_binding.h"
@@ -71,6 +72,11 @@ bool unreachableByConstantBranch(Instruction &use,DominatorTree &dominance) {
   return false;
 }
 bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &types) {
+  // Lifted per-CPU stores/arithmetic consume the same non-NULL template as
+  // the selector in their verifier proof. Reuse the checked descriptor and
+  // footprint decoder; metadata alone grants no pointer or write capability.
+  if (index==0 && isa<CallInst>(call) && isa<InlineAsm>(call.getCalledOperand()) &&
+      ebpfos::percpuStoreFootprint(call,types.image))return true;
   // Stock CPU selectors require a non-NULL template. A loaded per-CPU
   // pointer retains its nullable type; checking this argument supplies no
   // per-CPU, trust, lifetime or pointee fact.

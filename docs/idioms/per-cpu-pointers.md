@@ -120,3 +120,24 @@ still rejects its unbounded signed index. A source-guarded private GS addition
 matches 1,024 separate-native records; removing that source check rejects.
 CPU selection, field authority and source preemption/interrupt discipline
 remain independent obligations. Annotations added 0 / total 1.
+
+## Checked NULL templates at lifted instructions
+
+In the existing explicit-check mode, a lifted per-CPU store, arithmetic or
+compare-and-exchange consumes the same non-NULL template as its stock
+CPU-selector proof. `checked_null_uses.cpp` reuses `percpuStoreFootprint` to
+recognize the actual matching-image descriptor, operand count, width and
+footprint before checking operand zero. A metadata marker alone is
+insufficient. Existing source guards are reused; a loaded nullable template
+gets a comparison immediately before its first consuming instruction.
+
+The successful path uses the identical pointer SSA value, descriptor,
+payload, arithmetic, flags and memory ordering. The check neither reloads
+the template nor moves CPU selection. NULL takes the existing checked-mode
+failure exit; it supplies no substitute address or continuation. The ordinary
+verifier still establishes per-CPU provenance, type, bounds, modeled lifetime
+and exact source write permission. No annotation, permission or trusted
+pointer fact is introduced. General Linux cleanup/error-path equivalence is
+not established by this check. The scoped scheduler comparison and its
+limits are recorded in
+[the SCH analysis](../../experiments/sch-file-link/percpu-null-20261016/analysis.md).
