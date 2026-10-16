@@ -54,3 +54,9 @@ PRIOR_SOURCE_RAW --work SMALL_BUILD --out NEW_RAW`; the raw output includes
 all actual binaries, source/header snapshots, verifier logs and lifetime
 records. The [process-table analysis](process-analysis.md) describes the
 inherited descriptor representation and its private-mapping scope.
+
+After the analysis and extracts are pushed in7a05007b1, retire the completed
+owned build tree: 187600896 allocated bytes
+([receipt](ownership-data/retirement.csv)). No live command or open file uses
+it; all compressed raw outputs and borrowed RT inputs remain. Zero PP build
+trees remain.
