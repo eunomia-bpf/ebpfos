@@ -1,0 +1,4 @@
+scope,before,after,kind
+six outside promoted interfaces,15,21,native entries in same scoped preparation; not admissions
+sched_rt_handler,3,3,already handled by previous callback projection; no gain
+sched_use_asym_prio,0,0,inside scheduler; excluded from both native catalogs

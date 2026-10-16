@@ -1,0 +1,2 @@
+rule,screened_mismatches,exports,refusals,outside_interfaces_advanced,inside_scheduler_excluded,observed_new_scheduler_roots,new_admissions,prior_binding_graphs_same,lost_binding_graphs,native_IDs,registration,replacement,KVM_userspace_result_store_pairs,differences,ABI_cases,bulk_list_parity,unchanged_percpu_symbols,percpu_bytes,original_bodies_unchanged,forwarding_calls,SIMD,initcalls
+bulk existing scalar-load ABI projection,158,7,151,6,1,0,WK pending,7356,0,7363,0,0,16384,0,11,True,241,159040,7,0,0,281

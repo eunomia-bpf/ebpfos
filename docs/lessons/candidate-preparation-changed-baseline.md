@@ -77,3 +77,6 @@ stock admission and execution.
 - [The current baseline already admitted the target](current-baseline-before-candidate.md).
 - [Compiler recipes and measurement cohorts drifted](measurement-identity-drift.md).
 - [Cached source binding reports](cached-source-binding-reports.md).
+
+
+The October16 [bulk scalar-load selection](../../experiments/p-asm-files/native-field-bulk-20261016/selection.csv) repeats prepared-unit ID drift: old WK074400Z ID3993 extracts `sched_dl_do_global` from WK084732Z; the latter inventory places `sched_rt_handler` at3990. The wrong selection receives no gain or execution credit. Fresh name inventory and the actual selected definition establish the corrected scoped input; both diagnostics remain under `results/p-native-field-bulk-20261016/`.

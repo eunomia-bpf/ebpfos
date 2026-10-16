@@ -874,3 +874,6 @@ Eight compiler controls and4,097 host return/state pairs are diagnostics;
 all-function execution, Linux per-function differentials and nanosecond savings
 remain unmeasured. This repairs private argument setup without inlining reads
 whose loaded-pointer provenance remains unproved.
+
+
+The October16 [complete scalar-load boundary replay](../../experiments/p-asm-files/native-field-bulk-20261016/analysis.md) applies the existing projection to every physical mismatch in one pass, retaining every refusal. Matching ABIs retain direct calls. The scheduler cut excludes the inside `sched_use_asym_prio` export and keeps its original policy body eBPF. `sched_rt_handler` is unchanged here because the preceding fixed-callback projection already handles its call; generated registration counts must not be reported as scheduler admissions.

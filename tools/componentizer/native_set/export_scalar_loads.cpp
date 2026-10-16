@@ -264,20 +264,37 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
 }
 
 int main(int argc,char **argv) {
-  if(argc!=7){errs()<<"usage: export-scalar-loads MEMBER SOURCE_IR BASE_DEF NAMES OUTPUT_BC FRAGMENT\n";return 2;}
+  if(argc!=7){errs()<<"usage: export-scalar-loads MEMBER SOURCE_IR BASE_DEF NAMES|--all OUTPUT_BC FRAGMENT\n";return 2;}
   LLVMContext context; SMDiagnostic error;
   auto module=parseIRFile(argv[1],error,context),source=parseIRFile(argv[2],error,context);
   if(!module || !source){error.print(argv[0],errs());return 1;}
-  auto list=ebpfos::native_set::read(argv[3]); std::ifstream names(argv[4]); std::ofstream fragment(argv[6]);
-  if(!names || !fragment)return 1;
-  DIBuilder debug(*module,true); json::Array rows; std::string name; unsigned count=0;
-  while(std::getline(names,name)) {
-    if(name.empty())continue;
+  auto list=ebpfos::native_set::read(argv[3]); std::ofstream fragment(argv[6]);
+  if(!fragment)return 1;
+  SmallVector<std::string,32> requests;
+  if(StringRef(argv[4])=="--all") {
+    // Inspect the registered physical ABI class once, retaining every refusal.
+    // Matching ABIs keep their existing plain direct call.
+    for(auto &[name,target]:list.sources) {
+      auto *body=module->getFunction(target),*caller=source->getFunction(name);
+      if(body && !body->isDeclaration() && caller &&
+          body->getFunctionType()!=caller->getFunctionType())requests.push_back(name);
+    }
+  } else {
+    std::ifstream names(argv[4]);if(!names)return 1;std::string name;
+    while(std::getline(names,name))if(!name.empty())requests.push_back(name);
+  }
+  DIBuilder debug(*module,true); json::Array rows; unsigned count=0;
+  for(auto &name:requests) {
     json::Object row{{"function",name}};
     auto refuse=[&](StringRef reason){row["status"]="refused";row["reason"]=reason.str();rows.push_back(std::move(row));};
     auto binding=list.sources.find(name); auto *original=source->getFunction(name);
     auto *body=binding==list.sources.end()?nullptr:module->getFunction(binding->second);
     if(!body || body->isDeclaration() || !original){refuse("missing declared native/source body");continue;}
+    std::set<std::string> callers;
+    for(User *user:original->users())if(auto *call=dyn_cast<CallBase>(user))
+      if(call->getCalledFunction()==original)callers.insert(call->getFunction()->getName().str());
+    json::Array sites;for(auto &caller:callers)sites.push_back(caller);
+    row["source_callers"]=std::move(sites);
     if(body->arg_size()!=original->arg_size() && exportPromotedFields(*module,*body,*original,list,name,binding->second,debug,fragment,row)) { rows.push_back(std::move(row));++count;continue; }
     auto *scope=body->getSubprogram();
     if(!scope || !scope->getType() || body->isVarArg() || original->isVarArg() ||

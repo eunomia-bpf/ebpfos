@@ -1,0 +1,8 @@
+function,argument,bits,byte_offset,loads
+acpi_ex_convert_to_object_type_string,0,8,9,1
+acpi_ex_register_overflow,0,32,24,1
+fprop_reflect_period_percpu,0,32,40,1
+print_array,1,32,0,1
+proc_first_pos_non_zero_ignore,0,64,0,1
+sched_use_asym_prio,0,32,60,1
+trace_print_time,1,64,72,1

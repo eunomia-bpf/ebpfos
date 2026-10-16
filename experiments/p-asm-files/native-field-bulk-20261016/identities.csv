@@ -1,0 +1,14 @@
+role,path,sha256
+native_IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/native.bc,6f54fa8faf2522f0ab6e14afa2cec48d94ac7961be61c2ffe34f9af33485fe39
+kernel_ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/image-corrected/vmlinux,c99d9bbf7bcafe2a5e63e7040e0d4b998f1834024cc4e7a2b2479fb25a386c6a
+kernel_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/image-corrected/arch/x86/boot/bzImage,a46d5297fd40f3e105c6e131715d755c239ac8aadad1ce7a1108153c423af5f9
+catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/registration.def,5430021713ea6ce1f1d8783d5d144ed4a1da3a2979d437feb8acf38206ee9b15
+compiler_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/compiler.def,fe894f8c892c67f4495f0a26040ad0e9202e1d8460b9f7521abced2d0991b893
+source_class,/tmp/p-native-field-20261016/source-class.bc,130bcce5b723cf9aec0a93979d8c4a20d169d145a3c84482905aa65c168abf0e
+actual_scheduler_input,/tmp/p-native-field-20261016/actual-current/3990.bc,d932986b7b1a82268d15fe2ff751b994c2cc14512e13e96a7d9610a270a0227c
+exporter,/tmp/p-native-field-20261016/export-scalar-loads-final,0e37a0b90e416a3c23cb4bac9cc3b09ec1b2e2e1877721eae4f854aa1842df1f
+import_plugin,/tmp/p-native-field-20261016/types.so,b6095d76d3a79417ef1f29ea020ab834fbab9697186a1bacad3658bacdbe6955
+family,/tmp/p-native-field-20261016/family-published/family,92a2bc2d2e5a307b52b819927087a3e399a202861e46ca8b5f65276fdf31afb6
+bulk_scan_source,/workspaces/repository/.build/wk-whole-kernel/wk-vfs-core-once-20261016T063735Z/vfs/native.bc,e05a5f8e46f099a453e4b700a30b92c7a6049a6d9b5306ee46c3e40cb781303a
+product_source,/workspaces/repository/tools/componentizer/native_set/export_scalar_loads.cpp,082925475dd357c71dde900a7275bdf0acc5e848dd25361aaaccd314a89d8d67
+product_source,/workspaces/repository/tools/componentizer/native_set/test_scalar_loads.py,d6097ca8b52582d8ec66afd72a6690bb05ed03fc3e7e10069f77c83e9b8c6ebf

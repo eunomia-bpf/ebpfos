@@ -37,6 +37,13 @@ p=subprocess.run([exporter,out/'native.bc',out/'source.bc',out/'native.def',out/
 p.check_returncode()
 rows=json.loads(p.stdout)['entries']
 assert {r['function'] for r in rows if r['status']=='exported'}=={'single','effect'},rows
+bulk=subprocess.run([exporter,out/'native.bc',out/'source.bc',out/'native.def','--all',
+                     out/'bulk.bc',out/'bulk.def'],capture_output=True,text=True)
+(out/'bulk.log').write_text(bulk.stdout+bulk.stderr);bulk.check_returncode()
+all_rows=json.loads(bulk.stdout)
+assert all_rows['exported']==json.loads(p.stdout)['exported']
+assert sorted(all_rows['entries'],key=lambda r:r['function'])==sorted(rows,key=lambda r:r['function'])
+assert sorted((out/'bulk.def').read_text().splitlines())==sorted((out/'fragment.def').read_text().splitlines())
 for name in ['single','effect']:
  subprocess.run(['llvm-extract-18','--func='+name,'--func=__ebpfos_native_loads_'+name,out/'exported.bc','-o',out/(name+'.bc')],check=True)
  subprocess.run(['llc-18','-filetype=obj',out/(name+'.bc'),'-o',out/(name+'.o')],check=True)
