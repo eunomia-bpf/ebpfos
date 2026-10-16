@@ -1,0 +1,14 @@
+metric,value
+compiler,ef6e9cbc00d541439267e225ea315a271a1f12bb
+image,72623b5c3df3f9e73eeec42140d545591ab919d0a5536d10ba27d26c775aad39
+baseline_compiled,778
+baseline_own_body,283
+baseline_closure,80
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0
+registry_source,/workspaces/repository/results/wk-btf-finalized-callback-image-20261016T1052Z/registry.json.gz

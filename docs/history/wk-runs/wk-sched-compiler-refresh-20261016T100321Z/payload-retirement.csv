@@ -1,0 +1,8 @@
+path,phase
+/workspaces/repository/results/wk-sched-compiler-refresh-20261016T100321Z/sched/objects,audited result pushed; generated products retired by serial follower
+/workspaces/repository/results/wk-sched-compiler-refresh-20261016T100321Z/sched/units,audited result pushed; generated products retired by serial follower
+/workspaces/repository/results/wk-sched-compiler-refresh-20261016T100321Z/sched/load-objects,audited result pushed; generated products retired by serial follower
+/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T100321Z/sched,audited result pushed; generated products retired by serial follower
+/workspaces/repository/.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T100321Z-run.py,frozen completed parent source archived after push
+/workspaces/repository/.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T100321Z-scoped.py,frozen completed parent source archived after push
+/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T100321Z,completed top logs/source archived; image symlink only removed
