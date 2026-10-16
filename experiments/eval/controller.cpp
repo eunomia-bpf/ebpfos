@@ -190,7 +190,9 @@ int main(int argc,char **argv) {
  inspect(2,"after-loaded-switches");
  if(!native){r.operation=1;r.from=0;r.to=1;check("stale-update",measured_request(manager,r,timing,"stale-update"),-ESTALE);check("stale-preserves-second",r.state,2);}
  marker("/tmp/concurrent-stop",1);int status=0;waitpid(busy,&status,0);check("concurrent-workload",status,0);count_phase(0);
- if(live_records){live_records->receive(EV_LR_STREAM_DONE,2,native?0:r.state,"stream-done");live_records->controlled(manager,r,timing,journal,bytes,faulty_name,faulty_object,faulty_fields,switch_to);}
+ if(live_records){live_records->receive(EV_LR_STREAM_DONE,2,native?0:r.state,"stream-done");
+  if(getenv("EV_BALANCED_RECORDS"))live_records->balanced(manager,r,timing,journal,bytes,faulty_name,faulty_object,faulty_fields,switch_to);
+  else live_records->controlled(manager,r,timing,journal,bytes,faulty_name,faulty_object,faulty_fields,switch_to);}
  // Refuse a new body while normal callers continue using an active resident.
  if(!native&&getenv("EV_LIVE_REFUSAL")&&!faulty_name.empty()) {
   auto resident=std::find_if(ready.begin(),ready.end(),[&](const Candidate &c){return c.name==faulty_name;});

@@ -1,0 +1,17 @@
+configuration,group,arm,comparison,programs,recursion_misses
+locked,coverage,identical-counted,identical,2,0
+locked,coverage,policy-counted,policy,2,0
+locked,ordinary/repeat-00,identical-plain,identical,0,0
+locked,ordinary/repeat-00,native-plain,native,0,0
+locked,ordinary/repeat-00,policy-plain,policy,0,0
+locked,ordinary/repeat-01,identical-plain,identical,0,0
+locked,ordinary/repeat-01,native-plain,native,0,0
+locked,ordinary/repeat-01,policy-plain,policy,0,0
+unlocked,coverage,identical-counted,identical,2,0
+unlocked,coverage,policy-counted,policy,2,0
+unlocked,ordinary/repeat-00,identical-plain,identical,0,0
+unlocked,ordinary/repeat-00,native-plain,native,0,0
+unlocked,ordinary/repeat-00,policy-plain,policy,0,0
+unlocked,ordinary/repeat-01,identical-plain,identical,0,0
+unlocked,ordinary/repeat-01,native-plain,native,0,0
+unlocked,ordinary/repeat-01,policy-plain,policy,0,0

@@ -1,5 +1,31 @@
 # Evaluation, 2026-10-16
 
+<!-- balanced-begin -->
+Balanced, shuffled selections strengthen the existing ordinary-memory
+usefulness comparison. Sixteen KVM guests pass 128 fixed jobs, 33,816,576
+guarded updates, 16,640 COW checks and 96 access probes. The same process and
+libsodium allocation persist through each guest's trial sequence and restoration.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Unlocked batches execute the active body 32,802 times, inactive 0; locked batches 0 | [Scope](coverage/balanced-analysis.md), [per-batch calls](coverage/balanced-calls.csv) |
+| Overhead | Native and unchanged-body order controls, full BusyBox/simple benchmark times and all warm-ups retained | [Method/costs](overhead/balanced-analysis.md), [job ratios](overhead/balanced-job-ratios.csv) |
+| Switching | 144 loaded requests overlap the live stream; 132 retargets and 12 unchanged selections; balanced batches start after publication | [Classification](switching/balanced-analysis.md), [requests](switching/balanced-requests.csv), [stream](switching/balanced-stream-overlap.csv) |
+| Safety | 24 active and 12 cold actual faulty-body refusals; continued work before next publication and same-allocation native restoration pass | [Limits](safety/balanced-analysis.md), [refusals](safety/balanced-refusals.csv), [work ordering](switching/balanced-refusal-work-order.csv) |
+| Usefulness | Unlocked revised/original geometric paired ratios 0.4020/0.3825; unchanged-body controls 1.0030/0.9752; no demonstrated locked benefit | [Result](usefulness/balanced-analysis.md), [guest summaries](usefulness/balanced-summary.csv), [all pairs](usefulness/balanced-pairs.csv) |
+
+Raw: `results/ev-eval-20261016-29/`. Eight four-trial blocks per guest use
+ABBA/BAAB order, one excluded warm-up plus one measured batch per trial, and
+both orders in adjacent pairs. This reduces the earlier original-first order
+confound, with only two ordinary boots per configuration/comparison. Batches
+include COW; they are not independent boots or directly the earlier pool timer.
+Existing larger-pool regressions, locked zero-hit control and ENOMEM after code
+rollback remain. One selected memory entry/earlier policy image, other code
+native; no new source policy, kernel/product-runtime/verifier/JIT/authority/
+budget change or whole-image batch. [Runner](balanced_run.py),
+[reader](balanced_report.py). The five RQs stay unchanged.
+<!-- balanced-end -->
+
 <!-- inode-begin -->
 Concurrent filesystem evaluation reaches four already-linked ordinary entries:
 count_mounts, deactivate_super, get_next_ino and vfs_statx_path, in both copies.

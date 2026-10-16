@@ -1,0 +1,14 @@
+configuration,group,arm,comparison,function,version,phase,cpu,entries
+locked,coverage,identical-counted,identical,is_mergeable_anon_vma,1,1,0,1
+locked,coverage,policy-counted,policy,is_mergeable_anon_vma,1,1,0,1
+unlocked,coverage,identical-counted,identical,is_mergeable_anon_vma,1,1,0,65323
+unlocked,coverage,identical-counted,identical,is_mergeable_anon_vma,1,3,0,1049664
+unlocked,coverage,identical-counted,identical,is_mergeable_anon_vma,2,0,0,1959758
+unlocked,coverage,identical-counted,identical,is_mergeable_anon_vma,2,1,0,104850
+unlocked,coverage,identical-counted,identical,is_mergeable_anon_vma,2,3,0,1049664
+unlocked,coverage,policy-counted,policy,is_mergeable_anon_vma,1,0,0,5651
+unlocked,coverage,policy-counted,policy,is_mergeable_anon_vma,1,1,0,44629
+unlocked,coverage,policy-counted,policy,is_mergeable_anon_vma,1,3,0,1049664
+unlocked,coverage,policy-counted,policy,is_mergeable_anon_vma,2,0,0,1894050
+unlocked,coverage,policy-counted,policy,is_mergeable_anon_vma,2,1,0,185601
+unlocked,coverage,policy-counted,policy,is_mergeable_anon_vma,2,3,0,1049664

@@ -46,6 +46,35 @@ struct EvLiveRecords {
     calls<<sequence<<','<<active<<','<<(native?0:v+1)<<','<<ready[i].name<<','<<before[at]<<','<<after[at]<<','<<after[at]-before[at]<<",0\n";}
    calls.flush();}return sample;
  }
+ template<class Switch>void balanced(Loaded &manager,rt_entry_request &r,std::ofstream &timing,std::ofstream &journal,std::ofstream &bytes,
+  const std::string &fault_name,const std::string &fault_object,const std::string &fault_fields,Switch switch_to) {
+  std::ofstream order("/output/balanced-order.csv");
+  order<<"trial,block,position,requested_version,active_version,warm_sequence,measured_sequence\n";
+  uint32_t seed=uint32_t(strtoul(getenv("EV_BALANCED_RECORDS"),nullptr,10));if(!seed)seed=1;
+  bool refused[3]={};
+  for(unsigned block=0;block<8;++block){
+   seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;
+   for(unsigned position=0;position<4;++position){
+    unsigned trial=block*4+position,target=1+((position==1||position==2)^(seed&1));
+    switch_to(target,"balanced-select-"+std::to_string(trial));unsigned active=native?0:r.state;
+    if(!native&&trial>=4&&!refused[target]&&!fault_name.empty()){
+     auto begin=now_ns();auto bad=load(fault_object.c_str(),fault_name.c_str(),fault_fields.c_str(),"/output/balanced-faulty-"+std::to_string(target));auto elapsed=now_ns()-begin;
+     int rc=bad.rc;check("balanced-fault-refused",rc<0,1);close(bad);
+     auto resident=std::find_if(ready.begin(),ready.end(),[&](const Candidate &c){return c.name==fault_name;});
+     bool matched=resident!=ready.end()&&code(manager,r,journal,bytes,*resident,active,"balanced-after-refusal");
+     check("balanced-fault-entry",matched,1);check("balanced-fault-state",r.state,active);
+     refusals<<trial<<','<<active<<','<<rc<<','<<elapsed<<','<<matched<<','<<r.state<<'\n';refusals.flush();refused[target]=true;
+    }
+    batch(1000+trial,target,active,"balanced-warm");batch(2000+trial,target,active,"balanced-measured");
+    order<<trial<<','<<block<<','<<position<<','<<target<<','<<active<<','<<1000+trial<<','<<2000+trial<<'\n';order.flush();
+   }
+  }
+  if(!native){r.operation=4;check("balanced-native-rollback",measured_request(manager,r,timing,"balanced-native-rollback"),0);
+   for(auto &c:ready)check("balanced-native-entry",code(manager,r,journal,bytes,c,0,"balanced-native"),1);}
+  batch(3000,0,0,"balanced-native-batch");
+  send(EV_LR_CLOSE,3001);auto last=receive(EV_LR_CLEANUP,0,0,"balanced-cleanup");check("balanced-arena-released",last.remaining,0);
+  close(commands);close(reports);int status=0;check("balanced-wait",waitpid(worker,&status,0)==worker,1);check("balanced-worker",status,0);
+ }
  template<class Switch>void controlled(Loaded &manager,rt_entry_request &r,std::ofstream &timing,std::ofstream &journal,std::ofstream &bytes,
   const std::string &fault_name,const std::string &fault_object,const std::string &fault_fields,Switch switch_to) {
   auto resident=std::find_if(ready.begin(),ready.end(),[](const Candidate &c){return c.name=="is_mergeable_anon_vma";});
