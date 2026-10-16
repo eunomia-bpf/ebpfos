@@ -33,3 +33,5 @@ stock-256 replay is claimed. [Identities](identities.csv).
 
 Raw: `results/p-cpu-instances-20261016/`, including setup failures and the
 earlier optional-BTF fallback. Final credit uses only `cpu-instances-final`.
+
+Retired 814870528 allocated bytes (1604 files) after `2bc0f8bb8` was pushed; retained the handoff image, aggregate, registration objects and native IR. [Removal extract](retirement.csv).
