@@ -246,3 +246,25 @@ compiler symlink now selects `atomic-globals.so`; the complete827-original
 assembly input, latest diagnostic/tool sources, SDK, borrowed P provider and
 native baseline remain. Two RT build roots remain; no foreign path or raw
 output was removed in this follow-up.
+
+
+After both current repairs and the metadata audit were pushed, removed
+**82 historical RT raw archives and four finished raw directories** backed
+by already-pushed analyses and CSVs: **3397689344 allocated bytes**.
+[Every deletion and its published analysis/extracts](storage-data/published-raw-retired.csv)
+is retained. This supersedes earlier raw-availability statements for those
+paths, including historical inventory entries; the committed analyses and
+extracts remain. Three archives without an exact committed analysis citation
+are retained under the operator's no-uncited-deletion instruction. The current
+whole-storage run remains active; no borrowed, canonical or foreign output is
+removed. Together with this round's build cleanup, 3508477952 allocated
+bytes were removed.
+
+The active frozen-tool symlink is checked again after cleanup on the complete
+scheduler assembly input: strict compilation still returns its real storage
+failure/SIGABRT at the same eight allocations, emits no partial output, and
+source inspection still retains827 originals. Cleanup introduces no recovered
+admission, KVM workload, activation or timing sample. The two active RT build
+roots and current source/plugin/SDK/native inputs remain. Raw recheck commands
+are `post-cleanup-compile.log.gz` and `post-cleanup-originals.json.gz` in the
+current run. Cleanup scripts/receipts are retained alongside them.

@@ -1,0 +1,12 @@
+metric,value
+raw_outputs_removed,86
+raw_allocated_bytes_removed,3397689344
+build_allocated_bytes_removed,110788608
+active_build_roots,2
+retained_originals,827
+strict_storage_failures,8
+compiler_exit,-6
+partial_output,False
+new_kvm_calls,0
+new_timing_samples,0
+whole_module_active,0
