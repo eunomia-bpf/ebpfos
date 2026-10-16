@@ -1,0 +1,9 @@
+function,object_identical,field_declarations_identical
+update_rq_clock,True,True
+wake_up_if_idle,False,True
+update_group_capacity,True,True
+sched_dl_overflow,True,True
+sched_init_dl_servers,True,True
+dl_server_apply_params,True,True
+dl_cpuset_cpumask_can_shrink,True,True
+sugov_start,True,True

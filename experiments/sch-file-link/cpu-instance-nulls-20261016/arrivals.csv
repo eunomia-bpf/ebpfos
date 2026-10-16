@@ -1,0 +1,17 @@
+source_file,function,id,comparisons_reused,preparation,stage,reason,guest_offered,load_first,load_second,linked_in_place,diagnostic
+kernel/sched/core.c,update_rq_clock,3733,0,emitted,,,True,-22,-22,False,math between ptr_ pointer and register with unbounded min value is not allowed
+kernel/sched/core.c,perf_trace_sched_wakeup_template,3564,0,native,emit,native-entry: no_entry_trace_site,False,,,False,native-entry: no_entry_trace_site
+kernel/sched/fair.c,select_task_rq_fair,3896,0,native,native-boundary,native-boundary: -6,False,,,False,native-boundary: -6
+kernel/sched/core.c,wake_up_if_idle,3814,1,emitted,,,True,0,0,True,Func#1 ('wake_up_if_idle') is safe for any args that match its prototype
+kernel/sched/fair.c,update_group_capacity,3934,0,emitted,,,False,,,False,
+kernel/sched/fair.c,active_load_balance_cpu_stop,3939,0,native,native-boundary,native-boundary: -6,False,,,False,native-boundary: -6
+kernel/sched/fair.c,sched_balance_softirq,3961,0,native,native-boundary,native-boundary: -6,False,,,False,native-boundary: -6
+kernel/sched/rt.c,find_lowest_rq,4012,0,native,emit,emit: 1,False,,,False,emit: 1
+kernel/sched/deadline.c,sched_dl_overflow,3973,0,emitted,,,False,,,False,
+kernel/sched/deadline.c,find_later_rq,4100,0,native,emit,emit: 1,False,,,False,emit: 1
+kernel/sched/deadline.c,sched_init_dl_servers,4126,0,emitted,,,False,,,False,
+kernel/sched/deadline.c,dl_server_apply_params,4127,0,emitted,,,False,,,False,
+kernel/sched/deadline.c,dl_cpuset_cpumask_can_shrink,4140,0,emitted,,,False,,,False,
+kernel/sched/deadline.c,dl_task_offline_migration,4138,0,native,emit,emit: 1,False,,,False,emit: 1
+kernel/sched/syscalls.c,yield_to,3962,0,native,emit,emit: 1,False,,,False,emit: 1
+kernel/sched/cpufreq_schedutil.c,sugov_start,4270,0,emitted,,,False,,,False,

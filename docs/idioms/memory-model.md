@@ -541,3 +541,36 @@ no field promotion, phase/lifetime grant or annotation follows. Original gains
 its older image; the new kernel pair remains separately measured.
 
 [Checked enclosing arguments/CSV](../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) extend ordinary trusted global pointer contracts with `arg:offset:N`: every caller must supply the declared enclosing BTF object at that exact constant interior offset. The independent callee retains that object and offset; ordinary access bounds, trust and lifetime checks still apply. Source embedded-member relationships and matching image layouts supply the compiler description, without executable casts. Callback/freplace contracts and incompatible images are excluded. Three rejected rotate callbacks have six source candidates; original admission remains pending WK. The generic KVM protocol matches 2,048 separate-native cases and invalid offset/context/type controls reject; a specialized scalar control rejects direct memory access.
+
+### Retained CPU-instance NULL comparisons, October16
+
+The [scheduler comparison repair and controls](../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md)
+reuse an existing checked original-CPU producer in Linux's scoped cleanup test.
+LLVM may retain `offset[cpu] == -ptrtoint(template)` after replacing the actual
+address uses with a typed producer. The compiler now expresses that equality
+or inequality as the same producer result compared with NULL. The original
+branch and its cleanup/error edges remain; no new call or check is inserted.
+
+This applies only to an ordinary offset load from the same persistent native
+array, with matching physical and complete source layouts and proof that it
+is immutable after initialization. The template must be the exact base of one
+complete nominal member of the matching native CPU area; overlapping members,
+padding, interior addresses and inconsistent identity/extent refuse. A
+checked native-call witness must identify that member's generated original
+CPU producer, with its actual BTF return and unsigned CPU parameter. That call
+must dominate the comparison and use the same source CPU operand. An existing
+non-NULL branch must also dominate it; optimization attributes are insufficient.
+Then the producer has accepted the CPU and selected the same permanent object
+as the immutable offset. Within-array CPUs beyond the producer’s valid CPU
+count keep their original comparison unless that branch excludes NULL.
+The existing producer retains its nullable result. This introduces no new
+address, pointer capability, lifetime, trust or field-write assertion.
+
+Only the replaced operands' trivially dead ordinary chains are removed.
+Independent uses and volatile/atomic loads retain their operations; unknown
+producers, different CPU operands and non-dominating calls do not qualify.
+The34 compiler controls, four actual-input storage controls,8,192 guarded
+host comparisons and4,608 unguarded CPU-validity comparisons pass. Real KVM admits and links the original
+`wake_up_if_idle`, with identical field declarations; scheduler235/827 and277
+bindings together restore in both positive/failure arms. This establishes no
+individual hit, Linux state differential or measured per-call cost.

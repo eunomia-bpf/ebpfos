@@ -1,0 +1,3 @@
+version,function,symbol_bytes,bpf_slots,static_call_slots,scope
+before,wake_up_if_idle,608,76,15,complete relocatable BPF symbol; not loaded JIT or timing
+after,wake_up_if_idle,504,63,15,complete relocatable BPF symbol; not loaded JIT or timing

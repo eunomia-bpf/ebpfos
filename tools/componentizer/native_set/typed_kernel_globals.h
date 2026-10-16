@@ -8,6 +8,7 @@
 #include "source_static_variables.h"
 #include "encoded_storage_values.h"
 #include "kernel_percpu_storage.h"
+#include "cpu_instance_nulls.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
 #include "flexible_storage_extent.h"
@@ -420,6 +421,34 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     if(selections || templates)rows.push_back(json::Object{
         {"status","original per-CPU storage"},{"selected_instances",selections},
         {"template_addresses",templates}});
+  }
+  // Retained units may already contain bound storage and checked producers.
+  // Recheck the offset array against its actual persistent image allocation
+  // before reusing a producer for an integer-spelled source NULL test.
+  if(auto *offsets=module.getGlobalVariable("__per_cpu_offset",true);
+      offsets && offsets->getSection()==".ksyms" && !offsets->hasInitializer() &&
+      !offsets->getAddressSpace() && !offsets->isThreadLocal()) {
+    auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");
+    if(ids.size()==1) {
+      auto *variable=types.image.type(ids.front());
+      unsigned storage=variable->type,value=globalStorageValue(types.image.data,storage);
+      if(!value)value=storage;
+      auto *array=types.image.type(types.image.strip(value));
+      auto bytes=btf__resolve_size(types.image.data,storage);
+      SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(*offsets,source);
+      bool matches=!source.empty();
+      for(auto *description:source)
+        matches &= description->getExpression()->getNumElements()==0 &&
+            ebpfos::objectParameterLayout(types,storage,description->getVariable()->getType());
+      if(allocated.contains(variable) && !types.declarationTags.count(ids.front()) &&
+          array && btf_is_array(array) && bytes>0 && matches &&
+          storageMatches(offsets->getValueType(),storage) &&
+          (afterInit.contains(variable) || locals.readonlyAfterInit("__per_cpu_offset",bytes))) {
+        unsigned comparisons=reuseCpuInstanceNullComparisons(module,types.image,*offsets,btf_array(array)->nelems);
+        if(comparisons)rows.push_back(json::Object{{"status","original CPU instance NULL comparisons"},
+            {"comparisons",comparisons}});
+      }
+    }
   }
   // Native allocations own their original initializers. A source-only cycle
   // left behind by binding one must not become a private Linux object in the

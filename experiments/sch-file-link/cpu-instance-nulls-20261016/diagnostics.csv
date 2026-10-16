@@ -1,0 +1,7 @@
+attempt,result,resolution
+producer-validity review,within-array CPU can be rejected by producer,require actual non-NULL edge;final objects/tables match KVM offers;34 controls and12800 host pairs pass
+comparison fixture build1,mixed auto pointer types rejected,split integer and pointer declarations;31 controls pass
+first inspection command,Python Path/string addition failed,corrected read reports the actual source comparisons
+CPU storage suite1,system pahole1.25 lacks btf_features,use retained pahole1.31 with its shared libraries
+CPU storage suite2,copied pahole shared libraries absent from search path,set copied library directory for the command;all9 source functions pass
+CPU storage suite3,all existing source selection/refusal/order/idempotence controls pass,no trust tags added

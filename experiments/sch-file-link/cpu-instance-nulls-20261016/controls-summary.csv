@@ -1,0 +1,4 @@
+suite,cases,passed,host_pairs
+CPU comparison/cleanup controls,34,34,12800
+actual input storage gates,4,4,0
+existing CPU storage source functions,9,9,0

@@ -1,0 +1,5 @@
+case,expected,rewritten,passed
+valid,1,1,True
+missing-offset-description,0,0,True
+wrong-offset-shape,0,0,True
+wrong-root-extent,0,0,True

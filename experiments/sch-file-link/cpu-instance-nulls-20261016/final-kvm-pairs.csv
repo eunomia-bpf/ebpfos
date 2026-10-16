@@ -1,0 +1,3 @@
+function,identical_to_kvm_offer,fields_identical_to_kvm_offer
+update_rq_clock,True,True
+wake_up_if_idle,True,True
