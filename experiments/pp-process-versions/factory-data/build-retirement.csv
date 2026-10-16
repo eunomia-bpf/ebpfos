@@ -1,0 +1,5 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-factory-image-20261016-01,2350,1218494464,1255093872,6cd5d9feaed6e8b99a265fef13b68c415e9c097f,0,1
+.build/pp-factory-20261016-01,2786,488550400,479642408,6cd5d9feaed6e8b99a265fef13b68c415e9c097f,0,1
+.build/pp-factory-20261016-02,2222,392581120,385151604,6cd5d9feaed6e8b99a265fef13b68c415e9c097f,0,1
+.build/pp-factory-20261016-03,2786,489152512,479653022,6cd5d9feaed6e8b99a265fef13b68c415e9c097f,0,1

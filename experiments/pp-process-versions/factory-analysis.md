@@ -92,3 +92,10 @@ because `__fput` reads it after release; per-file mapping tables and view leases
 end with the last file reference. Generic compiler attachment for arbitrary
 file classes, general task-entry routing, larger components, layout migration
 and arbitrary-object rollback remain open.
+
+After evidence commit `6cd5d9fea` was pushed, all four owned build trees
+were removed with no live process references: 2,588,778,496 allocated regular-file
+bytes (2468.9 MiB), counted by unique inode rather than net filesystem
+reclamation. All 18 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](factory-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.
