@@ -92,3 +92,10 @@ The view service is policy-free L1 support; the runtime manager is verified
 eBPF. The VMA owner and native-policy oracle remain experimental diagnostics.
 General task-entry routing, automatic object attachment, larger private
 components, layout migration and arbitrary-object rollback remain open.
+
+After evidence commit `074b8704a` was pushed, both owned build trees were
+removed with no live process references:1,083,572,224 allocated regular-file
+bytes (1033.4MiB). This counts unique file inodes, not net filesystem
+reclamation. [Retirement](compose-data/build-retirement.csv) records both
+paths. Raw and borrowed inputs remain; all15 generated CSVs reproduce
+byte-for-byte after deletion. Concurrent source edits remain untouched.
