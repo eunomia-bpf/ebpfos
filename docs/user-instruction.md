@@ -347,3 +347,7 @@ Coordinator: no further timing studies for now. Read the actual code instead: th
 Coordinator plan:
 - Link the whole module (all of kernel/sched) as one unit, not a subset of functions.
 - After the verifier accepts the code, the switched-in version runs as ordinary native code linked like a module. Calls do not pass through the eBPF program runtime.
+
+> 不是, 我们现在的路径是不是就不对? 干嘛一定要全部 link 到一起? 是不是按需 link?
+
+Coordinator plan: link on demand. Every function, once verified, is linked on its own, the way a dynamic linker resolves a symbol. Its callers, native or compiled, are bound to it directly at the next switch point. A function that is not yet verified keeps its native version. The module is complete when every one of its functions is resolved to its compiled version. No step waits for the whole module. Progress is the number of functions linked in place, by module.
