@@ -1,0 +1,22 @@
+metric,value
+name,wk-btf-storage-rebase-20261016T123922Z
+build,/workspaces/repository/.build/wk-typed-store-storage-rebase-20261016T123922Z
+raw,/workspaces/repository/results/wk-btf-storage-rebase-20261016T123922Z
+output,/workspaces/repository/docs/history/wk-runs/wk-btf-storage-rebase-20261016T123922Z
+tool_pin,8f0daa63fab14ec013c48965670541d784bd3ff2
+kernel_metadata_pin,c863c7c01d700bc3bbb44de3354cec7c730fb950
+base,/var/tmp/sc-native-inline-cr4-20261012/image
+source,/workspaces/repository/.build/wk-typed-store-storage-rebase-20261016T123922Z/source/kernel
+machine_object,/workspaces/repository/.build/sc-catalog-current-20261016/vmlinux.o
+btf_source,/workspaces/repository/.build/sc-catalog-current-20261016/image/vmlinux
+native_set,/workspaces/repository/.build/sc-catalog-current-20261016/registration.def
+compiler_definition,/workspaces/repository/.build/sc-catalog-current-20261016/compiler.def
+bootstrap_initramfs,/workspaces/repository/.build/sc-catalog-current-20261016/catalog-guest/initramfs.gz
+guest_cpus,4
+guest_memory_mb,4096
+historical_subprogram_cap,2048
+upstream_cap,256
+state,native relink pending; not yet used by a batch
+canonical_copies,0
+BPF_admissions,0
+original_entries,0
