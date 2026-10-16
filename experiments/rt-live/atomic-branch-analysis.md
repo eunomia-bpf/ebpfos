@@ -1,5 +1,7 @@
 # Remove strong compare-exchange Boolean materialization
 
+Current correctness follow-up: [share the expected SSA value](atomic-stability-analysis.md) before adding its branch use. The first rule lacked that LLVM undefined-value handling; the corrected compiler passes13 controls and reproduces all three actual optimized ELFs byte for byte. Fresh KVM retains230 bindings and the same13-instruction reduction.
+
 **230 functions linked in place together:188 kernel/sched plus42 across11
 other source modules.** The count is unchanged; three existing entries now
 use smaller compiled bodies. Canonical BusyBox membership remains60/1,012.

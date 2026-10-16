@@ -12,7 +12,10 @@ cmpxchg success used only by branches as equality between the returned old
 value and the expected operand. It runs after scalar cleanup to avoid BPF's
 intermediate Boolean materialization. The original atomic operation, memory
 ordering, volatility, alignment and metadata remain. Weak operations and
-non-branch consumers stay unchanged. `ebpfos-strong-atomic-branches` exposes
+non-branch consumers stay unchanged. Nonconstant expected operands are frozen
+once and shared by the atomic and its branch, so an undef-capable value cannot
+choose different bits at the two uses. Literal undef/poison operands stay
+unchanged for the existing source audit. `ebpfos-strong-atomic-branches` exposes
 the same rule for scoped comparisons. [Paired live-switch evidence](../../../experiments/rt-live/atomic-branch-analysis.md).
 
 `export-abi INPUT.bc OUTPUT.bc` gives selected externally visible LLVM `fastcc`

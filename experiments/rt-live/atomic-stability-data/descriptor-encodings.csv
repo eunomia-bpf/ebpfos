@@ -1,0 +1,4 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+deactivate_super,2,7,3,34087,34087,b7375208000000008540000027850000
+deactivate_super,18,7,3,34087,34087,b7375208000000008540000027850000
+sched_domains_mutex_unlock,0,15,3,33903,33903,b73f460800000000854000006f840000

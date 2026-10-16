@@ -1,0 +1,13 @@
+function,caller,address,bytes,instruction
+deactivate_super,cleanup_mnt,0xffffffff8124b558,e813010000,call   ffffffff8124b670 <deactivate_super>
+deactivate_super,proc_invalidate_siblings_dcache,0xffffffff8130984e,e81d1ef4ff,call   ffffffff8124b670 <deactivate_super>
+deactivate_super,proc_invalidate_siblings_dcache,0xffffffff81309909,e9621df4ff,jmp    ffffffff8124b670 <deactivate_super>
+sched_domains_mutex_unlock,sched_rt_handler,0xffffffff8136b761,e8da261e00,call   ffffffff8154de40 <sched_domains_mutex_unlock>
+deactivate_super,put_fs_context,0xffffffff81427dae,e8bd38e2ff,call   ffffffff8124b670 <deactivate_super>
+deactivate_super,ptmx_open,0xffffffff814542c7,e8a473dfff,call   ffffffff8124b670 <deactivate_super>
+deactivate_super,devpts_release,0xffffffff8145475d,e90e6fdfff,jmp    ffffffff8124b670 <deactivate_super>
+deactivate_super,pty_unix98_remove,0xffffffff814548a1,e9ca6ddfff,jmp    ffffffff8124b670 <deactivate_super>
+deactivate_super,filesystems_thaw_callback,0xffffffff814b3a48,e9237cd9ff,jmp    ffffffff8124b670 <deactivate_super>
+deactivate_super,filesystems_freeze_callback,0xffffffff814b3aea,e9817bd9ff,jmp    ffffffff8124b670 <deactivate_super>
+deactivate_super,do_thaw_all_callback,0xffffffff814b3b5f,e90c7bd9ff,jmp    ffffffff8124b670 <deactivate_super>
+sched_domains_mutex_unlock,sched_init_smp,0xffffffff81d038d0,e86ba584ff,call   ffffffff8154de40 <sched_domains_mutex_unlock>

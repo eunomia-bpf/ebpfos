@@ -54,9 +54,11 @@ def main():
         name = row['function']
         if row['status'] != 'emitted' or name not in old or name not in links:
             continue
-        for key in ['object', 'fields']:
-            selected = Path(row.get('next_' + key, row[key]))
-            prior = Path(prior_rows[name][key])
+        compared = [(Path(row.get('next_' + key, row[key])), Path(prior_rows[name][key]))
+                    for key in ['object', 'fields']]
+        compared.append((compared[0][0].with_name('component-final.bc'),
+                         compared[0][1].with_name('component-final.bc')))
+        for selected, prior in compared:
             if selected.resolve() != prior.resolve() and selected.read_bytes() != prior.read_bytes():
                 updated.add(name)
     oracle = None

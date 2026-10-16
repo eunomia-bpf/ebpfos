@@ -10,6 +10,7 @@
 | BusyBox paths | **60/1,012** | 47 observed (224-entry cohort) | Unmeasured per function |
 
 Latest linked set:RT230, retainingRT224 plus6 logic arrivals. EV observes70 entries/40 scheduler logic/47 BusyBox/4 VFS in the224 cohort;44 installed tracing/instrumentation entries unobserved. Call spans use a separate observer; arguments/states unpaired across guests. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+RT code-shape follow-up: the same230 bindings replay in one journal with operand stability corrected.13 controls/21,730 defined-input host pairs pass; all3 optimized ELFs and owner tables remain identical, preserving13 removed instructions/38B. Fresh KVM passes2,300 entry checks with zero load/cold/controller failures and full normal/forced rollback; complete BusyBox output equals native. Two source-only IR corrections are retained. This RT run adds no source-hit, individual-differential or timing observation; the EV observations above remain scoped to its224-entry cohort. [Current RT evidence](../rt-live/atomic-stability-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

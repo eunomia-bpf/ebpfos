@@ -1,0 +1,4 @@
+case,prior_rewrites,prior_has_freeze,fixed_rewrites,fixed_has_freeze,executed
+literal-undef,1,False,0,False,False
+literal-poison,1,False,0,False,False
+unstable-ssa,1,False,1,True,False

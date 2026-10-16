@@ -38,6 +38,17 @@ Raw `results/p-frozen-stack-20261012/` retains the real input and closed graph.
 
 ## What happened
 
+The [RT operand-stability follow-up/CSVs](../../experiments/rt-live/atomic-stability-analysis.md)
+corrects that strong-atomic rule's missing LLVM undef case: a second use of an
+undef-capable expected value may choose different bits. Share one freeze at
+the atomic, and leave literal undef/poison operands for the source audit.
+Thirteen structural controls retain weak/value-use exclusions;21,730 defined
+host pairs match. The three real optimized ELF/authority pairs remain byte
+identical and fresh230-entry KVM switch/rollback passes. Undefined fixtures
+receive no execution credit. The collector must retain corrected final IR even
+when executable bytes are identical; two such source-only updates now survive.
+
+
 The [October16 RT strong-atomic branch step/CSVs](../../experiments/rt-live/atomic-branch-analysis.md)
 removes intermediate success-Boolean materialization without changing the
 atomic operation. Only strong32/64-bit cmpxchg with branch-only success uses

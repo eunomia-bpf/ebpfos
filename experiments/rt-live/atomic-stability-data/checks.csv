@@ -1,0 +1,14 @@
+case,expected_rewrites,rewrites,full_product_rewrites,atomics_before,atomics_after,metadata_preserved,ordering_volatile_weak_preserved,expected_value_shared,idempotent,passed
+strong32,1,1,1,1,1,True,True,True,True,True
+strong64,1,1,1,1,1,True,True,True,True,True
+volatile,1,1,1,1,1,True,True,True,True,True
+acquire-release,1,1,1,1,1,True,True,True,True,True
+weak,0,0,0,1,1,True,True,True,True,True
+weak-volatile,0,0,0,1,1,True,True,True,True,True
+value-result,0,0,0,1,1,True,True,True,True,True
+mixed-users,0,0,0,1,1,True,True,True,True,True
+native,0,0,0,1,1,True,True,True,True,True
+narrow,0,0,0,1,1,True,True,True,True,True
+literal-undef,0,0,0,1,1,True,True,True,True,True
+literal-poison,0,0,0,1,1,True,True,True,True,True
+unstable-ssa,1,1,1,1,1,True,True,True,True,True
