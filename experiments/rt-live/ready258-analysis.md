@@ -81,3 +81,5 @@ Its258 artifact triples are RT-owned. Active execution image:
 controller remains `arrivals/controller-resident` in that same RT root.
 
 After this result/CSV push, removed236050991 logical bytes across2632 files: finished ready258 scratch and pushed prior resident-refusal verifier/transport bulk. All258 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](ready258-data/retirement.csv).
+
+After the [267-entry successor](ready267-analysis.md) pushed, its [inventory](ready267-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.
