@@ -140,3 +140,5 @@ inputs, arrival source archive, current scanner handoff, and the prior typed
 source/refusal archives at their existing paths. Two RT build roots remain
 for active artifacts and the shared borrowed SDK/provider/images. No foreign
 lane build, canonical input or active guest input is removed.
+
+After the230-entry successor pushed, the [descriptor-step removal inventory](descriptor-data/retirement.csv) retires this run's published verifier/transport bulk. Its actual JIT/export dumps, code/source sidecar handoff,224 source triples and committed extracts remain; the successor retains current KVM output.

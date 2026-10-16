@@ -113,3 +113,5 @@ The linker repair is cold metadata/ID relocation and adds no source-body
 instruction. It does not fix these separate compiler/JIT costs. All prior
 224 bindings and their loaded-code obligations remain; independently loaded
 compiled graphs retain their old imports until explicitly republished.
+
+After the feature/CSV push, retirement removed272001733 logical bytes across3987 files: the finished descriptor build leaf and published224-run verifier/transport bulk. All230 active triples, current KVM/code, exact refused inputs and the open P JIT/export handoff remain. Two RT build roots remain for active images/providers. [Removal inventory](descriptor-data/retirement.csv).
