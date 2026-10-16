@@ -22,6 +22,8 @@ already-admitted functions, not a whole-image batch. Kernel, product runtime,
 verifier/JIT, budgets and authority stay unchanged.
 [Runner](packet_run.py), [reader](packet_report.py). The five RQs stay unchanged.
 
+After result commit `1254720d4` reached origin/main, cleanup archived and byte-checked 169 exact input files and removed only `.build/ev-eval-20261016-25` (181 regular files, 115,474,828 logical bytes). All six guest inputs and the actual boot image remain under raw. The complete reader JSON and all 14 CSVs reproduce byte-for-byte after removal. [Cleanup extract](packet-cleanup.csv).
+
 <!-- packet-end -->
 ## Earlier: ordinary serial-driver callers
 
