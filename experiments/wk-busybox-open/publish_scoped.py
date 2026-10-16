@@ -33,6 +33,20 @@ def refresh_status_page(text):
     return importlib.reload(hub_board).preserve(text)
 
 
+def refresh_reporter():
+    """A waiting observer can outlive diagnostic/owner classifier repairs."""
+    import importlib
+    import report
+    current = importlib.reload(report)
+    global body_cause, enrich_compiler_failures, cause_owner
+    global page_clusters, refresh_failure_diagnostics
+    body_cause = current.cause
+    enrich_compiler_failures = current.enrich_compiler_failures
+    cause_owner = current.owner
+    page_clusters = current.page_clusters
+    refresh_failure_diagnostics = current.refresh_failure_diagnostics
+
+
 def table(path, fields, rows):
     with path.open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
@@ -61,6 +75,17 @@ def refresh_verifier_causes(raw, rows):
              ('compiled', 'admitted', 'closure_complete')) for r in rows}
     if before != after:
         raise ValueError('diagnostic refresh changed measured admission flags')
+
+
+def refresh_root_causes(rows, graph, roots):
+    """Use actual missing transitive bodies without replacing load evidence."""
+    from report import dependency_rank
+    dependency_rank(rows, graph, {r['function'] for r in roots})
+    by_name = {r['function']: r for r in rows}
+    for root in roots:
+        if not root['admitted']:
+            root['normalized_cause'] = body_cause(by_name[root['function']])
+            root['owner'] = cause_owner(root['normalized_cause'], [])
 
 
 def physical_object_readback(raw, rows):
@@ -365,6 +390,7 @@ Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is 
 
 
 def publish(raw, output, publish_git=False, build=None, wait_for_push=False, previous_scoped=None):
+    refresh_reporter()
     result = read(raw / 'result.json.gz')
     audit = read(raw / 'audit.json.gz')
     identity = read(raw / 'identity.json.gz')
@@ -389,13 +415,10 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
     # changes clusters only; the frozen controller's KVM flags remain intact.
     enrich_compiler_failures(raw, [r for r in rows if r.get('compilation_attempted', True)])
     refresh_verifier_causes(raw, rows)
-    by_name = {r['function']: r for r in rows}
-    for root in roots:
-        if not root['admitted']:
-            root['normalized_cause'] = body_cause(by_name[root['function']])
-            root['owner'] = cause_owner(root['normalized_cause'], [])
     graph = {r['function']: r for r in csv.DictReader(io.StringIO(
         gzip.decompress((raw / 'functions.tsv.gz').read_bytes()).decode()), delimiter='\t')}
+    refresh_root_causes(rows, graph, roots)
+    by_name = {r['function']: r for r in rows}
     coverage = measure(rows, graph, names)
     if coverage['closure_complete'] != result['closure_complete']:
         raise ValueError('retained root closure flags differ from the joined result')

@@ -1,145 +1,456 @@
 scope,metric,value,unit,raw_source
-pending verification context,kernel_build,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-bulk/image,path,identity.json.gz
-pending verification context,image_sha256,5b663475275d4dbaa8e9b7322486dd06f4734ff7f71f5c8eda86317363a662c5,image,identity.json.gz
-incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
-host load preparation,known uncompiled emitted callees,256,functions,load-dependency-refusals.json.gz
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,17720,functions,summary.json.gz
+original functions,own_body_admitted,3996,functions,summary.json.gz
+original functions,closure_complete,2017,functions,summary.json.gz
+auxiliary functions,measured,660,functions,summary.json.gz
+auxiliary functions,compiled,501,functions,summary.json.gz
+auxiliary functions,admitted,51,functions,summary.json.gz
+recorded native kfunc boundaries,registered_entries,63,functions,summary.json.gz
+recorded native kfunc boundaries,caller_functions,11682,functions,summary.json.gz
+recorded native kfunc boundaries,original_callers,11256,functions,summary.json.gz
+recorded native kfunc boundaries,own_body_admitted_callers,1100,functions,summary.json.gz
+recorded native kfunc boundaries,closure_complete_callers,259,functions,summary.json.gz
+recorded native kfunc boundaries,caller_edges,31936,functions,summary.json.gz
+recorded native kfunc boundaries,failed_own_body_callers,10156,functions,summary.json.gz
+native caller normalized cause,dependency not compiled,4929,functions,summary.json.gz
+native caller normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1189,functions,summary.json.gz
+native caller normalized cause,btf_prototype: native argument pointee must be scalar or a scalar-only struct,615,functions,summary.json.gz
+native caller normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,421,functions,summary.json.gz
+native caller normalized cause,types: unmaterialized native function address,364,functions,summary.json.gz
+native caller normalized cause,ownership: # must be referenced or trusted,282,functions,summary.json.gz
+native caller normalized cause,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",251,functions,summary.json.gz
+native caller normalized cause,codegen: unsupported argument ABI,198,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # invalid mem access 'scalar',195,functions,summary.json.gz
+native caller normalized cause,other: # type=scalar expected=fp,159,functions,summary.json.gz
+native caller normalized cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),146,functions,summary.json.gz
+native caller normalized cause,other: pointer store: destination is not writable,123,functions,summary.json.gz
+native caller normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",83,functions,summary.json.gz
+native caller normalized cause,field_authority: pointer store: field authority missing for func## type=# off=# size=#,71,functions,summary.json.gz
+native caller normalized cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",70,functions,summary.json.gz
+native caller normalized cause,btf_prototype: arg## fixed memory cannot erase typed write authority,68,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,64,functions,summary.json.gz
+native caller normalized cause,memory_bounds: access beyond BTF type bounds,50,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: Possibly NULL pointer passed to trusted arg1,42,functions,summary.json.gz
+native caller normalized cause,btf_metadata: pointer store: incompatible BTF pointee,40,functions,summary.json.gz
+native caller normalized cause,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",35,functions,summary.json.gz
+native caller normalized cause,codegen: BPF stack limit exceeded,33,functions,summary.json.gz
+native caller normalized cause,btf_metadata: pointer store: stored value is not a BTF pointer,32,functions,summary.json.gz
+native caller normalized cause,other: # cannot write into rdonly_untrusted_mem,30,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # invalid mem access '<symbol>',30,functions,summary.json.gz
+native caller normalized cause,other: kernel function kfree args## pointer type UNKNOWN  is not supported,28,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,22,functions,summary.json.gz
+native caller normalized cause,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),22,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # bitwise operator &= on pointer prohibited,19,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: Possibly NULL pointer passed to trusted arg0,19,functions,summary.json.gz
+native caller normalized cause,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,18,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: Possibly NULL pointer passed to trusted arg2,17,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,15,functions,summary.json.gz
+native caller normalized cause,native-boundary: source ABI differs from matching-image FUNC_PROTO,14,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: Possibly NULL pointer passed to trusted arg3,14,functions,summary.json.gz
+native caller normalized cause,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,functions,summary.json.gz
+native caller normalized cause,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),13,functions,summary.json.gz
+native caller normalized cause,memory_alignment: misaligned access off (#; #)+# size #,12,functions,summary.json.gz
+native caller normalized cause,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),11,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,10,functions,summary.json.gz
+native caller normalized cause,call_structure: recursive call,10,functions,summary.json.gz
+native caller normalized cause,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,10,functions,summary.json.gz
+native caller normalized cause,assembly: typed CPU/context storage binding required,9,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,9,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_list_head invalid negative access: off=-#,9,functions,summary.json.gz
+native caller normalized cause,other: pointer store: stored value is untrusted or expired,8,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # #-bit pointer arithmetic prohibited,8,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,7,functions,summary.json.gz
+native caller normalized cause,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",7,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,7,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,7,functions,summary.json.gz
+native caller normalized cause,other: # cannot write into rdonly_mem,7,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_trace_buffer invalid variable offset: off=#, var_off=(#; #)",7,functions,summary.json.gz
+native caller normalized cause,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",7,functions,summary.json.gz
+native caller normalized cause,other: [#] VAR dummy_ksym type_id=# linkage=#,7,functions,summary.json.gz
+native caller normalized cause,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",6,functions,summary.json.gz
+native caller normalized cause,offset_bounds: value -# makes mem pointer be out of bounds,6,functions,summary.json.gz
+native caller normalized cause,other: arg1 expected pointer to func,6,functions,summary.json.gz
+native caller normalized cause,other: math between trusted_ptr_ pointer and # is not allowed,6,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: Possibly NULL pointer passed to trusted arg4,6,functions,summary.json.gz
+native caller normalized cause,verifier_limit: The sequence of # jumps is too complex.,6,functions,summary.json.gz
+native caller normalized cause,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,5,functions,summary.json.gz
+native caller normalized cause,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,5,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_callback_head invalid negative access: off=-#,5,functions,summary.json.gz
+native caller normalized cause,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,functions,summary.json.gz
+native caller normalized cause,other: type_id=# offset=# size=# Invalid size,5,functions,summary.json.gz
+native caller normalized cause,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",5,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,functions,summary.json.gz
+native caller normalized cause,btf_prototype: arg## scalar exceeds declared global maximum #,4,functions,summary.json.gz
+native caller normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=#",4,functions,summary.json.gz
+native caller normalized cause,other: # is not a scalar,4,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",4,functions,summary.json.gz
+native caller normalized cause,"other: # type=rdonly_mem expected=ptr_, trusted_ptr_, rcu_ptr_",4,functions,summary.json.gz
+native caller normalized cause,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",4,functions,summary.json.gz
+native caller normalized cause,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",4,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: nonzero byte count requires a non-NULL buffer,4,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,3,functions,summary.json.gz
+native caller normalized cause,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",3,functions,summary.json.gz
+native caller normalized cause,codegen: aggregate returns are not supported,3,functions,summary.json.gz
+native caller normalized cause,loop_bound: infinite loop detected at insn #,3,functions,summary.json.gz
+native caller normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3,functions,summary.json.gz
+native caller normalized cause,no_diagnostic,3,functions,summary.json.gz
+native caller normalized cause,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",3,functions,summary.json.gz
+native caller normalized cause,offset_bounds: value -# makes map_value pointer be out of bounds,3,functions,summary.json.gz
+native caller normalized cause,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_inode invalid negative access: off=-#,3,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_wait_queue_entry invalid negative access: off=-#,3,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_work_struct invalid negative access: off=-#,3,functions,summary.json.gz
+native caller normalized cause,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",3,functions,summary.json.gz
+native caller normalized cause,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,3,functions,summary.json.gz
+native caller normalized cause,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,3,functions,summary.json.gz
+native caller normalized cause,ownership: Unreleased reference id=# alloc_insn=#,3,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # pointer arithmetic with <<= operator prohibited,3,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,2,functions,summary.json.gz
+native caller normalized cause,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,2,functions,summary.json.gz
+native caller normalized cause,btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,functions,summary.json.gz
+native caller normalized cause,codegen: only small returns supported,2,functions,summary.json.gz
+native caller normalized cause,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,2,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",2,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_sched_dl_entity invalid negative access: off=-#,2,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",2,functions,summary.json.gz
+native caller normalized cause,other: arg0 expected pointer to func,2,functions,summary.json.gz
+native caller normalized cause,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,2,functions,summary.json.gz
+native caller normalized cause,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,2,functions,summary.json.gz
+native caller normalized cause,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,2,functions,summary.json.gz
+native caller normalized cause,other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,functions,summary.json.gz
+native caller normalized cause,other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,2,functions,summary.json.gz
+native caller normalized cause,other: negative offset trusted_ptr_ ptr # off=-# disallowed,2,functions,summary.json.gz
+native caller normalized cause,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,functions,summary.json.gz
+native caller normalized cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,functions,summary.json.gz
+native caller normalized cause,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,2,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,functions,summary.json.gz
+native caller normalized cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,1,functions,summary.json.gz
+native caller normalized cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,1,functions,summary.json.gz
+native caller normalized cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,functions,summary.json.gz
+native caller normalized cause,btf_prototype: arg## scalar exceeds declared maximum #,1,functions,summary.json.gz
+native caller normalized cause,lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,1,functions,summary.json.gz
+native caller normalized cause,lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,memory_bounds: access beyond the end of member mode (mend:#) in struct vt_mode with off # size #,1,functions,summary.json.gz
+native caller normalized cause,memory_bounds: access beyond the end of member owner_id (mend:#) in struct acpi_table_desc with off # siz,1,functions,summary.json.gz
+native caller normalized cause,memory_bounds: access beyond the end of member slot (mend:#) in struct rhashtable_iter with off # size #,1,functions,summary.json.gz
+native caller normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",1,functions,summary.json.gz
+native caller normalized cause,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_atkbd invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_bpf_kfunc_btf_tab invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_bucket invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_device invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_func_instance invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_fwnode_handle invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_hlist_node invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_input_dev invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_irq_work invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_pool_workqueue invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_ps2dev invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_pt_regs invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_rb_node invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_sched_entity invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_slab_sheaf invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_timer_list invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_uni_pagedict invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,"other: # is ptr_user_namespace invalid variable offset: off=#, var_off=(#; #)",1,functions,summary.json.gz
+native caller normalized cause,other: # is ptr_vfsmount invalid negative access: off=-#,1,functions,summary.json.gz
+native caller normalized cause,other: # pointer |= pointer prohibited,1,functions,summary.json.gz
+native caller normalized cause,other: BPF_DYNPTR_TYPE_INVALID val=#,1,functions,summary.json.gz
+native caller normalized cause,other: __tss_limit_invalid type_id=# bits_offset=#,1,functions,summary.json.gz
+native caller normalized cause,other: cannot access ptr member data with moff # in struct component_match_array with off # size ,1,functions,summary.json.gz
+native caller normalized cause,other: cannot access ptr member next with moff # in struct callback_head with off # size #,1,functions,summary.json.gz
+native caller normalized cause,other: invalid size of register spill,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function __find_next_entry args## pointer type INT int is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function acpi_ns_handle_to_pathname args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function acpi_os_create_semaphore args## pointer type PTR  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function acpi_os_unmap_memory args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function bpf_ebpfos_x86_zeropad_mov64 args## pointer type INT unsigned long long is,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function hrtimer_start_range_ns args## expected pointer to STRUCT hrtimer but # has,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function krealloc_node_align_noprof args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function ps2_command args## pointer type INT unsigned char is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function strcmp args## pointer type INT char is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function text_poke_copy args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function trace_seq_puts args## pointer type INT char is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: kernel function vfree args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+native caller normalized cause,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,functions,summary.json.gz
+native caller normalized cause,other: math between mem pointer and # is not allowed,1,functions,summary.json.gz
+native caller normalized cause,other: variable trusted_ptr_ access var_off=(#; #) disallowed,1,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # bitwise operator |= on pointer prohibited,1,functions,summary.json.gz
+native caller normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: # pointer arithmetic with >>= operator prohibited,1,functions,summary.json.gz
+native caller normalized cause,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,functions,summary.json.gz
+native caller normalized cause,unresolved_symbol: unresolved extern or call binding,1,functions,summary.json.gz
+recorded native kfunc boundaries,dependency_waiting_callers,4929,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_console,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_console,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_acquire_returned,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_acquire_returned,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_released,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_released,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_start_locking,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_start_locking,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_workqueue_activate_work,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_workqueue_activate_work,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_workqueue_queue_work,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_workqueue_queue_work,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_console,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_console,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_mmap_lock_acquire_returned,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_mmap_lock_acquire_returned,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_mmap_lock_released,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_mmap_lock_released,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_mmap_lock_start_locking,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_mmap_lock_start_locking,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_workqueue_activate_work,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_workqueue_activate_work,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_workqueue_queue_work,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_workqueue_queue_work,873,functions,summary.json.gz
+native caller dependency (overlapping sets),asm_exc_invalid_op,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),asm_exc_invalid_op,873,functions,summary.json.gz
+native caller dependency (overlapping sets),fwnode_string,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),fwnode_string,873,functions,summary.json.gz
+native caller dependency (overlapping sets),pointer,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),pointer,873,functions,summary.json.gz
+native caller dependency (overlapping sets),rewind_stack_and_make_dead,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),rewind_stack_and_make_dead,873,functions,summary.json.gz
+native caller dependency (overlapping sets),symbol_string,4861,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),symbol_string,873,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_native_abi___mutex_unlock_slowpath___ebpfos_compiler,1106,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_native_abi___mutex_unlock_slowpath___ebpfos_compiler,40,functions,summary.json.gz
+native caller dependency (overlapping sets),__ebpfos_bound_tp_func_sched_set_state_tp,306,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__ebpfos_bound_tp_func_sched_set_state_tp,25,functions,summary.json.gz
+native caller dependency (overlapping sets),__traceiter_sched_set_state_tp,306,functions,summary.json.gz
+native caller dependency BusyBox paths (overlapping sets),__traceiter_sched_set_state_tp,25,functions,summary.json.gz
+diagnostic idiom annotation coverage,available,20965,functions,summary.json.gz
+independent saved-record audit,kvm_archives,271,observations,whole-run-audit.json.gz
+independent saved-record audit,kvm_loads,17959,observations,whole-run-audit.json.gz
+independent saved-record audit,failed_body_evidence,3486,observations,whole-run-audit.json.gz
+independent saved-record audit,compiler_failures_matching_raw_logs,3341,observations,whole-run-audit.json.gz
+independent saved-record audit,failed_loads_retaining_global_success,77,observations,whole-run-audit.json.gz
+independent saved-record audit,closure_fixed_point_rounds,2,observations,whole-run-audit.json.gz
+independent saved-record audit,cluster_partition_and_rank,True,observations,whole-run-audit.json.gz
+independent saved-record audit,blocking_callee_rank,True,observations,whole-run-audit.json.gz
+independent saved-record audit,compiled_binding_rank,True,observations,whole-run-audit.json.gz
+independent saved-record audit,missing records with completed retries,9,loads,whole-run-audit.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,compiled net,-427,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,compiled gained,270,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,compiled lost,697,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,admitted net,299,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,admitted gained,972,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,admitted lost,673,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,closure_complete net,-1228,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,closure_complete gained,100,functions,summary.json.gz
+compiler/image-context delta versus results/wk-20261014T114931Z,closure_complete lost,1328,functions,summary.json.gz
+compiler/image-context comparison,previous_image,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd,image,summary.json.gz
+compiler/image-context comparison,current_image,5b663475275d4dbaa8e9b7322486dd06f4734ff7f71f5c8eda86317363a662c5,image,summary.json.gz
+named admission losses versus results/wk-20261014T114931Z,own_body_lost,673,functions,summary.json.gz
+named admission losses versus results/wk-20261014T114931Z,closure_lost,1328,functions,summary.json.gz
+named admission losses versus results/wk-20261014T114931Z,closure_only_lost,1009,functions,summary.json.gz
+named admission losses versus results/wk-20261014T114931Z,busybox_closure_lost,68,functions,summary.json.gz
+loss cause / triage owner P/U/V/SC (callees),dependency closure incomplete,1009,functions,summary.json.gz
+loss cause / triage owner P/U/V/SC (callees),dependency not compiled,415,functions,summary.json.gz
+loss cause / triage owner U,ownership: Unreleased reference id=# alloc_insn=#,57,functions,summary.json.gz
+loss cause / triage owner U,field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,functions,summary.json.gz
+loss cause / triage owner V,btf_metadata: pointer store: stored value is not a BTF pointer,28,functions,summary.json.gz
+loss cause / triage owner V,btf_prototype: arg## fixed memory cannot erase typed write authority,18,functions,summary.json.gz
+loss cause / triage owner V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,functions,summary.json.gz
+loss cause / triage owner V,pointer_provenance: # invalid mem access '<symbol>',10,functions,summary.json.gz
+loss cause / triage owner V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,8,functions,summary.json.gz
+loss cause / triage owner U,ownership: # must be referenced or trusted,8,functions,summary.json.gz
+loss cause / triage owner V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,functions,summary.json.gz
+loss cause / triage owner V,other: pointer store: stored value is untrusted or expired,7,functions,summary.json.gz
+loss cause / triage owner P,native-boundary: source ABI differs from matching-image FUNC_PROTO,6,functions,summary.json.gz
+loss cause / triage owner V,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",5,functions,summary.json.gz
+loss cause / triage owner U,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,4,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond BTF type bounds,4,functions,summary.json.gz
+loss cause / triage owner V,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",4,functions,summary.json.gz
+loss cause / triage owner V,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4,functions,summary.json.gz
+loss cause / triage owner V,other: # type=scalar expected=fp,4,functions,summary.json.gz
+loss cause / triage owner V,other: BPF_DYNPTR_TYPE_INVALID val=#,4,functions,summary.json.gz
+loss cause / triage owner V,btf_prototype: arg## probe-only provenance cannot establish nonnull,3,functions,summary.json.gz
+loss cause / triage owner V,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,functions,summary.json.gz
+loss cause / triage owner V,other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,functions,summary.json.gz
+loss cause / triage owner V,other: type_id=# offset=# size=#,2,functions,summary.json.gz
+loss cause / triage owner V,pointer_provenance: # bitwise operator &= on pointer prohibited,2,functions,summary.json.gz
+loss cause / triage owner V,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),2,functions,summary.json.gz
+loss cause / triage owner SC,types: unmaterialized native function address,2,functions,summary.json.gz
+loss cause / triage owner V,btf_metadata: pointer store: incompatible BTF pointee,1,functions,summary.json.gz
+loss cause / triage owner V,btf_prototype: arg## has invalid combination of tags,1,functions,summary.json.gz
+loss cause / triage owner V,codegen: unsupported argument ABI,1,functions,summary.json.gz
+loss cause / triage owner U,lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,1,functions,summary.json.gz
+loss cause / triage owner U,lock_state: invalidate_lock type_id=# bits_offset=#,1,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond the end of member crc32 (mend:#) in struct xz_dec_hash with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_worker with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond the end of member owner_id (mend:#) in struct acpi_table_desc with off # siz,1,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond the end of member sg_pgoffset (mend:#) in struct sg_page_iter with off # siz,1,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond the end of member t_offs (mend:#) in struct btf_field_desc with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,1,functions,summary.json.gz
+loss cause / triage owner V,offset_bounds: value -# makes mem pointer be out of bounds,1,functions,summary.json.gz
+loss cause / triage owner V,other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,other: cannot access ptr member module with moff # in struct (anon) with off # size #,1,functions,summary.json.gz
+loss cause / triage owner V,other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,1,functions,summary.json.gz
+loss cause / triage owner V,other: kernel function trace_seq_puts args## pointer type INT char is not supported,1,functions,summary.json.gz
+loss cause / triage owner V,other: pointer store: nullable value for nonnull field,1,functions,summary.json.gz
+loss cause / triage owner V,other: same insn cannot be used with different pointers,1,functions,summary.json.gz
+loss cause / triage owner V,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,functions,summary.json.gz
+loss cause / triage owner V,pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,functions,summary.json.gz
+loss cause / triage owner V,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),1,functions,summary.json.gz
+BusyBox trace coverage,denominator,1012,functions,summary.json.gz
+BusyBox trace coverage,matched,1012,functions,summary.json.gz
+BusyBox trace coverage,compiled,823,functions,summary.json.gz
+BusyBox trace coverage,own_body_admitted,109,functions,summary.json.gz
+BusyBox trace coverage,closure_complete,23,functions,summary.json.gz
+BusyBox trace coverage,target_minimum,810,functions,summary.json.gz
+BusyBox trace coverage,remaining,787,functions,summary.json.gz
+BusyBox trace coverage,percent,2.272727272727273,percent,summary.json.gz
+BusyBox path blocker (overlapping sets),__console_unlock,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__die_body,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__die_header,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__do_trace_console,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__do_trace_workqueue_activate_work,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__do_trace_workqueue_queue_work,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__down_trylock_console_sem,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__ebpfos_bound_tp_func_console,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_acquire_returned,873,functions,summary.json.gz
+BusyBox path blocker (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_released,873,functions,summary.json.gz
+normalized cause,dependency not compiled,9344,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2092,functions,summary.json.gz
+normalized cause,btf_prototype: native argument pointee must be scalar or a scalar-only struct,615,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,486,functions,summary.json.gz
+normalized cause,types: unmaterialized native function address,485,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',318,functions,summary.json.gz
+normalized cause,ownership: # must be referenced or trusted,282,functions,summary.json.gz
+normalized cause,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",252,functions,summary.json.gz
+normalized cause,native-boundary: source ABI differs from matching-image FUNC_PROTO,237,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,232,functions,summary.json.gz
+normalized cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),176,functions,summary.json.gz
+normalized cause,other: # type=scalar expected=fp,166,functions,summary.json.gz
+normalized cause,other: pointer store: destination is not writable,160,functions,summary.json.gz
+normalized cause,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,148,functions,summary.json.gz
+normalized cause,field_authority: pointer store: field authority missing for func## type=# off=# size=#,127,functions,summary.json.gz
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",112,functions,summary.json.gz
+normalized cause,ownership: Unreleased reference id=# alloc_insn=#,104,functions,summary.json.gz
+normalized cause,btf_prototype: arg## fixed memory cannot erase typed write authority,89,functions,summary.json.gz
+normalized cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,0,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_released,15492,functions,summary.json.gz
+blocking callee (overlapping sets),__traceiter_mmap_lock_released,15492,functions,summary.json.gz
+blocking callee (overlapping sets),asm_exc_invalid_op,15492,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_tp_func_console,15491,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_acquire_returned,15491,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_start_locking,15491,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_tp_func_workqueue_activate_work,15491,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_tp_func_workqueue_queue_work,15491,functions,summary.json.gz
+blocking callee (overlapping sets),__traceiter_console,15491,functions,summary.json.gz
+blocking callee (overlapping sets),__traceiter_mmap_lock_acquire_returned,15491,functions,summary.json.gz
+cache operation,build/sections.so_executed,1,operations,summary.json.gz
+cache operation,build/bindings.so_executed,1,operations,summary.json.gz
+cache operation,build/clamp.so_executed,1,operations,summary.json.gz
+cache operation,build/fences.so_executed,1,operations,summary.json.gz
+cache operation,build/kop-bindings.so_executed,1,operations,summary.json.gz
+cache operation,build/assembly.so_executed,1,operations,summary.json.gz
+cache operation,build/memory.so_executed,1,operations,summary.json.gz
+cache operation,build/bounds.so_executed,1,operations,summary.json.gz
+cache operation,build/cttz.so_executed,1,operations,summary.json.gz
+cache operation,build/types.so_executed,1,operations,summary.json.gz
+cache operation,build/kernel-globals.so_executed,1,operations,summary.json.gz
+cache operation,build/null-checks.so_executed,1,operations,summary.json.gz
+cache operation,build/abi.so_executed,1,operations,summary.json.gz
+cache operation,build/arg-packets.so_executed,1,operations,summary.json.gz
+cache operation,build/subprograms.so_executed,1,operations,summary.json.gz
+cache operation,build/returns.so_executed,1,operations,summary.json.gz
+cache operation,build/induction.so_executed,1,operations,summary.json.gz
+cache operation,build/loop-counts.so_executed,1,operations,summary.json.gz
+cache operation,build/offsets.so_executed,1,operations,summary.json.gz
+cache operation,build/scaled.so_executed,1,operations,summary.json.gz
+cache operation,build/rounded.so_executed,1,operations,summary.json.gz
+cache operation,build/identities.so_executed,1,operations,summary.json.gz
+cache operation,build/roundtrips.so_executed,1,operations,summary.json.gz
+cache operation,build/tables.so_executed,1,operations,summary.json.gz
+cache operation,build/scalar-switches.so_executed,1,operations,summary.json.gz
+cache operation,build/wide-integers.so_executed,1,operations,summary.json.gz
+cache operation,build/asm-files.so_executed,1,operations,summary.json.gz
+cache operation,build/units_executed,1,operations,summary.json.gz
+cache operation,build/driver_executed,1,operations,summary.json.gz
+cache operation,build/field_authority_executed,1,operations,summary.json.gz
+cache operation,build/field_authority_load_executed,1,operations,summary.json.gz
+cache operation,build/loader_executed,1,operations,summary.json.gz
+cache operation,build/field-tool_executed,1,operations,summary.json.gz
+cache operation,build/result-codec_executed,1,operations,summary.json.gz
+cache operation,build/compiled-calls_executed,1,operations,summary.json.gz
+cache operation,build/linker_executed,1,operations,summary.json.gz
+cache operation,image/source-names_executed,1,operations,summary.json.gz
+cache operation,image/original-inventory_executed,1,operations,summary.json.gz
+cache operation,image/native-set_executed,1,operations,summary.json.gz
+cache operation,image/assembly_executed,1,operations,summary.json.gz
+cache operation,image/bindings_executed,1,operations,summary.json.gz
+cache operation,image/prepare_executed,1,operations,summary.json.gz
+cache operation,image/prepared-inventory_executed,1,operations,summary.json.gz
+cache operation,function_result_executed,21562,operations,summary.json.gz
+cache operation,function_prefix_executed,21562,operations,summary.json.gz
+cache operation,lower/native-boundary_executed,22272,operations,summary.json.gz
+cache operation,function/native-inventory_executed,21993,operations,summary.json.gz
+cache operation,lower/idioms_executed,21993,operations,summary.json.gz
+cache operation,lower/assembly_executed,21993,operations,summary.json.gz
+cache operation,lower/kernel-globals_executed,21993,operations,summary.json.gz
+cache operation,lower/optimize_executed,21993,operations,summary.json.gz
+cache operation,lower/memory-lowering_executed,21993,operations,summary.json.gz
+cache operation,function_prefix_saved_executed,21289,operations,summary.json.gz
+cache operation,lower/object-arguments_executed,21993,operations,summary.json.gz
+cache operation,lower/read-chains_executed,21993,operations,summary.json.gz
+cache operation,lower/refine_executed,21993,operations,summary.json.gz
+cache operation,lower/types_executed,21993,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,19377,operations,summary.json.gz
+cache operation,lower/loop-checks_executed,19243,operations,summary.json.gz
+cache operation,lower/codegen_executed,19243,operations,summary.json.gz
+cache operation,blob_decode_executed,54401,operations,summary.json.gz
+cache operation,extraction_executed,1,operations,summary.json.gz
+cache operation,image/compiled-calls_executed,1,operations,summary.json.gz
+cache operation,image/field-authority_executed,1,operations,summary.json.gz
+cache operation,preparation_result_executed,17965,operations,summary.json.gz
+cache operation,preparation_failure_executed,17965,operations,summary.json.gz
+cache operation,link/driver_executed,17965,operations,summary.json.gz
+cache operation,link/codegen_executed,17255,operations,summary.json.gz
+cache operation,leaf_symbols_reused,1966,operations,summary.json.gz
+cache operation,leaf_symbols_executed,476,operations,summary.json.gz
+cache operation,link/source_executed,710,operations,summary.json.gz
+cache operation,stock_load_executed,17136,operations,summary.json.gz
+cache operation,stock_load_reused,823,operations,summary.json.gz
+before report/audit,elapsed,54098.90213498194,seconds,summary.json.gz
 published immutable input retention,already_linked,36442,files,compiler-checkpoint.json.gz
 published immutable input retention,invalid_blob,0,files,compiler-checkpoint.json.gz
 published immutable input retention,linked,0,files,compiler-checkpoint.json.gz
 published immutable input retention,missing_blob,0,files,compiler-checkpoint.json.gz
 published immutable input retention,released_bytes,0,bytes,compiler-checkpoint.json.gz
-completed compilation only,compiled_originals,17720,functions,compiler-checkpoint.json.gz
-completed compilation only,compiled_auxiliary,501,functions,compiler-checkpoint.json.gz
-completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
-completed compilation only,compiled_total,18221,functions,compiler-checkpoint.json.gz
-normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2092,functions,compiler-checkpoint.json.gz
-normalized compiler cause,types: unmaterialized native function address,485,functions,compiler-checkpoint.json.gz
-normalized compiler cause,native-boundary: source ABI differs from matching-image FUNC_PROTO,234,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: unsupported argument ABI,232,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: BPF stack limit exceeded,37,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: typed CPU/context storage binding required,22,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",6,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: aggregate returns are not supported,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: only small returns supported,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: unsupported LLVM opcode,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause explicit total,unimplemented opcode,0,functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_released,15045,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_mmap_lock_released,15045,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),asm_exc_invalid_op,15045,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_console,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_acquire_returned,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_mmap_lock_start_locking,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_workqueue_activate_work,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_workqueue_queue_work,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_console,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_mmap_lock_acquire_returned,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_mmap_lock_start_locking,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_workqueue_activate_work,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_workqueue_queue_work,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),fwnode_string,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),pointer,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),rewind_stack_and_make_dead,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),symbol_string,15044,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_native_abi___mutex_unlock_slowpath___ebpfos_compiler,1686,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_read_msr,588,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_read_msr,588,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_tp_func_sched_set_state_tp,541,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__traceiter_sched_set_state_tp,541,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),dev_attr_show,425,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),dev_attr_store,425,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),device_get_ownership,425,compiled original functions,compiler-checkpoint.json.gz
-source dependency only,dependency not compiled,15159,compiled original functions,compiler-checkpoint.json.gz
-compile cache operation,blob_decode_executed,36442,operations,compiler-checkpoint.json.gz
-compile cache operation,build/abi.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/arg-packets.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/asm-files.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/assembly.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/bindings.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/bounds.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/clamp.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/compiled-calls_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/cttz.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/driver_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/fences.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/field-tool_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/field_authority_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/field_authority_load_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/identities.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/induction.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/kernel-globals.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/kop-bindings.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/linker_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/loader_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/loop-counts.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/memory.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/null-checks.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/offsets.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/result-codec_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/returns.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/rounded.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/roundtrips.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/scalar-switches.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/scaled.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/sections.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/subprograms.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/tables.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/types.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/units_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/wide-integers.so_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,extraction_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,function/native-inventory_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,function_prefix_executed,21562,operations,compiler-checkpoint.json.gz
-compile cache operation,function_prefix_saved_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,function_result_executed,21562,operations,compiler-checkpoint.json.gz
-compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/compiled-calls_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/native-set_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/original-inventory_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/prepared-inventory_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/source-names_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly-requirements_executed,18673,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/codegen_executed,18539,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/idioms_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/kernel-globals_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/loop-checks_executed,18539,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/memory-lowering_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/native-boundary_executed,21562,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/object-arguments_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/optimize_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/read-chains_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/refine_executed,21289,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/types_executed,21289,operations,compiler-checkpoint.json.gz
-compile phase before preparation,cache_elapsed,33274.75882765092,seconds,compiler-checkpoint.json.gz
+runtime typed source retention,archive_bytes,343782683,bytes,admitted-sources-summary.json.gz
+runtime typed source retention,compiler_calls,0,count,admitted-sources-summary.json.gz
+runtime typed source retention,kvm_calls,0,count,admitted-sources-summary.json.gz
+runtime typed source retention,missing,0,count,admitted-sources-summary.json.gz
+runtime typed source retention,retained,4047,count,admitted-sources-summary.json.gz
+runtime typed source retention,selected,4047,count,admitted-sources-summary.json.gz
