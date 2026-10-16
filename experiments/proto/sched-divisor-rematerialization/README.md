@@ -27,3 +27,5 @@ Reproduce from the repository root with `run.py --out results/<fresh-run>
 at once. Canonical IR, BTF and images are read in place; no owned `.build` tree.
 The retained image has its previously raised2048-subprogram cap; no limit is
 changed here, and these admissions are diagnostic, not upstream-limit replay.
+
+Finished raw was retired after push and zero readers; [record](cleanup.md).

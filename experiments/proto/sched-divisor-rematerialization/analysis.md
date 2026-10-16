@@ -97,3 +97,5 @@ pressure-sensitive backend option, while retaining the smaller shared-decision
 form as the code-size baseline. Typed access proofs belong to V/U; the checks
 cannot simply be deleted. Eight spill slots and a large native instruction gap
 remain, and the few-nanosecond target has not been demonstrated.
+
+Finished raw was retired after push and zero readers; [record](cleanup.md).
