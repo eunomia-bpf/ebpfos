@@ -1,0 +1,14 @@
+metric,value
+compiler,4dd5ebe17713e491e411b8d9e9d78fa85b36abb5
+image,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+baseline_compiled,812
+baseline_own_body,306
+baseline_closure,81
+registry_source,/workspaces/repository/results/wk-final-storage-catalog-20261016T213741Z/registry.json.gz
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0

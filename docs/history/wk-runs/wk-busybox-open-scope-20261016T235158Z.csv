@@ -1,0 +1,19 @@
+metric,value
+revision,f3b8d8801973545ea5b8b2409daec4286bb6bc74
+kernel_build,/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/final-storage-20261016/image
+native_set,/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261016T205113Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def,66fc105c5345336a39749dc8204ae80d17e973d828f37aa460e68ac6e06ad798
+/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/final-storage-20261016/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/final-storage-20261016/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/final-storage-20261016/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/final-storage-20261016/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/final-storage-20261016/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
+/workspaces/repository/results/wk-final-storage-catalog-20261016T213741Z/candidate-definition.json.gz,d66f821206b2e5bf77856dd8d2be083515daf55be58fb2353a3eb91b8fb0da08
