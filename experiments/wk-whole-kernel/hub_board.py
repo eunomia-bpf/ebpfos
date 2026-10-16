@@ -96,7 +96,7 @@ def execution_columns(text):
         text=before.rstrip()+'\n\n'+after.lstrip()
     with extract.open() as stream:rows=list(csv.DictReader(stream))
     lines=[EXECUTION_START,'',
-        '| Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |',
+        '| Scope | Linked in place (largest coherent switch) | Running at real entry | Per-call cost against native |',
         '|---|---|---|---|']
     for row in rows:
         linked = row.get('linked_display') or 'unmeasured'

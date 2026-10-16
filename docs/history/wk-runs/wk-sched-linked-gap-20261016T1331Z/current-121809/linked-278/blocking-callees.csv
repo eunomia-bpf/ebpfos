@@ -1,0 +1,15 @@
+scope,callee,functions_blocked,owner,examples
+WK first-stop dependency roots,__schedule,37,P/U/V/SC (actual callee class),"___migrate_enable,__sched_setaffinity,__set_cpus_allowed_ptr_locked"
+WK first-stop dependency roots,sched_balance_rq,37,P/U/V/SC (actual callee class),"___migrate_enable,__sched_setaffinity,__set_cpus_allowed_ptr_locked"
+WK first-stop dependency roots,wake_q_add,37,P/U/V/SC (actual callee class),"___migrate_enable,__sched_setaffinity,__set_cpus_allowed_ptr_locked"
+WK first-stop dependency roots,set_rq_offline,10,P/U/V/SC (actual callee class),"build_sched_domains,cpu_attach_domain,partition_sched_domains"
+WK first-stop dependency roots,set_rq_online,10,P/U/V/SC (actual callee class),"build_sched_domains,cpu_attach_domain,partition_sched_domains"
+WK first-stop dependency roots,do_idle,2,P/U/V/SC (actual callee class),"cpu_startup_entry,play_idle_precise"
+WK first-stop dependency roots,housekeeping_setup,2,P/U/V/SC (actual callee class),"housekeeping_isolcpus_setup,housekeeping_nohz_full_setup"
+WK first-stop dependency roots,sched_clock_init_late,1,P/U/V/SC (actual callee class),__initstub__kmod_build_utility__808_247_sched_clock_init_late7
+WK first-stop dependency roots,sched_show_task,1,P/U/V/SC (actual callee class),show_state_filter
+WK first-stop dependency roots,sysrq_sched_debug_show,1,P/U/V/SC (actual callee class),show_state_filter
+current SCH runtime offer missing body,do_sched_setscheduler,2,SCH / RT,"__x64_sys_sched_setparam,__x64_sys_sched_setscheduler"
+current SCH runtime offer missing body,find_later_rq,1,SCH / RT,select_task_rq_dl
+current SCH runtime offer missing body,find_lowest_rq,1,SCH / RT,select_task_rq_rt
+current SCH runtime offer missing body,pull_dl_task,1,SCH / RT,balance_dl
