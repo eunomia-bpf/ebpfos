@@ -1,0 +1,2 @@
+function,caller,address,bytes,instruction
+get_wchan,proc_pid_wchan,0xffffffff812c1c04,e8a7140000,call   ffffffff812c30b0 <get_wchan>

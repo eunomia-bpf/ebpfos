@@ -4,12 +4,13 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **225/827**;180 logic/42 instrumentation/3 forwarders | 55 originals observed (267-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
+| Target kernel/sched | **230/827**; prior225 classification:180 logic/42 instrumentation/3 forwarders | 55 originals observed (267-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
 | VFS core fs/*.c | **5/1,684** | 4 observed (267-entry cohort) | Unmeasured per function |
-| Whole image (same scoped switch) | **267/20,965**;225 scheduler/42 other modules | 85 observed (267-entry cohort) | 267 cohort unmeasured; separate memory entry30→40/30ns by branch (observed) |
-| BusyBox paths | **68/1,012** | 55 members observed (267-entry cohort) | Unmeasured per function |
+| Whole image (same scoped switch) | **272/20,965**;230 scheduler/42 other modules | 85 observed (267-entry cohort) | 267 cohort unmeasured; separate memory entry30→40/30ns by branch (observed) |
+| BusyBox paths | **69/1,012** | 55 members observed (267-entry cohort) | Unmeasured per function |
 
-Installed:SCH267;12 logic/0 wrapper arrivals versus255. EV267 observes85 total/55 scheduler originals/55 canonical BusyBox members/4 VFS;6 of13 arrivals sinceEV254 execute. Ordinary BusyBox0.946–1.018×/accounting1.310–1.595×native are workload ratios; RR ranking reverses across repeats. Whole-cohort per-call costs remain unmeasured. Older224 scheduler and separate memory30→40/30ns observed spans retain their contexts. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Prior installation/EV scope:SCH267;12 logic/0 wrapper arrivals versus255. EV267 observes85 total/55 scheduler originals/55 canonical BusyBox members/4 VFS;6 of13 arrivals sinceEV254 execute. Ordinary BusyBox0.946–1.018×/accounting1.310–1.595×native are workload ratios; RR ranking reverses across repeats. Whole-cohort per-call costs remain unmeasured. Older224 scheduler and separate memory30→40/30ns observed spans retain their contexts. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest RT switch:272 linked together (+5),230 scheduler/42 other modules;69 canonical BusyBox members. All5 newly ready guarded scheduler functions share one arrival journal after267 retained resident rows on the same image/controller. Native/normal/forced-failure KVM restores272/passes5,726 entry checks and every complete BusyBox body matches native, with zero load/cold/controller errors. Current source hits/state differentials/costs remain unmeasured; no timing study. EV267 observations above keep their original scope. [RT evidence/CSVs](../rt-live/ready272-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

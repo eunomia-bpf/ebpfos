@@ -1,0 +1,6 @@
+function,module,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+get_wchan,kernel/sched,176,176,True,True
+dequeue_task_fair,kernel/sched,368,368,True,True
+prio_changed_fair,kernel/sched,168,168,True,True
+switched_to_fair,kernel/sched,352,352,True,True
+swake_up_all_locked,kernel/sched,160,160,True,True

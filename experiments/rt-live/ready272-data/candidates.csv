@@ -1,0 +1,6 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,offered_update,offered_update_accepted,stage,load_first,load_second,offered_cold_link,reason
+get_wchan,kernel/sched/core.c,True,True,True,False,False,False,,,0,0,0,
+dequeue_task_fair,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,0,
+prio_changed_fair,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,0,
+switched_to_fair,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,0,
+swake_up_all_locked,kernel/sched/swait.c,True,True,True,False,False,False,,,0,0,0,
