@@ -1,0 +1,12 @@
+offer,function,component_index,tag
+prior-refused,update_deadline,0,arg:untrusted
+prior-refused,update_deadline,1,arg:trusted
+prior-refused,update_deadline,1,arg:nullable
+prior-refused,avg_vruntime,0,arg:trusted
+prior-refused,avg_vruntime,0,arg:nullable
+fresh-offer,update_deadline,0,arg:trusted
+fresh-offer,update_deadline,0,arg:nullable
+fresh-offer,update_deadline,1,arg:trusted
+fresh-offer,update_deadline,1,arg:nullable
+fresh-offer,avg_vruntime,0,arg:trusted
+fresh-offer,avg_vruntime,0,arg:nullable

@@ -1,0 +1,3 @@
+stage,error,guests
+host intake assertion,inherited recipe assumed no new BusyBox members; update_deadline is canonical member,0
+dependent host guest preparation,runner started before failed setup was inspected; missing controller prevented launch,0

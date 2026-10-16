@@ -1,0 +1,2 @@
+function,module,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+update_deadline,kernel/sched,768,768,False,False

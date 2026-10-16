@@ -1,0 +1,3 @@
+function,caller,address,bytes,instruction
+update_deadline,yield_task_fair,0xffffffff8120f706,e9b5210000,jmp    ffffffff812118c0 <update_deadline>
+update_deadline,update_curr,0xffffffff812117d6,e8e5000000,call   ffffffff812118c0 <update_deadline>

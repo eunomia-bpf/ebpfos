@@ -1,0 +1,7 @@
+root,function,form,symbol_present,instructions,bytes
+update_deadline,update_deadline,jit,True,58,183
+update_deadline,avg_vruntime,jit,True,126,431
+update_deadline,avg_vruntime,native,True,50,159
+update_deadline,avg_vruntime,execution-native,True,50,159
+update_deadline,update_deadline,native,True,27,94
+update_deadline,update_deadline,execution-native,True,27,94
