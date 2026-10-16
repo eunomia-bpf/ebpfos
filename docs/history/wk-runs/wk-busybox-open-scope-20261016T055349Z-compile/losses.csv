@@ -1,0 +1,8 @@
+function,compiled,previous_compiled,change,cause,owner,diagnostic
+alloc_empty_file,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage
+d_splice_alias_ops,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage
+dup_mm_exe_file,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage
+flush_tlb_one_user,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage
+i8042_handle_data,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage
+note_interrupt,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage
+pte_alloc_one,False,True,lost,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,LLVM ERROR: live Linux allocation lacks real kernel storage

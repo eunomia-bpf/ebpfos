@@ -1,0 +1,7 @@
+# BusyBox root compilation checkpoint
+
+**877/1012 roots compiled.** Against 538 preceding compilations: 346 gains/7 losses. Own-body admission and closure remain **pending**. This is joined host compilation feedback, with no new compiler or KVM calls for the extract. Default unchecked admission flags in this checkpoint are not admission losses.
+
+[Every root](functions.csv), [compile losses](losses.csv), [counts](counts.csv), [cause-ranked groups](root-causes.csv) and [owner totals](root-owners.csv) read `results/wk-busybox-open-scope-20261016T055349Z/root-compile-checkpoint.json.gz` and the actual compiler diagnostics under `compile/`. The snapshot is captured only after the entire compressed root table can be read and all 1012 canonical names have joined. Dependency-not-compiled load/closure counts are pending, not zero. Additional real callee compilation and verification continue; no placeholder bodies satisfy dependencies. Uncompiled owners: U 116; P 11; V 5; SC 3.
+
+Compiler `523bda0f745c40e887c8261ef73e5bf7b7c6cfea`, matching image `4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a`. The preceding cohort is `wk-busybox-open-scope-20261016T025403Z`. Recorded identities determine which compiler, image and boundary inputs changed; this pair alone does not isolate one compiler rule. Normalized cause alone determines rank; owners are a breakdown. Full verifier and closure results will supersede this partial phase.

@@ -1,0 +1,235 @@
+function,kind,now_compiled,current_compiler_cause
+___migrate_enable,scheduler logic and initialization,True,compiled; verifier pending
+___task_rq_lock,scheduler logic and initialization,True,compiled; verifier pending
+__balance_push_cpu_stop,scheduler logic and initialization,True,compiled; verifier pending
+__dl_server_attach_root,scheduler logic and initialization,True,compiled; verifier pending
+__finish_swait,scheduler logic and initialization,True,compiled; verifier pending
+__prepare_to_swait,scheduler logic and initialization,True,compiled; verifier pending
+__sched_clock_work,scheduler logic and initialization,True,compiled; verifier pending
+__sched_setscheduler,scheduler logic and initialization,True,compiled; verifier pending
+__schedule_bug,scheduler logic and initialization,True,compiled; verifier pending
+__set_cpus_allowed_ptr_locked,scheduler logic and initialization,True,compiled; verifier pending
+__trace_set_current_state,trace-forwarding wrappers,True,compiled; verifier pending
+__update_idle_core,scheduler logic and initialization,True,compiled; verifier pending
+__x64_sys_nice,scheduler logic and initialization,True,compiled; verifier pending
+__x64_sys_sched_getscheduler,scheduler logic and initialization,True,compiled; verifier pending
+__x64_sys_sched_rr_get_interval,scheduler logic and initialization,True,compiled; verifier pending
+__x64_sys_sched_setattr,scheduler logic and initialization,True,compiled; verifier pending
+_raw_spin_rq_lock_irqsave,scheduler logic and initialization,True,compiled; verifier pending
+_task_rq_lock,scheduler logic and initialization,True,compiled; verifier pending
+active_load_balance_cpu_stop,scheduler logic and initialization,True,compiled; verifier pending
+asym_cpu_capacity_scan,scheduler logic and initialization,True,compiled; verifier pending
+balance_push,scheduler logic and initialization,True,compiled; verifier pending
+balance_push_set,scheduler logic and initialization,True,compiled; verifier pending
+bit_wait,scheduler logic and initialization,True,compiled; verifier pending
+bit_wait_io,scheduler logic and initialization,True,compiled; verifier pending
+bit_wait_timeout,scheduler logic and initialization,True,compiled; verifier pending
+build_sched_domains,scheduler logic and initialization,True,compiled; verifier pending
+call_cpuidle,scheduler logic and initialization,True,compiled; verifier pending
+can_migrate_task,scheduler logic and initialization,True,compiled; verifier pending
+can_nice,scheduler logic and initialization,True,compiled; verifier pending
+check_same_owner,scheduler logic and initialization,True,compiled; verifier pending
+cpu_attach_domain,scheduler logic and initialization,True,compiled; verifier pending
+cpu_curr_snapshot,scheduler logic and initialization,True,compiled; verifier pending
+cpu_startup_entry,scheduler logic and initialization,True,compiled; verifier pending
+cpu_util,scheduler logic and initialization,True,compiled; verifier pending
+cpudl_find,scheduler logic and initialization,True,compiled; verifier pending
+cpudl_init,scheduler logic and initialization,True,compiled; verifier pending
+cpupri_find_fitness,scheduler logic and initialization,True,compiled; verifier pending
+cpupri_init,scheduler logic and initialization,True,compiled; verifier pending
+cpupri_set,scheduler logic and initialization,True,compiled; verifier pending
+default_idle_call,scheduler logic and initialization,True,compiled; verifier pending
+dequeue_entities,scheduler logic and initialization,True,compiled; verifier pending
+dequeue_pushable_dl_task,scheduler logic and initialization,True,compiled; verifier pending
+dequeue_pushable_task,scheduler logic and initialization,True,compiled; verifier pending
+dequeue_rt_stack,scheduler logic and initialization,True,compiled; verifier pending
+dequeue_task_idle,scheduler logic and initialization,True,compiled; verifier pending
+dl_add_task_root_domain,scheduler logic and initialization,True,compiled; verifier pending
+dl_bw_manage,scheduler logic and initialization,True,compiled; verifier pending
+dl_clear_root_domain,scheduler logic and initialization,True,compiled; verifier pending
+dl_cpuset_cpumask_can_shrink,scheduler logic and initialization,True,compiled; verifier pending
+dl_rq_change_utilization,scheduler logic and initialization,True,compiled; verifier pending
+dl_server_apply_params,scheduler logic and initialization,True,compiled; verifier pending
+dl_task_check_affinity,scheduler logic and initialization,True,compiled; verifier pending
+dl_task_offline_migration,scheduler logic and initialization,True,compiled; verifier pending
+dl_task_timer,scheduler logic and initialization,True,compiled; verifier pending
+do_sched_setscheduler,scheduler logic and initialization,True,compiled; verifier pending
+do_sched_yield,scheduler logic and initialization,True,compiled; verifier pending
+do_task_dead,scheduler logic and initialization,True,compiled; verifier pending
+do_wait_intr,scheduler logic and initialization,True,compiled; verifier pending
+do_wait_intr_irq,scheduler logic and initialization,True,compiled; verifier pending
+double_rq_lock,scheduler logic and initialization,True,compiled; verifier pending
+enqueue_pushable_dl_task,scheduler logic and initialization,True,compiled; verifier pending
+enqueue_pushable_task,scheduler logic and initialization,True,compiled; verifier pending
+find_get_task,scheduler logic and initialization,True,compiled; verifier pending
+find_later_rq,scheduler logic and initialization,True,compiled; verifier pending
+find_lowest_rq,scheduler logic and initialization,True,compiled; verifier pending
+finish_swait,scheduler logic and initialization,True,compiled; verifier pending
+finish_task_switch,scheduler logic and initialization,True,compiled; verifier pending
+finish_wait,scheduler logic and initialization,True,compiled; verifier pending
+get_push_task,scheduler logic and initialization,True,compiled; verifier pending
+get_wchan,scheduler logic and initialization,True,compiled; verifier pending
+group_balance_cpu,scheduler logic and initialization,True,compiled; verifier pending
+housekeeping_init,scheduler logic and initialization,False,native-boundary: outside module function lacks a checked native binding
+housekeeping_setup,scheduler logic and initialization,False,native-boundary: outside module function lacks a checked native binding
+idle_inject_timer_fn,scheduler logic and initialization,True,compiled; verifier pending
+inactive_task_timer,scheduler logic and initialization,True,compiled; verifier pending
+init_idle,scheduler logic and initialization,True,compiled; verifier pending
+init_sched_dl_class,scheduler logic and initialization,True,compiled; verifier pending
+init_sched_fair_class,scheduler logic and initialization,True,compiled; verifier pending
+init_sched_rt_class,scheduler logic and initialization,True,compiled; verifier pending
+init_wait_entry,scheduler logic and initialization,True,compiled; verifier pending
+init_wait_var_entry,scheduler logic and initialization,True,compiled; verifier pending
+io_schedule,scheduler logic and initialization,True,compiled; verifier pending
+io_schedule_finish,scheduler logic and initialization,True,compiled; verifier pending
+io_schedule_prepare,scheduler logic and initialization,True,compiled; verifier pending
+io_schedule_timeout,scheduler logic and initialization,True,compiled; verifier pending
+kick_process,scheduler logic and initialization,True,compiled; verifier pending
+local_clock,scheduler logic and initialization,True,compiled; verifier pending
+migrate_disable,scheduler logic and initialization,True,compiled; verifier pending
+migrate_enable,scheduler logic and initialization,True,compiled; verifier pending
+migrate_task_rq_dl,scheduler logic and initialization,True,compiled; verifier pending
+migration_cpu_stop,scheduler logic and initialization,True,compiled; verifier pending
+move_queued_task,scheduler logic and initialization,True,compiled; verifier pending
+nr_context_switches,scheduler logic and initialization,True,compiled; verifier pending
+nr_iowait,scheduler logic and initialization,True,compiled; verifier pending
+nr_running,scheduler logic and initialization,True,compiled; verifier pending
+out_of_line_wait_on_bit,scheduler logic and initialization,True,compiled; verifier pending
+out_of_line_wait_on_bit_lock,scheduler logic and initialization,True,compiled; verifier pending
+out_of_line_wait_on_bit_timeout,scheduler logic and initialization,True,compiled; verifier pending
+partition_sched_domains,scheduler logic and initialization,True,compiled; verifier pending
+perf_trace_ipi_send_cpu,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_ipi_send_cpumask,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_stop,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_stop_ret,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_work_execute_end,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_work_execute_start,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_kthread_work_queue_work,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_migrate_task,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_pi_setprio,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_prepare_exec,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_exec,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_exit,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_fork,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_template,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_process_wait,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_stat_runtime,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_switch,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_wake_idle_without_ipi,tracepoint/perf instrumentation,False,native-boundary: outside module function lacks a checked native binding
+perf_trace_sched_wakeup_template,tracepoint/perf instrumentation,True,compiled; verifier pending
+pick_next_task_fair,scheduler logic and initialization,True,compiled; verifier pending
+pick_task_rt,scheduler logic and initialization,True,compiled; verifier pending
+play_idle_precise,scheduler logic and initialization,True,compiled; verifier pending
+preempt_schedule_common,scheduler logic and initialization,True,compiled; verifier pending
+preempt_schedule_irq,scheduler logic and initialization,True,compiled; verifier pending
+preempt_schedule_notrace,scheduler logic and initialization,True,compiled; verifier pending
+prepare_to_swait_event,scheduler logic and initialization,True,compiled; verifier pending
+prepare_to_swait_exclusive,scheduler logic and initialization,True,compiled; verifier pending
+prepare_to_wait,scheduler logic and initialization,True,compiled; verifier pending
+prepare_to_wait_event,scheduler logic and initialization,True,compiled; verifier pending
+prepare_to_wait_exclusive,scheduler logic and initialization,True,compiled; verifier pending
+print_cfs_rq,scheduler logic and initialization,True,compiled; verifier pending
+print_cfs_stats,scheduler logic and initialization,True,compiled; verifier pending
+print_rt_stats,scheduler logic and initialization,True,compiled; verifier pending
+pull_dl_task,scheduler logic and initialization,True,compiled; verifier pending
+pull_rt_task,scheduler logic and initialization,True,compiled; verifier pending
+push_cpu_stop,scheduler logic and initialization,True,compiled; verifier pending
+push_dl_task,scheduler logic and initialization,True,compiled; verifier pending
+push_rt_task,scheduler logic and initialization,True,compiled; verifier pending
+raw_spin_rq_lock_nested,scheduler logic and initialization,True,compiled; verifier pending
+raw_spin_rq_trylock,scheduler logic and initialization,True,compiled; verifier pending
+resched_cpu,scheduler logic and initialization,True,compiled; verifier pending
+rq_attach_root,scheduler logic and initialization,True,compiled; verifier pending
+rq_offline_dl,scheduler logic and initialization,True,compiled; verifier pending
+rq_offline_fair,scheduler logic and initialization,True,compiled; verifier pending
+rq_offline_rt,scheduler logic and initialization,True,compiled; verifier pending
+rq_online_dl,scheduler logic and initialization,True,compiled; verifier pending
+rq_online_fair,scheduler logic and initialization,True,compiled; verifier pending
+rq_online_rt,scheduler logic and initialization,True,compiled; verifier pending
+rt_mutex_post_schedule,scheduler logic and initialization,True,compiled; verifier pending
+rt_mutex_pre_schedule,scheduler logic and initialization,True,compiled; verifier pending
+rt_mutex_schedule,scheduler logic and initialization,True,compiled; verifier pending
+rto_next_cpu,scheduler logic and initialization,True,compiled; verifier pending
+rto_push_irq_work_func,scheduler logic and initialization,True,compiled; verifier pending
+sched_balance_find_dst_cpu,scheduler logic and initialization,True,compiled; verifier pending
+sched_balance_rq,scheduler logic and initialization,False,codegen: BPF stack limit exceeded
+sched_balance_softirq,scheduler logic and initialization,True,compiled; verifier pending
+sched_clock_cpu,scheduler logic and initialization,True,compiled; verifier pending
+sched_cpu_activate,scheduler logic and initialization,True,compiled; verifier pending
+sched_cpu_deactivate,scheduler logic and initialization,True,compiled; verifier pending
+sched_cpu_dying,scheduler logic and initialization,True,compiled; verifier pending
+sched_dl_do_global,scheduler logic and initialization,True,compiled; verifier pending
+sched_dl_global_validate,scheduler logic and initialization,True,compiled; verifier pending
+sched_dl_overflow,scheduler logic and initialization,True,compiled; verifier pending
+sched_domains_mutex_lock,scheduler logic and initialization,True,compiled; verifier pending
+sched_domains_mutex_unlock,scheduler logic and initialization,True,compiled; verifier pending
+sched_exec,scheduler logic and initialization,True,compiled; verifier pending
+sched_fork,scheduler logic and initialization,True,compiled; verifier pending
+sched_get_rd,scheduler logic and initialization,True,compiled; verifier pending
+sched_getaffinity,scheduler logic and initialization,True,compiled; verifier pending
+sched_init_debug,scheduler logic and initialization,True,compiled; verifier pending
+sched_init_dl_servers,scheduler logic and initialization,True,compiled; verifier pending
+sched_init_granularity,scheduler logic and initialization,True,compiled; verifier pending
+sched_setaffinity,scheduler logic and initialization,True,compiled; verifier pending
+sched_ttwu_pending,scheduler logic and initialization,True,compiled; verifier pending
+sched_update_asym_prefer_cpu,scheduler logic and initialization,True,compiled; verifier pending
+sched_update_scaling,scheduler logic and initialization,True,compiled; verifier pending
+sched_use_asym_prio,scheduler logic and initialization,True,compiled; verifier pending
+schedule,scheduler logic and initialization,True,compiled; verifier pending
+schedule_idle,scheduler logic and initialization,True,compiled; verifier pending
+schedule_preempt_disabled,scheduler logic and initialization,True,compiled; verifier pending
+schedule_tail,scheduler logic and initialization,True,compiled; verifier pending
+sd_degenerate,scheduler logic and initialization,True,compiled; verifier pending
+select_fallback_rq,scheduler logic and initialization,True,compiled; verifier pending
+select_idle_core,scheduler logic and initialization,True,compiled; verifier pending
+select_task_rq,scheduler logic and initialization,True,compiled; verifier pending
+select_task_rq_dl,scheduler logic and initialization,True,compiled; verifier pending
+select_task_rq_fair,scheduler logic and initialization,True,compiled; verifier pending
+select_task_rq_rt,scheduler logic and initialization,True,compiled; verifier pending
+set_cpus_allowed_common,scheduler logic and initialization,True,compiled; verifier pending
+set_cpus_allowed_dl,scheduler logic and initialization,True,compiled; verifier pending
+set_task_max_allowed_capacity,scheduler logic and initialization,True,compiled; verifier pending
+show_state_filter,scheduler logic and initialization,True,compiled; verifier pending
+start_dl_timer,scheduler logic and initialization,True,compiled; verifier pending
+sugov_exit,scheduler logic and initialization,True,compiled; verifier pending
+sugov_init,scheduler logic and initialization,True,compiled; verifier pending
+sugov_limits,scheduler logic and initialization,True,compiled; verifier pending
+sugov_start,scheduler logic and initialization,True,compiled; verifier pending
+sugov_stop,scheduler logic and initialization,True,compiled; verifier pending
+sugov_update_shared,scheduler logic and initialization,True,compiled; verifier pending
+sugov_work,scheduler logic and initialization,True,compiled; verifier pending
+switched_to_dl,scheduler logic and initialization,True,compiled; verifier pending
+task_contending,scheduler logic and initialization,True,compiled; verifier pending
+task_non_contending,scheduler logic and initialization,True,compiled; verifier pending
+tell_cpu_to_push,scheduler logic and initialization,True,compiled; verifier pending
+thread_group_cputime,scheduler logic and initialization,True,compiled; verifier pending
+trace_event_raw_event_ipi_send_cpu,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_ipi_send_cpumask,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_kthread_stop,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_kthread_stop_ret,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_kthread_work_execute_end,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_kthread_work_execute_start,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_kthread_work_queue_work,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_migrate_task,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_pi_setprio,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_prepare_exec,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_process_exec,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_process_exit,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_process_fork,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_process_template,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_process_wait,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_stat_runtime,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_switch,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_wake_idle_without_ipi,tracepoint/perf instrumentation,True,compiled; verifier pending
+trace_event_raw_event_sched_wakeup_template,tracepoint/perf instrumentation,True,compiled; verifier pending
+try_to_wake_up,scheduler logic and initialization,True,compiled; verifier pending
+ttwu_do_activate,scheduler logic and initialization,True,compiled; verifier pending
+update_group_capacity,scheduler logic and initialization,True,compiled; verifier pending
+update_sched_domain_debugfs,scheduler logic and initialization,True,compiled; verifier pending
+wait_for_common,scheduler logic and initialization,True,compiled; verifier pending
+wait_for_common_io,scheduler logic and initialization,True,compiled; verifier pending
+wait_task_inactive,scheduler logic and initialization,True,compiled; verifier pending
+wait_woken,scheduler logic and initialization,True,compiled; verifier pending
+wake_up_if_idle,scheduler logic and initialization,True,compiled; verifier pending
+wake_up_q,scheduler logic and initialization,True,compiled; verifier pending
+yield,scheduler logic and initialization,True,compiled; verifier pending

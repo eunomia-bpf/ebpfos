@@ -43,3 +43,13 @@ ordinary unit preparation succeed; all827 bodies remain. An invocation of
 the unchanged strict importer still refuses the same `SEQ_printf` prototype.
 Global catalog preparation and final per-unit import checks are different
 stages; passing the former establishes no root compilation or admission.
+
+The [first complete827-root compiler checkpoint after these repairs](../history/wk-runs/wk-sched-compiler-refresh-20261016T062409Z/sched-compile/analysis.md)
+records778 compiled versus562 in032528Z:216 gains/0 losses, with195 logic,
+20 instrumentation and1 trace-forwarder compilation gains. These are not
+own-body or real-entry admissions. Of234 earlier missing-frame-input stops,
+213 now compile;20 reach an outside-binding refusal and1 reaches the unchanged
+BPF stack limit. The49 current compiler stops are23 storage,22 outside
+bindings,2 typed/aligned pointer exchanges,1 stack limit and1 native ABI.
+The compiler cohort includes P's per-unit frame repair and the global
+preparation fixes; this paired count does not isolate one patch's effect.

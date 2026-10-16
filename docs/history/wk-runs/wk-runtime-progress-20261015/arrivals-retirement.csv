@@ -1,0 +1,3 @@
+path,allocated_bytes
+.build/wk-whole-kernel/arrivals-readback-0700,3239936
+.build/wk-whole-kernel/px2-readback-0700,663552

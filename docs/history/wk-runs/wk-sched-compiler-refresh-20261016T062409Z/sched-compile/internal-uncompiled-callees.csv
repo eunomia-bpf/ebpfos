@@ -1,0 +1,13 @@
+callee,functions,examples,state,compiler_cause,owner
+__schedule,649,___migrate_enable;___task_rq_lock;__balance_callbacks,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+enqueue_task_dl,649,___migrate_enable;___task_rq_lock;__balance_callbacks,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+replenish_dl_entity,649,___migrate_enable;___task_rq_lock;__balance_callbacks,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+sched_balance_rq,649,___migrate_enable;___task_rq_lock;__balance_callbacks,not compiled,codegen: BPF stack limit exceeded,U
+wake_q_add,649,___migrate_enable;___task_rq_lock;__balance_callbacks,not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+set_rq_offline,7,build_sched_domains;cpu_attach_domain;partition_sched_domains,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+set_rq_online,7,build_sched_domains;cpu_attach_domain;partition_sched_domains,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+do_idle,2,cpu_startup_entry;play_idle_precise,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+housekeeping_setup,2,housekeeping_isolcpus_setup;housekeeping_nohz_full_setup,not compiled,native-boundary: outside module function lacks a checked native binding,P
+sched_clock_init_late,1,__initstub__kmod_build_utility__808_247_sched_clock_init_late7,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+sched_show_task,1,show_state_filter,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+sysrq_sched_debug_show,1,show_state_filter,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U

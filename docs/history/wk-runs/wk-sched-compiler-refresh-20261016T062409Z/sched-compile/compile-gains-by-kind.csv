@@ -1,0 +1,5 @@
+kind,functions,previous_compiled,current_compiled,compiled_gains,compiled_losses,new_own_body_credit,new_real_entry_credit
+trace-forwarding wrappers,42,41,42,1,0,pending,0
+tracepoint/perf instrumentation,173,134,154,20,0,pending,0
+boot initstub wrappers,8,4,4,0,0,pending,0
+scheduler logic and initialization,604,383,578,195,0,pending,0
