@@ -1,0 +1,5 @@
+arm,module_rc,control_rc,case_rows,errors,unreleased_reference_refused,missing_CAP_SYS_BOOT_refused,target_effect_source
+native,0,0,96,0,False,False,historical driver models 3 target effects; real KF_DESTRUCTIVE frontend flags
+indexed,0,0,384,0,False,False,historical driver models 3 target effects; real KF_DESTRUCTIVE frontend flags
+unreleased,0,5,0,0,True,False,historical driver models 3 target effects; real KF_DESTRUCTIVE frontend flags
+no-boot,0,5,0,0,False,True,historical driver models 3 target effects; real KF_DESTRUCTIVE frontend flags

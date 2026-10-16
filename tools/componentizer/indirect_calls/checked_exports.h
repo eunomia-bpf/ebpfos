@@ -58,8 +58,13 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
   };
   if(auto *mode=requests.get("checked_status");mode && !mode->getAsBoolean())
     report_fatal_error("checked_status must be a boolean");
+  if(auto *mode=requests.get("destructive_dispatch");mode && !mode->getAsBoolean())
+    report_fatal_error("destructive_dispatch must be a boolean");
+  bool destructive=requests.getBoolean("destructive_dispatch").value_or(false);
+  if(destructive && requests.getBoolean("checked_status")!=true)
+    report_fatal_error("destructive dispatch requires verifier-visible checked status");
   json::Array rows;unsigned entries=0,references=0;
-  CheckedDispatch dispatch(native,source,requests.getBoolean("checked_status").value_or(false));
+  CheckedDispatch dispatch(native,source,requests.getBoolean("checked_status").value_or(false),0,destructive);
   for(auto &value:*calls) {
     auto *row=value.getAsObject();if(!row)report_fatal_error("malformed checked dispatch request");
     auto id=row->getInteger("prototype");auto *physical=shape(*row);
@@ -126,7 +131,7 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
   }
   for(auto *entry:dispatch.allEntries())
     definitions<<"NATIVE_FUNCTION("<<entry->getName()<<", "<<entry->getName()<<", "
-      <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
+      <<dispatch.registrationFlags(*entry)<<")\n";
   for(auto &[name,entry]:dispatch.references)
     definitions<<"NATIVE_FUNCTION("<<entry->getName()<<", "<<entry->getName()<<", 0)\n";
   return json::Object{{"dispatch_entries",entries},{"reference_entries",references},{"entries",std::move(rows)}};

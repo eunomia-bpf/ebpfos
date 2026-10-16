@@ -20,7 +20,8 @@ static const char *getName(const void *b,unsigned id) {return btf__name_by_offse
 int main(int argc,char **argv) {
   if(argc!=4 && argc!=5)return 2;
   bool terminal=argc==5 && StringRef(argv[4])=="terminal";
-  bool status=terminal || (argc==5 && StringRef(argv[4])=="status");if(argc==5 && !status)return 2;
+  bool destructive=argc==5 && StringRef(argv[4])=="destructive";
+  bool status=terminal || destructive || (argc==5 && StringRef(argv[4])=="status");if(argc==5 && !status)return 2;
   auto *b=btf__new_empty();assert(b);assert(!btf__set_pointer_size(b,8));
   int integer=btf__add_int(b,"int",4,BTF_INT_SIGNED),word=btf__add_int(b,"long",8,BTF_INT_SIGNED);
   int byte=btf__add_int(b,"char",1,BTF_INT_SIGNED),bytes=btf__add_ptr(b,byte),opaque=btf__add_ptr(b,0);
@@ -149,7 +150,7 @@ int main(int argc,char **argv) {
   if(status)physical.push_back(FunctionType::get(i64,{ptr,ptr,ptr,ptr,i32},false));
   std::ofstream map(argv[3]);map<<"case,prototype,entry\n";
   {
-    ebpfos::CheckedDispatch dispatch(native,source,status);
+    ebpfos::CheckedDispatch dispatch(native,source,status,0,destructive);
     for(unsigned i=0;i<physical.size();++i) {
       auto *entry=dispatch.entry(physical[i],prototypes[i]);require(entry);
       map<<i<<','<<prototypes[i]<<','<<entry->getName().str()<<'\n';

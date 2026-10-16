@@ -1,0 +1,5 @@
+attempt,result,resolution
+first host guard build,missing adjacent checked_dispatch_types.h,Freeze the linear reference header beside its C source;corrected host controls pass
+first KVM module build,objtool rejects local __llvm_retpoline_r11 unannotated call,Emit kernel external retpoline thunk;retain rejected object and command;final four guests pass
+kernel classifier compilation,rc0 with43 repeated context-annotation warnings,Complete compiler stderr retained;no warning-free build claim
+provisional provider inventory,1085 declared entries absent from current native image,Keep all1085 marked unbuilt;P must rebuild matching L1 before WK source use

@@ -1,13 +1,26 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Included by the existing ramfs class driver in a historical diagnostic
- * image. That image has no declared-native effects set: its three explicitly
- * catalogued, exported Linux callbacks have ordinary native contracts.
- * Host controls separately exercise the real guard's stronger-effect refusal.
+ * image without a declared-native effects set. Its optional destructive mode
+ * models that effect on three catalogued core callbacks; the typed frontends
+ * register real KF_DESTRUCTIVE flags. Production reads the native effects set.
  */
 static bool indexed;
 module_param(indexed, bool, 0400);
-static bool proto_native_plain_call(u32 id) { (void)id; return true; }
+static bool destructive;
+module_param(destructive, bool, 0400);
+/* This historical class driver has no native effects registry. Model the
+ * declared privilege effect on its three catalogued core callbacks only;
+ * production classifies actual registered flags in native_set.c.
+ */
+static bool proto_native_destructive_call(u32 id) {
+ const struct btf_type *type=btf_type_by_id(proto_get_btf(),id);
+ const char *name=type ? proto_name(proto_get_btf(),type->name_off) : "";
+ return destructive && (!strcmp(name,"generic_read_dir") ||
+  !strcmp(name,"dcache_dir_lseek") || !strcmp(name,"noop_fsync"));
+}
+static bool proto_native_plain_call(u32 id) { return !proto_native_destructive_call(id); }
 #define ebpfos_native_plain_call proto_native_plain_call
+#define ebpfos_native_destructive_call proto_native_destructive_call
 #undef ebpfos_checked_function
 #define ebpfos_checked_function proto_linear_checked_function
 #define checked_btf linear_btf
@@ -26,6 +39,7 @@ static bool proto_native_plain_call(u32 id) { (void)id; return true; }
 #undef checked_dispatch_init
 #undef ebpfos_checked_function
 #undef ebpfos_native_plain_call
+#undef ebpfos_native_destructive_call
 static int __init checked_dispatch_init(void)
 {
  u64 begin=ktime_get_ns();int error=linear_init();

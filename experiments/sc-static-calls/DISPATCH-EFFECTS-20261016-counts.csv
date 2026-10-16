@@ -1,0 +1,19 @@
+metric,value,scope
+catalog_before,15519,IR addresses
+catalog_after,19789,IR ABI/effect eligibility; not live callable count
+additional_targets,4270,whole native image class
+additional_CORE_targets,1217,frozen CORE membership; overlapping historical reach
+additional_BusyBox_targets,514,1012 executed-function names
+additional_scheduler_targets,276,827 original function names
+scheduler_ops_before,79,current7371-ID image catalog
+scheduler_ops_after,90,IR eligibility; production image pending
+effect_barriers_removed_from_ops_eligibility,11,KF_DESTRUCTIVE class
+new_typed_provider_interfaces,1085,all existing registered status interfaces upgraded
+counted_host_controls,820,381+381+17+21+10+10
+original_functions_newly_admitted,0,no new WK source round
+latest_WK_scheduler_compiled,807,ef6e9cbc0 /72623b5c3df3 predates repair
+latest_WK_scheduler_own,291,same completed run
+latest_WK_scheduler_closure,81,same completed run
+latest_WK_scheduler_regressions,0,110548 completed first-stop table
+representative_source_functions,5,shared generic PoC
+representative_source_calls,12,privileged IR interfaces;no originals executed

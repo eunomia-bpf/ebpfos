@@ -1,0 +1,13 @@
+function,source_file,instruction,prototype,entry,status,registered,original_admitted
+__balance_callbacks,kernel-src/kernel/sched/core.c,37,4965,__ebpfos_checked_destructive_status_p4965,typed_dispatch_emitted,False,0
+__balance_callbacks,kernel-src/kernel/sched/core.c,71,4965,__ebpfos_checked_destructive_status_p4965,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/core.c,304,4963,__ebpfos_checked_destructive_status_p4963,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/sched.h,386,4975,__ebpfos_checked_destructive_status_p4975,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/sched.h,391,4977,__ebpfos_checked_destructive_status_p4977,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/core.c,410,4969,__ebpfos_checked_destructive_status_p4969,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/core.c,435,4973,__ebpfos_checked_destructive_status_p4973,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/core.c,441,4971,__ebpfos_checked_destructive_status_p4971,typed_dispatch_emitted,False,0
+__schedule,kernel-src/kernel/sched/core.c,663,4965,__ebpfos_checked_destructive_status_p4965,typed_dispatch_emitted,False,0
+__traceiter_ipi_send_cpu,kernel-src/include/trace/events/ipi.h,20,13451,__ebpfos_checked_destructive_status_p13451,typed_dispatch_emitted,False,0
+__resched_curr,kernel-src/arch/x86/include/asm/smp.h,136,821,__ebpfos_checked_destructive_status_p821,typed_dispatch_emitted,False,0
+__set_cpus_allowed_ptr_locked,kernel-src/kernel/sched/core.c,133,4985,__ebpfos_checked_destructive_status_p4985,typed_dispatch_emitted,False,0

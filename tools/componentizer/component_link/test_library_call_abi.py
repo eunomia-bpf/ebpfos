@@ -48,6 +48,7 @@ def main():
         print(f'{name},{process.returncode},{reason or "compatible"}', flush=True)
 
     for name, rejected in [('__ebpfos_checked_status_p4990', True),
+                           ('__ebpfos_checked_destructive_status_p4990', True),
                            ('__ebpfos_checked_p4990', True),
                            ('__ebpfos_function_ref_native', False),
                            ('ordinary_native', False)]:

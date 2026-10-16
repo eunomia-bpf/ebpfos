@@ -7,7 +7,15 @@
 #include <fstream>
 int main(int argc,char **argv) {
   if(argc==3) {
-    if(StringRef(argv[2])=="source-bindings")ebpfos::native_set::read(argv[1]);
+    if(StringRef(argv[2])=="effect-flags") {
+      StringRef name="__ebpfos_checked_destructive_status_p1";
+      for(auto flags:{"KF_DESTRUCTIVE","0 | KF_DESTRUCTIVE","KF_DESTRUCTIVE | KF_RET_NULL"})
+        if(!checkedEntryFlags(name,flags))return 1;
+      for(auto flags:{"0","KF_RET_NULL","KF_DESTRUCTIVE | KF_ACQUIRE","KF_DESTRUCTIVE | KF_RELEASE",
+                      "KF_DESTRUCTIVE | KF_SLEEPABLE","KF_DESTRUCTIVE | KF_RCU","UNKNOWN"})
+        if(checkedEntryFlags(name,flags))return 1;
+      outs()<<"destructive_registration_controls=10\n";
+    } else if(StringRef(argv[2])=="source-bindings")ebpfos::native_set::read(argv[1]);
     else if(StringRef(argv[2])=="checked-bindings") {
       auto list=checkedRegistrations(argv[1]);
       json::Object bindings;

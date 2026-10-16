@@ -19,11 +19,15 @@ def main():
     parser.add_argument('--linear-source', type=Path, required=True)
     parser.add_argument('--status-object', type=Path)
     parser.add_argument('--status-definitions', type=Path)
+    parser.add_argument('--destructive', action='store_true')
+    parser.add_argument('--repository', type=Path, help='borrow this checkout kernel build and guest transport from a frozen test snapshot')
     args = parser.parse_args()
     assert bool(args.status_object) == bool(args.status_definitions)
+    assert not args.destructive or args.status_object
     here = Path(__file__).resolve().parent
-    root = here.parents[2]
-    fixture = root/'experiments/proto/btf-checked-file-dispatch'
+    snapshot = here.parents[2]
+    root = args.repository.resolve() if args.repository else snapshot
+    fixture = snapshot/'experiments/proto/btf-checked-file-dispatch'
     native = root/'.build/kvm-test-kernel-x86_64'
     out, work = args.out.resolve(), args.build.resolve()
     out.mkdir(exist_ok=False)
@@ -46,9 +50,9 @@ def main():
         'probe.c': fixture/'probe.c', 'abi.h': fixture/'abi.h',
         'checked_dispatch.c': here/'checked_index_probe.inc',
         'linear.c': args.linear_source.resolve(),
-        'index_guard.c': root/'kernel/kernel/ebpfos/checked_dispatch.c',
-        'checked_dispatch_types.h': root/'kernel/kernel/ebpfos/checked_dispatch_types.h',
-        'checked_dispatch_index.h': root/'kernel/kernel/ebpfos/checked_dispatch_index.h',
+        'index_guard.c': snapshot/'kernel/kernel/ebpfos/checked_dispatch.c',
+        'checked_dispatch_types.h': snapshot/'kernel/kernel/ebpfos/checked_dispatch_types.h',
+        'checked_dispatch_index.h': snapshot/'kernel/kernel/ebpfos/checked_dispatch_index.h',
     }
     for name, source in sources.items():
         shutil.copyfile(source, module/name)
@@ -82,7 +86,8 @@ def main():
     packed(out/'context.json.gz', json.dumps(dict(image=str(image),
         image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
         scope=('existing three ramfs callbacks; product status entries through typed C test frontends; separate native/checked/unreleased KVM' if args.status_object else 'existing three ramfs callbacks; separate native/linear/indexed KVM'),
-        native_effects='historical image; explicit three-function ordinary C-ABI catalog; no declared-native effects set',
+        native_effects=('historical image; explicit three-function C-ABI catalog; driver models their destructive effect; typed frontends register real KF_DESTRUCTIVE' if args.destructive else
+          'historical image; explicit three-function ordinary C-ABI catalog; no declared-native effects set'),
         compiler=subprocess.check_output(['clang-18', '--version'], text=True).splitlines()[0])).encode())
     transport = root/'experiments/proto/percpu-gs-origin/run.py'
     spec = importlib.util.spec_from_file_location('transport', transport)
@@ -95,19 +100,24 @@ def main():
             ('core', 'core_kernel_text'), ('symbol_lookup', 'kallsyms_lookup'), ('lookup_name', 'kallsyms_lookup_name')]
     for key, symbol in keys:
         base.append(key+'_address=$(/bin/busybox awk \'$3=="'+symbol+'"{print "0x"$1}\' /proc/kallsyms)')
-    for label in (('native', 'indexed', 'unreleased') if args.status_object else ('native', 'linear', 'indexed')):
+    labels=('native', 'indexed', 'unreleased', 'no-boot') if args.destructive else (
+        ('native', 'indexed', 'unreleased') if args.status_object else ('native', 'linear', 'indexed'))
+    for label in labels:
         load = '/bin/busybox insmod /probe.ko indexed='+str(int(label in ('indexed', 'unreleased')))+' '
         load += ' '.join(key+'_address="$'+key+'_address"' for key, _ in keys)+' > /output/module.log 2>&1'
+        if args.destructive:load=load.replace(' > /output/module.log',' destructive=1 > /output/module.log')
         commands = base+[load, 'echo $? > /output/module.rc',
-            '/control '+('native' if label == 'native' else 'compiled')+' > /output/cases.csv 2> /output/control.log',
+            '/control '+('native' if label == 'native' else 'no-boot' if label == 'no-boot' else 'compiled')+' > /output/cases.csv 2> /output/control.log',
             'echo $? > /output/control.rc']
         guest.guest(out, work, image, {'control':work/'control', 'caller.o':work/('unreleased.o' if label == 'unreleased' else 'caller.o'),
                     'probe.ko':module/'probe.ko'}, '\n'.join(commands), label)
         for name in ('module', 'control'):
-            expected = b'5' if label == 'unreleased' and name == 'control' else b'0'
+            expected = b'5' if label in ('unreleased','no-boot') and name == 'control' else b'0'
             assert gzip.decompress((out/label/(name+'.rc.gz')).read_bytes()).strip() == expected, label+' '+name
         if label == 'unreleased':
             assert b'Unreleased reference' in gzip.decompress((out/label/'verifier.log.gz').read_bytes())
+        if label == 'no-boot':
+            assert b'destructive kfunc calls require CAP_SYS_BOOT' in gzip.decompress((out/label/'verifier.log.gz').read_bytes())
         print(label+' KVM complete', flush=True)
 
 

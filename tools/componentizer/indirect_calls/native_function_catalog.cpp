@@ -22,7 +22,12 @@ int main(int argc,char **argv) {
   if(argc>=3 && StringRef(argv[1])=="--native-btf") {
     nativeBtf=argv[2];argc-=2;argv+=2;
   }
-  if((extend && argc!=6 && argc!=7) ||
+  bool destructive=argc>=2 && StringRef(argv[1])=="--destructive-dispatch";
+  if(destructive){--argc;++argv;}
+  bool upgrade=argc>=2 && StringRef(argv[1])=="--upgrade-status";
+  if(upgrade){--argc;++argv;}
+  if((extend && argc!=6 && argc!=7) || (destructive && argc!=6 && argc!=7) ||
+     (upgrade && (!destructive || argc!=7)) ||
      (nativeBtf && argc>=2 && (StringRef(argv[1])=="--prototype-only" ||
                               StringRef(argv[1])=="--retain-boundary"))) {
     errs()<<"native BTF/extension options require the ordinary catalog interface\n";return 2;
@@ -78,6 +83,8 @@ int main(int argc,char **argv) {
     errs()<<"       native-function-catalog --prototype-only SOURCE_UNIT_IR OUTPUT_BC\n";
     errs()<<"       native-function-catalog --extend NATIVE_IR SOURCE_BTF OUTPUT_BC NEW_REQUESTS_JSON OUTPUT_DEF [BOUNDARY_DEF]\n";
     errs()<<"       Prefix ordinary/--extend arguments with --native-btf NATIVE_BTF to prove callable membership against the native image; exports still use SOURCE_BTF.\n";
+    errs()<<"       --destructive-dispatch emits separate KF_DESTRUCTIVE status entries and retains that effect in the L1 guard. Requires matching updated L1 native IR.\n";
+    errs()<<"       Follow with --upgrade-status to emit that interface for every existing registered status provider in BOUNDARY_DEF.\n";
     return 2;
   }
   LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
@@ -87,6 +94,7 @@ int main(int argc,char **argv) {
   if(nativeBtf)nativeTypes=std::make_unique<ebpfos::ImageTypes>(nativeBtf,module->getDataLayout());
   auto &catalogTypes=nativeTypes ? *nativeTypes : source;
   std::set<std::string> restricted;
+  std::set<std::string> statusProviders;
   json::Array privateSymbols;
   unsigned retained=0;
   if(argc==7) {
@@ -97,8 +105,10 @@ int main(int argc,char **argv) {
     }
     for(auto &row:list.contracts)restricted.insert(row.arguments[0]);
     for(auto &[name,row]:list.entries) {
+      if(upgrade && StringRef(name).starts_with("__ebpfos_checked_status_p"))statusProviders.insert(name);
       SmallVector<StringRef> flags;StringRef(row.arguments.back()).split(flags,'|');
-      for(auto flag:flags)if(flag.trim()!="0" && flag.trim()!="KF_RET_NULL")restricted.insert(name);
+      for(auto flag:flags)if(flag.trim()!="0" && flag.trim()!="KF_RET_NULL" &&
+          !(destructive && flag.trim()=="KF_DESTRUCTIVE"))restricted.insert(name);
     }
   }
   json::Object report;
@@ -135,6 +145,41 @@ int main(int argc,char **argv) {
     auto parsed=json::parse((*buffer)->getBuffer());
     if(!parsed){errs()<<toString(parsed.takeError());return 1;}
     auto *requests=parsed->getAsObject();if(!requests)return 1;
+    if(destructive)(*requests)["destructive_dispatch"]=true;
+    if(upgrade) {
+      auto *calls=requests->getArray("dispatch");
+      if(!calls || requests->getBoolean("checked_status")!=true)return 1;
+      std::set<std::pair<int64_t,int64_t>> seen;
+      for(auto &value:*calls) {
+        auto *row=value.getAsObject();auto prototype=row ? row->getInteger("prototype") : std::nullopt;
+        if(!prototype)return 1;
+        seen.emplace(*prototype,row->getInteger("null_mask").value_or(0));
+      }
+      unsigned added=0;
+      for(auto &name:statusProviders) {
+        StringRef suffix=name;suffix.consume_front("__ebpfos_checked_status_p");
+        unsigned mask=ebpfos::checkedEntryNullMask(name),prototype=0;
+        if(mask==~0U)return 1;
+        if(mask)suffix=suffix.take_front(suffix.find("_null"));
+        if(suffix.getAsInteger(10,prototype) || !prototype)return 1;
+        if(!seen.emplace(prototype,mask).second)continue;
+        auto *provider=module->getFunction(name),*witness=module->getFunction(name+"_type");
+        if(!provider || provider->isDeclaration() || !witness || witness->isDeclaration() ||
+           witness->getCallingConv()!=CallingConv::C)return 1;
+        auto spelling=[](Type *type)->std::string {
+          if(type->isVoidTy())return "void";
+          if(type->isPointerTy() && !type->getPointerAddressSpace())return "ptr";
+          if(type->isIntegerTy() && type->getIntegerBitWidth()<=64)return "i"+std::to_string(type->getIntegerBitWidth());
+          report_fatal_error("unsupported retained status provider register ABI");
+        };
+        json::Array parameters;for(auto &arg:witness->args())parameters.push_back(spelling(arg.getType()));
+        json::Object row{{"prototype",prototype},{"result",spelling(witness->getReturnType())},
+          {"parameters",std::move(parameters)}};
+        if(mask)row["null_mask"]=mask;
+        calls->push_back(std::move(row));++added;
+      }
+      report["upgraded_requests"]=added;
+    }
     std::error_code ec;raw_fd_ostream definitions(argv[5],ec);if(ec)return 1;
     report["exports"]=ebpfos::checkedExports(*module,source,*requests,definitions);
   }

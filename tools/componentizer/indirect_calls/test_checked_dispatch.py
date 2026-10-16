@@ -37,7 +37,9 @@ def main():
     parser.add_argument('--source-btf', type=Path)
     parser.add_argument('--scope', type=Path)
     parser.add_argument('--status', action='store_true', help='exercise BPF-visible rejection status and stock exceptions')
+    parser.add_argument('--destructive', action='store_true', help='exercise separately flagged privileged status entries')
     args = parser.parse_args()
+    args.status |= args.destructive
     mode = ['status'] if args.status else []
     cases = 11 if args.status else 10
     catalog_refused = 1 if args.status else 2
@@ -64,7 +66,8 @@ def main():
                          ('catalog', 'native_function_catalog.cpp')]:
         run('build-' + name, ['clang++', '-O0', here / source, '-o', out / name,
             '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
-    controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv', *mode])
+    controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv',
+                               *(['destructive'] if args.destructive else mode)])
     phi_driver = '''#include <stdint.h>
 #include <stdio.h>
 unsigned long scalar_case(unsigned long x) { return x ^ 0xa55a5aa55aa55aa5UL; }
@@ -138,6 +141,21 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
         out / 'exported-originals.bc', out / 'dispatch.bc.requests.json', out / 'exported.def']))
     assert exports['callable'] == cases and exports['refused'] == catalog_refused
     assert exports['exports']['dispatch_entries'] == cases and exports['exports']['reference_entries'] == 1, exports
+    if args.destructive:
+        lines=(out / 'exported.def').read_text().splitlines()
+        dispatch_lines=[line for line in lines if '__ebpfos_function_ref_' not in line]
+        assert len(dispatch_lines)==cases and all('KF_DESTRUCTIVE' in line and
+            '__ebpfos_checked_destructive_status_p' in line for line in dispatch_lines)
+        effectful=json.loads(run('destructive-catalog', [out/'catalog', '--destructive-dispatch',
+            out/'originals.bc',out/'source.btf',out/'destructive-catalog.bc',
+            out/'dispatch.bc.requests.json',out/'destructive.def',out/'capture.def']))
+        # The registration alias retains scalar_case's privilege effect; the
+        # separate read_case argument contract remains outside this class.
+        assert effectful['callable']==cases-1 and effectful['refused']==catalog_refused+1
+        invalid=dict(json.loads((out/'dispatch.bc.requests.json').read_text()), checked_status=False)
+        (out/'invalid-effect-mode.json').write_text(json.dumps(invalid))
+        run('refuse-hidden-privilege-status',[out/'catalog',out/'originals.bc',out/'source.btf',
+            out/'invalid.bc',out/'invalid-effect-mode.json',out/'invalid.def'],expected=-6)
     # Adding a prototype must retain the original callable catalog and the
     # already published entries. Rebuilding all descriptions in a different
     # visitation order can change recursive full-record/FWD edges.
@@ -215,7 +233,7 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
         run('build-poc', ['clang++', '-O0', here / 'checked_dispatch_poc.cpp', '-o', out / 'poc',
             '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
         command = [out / 'poc', args.source_ir.resolve(), args.source_btf.resolve(), args.scope.resolve(), out / 'native.bc']
-        emitted = json.loads(run('source-group', [*command, *mode]))
+        emitted = json.loads(run('source-group', [*command, *(['destructive'] if args.destructive else mode)]))
         run('build-source-entries', ['clang', '-O0', '-g', '-c', out / 'native.bc', '-o', out / 'native.o'])
         run('source-entry-btf', ['pahole', '-J', out / 'native.o'])
         applied = json.loads(run('apply-source-group', [*command, out / 'native.o', out / 'native.bc.def']))

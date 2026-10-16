@@ -11,7 +11,8 @@
 using namespace llvm;
 int main(int argc,char **argv) {
   if(argc!=2 && argc!=3)return 2;
-  bool narrow=argc==3 && StringRef(argv[2])=="i16";if(argc==3 && !narrow)return 2;
+  bool narrow=argc==3 && StringRef(argv[2])=="i16";
+  bool destructive=argc==3 && StringRef(argv[2])=="destructive";if(argc==3 && !narrow && !destructive)return 2;
   std::string prefix=argv[1];
   auto *btf=btf__new_empty();assert(btf && !btf__set_pointer_size(btf,8));
   int word=btf__add_int(btf,"unsigned long",8,0),record=btf__add_struct(btf,"object",8);
@@ -45,7 +46,7 @@ int main(int argc,char **argv) {
   ebpfos::ImageTypes types((prefix+".btf").c_str(),native.getDataLayout());
   SmallVector<Function *,2> entries;SmallVector<std::string,2> names;
   {
-    ebpfos::CheckedDispatch dispatch(native,types,true);
+    ebpfos::CheckedDispatch dispatch(native,types,true,0,destructive);
     for(unsigned prototype:prototypes) {
       auto *entry=dispatch.entry(physical,prototype);assert(entry);
       names.push_back(entry->getName().str());
@@ -80,7 +81,7 @@ int main(int argc,char **argv) {
   unsigned typed=0,exceptions=0,indirect=0;
   for(auto &instruction:instructions(compiled))if(auto *c=dyn_cast<CallInst>(&instruction)) {
     auto *target=c->getCalledFunction();indirect+=!target;
-    if(target) {typed+=target->getName().starts_with("__ebpfos_checked_status_p");exceptions+=target==abort;}
+    if(target) {typed+=ebpfos::checkedStatusEntry(target->getName());exceptions+=target==abort;}
   }
   assert(typed==2 && exceptions==1 && !indirect);++controls;
   for(auto *module:{&native,&original,after.get()})assert(!verifyModule(*module,&errs()));++controls;

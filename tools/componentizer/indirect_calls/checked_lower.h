@@ -9,8 +9,17 @@
 // an ordinary call's adapter remains the native importer's separate task.
 inline bool checkedEntryName(StringRef name) {
   return name.starts_with("__ebpfos_checked_p") ||
-    name.starts_with("__ebpfos_checked_status_p") ||
+    ebpfos::checkedStatusEntry(name) ||
     name.starts_with("__ebpfos_function_ref_");
+}
+inline bool checkedEntryFlags(StringRef name,StringRef declaration) {
+  if(!ebpfos::checkedDestructiveEntry(name))return true;
+  SmallVector<StringRef> flags;bool required=false;declaration.split(flags,'|');
+  for(auto flag:flags) {
+    flag=flag.trim();required |= flag=="KF_DESTRUCTIVE";
+    if(flag!="0" && flag!="KF_RET_NULL" && flag!="KF_DESTRUCTIVE")return false;
+  }
+  return required;
 }
 inline ebpfos::native_set::List checkedRegistrations(const char *path) {
   auto list=ebpfos::native_set::read(path,false);
@@ -44,6 +53,10 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
                     const ebpfos::CheckedDispatchABI *layout=nullptr)->Function * {
       auto declared=list.sources.find(name.str());
       if(declared==list.sources.end() || declared->second!=name || !list.entries.count(name.str()))return nullptr;
+      // The new guard may admit destructive targets only behind an entry
+      // carrying the existing verifier privilege requirement. A symbol name
+      // or matching prototype cannot stand in for that registration flag.
+      if(!checkedEntryFlags(name,list.entries.at(name.str()).arguments.back()))return nullptr;
       auto ids=image.image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)return nullptr;
       auto *native=image.image.type(ids[0]);
       std::set<std::pair<unsigned,DIType *>> matched;
@@ -123,12 +136,17 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       auto found=compatibleEntries.find(key);if(found!=compatibleEntries.end())return found->second;
       std::vector<std::string> names;std::string exact="__ebpfos_checked_status_p"+std::to_string(prototype);
       if(mask)exact+="_null"+std::to_string(mask);
+      std::string privileged="__ebpfos_checked_destructive_status_p"+std::to_string(prototype);
+      if(mask)privileged+="_null"+std::to_string(mask);
+      auto extended=list.sources.find(privileged);
+      if(extended!=list.sources.end() && extended->second==privileged && list.entries.count(privileged))names.push_back(privileged);
       auto original=list.sources.find(exact);
       if(original!=list.sources.end() && original->second==exact && list.entries.count(exact))names.push_back(exact);
       for(auto &[sourceName,nativeName]:list.sources) {
         StringRef suffix=sourceName;unsigned other=0;
-        if(sourceName==exact || sourceName!=nativeName || !list.entries.count(nativeName) ||
-           !suffix.consume_front("__ebpfos_checked_status_p"))continue;
+        if(sourceName==exact || sourceName==privileged || sourceName!=nativeName || !list.entries.count(nativeName))continue;
+        if(!suffix.consume_front("__ebpfos_checked_status_p") &&
+           !suffix.consume_front("__ebpfos_checked_destructive_status_p"))continue;
         if(ebpfos::CheckedDispatch::entryNullMask(sourceName)!=mask)continue;
         if(mask)suffix=suffix.take_front(suffix.find("_null"));
         if(suffix.getAsInteger(10,other) ||

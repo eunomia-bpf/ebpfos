@@ -13,7 +13,8 @@
 int main(int argc,char **argv) {
   sys::PrintStackTraceOnErrorSignal(argv[0]);
   if(argc!=5 && argc!=6 && argc!=7 && argc!=8)return 2;
-  bool status=argc==6 && StringRef(argv[5])=="status";if(argc==6 && !status)return 2;
+  bool destructive=argc==6 && StringRef(argv[5])=="destructive";
+  bool status=destructive || (argc==6 && StringRef(argv[5])=="status");if(argc==6 && !status)return 2;
   LLVMContext context;SMDiagnostic error;
   auto module=getLazyIRFileModule(argv[1],error,context,true);if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -55,7 +56,7 @@ int main(int argc,char **argv) {
   json::Array rows,references;unsigned changed=0,refused=0;
   std::ofstream definitions(std::string(argv[4])+".def");if(!definitions)return 2;
   {
-    Analysis source(*module,argv[2],false);ebpfos::CheckedDispatch dispatch(native,types,status);
+    Analysis source(*module,argv[2],false);ebpfos::CheckedDispatch dispatch(native,types,status,0,destructive);
     // Match the production collector: resolve source types before any
     // symbol address is replaced with a typed reference getter.
     CheckedIndirectSites sourceSites(source);std::map<CallInst *,unsigned> sourcePrototypes;
@@ -130,7 +131,7 @@ int main(int argc,char **argv) {
     }
     for(auto *entry:dispatch.allEntries())
       definitions<<"NATIVE_FUNCTION("<<entry->getName().str()<<", "<<entry->getName().str()<<", "
-        <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
+        <<dispatch.registrationFlags(*entry)<<")\n";
     for(auto &[name,entry]:dispatch.references)
       definitions<<"NATIVE_FUNCTION("<<entry->getName().str()<<", "<<entry->getName().str()<<", 0)\n";
     std::error_code ec;raw_fd_ostream requests(std::string(argv[4])+".requests.json",ec);

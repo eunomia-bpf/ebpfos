@@ -59,6 +59,11 @@ extern "C" bool ebpfos_checked_function(unsigned long target,unsigned long witne
   auto a=prototype(target),b=prototype(witness);ebpfos_checked_types checks{image,getType,getName};
   return a && b && ebpfos_checked_type_equal(&checks,a,b,0);
 }
+// This host driver has no capability model. The real L1 effect split and
+// verifier privilege gate are checked separately; reuse only its type oracle.
+extern "C" bool ebpfos_checked_function_destructive(unsigned long target,unsigned long witness) {
+  return ebpfos_checked_function(target,witness);
+}
 static bool statusMode;
 static unsigned long lastStatus,statusFailures;
 template<class R,class... Args> static R invoke(void *entry,unsigned long target,Args... args) {

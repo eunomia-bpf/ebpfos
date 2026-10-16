@@ -65,3 +65,4 @@ static void sort(void *base,size_t count,size_t size,int (*compare)(const void *
  (void)swap;qsort(base,count,size,compare);
 }
 bool ebpfos_native_plain_call(u32 id) {return id!=strong_function;}
+bool ebpfos_native_destructive_call(u32 id) {return id==strong_function;}

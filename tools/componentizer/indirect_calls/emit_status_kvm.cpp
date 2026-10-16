@@ -13,7 +13,8 @@
 #include "llvm/IR/IntrinsicInst.h"
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc!=6)return 2;
+  bool destructive=argc==7 && StringRef(argv[6])=="destructive";
+  if(argc!=6 && !destructive)return 2;
   LLVMContext c;SMDiagnostic error;auto source=getLazyIRFileModule(argv[1],error,c,true);if(!source)return 2;
   Module native("checked_status_driver",c);native.setTargetTriple(source->getTargetTriple());native.setDataLayout(source->getDataLayout());
   native.addModuleFlag(Module::Min,"cf-protection-branch",1);
@@ -22,7 +23,8 @@ int main(int argc,char **argv) {
   if(!input || !header || !defs)return 2;
   unsigned count=0;std::string symbol;
   {
-    ebpfos::CheckedDispatch dispatch(native,types,true);
+    ebpfos::CheckedDispatch dispatch(native,types,true,0,destructive);
+    if(destructive)header<<"#define PROTO_DESTRUCTIVE 1\n";
     while(std::getline(input,symbol)) {
       auto *f=source->getFunction(symbol);auto ids=types.image.find(BTF_KIND_FUNC,symbol);
       if(!f || ids.size()!=1 || f->getCallingConv()!=CallingConv::C)return 3;
@@ -34,7 +36,8 @@ int main(int argc,char **argv) {
       for(auto key:{"target-cpu","target-features"})if(f->hasFnAttribute(key))entry->addFnAttr(f->getFnAttribute(key));
       witness->replaceAllUsesWith(original);witness->eraseFromParent();
       header<<"#define PROTO_STATUS_"<<symbol<<" "<<entry->getName().str()<<"\n";
-      defs<<"BTF_ID_FLAGS(func, "<<entry->getName().str()<<", KF_SLEEPABLE)\n";++count;
+      defs<<"BTF_ID_FLAGS(func, "<<entry->getName().str()<<", KF_SLEEPABLE"
+        <<(destructive ? " | KF_DESTRUCTIVE" : "")<<")\n";++count;
     }
   }
   for(auto &f:native)f.setDSOLocal(true);

@@ -44,6 +44,7 @@ int main(int argc,char **argv) {
  if(allocation_failure) {
   assert(result==-ENOMEM && !checked_index);
   assert(!ebpfos_checked_function(0x1000,0x1000));
+  assert(!ebpfos_checked_function_destructive(0x1300,0x1000));
   puts("allocation_failure=refused");btf__free(model_btf);return 0;
  }
  assert(!result && checked_index && checked_index_count==8);
@@ -65,6 +66,18 @@ int main(int argc,char **argv) {
  assert(!ebpfos_checked_function(0x1300,0x1000));
  assert(!ebpfos_checked_function(0x1700,0x1000));
  assert(ebpfos_checked_function(0x1000,0x1700));
+ /* Duplicate FUNC records share one address. Their effect union must keep
+  * the plain path closed, while the distinct privileged path retains the
+  * same type, symbol, catalog and live-code requirements.
+  */
+ assert(ebpfos_checked_function_destructive(0x1300,0x1000));
+ assert(!ebpfos_checked_function(0x1300,0x1000));
+ assert(!ebpfos_checked_function_destructive(0x1300,0x1100));
+ assert(!ebpfos_checked_function_destructive(0x1001,0x1000));
+ assert(!ebpfos_checked_function_destructive(0x1700,0x1000));
+ assert(!ebpfos_checked_function_destructive(0x1800,0x1000));
+ assert(!ebpfos_checked_function_destructive(0x1600,0x1000));
+ printf("destructive_controls=7 plain_guard_unchanged=1 duplicate_effects_union=1\n");
  printf("guard_pairs=%u accepted=%u symbol_lookups_per_indexed_call=0 init_after_free=refused\n",count,accepted);
  free(checked_index);btf__free(model_btf);return 0;
 }

@@ -23,6 +23,8 @@ int main(int argc,char **argv) {
      !requests->getArray("dispatch") || !requests->getArray("references")) {
     errs()<<"expected checked-status dispatch/reference requests\n";return 1;
   }
+  StringRef prefix=requests->getBoolean("destructive_dispatch").value_or(false) ?
+    "__ebpfos_checked_destructive_status_p" : "__ebpfos_checked_status_p";
   ebpfos::BTF source(argv[2]);
   if(!source.data){errs()<<source.error<<'\n';return 1;}
   auto list=ebpfos::native_set::read(argv[3],false);
@@ -67,7 +69,7 @@ int main(int argc,char **argv) {
     StringRef suffix=name;unsigned prototype=0;
     unsigned mask=ebpfos::checkedEntryNullMask(name);
     if(mask && mask!=~0U)suffix=suffix.take_front(suffix.find("_null"));
-    if(mask!=~0U && suffix.consume_front("__ebpfos_checked_status_p") && !suffix.getAsInteger(10,prototype) &&
+    if(mask!=~0U && suffix.consume_front(prefix) && !suffix.getAsInteger(10,prototype) &&
        bound(name) && image.find(BTF_KIND_FUNC,name).size()==1 && executable[name]==1)
       providers[{prototype,mask}]=name;
   }
@@ -83,7 +85,7 @@ int main(int argc,char **argv) {
     }
     auto nullMask=request->getInteger("null_mask").value_or(0);
     if(nullMask<0 || uint64_t(nullMask)>65535 || (request->get("null_mask") && !request->getInteger("null_mask")))return 1;
-    std::string entry=kind=="dispatch" ? "__ebpfos_checked_status_p"+std::to_string(*id) :
+    std::string entry=kind=="dispatch" ? (prefix+Twine(*id)).str() :
       "__ebpfos_function_ref_"+symbol->str();
     if(kind=="dispatch" && nullMask)entry+="_null"+std::to_string(nullMask);
     if(!seen.insert(entry).second){errs()<<"duplicate provider request: "<<entry<<'\n';return 1;}

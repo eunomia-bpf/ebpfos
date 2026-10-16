@@ -1,0 +1,24 @@
+check,value,scope
+legacy_status_controls,381,existing class suite
+destructive_status_controls,381,same11 ABI cases
+source_descriptor_controls,17,full graphs/tags/ABI refusals unchanged
+union_controls,21,ordinary+narrow+privileged
+registration_flag_controls,10,missing privilege/reference/context flags refuse
+library_audit_controls,10,new interface retains runtime publication refusal
+plain_guard_pair_matches,392,actual old/new guard C in host API model
+destructive_guard_controls,7,effects union/types/lifetime/catalog/module refusals
+allocation_failure_refused,1,actual guard C host model
+native_set_compile_rc,0,actual C classifier using saved configured headers;43 warnings retained
+KVM_native_result_state_matches,96,4CPU/1GiB native/compiled class guests
+KVM_invalid_targets_refused,288,same compiled class guest
+KVM_missing_boot_capability_refused,1,real KF_DESTRUCTIVE verifier gate
+KVM_unreleased_reference_refused,1,ordinary verifier reference gate
+provider_inventory_declared_but_unbuilt,1085,all absent from current7371-ID image despite new definitions
+provider_inventory_unregistered,1085,empty boundary list
+namespace_controls,3,90 pairs each; legacy/status/privileged namespaces separate
+old_catalog_permissions_lost,0,monotonic refresh revalidates15519 members
+eleven_original_native_bodies_changed,0,selected llvm-diff comparisons
+new_original_body_admissions_measured,0,WK pending
+source_poc_functions,5,LLVM-valid originals; no BPF admission
+source_poc_calls,12,ops/callback/tracepoint; privileged entries emitted
+final_registration_flags_byte_identical,11,central flags helper matches tested11-case export definitions

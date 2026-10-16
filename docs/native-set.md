@@ -1187,3 +1187,8 @@ This is a policy-free lifetime/binding service, not an extra native source
 body or a policy-call wrapper. Process inheritance and object operations keep
 the selected table through existing Linux file references; policy calls add
 no table lookup. Other BPF program contexts cannot invoke this service.
+
+
+### Destructive typed dispatch (SC, 2026-10-16)
+
+The [complete effect class/CSVs](../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016.md) generates separate `__ebpfos_checked_destructive_status_p...` entries for all1,085 registered status providers. Each [entry choice and flags](../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016-providers.csv) uses typed L1 dispatch:stock bpf_loop has a BPF callback ABI and bpf_tail_call does not return,so neither supplies the arbitrary native prototype. Existing KF_DESTRUCTIVE provides CAP_SYS_BOOT admission;pointer results retain KF_RET_NULL. Plain entries and other effects keep their restrictions. Kernel7bdb9493a and a coherent P image/registration replay are required;the partial IR is not a runnable image. No new KOperation.

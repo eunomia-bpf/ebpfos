@@ -114,7 +114,8 @@ int main(int argc,char **argv) {
      // this unresolved target-set obligation outside a published component;
      // retain the guard and propagate the caller's ordinary closure refusal.
      auto name=callee->getName();
-     if(name.starts_with("__ebpfos_checked_status_p") ||
+     if(name.starts_with("__ebpfos_checked_destructive_status_p") ||
+        name.starts_with("__ebpfos_checked_status_p") ||
         name.starts_with("__ebpfos_checked_p")) {
       ++unresolved;
       dependencies.push_back(json::Object{{"function",function.getName().str()},

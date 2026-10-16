@@ -76,9 +76,14 @@ BTF_ID_FLAGS(func,proto_target,0)
 BTF_ID_FLAGS(func,proto_position,0)
 BTF_ID_FLAGS(func,proto_cursor,0)
 #ifdef PROTO_CHECKED_STATUS
-BTF_ID_FLAGS(func,proto_status_read,KF_SLEEPABLE)
-BTF_ID_FLAGS(func,proto_status_seek,KF_SLEEPABLE)
-BTF_ID_FLAGS(func,proto_status_sync,KF_SLEEPABLE)
+#ifdef PROTO_DESTRUCTIVE
+#define PROTO_STATUS_FLAGS (KF_SLEEPABLE | KF_DESTRUCTIVE)
+#else
+#define PROTO_STATUS_FLAGS KF_SLEEPABLE
+#endif
+BTF_ID_FLAGS(func,proto_status_read,PROTO_STATUS_FLAGS)
+BTF_ID_FLAGS(func,proto_status_seek,PROTO_STATUS_FLAGS)
+BTF_ID_FLAGS(func,proto_status_sync,PROTO_STATUS_FLAGS)
 #endif
 BTF_ID_FLAGS(func,proto_read,KF_SLEEPABLE)
 BTF_ID_FLAGS(func,proto_seek,KF_SLEEPABLE)

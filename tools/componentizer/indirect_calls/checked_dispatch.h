@@ -19,6 +19,7 @@ struct CheckedDispatch {
   Module &native;
   ImageTypes &source;
   bool checkedStatus;
+  bool destructive;
   unsigned nullMask;
   std::map<unsigned,std::unique_ptr<CheckedDispatch>> projections;
   DIBuilder debug;
@@ -28,7 +29,7 @@ struct CheckedDispatch {
   std::map<unsigned,FunctionType *> physicalTypes;
   std::map<std::string,Function *> references;
   std::map<std::string,unsigned> referencePrototypes;
-  explicit CheckedDispatch(Module &native,ImageTypes &source,bool checkedStatus=false,unsigned nullMask=0):native(native),source(source),checkedStatus(checkedStatus),nullMask(nullMask),
+  explicit CheckedDispatch(Module &native,ImageTypes &source,bool checkedStatus=false,unsigned nullMask=0,bool destructive=false):native(native),source(source),checkedStatus(checkedStatus),destructive(destructive),nullMask(nullMask),
       debug(native),file(debug.createFile("checked_dispatch","compiler")),
       types(source,debug,file,true) {
     debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS checked dispatch",true,"",0);
@@ -36,6 +37,11 @@ struct CheckedDispatch {
       native.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
   }
   ~CheckedDispatch() { debug.finalize(); }
+  std::string registrationFlags(const Function &entry) const {
+    if(entry.getReturnType()->isPointerTy())
+      return destructive ? "KF_DESTRUCTIVE | KF_RET_NULL" : "KF_RET_NULL";
+    return destructive ? "KF_DESTRUCTIVE" : "0";
+  }
   // A PHI's value is evaluated on its incoming edge, not before the PHI.
   // These no-argument symbol getters have no source-visible effects; placing
   // one before the incoming terminator also works for a critical edge.
@@ -97,7 +103,9 @@ struct CheckedDispatch {
       row["prototype"]=referencePrototypes.at(name);row["symbol"]=name;
       symbols.push_back(std::move(row));
     }
-    return json::Object{{"dispatch",std::move(calls)},{"references",std::move(symbols)},{"checked_status",checkedStatus}};
+    json::Object result{{"dispatch",std::move(calls)},{"references",std::move(symbols)},{"checked_status",checkedStatus}};
+    if(destructive)result["destructive_dispatch"]=true;
+    return result;
   }
   Function *reference(Function &symbol,unsigned prototype) {
     if(symbol.getCallingConv()!=CallingConv::C || !supported(symbol.getFunctionType(),prototype,false))return nullptr;
@@ -288,10 +296,10 @@ struct CheckedDispatch {
   Function *entry(FunctionType *physical,unsigned prototype,unsigned mask=0) {
     if(mask && mask!=nullMask) {
       auto &child=projections[mask];
-      if(!child)child=std::make_unique<CheckedDispatch>(native,source,checkedStatus,mask);
+      if(!child)child=std::make_unique<CheckedDispatch>(native,source,checkedStatus,mask,destructive);
       return child->entry(physical,prototype,mask);
     }
-    if(!supported(physical,prototype))return nullptr;
+    if((destructive && !checkedStatus) || !supported(physical,prototype))return nullptr;
     if(auto found=entries.find(prototype);found!=entries.end()) {
       if(physicalTypes.at(prototype)!=physical)return nullptr;
       return found->second;
@@ -302,7 +310,8 @@ struct CheckedDispatch {
     auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
     if(!types.supported || !signature)return nullptr;
     auto &c=native.getContext();auto *word=Type::getInt64Ty(c);
-    std::string stem=(checkedStatus ? "__ebpfos_checked_status_p" : "__ebpfos_checked_p")+std::to_string(prototype);
+    std::string stem=(destructive ? "__ebpfos_checked_destructive_status_p" :
+      checkedStatus ? "__ebpfos_checked_status_p" : "__ebpfos_checked_p")+std::to_string(prototype);
     if(nullMask)stem+="_null"+std::to_string(nullMask);
     if(native.getNamedValue(stem) || native.getNamedValue(stem+"_type"))
       report_fatal_error("checked dispatch symbol collision");
@@ -337,7 +346,8 @@ struct CheckedDispatch {
     auto *start=BasicBlock::Create(c,"entry",f),*valid=BasicBlock::Create(c,"valid",f),
       *invalid=BasicBlock::Create(c,"invalid",f);
     IRBuilder<> b(start);b.SetCurrentDebugLocation(DILocation::get(c,1,0,scope));
-    auto guard=native.getOrInsertFunction("ebpfos_checked_function",Type::getInt1Ty(c),word,word);
+    auto guard=native.getOrInsertFunction(destructive ? "ebpfos_checked_function_destructive" :
+      "ebpfos_checked_function",Type::getInt1Ty(c),word,word);
     Value *target=nullptr,*statusWord=nullptr;SmallVector<Value *> actuals(physical->getNumParams(),nullptr);
     for(unsigned i=0;i<physical->getNumParams() && i<16;++i)
       if(nullMask&(1u<<i))actuals[i]=Constant::getNullValue(physical->getParamType(i));
@@ -438,7 +448,7 @@ struct CheckedDispatch {
   // values, ABI extensions, evaluation order and volatile loads stay intact.
   static bool replacementABI(const CallInst &old,Function &registered,Function *abort=nullptr,
                              unsigned terminal=0,BasicBlock *refusal=nullptr) {
-    bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
+    bool status=checkedStatusEntry(registered.getName());
     auto *physical=old.getFunctionType();unsigned mask=entryNullMask(registered.getName());
     CheckedDispatchABI layout(physical,status,mask);
     if(refusal && (!status || abort || terminal || refusal->getParent()!=old.getFunction()))return false;
@@ -454,7 +464,7 @@ struct CheckedDispatch {
   static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr,
                            unsigned terminal=0,BasicBlock *refusal=nullptr) {
     if(!replacementABI(old,registered,abort,terminal,refusal))return nullptr;
-    bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
+    bool status=checkedStatusEntry(registered.getName());
     auto *physical=old.getFunctionType();unsigned mask=entryNullMask(registered.getName());
     CheckedDispatchABI layout(physical,status,mask);
     IRBuilder<> b(&old);SmallVector<Value *> args;Value *statusPointer=nullptr;
@@ -525,7 +535,7 @@ struct CheckedDispatch {
                                   Function *abort=nullptr,unsigned terminal=0) {
     if(entries.size()<2)return false;
     for(auto *entry:entries)
-      if(!entry || !entry->getName().starts_with("__ebpfos_checked_status_p") ||
+      if(!entry || !checkedStatusEntry(entry->getName()) ||
          !replacementABI(old,*entry,abort,terminal))return false;
     auto *owner=old.getFunction();auto *previous=old.getParent();
     auto *join=previous->splitBasicBlock(old.getIterator(),"dispatch.union.join");

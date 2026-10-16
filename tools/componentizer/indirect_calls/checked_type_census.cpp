@@ -34,7 +34,8 @@ int main(int argc,char **argv) {
   auto *request=parsed->getAsObject();if(!request)return 1;
   auto *calls=request->getArray("dispatch"),*references=request->getArray("references");
   if(!calls || !references)return 1;
-  StringRef prefix=request->getBoolean("checked_status").value_or(false) ?
+  StringRef prefix=request->getBoolean("destructive_dispatch").value_or(false) ?
+    "__ebpfos_checked_destructive_status_p" : request->getBoolean("checked_status").value_or(false) ?
     "__ebpfos_checked_status_p" : "__ebpfos_checked_p";
   ebpfos_checked_types original{source.data,getType,getName},actual{image.data,getType,getName};
   outs()<<"call_prototype,symbol,reference_prototype,image_target_prototype,image_witness_prototype,getter_present,status";
