@@ -10,3 +10,12 @@ own_body_admitted,pending
 closure_complete,pending
 canonical_inputs_copied,0
 repeat_runs_scheduled,0
+retired_pushed_paths,3
+retired_pushed_allocated_bytes,26107904
+active_inputs_removed,0
+baseline_compiler,43aef470583fc021fb48feab54c0a44a8acee5fd
+baseline_image,15098517ab8a3fbe7cc7293dc03f22ddf64ad58dca04f89f9b451d14edbe58c6
+baseline_compiled,1141
+baseline_own_body,184
+baseline_closure,121
+baseline_loads,1058

@@ -1,0 +1,5 @@
+# Serialized BusyBox compiler refresh queued
+
+The active1,012-root055349Z run retains compiler523bda0f7. Queue one successor on committed compilerc6d99311d, preserving the same finalized image4523b5a21be1, native catalog, inventory reader, four-CPU/4-GiB configuration and verifier limits. [Inputs/counts](wk-busybox-open-scope-20261016T055349Z-followup.csv). The existing waiter starts only after the predecessor has a complete audited result, its analysis/CSV are pushed, and its generated units/load objects/build are retired. This is a queued measurement; no compilation/admission/closure delta, new KVM, link or timing claim yet.
+
+Raw request: `results/wk-busybox-open-scope-20261016T055349Z/serial-followup-request.json.gz`. The same-input hashes were checked before queuing. Its next result will compare every first stop by cause/position, keep scheduler logic/trace wrappers separate and retain the original145 regression intersection. Canonical inputs are borrowed; P9 caches remain active. Sole whole-image and scheduler refresh continue independently; the VFS hedge runs only once.

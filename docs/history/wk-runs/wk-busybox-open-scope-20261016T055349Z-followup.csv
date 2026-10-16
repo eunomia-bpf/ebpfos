@@ -1,0 +1,15 @@
+metric,value
+previous,results/wk-busybox-open-scope-20261016T055349Z
+compiler,c6d99311d75b727130fe8b6622154443324186d9
+functions,1012
+guest_cpus,4
+guest_memory_mb,4096
+fresh_KVM_calls,0
+fresh_compile_attempts,0
+/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/arch/x86/boot/bzImage,4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a
+/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux,30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb
+/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+/workspaces/repository/experiments/p-asm-files/native-cpu-instances-20261016.def,b7955035d84ea335f8b24a6298adce4795af3178925b613824bddad6465c86e5
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
+/workspaces/repository/results/wk-btf-finalized-cpu-image-20261016T0307Z/candidate-definition.json.gz,fb8540d99aa1887956218982a57ee7fc3b67a9c3a7ede70c486ddc301344dd20
