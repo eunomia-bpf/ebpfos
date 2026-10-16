@@ -86,3 +86,10 @@ results/pp-late-20261016-01 --out <directory>`. `rt_run.py --late-views` builds
 only focused C/C++ workers/controllers and the small manager/policy objects.
 All seventeen earlier aligned-policy CSVs still reproduce with the extended
 reporter.
+
+After evidence commit `d80505171` reached origin/main, both owned attempt
+build trees were removed with no live cwd/file/mapping references. The
+[retirement extract](late-data/build-retirement.csv) records 78,200,832
+allocated bytes removed. Exact compressed sources/binaries and both raw
+attempts remain, together with the reused image; no `.build/pp-*` tree
+remains. Raw receipt: `results/pp-late-20261016-02/build-retirement.json.gz`.
