@@ -1,0 +1,8 @@
+control,result
+poison_branch,poison_control
+undef_switch,undef_control
+poison_argument,poison_noundef_argument_0
+undef_callsite,undef_noundef_argument_0
+defined,compatible
+unused_argument,compatible
+aggregate,compatible

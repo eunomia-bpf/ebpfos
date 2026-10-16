@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Run successive ready snapshots through the same cold linker in scoped KVM."""
+import argparse,gzip,json
+from pathlib import Path
+from component_run import guest,packed
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ for name in ['work','out','native-image','image','controller','manager','scheduler-load']:
+  p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--snapshot',type=Path,action='append',required=True)
+ p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
+ a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':Path(__file__).with_name('workload.sh')}
+ seen={};snapshots=[];counts=[]
+ for path in a.snapshot:
+  data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+  for row in rows:
+   if row['status']!='emitted':continue
+   for key,suffix in [('object','.o'),('fields','.tsv')]:
+    host=Path(row[key]).resolve();name=seen.setdefault((key,str(host)),str(len(seen))+suffix);files[name]=host;row[key]='/'+name
+  snapshots.append(rows);counts.append(len({(r['function'],r['object'])for r in rows if r['status']=='emitted'}))
+ for i,rows in enumerate(snapshots):
+  target=w/f'snapshot{i}.json';target.write_text(json.dumps(rows));files[target.name]=target
+ # Publish each complete snapshot atomically, after verdicts for its predecessor.
+ feed='#!/bin/busybox sh\n'
+ for i in range(1,len(snapshots)):
+  feed+=f'while [ "$(cat /output/rt-processed 2>/dev/null || echo 0)" -lt {counts[i-1]} ]; do /bin/busybox sleep 0.01; done\ncp /snapshot{i}.json /tmp/functions.new\nmv /tmp/functions.new /tmp/functions.json\n'
+ feed+='echo done > /tmp/functions.complete\n';target=w/'feed.sh';target.write_text(feed);files['feed']=target
+ packed(o/'snapshots.json.gz',json.dumps(snapshots).encode());packed(o/'input-files.json.gz',json.dumps({k:str(v)for k,v in files.items()}).encode())
+ for arm in a.arm or ['native','compiled','failure']:
+  launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\ncp /snapshot0.json /tmp/functions.json\n'
+  if arm!='native':launch+='/feed > /output/feed.log 2>&1 &\nfeeder=$!\n'
+  launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+' > /output/controller.log 2>&1\nrc=$?\n'
+  if arm!='native':launch+='kill "$feeder" 2>/dev/null\nwait "$feeder" 2>/dev/null\n'
+  launch+='echo $rc > /output/controller.rc\n';packed(o/(arm+'-launch.sh.gz'),launch.encode())
+  guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm)
+  rc=int(gzip.decompress((o/arm/'controller.rc.gz').read_bytes()));s=json.loads(gzip.decompress((o/arm/'summary.json.gz').read_bytes()));print(json.dumps(dict(arm=arm,rc=rc,**s)),flush=True)
+  if rc:raise RuntimeError(arm+' linker failed; retain raw diagnostics')
+if __name__=='__main__':main()

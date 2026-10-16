@@ -246,3 +246,16 @@ passes that diagnostic to the read-only C++ library audit. With
 compiled callers; it changes no surviving instruction or contract. Repeated
 logs describe repeated whole-set failures, not per-entry probes. Native entry
 site eligibility remains separate from compiled-call closure.
+
+The [BusyBox on-demand arrivals](busybox-link-analysis.md) use
+`ondemand_run.py --snapshot BASELINE --snapshot ARRIVALS` with the common
+controller, manager, scheduler workload and separate native image. Snapshots
+are cumulative additions with unchanged artifacts for resident names; changing
+an already resident artifact still requires the existing version-switch API.
+All ready arrivals are offered together. Independent object descriptors are
+cold resources: the controller raises its inherited soft file-descriptor limit
+to the existing hard limit before loading. Neither verifier budgets nor source
+call paths change. The compiler's library audit refuses explicit poison/undef
+control operands and noundef call arguments before publication, reporting
+originals/callers through the ordinary closed-subset selection. This catches an
+observed real-entry trap; it is not a general proof of source equivalence.

@@ -11,6 +11,7 @@
 #include <cstring>
 #include <unistd.h>
 #include <sys/wait.h>
+#include <sys/resource.h>
 #include <signal.h>
 #include <set>
 #include <map>
@@ -85,6 +86,12 @@ int main(int argc,char **argv){
   if(arg.rfind("--batch-size=",0)==0){char *end;auto value=strtoul(arg.c_str()+13,&end,10);if(*end||!value||value>RT_ENTRY_CAPACITY)return 2;batch=value;}
   else if(arg.rfind("--complete=",0)==0)complete=arg.substr(11);else return 2;
  }
+ // Loading independent objects needs descriptors only on this cold path.
+ // PID1's inherited soft limit can be lower than the existing hard limit.
+ struct rlimit limit{};if(getrlimit(RLIMIT_NOFILE,&limit))return 2;
+ auto previous=limit.rlim_cur;limit.rlim_cur=limit.rlim_max;
+ if(setrlimit(RLIMIT_NOFILE,&limit))return 2;
+ std::ofstream("/output/fd-limits.csv")<<"soft_before,soft_after,hard\n"<<previous<<','<<limit.rlim_cur<<','<<limit.rlim_max<<'\n';
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns\n";

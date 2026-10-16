@@ -55,6 +55,7 @@ echo RT_COMPONENT_COMPLETE
                 with serial.open('rb') as source:
                     source.seek(max(0,serial.stat().st_size-8192));tail=source.read()
                 if b'RT_COMPONENT_COMPLETE' in tail:break
+                if b'Oops:' in tail or b'Kernel panic' in tail:break
                 time.sleep(.5)
             process.shutdown(grace=5)
         finally:

@@ -2,6 +2,7 @@
 // Audit ordinary component calls and the image-local instruction relocations
 // retained in compiled IR. No bytecode, bodies or contracts are rewritten.
 #include "../btf_image.h"
+#include "undefined_operand.h"
 #include "../plan/koperation_result.h"
 #include "../idioms/checked_loop_backedges.h"
 #include <llvm/IR/InstIterator.h>
@@ -51,6 +52,9 @@ int main(int argc,char **argv) {
   unsigned internal=0,native=0,unresolved=0,machine=0,helpers=0,loopBranches=0;
   std::set<std::string> callees;
   for(auto &instruction:instructions(function)) {
+   auto undefined=component_link::undefinedOperand(instruction);
+   if(!undefined.empty())dependencies.push_back(json::Object{{"function",function.getName().str()},
+       {"callee",function.getName().str()},{"reason","undefined_executable_operand"},{"status",undefined}});
    auto *call=dyn_cast<CallBase>(&instruction);if(!call)continue;
    if(call->isInlineAsm()) {
     auto *assembly=cast<InlineAsm>(call->getCalledOperand());if(assembly->getAsmString().empty())continue;

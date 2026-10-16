@@ -1,0 +1,2 @@
+function,observed,source,rollback_completed,per_function_state_capture,successful_switch_credit
+d_lru_del,real-entry invalid-op fault; guest incomplete,literal poison control in retained WK input,False,unavailable,False

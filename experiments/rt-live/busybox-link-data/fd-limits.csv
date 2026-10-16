@@ -1,0 +1,3 @@
+arm,soft_before,soft_after,hard
+compiled,1024,4096,4096
+failure,1024,4096,4096

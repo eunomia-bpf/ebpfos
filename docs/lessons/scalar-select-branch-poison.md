@@ -107,3 +107,29 @@ The [semantic control CSV](../../experiments/proto/sched-correction-product-reus
 and raw `results/proto-sched-correction-product-reuse-20261016-01/` retain the
 initial variant, repair and exact emitted-code differences. No verifier check
 or limit changes, scheduler-state differential or timing claim follows.
+
+## October16: an admitted body can still contain an undefined branch
+
+RT's [BusyBox linking step](../../experiments/rt-live/busybox-link-analysis.md)
+finds literal `br i1 poison` and a poison native-call argument already in WK's
+retained `d_lru_del` input. Entry ABI compatibility and BPF admission both pass;
+a real BusyBox caller reaches the stock JIT's invalid-op path after the body
+has changed dentry/per-CPU state. The guest faults and cannot complete rollback.
+This is a real execution failure, unlike the earlier hypothetical selector
+obligation. Its serial, original/final IR and machine-code bytes stay in
+`results/rt-busybox-link-20261016-01/`; no successful differential or activation
+count is inferred from that guest.
+
+The existing component library audit now reports explicit poison/undef control
+operands and noundef call arguments, propagating refusals through ordinary
+compiled callers. It rejects both d_lru helpers in this source set while all140
+preceding entries pass the same check. Defined variable branches, potentially
+unused optional arguments and aggregate construction with overwritten poison
+fields remain controls. This diagnoses the invalid lowered input; it neither
+chooses an arbitrary branch nor repairs its missing original computation. P/U/V/WK
+must repair the checked-use lowering before those inputs can be linked.
+The actual declaration marks the fourth `list_lru_del` argument `readnone`/
+`ebpfos.address.value=unused`; that poison argument is not itself a noundef
+violation. Consuming it in a generated branch is the observed defect. No verifier
+rule, budget, runtime branch or per-call instrumentation is added. Defined
+inputs and this finite sink check do not prove the absence of other LLVM UB.

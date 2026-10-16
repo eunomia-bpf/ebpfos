@@ -1,0 +1,13 @@
+module,prior_linked,linked_in_place,newly_linked,active_together_peak,new_timing_samples
+arch/x86,0,9,9,9,0
+drivers/base,0,1,1,1,0
+drivers/input,0,2,2,2,0
+drivers/tty,0,4,4,4,0
+fs,0,5,5,5,0
+fs/proc,0,1,1,1,0
+fs/tracefs,0,1,1,1,0
+kernel,0,4,4,4,0
+kernel/rcu,0,4,4,4,0
+kernel/sched,140,140,0,140,0
+kernel/time,0,7,7,7,0
+mm,0,3,3,3,0
