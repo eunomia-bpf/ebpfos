@@ -1,0 +1,9 @@
+metric,value
+previous_objects_matched,5
+current_objects_matched,0
+current_offset_mismatches,5
+current_common_offset_difference,1084928
+compiled_logic_functions_lost,3
+new_compiler_KVM_link_calls,0
+canonical_assets_copied,0
+active_guest_changes,0

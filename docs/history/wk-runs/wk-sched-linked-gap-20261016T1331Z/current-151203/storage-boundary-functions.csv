@@ -1,0 +1,7 @@
+arm,function,compile_id,compiled,storage_rc,unbound_symbols,bounded_linker_arrays,diagnostic,owner
+previous,__schedule,3757,True,0,,1,passed storage; later failure remains,U / P / SC (storage descriptions and linked image)
+previous,set_rq_offline,3860,True,0,,1,passed storage; later failure remains,U / P / SC (storage descriptions and linked image)
+previous,set_rq_online,3859,True,0,,1,passed storage; later failure remains,U / P / SC (storage descriptions and linked image)
+current,__schedule,3757,False,-6,__sched_class_highest;__sched_class_lowest,0,LLVM ERROR: live Linux allocation lacks real kernel storage,U / P / SC (storage descriptions and linked image)
+current,set_rq_offline,3860,False,-6,__sched_class_highest;__sched_class_lowest,0,LLVM ERROR: live Linux allocation lacks real kernel storage,U / P / SC (storage descriptions and linked image)
+current,set_rq_online,3859,False,-6,__sched_class_highest;__sched_class_lowest,0,LLVM ERROR: live Linux allocation lacks real kernel storage,U / P / SC (storage descriptions and linked image)
