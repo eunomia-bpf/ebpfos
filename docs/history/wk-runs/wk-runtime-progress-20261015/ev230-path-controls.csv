@@ -1,0 +1,14 @@
+stage,nonpath_fields_equal,absolute_raw,relative_raw,same_resolved_file
+emit-02,True,/workspaces/repository/results/ev-eval-20261016-07/emit-02.log.gz,results/ev-eval-20261016-07/emit-02.log.gz,True
+emit,True,/workspaces/repository/results/ev-eval-20261016-07/emit.log.gz,results/ev-eval-20261016-07/emit.log.gz,True
+policy-02,True,/workspaces/repository/results/ev-eval-20261016-07/policy-02.log.gz,results/ev-eval-20261016-07/policy-02.log.gz,True
+policy-03,True,/workspaces/repository/results/ev-eval-20261016-07/policy-03.log.gz,results/ev-eval-20261016-07/policy-03.log.gz,True
+policy,True,/workspaces/repository/results/ev-eval-20261016-07/policy.log.gz,results/ev-eval-20261016-07/policy.log.gz,True
+revision-02,True,/workspaces/repository/results/ev-eval-20261016-07/revision-02.log.gz,results/ev-eval-20261016-07/revision-02.log.gz,True
+revision-03,True,/workspaces/repository/results/ev-eval-20261016-07/revision-03.log.gz,results/ev-eval-20261016-07/revision-03.log.gz,True
+revision-build,True,/workspaces/repository/results/ev-eval-20261016-07/revision-build.log.gz,results/ev-eval-20261016-07/revision-build.log.gz,True
+revision,True,/workspaces/repository/results/ev-eval-20261016-07/revision.log.gz,results/ev-eval-20261016-07/revision.log.gz,True
+storage,True,/workspaces/repository/results/ev-eval-20261016-07/storage.log.gz,results/ev-eval-20261016-07/storage.log.gz,True
+types-build,True,/workspaces/repository/results/ev-eval-20261016-07/types-build.log.gz,results/ev-eval-20261016-07/types-build.log.gz,True
+types,True,/workspaces/repository/results/ev-eval-20261016-07/types.log.gz,results/ev-eval-20261016-07/types.log.gz,True
+pilot compiled load,True,/workspaces/repository/results/ev-eval-20261016-07/pilot/compiled-plain/controller.log.gz,results/ev-eval-20261016-07/pilot/compiled-plain/controller.log.gz,True

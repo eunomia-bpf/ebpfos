@@ -1,0 +1,11 @@
+table,rows,committed_bytes_equal
+functions,827,True
+files,23,True
+class-scan,778,True
+controls,9,True
+code,2,True
+arms,3,True
+entry-bytes,6,True
+negative,1,True
+workload,3,True
+missing-runqueues,8,True

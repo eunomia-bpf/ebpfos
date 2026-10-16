@@ -1,3 +1,7 @@
+Latest retained activation: **255 together;213 scheduler/42 other modules,65 BusyBox and5 VFS**. Product per-CPU selection adds1 logic function/0 wrappers/0 losses versus254. EV230 observes72 entries/42 scheduler logic; current255-cohort hits/costs remain unmeasured. [Source-table/set validation and negative authority control](sch255-readback.md).
+
+Latest execution evidence: **72 observed entries/42 scheduler logic/47 BusyBox/4 VFS in230**. Installed SCH254 membership is unchanged. Scheduler task_woken_rt costs remain the older224-cohort spans; the new90→100/110ns spans are a separate one-entry memory-policy pair. [All17 independently reproduced tables and limits](ev230-readback.md).
+
 Latest retained switch: **254 together;212 scheduler/42 other modules,65 BusyBox and5 VFS**. The all-file replay adds12 logic/0 wrappers/0 losses versus242; the later NULL-template rule advances one first stop but adds0 admissions or links. [Source-table validation and scope](sch254-readback.md). EV observations remain confined to224; the242 predecessor has an independent raw replay below.
 
 Latest tested switch: **242 together;200 scheduler/42 other modules,62 BusyBox and5 VFS**. The actual231-name union restores one earlier SCH resident, then adds10 core logic functions and1 trace forwarder, with0 losses. [Six independently replayed tables/membership/JMP readback](core-readback.md). EV execution/cost observations below remain confined to224 entries.

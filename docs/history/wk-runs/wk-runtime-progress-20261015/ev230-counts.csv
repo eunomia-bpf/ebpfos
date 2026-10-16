@@ -1,0 +1,11 @@
+metric,value
+reproduced_tables,17
+consumed_input_files,984
+installed,230
+observed_compiled_entries,72
+scheduler_logic_observed,42
+BusyBox_observed,47
+VFS_observed,4
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0
+additional_WK_timings,0

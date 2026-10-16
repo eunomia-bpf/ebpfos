@@ -1,0 +1,11 @@
+metric,value
+linked_total,255
+linked_scheduler,213
+linked_other_modules,42
+linked_BusyBox,65
+linked_VFS,5
+new_logic,1
+new_wrappers,0
+lost,0
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0

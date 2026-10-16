@@ -1,0 +1,16 @@
+group,arm,controller_rc,bindings,native,errors,entry_byte_checks,clock,image_sha256
+aa,compiled-plain,0,1,0,0,2,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage,compiled-counted,0,230,0,0,460,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+coverage,native-counted,0,230,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+observed,compiled-observed,0,1,0,0,2,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+observed,native-observed,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+pilot,compiled-plain,4,,,,0,,
+pilot,native-plain,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+pilot-02,compiled-plain,0,1,0,0,2,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+pilot-02,native-plain,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+plain230,compiled-plain,0,230,0,0,460,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+plain230,native-plain,0,230,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+repeated/repeat-00,compiled-plain,0,1,0,0,2,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+repeated/repeat-00,native-plain,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+repeated/repeat-01,compiled-plain,0,1,0,0,2,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
+repeated/repeat-01,native-plain,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f
