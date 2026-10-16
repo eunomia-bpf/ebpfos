@@ -1,2 +1,3 @@
 path,bytes,members,sha256,full_crc_readback
 results/sch-frame-packing-20261016-09/type-inputs.zip,751514585,1198,1449071eac6e08198cfc24c02f4716ab1ca72907e1d60a3cacda365fc4c43be8,passed
+results/sch-frame-packing-20261016-09/diagnostics-final.zip,1252154,249,1fcc793a3b728e7879ca9a2e613e207553b2e7e994d40793b3fade49521a96f4,passed

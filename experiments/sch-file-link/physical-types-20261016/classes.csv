@@ -1,0 +1,11 @@
+stop_class,owner,callers
+stack pointer passed to typed reference,U/P/V,4
+unknown pointer argument shape,P/V,3
+compiled argument write authority,U/V,3
+scalar used as pointer,V/U,3
+pointer reference or trust,U/V,3
+pointer index lacks lower bound,SCH/V,2
+stored pointer trust or lifetime,U/V,1
+Bool pointer argument shape,P/V,1
+stored value lacks BTF pointer type,U/V,1
+typed object variable offset,SCH/V,1

@@ -1,0 +1,24 @@
+function,source_file,scope,before_join_rc,after_codegen_rc,additional_real_providers,missing_real_providers,load_rc,own_body_verdict,failed_subprogram,verifier_class,stop_class,owner,instruction,diagnostic,newly_linked_in_place
+___migrate_enable,kernel/sched/core.c,assigned caller,0,0,8,0,-13,rejected,___migrate_enable,other,stack pointer passed to typed reference,U/P/V,14,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+__set_cpus_allowed_ptr_locked,kernel/sched/core.c,assigned caller,1,0,8,0,-13,rejected,__set_cpus_allowed_ptr_locked,other,stored pointer trust or lifetime,U/V,70,pointer store: stored value is untrusted or expired,0
+do_task_dead,kernel/sched/core.c,assigned caller,1,0,12,0,-22,rejected,do_task_dead,btf_prototype,unknown pointer argument shape,P/V,60,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0
+migrate_enable,kernel/sched/core.c,assigned caller,1,0,8,0,-13,admitted,___migrate_enable,other,stack pointer passed to typed reference,U/P/V,66,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+preempt_schedule,kernel/sched/core.c,assigned caller,1,0,12,0,-22,admitted,__schedule,btf_prototype,compiled argument write authority,U/V,85,arg#0 fixed memory cannot erase typed write authority,0
+preempt_schedule_common,kernel/sched/core.c,assigned caller,1,0,12,0,-22,admitted,__schedule,btf_prototype,compiled argument write authority,U/V,73,arg#0 fixed memory cannot erase typed write authority,0
+preempt_schedule_notrace,kernel/sched/core.c,assigned caller,1,0,12,0,-22,admitted,__schedule,btf_prototype,compiled argument write authority,U/V,83,arg#0 fixed memory cannot erase typed write authority,0
+relax_compatible_cpus_allowed_ptr,kernel/sched/core.c,assigned caller,1,0,8,0,-13,rejected,relax_compatible_cpus_allowed_ptr,other,stack pointer passed to typed reference,U/P/V,15,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+sched_cpu_wait_empty,kernel/sched/core.c,assigned caller,1,0,12,0,-22,admitted,__do_trace_sched_set_state_tp,btf_prototype,unknown pointer argument shape,P/V,132,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0
+sched_init_smp,kernel/sched/core.c,assigned caller,0,0,6,0,-22,rejected,sched_init_smp,other,Bool pointer argument shape,P/V,12,kernel function __do_once_start args#0 pointer type INT _Bool is not supported,0
+set_cpus_allowed_ptr,kernel/sched/core.c,assigned caller,1,0,8,0,-13,rejected,set_cpus_allowed_ptr,other,stack pointer passed to typed reference,U/P/V,22,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+pick_next_task_fair,kernel/sched/fair.c,assigned caller,1,0,13,0,-13,rejected,pick_next_task_fair,pointer_provenance,scalar used as pointer,V/U,399,R6 invalid mem access 'scalar',0
+sched_balance_softirq,kernel/sched/fair.c,assigned caller,1,0,17,0,-22,rejected,sched_balance_softirq,offset_bounds,pointer index lacks lower bound,SCH/V,15,math between ptr_ pointer and register with unbounded min value is not allowed,0
+__sched_setaffinity,kernel/sched/syscalls.c,assigned caller,1,0,8,0,-13,rejected,__sched_setaffinity,btf_metadata,stored value lacks BTF pointer type,U/V,24,pointer store: stored value is not a BTF pointer,0
+__x64_sys_sched_setaffinity,kernel/sched/syscalls.c,assigned caller,1,0,8,0,-13,admitted,sched_setaffinity,pointer_provenance,scalar used as pointer,V/U,35,R7 invalid mem access 'scalar',0
+__x64_sys_sched_yield,kernel/sched/syscalls.c,assigned caller,1,0,12,0,-22,admitted,do_sched_yield,ownership,pointer reference or trust,U/V,62,R1 must be referenced or trusted,0
+do_sched_yield,kernel/sched/syscalls.c,assigned caller,1,0,12,0,-22,rejected,do_sched_yield,ownership,pointer reference or trust,U/V,57,R1 must be referenced or trusted,0
+sched_setaffinity,kernel/sched/syscalls.c,assigned caller,1,0,8,0,-13,rejected,sched_setaffinity,pointer_provenance,scalar used as pointer,V/U,17,R7 invalid mem access 'scalar',0
+yield,kernel/sched/syscalls.c,assigned caller,1,0,12,0,-22,admitted,__do_trace_sched_set_state_tp,btf_prototype,unknown pointer argument shape,P/V,77,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0
+yield_to,kernel/sched/syscalls.c,assigned caller,1,0,12,0,-22,rejected,yield_to,offset_bounds,pointer index lacks lower bound,SCH/V,23,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,0
+sugov_init,kernel/sched/cpufreq_schedutil.c,assigned caller,1,0,8,0,-22,rejected,sugov_init,ownership,pointer reference or trust,U/V,18,R1 must be referenced or trusted,0
+housekeeping_affine,kernel/sched/isolation.c,assigned caller,1,0,8,0,-13,rejected,housekeeping_affine,other,typed object variable offset,SCH/V,32,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",0
+sched_balance_rq,kernel/sched/fair.c,provider diagnostic,0,0,17,0,-13,not_checked,,other,diagnostic map input is not typed reference,P/U/V,12,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",0
