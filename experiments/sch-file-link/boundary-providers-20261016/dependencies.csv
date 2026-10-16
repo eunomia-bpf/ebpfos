@@ -1,0 +1,4 @@
+root,function,callee,reason,status
+_sched_setscheduler,_sched_setscheduler,,native_entry_abi,used_pointer_became_scalar
+__x64_sys_sched_setattr,__x64_sys_sched_setattr,get_params,missing_compiled_body,
+wait_for_common_io,wait_for_common_io,,native_entry_abi,needs_register_abi_lowering

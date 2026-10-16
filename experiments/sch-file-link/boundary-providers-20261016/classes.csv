@@ -1,0 +1,13 @@
+version,cause,roots
+before,emitted,1
+before,native boundary,29
+before,native_entry_abi,1
+final,ambiguous compiled provider,1
+final,compiled packet transport,1
+final,compiled register ABI,7
+final,compiled source ABI,5
+final,emitted,11
+final,entry result contract,1
+final,missing compiled provider,1
+final,native boundary,2
+final,native_entry_abi,2

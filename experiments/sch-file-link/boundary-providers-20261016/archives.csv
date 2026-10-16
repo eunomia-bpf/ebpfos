@@ -1,0 +1,4 @@
+archive,role,members,uncompressed_bytes,archive_bytes,sha256,crc_readback
+results/sch-storage-identities-20261016-05/compiler.zip,"reused compiler source/tools/headers, all used members byte-equal",5359,108076571,28795888,f6188a568f36f87f5b8277afd9d175ecb02b9d7e41d55572fc75bcd724f03d28,True
+results/sch-boundary-joins-20261016-06/inputs.zip,new retained preparation,2958,897181418,496948059,aecebcbe44c44eb445c7b62cc00180e264825b1ad98f995018d9828125e39603,True
+results/sch-boundary-joins-20261016-06/orchestration.zip,frozen runtime and executed recipes,18,7780727,3224555,111d8c12ca851cbd813f08a63a05814714ffddd93ac314331061f3eaff84c6cc,True
