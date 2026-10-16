@@ -1,0 +1,12 @@
+function,triggers,previous_own_admitted,current_compiled,current_own_admitted,member,status,ir_sha256,previous_retained_status,previous_retained_admitted_ir_sha256
+__schedule,earlier first stop,False,False,False,units/3757.bc.gz,missing,,unavailable,
+build_sched_domains,earlier first stop,False,True,False,units/4346.bc.gz,retained,a38f4a4f66a3506ecf55d60c730cc1eaa6705c623df4cda3bf9bd20b9f89afd8,unavailable,
+cpu_attach_domain,earlier first stop,False,True,False,units/4347.bc.gz,retained,28741a1db9f383eb9ef69bf1b3a580b4d8bd6be04ca2ee9d19aee054a811ee3f,unavailable,
+partition_sched_domains,earlier first stop,False,True,False,units/4352.bc.gz,retained,061f32927ddd5b0ad25d505fef400114fd01a0df00b1f06e1883356354114aba,unavailable,
+rq_attach_root,earlier first stop,False,True,False,units/4326.bc.gz,retained,33fa175257cf315b7ef4a3e0f8fdd23af14d36bf2abd82d3e96f74f521e7882b,unavailable,
+sched_cpu_activate,earlier first stop,False,True,False,units/3861.bc.gz,retained,66809ec0854c1844b828c6bcc30e37314ee8c5a9b2c6efb9cfd575622fd0c6af,unavailable,
+sched_cpu_deactivate,earlier first stop,False,True,False,units/3863.bc.gz,retained,0ad9151ec86f2c0c48c09292cd248c6900ec7540290f122617a39968989e123f,unavailable,
+sched_init,earlier first stop,False,True,False,units/3869.bc.gz,retained,c6b3ad9ef464df411d10d8d95c53cc91220bd43379f5e9349a80484832f3b4a9,unavailable,
+sched_init_domains,earlier first stop,False,True,False,units/4344.bc.gz,retained,d0c8cc0f0be3afc656027261d4277b32b2ba71c594867233a5a91e229ba537eb,unavailable,
+set_rq_offline,earlier first stop,False,False,False,units/3860.bc.gz,missing,,unavailable,
+set_rq_online,earlier first stop,False,False,False,units/3859.bc.gz,missing,,unavailable,

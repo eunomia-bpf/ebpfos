@@ -1,0 +1,10 @@
+cause,functions,scope,SC,V,P,U,other
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,65,compiler first stop,0,0,0,65,0
+codegen: unsupported argument ABI,6,compiler first stop,0,6,0,0,0
+native-boundary: source ABI differs from matching-image FUNC_PROTO,5,compiler first stop,0,0,5,0,0
+codegen: BPF stack limit exceeded,3,compiler first stop,0,0,0,3,0
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3,compiler first stop,3,0,0,0,0
+assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,1,compiler first stop,0,1,0,0,0
+assembly: typed CPU/context storage binding required,1,compiler first stop,0,0,0,1,0
+codegen: unimplemented opcode,0,compiler first stop,0,0,0,0,0
+dependency not compiled,pending,load/closure not measured,,,,,
