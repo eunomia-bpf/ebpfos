@@ -1,0 +1,10 @@
+metric,value
+class_size,13
+host_compilation_recoveries,3
+remaining_storage_refusals,10
+new_own_admissions,0
+KVM_calls,0
+new_links,0
+unchanged_type_IDs,77998
+unchanged_non_BTF_sections,58
+guest_switches,0

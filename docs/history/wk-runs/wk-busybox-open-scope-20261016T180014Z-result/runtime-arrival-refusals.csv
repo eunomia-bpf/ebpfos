@@ -1,0 +1,5 @@
+arm,version,function,load_result,first_stop,instruction,processed,native_consumer,native_BTF_ID,native_object,object_address,observed_R1,cold_resolver_requests,raw_cold_link,linked,owner
+compiled,first,i8042_command,-22,R1 must be referenced or trusted,17,14,_raw_spin_lock_irqsave,34884,i8042_lock,0xffffffff8203a898,ptr_spinlock(),0,-22,False,U/V/P: persistent-object lifetime and native lock context
+compiled,second,i8042_command,-22,R1 must be referenced or trusted,17,14,_raw_spin_lock_irqsave,34884,i8042_lock,0xffffffff8203a898,ptr_spinlock(),0,-22,False,U/V/P: persistent-object lifetime and native lock context
+failure,first,i8042_command,-22,R1 must be referenced or trusted,17,14,_raw_spin_lock_irqsave,34884,i8042_lock,0xffffffff8203a898,ptr_spinlock(),0,-22,False,U/V/P: persistent-object lifetime and native lock context
+failure,second,i8042_command,-22,R1 must be referenced or trusted,17,14,_raw_spin_lock_irqsave,34884,i8042_lock,0xffffffff8203a898,ptr_spinlock(),0,-22,False,U/V/P: persistent-object lifetime and native lock context

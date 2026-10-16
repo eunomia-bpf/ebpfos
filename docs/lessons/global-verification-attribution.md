@@ -273,3 +273,8 @@ The [provider-offer readback/CSVs](../history/wk-runs/wk-sched-linked-gap-202610
 ## Failed first and admitted second are different graph verdicts,October16
 
 The [independent-version readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-151203/second-version-readback.md) retains sched_domains_mutex_lock's actual first-load native-catalog refusal at0 instructions and its independently admitted second graph. Final binding rows select that second target in both journal slots;the earlier raw load row's linked0 is not the later publication outcome. The corrected selector recovers1 binding in the control without adding a new name to canonical281. WK's parser also retains the explicit kernel-BTF-ID-is-not-a-function diagnostic before processed0 statistics;87 controls preserve unchecked flags. Count actual selected bindings,not successful copies or an earlier stage flag.
+
+
+## A failed-load status is not a cold-link request,October16
+
+The [BusyBox arrival readback/CSVs](../history/wk-runs/wk-busybox-open-scope-20261016T180014Z-result/runtime-arrival-readback.md) independently checks all4 i8042_command logs:each names its real body and rejects lock-pointer trust at instruction17. The raw cold_link−22 repeats that prior failed-load result;the actual resolver journal has0 candidate requests. Calling it a linker refusal would assign the wrong owner and imply a stage never reached. All281 final bindings remain exact. Retain the named body rejection(U/V/P),the unissued link stage and the separate WK own-body recipe rather than collapsing them into one admission funnel.

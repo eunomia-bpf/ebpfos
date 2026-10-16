@@ -1,0 +1,14 @@
+function,id,input_ir_sha256,advanced,new_compilation,new_own_admissions,admissions_measured,lost_compilation,before_stage,before_rc,after_stage,after_rc,after_object_sha256
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,3781,f6344b3b20ce0255b3e87f0cf51495625cef2e0913684bcdaaf1bde07cedd18e,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,3874,2e5e124693e093ebcea31737c895a799b53d35aca205af5ac41802d23134ced8,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+__schedule,3757,694130a22474c4dcd6ec96e08317f646d1ab1081cef5271111ec3c070f5dc12f,1,1,0,0,0,kernel-globals,-6,compiled,0,913fca620538a043d3bd59be4f5f330c3baf176b1d639b6841977d37d8c10369
+__x64_sys_sched_getaffinity,4167,463166c56c6afd9b6e38e6f68a2fccfe7bb50cc8bb5a4f5c39bf0182bf358254,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+__x64_sys_sched_getattr,4161,6d7ff5a9316aaf2cb55847d9233848e17d8c61276422c61b96014816a2256270,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+__x64_sys_sched_getparam,4160,5cdf52c6dded7fc13d3c09206333bb9e6dcfd386c7feae8d68a0199f947f3477,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+clear_sched_clock_stable,4290,c56457ec21ed274da6594816ed77c893569fe5ebd6916ef4dc041d2ca2edd376,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+do_idle,3980,6c9c72202777ca478ec1529e3cc4c84bf9824dff2c07a92dee69bd5aeb2e1914,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+sched_clock_init_late,4286,30a21175476f487e23e023dec72e459ec2796fd4d9cdd7aa0d6e343a9499438a,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+sched_show_task,3766,e54b445d12048dee0d68c21bb5828f37175d161b4e78aadaca70d5ab10860953,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
+set_rq_offline,3860,5d17de42ea8ed850fa1465db5cc1ab02f0cab5e687e8b3c35b5032ce0dc68b77,1,1,0,0,0,kernel-globals,-6,compiled,0,1e0505f310d7b53328ad5f0c6ac8bf2dfdbb519bf13d09a1e02d55dcded7100c
+set_rq_online,3859,f1d88597d4a31d6035752f22cfa31c548cd1ed65643b43cb9dd2ca7b7a91b7be,1,1,0,0,0,kernel-globals,-6,compiled,0,b40c132ff0084fa2d06457be2608e71cf15b9dd63b4898b8e18ed9b7878cf6cc
+sysrq_sched_debug_show,4304,db2355c66c4bb867adeb398fb1c27917a309f4735cd53b4e23b65ce636d93d33,0,0,0,0,0,kernel-globals,-6,kernel-globals,-6,
