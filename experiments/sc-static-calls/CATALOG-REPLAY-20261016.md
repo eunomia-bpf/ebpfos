@@ -1,0 +1,9 @@
+| Rule / complete group | Functions newly admitted | Differential test |
+|---|---|---|
+| Replay native-descriptor callable catalog across the image: **8,931 added targets**, including225 scheduler/110 BusyBox/48 CORE symbols | **0 measured; WK pending; lost0 prior permissions** | 24,663 native IR structural hashes/types/conventions unchanged;24,667 FUNC records and241 per-CPU symbols unchanged;7/7 inherited KVM guard controls |
+
+KVM boots image`10f5e7e542ce`, registers7370 IDs with registration0/replacement0, and initializes15,492 live callable entries from15,519 catalog addresses (previous catalog6588). All90 scheduler ops runtime prototypes match;79 are now catalog members. The other11 carry`KF_DESTRUCTIVE` and correctly remain excluded. Runtime/library publication guards and8 stored-address failures remain. No new BPF load, original execution, admission, closure or timing claim; inherited2048 subprogram cap is not upstream256 evidence.
+
+[Members](CATALOG-REPLAY-20261016-members.csv), [90 targets](CATALOG-REPLAY-20261016-targets.csv), [effect refusals](CATALOG-REPLAY-20261016-effects.csv), [counts](CATALOG-REPLAY-20261016-counts.csv), [checks](CATALOG-REPLAY-20261016-checks.csv), [inputs](CATALOG-REPLAY-20261016-inputs.csv). Raw`results/sc-catalog-replay-20261016/`; scratch`.build/sc-catalog-replay-20261016/`. LLVM18.1.3; producer/source pin6f550f37b, kernel metadata c863c7c01. The host reader's failed string-prefix/all90 expectations are retained; decoded records and real boundary effects determine the accepted result. CORE reach columns are historical, overlapping reach counts, not newly cleared barriers.
+
+This7370-ID image is a verified comparison against WK's7aca input. WK has since advanced to7371 IDs/image72623; replay on that coherent input before the next scheduler handoff. Do not replace its newer registration catalog with this older one. No scheduler/whole-image eBPF batch ran here.

@@ -1,0 +1,8 @@
+check,result,detail
+native catalog producer,pass,6588 prior permissions revalidated;8931 added
+native bodies,pass,24663 structural hashes/types/calling conventions unchanged
+decoded BTF records,pass,63651 nonstorage records retain IDs/names/types/tags
+perCPU layout,pass,241 symbols/159040 bytes unchanged
+KVM,pass,7370 registrations;7 inherited guard controls match;0 new BPF loads
+string-table prefix reader,failed diagnostic,raw retains original tool-return summary; decoded names replace byte-prefix assumption
+all90 plain target expectation,failed diagnostic,79 members;11 actual KF_DESTRUCTIVE boundaries correctly refuse

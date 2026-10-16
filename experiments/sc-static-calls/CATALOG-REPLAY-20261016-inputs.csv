@@ -1,0 +1,12 @@
+role,path,bytes,sha256
+source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+source_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+native_ir_before,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/native.bc,135962456,9ba8bc9946c988a5a790dfc4d626d28171860ba2e7dad566c2b34900093e5b34
+native_ir_after,/workspaces/repository/.build/sc-catalog-replay-20261016/native.bc,136013312,1c550adbbe0debe82a53b058c8fc0d3beda045097dbcffe21817ff9e096a726b
+native_btf_before_ELF,/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/vmlinux,74291112,0318881493fa41da89bc18425be89fee1dd9078279fe8440e3fe69b8ef7b1926
+native_ELF_after,/workspaces/repository/.build/sc-catalog-replay-20261016/image/vmlinux,74289720,befad17ef77464bc8098d9db60eeca474665848c775d561d21f96fb800ac686c
+kernel_image_before,/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/arch/x86/boot/bzImage,3408896,7aca315121eae642761e4bcb3995ab52d0bd2c7b808748731f203e98bac8e208
+kernel_image_after,/workspaces/repository/.build/sc-catalog-replay-20261016/image/arch/x86/boot/bzImage,3400704,10f5e7e542ce8ee1d74e6ec4d12fc9aecae67e4a146e7ef53ac0a86ffeb1c041
+compiler_def,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/compiler.def,623853,f5306df89c69afd9f2d2f9618bdb1c974d0c2f587b9d13a67ff4bec6f57c4f96
+registration_def,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/registration.def,661530,993b8e381e99b0a8d8aff5b6698ebc898dd876a25e5faa28b9eb0740b7f598a5
+runtime_type_comparator,/workspaces/repository/.build/sc-catalog-replay-20261016/source/kernel/kernel/ebpfos/checked_dispatch_types.h,2718,2441fb4e4c9b84d08d4f79220960b95c9c2f81d7d4bd647f3691156ab7988606

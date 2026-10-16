@@ -978,3 +978,15 @@ CLI controls and381 existing controls pass, with90 original native bodies
 unchanged. This is a source proof and input repair, not a new loaded catalog:
 P must replay coherently and preserve every previous member; runtime guards
 and unresolved publication checks remain until WK/RT establish coverage.
+
+
+The [image-wide native catalog replay](../../experiments/sc-static-calls/CATALOG-REPLAY-20261016.md)
+revalidates6,588 prior permissions and adds8,931 with the actual boundary list.
+The90 scheduler ops type/physical-ABI candidates produce79 plain callable
+members:11 carry real KF_DESTRUCTIVE effects and still refuse. A source proof
+without the boundary's effect flags overstates publishable permissions. KVM
+registers7,370 IDs and the existing7 guard controls match. Retained-BTF storage
+completion re-interns string offsets: a byte-prefix reader failed, while decoded
+names/types/tags and all63,651 nonstorage records preserve their IDs. Keep both
+failed reader expectations; compare semantic records rather than string-table
+byte prefixes. The newer7,371-ID WK input requires its own coherent replay.

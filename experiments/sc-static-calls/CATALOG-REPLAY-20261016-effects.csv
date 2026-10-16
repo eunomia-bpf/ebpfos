@@ -1,0 +1,12 @@
+symbol,boundary,reason
+enqueue_task_stop,"NATIVE_FUNCTION(enqueue_task_stop, enqueue_task_stop, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+enqueue_task_dl,"NATIVE_FUNCTION(enqueue_task_dl, enqueue_task_dl, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+migrate_task_rq_dl,"NATIVE_FUNCTION(""migrate_task_rq_dl"", migrate_task_rq_dl, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+pick_task_dl,"NATIVE_FUNCTION(""pick_task_dl"", pick_task_dl, KF_DESTRUCTIVE | KF_RET_NULL)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+switched_from_dl,"NATIVE_FUNCTION(""switched_from_dl"", switched_from_dl, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+enqueue_task_rt,"NATIVE_FUNCTION(enqueue_task_rt, enqueue_task_rt, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+pick_task_fair,"NATIVE_FUNCTION(pick_task_fair, pick_task_fair, KF_DESTRUCTIVE | KF_RET_NULL)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+switched_from_fair,"NATIVE_FUNCTION(""switched_from_fair"", switched_from_fair, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+switching_from_fair,"NATIVE_FUNCTION(""switching_from_fair"", switching_from_fair, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+dequeue_task_idle,"NATIVE_FUNCTION(""dequeue_task_idle"", dequeue_task_idle, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
+update_curr_idle,"NATIVE_FUNCTION(""update_curr_idle"", update_curr_idle, KF_DESTRUCTIVE)",KF_DESTRUCTIVE not permitted by plain checked dispatch
