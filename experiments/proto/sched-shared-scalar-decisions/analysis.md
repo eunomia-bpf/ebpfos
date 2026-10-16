@@ -82,3 +82,6 @@ The retained image's historical2048-subprogram cap, upstream parent256, is
 recorded in [verifier-limit.csv](verifier-limit.csv). No check or limit is changed;
 coherent256-cap replay remains open. The remaining native instruction gap and
 ten-slot frame still need compiler work; no few-nanosecond claim follows.
+
+Finished raw output was retired after analysis/CSV push and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.

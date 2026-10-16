@@ -33,3 +33,6 @@ The borrowed image retains its historical2048-subprogram cap, upstream parent
 [body counts](selected.csv), [every instruction](instructions.csv),
 [machine edits](machine-edits.csv), [reproduction](reproduce.md).
 Raw: `results/proto-sched-shared-scalar-decisions-20261016-01/`.
+
+Finished raw output was retired after analysis/CSV push and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.
