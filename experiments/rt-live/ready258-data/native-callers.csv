@@ -1,0 +1,6 @@
+function,caller,address,bytes,instruction
+ttwu_queue_wakelist,try_to_wake_up,0xffffffff8120c823,e8f8030000,call   ffffffff8120cc20 <ttwu_queue_wakelist>
+ttwu_queue_wakelist,try_to_wake_up,0xffffffff8120c89f,e87c030000,call   ffffffff8120cc20 <ttwu_queue_wakelist>
+call_function_single_prep_ipi,smp_call_function_many_cond,0xffffffff81230924,e8b7010000,call   ffffffff81230ae0 <call_function_single_prep_ipi>
+call_function_single_prep_ipi,__smp_call_single_queue,0xffffffff8123fa11,e8ca10ffff,call   ffffffff81230ae0 <call_function_single_prep_ipi>
+resched_cpu,rcu_gp_fqs_loop,0xffffffff8154b59d,e83e080000,call   ffffffff8154bde0 <resched_cpu>

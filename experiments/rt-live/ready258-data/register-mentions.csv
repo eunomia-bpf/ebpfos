@@ -1,0 +1,17 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+account_system_index_time,6,rbx,0,0,0,12,False,False
+account_system_index_time,7,r13,0,0,0,0,False,False
+account_system_index_time,8,r14,5,0,5,2,True,True
+account_system_index_time,9,r15,0,0,0,0,False,False
+call_function_single_prep_ipi,6,rbx,2,2,0,4,False,False
+call_function_single_prep_ipi,7,r13,10,10,0,13,False,False
+call_function_single_prep_ipi,8,r14,0,0,0,0,False,False
+call_function_single_prep_ipi,9,r15,0,0,0,0,False,False
+resched_cpu,6,rbx,0,0,0,4,False,False
+resched_cpu,7,r13,3,3,0,5,False,False
+resched_cpu,8,r14,5,4,1,6,False,False
+resched_cpu,9,r15,4,4,0,6,False,False
+ttwu_queue_wakelist,6,rbx,8,8,0,10,False,False
+ttwu_queue_wakelist,7,r13,8,8,0,10,False,False
+ttwu_queue_wakelist,8,r14,5,4,1,6,False,False
+ttwu_queue_wakelist,9,r15,3,3,0,5,False,False

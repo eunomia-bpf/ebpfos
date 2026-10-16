@@ -1,0 +1,5 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,offered_update,offered_update_accepted,stage,load_first,load_second,reason
+account_system_index_time,kernel/sched/cputime.c,True,True,True,False,False,False,,,0,0,
+ttwu_queue_wakelist,kernel/sched/core.c,True,True,True,False,False,False,,,0,0,
+resched_cpu,kernel/sched/core.c,True,True,True,False,False,False,,,0,0,
+call_function_single_prep_ipi,kernel/sched/core.c,True,True,True,False,False,False,,,0,0,
