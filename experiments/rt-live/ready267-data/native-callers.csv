@@ -1,0 +1,15 @@
+function,caller,address,bytes,instruction
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120e434,e847d71200,call   ffffffff8133bb80 <choose_idle_cpu>
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120e4b7,e8c4d61200,call   ffffffff8133bb80 <choose_idle_cpu>
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120e794,e8e7d31200,call   ffffffff8133bb80 <choose_idle_cpu>
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120e99c,e8dfd11200,call   ffffffff8133bb80 <choose_idle_cpu>
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120ea2d,e84ed11200,call   ffffffff8133bb80 <choose_idle_cpu>
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120ec19,e862cf1200,call   ffffffff8133bb80 <choose_idle_cpu>
+choose_idle_cpu,select_task_rq_fair,0xffffffff8120ee22,e859cd1200,call   ffffffff8133bb80 <choose_idle_cpu>
+__update_idle_core,set_next_task_idle,0xffffffff8125e385,e8061f0000,call   ffffffff81260290 <__update_idle_core>
+print_cfs_stats,sysrq_sched_debug_show,0xffffffff812707ac,e8ef030000,call   ffffffff81270ba0 <print_cfs_stats>
+call_cpuidle,do_idle,0xffffffff8127b6f3,e8c8010000,call   ffffffff8127b8c0 <call_cpuidle>
+call_cpuidle,do_idle,0xffffffff8127b71d,e89e010000,call   ffffffff8127b8c0 <call_cpuidle>
+need_active_balance,sched_balance_rq,0xffffffff8133d413,e8f8040000,call   ffffffff8133d910 <need_active_balance>
+need_active_balance,sched_balance_rq,0xffffffff8133d505,e806040000,call   ffffffff8133d910 <need_active_balance>
+dl_task_check_affinity,__sched_setaffinity,0xffffffff8154d94f,e86c000000,call   ffffffff8154d9c0 <dl_task_check_affinity>

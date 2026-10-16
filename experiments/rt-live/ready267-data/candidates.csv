@@ -1,0 +1,10 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,offered_update,offered_update_accepted,stage,load_first,load_second,reason
+update_curr_fair,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,
+choose_idle_cpu,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,
+need_active_balance,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,
+__update_idle_core,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,
+print_cfs_stats,kernel/sched/fair.c,True,True,True,False,False,False,,,0,0,
+dl_task_needs_bw_move,kernel/sched/deadline.c,True,True,True,False,False,False,,,0,0,
+dl_task_check_affinity,kernel/sched/syscalls.c,True,True,True,False,False,False,,,0,0,
+sugov_is_governor,kernel/sched/cpufreq_schedutil.c,True,True,True,False,False,False,,,0,0,
+call_cpuidle,kernel/sched/idle.c,True,True,True,False,False,False,,,0,0,

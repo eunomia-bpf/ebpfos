@@ -4,13 +4,14 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **216/827**; prior213 classification:168 logic/42 instrumentation/3 forwarders | 42 logic observed (230-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
+| Target kernel/sched | **225/827**; prior213 classification:168 logic/42 instrumentation/3 forwarders | 42 logic observed (230-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
 | VFS core fs/*.c | **5/1,684** | 4 observed (230-entry cohort) | Unmeasured per function |
-| Whole image (same scoped switch) | **258/20,965**;216 scheduler/42 other modules | 72 observed (230-entry cohort) | Unmeasured per function |
-| BusyBox paths | **67/1,012** | 47 observed (230-entry cohort) | Unmeasured per function |
+| Whole image (same scoped switch) | **267/20,965**;225 scheduler/42 other modules | 72 observed (230-entry cohort) | Unmeasured per function |
+| BusyBox paths | **68/1,012** | 47 observed (230-entry cohort) | Unmeasured per function |
 
 Prior SCH/EV context:SCH255;1 logic/0 wrapper arrival versus254. EV254 switches254 but counting stalls; current hits/per-call costs unmeasured. Ordinary RR1.41–2.39×/accounting1.35–1.69× native are workload ratios. Observed72 total/42 logic/47 BusyBox/4 VFS remain historical230; scheduler spans use the unpaired224 observer. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
-Latest RT switch:258 linked together (+4 versus RT254),216 scheduler/42 other modules;67 canonical BusyBox members. All ready arrivals share one journal after254 checked rebased residents. Fresh native/positive/forced-failure KVM restores258, passes5,508 entry checks and matches every complete native BusyBox block, with zero load/cold/controller errors. Source hits/state differentials/costs for this258 cohort remain unmeasured; no timing study. The EV230/older224 observations above keep their original scopes. [RT result/CSVs](../rt-live/ready258-analysis.md).
+Prior RT switch:258 linked together (+4 versus RT254),216 scheduler/42 other modules;67 canonical BusyBox members. All ready arrivals share one journal after254 checked rebased residents. Fresh native/positive/forced-failure KVM restores258, passes5,508 entry checks and matches every complete native BusyBox block, with zero load/cold/controller errors. Source hits/state differentials/costs for this258 cohort remain unmeasured; no timing study. The EV230/older224 observations above keep their original scopes. [RT result/CSVs](../rt-live/ready258-analysis.md).
+Latest RT switch:267 linked together (+9 versus258; +13 this continuation),225 scheduler/42 other modules;68 canonical BusyBox members. All remaining ready arrivals share one journal after258 exact retained residents, on the same image/controller. Fresh native/positive/forced-failure KVM restores267, passes5,622 entry checks and matches every complete native BusyBox block, with zero load/cold/controller errors. Source hits/state differentials/costs for this267 cohort remain unmeasured; no timing study. EV observations above keep their original scopes. [RT result/CSVs](../rt-live/ready267-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
