@@ -127,7 +127,11 @@ int main(int argc,char **argv) {
   if(argc==7 && !extend)report["retained_native_entries"]=retained;
   if(argc==7 && !extend)report["private_symbols"]=std::move(privateSymbols);
   if(argc>=6) {
-    auto buffer=MemoryBuffer::getFile(argv[4]);if(!buffer)return 1;
+    auto buffer=MemoryBuffer::getFile(argv[4]);
+    if(!buffer) {
+      errs()<<"cannot read dispatch request JSON "<<argv[4]<<": "
+            <<buffer.getError().message()<<"\n";return 1;
+    }
     auto parsed=json::parse((*buffer)->getBuffer());
     if(!parsed){errs()<<toString(parsed.takeError());return 1;}
     auto *requests=parsed->getAsObject();if(!requests)return 1;

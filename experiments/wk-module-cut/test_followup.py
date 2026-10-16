@@ -107,6 +107,22 @@ class FollowupPublication(unittest.TestCase):
             self.assertEqual(module.next_revision(dict(revision='current'),'old-pin',True),'arrival')
         select.assert_called_once_with('current')
 
+    def test_changed_queued_guest_runs_with_the_same_committed_compiler(self):
+        state=dict(revision='current',image_sha256='old-image',
+                   next_inputs=dict(image_sha256='new-image'))
+        with patch.object(module,'coalesced_revision',return_value='current'), \
+             patch.object(module.time,'sleep') as sleep:
+            self.assertEqual(module.next_revision(state,'current',True),'current')
+        sleep.assert_not_called()
+
+    def test_same_guest_at_another_path_waits_for_a_compiler_change(self):
+        state=dict(revision='current',image_sha256='same-image',
+                   next_inputs=dict(image='/another/path',image_sha256='same-image'))
+        with patch.object(module,'coalesced_revision',side_effect=['current','arrival']), \
+             patch.object(module.time,'sleep') as sleep:
+            self.assertEqual(module.next_revision(state,'current',True),'arrival')
+        sleep.assert_called_once_with(30)
+
     def test_watch_joins_each_predecessor_before_launching_the_next(self):
         class Finished(Exception):pass
         first=dict(name='first',raw='/host-fixture/first',revision='first-pin')

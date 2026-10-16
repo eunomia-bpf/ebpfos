@@ -140,7 +140,9 @@ def launch(state,revision,evidence):
 
 def next_revision(state, requested, watch=False):
     selected=coalesced_revision(state['revision'] if watch else requested)
-    while watch and selected==state['revision']:
+    while (watch and selected==state['revision'] and
+           state.get('next_inputs',{}).get('image_sha256',state.get('image_sha256'))
+           ==state.get('image_sha256')):
         time.sleep(30)
         selected=coalesced_revision(state['revision'])
     return selected

@@ -994,3 +994,5 @@ retains the same15,519 candidate targets with0 losses,all24,668 native FUNC
 records and241 per-CPU symbols;its7 inherited guard controls pass in KVM.
 The8,931 additions are one expansion measured on two coherent inputs,not
 cumulative gains. Original admissions and runtime publication remain pending WK.
+
+The [WK coherent-catalog handoff/host controls](../history/wk-runs/wk-native-catalog-replay-20261016T1120Z.md) exposes a CLI trap: positional REQUESTS_JSON is an existing input, even for --extend with empty dispatch/reference requests. Omitting it returns1 after expensive catalog analysis; stdout/stderr were both empty. The reader now prints the missing input and OS error while preserving the refusal. A tiny host-only module reproduces both arms; no BPF body is loaded. The original51.91-second failure and corrected diagnostic remain under results/wk-native-catalog-replay-20261016T1120Z/. SC’s already-completed coherent image is adopted instead of repeating native LTO.
