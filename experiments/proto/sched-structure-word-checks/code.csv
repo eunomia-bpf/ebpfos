@@ -1,0 +1,3 @@
+function,before_elf_bpf_slots,after_elf_bpf_slots,delta,scope
+migration_cpu_stop,196,199,3,own root; ELF size is not latency
+wakeup_preempt_dl,217,219,2,own root; ELF size is not latency

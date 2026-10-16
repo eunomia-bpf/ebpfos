@@ -1,0 +1,24 @@
+case,checks,scope
+argument_field,1,host compiler shape; no admission or execution
+unknown,0,host compiler shape; no admission or execution
+invalid_type,0,host compiler shape; no admission or execution
+pointer_field,0,host compiler shape; no admission or execution
+loaded_field,1,host compiler shape; no admission or execution
+complete_word,0,host compiler shape; no admission or execution
+larger_array,0,host compiler shape; no admission or execution
+mixed,0,host compiler shape; no admission or execution
+nullable,1,host compiler shape; no admission or execution
+escape,1,host compiler shape; no admission or execution
+two_uses,2,host compiler shape; no admission or execution
+store,1,host compiler shape; no admission or execution
+atomic,1,host compiler shape; no admission or execution
+cmpxchg,1,host compiler shape; no admission or execution
+partial,0,host compiler shape; no admission or execution
+fixed,0,host compiler shape; no admission or execution
+narrow,0,host compiler shape; no admission or execution
+unused_address,0,host compiler shape; no admission or execution
+source_structure,1,host compiler shape; no admission or execution
+source_pointer_field,0,host compiler shape; no admission or execution
+source_structure_partial,0,host compiler shape; no admission or execution
+repeat identity,0,host compiler shape
+wrong complete source layout,0,host compiler shape

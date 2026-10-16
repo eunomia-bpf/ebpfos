@@ -1,0 +1,3 @@
+stage,failure,fix,scope
+final cached-layout plugin build,aggregate initialization omitted explicit DenseMap constructor,explicit Origins constructor,host build refused; no KVM
+initial host controls,controls ran against earlier uncached binary after rebuild failed,retain initial controls under attempts; rebuild final source and rerun23 controls before shaping/loading,initial controls excluded from final-source evidence

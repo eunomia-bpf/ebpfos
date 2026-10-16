@@ -800,3 +800,13 @@ code differs from the prior retained-IR recipe, so its old per-call spans do
 not measure the new bodies. Full-file compilation supplies only the selected
 function, not admission of the other49 definitions or a native changed-policy
 oracle. The reader format repair changes no executable and reruns no guest.
+
+
+The [source-structure word-check prototype/attempts](../../experiments/proto/sched-structure-word-checks/attempts.csv)
+repeats a stale-binary trap: a plugin rebuild fails, but the next host control
+command runs the earlier successful binary at the same output path. Retain
+those provisional controls as diagnostics; they verify neither the final
+source nor its cached-layout change. Rebuild successfully and rerun all23
+controls before the all-unit shape scan and eight KVM loads. Only that final
+sequence supports the new body witness; no timing or source execution is
+claimed. [Analysis](../../experiments/proto/sched-structure-word-checks/analysis.md).

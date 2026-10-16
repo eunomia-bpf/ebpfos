@@ -1,0 +1,2 @@
+id,function,kind,compiled,proof,proof_cause,recorded_before,before,after,gain,loss,before_cause,after_cause,before_origin,after_origin,before_load_id,after_load_id,after_raw
+4066,wakeup_preempt_dl,scheduler logic and initialization,True,rejected,R6 invalid mem access 'trusted_ptr_or_null_',rejected,rejected,admitted,True,False,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)",,fresh named global check,fresh named global check,4066,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz

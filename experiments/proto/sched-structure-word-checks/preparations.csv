@@ -1,0 +1,9 @@
+arm,elf_functions,frozen_inputs,function,id,previous_comparison,rc,sha256,members
+before,11,True,wakeup_preempt_dl,4066,fresh control retains all prior checks and typed-entry formals,0,8e384c8aa5b21db6b6f63a695d1beb4ab17770af347b5cb9aab089a614c7eef4,5
+before,32,True,migration_cpu_stop,3755,fresh control retains all prior checks and typed-entry formals,0,1d3fe9d915cf30bfe8f4bb62da8c8f87baeee98f139070b795fa8accee4ff231,26
+before,32,True,switched_to_dl,4081,fresh control retains all prior checks and typed-entry formals,0,40962e3b75f0a7632f800e3c5344b73bf730d21c18ec53d35d88d30f12d20cbe,22
+before,48,True,dl_task_timer,4136,fresh control retains all prior checks and typed-entry formals,0,f2d7fce64b97e1de40984be79def004f1ab17e901ebfb41ab70c389d8d56218f,37
+after,11,False,wakeup_preempt_dl,4066,,0,423b446d3ab48add3dbb726e2d70ff147be36391a1b82919fc2b99a381a93144,5
+after,32,False,migration_cpu_stop,3755,,0,b10191bea5dee3533eac9d29ed6df9bebd1c38bf30f452a72fc45ac0fb774482,26
+after,32,False,switched_to_dl,4081,,0,e00a9042864f79ff0097293e98a3f19383c0367fbc60964830e6d36d87001797,22
+after,48,False,dl_task_timer,4136,,0,fce83f4c9443d8656b44f11d99149d6356154c61466cc9cd8069744175081306,37

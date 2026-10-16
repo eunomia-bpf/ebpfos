@@ -1,0 +1,13 @@
+arm,load_id,raw,function,raw_function,subprogram,verdict,message,instruction
+before,3755,results/proto-sched-structure-word-checks-20261016-01/before/kvm/0.tar.gz,migration_cpu_stop,__wk_btf_6d6967726174696f6e5f6370755f73746f70,1,rejected,R1 type=scalar expected=fp,30
+before,4081,results/proto-sched-structure-word-checks-20261016-01/before/kvm/0.tar.gz,switched_to_dl,__wk_btf_73776974636865645f746f5f646c,1,rejected,callback function not static,73
+before,4066,results/proto-sched-structure-word-checks-20261016-01/before/kvm/0.tar.gz,wakeup_preempt_dl,__wk_btf_77616b6575705f707265656d70745f646c,1,rejected,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)",101
+after,3755,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,migration_cpu_stop,__wk_btf_6d6967726174696f6e5f6370755f73746f70,1,rejected,R1 type=scalar expected=fp,30
+after,4081,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,switched_to_dl,__wk_btf_73776974636865645f746f5f646c,1,rejected,callback function not static,73
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,wakeup_preempt_dl,__wk_btf_77616b6575705f707265656d70745f646c,1,admitted,,
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_64_a8.1,__wk_btf_5f5f656270666f735f726561645f36345f61382e31,2,admitted,,
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,admitted,,
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_32_a8,__wk_btf_5f5f656270666f735f726561645f33325f6138,4,admitted,,
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_32_a16,__wk_btf_5f5f656270666f735f726561645f33325f613136,5,admitted,,
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_64_a1_volatile,__wk_btf_5f5f656270666f735f726561645f36345f61315f766f6c6174696c65,6,admitted,,
+after,4066,results/proto-sched-structure-word-checks-20261016-01/after/kvm/0.tar.gz,__resched_curr,__wk_btf_5f5f726573636865645f63757272,7,rejected,pointer store: destination is not writable,354
