@@ -5,3 +5,7 @@ native_ELF_BTF,/workspaces/repository/.build/sc-catalog-current-20261016/image/v
 compiler_definition,/workspaces/repository/.build/sc-catalog-current-20261016/compiler.def,77f1b169f742c8ce8d7cfa939e1cccfebb0ce49adb67e7a2df44aea96662d785
 registration_definition,/workspaces/repository/.build/sc-catalog-current-20261016/registration.def,6757c9f5425a9c57f3c70c15e1f14d0f52d6340f7daec5eb861441d4e20ca52d
 native_inline_frame,/workspaces/repository/.build/sc-catalog-current-20261016/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+registry_receipt,/workspaces/repository/.build/sc-catalog-current-20261016/registry.json.gz,41dfdfcbf13f0613a2020f386248a895e5ea371fea2c699217ccb8c0ecd76470
+registry_serial,/workspaces/repository/.build/sc-catalog-current-20261016/registry.serial.log.gz,58ebd6a6b8b88db77ac92461e22cd7b0a171020351e9cb7b8ee81bc43776e099
+registry_initramfs,/workspaces/repository/.build/sc-catalog-current-20261016/catalog-guest/initramfs.gz,59500a6b75f88ad3c159ef8ca743b91e8acf9a9d80e415af10a8f823671b345d
+native_machine_object,/workspaces/repository/.build/sc-catalog-current-20261016/vmlinux.o,2c712ba307b1e86ac93e5d1229e3e2c80d40bb584e20f68909b92afebd83d14f
