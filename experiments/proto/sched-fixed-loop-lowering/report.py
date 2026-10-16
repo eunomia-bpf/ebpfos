@@ -124,3 +124,9 @@ write('paths.csv',paths);write('initializer-instructions.csv',origins)
 # Native loop4..10 repeats100 times, with4 prefix and10 suffix instructions.
 write('remaining.csv',[dict(origin=n,compiled_instructions=c,native_instructions=v,extra=c-v) for n,c,v in [('entry and setup',16,4),('volatile list stores',200,200),('source bit clears',100,100),('word address/index',525,0),('list addresses',200,0),('instruction ABI results',300,0),('loop control',100,400),('delimiter/final stores/return',23,10)]])
 assert sum(x['total_instructions'] for x in paths)==1939+1464
+
+# Include the native-entry routing prefix when reading the whole call path.
+whole=[dict(form='native',caller_CALL=1,native_entry_prefix_before_JIT=0,body=714,total_from_CALL=715,kind='derived;not timed')]
+for x in paths:
+ n=x['total_instructions'];whole.append(dict(form=x['form'],caller_CALL=1,native_entry_prefix_before_JIT=2,body=n,total_from_CALL=n+3,kind='derived;not timed'))
+write('call-path.csv',whole)

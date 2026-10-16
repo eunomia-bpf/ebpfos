@@ -39,3 +39,8 @@ this same emitted object on a coherent upstream256-cap image remains open;
 For accounting, retain the original selected CPU pointer through the update.
 A new GS-relative update could select another CPU after migration unless the
 actual source/context proves otherwise. This readback adds no such assumption.
+
+Whole path from the shared CALL is retained in call-path.csv:715 native,
+1942 before,1467 grouped. The compiled counts include native ENDBR + patched
+JMP before the JIT; body-only counts exclude them. No argument adapter is
+inserted and caller argument setup is unchanged. These are code counts only.

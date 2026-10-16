@@ -116,3 +116,11 @@ newer compiler/image or a claim to optimize all253 admitted bodies.
 
 The cited raw tree was retired after pushed analysis and extracts;
 [cleanup receipt](cleanup.md) retains the exact path, publication and bytes.
+
+The [complete call-path count](call-path.csv) also retains the shared caller
+CALL and the compiled route's native-entry ENDBR plus patched JMP before
+its JIT body. Starting at CALL:715 native,1942 baseline compiled,1467 grouped
+compiled instructions. Body figures above exclude those two entry-routing
+instructions and the shared CALL. Both versions keep the same two-instruction
+prefix; caller argument setup is unchanged. These are derived code counts,
+not elapsed-time or executed-instruction measurements.
