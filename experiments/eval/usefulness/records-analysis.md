@@ -57,3 +57,9 @@ writers, durable snapshots and whole-subsystem execution remain open. No
 kernel, verifier, authority, budget or JIT change is made; the image retains
 its inherited2,048-subprogram cap versus upstream256 and unchanged million-
 instruction limit.
+
+The new C benchmark uses GCC13.3.0 with static linking andO2; the C++
+evaluation controller uses Clang18.1.3. [Compiler extract](records-compilers.csv).
+Build argv and the GCC version output remain in raw. The guest banner reports
+Linux7.1.8 build6/Clang18.1.3; the execution-image SHA256 is retained with every
+guest command, distinct from the concurrently changing source checkout.

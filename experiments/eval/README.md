@@ -38,6 +38,13 @@ subprogram cap versus upstream256 and unchanged million-instruction limit.
 Executed sources, CLI/launch commands and raw outputs are retained. Extract
 with `python3 experiments/eval/records_report.py --raw results/ev-eval-20261016-14`.
 
+After result commit `d88119bb4` reached origin/main, cleanup archived and
+byte-checked3,300 component/manifest files and85 other inputs/tools. Only
+`.build/ev-eval-20261016-14` was removed:3,397 files,532MB logical/542MB allocated.
+Raw logs, six executed guest inputs, source snapshots, reader failure and
+both input archives remain in `results/ev-eval-20261016-14/`.
+[Cleanup counts](records-cleanup.csv). Borrowed RT images/objects remain.
+
 ## Previous272-entry integration
 
 [Five paper questions](../../docs/paper/STATUS.md) now include the revised
