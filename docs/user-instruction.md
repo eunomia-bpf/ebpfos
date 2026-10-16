@@ -351,3 +351,10 @@ Coordinator plan:
 > 不是, 我们现在的路径是不是就不对? 干嘛一定要全部 link 到一起? 是不是按需 link?
 
 Coordinator plan: link on demand. Every function, once verified, is linked on its own, the way a dynamic linker resolves a symbol. Its callers, native or compiled, are bound to it directly at the next switch point. A function that is not yet verified keeps its native version. The module is complete when every one of its functions is resolved to its compiled version. No step waits for the whole module. Progress is the number of functions linked in place, by module.
+
+> 是不是不同 lane 要做不同的事情, 这样不会出现空转一个不对的方向浪费时间? — 不需要回答我, 直接去干活
+
+Coordinator plan: lanes now hedge across different directions instead of all serving one route.
+- Route A, on-demand linking of verified functions in kernel/sched: RT links, P and SC remove compile blockers, U and V apply the class mechanisms.
+- Route B, explicit checks everywhere: PX2 compiles every kernel/sched function with an explicit check wherever a fact is unproven, and measures how many functions become admissible and at what per-call cost.
+- Route C, a second target: WK also measures the VFS core cut, so another module is ready if the scheduler stalls.
