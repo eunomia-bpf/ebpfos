@@ -17,3 +17,5 @@ The init_struct_pid type graph now matches native type 62630, but its allocation
 pcpu_next_md_free_region and pcpu_chunk_refresh_hint retain their last scoped admissions and are not rerun. __mod_zone_page_state retains its replacement memory-boundary stop; _prb_read_valid remains native/not rerun. The separate shmem_symlink, pick_task_idle and print_dl_stats failures are not rerun. Loop lowering, verifier semantics and limits are unchanged. No new KVM run, admission, real-entry installation, closure or per-call timing is claimed.
 
 Raw results/u-storage-obligations-20261016/ contains actual commands, return codes, initial/final diagnostic traces, DWARF/ELF evidence, fixtures and complete scoped comparisons. The one owned build is .build/u-storage-obligations-20261016/. Borrowed canonical/WK inputs remain untouched.
+
+Removed 1527734272 allocated bytes of pushed U anchored-storage raw outputs and its completed build; zero U build trees remain, with no active reader or borrowed input removed. [Receipt](retirement.csv).
