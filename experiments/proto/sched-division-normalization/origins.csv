@@ -1,0 +1,21 @@
+form,origin,instructions
+composed,JIT entry and patch slots,4
+composed,"frame, register save or fixed-register DIV save/restore",28
+composed,ordinary word DIV,5
+composed,retained NULL check,6
+composed,retained protected read,26
+composed,source or product/division integer arithmetic and operand copies,217
+composed,"source, access or arithmetic condition",39
+composed,source/arithmetic/JIT branch,47
+composed,spill or reload,28
+composed,unchanged source native lock/unlock call,2
+narrowed,JIT entry and patch slots,4
+narrowed,"frame, register save or fixed-register DIV save/restore",28
+narrowed,ordinary word DIV,5
+narrowed,retained NULL check,6
+narrowed,retained protected read,26
+narrowed,source or product/division integer arithmetic and operand copies,213
+narrowed,"source, access or arithmetic condition",38
+narrowed,source/arithmetic/JIT branch,46
+narrowed,spill or reload,26
+narrowed,unchanged source native lock/unlock call,2
