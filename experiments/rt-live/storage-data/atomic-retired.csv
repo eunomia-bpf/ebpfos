@@ -1,0 +1,9 @@
+path,regular_files,allocated_bytes_without_remaining_links
+.build/rt-whole-scheduler-20261016-01/whole-catalog,7,33607680
+.build/rt-whole-scheduler-20261016-01/storage2,2580,50069504
+.build/rt-whole-scheduler-20261016-01/late-source,1286,13910016
+.build/rt-whole-scheduler-20261016-01/late-bind,1,2510848
+.build/rt-whole-scheduler-20261016-01/late-globals.so,1,659456
+.build/rt-whole-scheduler-20261016-01/late-diagnostic.bc,1,7892992
+.build/rt-whole-scheduler-20261016-01/module-scope,1,81920
+.build/rt-whole-scheduler-20261016-01/atomic-projector,1,2056192

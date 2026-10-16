@@ -191,3 +191,58 @@ existing dependency explicitly. [Counts](storage-data/atomic-counts.csv),
 committed; raw commands/source/identities are under `atomic-access/`.
 Whole-module active remains0/827; no new KVM, execution differential or timing
 study ran. The inputs are not ready for admission or activation.
+
+
+The follow-up native metadata audit inspects the same ELF/DWARF and complete
+assembly input without another compiler or guest experiment. The
+[eight source/native allocation observations](storage-data/native-identities.csv)
+record exact physical forms, native symbols/extents, debug expressions and
+existing VAR IDs. They are diagnostic candidates, **zero automatic bindings**.
+Source file suffixes in this report are observations, not a source-identity
+or type-checking rule. Native debug files absent from a DIE stay absent.
+
+The two sysctl tables have actual zero-byte ELF objects and zero-length source
+arrays; their addresses reach zero-count registration calls. Positive-extent
+storage rules cannot silently assign either one byte of invented storage.
+The trace flag table has a real128-byte native object with no typed VAR.
+The ten-byte task-state string resolves in native debug data to
+`task_index_to_char.state_char.7898`, while the source suffix is7835.
+The cpuidle integer at source `off.24409` corresponds to the observed native
+`off.24588`; another native `off.24277` also exists. Numeric suffix removal
+alone would therefore be an unsafe binding rule.
+
+Native clock debug information describes `1 - stored_byte`, confirming U's
+[published encoding refusal](../u-imports/computed-scalar-storage-20261015/analysis.md).
+The current prepared source carries an artificial physical eight-bit debug
+view and an i1 global. The cpuidle `initialized` object is also one byte while
+native debug reports an int computed by an identity byte read. The original
+C view, physical allocation and value encoding need to compose explicitly;
+matching byte widths alone does not supply that composition.
+
+`USER_PTR_MAX` already has a real eight-byte typed native VAR, but the captured
+source cell is i64 and its binding rule currently requires a pointer capture.
+The native symbol is ordinary `.bss`, outside the read-only-after-init region;
+simply accepting i64 would then reach the separate immutable-after-boot
+obligation. The kernel source initializes it before `runtime_const_init` and
+explicitly exposes it for modules, whereas built-in callers use patched
+constants. Preserving that capture contract remains necessary. These actual
+remaining forms and commands are committed for U/P, with no private storage
+substitution or inferred kernel execution.
+
+The audit diagnostic's initial missing standard header, borrowed libdw string
+lifetime fault and unavailable ASan runtime are retained in raw. The corrected
+read-only diagnostic owns its strings before closing the DWARF handle and
+finishes with135 raw native DIE candidates, reduced to eight allocation
+observations. It changes no compiler, runtime, native ELF or source IR.
+Raw: `native-identities/`; the C++ diagnostic source is archived there and
+`storage_identities_review.py` reproduces the CSV using its JSON and the same
+native image. No execution, admission or timing claim follows.
+
+Removed8 superseded RT build paths,3878 regular files and110788608 allocated
+bytes after their analyses/extracts were pushed: old whole-catalog/storage
+snapshots, late-binding tools/IR, old selector and finished fixture projector.
+[Retirement](storage-data/atomic-retired.csv) records each path. The active
+compiler symlink now selects `atomic-globals.so`; the complete827-original
+assembly input, latest diagnostic/tool sources, SDK, borrowed P provider and
+native baseline remain. Two RT build roots remain; no foreign path or raw
+output was removed in this follow-up.
