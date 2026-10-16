@@ -87,3 +87,6 @@ No product/kernel/JIT change occurred. The borrowed image's historical 2048
 subprogram cap remains, upstream parent 256; these are diagnostic loads,
 not upstream-cap replay. The few-nanosecond target remains unestablished.
 [Exact U/V/P/RT shape and remaining work](handoff.md).
+
+[Finished raw output retired after push](cleanup.md); canonical inputs remain,
+and PX2 retains zero owned `.build` trees.

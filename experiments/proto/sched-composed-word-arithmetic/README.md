@@ -32,3 +32,6 @@ stages `build`, `late`, `inspect`, `dump`, `dump-late`, `dump-allocated`, then
 with `report.py --out ...`. Use at most two guests at once. Owned `.build`
 trees: zero. Borrowed image retains its historical 2048-subprogram cap;
 upstream parent 256 replay remains open. No verifier/JIT/limit changes.
+
+[Finished raw output retired after push](cleanup.md); canonical inputs remain,
+and PX2 retains zero owned `.build` trees.
