@@ -1,37 +1,56 @@
 # Evaluation, 2026-10-16
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
-The latest evaluated cohort is frozen at 224 entries; ten KVM guests complete
-with zero controller errors in `results/ev-eval-20261016-06/`. No whole-image
-batch runs. This is partial native Linux with the inherited 2,048-subprogram
-cap, not a complete compiled kernel or pristine upstream-budget result.
+The latest follow-up completes fourteen KVM guests, with one earlier candidate
+refused at symbol binding before verification. Raw:
+`results/ev-eval-20261016-07/`. It records 608 fixed-work timings, 2,000 resource
+cases and 930 matching entry-byte checks. No whole-image batch runs. The
+borrowed image remains partial native Linux with the inherited 2,048-subprogram
+cap; this is not a complete compiled kernel or pristine upstream-budget result.
 
 | Question | Latest measured evidence | Analysis and CSV |
 |---|---|---|
-| Coverage | 224 installed; 70 observed compiled entries, including 40 scheduler logic entries; 47/1,012 canonical BusyBox entries observed | [Coverage](coverage/union-analysis.md), [every entry](coverage/union-entry-hits.csv) |
-| Overhead | Ordinary 224-entry native/compiled pair; newly linked task_woken_rt spans 80 ns native versus 150/140 ns compiled, with inputs unpaired across small guest cohorts | [Overhead](overhead/union-analysis.md), [ratios](overhead/union-ratios.csv), [spans](overhead/union-call-spans.csv) |
-| Switching | Twelve ordinary 224-entry switches: median 12.42 ms, range 3.96–43.95 ms; heartbeat overlap and outside windows retained | [Switching](switching/union-analysis.md), [requests](switching/union-requests.csv), [disruption](switching/union-disruption.csv) |
-| Safety | 1,348 entry-byte checks pass; unsafe real memory replacement rejects in two more guests; stale update and binding rollback pass | [Safety](safety/union-analysis.md), [checks](safety/union-checks.csv) |
-| Usefulness | The faster ordinary-memory policy doubles VMA count, increases unmap cost and reaches ENOMEM after 256 rather than 512 protection pairs under controlled mapping headroom | [Resource costs](usefulness/resource-analysis.md), [case summaries](usefulness/resource-summary.csv) |
+| Coverage | 230 installed, 72 observed compiled entries including 42 scheduler logic entries; 47/1,012 canonical BusyBox entries observed | [Coverage](coverage/descriptor-analysis.md), [every entry](coverage/descriptor-entry-hits.csv) |
+| Overhead | Ordinary 230-entry workload pair; memory source spans native/unchanged/revised medians 90/100/110 ns in separate observed guests | [Overhead](overhead/budget-analysis.md), [workloads](overhead/budget-ratios.csv), [spans](overhead/budget-call-spans.csv) |
+| Switching | Twelve ordinary 230-entry switches: median 9.47 ms, range 2.51–29.86 ms; disruption and native tails retained | [Switching](switching/budget-analysis.md), [requests](switching/budget-requests.csv), [disruption](switching/budget-disruption.csv) |
+| Safety | 930 entry-byte checks pass; the same unsafe memory replacement rejects in five guests; stale update and binding rollback pass | [Safety](safety/budget-analysis.md), [checks](safety/budget-checks.csv), [completions](safety/budget-completions.csv) |
+| Usefulness | Agent's resource-aware ordinary-memory revision keeps a 59.7–61.2% protection-loop gain in three pairs and avoids the previous early ENOMEM in tested pressure cases; small-process metadata/unmap cost remains | [Policy](usefulness/budget-analysis.md), [benefit/control](usefulness/budget-benefit.csv), [resource cases](usefulness/budget-resource-summary.csv) |
 
-Usefulness targets already linked `is_mergeable_anon_vma`, with no extension
-hook. Its original three guest pairs show 63.0–64.5% lower steady protection
-cost, and source observers confirm the changed merge decision. The resource
-follow-up qualifies that benefit; a general improvement is not established.
-[Initial result](usefulness/memory-analysis.md), [initial benefit/control](usefulness/memory-benefit.csv).
-Scheduler policies are excluded. [Superseded diagnostics](usefulness/superseded-scheduler.md)
-retain the previous six completed arms separately.
+Usefulness targets already linked `is_mergeable_anon_vma`, which has no
+extension hook. The agent proposes a C condition, compiles it against matching
+image types, links it into retained compiler output, verifies it and switches
+it at the original Linux entry. This is a scoped revision of retained output,
+not a whole modified-source compiler run. No scheduler policy is used.
+A native changed-policy oracle and broader resource bound remain open.
 
-Reproduce the latest groups with `run.py` and the retained RT224 union manifest
-as both manifest inputs. Use fresh output/build paths; exact CLI arrays are
-in raw `*-orchestration.json.gz`. `--resource-workload` isolates the one-entry
-memory manifest and the retained policy candidate; it measures guest Linux
-mapping limits and never changes verifier budgets or host settings. Extract
-with `python3 experiments/eval/followup_report.py --raw results/ev-eval-20261016-06`.
-Sources, original inputs, raw guest output, actual clocks and verifier failures
-remain retained. Outstanding paper evidence includes full-subsystem coverage,
-matched per-call source states, loaded-copy timing variation, general in-flight
-switching safety and a useful policy with bounded resource cost/native oracle.
+Exact CLI arrays are retained as raw `*-orchestration.json.gz`. The three
+ordinary one-entry pairs are `pilot-02` and `repeated/repeat-{00,01}`;
+`observed` adds removable source observation, `aa` switches identical code,
+`coverage` counts the 230-entry cohort and `plain230` measures it ordinarily.
+The failed `pilot` is retained separately. `--resource-workload` changes only
+the guest Linux mapping limit, then restores it. It changes no verifier budget
+or host setting. Runtime candidate and original inputs are retained under
+`results/ev-eval-20261016-07/candidate/`; real compiler tools and executed
+sources are archived alongside the raw guest output. Extract with
+`python3 experiments/eval/budget_report.py --raw results/ev-eval-20261016-07`.
+
+Outstanding paper evidence includes complete-subsystem execution, matched
+per-call source states, repeated ordinary large-cohort costs, general in-flight
+switching/retirement safety, a native changed-policy oracle and broader
+usefulness workloads. The current source observers and bounded tests do not
+establish these properties. [Superseded scheduler work](usefulness/superseded-scheduler.md)
+remains historical; scheduler policies are excluded from the current experiment.
+
+## Previous 224-entry and resource follow-up
+
+Ten guests in `results/ev-eval-20261016-06/` observe 70 compiled entries,
+measure ordinary switch median 12.42 ms, and retain copy-to-copy workload
+variation. [Coverage](coverage/union-analysis.md),
+[overhead](overhead/union-analysis.md), [switching](switching/union-analysis.md),
+[safety](safety/union-analysis.md), [resource costs](usefulness/resource-analysis.md).
+The earlier broad memory policy's 63–64% protection benefit doubled VMA count
+and failed after 256/512 pressure pairs. That failure motivates the revised
+policy; its evidence remains intact. Report extraction uses `followup_report.py`.
 
 ## Earlier 185-entry cohort
 

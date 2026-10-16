@@ -81,8 +81,8 @@ static int measure(FILE *out,const char *name,unsigned regions,unsigned rounds,i
  if(before<1){rc=5;goto cleanup;}
  if(budget) {
   // A separate guest-only Linux resource policy, not a verifier limit.
-  // Leave the same 512-VMA headroom after setup in every version.
-  cap=(unsigned long)total_before+512;
+  // Leave the requested VMA headroom after setup in every version.
+  cap=(unsigned long)total_before+(unsigned)budget;
   limit_changed=1;
   if(write_limit(cap)){rc=6;goto cleanup;}
  }
@@ -138,7 +138,11 @@ int main(int argc,char **argv) {
   char name[32];snprintf(name,sizeof(name),"churn-%02u",i);
   rc=measure(out,name,128,0,0);
  }
- if(!rc)rc=measure(out,"mapping-budget",512,0,1);
+ if(!rc)rc=measure(out,"mapping-budget",512,0,512);
+ for(unsigned headroom=2;!rc&&headroom<=32;headroom*=2) {
+  char name[48];snprintf(name,sizeof(name),"small-headroom-%u",headroom);
+  rc=measure(out,name,8,0,(int)headroom);
+ }
  if(fclose(out)&&!rc)rc=14;
  restore_limit();if(limit_changed&&!rc)rc=15;
  if(!rc)puts("EV_MEMORY_RESOURCES_OK");

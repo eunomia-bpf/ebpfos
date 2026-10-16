@@ -1,0 +1,16 @@
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -119,0 +120,13 @@
++
++	/* Defer populated merges only for a small address space with headroom. */
++	if (src_anon && src_anon == tgt_anon && vmg->mm) {
++		int count = vmg->mm->map_count;
++
++		if (count >= 0 && count < 128) {
++			int limit = get_sysctl_max_map_count();
++
++			if (limit > count && limit - count > 16)
++				return false;
++		}
++
++	}

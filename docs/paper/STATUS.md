@@ -7,3 +7,8 @@
 5. **Usefulness:** Can an agent improve ordinary kernel code with no existing extension hook, verify and switch it live, and measure a workload benefit? Start with already linked memory, filesystem or driver functions; exclude the scheduler and retain unsuccessful changes.
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
+
+Latest evidence: fourteen completed KVM guests extend coverage to 230 installed /
+72 observed entries and test an agent's ordinary-memory policy revision with
+three measured benefit pairs and explicit resource costs. Native changed-policy
+comparison and full-subsystem execution remain open. See the experiment index.

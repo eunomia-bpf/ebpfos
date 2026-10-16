@@ -1,0 +1,14 @@
+stage,host_rc,raw,scope
+emit-02,0,results/ev-eval-20261016-07/emit-02.log.gz,host preparation
+emit,0,results/ev-eval-20261016-07/emit.log.gz,host preparation
+policy-02,0,results/ev-eval-20261016-07/policy-02.log.gz,host preparation
+policy-03,0,results/ev-eval-20261016-07/policy-03.log.gz,host preparation
+policy,0,results/ev-eval-20261016-07/policy.log.gz,host preparation
+revision-02,0,results/ev-eval-20261016-07/revision-02.log.gz,host preparation
+revision-03,0,results/ev-eval-20261016-07/revision-03.log.gz,host preparation
+revision-build,0,results/ev-eval-20261016-07/revision-build.log.gz,host preparation
+revision,1,results/ev-eval-20261016-07/revision.log.gz,host preparation
+storage,0,results/ev-eval-20261016-07/storage.log.gz,host preparation
+types-build,0,results/ev-eval-20261016-07/types-build.log.gz,host preparation
+types,0,results/ev-eval-20261016-07/types.log.gz,host preparation
+pilot compiled load,-22,results/ev-eval-20261016-07/pilot/compiled-plain/controller.log.gz,libbpf type mismatch before verifier; controller rc4

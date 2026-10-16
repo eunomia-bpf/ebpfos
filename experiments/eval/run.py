@@ -73,7 +73,8 @@ def main():
   for arm in arms:
    mode,observation=arm.split('-');environment='RT_CPU_HOTPLUG=1 '+('EV_MERGE_OBSERVE=1 'if a.merge_observer else'')+('EV_OBSERVE_FUNCTION='+shlex.quote(a.observe_function)+' 'if a.observe_function else'');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+environment+'/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
    packed(output/(arm+'-launch.sh.gz'),launch.encode());guest(work/arm,output,a.image.resolve(),files,launch,arm)
-   rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()));summary=json.loads(gzip.decompress((output/arm/'summary.json.gz').read_bytes()))
+   rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()))
+   if rc:raise RuntimeError(arm+' controller rc='+str(rc)+'; inspect '+str(output/arm/'controller.log.gz'))
+   summary=json.loads(gzip.decompress((output/arm/'summary.json.gz').read_bytes()))
    print(json.dumps({'repetition':repetition,'arm':arm,'controller_rc':rc,**summary}),flush=True)
-   if rc:raise RuntimeError(arm+' controller failed; inspect retained raw evidence')
 if __name__=='__main__':main()

@@ -6,7 +6,9 @@
 #include "merge_observe.h"
 struct anon_vma;
 struct vm_area_struct {struct anon_vma *anon_vma;} __attribute__((preserve_access_index));
+struct mm_struct {int map_count;} __attribute__((preserve_access_index));
 struct vma_merge_struct {
+ struct mm_struct *mm;
  struct vm_area_struct *prev,*next;
  struct anon_vma *anon_vma;
 } __attribute__((preserve_access_index));
@@ -22,7 +24,13 @@ SEC("fexit") int observe(void *context) {
  int rc=next?bpf_core_read(&tgt,sizeof(tgt),&vmg->next):bpf_core_read(&tgt,sizeof(tgt),&vmg->prev);
  if(rc||bpf_core_read(&left,sizeof(left),&tgt->anon_vma)||bpf_core_read(&right,sizeof(right),&vmg->anon_vma)){++s->read_failed;return 0;}
  if(result)++s->returned_true;
- if(left==right){++s->shared;if(!result)++s->shared_false;if(left){++s->populated_shared;if(!result)++s->populated_false;}}else ++s->unequal;
+ if(left==right){++s->shared;if(!result)++s->shared_false;if(left){
+  ++s->populated_shared;if(!result)++s->populated_false;
+  struct mm_struct *mm=0;int count=0;
+  if(bpf_core_read(&mm,sizeof(mm),&vmg->mm)||bpf_core_read(&count,sizeof(count),&mm->map_count)){++s->read_failed;return 0;}
+  if(count>=0&&count<128){++s->small_populated;if(!result)++s->small_false;}
+  else{++s->large_populated;if(!result)++s->large_false;}
+ }}else ++s->unequal;
  return 0;
 }
 char LICENSE[] SEC("license")="GPL";

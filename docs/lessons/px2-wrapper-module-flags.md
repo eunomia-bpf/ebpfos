@@ -73,3 +73,13 @@ runner includes the matching flag, and its two successful KVM executions are
 recorded separately under `results/proto-fair-dequeue-20261013/`.
 
 The [native scalar-tail comparison/CSV](../../experiments/v-verifier/NATIVE-REGISTER-PACKETS-20261014.md) repeats the wchar-size mismatch when a generic native test object uses host defaults. Compile that unchanged C arithmetic family with the retained kernel target, short-wchar and non-PIC flags before native linking. Its first attempt never boots. A later link also loses a shared encoder path; rebuilding pinned upstream pahole1.31 (`1f2805b6`) restores it. Both failures remain compressed under `results/v-native-register-packets-20261014/`; final4,096 separate-native nine-word records match. No kernel or verifier rule changes.
+
+## Memory-policy evaluation recurrence, 2026-10-16
+
+The [bounded merge-policy experiment](../../experiments/eval/usefulness/budget-analysis.md)
+first compiles its C predicate with Clang's default wchar width, then fails
+to link the retained Linux module. Matching `-fshort-wchar` at C emission
+repairs that link without deleting module flags. The initial failure and
+corrected commands remain under `results/ev-eval-20261016-07/revision.log.gz`
+and `policy-02.log.gz`; the adjacent evaluation CSV separates this host
+failure from the later KVM loads and executions.

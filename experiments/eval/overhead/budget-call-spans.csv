@@ -1,0 +1,4 @@
+group,arm,bindings,function,version,entries,total,omitted,unpaired,migrated,switched,entry_lost,samples,median_ns,p99_ns,maximum_ns
+observed,compiled-observed,1,is_mergeable_anon_vma,1,2002574,2002456,2000408,0,0,118,0,2048,100.0,160,310
+observed,compiled-observed,1,is_mergeable_anon_vma,2,2343899,2343798,2341750,0,0,101,0,2048,110.0,160,8550
+observed,native-observed,1,is_mergeable_anon_vma,0,4351512,4351314,4349266,0,0,198,0,2048,90.0,130,250

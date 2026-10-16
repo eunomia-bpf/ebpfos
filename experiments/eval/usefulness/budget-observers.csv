@@ -1,0 +1,7 @@
+group,arm,bindings,version,calls,read_failed,shared,unequal,shared_false,returned_true,populated_shared,populated_false,small_populated,small_false,large_populated,large_false
+observed,compiled-observed,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+observed,compiled-observed,1,1,2002574,0,2002062,512,0,2002574,2002062,0,1645198,0,356864,0
+observed,compiled-observed,1,2,2343899,0,2333270,10629,1976150,357749,2333270,1976150,1976406,1976150,356864,0
+observed,native-observed,1,0,4351512,0,4350368,1144,0,4351512,4350368,0,3636640,0,713728,0
+observed,native-observed,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+observed,native-observed,1,2,0,0,0,0,0,0,0,0,0,0,0,0
