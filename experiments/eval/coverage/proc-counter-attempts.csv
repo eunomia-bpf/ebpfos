@@ -1,0 +1,5 @@
+scope,group,arm,entries,decisions,unrecorded_returns,upper_bits_present,width_correct
+primary,coverage,compiled-counted,350484,350484,0,147456,1
+primary,coverage,native-counted,393222,393222,0,172032,1
+initial-counter,initial-counter-attempt/coverage,compiled-counted,356706,209250,147456,,0
+initial-counter,initial-counter-attempt/coverage,native-counted,393222,221190,172032,,0

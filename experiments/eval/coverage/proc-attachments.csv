@@ -1,0 +1,7 @@
+scope,group,arm,function,version,slot,rc
+primary,coverage,compiled-counted,has_pid_permissions,1,0,0
+primary,coverage,compiled-counted,has_pid_permissions,2,1,0
+primary,coverage,native-counted,has_pid_permissions,0,0,0
+initial-counter,initial-counter-attempt/coverage,compiled-counted,has_pid_permissions,1,0,0
+initial-counter,initial-counter-attempt/coverage,compiled-counted,has_pid_permissions,2,1,0
+initial-counter,initial-counter-attempt/coverage,native-counted,has_pid_permissions,0,0,0

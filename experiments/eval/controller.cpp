@@ -42,7 +42,7 @@ static int attach_merge(int fd,const std::string &name,unsigned version) {
  if(rc){for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(obj);return rc;}
  if(merge_map<0)merge_map=dup(bpf_map__fd(data));watches.push_back(w);return 0;
 }
-static int hit_map=-1,phase_map=-1,state_map=-1,span_phase_map=-1;static unsigned current_phase=0;
+static int hit_map=-1,phase_map=-1,state_map=-1,span_phase_map=-1,decision_map=-1;static unsigned current_phase=0;
 static void count_phase(unsigned value) {
  current_phase=value;unsigned key=0;if(phase_map>=0)bpf_map_update_elem(phase_map,&key,&value,BPF_ANY);
  if(span_phase_map>=0)bpf_map_update_elem(span_phase_map,&key,&value,BPF_ANY);
@@ -50,14 +50,17 @@ static void count_phase(unsigned value) {
 static int attach_count(const char *path,int fd,const std::string &name,unsigned slot) {
  auto *obj=bpf_object__open_file(path,nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
  auto *hits=bpf_object__find_map_by_name(obj,"hits"),*phase=bpf_object__find_map_by_name(obj,"phase");
+ auto *decisions=bpf_object__find_map_by_name(obj,"decisions");
  if(hit_map>=0)rc=bpf_map__reuse_fd(hits,hit_map);if(!rc&&phase_map>=0)rc=bpf_map__reuse_fd(phase,phase_map);
+ if(!rc&&decisions&&decision_map>=0)rc=bpf_map__reuse_fd(decisions,decision_map);
  bpf_map *map;bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);
   if(data&&bpf_map__is_internal(map)&&size==sizeof(slot))rc=bpf_map__set_initial_value(map,&slot,size);}
  bpf_program *p;bpf_object__for_each_program(p,obj)if(!rc)rc=bpf_program__set_attach_target(p,fd,name.c_str());
  if(!rc)rc=bpf_object__load(obj);Watch w{obj,{}};
  if(!rc)bpf_object__for_each_program(p,obj){auto *link=bpf_program__attach(p);rc=libbpf_get_error(link);if(rc)break;w.links.push_back(link);}
  if(rc){for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(obj);return rc;}
- if(hit_map<0)hit_map=dup(bpf_map__fd(hits));if(phase_map<0)phase_map=dup(bpf_map__fd(phase));watches.push_back(w);return 0;
+ if(hit_map<0)hit_map=dup(bpf_map__fd(hits));if(phase_map<0)phase_map=dup(bpf_map__fd(phase));
+ if(decisions&&decision_map<0)decision_map=dup(bpf_map__fd(decisions));watches.push_back(w);return 0;
 }
 static int attach_watch(const char *path,int fd,const std::string &name,unsigned slot) {
  auto *obj=bpf_object__open_file(path,nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
@@ -273,6 +276,13 @@ int main(int argc,char **argv) {
  }
  marker("/tmp/heartbeat-stop",1);waitpid(heartbeat,&status,0);check("heartbeat",status,0);
  detach_watches();std::ofstream spans("/output/spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
+ if(decision_map>=0){std::ofstream counts("/output/decisions.csv");counts<<"key,cpu,entries\n";
+  bpf_map_info info{};unsigned size=sizeof(info);int rc=bpf_obj_get_info_by_fd(decision_map,&info,&size);check("decision-map-info",rc,0);
+  std::vector<__u64> values(libbpf_num_possible_cpus());
+  for(unsigned key=0;!rc&&key<info.max_entries;++key){int lookup=bpf_map_lookup_elem(decision_map,&key,values.data());check("decision-map-read",lookup,0);if(lookup)continue;
+   for(unsigned cpu=0;cpu<values.size();++cpu)counts<<key<<','<<cpu<<','<<values[cpu]<<'\n';}
+  ::close(decision_map);
+ }
  if(merge_map>=0){std::ofstream stats("/output/merge-stats.csv");stats<<"version,cpu,calls,read_failed,shared,unequal,shared_false,returned_true,populated_shared,populated_false,small_populated,small_false,large_populated,large_false,single_user,multi_user,single_false,multi_false,other_user\n";
   std::vector<ev_merge_stats> values(libbpf_num_possible_cpus());for(unsigned v=0;v<3;++v){if(bpf_map_lookup_elem(merge_map,&v,values.data())){++errors;continue;}
    for(unsigned cpu=0;cpu<values.size();++cpu){auto &s=values[cpu];stats<<v<<','<<cpu<<','<<s.calls<<','<<s.read_failed<<','<<s.shared<<','<<s.unequal<<','<<s.shared_false<<','<<s.returned_true<<','<<s.populated_shared<<','<<s.populated_false<<','<<s.small_populated<<','<<s.small_false<<','<<s.large_populated<<','<<s.large_false<<','<<s.single_user<<','<<s.multi_user<<','<<s.single_false<<','<<s.multi_false<<','<<s.other_user<<'\n';}}

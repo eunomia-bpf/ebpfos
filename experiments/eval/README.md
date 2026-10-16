@@ -1,5 +1,30 @@
 # Evaluation, 2026-10-16
 
+<!-- proc-begin -->
+Ordinary procfs permission coverage now includes16 mount/credential cases,
+not only default-mode allows. Eight KVM guests pass 80 jobs and
+3,670,016 attempts; six primary guests supply 60 jobs/2,752,512
+attempts. Both compiled copies match allow,EPERM andENOENT outcomes.
+Corrected probes record 743,706 Boolean returns; the initial two counter guests
+remain as an explicit return-width observer error, with their passing workloads.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | All 16 cases execute in both copies; actual scalar-level/Boolean results agree | [Scope and correction](coverage/proc-analysis.md), [policies/counts](coverage/proc-policies.csv), [both attempts](coverage/proc-counter-attempts.csv) |
+| Overhead | Validated allowed-read loops 0.987–1.054x/denied loops 0.750–1.603x native; variation retained | [Costs](overhead/proc-analysis.md), [case ratios](overhead/proc-case-ratios.csv) |
+| Switching |36 primary loaded requests overlap credential-dropped read loops;33 true retargets | [Limits](switching/proc-analysis.md), [requests](switching/proc-requests.csv), [overlap](switching/proc-overlap.csv) |
+| Safety | Exact allow/deny outcomes, native-prefix restoration and fresh permission work pass | [Scope](safety/proc-analysis.md), [outcomes](safety/proc-completions.csv), [all cases](safety/proc-cases.csv) |
+| Usefulness | No new policy in these unchanged bodies; conditional ordinary-memory benefit remains separate | [Existing proposal/result](usefulness/sodium-analysis.md), [positive/negative control](usefulness/sodium-benefit.csv) |
+
+Raw: `results/ev-eval-20261016-26/`. The8-bit result observer is corrected;
+no source function, ABI contract, kernel, product runtime, verifier/JIT,
+authority or budget changes and no whole-image batch. This is one selected
+filesystem entry in partial native Linux, not whole-procfs or general security
+coverage. [Runner](proc_run.py), [reader](proc_report.py). The five RQs stay unchanged.
+
+<!-- proc-end -->
+## Earlier: packet delivery across switches
+
 <!-- packet-begin -->
 The serial switching follow-up now records every packet and a same-copy
 selection control. Six KVM guests pass 60 jobs, 2,816 checked

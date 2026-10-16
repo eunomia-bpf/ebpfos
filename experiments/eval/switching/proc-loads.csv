@@ -1,0 +1,9 @@
+scope,group,arm,function,version,rc,duration_ns
+primary,coverage,compiled-counted,has_pid_permissions,1,0,14487816
+primary,coverage,compiled-counted,has_pid_permissions,2,0,11324918
+initial-counter,initial-counter-attempt/coverage,compiled-counted,has_pid_permissions,1,0,21187302
+initial-counter,initial-counter-attempt/coverage,compiled-counted,has_pid_permissions,2,0,12190401
+primary,ordinary/repeat-00,compiled-plain,has_pid_permissions,1,0,18671669
+primary,ordinary/repeat-00,compiled-plain,has_pid_permissions,2,0,12973806
+primary,ordinary/repeat-01,compiled-plain,has_pid_permissions,1,0,17180427
+primary,ordinary/repeat-01,compiled-plain,has_pid_permissions,2,0,10378252

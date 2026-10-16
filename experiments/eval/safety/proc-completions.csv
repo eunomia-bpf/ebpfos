@@ -1,0 +1,9 @@
+scope,group,arm,functions,installed,errors,entry_checks
+primary,coverage,compiled-counted,1,1,0,2
+primary,coverage,native-counted,1,0,0,0
+initial-counter,initial-counter-attempt/coverage,compiled-counted,1,1,0,2
+initial-counter,initial-counter-attempt/coverage,native-counted,1,0,0,0
+primary,ordinary/repeat-00,compiled-plain,1,1,0,2
+primary,ordinary/repeat-00,native-plain,1,0,0,0
+primary,ordinary/repeat-01,compiled-plain,1,1,0,2
+primary,ordinary/repeat-01,native-plain,1,0,0,0
