@@ -1,0 +1,16 @@
+metric,value
+original_functions,145
+previous_compiled,140
+current_compiled,78
+current_compiler_failures,67
+compilation_gains,0
+compilation_losses,62
+missing_native_frame_input,63
+real_storage_failures,4
+previous_own_body_now_not_compiled,8
+whole_BusyBox_compilation_losses,345
+whole_BusyBox_compilation_losses_missing_frame_input,345
+new_compiler_calls,0
+new_KVM_calls,0
+current_own_admission,pending full scope
+new_real_entries,0
