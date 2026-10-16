@@ -88,3 +88,9 @@ results/pp-three-policy-20261016-01 --out <directory>` (31 CSVs).
 `rt_run.py --three-policy-callers` builds the focused C/C++ callers,
 controllers and small BPF objects using the saved image; report extraction
 also uses the retained `call-prefix-comparison.json.gz` for that image.
+
+After evidence commit `eff1f5278` was pushed, the one owned build tree
+was removed: 53,096,448 allocated bytes (50.6 MiB), with no live process
+references and no remaining PP build trees. The [retirement CSV](three-policy-data/build-retirement.csv)
+and raw `build-retirement.json.gz` retain the record. All raw execution inputs
+and borrowed kernel/SDK inputs remain available.
