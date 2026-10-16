@@ -23,3 +23,5 @@ probe and host checks. Images/IR/BTF are borrowed; only the touched original
 is extracted. The borrowed image retains its historical2,048-subprogram cap;
 this one-function family does not exercise that cap. No budget, verifier,
 JIT implementation, KOperation, full batch or activation was changed/run.
+
+After `2bbc2a389` was pushed, retired this step's raw, empty build subtree and scratch: 90 files / 30220288 allocated bytes, zero active readers. [Removal record](retirement.csv).

@@ -1,0 +1,4 @@
+path,files,allocated_bytes,active_readers,analysis_commit
+/workspaces/repository/results/p-bpf-v4-signed-20261016,58,2813952,0,2bbc2a389
+/workspaces/repository/.build/p-native-binding-bulk-20261014/bpf-v4-signed,0,0,0,2bbc2a389
+/tmp/p-bpf-signed-load-20261016,32,27406336,0,2bbc2a389
