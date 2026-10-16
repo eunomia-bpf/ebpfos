@@ -8,6 +8,8 @@
 #include <functional>
 #include <map>
 #include <set>
+#include <string>
+#include <vector>
 
 static bool references(btf_type *type,const std::function<void(unsigned &)> &visit)
 {
@@ -31,7 +33,7 @@ static bool references(btf_type *type,const std::function<void(unsigned &)> &vis
 }
 int main(int argc,char **argv)
 {
- if(argc<5){fprintf(stderr,"usage: append_function_types base extra output function...\n");return 2;}
+ if(argc<5){fprintf(stderr,"usage: append_function_types base extra output function...|--missing-functions\n");return 2;}
  btf *base=btf__parse(argv[1],nullptr),*extra=btf__parse(argv[2],nullptr);
  if(libbpf_get_error(base)||libbpf_get_error(extra))return 3;
  std::set<unsigned> closure;bool valid=true;
@@ -40,22 +42,37 @@ int main(int argc,char **argv)
   auto *type=const_cast<btf_type*>(btf__type_by_id(extra,id));
   if(!type||!references(type,[&](unsigned &child){collect(child);}))valid=false;
  };
- for(int i=4;i<argc;i++){
+ std::vector<std::string> names;
+ if(argc==5&&!strcmp(argv[4],"--missing-functions")){
+  std::set<std::string> existing;
+  for(unsigned id=1;id<btf__type_cnt(base);id++){
+   auto *type=btf__type_by_id(base,id);
+   if(btf_is_func(type))existing.insert(btf__name_by_offset(base,type->name_off));
+  }
+  for(unsigned id=1;id<btf__type_cnt(extra);id++){
+   auto *type=btf__type_by_id(extra,id);
+   if(!btf_is_func(type))continue;
+   std::string name=btf__name_by_offset(extra,type->name_off);
+   if(!existing.count(name))names.push_back(name);
+  }
+ }else for(int i=4;i<argc;i++)names.emplace_back(argv[i]);
+ for(const auto &name:names){
   unsigned match=0;
   for(unsigned id=1;id<btf__type_cnt(base);id++){
    auto *type=btf__type_by_id(base,id);
-   if(btf_is_func(type)&&!strcmp(btf__name_by_offset(base,type->name_off),argv[i])){
-    fprintf(stderr,"existing function: %s\n",argv[i]);return 4;
+   if(btf_is_func(type)&&name==btf__name_by_offset(base,type->name_off)){
+    fprintf(stderr,"existing function: %s\n",name.c_str());return 4;
    }
   }
   for(unsigned id=1;id<btf__type_cnt(extra);id++){
    auto *type=btf__type_by_id(extra,id);
-   if(btf_is_func(type)&&!strcmp(btf__name_by_offset(extra,type->name_off),argv[i])){
-    if(match){fprintf(stderr,"ambiguous function: %s\n",argv[i]);return 4;}match=id;
+   if(btf_is_func(type)&&name==btf__name_by_offset(extra,type->name_off)){
+    if(match){fprintf(stderr,"ambiguous function: %s\n",name.c_str());return 4;}match=id;
    }
   }
-  if(!match){fprintf(stderr,"missing function: %s\n",argv[i]);return 4;}
+  if(!match){fprintf(stderr,"missing function: %s\n",name.c_str());return 4;}
   collect(match);
+  printf("append_function=%s\n",name.c_str());
  }
  // Preserve tags on the function, its arguments and all referenced types.
  bool changed;
@@ -90,6 +107,6 @@ int main(int argc,char **argv)
  unsigned size=0;const void *raw=btf__raw_data(base,&size);
  btf *check=btf__new(raw,size);if(libbpf_get_error(check))return 7;
  FILE *out=fopen(argv[3],"wb");if(!out||fwrite(raw,1,size,out)!=size||fclose(out))return 8;
- printf("retained_types=%u appended_types=%u functions=%d\n",first-1,appended,argc-4);
+ printf("retained_types=%u appended_types=%u functions=%zu\n",first-1,appended,names.size());
  btf__free(check);btf__free(added);btf__free(frozen);btf__free(extra);btf__free(base);return 0;
 }

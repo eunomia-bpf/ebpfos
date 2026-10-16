@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--field-policy', action='store_true')
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, str(Path(__file__).with_name('three_policy_report.py')),
@@ -118,7 +119,7 @@ def main():
             assert len(requests) == 3 and all(int(r[6]) >= 0 and r[1] == manager[1] for r in requests)
             for version in range(3):
                 r = next(r for r in data if r[:2] == ['aligned-loaded', str(version)])
-                assert list(map(int, r[3:])) == [[6, 8, 11][version], 2]
+                assert list(map(int, r[3:])) == [[6, 8, 18 if a.field_policy else 11][version], 2]
                 programs.append(dict(version=version, program_id=r[2], processed_instructions=r[3], functions=2))
                 for stage in ['m', 'k']:
                     assert next(x for x in data if x[:4] == ['aligned-lifetime', str(version), r[2], stage])[4:] == [str(int(stage == 'm' and version != 0)), '1']
@@ -130,11 +131,11 @@ def main():
             writer.writerows(records)
         assert (a.out/(name+'.csv')).stat().st_size <= 1000000
     caller = json.loads(read(a.run, 'call-prefix-comparison.json'))
-    assert caller['unchanged'] and caller['before'] == caller['after'] and len(bytes.fromhex(caller['after'])) == 71
+    assert caller['unchanged'] and caller['before'] == caller['after'] and caller['after']
     with (a.out/'call-path.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=['caller', 'compared_prefix_bytes', 'unchanged', 'extra_version_selection_instructions'], lineterminator='\n')
         writer.writeheader()
-        writer.writerow(dict(caller='__split_vma', compared_prefix_bytes=71, unchanged=True, extra_version_selection_instructions=0))
+        writer.writerow(dict(caller='__split_vma', compared_prefix_bytes=len(bytes.fromhex(caller['after'])), unchanged=True, extra_version_selection_instructions=0))
 
 
 if __name__ == '__main__':

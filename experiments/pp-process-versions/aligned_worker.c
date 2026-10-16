@@ -93,7 +93,7 @@ static int late_import(int device,unsigned group,unsigned version,unsigned char 
 #endif
 static int rendezvous(int input,int output,char value)
 {char actual;return write(output,&value,1)!=1||read(input,&actual,1)!=1||actual!=value;}
-static unsigned char *mapping(int device,int aligned_argument)
+static unsigned char *mapping_mode(int device,int aligned_argument,int shared)
 {
  unsigned long reservation_length=PP_ALIGNED_LENGTH+131072;
  void *reservation=mmap(NULL,reservation_length,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
@@ -101,7 +101,7 @@ static unsigned char *mapping(int device,int aligned_argument)
  unsigned long start=((unsigned long)reservation+65535)&~65535UL;
  if(aligned_argument)start+=61440;
  int fd=open("/file-store/aligned-policy",O_RDWR);
- unsigned char *p=fd<0?MAP_FAILED:mmap((void*)start,PP_ALIGNED_LENGTH,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_FIXED,fd,0);
+ unsigned char *p=fd<0?MAP_FAILED:mmap((void*)start,PP_ALIGNED_LENGTH,PROT_READ|PROT_WRITE,(shared?MAP_SHARED:MAP_PRIVATE)|MAP_FIXED,fd,0);
  if(fd>=0)close(fd);
  if(p==MAP_FAILED){munmap(reservation,reservation_length);return MAP_FAILED;}
  if(start>(unsigned long)reservation)munmap(reservation,start-(unsigned long)reservation);
@@ -111,6 +111,11 @@ static unsigned char *mapping(int device,int aligned_argument)
  if(ioctl(device,PP_FILE_BIND,&bind)){munmap(p,PP_ALIGNED_LENGTH);return MAP_FAILED;}
  return p;
 }
+static unsigned char *mapping(int device,int aligned_argument)
+{return mapping_mode(device,aligned_argument,1);}
+#ifdef PP_FIELD_POLICY
+#include "field_callers.h"
+#endif
 static int policy(unsigned char *p,unsigned version,unsigned page)
 {
  unsigned long address=(unsigned long)p+page*4096;
@@ -169,6 +174,9 @@ int main(int argc,char **argv)
  }
 #ifdef PP_THREE_VIEWS
  if(three_rebind(device,views,group,previous,vmas))return 20;
+#endif
+#ifdef PP_FIELD_POLICY
+ if(field_cases(device,views,group,input,output))return 21;
 #endif
  for(unsigned i=0;i<3;i++)close(views[i]);close(PP_PROCESS_VIEW_FD);
  if(rendezvous(input,output,'m'))return 12;

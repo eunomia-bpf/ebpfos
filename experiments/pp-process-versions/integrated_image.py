@@ -19,6 +19,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'rt-image', 'rt-inputs', 'rt-commands', 'machine', 'native-set', 'source']:
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--field-policy', action='store_true', help='build the VMA-field policy native oracle')
+    p.add_argument('--native-prototypes', type=Path, help='append missing original prototypes for the selected native aggregate')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -44,7 +46,7 @@ def main():
             data = (ROOT/'kernel/kernel/ebpfos'/name).read_bytes()
             (native/name).write_bytes(data)
             pack(name, data)
-        for name in ['probe.c', 'abi.h', 'append_function_types.cpp']:
+        for name in ['probe.c', 'abi.h', 'append_function_types.cpp', 'field_policy.h']:
             data = (HERE/name).read_bytes()
             (native/name).write_bytes(data)
             pack(name, data)
@@ -61,6 +63,8 @@ def main():
             args = [*flags, '-MD', '-MF', native/(name+'.d'), '-c', native/(name+'.c'), '-o', native/(name+'.o')]
             if name == 'probe':
                 args[1:1] = ['-DPP_BUILTIN', '-DPP_PROCESS_VIEWS']
+                if a.field_policy:
+                    args[1:1] = ['-DPP_FIELD_POLICY']
             run(name+'-build', args)
             pack(name+'.o', (native/(name+'.o')).read_bytes())
             pack(name+'.d', (native/(name+'.d')).read_bytes())
@@ -71,7 +75,13 @@ def main():
                                  native/'append_function_types.cpp',
                                  '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
                                  '-lelf', '-lz', '-lzstd', '-o', native/'append-function-types'])
-        run('append-function-types', [native/'append-function-types', a.rt_image, native/'views.btf',
+        base = a.rt_image
+        if a.native_prototypes:
+            run('append-native-types', [native/'append-function-types', base, a.native_prototypes,
+                                         native/'native-seed.btf', '--missing-functions'])
+            pack('native-seed.btf', (native/'native-seed.btf').read_bytes())
+            base = native/'native-seed.btf'
+        run('append-function-types', [native/'append-function-types', base, native/'views.btf',
                                      native/'seed.btf', 'bpf_ebpfos_function_view_open_pure'])
         pack('seed.btf', (native/'seed.btf').read_bytes())
         archive = work/'extra.a'

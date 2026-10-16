@@ -1,0 +1,5 @@
+case,load_result,processed_instructions,publish_descriptor,publish_errno,result,passed
+field,0,18,8,0,published,1
+short-layout,0,23,-1,91,complete native layout refused,1
+forged-pointer,-22,4,,,verifier refused,1
+unchecked-null,-13,6,,,verifier refused,1

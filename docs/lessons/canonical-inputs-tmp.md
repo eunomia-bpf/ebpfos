@@ -308,3 +308,17 @@ The [October15 queued-image lifetime repair/CSV](../history/wk-runs/wk-followup-
 
 
 The October16 [retained scheduler boundary check/CSVs](../../experiments/p-asm-files/native-retained-init-20261016/analysis.md) borrows WK110548’s prepared IR in place for one named two-function extraction. WK completes and retires its tree before P’s final identity audit, which stops on the missing file. The extracted units, their names, exact hashes and completed strict imports survive; no missing full prepared-IR hash is invented. Hash a borrowed intermediate while the reader still owns it and retain only the selected derivative needed for the check. Committed WK identities still describe that run; P claims no new whole-image or source admission. Raw `results/p-retained-init-code-20261016/`.
+
+
+## PP borrowed aggregate retirement, 2026-10-16
+
+The [field-policy check/CSVs](../../experiments/pp-process-versions/field-analysis.md)
+loses P's borrowed callback-bulk native aggregate during image preparation.
+The missing-input command stops before image linking or KVM. Recovery uses
+P's surviving published aggregate and retains one compressed copy of that
+actual input for this run, together with its original prototype additions
+and complete catalog. Pairing a newer aggregate with old metadata is not
+identity-preserving: the first resulting registry refuses, and a separate
+corrected KVM pair is required. Keep both failures distinct from the final
+execution claim. Raw preparations: `results/pp-field-image-20261016-01/`
+through `-03/`.

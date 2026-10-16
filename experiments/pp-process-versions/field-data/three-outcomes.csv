@@ -1,0 +1,3 @@
+arm,uid,effective_caps,process_groups,caller_threads,policy_versions,updates,changed_vma_bindings,policy_requests,settled_policy_checks,racing_policy_requests,permission_restores,races_matching_only_old,races_matching_only_new,races_matching_both,shared_alias_bytes_checked,errors
+native,1000,0,2,4,3,96,19598,776,392,384,371,237,19,128,67108864,0
+compiled,1000,0,2,4,3,96,20202,776,392,384,386,246,10,128,67108864,0

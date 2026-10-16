@@ -1,0 +1,10 @@
+raw,stage,result
+results/pp-field-admission-20261016-01,KVM admission,full typed policy loads at18 processed instructions and publishes a pure view; no callback execution in this guest
+results/pp-field-image-20261016-01,native image preparation,borrowed callback-bulk aggregate retired; append stops before image or KVM
+results/pp-field-image-20261016-02,native image preparation,surviving P aggregate linked against old BTF; later KVM native registry refuses; not an accepted integration image
+results/pp-field-20261016-01,host call-path collector,captures60 bytes through callback but asserts old71-byte extent; no KVM; corrected extent is reported rather than fixed
+results/pp-field-20261016-02,native and partial compiled KVM,native PP passes; native registration=-22 and118 compiled loads refuse; only154 shared bindings; compiled PP not reached
+results/pp-field-btf-20261016-01,host BTF controls,explicit/automatic append equal; existing-only append byte-identical; recursive/qualifier/array/tag/common-type controls and two no-output refusals pass
+results/pp-field-image-20261016-03,native image preparation,seven missing original FUNCs add16 types; view adds6; all74648 old records preserved in seed
+results/pp-field-20261016-03,native and compiled KVM,7374 native IDs register0; all272 selected compiled bindings active and restored; both PP arms pass
+results/pp-field-controls-20261016-01,KVM contract controls,valid policy publishes; short layout refuses91; forged pointer refuses-22; unchecked nullable pointer refuses-13; initial report wording assertion retained and corrected

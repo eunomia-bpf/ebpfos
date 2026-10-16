@@ -165,6 +165,12 @@ int pp_aligned_control_main(int argc,char **argv)
   }
 #endif
  }
+#ifdef PP_FIELD_POLICY
+ for(unsigned step=0;step<3;step++)for(char stage:std::string("fg")){
+  for(unsigned group=0;group<2;group++)if(receive(channels[group][0],stage))return 40;
+  for(unsigned group=0;group<2;group++)if(send(channels[group][0],stage))return 41;
+ }
+#endif
  for(char stage:std::string("mk")){
   for(unsigned group=0;group<2;group++)if(receive(channels[group][0],stage))return 15;
   if(compiled)for(unsigned version=0;version<3;version++){

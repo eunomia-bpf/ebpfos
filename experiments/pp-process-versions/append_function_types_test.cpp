@@ -66,6 +66,14 @@ int main(int argc,char **argv)
  auto *tag=btf__type_by_id(result,14);
  assert(btf_is_decl_tag(tag)&&tag->type==function&&btf_decl_tag(tag)->component_idx==0);
  assert(!invoke(argv[1],basePath,extraPath,dir+"/second.btf","added"));
+ assert(!invoke(argv[1],basePath,extraPath,dir+"/automatic.btf","--missing-functions"));
+ btf *automatic=btf__parse((dir+"/automatic.btf").c_str(),nullptr);assert(!libbpf_get_error(automatic));
+ unsigned aSize,bSize;
+ const void *aRaw=btf__raw_data(result,&aSize),*bRaw=btf__raw_data(automatic,&bSize);
+ assert(aSize==bSize&&!memcmp(aRaw,bRaw,aSize));btf__free(automatic);
+ assert(!invoke(argv[1],out,extraPath,dir+"/nothing.btf","--missing-functions"));
+ btf *nothing=btf__parse((dir+"/nothing.btf").c_str(),nullptr);assert(!libbpf_get_error(nothing));
+ bRaw=btf__raw_data(nothing,&bSize);assert(aSize==bSize&&!memcmp(aRaw,bRaw,aSize));btf__free(nothing);
  assert(invoke(argv[1],out,extraPath,dir+"/duplicate.btf","added")==4);
  assert(access((dir+"/duplicate.btf").c_str(),F_OK));
  assert(invoke(argv[1],basePath,extraPath,dir+"/missing.btf","absent")==4);

@@ -20,6 +20,7 @@ def main():
                  'rt-manager', 'scheduler-load', 'tools', 'runtime']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--prepared', action='store_true', help='reuse a manifest already rebased to this image')
+    p.add_argument('--field-policy', type=Path, help='use this typed VMA-field policy as version 2')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -41,7 +42,8 @@ def main():
     try:
         names = ['integrated_run.py', 'integrated_control.cpp', 'aligned_control.cpp', 'aligned_worker.c',
                  'three_policy_callers.h', 'aligned.h', 'late_view.h', 'delegated_view.h', 'view_courier.c',
-                 'abi.h', 'channels.h', 'manager_client.h', 'view_manager.h', 'view_manager.bpf.c']
+                 'abi.h', 'channels.h', 'manager_client.h', 'view_manager.h', 'view_manager.bpf.c',
+                 'field_callers.h', 'field_policy.bpf.c', 'field_policy.h']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         tools = work/'tools'
@@ -100,6 +102,8 @@ def main():
         includes = ['-I', ROOT/'kernel/include/uapi', '-I', ROOT/'kernel/tools/lib',
                     '-I', ROOT/'kernel/tools/include', '-I', '/usr/include/x86_64-linux-gnu']
         flags = ['-DPP_RT_MANAGER', '-DPP_PIPE_CHANNELS', '-DPP_LATE_VIEWS', '-DPP_DELEGATED_VIEWS', '-DPP_THREE_VIEWS']
+        if a.field_policy:
+            flags.append('-DPP_FIELD_POLICY')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp',
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
@@ -113,7 +117,8 @@ def main():
         for name in ['pp-control', 'aligned-worker', 'view-courier', 'pp-manager.o']:
             files[name] = work/name
         for name in ['deny.o', 'allow.o', 'aligned.o']:
-            (work/name).write_bytes(gzip.decompress((a.runtime/(name+'.gz')).read_bytes()))
+            (work/name).write_bytes(a.field_policy.read_bytes() if name == 'aligned.o' and a.field_policy else
+                                   gzip.decompress((a.runtime/(name+'.gz')).read_bytes()))
             files[name] = work/name
         for label, path in list(files.items()):
             pack(label, path.read_bytes())
@@ -147,6 +152,11 @@ def main():
             pack(arm+'-workload.sh', wrapper.read_bytes())
             pack(arm+'-launch.sh', launch.encode())
             guest(work/'guests', out, a.image.resolve(), files, launch, arm)
+            summary = json.loads(gzip.decompress((out/arm/'summary.json.gz').read_bytes()))
+            required = len(prepared) if arm == 'compiled' else 0
+            if summary['linked_in_place'] != required or summary['load_failures']:
+                raise RuntimeError(f"{arm}: linked {summary['linked_in_place']}/{required}; "
+                                   f"load_failures={summary['load_failures']}")
             for name in ['controller.rc', 'aligned.rc']:
                 rc = gzip.decompress((out/arm/(name+'.gz')).read_bytes()).strip()
                 if rc != b'0':

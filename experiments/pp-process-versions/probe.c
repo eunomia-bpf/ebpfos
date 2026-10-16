@@ -56,7 +56,13 @@ extern int pp_native_allow(struct vm_area_struct *,unsigned long);
 static noinline int native_deny(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return -EINVAL;}
 static noinline int native_allow(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return 0;}
 #ifdef PP_BUILTIN
+#ifdef PP_FIELD_POLICY
+#include "field_policy.h"
+static_assert(VM_SHARED==8);
+static noinline int native_aligned(struct vm_area_struct *v,unsigned long a){return pp_field_split(v,a);}
+#else
 static noinline int native_aligned(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v):"memory");return (a&65535)?-EINVAL:0;}
+#endif
 #endif
 #endif
 static void binding_put(struct binding *b){if(b->program)bpf_prog_put(b->program);memset(b,0,sizeof(*b));}

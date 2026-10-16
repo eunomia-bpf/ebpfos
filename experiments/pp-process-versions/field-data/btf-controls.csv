@@ -1,0 +1,10 @@
+host_control,checked_cases,passed
+old type IDs and records,4,1
+recursive pointer graph,1,1
+qualified array and enum64,1,1
+argument declaration tag,1,1
+common unsigned int reuse,1,1
+automatic append equals explicit,1,1
+existing-only automatic append unchanged,1,1
+duplicate explicit function no output,1,1
+missing explicit function no output,1,1

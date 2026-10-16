@@ -194,3 +194,22 @@ Raw `results/rt-random-filter-diagnostic-20261015-02/`,
 `results/rt-random-filter-contexts-20261015-02/` retain the separate observations.
 
 The [WK common-native handoff/CSV](../history/wk-runs/wk-common-native-handoff-20261015T1530Z.md) initially finds zero registration rows in P's retained serial console, which booted with `loglevel=3`. The same actual guest's captured kernel log contains one successful5,895-ID registration. Read the recorded dmesg/kernel-log output before inferring registration failure from a quiet console; retain both observations and the actual boot/BTF identities. This is a host readback and queued matching-image transition, not another bootstrap or source admission.
+
+
+## A newer native aggregate needed its original prototype additions, 2026-10-16
+
+The [PP field-policy integration/CSVs](../../experiments/pp-process-versions/field-analysis.md)
+reuses P's surviving aggregate after the older borrowed aggregate is retired.
+Its compiled registry contains7,374 entries, but the retained RT BTF lacks
+five newer boundary functions. The image boots and native PP passes;
+registration returns-22,118 compiled loads refuse, and only154 of272 shared
+bindings activate. A successful boot and byte-identical compiled sections do
+not establish call availability. Preserve that failed guest, append the new
+aggregate's missing original function/type closures against immutable old
+BTF, and use its complete catalog. Seven missing FUNCs add16 deduplicated
+records without changing old IDs or contracts. The corrected pair registers
+all7,374 IDs with return0 and restores all272 shared bindings. The runner
+now reports a short active set before attempting to read the absent PP
+result, rather than obscuring registration failure as a missing output file.
+No verifier rule, budget or native interface is relaxed. Raw failed and final
+guests remain under `results/pp-field-20261016-02/` and `-03/`.
