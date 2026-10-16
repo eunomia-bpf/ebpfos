@@ -1,0 +1,4 @@
+variant,frame_bytes,emission_rc,measurement
+original,616,1,prior LLVM frame report
+scalar_replacement,576,1,prior LLVM frame report
+scalar_replacement_and_narrow_spill_layout,488,0,maximum emitted frame-pointer displacement

@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "bpf_spill_layout.h"
+#include "llvm/Analysis/TargetTransformInfo.h"
+#include "llvm/CodeGen/MachineModuleInfo.h"
+#include "llvm/CodeGen/Passes.h"
+#include "llvm/CodeGen/TargetPassConfig.h"
+#include "llvm/IR/LegacyPassManager.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/TargetSelect.h"
+#include "llvm/InitializePasses.h"
+#include "llvm/IR/DiagnosticInfo.h"
+#include "llvm/IR/DiagnosticPrinter.h"
+int main(int argc,char **argv) {
+ StringRef input,outputPath,cpu="v4";
+ for(int i=1;i<argc;++i) {
+  StringRef argument=argv[i];
+  if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
+  if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
+  if(argument=="-o" && i+1<argc){outputPath=argv[++i];continue;}
+  if(!argument.starts_with("-") && input.empty()){input=argument;continue;}
+  errs()<<"unsupported codegen argument: "<<argv[i]<<'\n';return 2;
+ }
+ if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] INPUT.bc -o OUTPUT.o\n";return 2;
+ }
+ InitializeAllTargetInfos();InitializeAllTargets();InitializeAllTargetMCs();InitializeAllAsmPrinters();InitializeAllAsmParsers();
+ auto &registry=*PassRegistry::getPassRegistry();initializeCore(registry);initializeCodeGen(registry);
+ bool failed=false;LLVMContext context;
+ context.setDiagnosticHandlerCallBack([](const DiagnosticInfo &diagnostic,void *opaque){
+  *static_cast<bool *>(opaque) |= diagnostic.getSeverity()==DS_Error;
+  DiagnosticPrinterRawOStream printer(errs());diagnostic.print(printer);errs()<<'\n';
+ },&failed,true);
+ SMDiagnostic error;auto module=parseIRFile(input,error,context);
+ if(!module){error.print(argv[0],errs());return 3;}
+ std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
+ if(!target){errs()<<message<<'\n';return 4;}
+ TargetOptions options;
+ std::unique_ptr<TargetMachine> targetMachine(target->createTargetMachine("bpf",cpu,"",options,std::nullopt,std::nullopt,CodeGenOptLevel::Default));
+ auto *machine=static_cast<LLVMTargetMachine *>(targetMachine.get());
+ if(!Triple(module->getTargetTriple()).isBPF() || module->getDataLayout()!=machine->createDataLayout()) {
+  errs()<<"BPF codegen requires the lowered target and data layout\n";return 4;
+ }
+ std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
+ if(ec){errs()<<ec.message()<<'\n';return 5;}
+ legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));
+ auto *configuration=machine->createPassConfig(passes);
+ configuration->setDisableVerify(false);
+ configuration->insertPass(&StackSlotColoringID,new NaturalSpillAlignment());
+ passes.add(configuration);
+ auto *info=new MachineModuleInfoWrapperPass(machine);passes.add(info);
+ if(configuration->addISelPasses())return 6;
+ configuration->addMachinePasses();configuration->setInitialized();
+ if(machine->addAsmPrinter(passes,output,nullptr,CodeGenFileType::ObjectFile,info->getMMI().getContext()))return 7;
+ passes.add(createFreeMachineFunctionPass());passes.run(*module);output.close();if(failed){sys::fs::remove(outputPath);return 8;}return 0;
+}

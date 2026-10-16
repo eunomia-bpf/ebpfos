@@ -1,0 +1,58 @@
+function,source_file,stage,host_rc,load_rc,own_body_verdict,failed_subprogram,diagnostic,newly_linked_in_place
+___migrate_enable,kernel/sched/core.c,codegen,0,-13,rejected,___migrate_enable,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+__set_cpus_allowed_ptr_locked,kernel/sched/core.c,join,1,,not_checked,,"component unit data type mismatch: __percpu_area
+",0
+do_task_dead,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+migrate_enable,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+preempt_schedule,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+preempt_schedule_common,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+preempt_schedule_notrace,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+relax_compatible_cpus_allowed_ptr,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+sched_cpu_wait_empty,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+sched_init_smp,kernel/sched/core.c,codegen,0,-22,rejected,sched_init_smp,kernel function __do_once_start args#0 pointer type INT _Bool is not supported,0
+set_cpus_allowed_ptr,kernel/sched/core.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+pick_next_task_fair,kernel/sched/fair.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+sched_balance_softirq,kernel/sched/fair.c,join,1,,not_checked,,"component unit data type mismatch: __percpu_area
+",0
+__sched_setaffinity,kernel/sched/syscalls.c,join,1,,not_checked,,"component unit data type mismatch: __percpu_area
+",0
+__x64_sys_sched_setaffinity,kernel/sched/syscalls.c,join,1,,not_checked,,"component unit data type mismatch: __percpu_area
+",0
+__x64_sys_sched_yield,kernel/sched/syscalls.c,join,1,,not_checked,,"component unit data type mismatch: __percpu_area
+",0
+do_sched_yield,kernel/sched/syscalls.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+sched_setaffinity,kernel/sched/syscalls.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+yield,kernel/sched/syscalls.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+yield_to,kernel/sched/syscalls.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+sugov_init,kernel/sched/cpufreq_schedutil.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0
+housekeeping_affine,kernel/sched/isolation.c,join,1,,not_checked,,"restored_packet_import vruntime_eligible calls=1
+component unit data type mismatch: __percpu_area
+",0

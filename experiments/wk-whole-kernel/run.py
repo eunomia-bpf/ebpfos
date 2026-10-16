@@ -48,6 +48,7 @@ class GuestIncomplete(RuntimeError):
 
 
 PLUGINS = [
+    ('stack-records', 'idioms/stack_record_choices.cpp', 'core analysis passes scalaropts transformutils'),
     ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
     ('clamp', 'idioms/user_pointer_clamp.cpp', 'core passes mc mcparser x86'),
@@ -94,6 +95,13 @@ def image_btf():
 def codegen_flags():
     from pipeline import codegen_flags as target_flags
     return target_flags(BPF_CPU or ("v4" if KERNEL_BUILD else "v3"))
+
+
+def codegen_binary(build):
+    # Historical frozen compilers have only llc; new builds use its ordinary
+    # LLVM target pipeline with natural scalar spill layout.
+    candidate = build/'bpf-codegen'
+    return candidate if candidate.is_file() else Path(shutil.which('llc-18'))
 
 
 def image_binary():
@@ -415,6 +423,7 @@ def build_all(build, run, jobs):
         if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
     tasks = [(n+'.so', TOOLS/s, libs, True, False) for n, s, libs in PLUGINS]
     tasks += [
+        ('bpf-codegen', TOOLS/'whole_kernel/bpf_codegen.cpp', 'all', False, False),
         ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo mc mcparser x86', False, False),
         ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
@@ -625,7 +634,7 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
         if stage_complete is not None: stage_complete(stage, output)
         current = output
     output = work/'program.o'
-    rc, text = cached_command('lower/codegen', ['llc-18', *codegen_flags(), current,
+    rc, text = cached_command('lower/codegen', [codegen_binary(build), *codegen_flags(), current,
         '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output}, defer_outputs=True)
     return ('codegen', text, None) if rc else ('compiled', '', output)
 
@@ -932,7 +941,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             if standalone:
                 obj = folder/'program.o'
                 rc, text = cached_command('link/codegen',
-                    ['llc-18', *codegen_flags(), folder/'driver.bc', '-o', obj], logs/'codegen.gz',
+                    [codegen_binary(build), *codegen_flags(), folder/'driver.bc', '-o', obj], logs/'codegen.gz',
                     {'unit':folder/'driver.bc'}, {'object':obj})
                 stage = 'codegen'
                 if rc: obj = None

@@ -23,6 +23,7 @@ def optimizer_stages():
         ('kernel-globals', ['kernel-globals'], 'ebpfos-native-kernel-globals,verify'),
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets', 'loop-counts'],
          'function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
+        ('stack-records', ['stack-records'], 'function(ebpfos-stack-record-choices),verify'),
         ('memory-lowering', ['assembly'], 'p-x86-memory-lower'),
         # Infer checked object requirements before read outlining and loop
         # captures hide the source accesses establishing those requirements.

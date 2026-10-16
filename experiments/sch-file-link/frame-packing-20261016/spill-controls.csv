@@ -1,0 +1,15 @@
+case,changed,narrow_slots
+scalar,1,1
+wide,0,0
+source-local,0,0
+natural,0,1
+overaligned,0,0
+offset,0,0
+other-opcode,0,0
+memory-metadata,0,0
+address-observer,0,0
+unused,0,0
+callee-save,0,0
+stack-protector,0,0
+other-stack,0,0
+mixed,1,16

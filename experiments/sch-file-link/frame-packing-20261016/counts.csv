@@ -1,0 +1,13 @@
+metric,value
+affected_callers,22
+real_sched_balance_rq_emission_before,0
+real_sched_balance_rq_emission_after,1
+narrow_spill_slots_packed_in_original,22
+caller_objects_emitted,2
+caller_physical_type_join_refusals,20
+fresh_KVM_loads,2
+whole_load_admissions,0
+newly_linked_in_place,0
+last_actual_scheduler_linked,237
+scheduler_denominator,827
+bounded_host_pairs,36864

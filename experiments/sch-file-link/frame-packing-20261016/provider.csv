@@ -1,0 +1,4 @@
+function,role,path,sha256,admitted,linked_in_place
+sched_balance_rq,body.bc,results/sch-frame-packing-20261016-09/provider-artifacts/body.bc.gz,99ff560f890aa9e0181b4a32c8caded7794d429ab07b7003dcc3bbec66639597,0,0
+sched_balance_rq,object.o,results/sch-frame-packing-20261016-09/provider-artifacts/object.o.gz,45ef02eb2dcdd0497d8058dda8b67361e60f179441c03e46ccedbefe3513b223,0,0
+sched_balance_rq,fields.tsv,results/sch-frame-packing-20261016-09/provider-artifacts/fields.tsv.gz,e29c1741d07dde7e6ba706ea4a6079306807f3aa6e5ff7f08c8d2dc227d9c55a,0,0

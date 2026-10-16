@@ -37,6 +37,20 @@ class TerminalPreparation(unittest.TestCase):
     def logs(self, rc=0):
         return {'codegen.gz': gzip.compress(json.dumps(dict(rc=rc)).encode()+b'\nactual compiler output')}
 
+    def test_codegen_replacement_invalidates_standalone_and_image_preparation(self):
+        before=self.plan()
+        identities=[self.identity(before,standalone=value) for value in [False,True]]
+        for identity in identities:self.assertTrue(before.save(identity,b'old ELF',self.logs()))
+        emitter=self.root/'bpf-codegen';emitter.write_bytes(b'new LLVM frame layout')
+        self.runner.codegen_binary=lambda build:build/'bpf-codegen'
+        after=self.plan()
+        for standalone,old in zip([False,True],identities):
+            current=self.identity(after,standalone=standalone)
+            self.assertNotEqual(old,current)
+            self.assertFalse(after.restore(current,17,self.root/'restored'))
+        emitter.write_bytes(b'changed actual emitter')
+        self.assertFalse(after.unchanged())
+
     def test_exact_loaded_object_and_logs_restored_without_intermediates_or_admission(self):
         plan = self.plan(); identity = self.identity(plan)
         self.assertTrue(plan.save(identity, b'real loaded ELF', self.logs()))

@@ -28,7 +28,8 @@ class PreparationResults:
         # the standalone unit route that does not rerun lowering.
         driver_btf = runner.environment().get('EBPFOS_TYPE_BTF')
         self.driver_btf = binary(driver_btf) if driver_btf else None
-        self.codegen = binary(shutil.which('llc-18'))
+        self.codegen = binary(runner.codegen_binary(build) if hasattr(runner, 'codegen_binary')
+                              else shutil.which('llc-18'))
         self.authority = (dict(tool=binary(build/'field-tool'),
                                btf=binary(runner.image_btf()), stage='llc input')
                           if (build/'field-tool').is_file() else None)

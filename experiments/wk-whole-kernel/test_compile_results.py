@@ -88,6 +88,19 @@ class TerminalCompilation(unittest.TestCase):
              patch.object(run, 'native_inline_ir', return_value=None):
             self.assertEqual(run.lowering_environment(self.root, 'ebpfos-native-set,verify'), {})
 
+    def test_codegen_replacement_invalidates_elf_but_preserves_ir_prefix(self):
+        before=self.plan();row=self.row()
+        self.assertTrue(before.save(row,b'old ELF',b'same IR',self.logs()))
+        emitter=self.root/'bpf-codegen';emitter.write_bytes(b'new LLVM frame layout')
+        self.runner.codegen_binary=lambda build:build/'bpf-codegen'
+        after=self.plan()
+        self.assertEqual(before.prefixes[:-1],after.prefixes[:-1])
+        self.assertNotEqual(before.prefixes[-1],after.prefixes[-1])
+        self.assertIsNone(after.restore(row['input_ir_hash'],9,'body',self.root/'restored'))
+        emitter.write_bytes(b'changed frame layout')
+        self.assertFalse(after.stable())
+        self.assertNotEqual(after.prefixes[-1],self.plan().prefixes[-1])
+
     def test_isa_change_invalidates_terminal_output_but_not_ir_prefix(self):
         before=self.plan();row=self.row()
         self.assertTrue(before.save(row,b"v3 ELF",b"same IR",self.logs()))
