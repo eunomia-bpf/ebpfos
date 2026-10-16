@@ -1,0 +1,4 @@
+obligation,path,kernel_commit,first_line,last_line,fact
+context lifetime before publication,kernel/kernel/bpf/syscall.c,6e3d3e4527da8d69eaa8e9359419f66c6119d8b5,3304,3313,link id starts at zero
+registration precedes settled identity,kernel/kernel/bpf/syscall.c,6e3d3e4527da8d69eaa8e9359419f66c6119d8b5,4448,4457,bpf_probe_register precedes bpf_link_settle
+callback execution context,kernel/kernel/bpf/syscall.c,6e3d3e4527da8d69eaa8e9359419f66c6119d8b5,6113,6133,bpf_link_by_id takes link_idr_lock with spin_lock_bh; no generic callback/NMI contract proved

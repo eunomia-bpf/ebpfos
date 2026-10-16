@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "checked_prototypes.h"
+#include "encoded_references.h"
 
 // Resolve the complete source class before changing any operand. The planner
 // and consumer share these facts, including trace probes and callback values.
@@ -10,6 +11,7 @@ struct CheckedIndirectSites {
   SmallVector<Call,32> calls;
   std::map<CallInst *,SmallVector<unsigned,2>> unionPrototypes;
   SmallVector<Reference,32> references;
+  SmallVector<EncodedFunctionReference,8> encodedReferences;
   explicit CheckedIndirectSites(Analysis &source) {
     CheckedCallPrototypes prototypes(source);
     for(auto &f:source.m)for(auto &i:instructions(f)) {
@@ -26,6 +28,8 @@ struct CheckedIndirectSites {
         if(auto *call=dyn_cast<CallBase>(&i);call && &operand==&call->getCalledOperandUse())continue;
         references.push_back({&operand,target,source.prototype(target)});
       }
+      for(auto &operand:i.operands())if(auto reference=EncodedFunctionReference::get(operand))
+        encodedReferences.push_back(std::move(*reference));
     }
   }
 };
@@ -54,6 +58,8 @@ struct CheckedIndirectRequests:PassInfoMixin<CheckedIndirectRequests> {
         if(ebpfos::CheckedDispatch::canReplace(*call,true))for(unsigned prototype:prototypes)
           dispatch.entry(call->getFunctionType(),prototype);
       for(auto &[use,target,prototype]:sites.references)if(prototype)dispatch.reference(*target,prototype);
+      for(auto &reference:sites.encodedReferences)for(auto *target:reference.targets)
+        if(unsigned prototype=source.prototype(target))dispatch.reference(*target,prototype);
       requests=dispatch.requests();
     }
     std::error_code error;raw_fd_ostream output(path,error);

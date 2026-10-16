@@ -65,3 +65,8 @@ Compare actual hard-interrupt nesting, IRQ state and per-call boundary counters 
 ## Related lessons
 
 [Mapping transitions](nofault-mapping-transitions.md), [hard interrupt fault recovery](hard-interrupt-load-fixup.md), [inherited protection](inherited-protection-and-local-unlock.md), [page-fault-disable inheritance](pagefault-disable-inheritance.md), [native entry context](raw-tracepoint-rcu-entry-depth.md).
+
+
+## Trace callback identities precede settled link IDs, 2026-10-16
+
+The [SC source constraints](../../experiments/sc-static-calls/ENCODED-REFERENCES-20261016-context-constraints.csv) rule out treating BPF link-ID lookup as a complete callback-context transport:Linux registers the probe before settling its initially zero link ID,and `bpf_link_by_id` takes a BH-protected spinlock. Source inspection supplies neither a universal interrupt/NMI contract nor lifetime for an erased pointer. No lookup adapter was implemented or executed;the38 trace callbacks retain their context/publication obligations.

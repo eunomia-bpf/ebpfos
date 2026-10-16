@@ -159,9 +159,8 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       }
       return compatibleEntries.emplace(key,std::move(names)).first->second;
     };
-    for(auto &[use,target,prototype]:references) {
-      auto *instruction=dyn_cast<Instruction>(use->getUser());if(!instruction)continue;
-      auto row=source.site(instruction);row["prototype"]=prototype;row["symbol"]=target->getName();
+    auto referenceGetter=[&](Function *target,unsigned prototype,json::Object &row)->Function * {
+      row["prototype"]=prototype;row["symbol"]=target->getName();
       auto name="__ebpfos_function_ref_"+target->getName().str();
       bool compatible=prototype && ebpfos::CheckedDispatch::nativeABI(*target,sourceTypes,prototype);
       std::string reason=compatible ? "native_reference_prototype" : "source_reference_abi";
@@ -191,12 +190,31 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
         }
       } else compatible=false;
       auto *getter=compatible ? import(name,FunctionType::get(Type::getInt64Ty(module.getContext()),false),referenceSignature) : nullptr;
-      if(getter && target->getCallingConv()==CallingConv::C &&
-         ebpfos::CheckedDispatch::replaceReference(*use,*getter)) {
-        ++addresses;
-        row["status"]="typed_function_reference";row["entry"]=getter->getName();
-      } else {row["status"]="unchanged";row["reason"]=compatible ? "reference_getter_unavailable" : reason;}
+      if(!getter || target->getCallingConv()!=CallingConv::C)
+        row["reason"]=compatible ? "reference_getter_unavailable" : reason;
+      return target->getCallingConv()==CallingConv::C ? getter : nullptr;
+    };
+    for(auto &[use,target,prototype]:references) {
+      auto *instruction=dyn_cast<Instruction>(use->getUser());if(!instruction)continue;
+      auto row=source.site(instruction);auto *getter=referenceGetter(target,prototype,row);
+      if(getter && ebpfos::CheckedDispatch::replaceReference(*use,*getter)) {
+        ++addresses;row["status"]="typed_function_reference";row["entry"]=getter->getName();
+      } else row["status"]="unchanged";
       referenceRows.push_back(std::move(row));
+    }
+    json::Array encodedRows;unsigned encodedAddresses=0;
+    for(auto &reference:sites.encodedReferences) {
+      auto *instruction=cast<Instruction>(reference.use->getUser());
+      auto row=source.site(instruction);json::Array symbols;
+      std::map<Function *,Function *> getters;
+      for(auto *target:reference.targets) {
+        json::Object symbol;auto *getter=referenceGetter(target,source.prototype(target),symbol);
+        if(getter) {getters[target]=getter;symbol["entry"]=getter->getName();}
+        symbols.push_back(std::move(symbol));
+      }
+      bool replaced=reference.replace(getters);encodedAddresses+=replaced;
+      row["status"]=replaced ? "typed_encoded_function_reference" : "unchanged";
+      row["symbols"]=std::move(symbols);encodedRows.push_back(std::move(row));
     }
     for(auto &[old,prototype]:calls) {
       auto row=source.site(old);row["prototype"]=prototype;
@@ -269,7 +287,8 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     component_link::invalidateFailureEffects(module,failureOwners);
     debug.finalize();
     return json::Object{{"advanced_calls",advanced},{"advanced_addresses",addresses},
-      {"calls",std::move(callRows)},{"references",std::move(referenceRows)}};
+      {"calls",std::move(callRows)},{"references",std::move(referenceRows)},
+      {"advanced_encoded_addresses",encodedAddresses},{"encoded_references",std::move(encodedRows)}};
   }
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *source=std::getenv("EBPFOS_STATIC_CALL_BTF"),*image=std::getenv("EBPFOS_TYPE_BTF"),

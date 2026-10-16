@@ -1,0 +1,7 @@
+function,group_operands,advanced_operands,remaining_operands,admissions_measured,new_links
+bpf_do_misc_fixups,13,12,1,0,0
+bpf_jit_subprogs,1,1,0,0,0
+ftrace_return_to_handler,2,0,2,0,0
+function_no_repeats_trace_call,3,0,3,0,0
+function_stack_no_repeats_trace_call,3,0,3,0,0
+native_kick_ap,1,0,1,0,0

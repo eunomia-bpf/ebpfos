@@ -827,6 +827,7 @@ addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/
 | `__ebpfos_function_ref_autoremove_wake_function` | Typed linked symbol reference; stock lookup has credential/error semantics |
 | `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; name lookup cannot identify a private definition in general |
 | `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism; independent of current task credentials |
+| `__ebpfos_function_ref___bpf_call_base` (existing registration,reused) | Exact original symbol address,including integer data encodings. Stock name lookup retains credential/error behavior;`bpf_get_func_ip` names the current attachment. Neither has these linked-reference semantics. [Class evidence](../experiments/sc-static-calls/ENCODED-REFERENCES-20261016.md);no new registration |
 | `__ebpfos_function_ref_pollwake` (requested) | Original linked symbol reference; stock name lookup has different credential/error semantics. [Exact request/evidence](../experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md); full native prototype and registration remain pending |
 
 Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
