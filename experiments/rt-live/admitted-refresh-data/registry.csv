@@ -1,0 +1,4 @@
+arm,lines
+native,native kfunc set: count=8459 registration=0 replacement=0
+compiled,native kfunc set: count=8459 registration=0 replacement=0
+failure,native kfunc set: count=8459 registration=0 replacement=0

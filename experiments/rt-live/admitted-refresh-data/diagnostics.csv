@@ -1,0 +1,2 @@
+stage,reason,failure,correction,new_guest_runs
+host failure extract,linked.csv lists accepted entries only; first reader incorrectly indexes an unlinked name,results/rt-admitted-refresh-20261016-01/stops-first-error.txt.gz,absent name means unlinked; raw load rc and diagnostic retained,0

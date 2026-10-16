@@ -1,0 +1,14 @@
+root,function,form,symbol_present,instructions,bytes
+set_task_cpu,set_task_cpu,jit,True,115,433
+set_task_cpu,__do_trace_sched_migrate_task,native,True,21,73
+set_task_cpu,__do_trace_sched_migrate_task,execution-native,True,21,73
+set_task_cpu,__ebpfos_checked_destructive_status_p4981,native,True,25,73
+set_task_cpu,__ebpfos_checked_destructive_status_p4981,execution-native,True,25,73
+set_task_cpu,set_task_cpu,native,True,43,150
+set_task_cpu,set_task_cpu,execution-native,True,43,150
+set_task_cpu,__SCT__tp_func_sched_migrate_task,native,True,2,8
+set_task_cpu,__SCT__tp_func_sched_migrate_task,execution-native,True,2,8
+set_task_cpu,ebpfos_checked_function_destructive,native,True,4,19
+set_task_cpu,ebpfos_checked_function_destructive,execution-native,True,4,19
+set_task_cpu,__ebpfos_native_update_checked_function,native,True,112,332
+set_task_cpu,__ebpfos_native_update_checked_function,execution-native,True,112,332

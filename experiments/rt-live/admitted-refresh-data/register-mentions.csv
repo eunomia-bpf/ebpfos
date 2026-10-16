@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+set_task_cpu,6,rbx,6,6,0,8,False,False
+set_task_cpu,7,r13,16,16,0,18,False,False
+set_task_cpu,8,r14,3,3,0,5,False,False
+set_task_cpu,9,r15,0,0,0,0,False,False

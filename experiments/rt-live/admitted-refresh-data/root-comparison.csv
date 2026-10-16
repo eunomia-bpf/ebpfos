@@ -1,0 +1,12 @@
+group,JIT_static_instructions,native_static_instructions,static_difference,native_offsets,origin
+entry frame and arguments,12,8,4,0;4;9;10;13;15;16;18,x86 JIT landing/frame; BPF callee registers and24-byte dispatch packet frame
+task nonnull,3,0,3,,source typed-object nonnull guard and existing invalid-op trap
+task state and class tests,11,7,4,21;25;27;38;40;45;47,BPF register loads and compares versus native memory/immediate comparisons
+CPU bitmap index and load,16,2,14,51;53,source word-index bound/trap plus address materialization and x86 BPF_PROBE_MEM filter
+tracepoint test and native call,16,6,10,61;68;138;141;143;148,global address materialization and BPF_PROBE_MEM filter; same real trace call
+CPU equality,3,3,0,70;74;76,source CPU load/compare/branch
+class callback and checked dispatch packet,28,7,21,78;85;89;92;94;97;99,source class nonnull check; BPF_PROBE_MEM filter; actual24-byte packet stores and checked boundary/status result
+migration counter,3,1,2,101,BPF load/add/store versus native incq
+perf key and migration flag,16,3,13,108;115;117,global address materialization/BPF_PROBE_MEM filter and load/or/store versus native memory forms
+CPU state stores,2,2,0,125;129,"same source stores, different ordering in compiler output"
+return,5,4,1,133;134;136;137,extra preserved register and stack-frame leave

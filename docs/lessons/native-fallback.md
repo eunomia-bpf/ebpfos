@@ -113,3 +113,15 @@ The [37-caller corrected-storage readback/CSVs](../history/wk-runs/wk-sched-link
 
 
 The [coherent8459 runtime readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/catalog8459-readback.md) retains the same281 names on new boot image1f87687bce82/ELF5ed9d92306ca. Its2810 entry-byte receipts prove selected targets,not the older EV28192 hit observations or two prices;current hit/cost cells stay unmeasured. Five simple FIFO/setter roots admit,but their real _sched_setscheduler caller cannot erase typed task_struct write authority at independently linked check_same_owner. A linked callee and equal2368-byte size do not close its caller contract;20 load refusals issue0 cold requests and add0 links.
+
+The [admitted runtime frontier/CSVs](../../experiments/rt-live/admitted-refresh-analysis.md)
+then replays17 prior own-admitted load/image refusals on the coherent8459
+runtime. One new graph links (set_task_cpu), raising281→282/237→238 scheduler;
+16 refuse. Seven old processed-zero opaque rows and the previously unjoined
+pick_task_stop explicitly require a scalar/void replacement result; the eighth
+old opaque row is a tracing attach-policy refusal. Keep those pre-body interface
+stops separate from named-body admission and do not infer a verifier cause from
+the processed-count footer. A host extract again indexed an unlinked name in
+an accepted-only manifest; the corrected reader retains its real load result
+and marks it unlinked. Exact failed reader/error remain; no guest rerun or
+pointer-result contract waiver supplies the correction.

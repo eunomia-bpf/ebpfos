@@ -1,0 +1,10 @@
+function,caller,address,bytes,instruction
+set_task_cpu,try_to_wake_up,0xffffffff8120e8a6,e855050000,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,sched_ttwu_pending,0xffffffff812331a0,e85bbcfdff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,push_cpu_stop,0xffffffff81279e76,e8854ff9ff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,move_queued_task,0xffffffff8127a1af,e84c4cf9ff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,push_rt_task,0xffffffff81285eec,e80f8ff8ff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,move_queued_task_locked,0xffffffff8128778a,e87176f8ff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,push_dl_task,0xffffffff812dcf00,e8fb1ef3ff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,dl_task_offline_migration,0xffffffff8131ccb0,e84b21efff,call   ffffffff8120ee00 <set_task_cpu>
+set_task_cpu,detach_task,0xffffffff8133f92b,e9d0f4ecff,jmp    ffffffff8120ee00 <set_task_cpu>

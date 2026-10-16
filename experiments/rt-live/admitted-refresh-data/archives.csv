@@ -1,0 +1,6 @@
+path,sha256,bytes,scope
+results/rt-admitted-refresh-20261016-01/inputs.zip,df2af60bdbdc0ab855c3360d17f2bab2021ba5e768d92e2735577af6e46e81ec,74898230,"all17 source units, preparation intermediates, manifests and exact executed recipes"
+results/rt-catalog8459-20261016-01/inputs.zip,c082b1059d17e897608cd9a2e9cc31bb574c310d7cded6a08066b4bc279dbb89,239492061,"unchanged shared source/SDK/compiler binaries,50 real providers and source-producing ELF; complete readback"
+results/rt-catalog8459-20261016-01/image-inputs.zip,5b0e87c42f2d6c6eb0df73ffcb5b706a1cae36b807fb88e3d5ea88348cb4d513,5186596,unchanged execution-image assembly sources/recipe
+results/rt-catalog8459-20261016-01/execution-image/vmlinux,5ed9d92306ca707c79107978731e763073c890a0d94a661dda0dd93a9d2f5514,77326464,actual coherent8459 ELF reused without rebuilding
+results/rt-catalog8459-20261016-01/execution-image/bzImage,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,3437568,actual boot image used by all3 guests

@@ -1,0 +1,10 @@
+cause,functions,owner,examples
+replacement result contract,8,P/V/RT,__pick_first_entity;__pick_last_entity;__pick_root_entity;pick_earliest_pushable_dl_task;pick_next_pushable_dl_task;pick_next_pushable_task;pick_task_rt;pick_task_stop
+stack pointer stored into typed object,2,U/V,wait_for_completion_io;wait_for_completion_io_timeout
+negative container offset,1,U/V,balance_rt
+global storage extent,1,SC/V,cpuset_cpumask_can_shrink
+pointer trust/lifetime,1,U/V,get_params
+compiled callee argument type,1,U/V,get_prio_dl
+tracing attach policy,1,RT/P,migrate_disable
+native pointee contract,1,P/V,set_next_task_idle
+linked,1,RT,set_task_cpu
