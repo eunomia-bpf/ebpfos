@@ -15,3 +15,5 @@ The preparation pass imports only matching-image, register-compatible entries. U
 WK handoff: capture this compiler revision and re-measure the scheduler cut with the existing matching registered image/catalog. The active earlier snapshot cannot measure this preparation change. WK alone owns that batch; no admission or active-together count is predicted here.
 
 Raw: `results/p-module-native-boundary-20261016/` contains compressed commands, aggregate derived IR, binding receipts and controls. Initial diagnostics retain a missing borrowed-inline path, the full-catalog `_printk` refusal, and a replay runner that omitted its environment and therefore performed no imports. The corrected runner forwards the environment and requires the selected import's receipt. Canonical IR/BTF/images are borrowed, never copied.
+
+Cleanup after push: removed the cited raw output and completed scratch (158 files, 312750080 allocated bytes, zero active readers); two consumed P build roots and all borrowed images remain. [Retirement](retirement.csv).
