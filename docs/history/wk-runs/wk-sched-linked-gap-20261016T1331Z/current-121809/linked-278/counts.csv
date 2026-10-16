@@ -19,3 +19,6 @@ fresh_runtime_load_refusals,29
 unverified_body_only_providers,40
 new_WK_KVM_calls,0
 existing_headline_host_controls_passed,10
+RT_current_entry_checks,4442
+RT_update_deadline_log_copies,4
+current_destination_not_writable_class,22
