@@ -200,6 +200,9 @@ def publish(args,completed):
         source_records,source_summary=capture_admitted_sources(arm,all_rows)
         table_parts(out,label+'-admitted-sources',source_records)
         source_inputs.append(dict(module=module,**source_summary))
+        if module == 'kernel/sched':
+            from module_inputs import publish as publish_whole_module_inputs
+            publish_whole_module_inputs(arm,out,args.members,module)
         from terminal_authority import publish_counts as publish_terminal_authority
         publish_terminal_authority(arm,out,label+'-terminal-authority-counts.csv')
         externs={}
@@ -307,6 +310,12 @@ def publish(args,completed):
         lines += ['', '[Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.']
     if source_inputs:
         lines += ['', '[Runtime source availability](runtime-source-inputs.csv) and the labelled `*-admitted-sources-01.csv` parts record every own-admitted typed input, including explicit missing sources. Each raw arm retains available final runtime inputs in `admitted-sources.zip`; generated unit/load-object directories can retire after this analysis and CSV push. Extract with `python3 experiments/wk-whole-kernel/admitted_sources.py RAW_ARM --extract RT_INPUTS`; the resulting artifact manifest works with RT’s existing `--units`/`--unit-manifest`. These are derived typed source artifacts, not copied canonical IR or new admission/execution.']
+    if (out/'whole-module-inputs.md').is_file():
+        lines += ['', '[Complete required module link inputs](whole-module-inputs.md): all originals remain required, '
+                  'including compiled bodies whose isolated own-body check failed. The complete member/input '
+                  'manifest retains uncompiled and missing states before retirement; no admitted subset, '
+                  'placeholder or native original substitutes for the whole module. This handoff adds no '
+                  'whole-module verification or ordinary-native activation credit.']
     if any(out.glob('*-terminal-authority-counts.csv')):
         lines += ['', 'The labelled `*-terminal-authority-counts.csv` tables retain supplemental write declarations from real terminal units, derived by the existing field tool before loading. Prepared-source declarations remain; unit-local helper names contribute no merged permissions. No source value, lifetime, bounds or NULL proof follows from these destination declarations.']
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')

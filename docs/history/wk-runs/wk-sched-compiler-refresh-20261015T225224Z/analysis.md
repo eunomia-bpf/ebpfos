@@ -29,3 +29,5 @@ The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/un
 The labelled `*-terminal-authority-counts.csv` tables retain supplemental write declarations from real terminal units, derived by the existing field tool before loading. Prepared-source declarations remain; unit-local helper names contribute no merged permissions. No source value, lifetime, bounds or NULL proof follows from these destination declarations.
 
 [Independent completion and separated movement](completion.md).
+
+[Complete required module link inputs](whole-module-inputs.md): all originals remain required; compiled input retention adds no whole-module verification or activation credit.

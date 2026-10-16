@@ -1,0 +1,6 @@
+cause,functions
+native-boundary: outside module function lacks a checked native binding,150
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,11
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,2
+codegen: BPF stack limit exceeded,1
+codegen: unsupported argument ABI,1
