@@ -1,0 +1,77 @@
+stage,reason,functions
+emit,native-entry: no_entry_trace_site,51
+emit,native-entry: emitted_native_contract_argument_0,38
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_72756e717565756573,17
+,,12
+emit,__ebpfos_checked_status_p13513:native_dispatch_target_set:runtime_targets_unestablished,5
+emit,__ebpfos_checked_status_p13527:native_dispatch_target_set:runtime_targets_unestablished,5
+emit,__ebpfos_checked_status_p13542:native_dispatch_target_set:runtime_targets_unestablished,5
+image-link,image-link: unmatched source storage type 4983,4
+image-link,image-link: unmatched source storage type 4985,4
+image-link,image-link: unmatched source storage type 4987,4
+image-link,image-link: unmatched source storage type 5005,4
+emit,emit: 1,3
+emit,native-entry: emitted_native_contract_result,3
+image-link,image-link: CPU root use needs symbolic source emission,3
+emit,:native_entry_abi:needs_register_abi_lowering,2
+emit,__ebpfos_checked_status_p13512:native_dispatch_target_set:runtime_targets_unestablished,2
+emit,__ebpfos_checked_status_p13514:native_dispatch_target_set:runtime_targets_unestablished,2
+emit,native-entry: outside_live_core_text,2
+image-link,image-link: unmatched source storage type 5001,2
+image-link,image-link: unmatched source storage type 5007,2
+,11: (7a) *(u64 *)(r6 +0) = 0 | pointer store: field authority missing for func#1 type=66725 off=0 size=8 | processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,12: (85) call kfree#52474 | kernel function kfree args#0 pointer type UNKNOWN  is not supported | processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,13: (85) call _raw_spin_lock_irq#29954 | R1 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,14: (7b) *(u64 *)(r1 +792) = r2 | pointer store: nullable value for nonnull field | processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,"19: (85) call try_to_wake_up#65132 | arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar | processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,26: (85) call __kmalloc_cache_node_noprof#27089 | R1 must be referenced or trusted | processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,28: (79) r1 = *(u64 *)(r6 +584) | access beyond struct list_head at off 584 size 8 | processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,293: (85) call ___ratelimit#23310 | R1 must be referenced or trusted | processed 256 insns (limit 1000000) max_states_per_insn 1 total_states 25 peak_states 25 mark_read 0,1
+,2: (85) call pc+2 | sleepable global function schedule_tail() called in non-sleepable prog | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,"43: (85) call bpf_this_cpu_ptr#154 | R1 type=percpu_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_ | processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",1
+,43: (85) call vprintk_emit#66586 | Possibly NULL pointer passed to trusted arg2 | processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,46: (85) call show_regs#61183 | R1 must be referenced or trusted | processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0,1
+,71: (85) call ___ratelimit#23310 | R1 must be referenced or trusted | processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0,1
+,"84: (c3) r1 = atomic_fetch_add((u32 *)(r8 +40), r1) | pointer store: destination is not writable | processed 83 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0",1
+,"R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_ | Caller passes invalid args into func#2 ('__set_cpus_allowed_ptr') | processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('sched_ttwu_pending') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#1 @3 | Attaching tracing programs to function 'migrate_disable' is rejected. | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#1 @3 | Attaching tracing programs to function 'migrate_enable' is rejected. | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#2 @18 | Attaching tracing programs to function '___migrate_enable' is rejected. | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+emit,:native_entry_abi:missing_source_or_native_entry,1
+emit,__ebpfos_checked_status_p13451:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13452:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13526:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13528:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13529:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13530:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13531:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13532:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13533:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13534:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13535:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13536:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13537:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13538:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13539:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13540:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13541:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13543:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13544:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13545:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13546:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13547:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p13548:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p14232:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p4474:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p4965:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p4985:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p4990:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p821:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__sched_setaffinity:missing_compiled_body:,1
+emit,dl_cpuset_cpumask_can_shrink:missing_compiled_body:,1
+emit,preempt_schedule_common:missing_compiled_body:,1
+image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5,1
+image-link,image-link: unmatched source storage type 4997,1
+image-link,image-link: unmatched source storage type 5003,1
+image-link,image-link: unmatched source storage type 5018,1

@@ -1,0 +1,4 @@
+snapshot,ready,contains_sched_balance_trigger,previous_sch_missing
+previous_sch,224,True,0
+rt_arrival,230,False,1
+union,231,True,0

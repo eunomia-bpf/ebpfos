@@ -62,8 +62,10 @@ def main():
    stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-set,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
    item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
    stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
-   sites=json.loads((b/'component/entry-sites.json').read_bytes())['entries'];site=next((x for x in sites if x['function']==name),None)
-   if site is None:raise RuntimeError('no native entry emitted')
+   sites=json.loads((b/'component/entry-sites.json').read_bytes());site=next((x for x in sites['entries']if x['function']==name),None)
+   if site is None:
+    refusal=next((x['status']for x in sites.get('refused',[])if x['function']==name),'no native entry emitted')
+    raise RuntimeError('native-entry: '+refusal)
    if site['status']!='prepared':raise RuntimeError('native-entry: '+site['status'])
    return dict(function=name,module=row.get('module',a.module),status='emitted',object=str(b/'component/component.o'),fields=str(b/'component/fields.tsv'),site=site)
   except Exception as e:return dict(function=name,module=row.get('module',a.module),status='native',stage=stage,reason=str(e))

@@ -96,6 +96,13 @@ def main():
                        for r in closure.get('refused', []) for d in r.get('dependencies', [])]
             if reasons:
                 reason = '; '.join(sorted(set(reasons)))
+        if row.get('reason') == 'no native entry emitted':
+            sites = directory / 'component/entry-sites.json.gz'
+            if sites.is_file():
+                refused = read_json(sites).get('refused', [])
+                refusal = next((r['status'] for r in refused if r['function'] == name), None)
+                if refusal:
+                    reason = 'native-entry: ' + refusal
         if row.get('stage') in ['source-fields', 'image-link', 'native-boundary']:
             log = directory / (row['stage'] + '.log.gz')
             if log.is_file():
