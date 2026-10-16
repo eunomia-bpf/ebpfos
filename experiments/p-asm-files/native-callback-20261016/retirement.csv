@@ -1,0 +1,6 @@
+path,paths,allocated_regular_bytes,active_readers,published_analysis_commit
+/workspaces/repository/results/p-native-callback-20261016,185,38809600,0,95fff60306e076fb21d61f3dc2b5c175bbbd5669
+/tmp/p-native-callback-20261016,3076,362921984,0,95fff60306e076fb21d61f3dc2b5c175bbbd5669
+/tmp/p-native-frontier-20261016,3,58888192,0,95fff60306e076fb21d61f3dc2b5c175bbbd5669
+/tmp/p-return-regression-20261016,9,5849088,0,95fff60306e076fb21d61f3dc2b5c175bbbd5669
+/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-formals/image/vmlinux.unstripped,1,69853184,0,95fff60306e076fb21d61f3dc2b5c175bbbd5669
