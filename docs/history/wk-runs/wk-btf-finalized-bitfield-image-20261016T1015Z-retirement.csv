@@ -1,0 +1,22 @@
+path,allocated_bytes,kind,analysis_and_CSV_pushed_before_removal
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/initial-failed-image,6115328,rebuildable directory,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/bootstrap,3317760,rebuildable directory,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/tools,14753792,rebuildable directory,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/definition-json,1249280,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/definition_json.cpp,4096,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/vmlinux.unstripped,69869568,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.vmlinux.unstripped.d,4096,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux.nm-sort,3031040,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux0.kallsyms.S,8192,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux0.kallsyms.o,4096,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux0.syms,0,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux1,65495040,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux1.BTF_ids,69632,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux1.btf.o,3059712,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux1.kallsyms.S,11972608,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux1.kallsyms.o,2142208,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux1.syms,2236416,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux2,16904192,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux2.kallsyms.S,11972608,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux2.kallsyms.o,2146304,rebuildable intermediate,True
+/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/image/.tmp_vmlinux2.syms,2236416,rebuildable intermediate,True
