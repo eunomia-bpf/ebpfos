@@ -131,3 +131,8 @@ repair the 143 unexamined interfaces or 49 compilation exclusions. The
 827-body answer and aggregate per-call cost remain incomplete. Canonical
 IR/BTF/images and borrowed builds are read in place; this work creates no
 own `.build` tree.
+
+
+After analysis and CSV push `cb3920faa`, the completed raw tree was retired
+(4,258 files; 348,319,744 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
