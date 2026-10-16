@@ -1,0 +1,2 @@
+path,files,logical_bytes,status,canonical_triples_retained,RT_build_roots_remaining
+.build/rt-whole-scheduler-20261016-01/pending-arrival,2342,353836001,removed after feature/analysis/CSV push,281,2

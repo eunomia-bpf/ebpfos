@@ -127,3 +127,10 @@ exact original/corrected tools and sources remain. Capacity281 tools are
 promoted under `.build/rt-whole-scheduler-20261016-01/arrivals/pending-arrival/`.
 Finished scratch retires after analysis/extract push and a complete inventory;
 two RT build roots remain.
+
+After feature `913857f2a` and extracts were pushed, removed the finished
+pending-arrival scratch:2,342 files/353,836,001 logical bytes.
+The complete per-file inventory preceded deletion. All281 canonical triples,
+actual image, promoted tools, source/controls archive, full current and
+before KVM and code readback remain. Two RT build roots remain.
+[Retirement](pending-arrival-data/retirement.csv).
