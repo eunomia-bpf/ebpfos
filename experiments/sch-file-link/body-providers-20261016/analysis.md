@@ -109,5 +109,8 @@ and adds `set_cpus_allowed_fair`, for278 verified linked/restored bindings.
 Separately, `compiled-providers.json.gz` contains40 stable **unverified**
 provider triples without entry sites. Both are under the raw run directory;
 the latter is only input to ordinary checked caller compilation and is never
-an activation or verification manifest. One owned build awaits post-push
-retirement; borrowed and raw evidence remain.
+an activation or verification manifest. After feature commit `31ec26b59` was pushed, all three archives passed a
+second full readback and the owned build tree was removed. All954 stable
+artifact paths remain:834 for278 verified entries and120 for40 unverified
+provider bodies. Zero SCH build trees remain. Borrowed and raw evidence
+remain. [Retirement](retirement.csv).
