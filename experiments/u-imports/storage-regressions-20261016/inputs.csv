@@ -1,0 +1,18 @@
+kind,path,sha256,function
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/loop-counts.so,8595a398276cc8189c875e28e3f52443542d4a7f439c17a6f8547694eccef2f8,
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/fences.so,6c69fe266ef4b7ac85ed06b9497dbfa3ed2adabe7edf36bb9d881b64b4d23dfc,
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/kop-bindings.so,7175f444be9c2a144755f11966386f57421a54c05e849a3adb3cbe229f803481,
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/assembly.so,a66b5b600bf357b208dd6c3c4e6b4b26244ae756dabf00eb09476382461fa74e,
+recorded WK compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/kernel-globals.so,16e7088c3f7479697af5ad6f13121013e7bc84dcf24e655cb4a7f129026f8fbe,
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/2472/input.bc,107c3f304ed13ffdc37c6af6eac7fb2fa6a365d621cdedaacd6b64d29e2fd909,pte_alloc_one
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/2517/input.bc,b80978595dc43faf8d0682198c95db3f945490bfa839441fe32cccda5159e064,flush_tlb_one_user
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/2720/input.bc,e2a3dd1c1ec30846b3ec239efd71bdec57a23da0abedb793e35e2368179ad79a,dup_mm_exe_file
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/5422/input.bc,936badce9b9fa20bc479bd0579a12ba4f39de5271222e42b049c03fe4c502bbd,note_interrupt
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/12874/input.bc,dc54db19be14d7b4660aea11fa4c7d5907f39ed4d5949f831a0b71f7cb5558a9,alloc_empty_file
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/13326/input.bc,8ac2194e626e6719b61da9756c6ecd9410c769170e0404449998621cdd813418,d_splice_alias_ops
+recorded WK post-native input,.build/u-storage-regressions-20261016/replay/19192/input.bc,e74bad579e8d6154d066b75a775afdb0469e3375f2351e9e582d2eb0ab429045,i8042_handle_data
+matching WK native ELF,/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux,30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb,
+candidate encoder,.build/u-storage-regressions-20261016/encoder,3ccf08e25badb4660b00c73aca98f410d76b25344c468f2976529fb7dafd6f9f,
+rule commit,512bed7aceb741819c5664dac9142c5a69346d52,,

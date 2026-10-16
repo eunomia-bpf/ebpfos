@@ -1,0 +1,7 @@
+metric,before,after
+regressed roots,7,7
+storage failures,9,3
+roots passing recorded storage plugin,0,5
+body appearances equal,8,8
+new admissions observed,0,0
+lost bindings,0,0

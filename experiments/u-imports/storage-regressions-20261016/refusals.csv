@@ -1,0 +1,13 @@
+arm,function,status,symbol
+before,pte_alloc_one,live allocation is not bound to kernel storage,init_mm
+before,pte_alloc_one,live allocation is not bound to kernel storage,init_top_pgt
+after,pte_alloc_one,live allocation is not bound to kernel storage,init_mm
+after,pte_alloc_one,live allocation is not bound to kernel storage,init_top_pgt
+before,flush_tlb_one_user,live allocation is not bound to kernel storage,init_mm
+after,flush_tlb_one_user,live allocation is not bound to kernel storage,init_mm
+before,dup_mm_exe_file,live allocation is not bound to kernel storage,dup_mm_exe_file.__already_done
+before,note_interrupt,live allocation is not bound to kernel storage,report_bad_irq.count
+before,alloc_empty_file,live allocation is not bound to kernel storage,alloc_empty_file.old_max
+before,d_splice_alias_ops,live allocation is not bound to kernel storage,d_splice_alias_ops._rs
+before,i8042_handle_data,live allocation is not bound to kernel storage,i8042_handle_mux.last_transmit
+before,i8042_handle_data,live allocation is not bound to kernel storage,i8042_handle_mux.last_port

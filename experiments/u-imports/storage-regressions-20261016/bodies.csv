@@ -1,0 +1,9 @@
+root,function,before_after_bodies_equal,recorded_plugin_output_equal
+pte_alloc_one,pte_alloc_one,True,False
+flush_tlb_one_user,flush_tlb_one_user,True,False
+flush_tlb_one_user,p.inline.mc,True,False
+dup_mm_exe_file,dup_mm_exe_file,True,True
+note_interrupt,note_interrupt,True,True
+alloc_empty_file,alloc_empty_file,True,True
+d_splice_alias_ops,d_splice_alias_ops,True,True
+i8042_handle_data,i8042_handle_data,True,True

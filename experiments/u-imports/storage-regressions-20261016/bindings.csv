@@ -1,0 +1,101 @@
+arm,function,status,symbol,storage,storage_view,value,var
+before,pte_alloc_one,missing or ambiguous image VAR,init_mm,,,,
+before,pte_alloc_one,typed kernel symbol,contig_page_data,62580,False,62580,49347
+before,pte_alloc_one,missing or ambiguous image VAR,init_top_pgt,,,,
+before,pte_alloc_one,typed kernel symbol,init_user_ns,71734,False,71734,56645
+after,pte_alloc_one,missing or ambiguous image VAR,init_mm,,,,
+after,pte_alloc_one,typed kernel symbol,contig_page_data,62580,False,62580,49347
+after,pte_alloc_one,missing or ambiguous image VAR,init_top_pgt,,,,
+after,pte_alloc_one,typed kernel symbol,init_user_ns,71734,False,71734,56645
+before,flush_tlb_one_user,typed kernel symbol,boot_cpu_data,49980,False,49980,37876
+before,flush_tlb_one_user,missing or ambiguous image VAR,init_mm,,,,
+before,flush_tlb_one_user,missing or ambiguous image VAR,init_top_pgt,,,,
+before,flush_tlb_one_user,typed kernel symbol,init_user_ns,71734,False,71734,56645
+after,flush_tlb_one_user,typed kernel symbol,boot_cpu_data,49980,False,49980,37876
+after,flush_tlb_one_user,missing or ambiguous image VAR,init_mm,,,,
+after,flush_tlb_one_user,missing or ambiguous image VAR,init_top_pgt,,,,
+after,flush_tlb_one_user,typed kernel symbol,init_user_ns,71734,False,71734,56645
+before,dup_mm_exe_file,missing or ambiguous image VAR,dup_mm_exe_file.__already_done,,,,
+before,dup_mm_exe_file,missing or ambiguous image VAR,.str.3306,,,,
+before,dup_mm_exe_file,missing or ambiguous image VAR,__func__.dup_mm_exe_file,,,,
+after,dup_mm_exe_file,typed kernel symbol,dup_mm_exe_file.__already_done,74341,True,37869,73767
+after,dup_mm_exe_file,missing or ambiguous image VAR,.str.3306,,,,
+after,dup_mm_exe_file,missing or ambiguous image VAR,__func__.dup_mm_exe_file,,,,
+before,note_interrupt,missing or ambiguous image VAR,report_bad_irq.count,,,,
+before,note_interrupt,typed kernel symbol,jiffies_64,25816,True,71065,57833
+before,note_interrupt,typed kernel symbol,irqfixup,26409,True,56955,57729
+before,note_interrupt,missing or ambiguous image VAR,.str.5804,,,,
+before,note_interrupt,typed kernel symbol,poll_spurious_irq_timer,68626,False,68626,63048
+after,note_interrupt,typed kernel symbol,report_bad_irq.count,74383,True,56955,74063
+after,note_interrupt,typed kernel symbol,jiffies_64,25816,True,71065,57833
+after,note_interrupt,typed kernel symbol,irqfixup,26409,True,56955,57729
+after,note_interrupt,missing or ambiguous image VAR,.str.5804,,,,
+after,note_interrupt,typed kernel symbol,poll_spurious_irq_timer,68626,False,68626,63048
+before,alloc_empty_file,typed kernel symbol,nr_files,61701,False,61701,60369
+before,alloc_empty_file,typed kernel symbol,files_stat,54060,False,54060,54059
+before,alloc_empty_file,typed kernel symbol,init_user_ns,71734,False,71734,56645
+before,alloc_empty_file,typed kernel symbol,__filp_cache,26677,True,320,30796
+before,alloc_empty_file,typed kernel symbol,percpu_counter_batch,26409,True,56955,61703
+before,alloc_empty_file,missing or ambiguous image VAR,alloc_empty_file.old_max,,,,
+before,alloc_empty_file,missing or ambiguous image VAR,.str.14113,,,,
+after,alloc_empty_file,typed kernel symbol,nr_files,61701,False,61701,60369
+after,alloc_empty_file,typed kernel symbol,files_stat,54060,False,54060,54059
+after,alloc_empty_file,typed kernel symbol,init_user_ns,71734,False,71734,56645
+after,alloc_empty_file,typed kernel symbol,__filp_cache,26677,True,320,30796
+after,alloc_empty_file,typed kernel symbol,percpu_counter_batch,26409,True,56955,61703
+after,alloc_empty_file,typed kernel symbol,alloc_empty_file.old_max,74387,True,58928,73676
+after,alloc_empty_file,missing or ambiguous image VAR,.str.14113,,,,
+before,d_splice_alias_ops,typed kernel symbol,rename_lock,66122,False,66122,65290
+before,d_splice_alias_ops,missing or ambiguous image VAR,d_splice_alias_ops._rs,,,,
+before,d_splice_alias_ops,missing or ambiguous image VAR,__func__.d_splice_alias_ops,,,,
+before,d_splice_alias_ops,missing or ambiguous image VAR,.str.3.14352,,,,
+after,d_splice_alias_ops,typed kernel symbol,rename_lock,66122,False,66122,65290
+after,d_splice_alias_ops,typed kernel symbol,d_splice_alias_ops._rs,64565,False,64565,73755
+after,d_splice_alias_ops,missing or ambiguous image VAR,__func__.d_splice_alias_ops,,,,
+after,d_splice_alias_ops,missing or ambiguous image VAR,.str.3.14352,,,,
+before,i8042_handle_data,typed kernel symbol,i8042_lock,67327,False,67327,56192
+before,i8042_handle_data,typed kernel symbol,i8042_command_reg,26409,True,56955,56159
+before,i8042_handle_data,typed kernel symbol,i8042_data_reg,26409,True,56955,56165
+before,i8042_handle_data,typed kernel symbol,i8042_mux_present,26573,True,37869,56195
+before,i8042_handle_data,typed kernel symbol,i8042_debug,26573,True,37869,56166
+before,i8042_handle_data,typed kernel symbol,jiffies_64,25816,True,71065,57833
+before,i8042_handle_data,typed kernel symbol,i8042_start_time,26014,True,71382,56237
+before,i8042_handle_data,missing or ambiguous image VAR,.str.40.23113,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,i8042_handle_mux.last_transmit,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,i8042_handle_mux.last_port,,,,
+before,i8042_handle_data,typed kernel symbol,i8042_notimeout,26573,True,37869,56201
+before,i8042_handle_data,typed kernel symbol,i8042_ports,26290,True,11150,56226
+before,i8042_handle_data,typed kernel symbol,i8042_unmask_kbd_data,26573,True,37869,56243
+before,i8042_handle_data,missing or ambiguous image VAR,.str.42.25288,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,.str.36.23115,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,.str.38.23116,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,.str.35.23117,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,.str.39.23118,,,,
+before,i8042_handle_data,typed kernel symbol,i8042_suppress_kbd_ack,26647,True,71380,56239
+before,i8042_handle_data,typed kernel symbol,i8042_platform_filter,26288,True,56174,56204
+before,i8042_handle_data,typed kernel symbol,i8042_platform_filter_context,26147,True,4,56205
+before,i8042_handle_data,missing or ambiguous image VAR,.str.41.23119,,,,
+before,i8042_handle_data,missing or ambiguous image VAR,.str.42.23120,,,,
+after,i8042_handle_data,typed kernel symbol,i8042_lock,67327,False,67327,56192
+after,i8042_handle_data,typed kernel symbol,i8042_command_reg,26409,True,56955,56159
+after,i8042_handle_data,typed kernel symbol,i8042_data_reg,26409,True,56955,56165
+after,i8042_handle_data,typed kernel symbol,i8042_mux_present,26573,True,37869,56195
+after,i8042_handle_data,typed kernel symbol,i8042_debug,26573,True,37869,56166
+after,i8042_handle_data,typed kernel symbol,jiffies_64,25816,True,71065,57833
+after,i8042_handle_data,typed kernel symbol,i8042_start_time,26014,True,71382,56237
+after,i8042_handle_data,missing or ambiguous image VAR,.str.40.23113,,,,
+after,i8042_handle_data,typed kernel symbol,i8042_handle_mux.last_transmit,74391,True,71382,73860
+after,i8042_handle_data,typed kernel symbol,i8042_handle_mux.last_port,74391,True,71382,73859
+after,i8042_handle_data,typed kernel symbol,i8042_notimeout,26573,True,37869,56201
+after,i8042_handle_data,typed kernel symbol,i8042_ports,26290,True,11150,56226
+after,i8042_handle_data,typed kernel symbol,i8042_unmask_kbd_data,26573,True,37869,56243
+after,i8042_handle_data,missing or ambiguous image VAR,.str.42.25288,,,,
+after,i8042_handle_data,missing or ambiguous image VAR,.str.36.23115,,,,
+after,i8042_handle_data,missing or ambiguous image VAR,.str.38.23116,,,,
+after,i8042_handle_data,missing or ambiguous image VAR,.str.35.23117,,,,
+after,i8042_handle_data,missing or ambiguous image VAR,.str.39.23118,,,,
+after,i8042_handle_data,typed kernel symbol,i8042_suppress_kbd_ack,26647,True,71380,56239
+after,i8042_handle_data,typed kernel symbol,i8042_platform_filter,26288,True,56174,56204
+after,i8042_handle_data,typed kernel symbol,i8042_platform_filter_context,26147,True,4,56205
+after,i8042_handle_data,missing or ambiguous image VAR,.str.41.23119,,,,
+after,i8042_handle_data,missing or ambiguous image VAR,.str.42.23120,,,,
