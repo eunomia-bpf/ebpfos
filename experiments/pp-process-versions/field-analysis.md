@@ -100,3 +100,9 @@ All15 preceding integration CSVs also reproduce unchanged. Native VMA
 attachment/rebinding remain experimental. General task-entry/direct-call
 routing, larger component graphs, suspended-stack draining and layout
 migration remain open; no full per-task kernel or new global coverage claim.
+
+After evidence commit `b73c14d77` was pushed, all nine owned build trees
+were removed: 2,184,769,536 allocated bytes (2083.6MiB), with no
+live process references. [Retirement](field-data/build-retirement.csv) records
+the deletion; exact compressed images, inputs and raw failures remain. Borrowed
+builds were untouched.
