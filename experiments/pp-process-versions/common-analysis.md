@@ -70,3 +70,5 @@ budget, JIT, code cache or whole-image batch changes. This repairs the common
 kernel API boundary. Publication from RT's compiled manager and routing
 arbitrary direct kernel calls still need integration; the executed memory
 policy continues to cover diagnostic memory objects.
+
+After evidence commit983cbc53c is pushed, retire the completed build tree: 210100224 allocated bytes ([receipt](common-data/retirement.csv)). No live command, working directory or open file uses it. All compressed raw attempts and borrowed inputs remain; zero PP build trees remain.
