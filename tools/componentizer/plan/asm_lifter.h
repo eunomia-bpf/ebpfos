@@ -842,15 +842,31 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
   Function *helper = Function::Create(type, GlobalValue::PrivateLinkage,
                                       "p.lift.div64", call->getModule());
   BasicBlock *before = BasicBlock::Create(call->getContext(), "div.entry", helper);
+  BasicBlock *word = BasicBlock::Create(call->getContext(), "div.word", helper);
   BasicBlock *loop = BasicBlock::Create(call->getContext(), "div.loop", helper);
   BasicBlock *after = BasicBlock::Create(call->getContext(), "div.exit", helper);
-  IRBuilder<>(before).CreateBr(loop);
   IRBuilder<> builder(loop);
   auto helperArgs = helper->arg_begin();
   Value *divisor = &*helperArgs++;
   Value *low = &*helperArgs++;
   Value *high = &*helperArgs++;
   Value *remainderOut = &*helperArgs;
+  // A zero high half is an ordinary word divide. Keep the nonzero guard:
+  // neither a zero divisor nor a wide dividend may enter this fast path.
+  // Both quotient and remainder stay exact, and the complete restoring
+  // divider below remains the fallback for every other input.
+  IRBuilder<> entryBuilder(before);
+  // Guard and arithmetic must observe one coherent choice for undef inputs.
+  divisor = entryBuilder.CreateFreeze(divisor);
+  low = entryBuilder.CreateFreeze(low);
+  high = entryBuilder.CreateFreeze(high);
+  entryBuilder.CreateCondBr(entryBuilder.CreateAnd(
+      entryBuilder.CreateICmpEQ(high, entryBuilder.getInt64(0)),
+      entryBuilder.CreateICmpNE(divisor, entryBuilder.getInt64(0))), word, loop);
+  IRBuilder<> wordResult(word);
+  Value *wordQuotient = wordResult.CreateUDiv(low, divisor);
+  wordResult.CreateStore(wordResult.CreateURem(low, divisor), remainderOut);
+  wordResult.CreateRet(wordQuotient);
   auto *bit = builder.CreatePHI(builder.getInt64Ty(), 2, "div.bit");
   auto *remainder = builder.CreatePHI(builder.getInt64Ty(), 2, "div.rem");
   auto *quotient = builder.CreatePHI(builder.getInt64Ty(), 2, "div.quot");

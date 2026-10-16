@@ -1,0 +1,11 @@
+function,native_nonpadding_instructions,jit_instructions,jit_bytes,jit_spill_frame_operands,direct_jit_calls
+cputime_adjust,61,177,614,14,2
+nr_running,25,66,235,2,3
+nr_iowait,25,66,235,2,3
+nr_context_switches,25,66,240,2,3
+init_rt_rq,21,59,202,0,0
+balance_push_set,39,86,330,2,5
+sched_cpu_starting,16,51,179,0,1
+prio_changed_stop,7,28,88,0,0
+arch_cpu_idle_prepare,3,8,22,0,0
+dl_clear_root_domain,86,278,1080,16,13

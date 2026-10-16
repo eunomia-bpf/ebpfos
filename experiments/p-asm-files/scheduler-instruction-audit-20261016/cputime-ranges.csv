@@ -1,0 +1,16 @@
+start_offset_hex,end_offset_hex_exclusive,instructions,origin,implementation,native_comparison
+000,022,11,stock JIT entry and frame,x86 BPF JIT prologue,native frame differs; no project glue
+022,02e,4,argument register copies,BPF register allocation,native also copies four arguments
+02e,035,3,nonnull guard,compiled source pointer contract,three instructions; retained
+035,045,4,lock argument address and spill,BPF register allocation,native uses LEA and saved register
+045,04c,3,nonnull guard,compiled source pointer contract,three instructions; retained
+05a,085,10,first probe-memory load,stock BPF_PROBE_MEM expansion,native direct load; fault behavior retained
+094,0b8,9,second probe-memory load,stock BPF_PROBE_MEM expansion,native direct load; fault behavior retained
+0c1,0ec,10,third probe-memory load,stock BPF_PROBE_MEM expansion,native direct load; fault behavior retained
+0f8,10c,5,five live-value spills,register pressure from wide arithmetic,five stores; corresponding five reloads later
+10c,193,38,wide multiply,wide_integer.cpp limb expansion,38 instructions versus native MULQ
+193,19e,3,wide divide setup,asm_lifter.h restoring divider,three initialization instructions
+19e,1f9,28,wide divide recurrence,asm_lifter.h restoring divider,28 static instructions; 64 source rounds; branch-dependent dynamic count
+1f9,20d,5,five live-value reloads,register pressure from wide arithmetic,five loads
+251,25d,3,unlock argument copies/reload,BPF register allocation,native restores frame and tail-jumps
+25d,266,6,frame return,stock BPF JIT epilogue,native tail-jumps to unlock

@@ -1,0 +1,9 @@
+check,result,count,scope
+baseline_scheduler_object,admitted,156,18001 processed; no invocation
+diagnostic_shared_scalar_object,admitted,151,19072 processed; no invocation; U owns product rule
+native_forwarder_inline,refused,1386,R1 must be referenced or trusted; disabled
+wide_divide_host_differential,0 differences,200000,"includes quotient/remainder, zero-high and conditional sites"
+scalar_sharing_host_differential,0 differences,6186,diagnostic candidate; five exclusions
+direct_forwarder_host_differential,0 differences,8216,seven exclusions; insufficient for kernel pointer proof
+source_functions_newly_admitted,not measured,0,WK batch pending
+new_timing_studies,none,0,instruction readback only

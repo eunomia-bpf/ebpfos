@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Compare the MC DIV64r lift with native x86 divq on its defined domain."""
 from pathlib import Path
+from contextlib import nullcontext
+import argparse
 import os
 import subprocess
 import tempfile
@@ -55,8 +57,10 @@ static uint64_t random_word(void) {
 }
 int main(void) {
   for (unsigned i = 0; i < 100000; ++i) {
-    uint64_t divisor = random_word() | 1;
-    uint64_t high = i % 3 == 0 ? divisor - 1 : random_word() % divisor;
+    const uint64_t edges[] = {1, 2, 3, UINT32_MAX, 1ULL << 32,
+                             1ULL << 63, UINT64_MAX};
+    uint64_t divisor = i % 9 < 7 ? edges[i % 9] : random_word() | 1;
+    uint64_t high = i % 4 < 2 ? 0 : i % 3 == 0 ? divisor - 1 : random_word() % divisor;
     uint64_t low = i % 5 == 0 ? UINT64_MAX : random_word();
     uint64_t native_rem = 0, lift_rem = 0;
     uint64_t native_q = native_div64(high, low, divisor, &native_rem);
@@ -71,7 +75,7 @@ int main(void) {
       fprintf(stderr, "conditional DIV64r mismatch at %u\n", i); return 1;
     }
   }
-  puts("DIV64r: 200000 native differential inputs including conditional sites");
+  puts("DIV64r: 200000 native differential inputs including zero-high and conditional sites");
 }
 '''
 
@@ -81,13 +85,19 @@ def run(*args, **kwargs):
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="asm-div64-") as directory:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, help='retain compiler and differential artifacts')
+    args = parser.parse_args()
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=True)
+    with nullcontext(args.out) if args.out else tempfile.TemporaryDirectory(prefix="asm-div64-") as directory:
         out = Path(directory)
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
         run("clang++", "-fPIC", "-shared", PASS, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+            *flags, "-I" + str(ROOT / "kernel/tools/lib"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-Wl,-z,defs")
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "negative.ll").write_text(NEGATIVE)

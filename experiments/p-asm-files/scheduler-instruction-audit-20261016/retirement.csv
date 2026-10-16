@@ -1,0 +1,3 @@
+path,allocated_bytes_removed,evidence_commit,reason
+/workspaces/repository/results/p-catalog-refresh-20261016,49152,8fadd2b5b,catalog-refresh-20261016.md and .csv pushed; no active reader
+/tmp/p-catalog-refresh-20261016/extended.bc,135094272,8fadd2b5b,catalog-refresh-20261016.md and .csv pushed; no active reader
