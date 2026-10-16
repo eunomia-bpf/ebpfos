@@ -1,5 +1,40 @@
 # Evaluation, 2026-10-16
 
+<!-- current-state-begin -->
+The current complete-source memory body now has a focused native per-call
+comparison, alongside separate ordinary and observed KVM runs. Raw:
+`results/ev-eval-20261016-18/`. The five paper questions remain in
+[STATUS](../../docs/paper/STATUS.md).
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | One ordinary memory entry installed; 12,928,000 selected calls, 12,927,460 paired spans | [Scope](coverage/current-state-analysis.md), [calls](coverage/current-state-calls.csv) |
+| Overhead | Matched unchanged-code median differences +10/0 ns; ordinary one-entry BusyBox 1.015–1.083x native | [Method and limits](overhead/current-state-analysis.md), [per-call rows](overhead/current-state-comparisons.csv), [workloads](overhead/current-state-ratios.csv) |
+| Switching | 44 compiled retargets and four initial publications; ordinary retarget medians 6.73/7.54 ms | [Scope](switching/current-state-analysis.md), [summary](switching/current-state-summary.csv) |
+| Safety | Eight guests pass 320 jobs, 25.6 million timed mprotect calls and 64 fork/COW checks; four cold faulty admissions refuse | [Checks](safety/current-state-analysis.md), [controls](safety/current-state-controls.csv) |
+| Usefulness | Ordinary memory-policy loop cost falls 58.8–59.3%; earlier native-policy oracle and state costs retained | [Benefit and limits](usefulness/current-state-analysis.md), [benefit](usefulness/current-state-benefit.csv) |
+
+Matched spans use a removable observer that warms input fields. Observed
+memory commands take 1.34–1.62x ordinary copies, including guest/run
+variation; equal medians do not establish zero production overhead. Native
+and compiled pairs reverse order. Only this predicate is replaced; earlier
+272-entry overhead and coverage remain separate. The frozen controller and
+both full-source bodies are reused from the earlier executed inputs. All-entry
+per-call costs, full-subsystem execution, broad applications, frame drain and
+state recovery remain open. Earlier late-limit ENOMEM after code rollback
+remains, as does the inherited 2,048-subprogram cap. No whole-image batch runs.
+
+[Run recipe](current_state_run.py), [reader](current_state_report.py).
+Extract with `python3 experiments/eval/current_state_report.py --raw
+results/ev-eval-20261016-18`. The historical `state_report.py` defaults
+reproduce EV10's CSVs unchanged; `--prefix` keeps this result separate.
+Exact new observer/workload sources and headers, fixed guest inputs, commands
+and outputs remain in raw results. An early read before final guest completion
+is retained; only extraction reruns after completion.
+
+## Earlier: native policy control
+
+<!-- current-state-end -->
 The [five paper questions](../../docs/paper/STATUS.md) now include a native
 changed-policy control. Two native Linux images consume the exact complete
 mm/vma.c frontend outputs used for the verified memory replacement. Normal

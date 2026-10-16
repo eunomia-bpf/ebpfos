@@ -1,0 +1,17 @@
+group,arm,version,relation,merge_next,returned_true,calls,samples,reservoir_replacements,minimum_ns,median_ns,p95_ns,p99_ns,maximum_ns
+observed/repeat-00,compiled-observed,1,shared-populated,0,1,807957,2048,805909,30,40.0,60,70,140
+observed/repeat-00,compiled-observed,1,shared-populated,1,1,807971,2048,805923,30,30.0,40,40,150
+observed/repeat-00,compiled-observed,2,shared-populated,0,0,803971,2048,801923,40,50.0,60,60,120
+observed/repeat-00,compiled-observed,2,shared-populated,1,0,803973,2048,801925,40,50.0,50,51,80
+observed/repeat-00,compiled-observed,2,unequal-populated,0,0,4000,2048,1952,30,40.0,40,41,140
+observed/repeat-00,compiled-observed,2,unequal-populated,1,0,3999,2048,1951,30,40.0,40,40,140
+observed/repeat-00,native-observed,0,shared-populated,0,1,1615912,2048,1613864,20,30.0,40,60,2641
+observed/repeat-00,native-observed,0,shared-populated,1,1,1615943,2048,1613895,20,30.0,30,30,2570
+observed/repeat-01,compiled-observed,1,shared-populated,0,1,807962,2048,805914,30,40.0,60,70,150
+observed/repeat-01,compiled-observed,1,shared-populated,1,1,807973,2048,805925,30,30.0,40,40,70
+observed/repeat-01,compiled-observed,2,shared-populated,0,0,803968,2048,801920,40,50.0,60,70,140
+observed/repeat-01,compiled-observed,2,shared-populated,1,0,803972,2048,801924,40,50.0,60,60,190
+observed/repeat-01,compiled-observed,2,unequal-populated,0,0,4000,2048,1952,30,40.0,40,40,240
+observed/repeat-01,compiled-observed,2,unequal-populated,1,0,4000,2048,1952,30,40.0,40,40,70
+observed/repeat-01,native-observed,0,shared-populated,0,1,1615917,2048,1613869,20,30.0,40,50,80
+observed/repeat-01,native-observed,0,shared-populated,1,1,1615942,2048,1613894,20,30.0,30,30,60

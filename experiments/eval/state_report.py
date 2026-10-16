@@ -7,7 +7,7 @@ from budget_report import text,rows,write,median,percentile
 HERE=Path(__file__).resolve().parent
 RELATIONS=['both-null','target-null','source-null','shared-populated','unequal-populated']
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);a=p.parse_args();raw=a.raw
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--prefix',default='state');a=p.parse_args();raw=a.raw
  completed=[];admissions=[];checks=[];jobs=[];memory=[];spans=[];exclusions=[];switches=[];loads=[];gaps=[];misses=[];outputs=defaultdict(set)
  for command_path in sorted(raw.rglob('*-command.json.gz')):
   arm=command_path.name.removesuffix('-command.json.gz');root=command_path.parent/arm
@@ -70,6 +70,6 @@ def main():
   rs=[r for r in memory if r['group']==group];v={version:[float(r['ns_per_pair'])for r in rs if r['version']==version]for version in ['0','1','2']}
   benefit.append(dict(group=group,native_samples=len(v['0']),old_samples=len(v['1']),new_samples=len(v['2']),native_ns_per_pair=median(v['0']),old_ns_per_pair=median(v['1']),new_ns_per_pair=median(v['2']),new_over_old=median(v['2'])/median(v['1'])if v['1']and v['2']else''))
  coverage=[dict(group=r['group'],arm=r['arm'],function='is_mergeable_anon_vma',version=r['version'],fixed_memory_calls=r['entries'],paired_spans=r['total'])for r in exclusions]
- for name,data in [('overhead/state-spans.csv',spans),('overhead/state-comparisons.csv',comparisons),('overhead/state-exclusions.csv',exclusions),('overhead/state-workloads.csv',jobs),('coverage/state-calls.csv',coverage),('coverage/state-observer-misses.csv',misses),('safety/state-checks.csv',checks),('safety/state-admissions.csv',admissions),('safety/state-completions.csv',completed),('switching/state-requests.csv',switches),('switching/state-loads.csv',loads),('switching/state-disruption.csv',gaps),('usefulness/state-memory.csv',memory),('usefulness/state-benefit.csv',benefit)]:write(HERE/name,data)
+ for name,data in [('overhead/state-spans.csv',spans),('overhead/state-comparisons.csv',comparisons),('overhead/state-exclusions.csv',exclusions),('overhead/state-workloads.csv',jobs),('coverage/state-calls.csv',coverage),('coverage/state-observer-misses.csv',misses),('safety/state-checks.csv',checks),('safety/state-admissions.csv',admissions),('safety/state-completions.csv',completed),('switching/state-requests.csv',switches),('switching/state-loads.csv',loads),('switching/state-disruption.csv',gaps),('usefulness/state-memory.csv',memory),('usefulness/state-benefit.csv',benefit)]:write(HERE/name.replace('/state-','/'+a.prefix+'-'),data)
  print(json.dumps(dict(completions=completed,workloads=len(jobs),comparisons=comparisons,exclusions=exclusions,benefit=benefit),indent=2))
 if __name__=='__main__':main()

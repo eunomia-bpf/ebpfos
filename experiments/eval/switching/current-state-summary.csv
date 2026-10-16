@@ -1,0 +1,9 @@
+observation,repetition,kind,requests,median_ns,p99_ns,maximum_ns
+observed,repeat-00,compiled-retarget,11,7040374,7195287,7195287
+observed,repeat-00,initial-native-publication,1,1772038,1772038,1772038
+observed,repeat-01,compiled-retarget,11,7763550,8015045,8015045
+observed,repeat-01,initial-native-publication,1,7835871,7835871,7835871
+ordinary,repeat-00,compiled-retarget,11,6728190,7943636,7943636
+ordinary,repeat-00,initial-native-publication,1,3087845,3087845,3087845
+ordinary,repeat-01,compiled-retarget,11,7539589,17091115,17091115
+ordinary,repeat-01,initial-native-publication,1,16521051,16521051,16521051

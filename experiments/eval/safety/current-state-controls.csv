@@ -1,0 +1,9 @@
+observation,repetition,arm,installed_entries,observer_selected_entries,controller_errors,entry_byte_checks,fixed_jobs
+observed,repeat-00,compiled-observed,1,1,0,2,40
+observed,repeat-00,native-observed,0,1,0,0,40
+observed,repeat-01,compiled-observed,1,1,0,2,40
+observed,repeat-01,native-observed,0,1,0,0,40
+ordinary,repeat-00,compiled-plain,1,0,0,2,40
+ordinary,repeat-00,native-plain,0,0,0,0,40
+ordinary,repeat-01,compiled-plain,1,0,0,2,40
+ordinary,repeat-01,native-plain,0,0,0,0,40

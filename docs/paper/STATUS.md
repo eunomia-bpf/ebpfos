@@ -8,17 +8,18 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: the native changed-policy control now runs. Two rebuilt
-native images use the same complete C frontend outputs as the verified memory
-replacement. In the256-word/snapshot record case, native cost falls53.8–54.1%
-and verified cost53.5–60.1%, with two extra VMAs in both revisions. Eleven KVM
-guests pass440 fixed jobs,8,650,752 transactions,4,224 COW snapshots and1,632
-entry-byte checks. Counted windows observe57 compiled entries; native controls
-observe the selected predicate only. Three new cold faulty admissions refuse.
-Under BusyBox,33 compiled retargets have ordinary medians38.39/54.39ms;
-three initial publications are separate. Same-image BusyBox1.173–1.558x and
-accounting1.625–3.016x native remain mixed, variable workload costs. Native
-images are boot-time controls; prior retained-process continuity keeps its
-scope. Broad applications, current-code per-call costs, full-subsystem
-execution, frame drain and state recovery remain open. Earlier late-limit
-ENOMEM after code rollback remains. The inherited2,048-subprogram cap stays.
+Latest EV evidence: current full-source memory code now has matched per-call
+spans: unchanged compiled/native medians 40/30 ns for previous-VMA merging
+and 30/30 ns for next-VMA merging, in two pairs. These warmed instrumented
+spans do not establish zero production overhead; observed commands cost
+1.34–1.62x ordinary copies. Eight new KVM guests pass 320 fixed jobs,
+25.6 million timed mprotect calls and 64 COW checks; four cold faulty admissions
+refuse. Ordinary one-entry BusyBox is 1.015–1.083x native, distinct from
+the earlier 272-entry cohort's variable overhead. 44 compiled retargets are
+separate from four initial publications. The memory-policy loop improves
+58.8–59.3%; the earlier complete-lifetime native-policy oracle and
+retained-process continuity retain their scopes. Full-subsystem execution,
+all-entry per-call costs, broad applications, frame drain and state recovery
+remain open. Earlier late-limit ENOMEM after code rollback remains. The
+inherited 2,048-subprogram cap stays. Latest analyses/CSVs: `current-state-*`
+in the five experiment directories; raw `results/ev-eval-20261016-18/`.

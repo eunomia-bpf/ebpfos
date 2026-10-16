@@ -54,6 +54,18 @@ Native boot-time policy tests also do not add live-transaction continuity or
 undo the earlier fragmentation/ENOMEM counterexample. Raw:
 `results/ev-eval-20261016-17/`.
 
+The [current complete-source per-call comparison](../../experiments/eval/overhead/current-state-analysis.md)
+repeats state-matched native/verified calls with the actual EV16 bodies and
+separate ordinary/observed guests. Shared-state median differences remain
++10/0 ns, while observed memory commands take 1.34–1.62x the ordinary copies.
+Input reads before timestamps warm the predicate's fields; tracing remains in
+the span, and the task-switch exclusions omit interrupted-call latency. Equal
+medians at this resolution cannot prove zero production cost. Whole-command
+observer differences include independent-guest variation and cannot be
+subtracted from individual spans. This one-entry result also cannot replace
+the earlier 272-entry cohort's workload ratios. Raw:
+`results/ev-eval-20261016-18/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)
