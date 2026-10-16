@@ -492,7 +492,7 @@ def reuse_prepared_snapshot(snapshot, compare_stock=None):
     return reuse
 
 
-def prepare_call_bindings(build, run):
+def prepare_call_bindings(build, run, *, catalog=False):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
                'field-bindings': build/'field-bindings.json'}
@@ -513,7 +513,11 @@ def prepare_call_bindings(build, run):
             env['EBPFOS_NATIVE_INLINE_IR'] = str(inline)
             inputs['native-inline'] = inline
         plugins.insert(0, '-load-pass-plugin='+str(build/'types.so'))
-        passes = 'ebpfos-native-set,'+passes.removesuffix(',verify')+',ebpfos-native-set,verify'
+        # A complete module catalog deliberately retains source signatures
+        # that still need an ABI adapter. Do not turn those unrelated bodies
+        # into a global refusal after assembly; strict imports run per unit.
+        native_pass = 'ebpfos-native-preparation-reconcile' if catalog else 'ebpfos-native-set'
+        passes = native_pass+','+passes.removesuffix(',verify')+','+native_pass+',verify'
     rc, text = cached_command('image/bindings',
         ['opt-18', *plugins, '-passes='+passes,
          build/'assembly.bc', '-o', prepared],

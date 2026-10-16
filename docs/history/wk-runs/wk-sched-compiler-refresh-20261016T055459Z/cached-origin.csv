@@ -1,4 +1,4 @@
 case,source_operand,build_rc,preparation_rc
 cached-producer-log,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/sources/523bda0f745c40e887c8261ef73e5bf7b7c6cfea/tools/componentizer/btf_type_pass.cpp,0,
 literal-current-path-replacement-missed,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T055349Z/sources/523bda0f745c40e887c8261ef73e5bf7b7c6cfea/tools/componentizer/btf_type_pass.cpp,0,1
-select-and-replace-actual-source-operand,.build/wk-whole-kernel/native-catalog-bindings-0602/btf_type_pass.cpp,0,pending
+select-and-replace-actual-source-operand,.build/wk-whole-kernel/native-catalog-bindings-0602/btf_type_pass.cpp,0,0

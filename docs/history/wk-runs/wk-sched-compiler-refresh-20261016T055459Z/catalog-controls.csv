@@ -1,0 +1,6 @@
+control,passed,failed
+pipeline recipe controls,8,0
+stage/verdict cache controls,39,0
+real global binding and preparation,1,0
+unchanged strict ABI negative control,1,0
+complete827-body inventory,1,0

@@ -2750,6 +2750,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         if (name=="ebpfos-closed-image-nonnull")passes.addPass(ClosedImageNonnull());
         else if (name=="ebpfos-native-set")passes.addPass(NativeSet());
         else if (name=="ebpfos-native-preparation")passes.addPass(NativeSet(true));
+        else if (name=="ebpfos-native-preparation-reconcile")passes.addPass(NativeSet(true,false));
         else if (name=="ebpfos-native-reconcile")passes.addPass(NativeSet(false,false));
         else if (name=="ebpfos-native-global-declarations")passes.addPass(NativeGlobalDeclarations());
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());

@@ -32,3 +32,14 @@ under `results/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites-read
 The canonical IR/BTF/images are borrowed. Check global users and verify the
 complete prepared module before treating focused source success as a usable
 whole-image preparation.
+
+The [next actual cut and complete binding replay](../history/wk-runs/wk-sched-compiler-refresh-20261016T055459Z/catalog-preparation.md)
+passes that initial repair, then exposes a second global-stage assumption:
+binding reconstruction feeds the complete compatible catalog into strict
+imports and stops on `SEQ_printf` before any selected unit exists. Carry
+compatible-catalog mode through both global reconciliation points, without
+reconstructing source frames after assembly. The real global binding and
+ordinary unit preparation succeed; all827 bodies remain. An invocation of
+the unchanged strict importer still refuses the same `SEQ_printf` prototype.
+Global catalog preparation and final per-unit import checks are different
+stages; passing the former establishes no root compilation or admission.

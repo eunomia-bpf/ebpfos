@@ -255,7 +255,7 @@ def prepare(runner, build, raw, *, module_mode=False):
     del image
     if rc:raise RuntimeError('assembly preparation: '+text[-2000:])
     packed(raw/'assembly-report.json.gz',(build/'assembly-report.json').read_bytes())
-    bound=runner.prepare_call_bindings(build,raw)
+    bound=runner.prepare_call_bindings(build,raw,**({'catalog': True} if module_mode else {}))
     output=build/'prepared/linked.bc'
     native_forwarding = runner.NATIVE_SET if (runner.NATIVE_SET and
         (runner.TOOLS/'native_set/forward_varargs.h').is_file()) else None

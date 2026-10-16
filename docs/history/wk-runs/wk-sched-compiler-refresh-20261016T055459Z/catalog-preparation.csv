@@ -1,0 +1,12 @@
+metric,value
+selected_originals,827
+retained_original_bodies,827
+native_substituted_originals,0
+inventory_functions,22748
+global_binding_rc,0
+global_binding_seconds,519.9417773736641
+unit_preparation_rc,0
+unit_preparation_seconds,65.74952128343284
+strict_SEQ_printf_rc,-6
+new_root_compilations,0
+KVM_calls,0

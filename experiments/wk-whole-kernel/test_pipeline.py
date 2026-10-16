@@ -43,6 +43,31 @@ class PipelineRecovery(unittest.TestCase):
             self.assertEqual(boundary.local.graph['native_callees'],'registered')
             self.assertEqual(boundary.local.graph['id'],'7')
 
+    def test_module_catalog_reconciliation_does_not_replace_strict_unit_imports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);build=root/'build';build.mkdir()
+            for catalog,expected in [(False,'ebpfos-native-set'),
+                                     (True,'ebpfos-native-preparation-reconcile')]:
+                commands=[]
+                def command(kind,argv,log,inputs,outputs,env,**options):
+                    commands.append(list(map(str,argv)))
+                    for path in outputs.values():
+                        path.parent.mkdir(parents=True,exist_ok=True)
+                        path.write_bytes(b'{}')
+                    return 0,''
+                with patch.object(run,'NATIVE_SET',root/'native.def'), \
+                     patch.object(run,'NATIVE_PREPARATION_SET',None), \
+                     patch.object(run,'environment',return_value={}), \
+                     patch.object(run,'image_btf',return_value=root/'image.btf'), \
+                     patch.object(run,'native_inline_ir',return_value=None), \
+                     patch.object(run,'cached_command',side_effect=command):
+                    run.prepare_call_bindings(build,root/str(catalog),catalog=catalog)
+                passes=next(x.removeprefix('-passes=') for x in commands[0] if x.startswith('-passes='))
+                self.assertEqual(passes.split(',')[0],expected)
+                self.assertEqual(passes.split(',')[-2:], [expected,'verify'])
+        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/native')):
+            self.assertEqual(run.stages(None,None,None)[-1][2],'ebpfos-native-reconcile,verify')
+
     def test_kernel_storage_follows_assembly_and_precedes_optimization(self):
         with patch.object(run,'FROZEN_STAGES',None):
             stages=run.stages(None,None,None)

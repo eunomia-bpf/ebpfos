@@ -5,5 +5,7 @@ selected_retained_bodies,827
 selected_native_bodies,0
 native_entries,2980
 native_calls,12999
-compiler_calls,0
 KVM_calls,0
+inventory_new_root_compilations,0
+candidate_plugin_builds,3
+candidate_preparation_opt_invocations,3
