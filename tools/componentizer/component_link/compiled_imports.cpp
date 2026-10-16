@@ -22,6 +22,24 @@
 using namespace llvm;
 using namespace component_link::compiled_import;
 
+// Independently checked BPF definitions normalize narrow scalar inputs. Reuse
+// the packet import's one-way input-extension rule for ordinary C imports;
+// result attributes, native ABIs and every other register distinction stay exact.
+static bool sourceCRegisterABI(const Function &declaration,const Function &provider) {
+ for(unsigned index=0;index<=declaration.arg_size();++index)
+  for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg,Attribute::ByVal,Attribute::ByRef,
+      Attribute::StructRet,Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,
+      Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync}) {
+   auto left=declaration.getAttributes().getAttributeAtIndex(index,kind);
+   auto right=provider.getAttributes().getAttributeAtIndex(index,kind);
+   if(left==right)continue;
+   if(!index || (kind!=Attribute::SExt && kind!=Attribute::ZExt) ||
+       !packetInputABI(declaration,provider,declaration.getArg(index-1)->getType(),
+       kind,left.isValid(),right.isValid()))return false;
+  }
+ return true;
+}
+
 // Fast is an optimizer-selected transport for the retained ordinary C source
 // signature. Resolve it to a real C export before LLVM coalesces the symbols.
 // Nothing executes between the caller and provider; no ABI facts are invented.
@@ -32,7 +50,7 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
     declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
     declaration.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs") ||
-    !sameRegisterABI(declaration,provider) || !completeArgumentRecords(declaration) ||
+    !sourceCRegisterABI(declaration,provider) || !completeArgumentRecords(declaration) ||
     !completeArgumentRecords(provider))return false;
  auto *projected=constantSourceCImport(declaration,provider);
  for(const Function *function:{static_cast<const Function *>(&declaration),&provider}) {
@@ -61,6 +79,11 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
  }
  if(calls.empty())return false;
  if(projected)declaration.setMetadata("ebpfos.source.value-abi",projected);
+ // Do this only after all source and callsite proofs succeed. Retain the
+ // actual caller's stronger extension attributes and its argument producers.
+ if(!sameRegisterABI(declaration,provider) && !normalizeArgumentExtensions(declaration,provider)) {
+  declaration.setMetadata("ebpfos.source.value-abi",original);return false;
+ }
  declaration.setCallingConv(CallingConv::C);
  for(auto *call:calls)call->setCallingConv(CallingConv::C);
  outs()<<"compiled_c_import "<<declaration.getName()<<" calls="<<calls.size()<<'\n';

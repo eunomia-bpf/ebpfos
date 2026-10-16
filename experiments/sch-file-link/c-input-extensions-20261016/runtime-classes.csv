@@ -1,0 +1,4 @@
+cause,roots,owner
+fixed memory erases typed write authority,5,U / V
+scheduler-class pointer store type,1,U / P
+sleepable function in non-sleepable program,1,RT / P

@@ -25,7 +25,8 @@ The slot annotation supplies no bound, pointer provenance or write authority.
 
 Static helpers retain their caller-context ABI. Unbound declarations and
 native compilation retain their attributes. At a compiled-unit join, an import
-of an actual BPF-global definition may drop a narrow input extension promise
+of an actual BPF-global definition, including a checked Fast-to-C export import,
+may drop a narrow input extension promise
 that the provider no longer requires. Complete source types, physical widths,
 calling convention, packet ABI, results and all other register contracts still
 match. The definition gains no extension assumption; actual calls retain their

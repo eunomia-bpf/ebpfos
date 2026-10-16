@@ -37,3 +37,18 @@ The separate [Boolean host-result ABI lesson](boolean-ffi-result-width.md) recor
 ## Compiled-unit imports, October15
 
 The [narrow-import repair/CSVs](../../experiments/sc-static-calls/NARROW-IMPORTS-20261015.md) finds the definition-side rule working as intended, but12 scheduler callers still importing its old native extension promises. The ordinary compiled-unit linker rejected those declaration/definition pairs. Reconcile only the unnecessary input promise against the actual compiled BPF definition, retaining full source/register/result checks and unchanged call attributes. Reintroducing the promise at the definition would suppress its required source-width normalization. All34 current ABI-stop pairs are checked:12 advance and emit BPF,17 previous joins stay byte-identical and five other mismatches refuse. Actual provider bodies compare unchanged;35 controls/10,250 native host pairs retain BPF normalization across five integer widths. No new KVM/admission follows. Rule location remains the existing [scalar-entry idiom](../idioms/scalar-entry-extension.md); compressed commands, terminal-unit recipe chains and failed harness attempts are in `results/sc-argument-extensions-20261015/`.
+
+## Ordinary C imports, October16
+
+The [SCH C-import follow-up/CSVs](../../experiments/sch-file-link/c-input-extensions-20261016/analysis.md)
+finds the same missed reconciliation in seven ordinary Fast-to-C imports,
+after the packet path already uses the rule. Reuse its one-way narrow-input
+proof after complete source and direct-call checks; keep actual caller
+attributes/values and the provider body unchanged. Do not put a native
+extension assumption back on an independently checked definition. All seven
+emit, but five next refuse fixed-memory erasure of typed write authority,
+one a scheduler-class pointer store and one execution context. Two KVM arms
+preserve/restore279 entries, scheduler237/827, with zero new links. All89 host
+controls/19,729 bounded pairs pass; exact LLVM inspection preserves all seven
+actual call operands. The rule remains in the scalar-entry idiom; advancing
+this import does not establish the next memory or context contract.

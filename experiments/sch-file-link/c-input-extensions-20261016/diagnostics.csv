@@ -1,0 +1,4 @@
+attempt,result,resolution
+initial negative-control source,extension attribute text was also inserted into a zext instruction; LLVM assembly refused before the negative join,edit only the function formal; retain initial source/logs separately and use the final36-control suite
+additional controls,earlier35-control suites precede signed-debug-type/body-equality checks and the byval-type negative,retain those outputs separately; report only final36 plus existing53 controls
+first call inspection build,LLVM Module was only forward-declared,include Module/LLVMContext headers and inspect all7 real pairs; initial build/source retained

@@ -1,0 +1,9 @@
+source_file,function,source_ir_sha256,before_status,before_diagnostic,after_status,removed_declaration_promises,load_first,load_second,linked
+kernel/sched/core.c,sched_set_stop_task,f87d0cfbde16d6fde9387b732a842086cfd8ab923e8736f9d4d3fa87f3d762b0,native,incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,emitted,1,-13,-13,False
+kernel/sched/syscalls.c,sched_set_fifo_low,edd1f1d4d7ed9d3e2d89d09215306b50c9a30d850c81930663f3c371e5bfd2b7,native,incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,emitted,1,-22,-22,False
+kernel/sched/syscalls.c,sched_set_fifo,3b49276dc18026b071b6d26a6923caa2697bc4cbf6266b02a3555ddfe1d55241,native,incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,emitted,1,-22,-22,False
+kernel/sched/syscalls.c,sched_setscheduler,fe421b7d2040482a17ac87a12370ea6134d3374dda1d61b8c707b66aa94f7277,native,incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,emitted,1,-22,-22,False
+kernel/sched/syscalls.c,sched_setscheduler_nocheck,bb9cdf6fe727ea2b6b91bce0de6e123ff5e3c61711c21ead46fbce482edf3e43,native,incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,emitted,1,-22,-22,False
+kernel/sched/syscalls.c,sched_set_fifo_secondary,88847c587f5060e5cfc905fa85c72f1cd8f47f49c2a5531cedd0b6d21edd6851,native,incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,emitted,1,-22,-22,False
+kernel/sched/syscalls.c,do_sched_setscheduler,eb29fd23834dd1fced98339f31ee210149dc8a4b5982cf3c0001846ed4ceff18,native,"compiled_c_import find_get_task calls=1
+incompatible logical source prototype: _sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1",emitted,1,-22,-22,False

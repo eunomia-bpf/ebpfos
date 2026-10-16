@@ -1,0 +1,17 @@
+metric,value
+selected_callers,7
+emitted_before,0
+emitted_after,7
+actual_calls_arguments_preserved,7
+host_controls,89
+host_return_and_memory_pairs,19729
+kvm_arms,2
+offered_arrivals,7
+refused_arrival_loads,28
+new_verified_functions,0
+new_linked_functions,0
+total_linked,279
+scheduler_linked,237
+scheduler_total,827
+entry_byte_observations,4194
+timing_samples,0

@@ -180,6 +180,12 @@ packet storage from the affected callers, before final field analysis and ELF
 emission. Source values and caller/provider contract checks stay intact. Duplicate
 providers and source differences refuse; `.ksyms` declarations retain the
 kernel prototype. This does not supply verification or code ownership.
+Ordinary Fast-to-C imports also reuse the existing
+[narrow-input extension proof](../../../docs/idioms/scalar-entry-extension.md).
+Only the declaration's unnecessary input promise is removed after source and
+callsite checks; the provider's normalization and the actual caller's stronger
+extension attributes and values stay intact. Results and other ABI attributes
+retain their exact checks.
 `--link` performs the ordinary LLVM only-needed join after those checks.
 Compiler-generated ODR readers with `ebpfos.checked.read`, no escaped address
 and a distinct debug definition receive an input-local symbol before joining.

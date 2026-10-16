@@ -1,0 +1,8 @@
+function,callee,removed_declaration_promises,operands_equal,call_extensions_equal,actual_arguments
+sched_set_stop_task,_sched_setscheduler,1,True,True,"ptr %1, i32 1, i32 99, i1 false"
+sched_set_fifo_low,_sched_setscheduler,1,True,True,"ptr %0, i32 1, i32 1, i1 false"
+sched_set_fifo,_sched_setscheduler,1,True,True,"ptr %0, i32 1, i32 50, i1 false"
+sched_setscheduler,_sched_setscheduler,1,True,True,"ptr %0, i32 %1, i32 %.val, i1 true"
+sched_setscheduler_nocheck,_sched_setscheduler,1,True,True,"ptr %0, i32 %1, i32 %.val, i1 false"
+sched_set_fifo_secondary,_sched_setscheduler,1,True,True,"ptr %0, i32 1, i32 49, i1 false"
+do_sched_setscheduler,_sched_setscheduler,1,True,True,"ptr %11, i32 %1, i32 %.val.i, i1 true"
