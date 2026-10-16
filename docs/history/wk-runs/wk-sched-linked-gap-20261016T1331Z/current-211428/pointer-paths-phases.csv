@@ -1,0 +1,9 @@
+phase,actual_receipts,accepted,excluded
+corrected-after,3,3,0
+corrected-before,3,3,0
+poc-after,6,3,3
+poc-before,6,3,3
+regressions-after,2,2,0
+regressions-before,2,2,0
+remainder-after,15,15,0
+remainder-before,15,15,0

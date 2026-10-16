@@ -692,3 +692,10 @@ A stale prototype table caused six false earlier stops; compare the actual
 per-load table bytes, exclude those receipts and rerun the corrected pairs.
 Kernel same-instruction pointer refusals compare register state/modifier kinds,
 so differing record names alone do not identify that cause.
+The [WK independent readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/pointer-paths-readback.md)
+checks52 actual ELF and permission-table byte hashes,46 accepted named logs and
+the6 excluded wrong-table receipts;corrected3 before/3 after pairs replace those
+receipts. The29 withdrawn exploratory probes remain outside the46 final
+comparisons. Cause equality hides the two PC53→69 advances;retaining each failed
+source store prevents treating those later same-class stops as no movement.
+Both are among the prior6 advancing originals,not two more distinct functions.
