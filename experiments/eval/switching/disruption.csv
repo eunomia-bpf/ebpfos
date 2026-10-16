@@ -1,0 +1,7 @@
+arm,window,samples,gap_median_ns,gap_p99_ns,gap_max_ns,lateness_p99_ns
+native-plain,outside-switch,1223,4001898,11434933,20300165,10434933
+compiled-plain,outside-switch,1345,4002900,11985750,34173355,10985750
+compiled-plain,overlaps-switch,43,4009021,7786115,7786115,6786115
+native-observed,outside-switch,1343,4006008,13645088,29099596,12645088
+compiled-observed,outside-switch,1612,4012133.0,18605561,35144724,17605561
+compiled-observed,overlaps-switch,101,4033953,33646010,52609969,32646010

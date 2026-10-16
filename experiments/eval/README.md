@@ -1,0 +1,71 @@
+# Evaluation, 2026-10-16
+
+Four focused KVM guests completed with zero controller errors: separate native
+and compiled Linux, each with removable call observers disabled and enabled.
+All use the same Linux 7.1.8 image, four vCPUs, 2 GiB, and actual TSC readbacks.
+Clang/LLD are 18.1.3. Raw output, commands, build logs, manifests, verifier logs,
+JIT bytes and guest outputs: `results/ev-eval-20261016-01/` (untracked).
+
+| Question | First executed result | Analysis and small extracts |
+|---|---|---|
+| Coverage | 184 entries installed, including 143/827 scheduler originals; 15 selected scheduler entries observed | [Coverage](coverage/analysis.md), [functions](coverage/functions.csv) |
+| Overhead | 54,084 call spans; 96 fixed-work timing samples across all four arms | [Overhead](overhead/analysis.md), [calls](overhead/per-call.csv), [workloads](overhead/workloads.csv) |
+| Switching | 12 loaded switches per compiled arm; ordinary-path median 11.99 ms for all 184 entries | [Switching](switching/analysis.md), [requests](switching/requests.csv), [disruption](switching/disruption.csv) |
+| Safety | Invalid memory access and invalid binding rejected; stale update refused; workload failure restores 184 entries and recovery workload passes | [Safety](safety/analysis.md), [checks](safety/checks.csv) |
+| Usefulness | Ten optimized versions linked live, 319 fewer root-code bytes; runtime improvement unestablished | [Usefulness](usefulness/analysis.md), [versions](usefulness/versions.csv), [code](usefulness/code.csv) |
+
+The evaluated path is the operator-authorized native boundary and on-demand
+linking stage in [native-set.md](../../docs/native-set.md). This is a partially
+replaced native Linux kernel. The image retains the historical 2,048-subprogram
+cap; upstream's cap is 256. Neither full scheduler execution nor admission with
+upstream budgets is established. This experiment changes no kernel, verifier,
+JIT, budget or product compiler. Its C/C++ files are evaluation transport and
+userspace workloads; Python builds, packages and reports.
+
+`controller.cpp` reuses RT's real libbpf loader, source field-authority setup
+and typed binding interface. Native and compiled arms run BusyBox CPU hotplug,
+file/process/signal work, eight ordinary RR workers, and a C benchmark with
+100,000 getpid syscalls plus 10,000 pipe write/read pairs. A second BusyBox
+process and a periodic userspace task run during twelve updates. Each arm
+then measures eight fixed blocks of each workload. Compiled version order is
+1,2,2,1,1,2,2,1. All 32 outputs for each workload match the separate native
+output exactly. Ordinary timing arms have no source-call observers; heartbeat
+measurement remains enabled in every arm. Observed arms select 16 entries
+based on RT's previous workload, and retain missing, omitted and discarded
+spans. They have substantial observer overhead and are reported separately.
+
+The ten older/newer pairs come from RT's already executed private-argument
+compiler optimization, without source-policy changes. Current 184-entry
+artifacts come from RT's provider-closure result. Host/guest manifests record
+the actual selections. Reusing earlier artifacts does not rerun their compiler
+experiments or add a new WK admission count. The original artifact compiler and
+execution restrictions remain in [RT's analysis](../rt-live/provider-analysis.md).
+
+Reproduce while those retained RT inputs are available:
+
+```sh
+python3 experiments/eval/run.py \
+  --manifest results/rt-provider-closure-20261016-01/current-functions.json.gz \
+  --old-manifest results/rt-provider-closure-20261016-01/prior-arrival-baseline.json.gz \
+  --image .build/rt-whole-scheduler-20261016-01/ondemand/image/arch/x86/boot/bzImage \
+  --sdk .build/rt-scheduler-frontier-20261015-07/kernel-source \
+  --libbpf .build/rt-scheduler-frontier-20261015-07/libbpf/libbpf.a \
+  --authority .build/rt-scheduler-frontier-20261015-07/tools/field_authority.o \
+  --authority-load .build/rt-scheduler-frontier-20261015-07/tools/field_authority_load.o \
+  --scheduler-load .build/rt-scheduler-frontier-20261015-07/scheduler-load \
+  --work .build/ev-eval-NEW --out results/ev-eval-NEW
+python3 experiments/eval/extract.py --raw results/ev-eval-NEW
+```
+
+Use a fresh output/build path. `--arm` selects a single diagnostic arm; report
+extraction needs all four. Extraction checks actual successful controller
+outcomes, clocks, entry bytes and fixed workload output equality before writing
+the CSVs. Load timing includes libbpf and diagnostic-log output; switch timing
+includes request-map update, kernel operation and response readback. Neither
+is relabeled as pure verifier or instruction-patching time. Independent guests,
+small sample counts, source inputs/state, text placement, observer effects and
+other lanes' host activity preclude a causal speedup claim.
+
+Owned build scratch is removed after these analyses and CSVs are pushed. Raw
+compressed evidence and small runtime artifacts remain under the cited result
+path; no borrowed RT image, SDK or artifact is removed.

@@ -63,6 +63,8 @@ after a newer image is verified. They are rebuildable from the committed kernel 
 
 ## Lanes
 
+EV (2026-10-16): four focused KVM arms complete; 184 entries installed (143/827 scheduler), 15 selected entries observed, 54,084 call spans/96 workload timings; invalid code/stale update rejected and 184-entry rollback checked. Ten live optimized versions save 319 root bytes; runtime benefit unestablished. RQs: `docs/paper/STATUS.md`; analyses/CSVs: `experiments/eval/`. Next: repeated performance runs and an admitted hot policy with measured workload benefit. No whole-image batch or kernel rebuild.
+
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
 | WK | assistant (assistant model) | Whole-image batch: compile and verify every IR function on its own, cluster failures, derive closure-complete | `experiments/wk-whole-kernel/STATUS.md` (one page) and compressed per-function table |

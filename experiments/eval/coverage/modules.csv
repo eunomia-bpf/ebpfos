@@ -1,0 +1,13 @@
+module,source_functions,installed,observation_selected,observed_any
+arch/x86,,9,0,0
+drivers/base,,1,0,0
+drivers/input,,2,0,0
+drivers/tty,,4,0,0
+fs,,5,0,0
+fs/proc,,1,0,0
+fs/tracefs,,1,0,0
+kernel,,4,0,0
+kernel/rcu,,4,0,0
+kernel/sched,827,143,16,15
+kernel/time,,7,0,0
+mm,,3,0,0
