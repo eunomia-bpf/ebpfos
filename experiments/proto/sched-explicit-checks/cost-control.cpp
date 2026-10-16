@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <bpf/libbpf.h>
+#include <bpf/bpf.h>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+struct Trial{unsigned index,kind;unsigned long count,result,duration;};
+static void need(bool ok,const char *what){if(!ok){perror(what);exit(2);}}
+int main(){
+ FILE *samples=fopen("/output/samples.csv","w"),*counts=fopen("/output/admission.csv","w"),*controls=fopen("/output/errors.csv","w");
+ fputs("copy,elements,index,trial,arm,invocations,total_ns,result\n",samples);
+ fputs("copy,program,functions,verified,jit_bytes\n",counts);
+ fputs("copy,index,invocations,result,expected\n",controls);
+ for(unsigned copy=0;copy<3;copy++){
+  std::vector<char> log(16<<20);LIBBPF_OPTS(bpf_object_open_opts,opts,.kernel_log_level=1);
+  auto *o=bpf_object__open_file("/cost.o",&opts);need(!libbpf_get_error(o),"open");
+  bpf_program *p;bpf_object__for_each_program(p,o){bpf_program__set_type(p,BPF_PROG_TYPE_SYSCALL);bpf_program__set_flags(p,BPF_F_SLEEPABLE);}
+  int rc=bpf_object__load(o);std::ofstream("/output/copy"+std::to_string(copy)+".verifier")<<log.data();need(!rc,"ordinary verifier");
+  bpf_object__for_each_program(p,o){bpf_prog_info info={};unsigned size=sizeof(info);need(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size),"info");fprintf(counts,"%u,%s,%u,%u,%u\n",copy,bpf_program__name(p),info.nr_func_info,info.verified_insns,info.jited_prog_len);need(info.nr_func_info>=2,"retained BTF function records");}
+  int bss=-1;bpf_map *map;bpf_object__for_each_map(map,o)if(strstr(bpf_map__name(map),".bss"))bss=bpf_map__fd(map);need(bss>=0,"state");
+  for(unsigned index:{0U,31U,32U,0xffffffffU}){
+   auto *entry=bpf_object__find_program_by_name(o,"error_checked");unsigned key=0;Trial state={index,0,1,0,0};need(!bpf_map_update_elem(bss,&key,&state,BPF_ANY),"error input");LIBBPF_OPTS(bpf_test_run_opts,run);need(!bpf_prog_test_run_opts(bpf_program__fd(entry),&run),"error execution");need(!bpf_map_lookup_elem(bss,&key,&state),"error output");unsigned long expected=index==0?11UL:index==31?367UL:-34UL;need(state.result==expected&&!run.retval,"injected error path");fprintf(controls,"%u,%u,1,%lu,%lu\n",copy,index,state.result,expected);
+  }
+  for(unsigned elements:{4U,32U})for(unsigned index:{0U,1U,3U,31U,32U})for(unsigned trial=0;trial<35;trial++){
+   unsigned long reference=0;
+   for(unsigned position=0;position<2;position++){
+    unsigned arm=(position+trial+copy)%2;std::string name=(elements==4?"four_":"thirtytwo_")+std::string(arm?"after":"before");auto *p=bpf_object__find_program_by_name(o,name.c_str());need(p,"entry");
+    unsigned key=0;Trial state={index,0,128,0,0};need(!bpf_map_update_elem(bss,&key,&state,BPF_ANY),"input");LIBBPF_OPTS(bpf_test_run_opts,run);need(!bpf_prog_test_run_opts(bpf_program__fd(p),&run),"execute");need(!bpf_map_lookup_elem(bss,&key,&state),"output");need(!run.retval,"entry result");
+    static const unsigned long values[]={11,23,37,41,53,67,73,89,97,107,127,131,139,151,163,173,181,197,211,223,233,241,251,263,277,283,307,311,331,347,353,367};
+    unsigned long expected=(index>=elements?-34UL:values[index])*128;need(state.result==expected,"arithmetic/error oracle");if(position)need(reference==state.result,"paired result");reference=state.result;
+    fprintf(samples,"%u,%u,%u,%u,%s,128,%lu,%lu\n",copy,elements,index,trial,arm?"checked":"proof",state.duration,state.result);
+   }
+  }
+  bpf_object__close(o);
+ }
+ fclose(samples);fclose(counts);fclose(controls);return 0;
+}
