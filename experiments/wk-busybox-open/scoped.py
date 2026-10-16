@@ -335,6 +335,7 @@ def measure(args):
     identity=dict(scope=(args.module_name+' module cut; outside original functions native only' if module_mode else
         '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
+        bpf_cpu=runner.codegen_flags()[1].split('=',1)[1] if hasattr(runner,'codegen_flags') else 'v3',
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
     if resumed_host:identity['host_load_preparation']=resumed_host
     load_jobs=args.load_jobs or args.jobs

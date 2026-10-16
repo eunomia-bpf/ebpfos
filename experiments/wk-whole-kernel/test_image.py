@@ -18,7 +18,25 @@ import run
 class ImageSelection(unittest.TestCase):
     def tearDown(self):
         run.KERNEL_BUILD = None
+        run.BPF_CPU = None
         run.NATIVE_SET = None
+
+    def test_codegen_isa_tracks_new_l1_and_frozen_identity(self):
+        run.configure_image(SimpleNamespace(kernel_build=None))
+        self.assertIn("-mcpu=v3",run.codegen_flags())
+        run.configure_image(SimpleNamespace(kernel_build=Path("/image")))
+        self.assertIn("-mcpu=v4",run.codegen_flags())
+        with patch.object(run,"BPF_CPU","v3"):
+            self.assertIn("-mcpu=v3",run.codegen_flags())
+        with patch.object(run,"digest",return_value="same"):
+            old=dict(input={"vmlinux.btf":"same","image.bzImage":"same"})
+            run.configure_image(SimpleNamespace(kernel_build=Path("/image")),old)
+            self.assertIn("-mcpu=v3",run.codegen_flags())
+            with self.assertRaisesRegex(RuntimeError,"recorded BPF CPU"):
+                run.configure_image(SimpleNamespace(kernel_build=Path("/image"),bpf_cpu="v4"),old)
+            old["bpf_cpu"]="v4"
+            run.configure_image(SimpleNamespace(kernel_build=Path("/image")),old)
+            self.assertIn("-mcpu=v4",run.codegen_flags())
 
     def test_stock_preparation_drops_inherited_inline_template(self):
         with patch.dict(os.environ, {'EBPFOS_NATIVE_SET':'foreign.def',

@@ -33,7 +33,7 @@ class CompileResults:
         # dropping checked loop edges during standalone load preparation.
         pipeline.append(dict(stage='codegen', binary=binary(shutil.which('llc-18')),
                              retained_ir_stage=self.stages[-1][0],
-                             argv=['-mtriple=bpf', '-mcpu=v3', '-filetype=obj']))
+                             argv=getattr(runner,'codegen_flags',lambda:['-mtriple=bpf','-mcpu=v3','-filetype=obj'])()))
         # Lowering consumes the actual IR, plugins, BTF/settings and LLVM.
         # The verifier image and loader's static archive enter the load key;
         # they are not read by opt/llc and cannot change this saved output.

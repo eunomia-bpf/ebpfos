@@ -2,6 +2,8 @@
 """Compile one complete source module; never select an admitted subset."""
 import argparse,csv,gzip,json,os,subprocess,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wk-whole-kernel"))
+from pipeline import codegen_flags
 
 def read(path):
     data=path.read_bytes()
@@ -58,7 +60,7 @@ def build(a):
         complete=command(label+'-originals',[a.scope_tool,'--inspect',output,names,units,'-'])
         if complete.returncode:status.update(stopped=label+'-originals');save();return status
         current=output
-    result=command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',current,'-o',a.work/'module.o'])
+    result=command('codegen',['llc-18',*codegen_flags(getattr(a,"bpf_cpu","v4")),current,'-o',a.work/'module.o'])
     status.update(compiled=result.returncode==0,stopped='codegen'if result.returncode else'compiled-not-admitted')
     save();return status
 
@@ -67,6 +69,7 @@ def main():
     for name in ['source','caller-source','members','scope-tool','pipeline','tools','native-catalog',
                  'native-inline','btf','source-btf','features','source-table','work','out']:
         p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
     p.add_argument('--module',required=True)
     a=p.parse_args()
     for name,value in vars(a).items():

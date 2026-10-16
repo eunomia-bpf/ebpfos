@@ -1,0 +1,12 @@
+check,count,result
+KVM_positive_loads,2,admitted
+KVM_cases,65542,match
+KVM_BPF_native_comparisons,131084,zero differences
+KVM_full_result_words,393252,match
+KVM_unsafe_scalar_pointer_refusals,2,invalid mem access 'scalar'
+host_pipeline_image_cache_tests,49,passed
+RT_CLI_checks,2,passed
+original_BPF_slots_removed,2,prio_changed_stop; no original load claim
+family_JIT_instructions_removed,6,22 to 16
+family_JIT_bytes_removed,23,83 to 60
+final_positive_source_executable_comparisons,2,identical to executed objects

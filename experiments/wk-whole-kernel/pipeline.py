@@ -6,6 +6,11 @@ import shutil
 from datetime import datetime, timezone
 
 
+def codegen_flags(cpu="v4"):
+    """Standard ISA supported by the L1 x86 JIT; callers freeze the choice."""
+    return ["-mtriple=bpf", "-mcpu="+cpu, "-filetype=obj"]
+
+
 def optimizer_stages():
     # These are the existing transformations, in order. Keep the actual O2
     # extension-point plugins: returns at pipeline start; memory and cttz at

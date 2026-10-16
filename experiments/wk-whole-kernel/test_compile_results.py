@@ -24,6 +24,7 @@ class TerminalCompilation(unittest.TestCase):
         for name in ['opt-18', 'llc-18', 'early.so', 'late.so', 'btf']:
             (self.root/name).write_bytes(name.encode())
         self.runner = SimpleNamespace(CACHE=self.cache, packed=run.packed,
+            codegen_flags=lambda: ['-mtriple=bpf','-mcpu=v3','-filetype=obj'],
             stages=lambda *_: [('early', ['early'], 'first,verify'),
                                ('types', ['late'], 'second,verify')],
             environment=lambda: {'EBPFOS_TYPE_BTF': str(self.root/'btf')})
@@ -43,6 +44,20 @@ class TerminalCompilation(unittest.TestCase):
         names = ['early', 'types', 'codegen'] if compiled else ['early']
         return {name+'.gz': gzip.compress(json.dumps(dict(rc=0 if compiled else rc)).encode()+b'\nraw compiler output')
                 for name in names}
+
+    def test_legacy_runner_keeps_v3_recipe(self):
+        expected=self.plan().prefixes
+        del self.runner.codegen_flags
+        self.assertEqual(expected,self.plan().prefixes)
+
+    def test_isa_change_invalidates_terminal_output_but_not_ir_prefix(self):
+        before=self.plan();row=self.row()
+        self.assertTrue(before.save(row,b"v3 ELF",b"same IR",self.logs()))
+        self.runner.codegen_flags=lambda:["-mtriple=bpf","-mcpu=v4","-filetype=obj"]
+        after=self.plan()
+        self.assertEqual(before.prefixes[:-1],after.prefixes[:-1])
+        self.assertNotEqual(before.prefixes[-1],after.prefixes[-1])
+        self.assertIsNone(after.restore(row["input_ir_hash"],9,"body",self.root/"restored"))
 
     def test_success_restores_only_terminal_outputs_and_exact_logs(self):
         plan = self.plan(); row = self.row()

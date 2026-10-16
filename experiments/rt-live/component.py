@@ -7,6 +7,9 @@ are retained typed source units from WK; there is no symbol-specific setup.
 """
 import argparse,csv,gzip,hashlib,io,json,os,subprocess
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wk-whole-kernel"))
+from pipeline import codegen_flags
 
 
 def main():
@@ -19,6 +22,7 @@ def main():
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
+    p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
     p.add_argument('--largest-closed',action='store_true',help='report and omit roots reaching unavailable or incompatible compiled dependencies')
     p.add_argument('--live-entries-only',action='store_true',help='also omit roots reaching an incompatible native register ABI; report missing entry sites separately')
     p.add_argument('--without-timed-loops',action='store_true',help='report roots reaching timed-loop fixups unsupported by the current bare-entry interface')
@@ -130,7 +134,7 @@ def main():
         entries=w/'entries';entries.write_text(''.join(r['function']+'\n' for r in rows))
         command('driver',[a.driver.resolve(),'--input',library,'--entry-list',entries,'--btf',a.btf.resolve(),'--out',w/'load-component.bc',*(['--published-contracts']if a.c_export else[])])
         command('elf-prepare',['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.elf_plugin.resolve()),'-passes=ebpfos-component-elf,verify',w/'load-component.bc','-o',w/'component-final.bc'])
-        command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',w/'component-final.bc','-o',w/'component.o'])
+        command('codegen',['llc-18',*codegen_flags(getattr(a,"bpf_cpu","v4")),w/'component-final.bc','-o',w/'component.o'])
         command('fields',[a.field_tool.resolve(),'--input',w/'component-final.bc','--btf',a.btf.resolve(),'--table',w/'scalar.tsv','--report',w/'writes.tsv','--load-table',w/'fields.tsv'])
         # Retain the owning compiler's source authority. The physical native
         # ABI can omit unused formals, so rediscovery from its prototype alone

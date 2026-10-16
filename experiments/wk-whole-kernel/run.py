@@ -32,6 +32,7 @@ DEFAULT_KERNEL_BUILD = None  # Whole-image measurements default to canonical KVM
 KERNEL_BUILD = None
 NATIVE_SET = None
 FROZEN_STAGES = None
+BPF_CPU = None
 CACHE = None
 NATIVE_UNITS = None
 NATIVE_PREPARATION_SET = None
@@ -85,6 +86,11 @@ def image_btf():
     return KERNEL_BUILD/'vmlinux' if KERNEL_BUILD else CANONICAL/'vmlinux.btf'
 
 
+def codegen_flags():
+    from pipeline import codegen_flags as target_flags
+    return target_flags(BPF_CPU or ("v4" if KERNEL_BUILD else "v3"))
+
+
 def image_binary():
     return KERNEL_BUILD/'arch/x86/boot/bzImage' if KERNEL_BUILD else CANONICAL/'image.bzImage'
 
@@ -113,7 +119,12 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET
+    global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU
+    requested_cpu = getattr(args,"bpf_cpu",None)
+    recorded_cpu = identity.get("bpf_cpu","v3") if identity is not None else None
+    if requested_cpu and recorded_cpu and requested_cpu != recorded_cpu:
+        raise RuntimeError("resume requires the recorded BPF CPU; use fresh compilation for a different ISA")
+    BPF_CPU = requested_cpu or recorded_cpu
     selected = args.kernel_build
     if selected is None:
         selected = identity.get('kernel_build') if identity is not None else DEFAULT_KERNEL_BUILD
@@ -576,7 +587,7 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
         if stage_complete is not None: stage_complete(stage, output)
         current = output
     output = work/'program.o'
-    rc, text = cached_command('lower/codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', current,
+    rc, text = cached_command('lower/codegen', ['llc-18', *codegen_flags(), current,
         '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output}, defer_outputs=True)
     return ('codegen', text, None) if rc else ('compiled', '', output)
 
@@ -873,7 +884,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             if standalone:
                 obj = folder/'program.o'
                 rc, text = cached_command('link/codegen',
-                    ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder/'driver.bc', '-o', obj], logs/'codegen.gz',
+                    ['llc-18', *codegen_flags(), folder/'driver.bc', '-o', obj], logs/'codegen.gz',
                     {'unit':folder/'driver.bc'}, {'object':obj})
                 stage = 'codegen'
                 if rc: obj = None
@@ -1314,6 +1325,7 @@ def run_once(args):
         compiler_snapshot=str(snapshot) if snapshot else None,
         stock_baseline=str(args.compare_stock) if getattr(args,'compare_stock',None) else None,
         kernel_configuration_delta=configuration_delta,
+        bpf_cpu=codegen_flags()[1].split("=",1)[1],
         lowering_stages=stages(build,None,None))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
     rc, text = inventory_table(build, CANONICAL/'linked-ir.bc', build/'original',
@@ -1645,6 +1657,7 @@ def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
+    p.add_argument("--bpf-cpu",choices=("v3","v4"),help="BPF ISA; new L1 builds default to v4, canonical and legacy resumes to v3")
     p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
