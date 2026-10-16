@@ -53,13 +53,15 @@ struct AssemblyMemoryEffects {
 
 // A constraint-only memory clobber orders accesses; it does not assign a
 // callback. Establish actual accesses from the complete MC instruction stream.
-inline bool assemblyMemoryEffectsEligible(llvm::CallBase &call) {
+// A caller may also identify retained x86 source after BPF retargeting. The
+// default remains native-x86 only; either path uses the same complete decode.
+inline bool assemblyMemoryEffectsEligible(llvm::CallBase &call,bool retainedX86=false) {
   using namespace llvm;
   auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
   if(!assembly || (!isa<CallInst>(call) && !isa<CallBrInst>(call)) ||
      call.getNumOperandBundles() || assembly->canThrow() || assembly->isAlignStack() ||
      assembly->getDialect()!=InlineAsm::AD_ATT ||
-     Triple(call.getModule()->getTargetTriple()).getArch()!=Triple::x86_64)return false;
+     (Triple(call.getModule()->getTargetTriple()).getArch()!=Triple::x86_64 && !retainedX86))return false;
   // Bind explicit memory addresses too. Do not choose the register alternative
   // of a constraint which also permits memory.
   for(auto &constraint:assembly->ParseConstraints()) {
@@ -79,9 +81,9 @@ inline bool assemblyMemoryEffectsEligible(llvm::CallBase &call) {
   }
   return true;
 }
-inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &call,unsigned *exitLabels=nullptr) {
+inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &call,unsigned *exitLabels=nullptr,bool retainedX86=false) {
   using namespace llvm;
-  if(!assemblyMemoryEffectsEligible(call))return {};
+  if(!assemblyMemoryEffectsEligible(call,retainedX86))return {};
   auto *assembly=cast<InlineAsm>(call.getCalledOperand());
   asm_lifter::InlineBindings bindings;
   std::string expanded;
@@ -398,8 +400,8 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   if(locked || flagsOnStack || !lockOffsets.empty())return {};
   return effects;
 }
-inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase &call) {
-  unsigned exitLabels=0;auto source=assemblyMemoryEffectsSource(call,&exitLabels);
+inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase &call,bool retainedX86=false) {
+  unsigned exitLabels=0;auto source=assemblyMemoryEffectsSource(call,&exitLabels,retainedX86);
   return source?assemblyMemoryEffectsFromSource(*source,exitLabels):std::nullopt;
 }
 inline llvm::Value *assemblyPointerReadAddress(llvm::CallBase &call,const AssemblyMemoryEffects &effects,

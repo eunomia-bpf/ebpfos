@@ -9,6 +9,7 @@
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
 #include "flexible_storage_extent.h"
+#include "kernel_storage_assembly.h"
 #include "../program_storage.h"
 #include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
@@ -54,7 +55,7 @@ inline KernelStorageUses kernelStorageUses(llvm::Module &module) {
     if(isa<DbgInfoIntrinsic>(instruction))continue;
     if(auto *call=dyn_cast<CallBase>(&instruction))
       if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-        uses.opaque |= !assembly->getAsmString().empty() && !ebpfos::koperationFunction(instruction);
+        uses.opaque |= !kernelStorageAssemblyOperands(*call);
     for(Value *operand:instruction.operands())
       if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
   }

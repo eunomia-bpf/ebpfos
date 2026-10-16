@@ -121,3 +121,10 @@ The October15 [erased-input class](../../experiments/v-verifier/ERASED-OBJECT-IN
 The [generated scheduler caller-storage repair](../../experiments/u-imports/program-storage-20261015/analysis.md) repeats the host packaging error: its initial shared plugins used the executable's non-PIC canonical libbpf archive and failed with `R_X86_64_TPOFF32`. The matched retry uses WK's existing `-l:libbpf.so.1` for both plugin arms. The initial command script and labelled tool-output transcription remain in the raw archive, separately from successful host controls and final KVM loads. This is a prerequisite repair, with no verifier gain attributed to library linkage.
 
 The October16 [scheduler instruction audit](../../experiments/p-asm-files/scheduler-instruction-audit-20261016/analysis.md) finds that the older DIV-family test no longer supplies the compiler's transitive `bpf/btf.h` include or shared libbpf dependencies. Its initial build fails before any test or guest. The repaired test uses `kernel/tools/lib` and the existing `-l:libbpf.so.1 -lelf -lz` shared-link recipe. `divide-controls.log.gz` and `divide-controls-coherent.log.gz` in `results/p-scheduler-code-audit-20261016/` retain the failure and final 200,000-pair host check; neither is a kernel admission or timing result.
+
+The [October16 RT whole-module storage repair](../../experiments/rt-live/storage-analysis.md)
+repeats the non-PIC libbpf TLS relocation failure during plugin construction.
+The standalone control can use the static archive, while the shared plugin
+uses the retained shared library and its runtime path. Keep that failed host
+link separate from the matched compiler replay:328→12 storage refusals, with
+no KVM, module admission or execution claim.

@@ -1,0 +1,95 @@
+# Whole scheduler storage liveness, October 16
+
+**Whole-module functions active together: 0/827.** A matched replay of the
+complete scheduler source unit reduces terminal storage refusals **328→12**:
+316 advance, none are introduced. The historical partial group remains135.
+This is compiler progress, not module admission, activation or a speed result.
+No KVM guest or timing study ran in this step.
+
+Raw: `results/rt-whole-scheduler-storage-20261016-02/`, with the final comparison
+under `retargeted/`. [Counts](storage-data/counts.csv),
+[every refused allocation and binding reason](storage-data/storage.csv),
+[17 liveness controls](storage-data/controls.csv) and
+[evidence records](storage-data/evidence.csv) are committed. The input is the
+[previous complete source link](module-analysis.md), all827 originals plus4
+generated bodies. No admitted subset or function-name exception is selected.
+
+The old storage walk marks all unrecognized nonempty inline assembly opaque,
+so any such instruction prevents retiring unrelated source initializers after
+their owners bind to real native storage. The new C++ rule reuses the existing
+complete MC memory-effect analysis. Every memory access must come from an
+explicit LLVM pointer operand, with no unknown reads/writes, implicit per-CPU
+access or stack-frame assumption. Symbolic/absolute addresses, changed or
+unbound registers, unsupported instructions and module assembly remain opaque.
+Known KOperations retain their existing handling. Compiler-described protected
+calls retain their actual callee and argument operands, like ordinary calls.
+This determines liveness only: no instruction, atomic effect, access bound,
+pointer right, call contract or verifier rule is removed or relaxed.
+
+The normal assembly pass has already retargeted this module to BPF. The first
+candidate therefore leaves328 refusals unchanged: the shared MC analysis
+normally accepts native x86 modules only. The final rule also accepts retained
+x86 source descriptions from the existing `u.original.asm` metadata in a BPF
+module. Unmarked or malformed target assembly remains opaque. All ordinary
+MC-analysis callers keep their original target check by default. The same
+complete decode and operand checks apply after retargeting; assembly text is
+not rewritten to remove a failure.
+
+Both strict pass runs use the exact same 8,254,800-byte scheduler assembly IR,
+registered native ELF/BTF, complete outside declaration list and compiler
+source snapshot. The baseline restores the previous storage header; the
+candidate changes the liveness rule and its shared analysis interface. Both
+stop with the real storage error/SIGABRT, before output/codegen/verification.
+The final candidate also imports six actual native symbol addresses and
+records381 source-only initializers. These are allocation/representation
+records, not extra executed functions or381 independently proved source roots.
+
+The twelve remaining allocations are:
+
+| Binding obligation | Symbols |
+|---|---|
+| Linker-array boundaries, outside the ordinary VAR loop | `__sched_class_highest`, `__sched_class_lowest` |
+| Missing/ambiguous native VAR | `trace_raw_output_sched_switch.__flags`, `sched_core_sysctls`, `sched_fair_sysctls`, `__sched_clock_stable_early`, `task_index_to_char.state_char.7835`, `init_top_pgt`, `off.24409`, `initialized` |
+| Flexible allocation access | `init_mm` |
+| Runtime capture contract | `__ebpfos_captured_runtime_ptr_USER_PTR_MAX` |
+
+The ordinary importer successfully binds all five `sched_class` table objects.
+Its linker-array walk currently runs before that conversion and requires
+existing objects to be declarations; a complete module supplies definitions.
+This ordering is a concrete next repair candidate, not a reason to fabricate
+boundary VARs or relax the existing object/extent checks.
+
+All17 C++ controls preserve their input IR. Explicit pointer and locked-pointer
+MC accesses close liveness; actual global operands stay live. Hidden symbols,
+unbound registers, integer addresses, GS accesses, temporary stack effects,
+calls and unknown instructions stay opaque. Retargeted marked source succeeds;
+unmarked and malformed BPF cases refuse. The existing MC memory-effect suite
+also passes unchanged, including its native-only default and prior footprint,
+per-CPU, changed/indexed-address and literal-byte controls. These host results
+are not Linux execution differentials.
+
+An attempted full-function IR comparison through the existing non-strict
+storage diagnostic CLI reaches a separate LLVM validity failure on its baseline
+and emits no output: a compiler-used entry became a nonzero per-CPU GEP, and
+four unrelated `__pi_*` aliases lost their definitions after native binding.
+The strict pass stops earlier at missing storage. Do not claim a successful
+831-function post-binding comparison or a runtime-ready diagnostic module.
+These expose remaining source-selector packaging defects to repair next.
+
+Host setup failures remain raw: missing libbpf include layout, an incorrect
+LLVM18 attribute-constructor spelling in the new control, and linking non-PIC
+libbpf into a shared plugin. The corrected build uses the retained headers,
+LLVM18's typed attribute API, and the existing shared libbpf with its runtime
+path. None is a verifier rejection. The source snapshots, exact build/replay
+commands and failed commands are retained under the raw run.
+
+Reproduction uses LLVM18 and the retained matching inputs. Build
+`tools/componentizer/native_set/test_kernel_storage_assembly.cpp` and
+`tools/componentizer/indirect_calls/test_asm_memory_effects.cpp` with
+`llvm-config-18 --cxxflags --ldflags --system-libs --libs core passes irreader
+bitwriter x86asmparser x86desc x86disassembler x86info`; link the native-set
+control against libbpf. Build `kernel_global_storage_pass.cpp` as a PIC shared
+plugin with PIC/shared libbpf, then run the normal
+`ebpfos-native-kernel-globals,verify` pass on the complete assembly IR with
+`EBPFOS_TYPE_BTF` and `EBPFOS_NATIVE_SET` set to the matching native inputs.
+`storage_review.py --run RAW --out EXTRACTS` reproduces the comparison CSVs.

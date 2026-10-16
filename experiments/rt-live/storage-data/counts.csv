@@ -1,0 +1,12 @@
+metric,value
+required_originals,827
+source_definitions,831
+before_storage_refusals,328
+after_storage_refusals,12
+advanced,316
+introduced,0
+host_liveness_controls,17
+whole_module_active_together,0
+historical_partial_active_together,135
+new_kvm_calls,0
+new_timing_samples,0

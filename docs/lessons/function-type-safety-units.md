@@ -133,3 +133,13 @@ module at once; a per-function or preparation-only catalog does not describe
 that boundary. Check required definitions after successful compiler stages.
 Packaging all source bodies neither grants write authority nor establishes
 real storage, final ABI closure, verifier admission or all-CPU quiescence.
+
+The [October16 complete scheduler storage replay](../../experiments/rt-live/storage-analysis.md)
+also separates unknown assembly effects from a blanket liveness assumption.
+The existing complete MC analysis can establish that a retained instruction
+names only explicit LLVM pointer operands, even after the normal pass has
+retargeted the module to BPF. Hidden symbols, implicit CPU/stack effects and
+unknown accesses stay opaque; actual global operands stay live. This removes
+316 earlier storage stops without admitting the complete module or granting
+pointer authority. The12 live refusals and later selector retention/alias
+validity defects remain explicit.

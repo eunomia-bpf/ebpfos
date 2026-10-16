@@ -1,0 +1,329 @@
+symbol,before_refused,after_refused,before_reason,after_reason
+.str.17.15557,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_ipi_send_cpu_1086,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_ipi_send_cpumask_1090,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_pelt_cfs_tp_1094,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_pelt_dl_tp_1102,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_pelt_hw_tp_1114,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_pelt_irq_tp_1106,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_pelt_rt_tp_1098,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_pelt_se_tp_1110,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_compute_energy_tp_1138,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_cpu_capacity_tp_1118,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_dl_replenish_tp_1158,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_dl_server_start_tp_1166,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_dl_server_stop_tp_1170,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_dl_throttle_tp_1154,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_dl_update_tp_1162,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_entry_tp_1142,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_exit_tp_1146,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_overutilized_tp_1122,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_set_need_resched_tp_1150,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_set_state_tp_1174,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_update_nr_running_tp_1134,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_util_est_cfs_tp_1126,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCK__tp_func_sched_util_est_se_tp_1130,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_ipi_send_cpu_1087,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_ipi_send_cpumask_1091,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_pelt_cfs_tp_1095,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_pelt_dl_tp_1103,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_pelt_hw_tp_1115,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_pelt_irq_tp_1107,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_pelt_rt_tp_1099,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_pelt_se_tp_1111,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_compute_energy_tp_1139,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_cpu_capacity_tp_1119,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_dl_replenish_tp_1159,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_dl_server_start_tp_1167,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_dl_server_stop_tp_1171,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_dl_throttle_tp_1155,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_dl_update_tp_1163,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_entry_tp_1143,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_exit_tp_1147,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_overutilized_tp_1123,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_set_need_resched_tp_1151,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_set_state_tp_1175,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_update_nr_running_tp_1135,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_util_est_cfs_tp_1127,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___SCT__tp_func_sched_util_est_se_tp_1131,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable____migrate_enable_1189,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___cond_resched_lock_1248,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___cond_resched_rwlock_read_1249,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___cond_resched_rwlock_write_1250,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___init_swait_queue_head_870,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___init_waitqueue_head_895,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7_859,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7_876,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_build_utility__808_247_sched_clock_init_late7_809,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_build_utility__840_950_schedutil_gov_init1_841,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_build_utility__844_641_sched_init_debug7_845,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_core__1225_4682_sched_core_sysctl_init7_1226,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_core__1269_8858_migration_initearly_1270,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___initstub__kmod_fair__823_162_sched_fair_sysctl_init7_824,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___trace_set_current_state_1176,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___trace_set_need_resched_1179,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_ipi_send_cpu_1085,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_ipi_send_cpumask_1089,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_pelt_cfs_tp_1093,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_pelt_dl_tp_1101,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_pelt_hw_tp_1113,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_pelt_irq_tp_1105,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_pelt_rt_tp_1097,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_pelt_se_tp_1109,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_compute_energy_tp_1137,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_cpu_capacity_tp_1117,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_dl_replenish_tp_1157,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_dl_server_start_tp_1165,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_dl_server_stop_tp_1169,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_dl_throttle_tp_1153,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_dl_update_tp_1161,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_entry_tp_1141,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_exit_tp_1145,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_overutilized_tp_1121,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_set_need_resched_tp_1149,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_set_state_tp_1173,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_update_nr_running_tp_1133,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_util_est_cfs_tp_1125,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___traceiter_sched_util_est_se_tp_1129,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_ipi_send_cpu_1084,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_ipi_send_cpumask_1088,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_pelt_cfs_tp_1092,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_pelt_dl_tp_1100,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_pelt_hw_tp_1112,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_pelt_irq_tp_1104,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_pelt_rt_tp_1096,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_pelt_se_tp_1108,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_compute_energy_tp_1136,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_cpu_capacity_tp_1116,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_dl_replenish_tp_1156,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_dl_server_start_tp_1164,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_dl_server_stop_tp_1168,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_dl_throttle_tp_1152,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_dl_update_tp_1160,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_entry_tp_1140,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_exit_tp_1144,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_overutilized_tp_1120,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_set_need_resched_tp_1148,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_set_state_tp_1172,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_update_nr_running_tp_1132,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_util_est_cfs_tp_1124,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___tracepoint_sched_util_est_se_tp_1128,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___var_waitqueue_888,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wait_on_bit_881,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wait_on_bit_lock_884,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_903,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_bit_886,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_locked_904,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_locked_key_905,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_locked_sync_key_907,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_sync_908,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable___wake_up_sync_key_906,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_add_wait_queue_896,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_add_wait_queue_exclusive_897,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_add_wait_queue_priority_898,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_add_wait_queue_priority_exclusive_901,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_autoremove_wake_function_917,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_avenrun_851,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_bit_wait_891,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_bit_wait_io_892,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_bit_wait_timeout_894,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_bit_waitqueue_879,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_complete_854,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_complete_all_855,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_completion_done_869,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_cpufreq_add_update_util_hook_819,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_cpufreq_remove_update_util_hook_823,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_default_wake_function_1246,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_do_wait_intr_913,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_do_wait_intr_irq_914,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_finish_swait_878,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_finish_wait_916,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_housekeeping_affine_964,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_housekeeping_any_cpu_963,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_housekeeping_cpumask_962,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_housekeeping_enabled_958,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_housekeeping_overridden_956,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_housekeeping_test_cpu_966,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_init_wait_entry_911,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_init_wait_var_entry_889,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_io_schedule_1252,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_io_schedule_timeout_1251,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_kernel_cpustat_1236,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_kick_process_1199,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_kstat_1235,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_local_clock_811,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_migrate_disable_1190,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_migrate_enable_1191,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_out_of_line_wait_on_bit_882,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_out_of_line_wait_on_bit_lock_885,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_out_of_line_wait_on_bit_timeout_883,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_play_idle_precise_857,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_preempt_schedule_1244,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_preempt_schedule_notrace_1245,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_prepare_to_swait_event_875,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_prepare_to_swait_exclusive_874,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_prepare_to_wait_909,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_prepare_to_wait_event_912,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_prepare_to_wait_exclusive_910,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_remove_wait_queue_902,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_clock_807,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_clock_cpu_813,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_clock_idle_sleep_event_814,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_clock_idle_wakeup_event_815,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_set_fifo_922,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_set_fifo_low_923,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_set_normal_924,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_setattr_nocheck_921,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_show_task_1256,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_sched_smt_present_935,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_schedule_1243,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_set_cpus_allowed_ptr_1196,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_set_user_nice_905,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_single_task_running_1232,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_swake_up_all_873,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_swake_up_locked_871,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_swake_up_one_872,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_task_cputime_adjusted_874,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_try_wait_for_completion_867,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_857,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_interruptible_861,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_interruptible_timeout_862,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_io_859,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_io_timeout_860,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_killable_863,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_killable_timeout_865,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_state_864,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_for_completion_timeout_858,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wait_woken_919,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wake_bit_function_880,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wake_up_bit_887,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wake_up_process_1224,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_wake_up_var_890,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_woken_wake_function_920,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_yield_946,True,False,missing or ambiguous image VAR,source initializer only
+__UNIQUE_ID_addressable_yield_to_951,True,False,missing or ambiguous image VAR,source initializer only
+__cpuidle_text_end,True,False,missing or ambiguous image VAR,live kernel symbol address
+__cpuidle_text_start,True,False,missing or ambiguous image VAR,live kernel symbol address
+__ebpfos_captured_runtime_ptr_USER_PTR_MAX,True,True,unproved runtime capture,unproved runtime capture
+__event_ipi_send_cpu,True,False,no persistent allocation,source initializer only
+__event_ipi_send_cpumask,True,False,no persistent allocation,source initializer only
+__event_sched_kthread_stop,True,False,no persistent allocation,source initializer only
+__event_sched_kthread_stop_ret,True,False,no persistent allocation,source initializer only
+__event_sched_kthread_work_execute_end,True,False,no persistent allocation,source initializer only
+__event_sched_kthread_work_execute_start,True,False,no persistent allocation,source initializer only
+__event_sched_kthread_work_queue_work,True,False,no persistent allocation,source initializer only
+__event_sched_migrate_task,True,False,no persistent allocation,source initializer only
+__event_sched_pi_setprio,True,False,no persistent allocation,source initializer only
+__event_sched_prepare_exec,True,False,no persistent allocation,source initializer only
+__event_sched_process_exec,True,False,no persistent allocation,source initializer only
+__event_sched_process_exit,True,False,no persistent allocation,source initializer only
+__event_sched_process_fork,True,False,no persistent allocation,source initializer only
+__event_sched_process_free,True,False,no persistent allocation,source initializer only
+__event_sched_process_wait,True,False,no persistent allocation,source initializer only
+__event_sched_stat_runtime,True,False,no persistent allocation,source initializer only
+__event_sched_switch,True,False,no persistent allocation,source initializer only
+__event_sched_wait_task,True,False,no persistent allocation,source initializer only
+__event_sched_wake_idle_without_ipi,True,False,no persistent allocation,source initializer only
+__event_sched_wakeup,True,False,no persistent allocation,source initializer only
+__event_sched_wakeup_new,True,False,no persistent allocation,source initializer only
+__event_sched_waking,True,False,no persistent allocation,source initializer only
+__lock_text_end,True,False,missing or ambiguous image VAR,live kernel symbol address
+__lock_text_start,True,False,missing or ambiguous image VAR,live kernel symbol address
+__sched_class_highest,True,True,not processed,not processed
+__sched_class_lowest,True,True,not processed,not processed
+__sched_clock_stable_early,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+__sched_text_end,True,False,missing or ambiguous image VAR,live kernel symbol address
+__sched_text_start,True,False,missing or ambiguous image VAR,live kernel symbol address
+__setup_housekeeping_isolcpus_setup,True,False,no persistent allocation,source initializer only
+__setup_housekeeping_nohz_full_setup,True,False,no persistent allocation,source initializer only
+__setup_sched_debug_setup,True,False,no persistent allocation,source initializer only
+__setup_setup_proxy_exec,True,False,no persistent allocation,source initializer only
+__setup_setup_relax_domain_level,True,False,no persistent allocation,source initializer only
+__setup_setup_resched_latency_warn_ms,True,False,no persistent allocation,source initializer only
+__setup_setup_sched_thermal_decay_shift,True,False,no persistent allocation,source initializer only
+__setup_str_housekeeping_isolcpus_setup,True,False,no persistent allocation,source initializer only
+__setup_str_housekeeping_nohz_full_setup,True,False,no persistent allocation,source initializer only
+__setup_str_sched_debug_setup,True,False,no persistent allocation,source initializer only
+__setup_str_setup_proxy_exec,True,False,no persistent allocation,source initializer only
+__setup_str_setup_relax_domain_level,True,False,no persistent allocation,source initializer only
+__setup_str_setup_resched_latency_warn_ms,True,False,no persistent allocation,source initializer only
+__setup_str_setup_sched_thermal_decay_shift,True,False,no persistent allocation,source initializer only
+__tpstrtab_cpu_idle,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_ipi_send_cpu,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_ipi_send_cpumask,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_pelt_cfs_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_pelt_dl_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_pelt_hw_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_pelt_irq_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_pelt_rt_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_pelt_se_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_compute_energy_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_cpu_capacity_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_dl_replenish_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_dl_server_start_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_dl_server_stop_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_dl_throttle_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_dl_update_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_entry_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_exit_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_kthread_stop,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_kthread_stop_ret,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_kthread_work_execute_end,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_kthread_work_execute_start,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_kthread_work_queue_work,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_migrate_task,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_overutilized_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_pi_setprio,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_prepare_exec,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_process_exec,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_process_exit,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_process_fork,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_process_free,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_process_wait,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_set_need_resched_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_set_state_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_stat_runtime,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_switch,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_update_nr_running_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_util_est_cfs_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_util_est_se_tp,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_wait_task,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_wake_idle_without_ipi,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_wakeup,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_wakeup_new,True,False,missing or ambiguous image VAR,source initializer only
+__tpstrtab_sched_waking,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_ipi_send_cpu,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_ipi_send_cpumask,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_pelt_cfs_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_pelt_dl_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_pelt_hw_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_pelt_irq_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_pelt_rt_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_pelt_se_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_compute_energy_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_cpu_capacity_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_dl_replenish_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_dl_server_start_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_dl_server_stop_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_dl_throttle_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_dl_update_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_entry_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_exit_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_overutilized_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_set_need_resched_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_set_state_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_update_nr_running_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_util_est_cfs_tp,True,False,missing or ambiguous image VAR,source initializer only
+__trace_check_sched_util_est_se_tp,True,False,missing or ambiguous image VAR,source initializer only
+gdt_page,True,False,not processed,source initializer only
+init_files,True,False,source layout mismatch,source initializer only
+init_mm,True,True,unproved flexible allocation access,unproved flexible allocation access
+init_struct_pid,True,False,missing or ambiguous image VAR,source initializer only
+init_top_pgt,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+initialized,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+next_early_pgt,True,False,no persistent allocation,source initializer only
+off.24409,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+sched_core_sysctls,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+sched_fair_sysctls,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+task_index_to_char.state_char.7835,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
+trace_raw_output_sched_switch.__flags,True,True,missing or ambiguous image VAR,missing or ambiguous image VAR
