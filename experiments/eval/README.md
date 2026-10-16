@@ -42,6 +42,14 @@ results/ev-eval-20261016-16 --prefix source`, followed by
 `python3 experiments/eval/source_preparation_report.py --raw
 results/ev-eval-20261016-16 --refused results/ev-eval-20261016-16-refused`.
 
+After result commit `2335df7ec` reached origin/main, cleanup archived and
+byte-checked3,850 component/manifest files plus246 other inputs/tools, including
+the unsuccessful guest and both full-source builds. Only
+`.build/ev-eval-20261016-16` was removed:4,110 files,667MB logical/679MB allocated.
+All raw output, complete-source IR, configured headers, executed inputs and
+reader dependencies remain under the cited results directories. Borrowed RT
+images/objects and SDK remain. [Cleanup counts](source-cleanup.csv).
+
 ## Previous retained-process experiment
 
 [Five paper questions](../../docs/paper/STATUS.md) now include a **single retained
