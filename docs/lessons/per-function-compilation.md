@@ -712,3 +712,6 @@ The [RT278 WK intake readback](../history/wk-runs/wk-sched-linked-gap-20261016T1
 
 
 The [complete dispatch handoff/CSV](../history/wk-runs/wk-dispatch-catalog-20261016T143517Z/analysis.md) measures8459 registered IDs,8194 compiler declarations/8418 source mappings and19764 initialized native callables on the same image. These are distinct populations, not additional original eBPF admissions. All1085 added compiler exports and69 prior argument contracts survive the declaration readback; the4CPU/4GiB bootstrap adds0 original-body verification or linking credit.
+
+
+The [SCH279 WK readback](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/linked-279/analysis.md) follows the two I/O wrappers past the source ABI repair into independently named wait_for_common_io checks at36/37, where real stack wait-node stores still fail BTF pointer typing. update_deadline links in that SCH graph/image while its earlier RT graph/image retains a genuine avg_vruntime refusal. Neither producer result overrides the other contract or supplies an isolated causal admission gain; keep the exact graph/image and check stage with each observation.
