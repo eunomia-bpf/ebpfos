@@ -1,0 +1,9 @@
+control,compacted
+private,True
+selected,False
+strong,False
+source-contract,False
+address-taken,False
+pointer-tail,False
+used-tail,False
+idempotent,False

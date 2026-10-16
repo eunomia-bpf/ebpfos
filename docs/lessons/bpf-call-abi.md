@@ -844,3 +844,23 @@ original source write owner before temporarily renaming a packed body, so
 inlining does not relabel copied stores as a nonexistent `.packed` owner.
 The host writer/control cases retain that metadata and complete return/state
 comparisons; kernel admission/execution are separately scoped.
+
+RT's [private-call compaction/CSVs](../../experiments/rt-live/private-arguments-analysis.md)
+uses the same distinction on October16: generated readers carry four dead
+scalar formals beyond their used pointer. Direct native-entry binding removed
+framework dispatch, but all35 reader sites still materialized those unused
+arguments. The C++ pass removes only unused scalar tails of closed linkonce-ODR
+helpers and updates both physical calls and debug prototypes; selected exports,
+source/authority metadata, pointer tails and escaping addresses stay protected.
+Simply applying LLVM deadargelim leaves the original five-argument debug type
+marked DW_CC_nocall, so it is insufficient for a globally callable checked BTF
+interface without matching prototype handling. The diagnostic IR is retained.
+
+Actual KVM JITs remove140 static zeroings across10 roots while17 helper bodies
+stay byte-identical. Both181-entry sets switch and restore, including eight
+normal-path objects with equal code/fields but different BTF/debug metadata.
+Rechecking those actual objects in KVM preserves the metadata distinction.
+Eight compiler controls and4,097 host return/state pairs are diagnostics;
+all-function execution, Linux per-function differentials and nanosecond savings
+remain unmeasured. This repairs private argument setup without inlining reads
+whose loaded-pointer provenance remains unproved.

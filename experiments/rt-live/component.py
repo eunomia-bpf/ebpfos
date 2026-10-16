@@ -21,6 +21,7 @@ def main():
     p.add_argument('--publication-pass',type=Path)
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--register-entry',type=Path,help='restore packet roots to checked native registers before C export')
+    p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
     p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
@@ -34,6 +35,9 @@ def main():
     if not a.register_entry and a.entry_abi:
         installed=a.entry_abi.with_name('register-entry')
         if installed.is_file():a.register_entry=installed
+    if not a.private_arguments and a.entry_abi:
+        installed=a.entry_abi.with_name('private-arguments')
+        if installed.is_file():a.private_arguments=installed
     if any([a.image_link,a.source_btf,a.field_relocator]) and not all([a.image_link,a.source_btf,a.field_relocator]):
         p.error('image-link, source-btf and field-relocator are required together')
     if bool(a.entry_abi)!=bool(a.entry_sites) or (a.entry_abi and not a.driver):
@@ -90,6 +94,10 @@ def main():
             # Keep the compiler's checked loop gates intact. simplifycfg can
             # merge their continuation blocks, defeating the structural audit.
             command('c-library'+suffix,['opt-18','-passes=globaldce,verify',exported,'-o',library])
+        if a.private_arguments:
+            members=w/('private-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
+            source=library;library=w/('private-library'+suffix+'.bc')
+            command('private-arguments'+suffix,[a.private_arguments.resolve(),source,members,library,w/('private-report'+suffix+'.json')])
         if a.publication_pass:
             source=library
             library=w/('component-contracts'+suffix+'.bc')

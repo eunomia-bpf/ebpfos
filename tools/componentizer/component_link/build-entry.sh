@@ -6,7 +6,7 @@ mkdir -p "$output"
 cxx=${CXX:-clang++-18}
 llvm_config=${LLVM_CONFIG:-llvm-config-18}
 kernel=${KERNEL_SRC:-$root/kernel}
-for source in entry_abi entry_points register_entry; do
+for source in entry_abi entry_points register_entry private_arguments; do
  name=$(printf '%s' "$source" | tr _ -)
  "$cxx" "$root/tools/componentizer/component_link/$source.cpp" \
   -I"$kernel/include/uapi" -I"$kernel/tools/lib" -I"$kernel/tools/include" \

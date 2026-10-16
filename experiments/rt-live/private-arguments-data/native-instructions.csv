@@ -1,0 +1,206 @@
+function,offset,bytes,opcode,operands
+sd_degenerate,0,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+sd_degenerate,5,48 89 f9,mov,"%rdi,%rcx"
+sd_degenerate,8,0f b6 bf a8 00 00 00,movzbl,"0xa8(%rdi),%edi"
+sd_degenerate,15,e8 9c fd f7 ff,call,ffffffff81205f40 <__sw_hweight64>
+sd_degenerate,20,48 89 c2,mov,"%rax,%rdx"
+sd_degenerate,23,b8 01 00 00 00,mov,"$0x1,%eax"
+sd_degenerate,28,83 fa 01,cmp,"$0x1,%edx"
+sd_degenerate,31,74 16,je,ffffffff812861c7 <sd_degenerate+0x37>
+sd_degenerate,33,8b 51 3c,mov,"0x3c(%rcx),%edx"
+sd_degenerate,36,f7 c2 ef 3f 00 00,test,"$0x3fef,%edx"
+sd_degenerate,42,74 0c,je,ffffffff812861c8 <sd_degenerate+0x38>
+sd_degenerate,44,48 8b 49 10,mov,"0x10(%rcx),%rcx"
+sd_degenerate,48,31 c0,xor,"%eax,%eax"
+sd_degenerate,50,48 3b 09,cmp,"(%rcx),%rcx"
+sd_degenerate,53,74 01,je,ffffffff812861c8 <sd_degenerate+0x38>
+sd_degenerate,55,c3,ret,
+sd_degenerate,56,31 c0,xor,"%eax,%eax"
+sd_degenerate,58,f6 c2 10,test,"$0x10,%dl"
+sd_degenerate,61,0f 94 c0,sete,%al
+sd_degenerate,64,c3,ret,
+count_mounts,0,f3 0f 1e fa,endbr64,
+count_mounts,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+count_mounts,9,8b 15 35 01 a4 00,mov,"0xa40135(%rip),%edx        # ffffffff81cec5b4 <sysctl_mount_max>"
+count_mounts,15,b8 e4 ff ff ff,mov,"$0xffffffe4,%eax"
+count_mounts,20,2b 97 58 01 00 00,sub,"0x158(%rdi),%edx"
+count_mounts,26,76 58,jbe,ffffffff812ac4e4 <count_mounts+0x74>
+count_mounts,28,8b 8f 5c 01 00 00,mov,"0x15c(%rdi),%ecx"
+count_mounts,34,29 ca,sub,"%ecx,%edx"
+count_mounts,36,76 4e,jbe,ffffffff812ac4e4 <count_mounts+0x74>
+count_mounts,38,41 b8 00 00 00 00,mov,"$0x0,%r8d"
+count_mounts,44,48 85 f6,test,"%rsi,%rsi"
+count_mounts,47,74 37,je,ffffffff812ac4d8 <count_mounts+0x68>
+count_mounts,49,45 31 c0,xor,"%r8d,%r8d"
+count_mounts,52,49 89 f1,mov,"%rsi,%r9"
+count_mounts,55,41 ff c0,inc,%r8d
+count_mounts,58,4d 8d 59 60,lea,"0x60(%r9),%r11"
+count_mounts,62,4d 8b 51 60,mov,"0x60(%r9),%r10"
+count_mounts,66,4d 39 da,cmp,"%r11,%r10"
+count_mounts,69,75 13,jne,ffffffff812ac4ca <count_mounts+0x5a>
+count_mounts,71,49 39 f1,cmp,"%rsi,%r9"
+count_mounts,74,74 17,je,ffffffff812ac4d3 <count_mounts+0x63>
+count_mounts,76,4d 8b 51 70,mov,"0x70(%r9),%r10"
+count_mounts,80,4d 8b 49 10,mov,"0x10(%r9),%r9"
+count_mounts,84,4d 8d 59 60,lea,"0x60(%r9),%r11"
+count_mounts,88,eb e8,jmp,ffffffff812ac4b2 <count_mounts+0x42>
+count_mounts,90,49 83 c2 90,add,"$0xffffffffffffff90,%r10"
+count_mounts,94,4d 89 d1,mov,"%r10,%r9"
+count_mounts,97,75 d4,jne,ffffffff812ac4a7 <count_mounts+0x37>
+count_mounts,99,41 39 d0,cmp,"%edx,%r8d"
+count_mounts,102,77 0c,ja,ffffffff812ac4e4 <count_mounts+0x74>
+count_mounts,104,41 01 c8,add,"%ecx,%r8d"
+count_mounts,107,44 89 87 5c 01 00 00,mov,"%r8d,0x15c(%rdi)"
+count_mounts,114,31 c0,xor,"%eax,%eax"
+count_mounts,116,c3,ret,
+pid_delete_dentry,0,f3 0f 1e fa,endbr64,
+pid_delete_dentry,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+pid_delete_dentry,9,48 8b 47 30,mov,"0x30(%rdi),%rax"
+pid_delete_dentry,13,48 8b 48 b8,mov,"-0x48(%rax),%rcx"
+pid_delete_dentry,17,31 c0,xor,"%eax,%eax"
+pid_delete_dentry,19,48 83 79 30 00,cmpq,"$0x0,0x30(%rcx)"
+pid_delete_dentry,24,0f 94 c0,sete,%al
+pid_delete_dentry,27,c3,ret,
+recalc_sigpending_tsk,0,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+recalc_sigpending_tsk,5,f6 87 fa 03 00 00 9a,testb,"$0x9a,0x3fa(%rdi)"
+recalc_sigpending_tsk,12,75 20,jne,ffffffff8130bf3e <recalc_sigpending_tsk+0x2e>
+recalc_sigpending_tsk,14,48 8b 87 e0 05 00 00,mov,"0x5e0(%rdi),%rax"
+recalc_sigpending_tsk,21,48 f7 d0,not,%rax
+recalc_sigpending_tsk,24,48 85 87 08 06 00 00,test,"%rax,0x608(%rdi)"
+recalc_sigpending_tsk,31,75 0d,jne,ffffffff8130bf3e <recalc_sigpending_tsk+0x2e>
+recalc_sigpending_tsk,33,48 8b 8f d0 05 00 00,mov,"0x5d0(%rdi),%rcx"
+recalc_sigpending_tsk,40,48 85 41 50,test,"%rax,0x50(%rcx)"
+recalc_sigpending_tsk,44,74 07,je,ffffffff8130bf45 <recalc_sigpending_tsk+0x35>
+recalc_sigpending_tsk,46,f0 80 0f 02,lock,"orb $0x2,(%rdi)"
+recalc_sigpending_tsk,50,b0 01,mov,"$0x1,%al"
+recalc_sigpending_tsk,52,c3,ret,
+recalc_sigpending_tsk,53,31 c0,xor,"%eax,%eax"
+recalc_sigpending_tsk,55,c3,ret,
+apic_ack_irq,0,f3 0f 1e fa,endbr64,
+apic_ack_irq,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+apic_ack_irq,9,48 8b 47 10,mov,"0x10(%rdi),%rax"
+apic_ack_irq,13,f6 40 01 01,testb,"$0x1,0x1(%rax)"
+apic_ack_irq,17,0f 84 51 2e 2a 00,je,ffffffff815db8e8 <__SCT__apic_call_eoi>
+apic_ack_irq,23,e8 74 00 00 00,call,ffffffff81338b10 <__irq_move_irq>
+apic_ack_irq,28,e9 47 2e 2a 00,jmp,ffffffff815db8e8 <__SCT__apic_call_eoi>
+group_balance_cpu,0,f3 0f 1e fa,endbr64,
+group_balance_cpu,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+group_balance_cpu,9,48 8b 47 18,mov,"0x18(%rdi),%rax"
+group_balance_cpu,13,0f b6 40 30,movzbl,"0x30(%rax),%eax"
+group_balance_cpu,17,48 85 c0,test,"%rax,%rax"
+group_balance_cpu,20,74 06,je,ffffffff8133d64c <group_balance_cpu+0x1c>
+group_balance_cpu,22,f3 48 0f bc c0,tzcnt,"%rax,%rax"
+group_balance_cpu,27,c3,ret,
+group_balance_cpu,28,b8 08 00 00 00,mov,"$0x8,%eax"
+group_balance_cpu,33,c3,ret,
+i8042_aux_write,0,f3 0f 1e fa,endbr64,
+i8042_aux_write,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+i8042_aux_write,9,50,push,%rax
+i8042_aux_write,10,48 8d 44 24 07,lea,"0x7(%rsp),%rax"
+i8042_aux_write,15,40 88 30,mov,"%sil,(%rax)"
+i8042_aux_write,18,48 8b 0f,mov,"(%rdi),%rcx"
+i8042_aux_write,21,0f be 49 0e,movsbl,"0xe(%rcx),%ecx"
+i8042_aux_write,25,8d 91 90 10 00 00,lea,"0x1090(%rcx),%edx"
+i8042_aux_write,31,83 f9 ff,cmp,"$0xffffffff,%ecx"
+i8042_aux_write,34,be d4 10 00 00,mov,"$0x10d4,%esi"
+i8042_aux_write,39,0f 45 f2,cmovne,"%edx,%esi"
+i8042_aux_write,42,48 89 c7,mov,"%rax,%rdi"
+i8042_aux_write,45,e8 ce f4 ff ff,call,ffffffff81426c30 <i8042_command>
+i8042_aux_write,50,59,pop,%rcx
+i8042_aux_write,51,c3,ret,
+tracefs_d_revalidate,0,f3 0f 1e fa,endbr64,
+tracefs_d_revalidate,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+tracefs_d_revalidate,9,48 8b 42 78,mov,"0x78(%rdx),%rax"
+tracefs_d_revalidate,13,48 85 c0,test,"%rax,%rax"
+tracefs_d_revalidate,16,74 09,je,ffffffff814885db <tracefs_d_revalidate+0x1b>
+tracefs_d_revalidate,18,8b 40 50,mov,"0x50(%rax),%eax"
+tracefs_d_revalidate,21,f7 d0,not,%eax
+tracefs_d_revalidate,23,83 e0 01,and,"$0x1,%eax"
+tracefs_d_revalidate,26,c3,ret,
+tracefs_d_revalidate,27,b8 01 00 00 00,mov,"$0x1,%eax"
+tracefs_d_revalidate,32,c3,ret,
+is_mergeable_anon_vma,0,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+is_mergeable_anon_vma,5,c1 e6 04,shl,"$0x4,%esi"
+is_mergeable_anon_vma,8,48 8b 44 3e 10,mov,"0x10(%rsi,%rdi,1),%rax"
+is_mergeable_anon_vma,13,48 8b 48 40,mov,"0x40(%rax),%rcx"
+is_mergeable_anon_vma,17,48 8b 57 58,mov,"0x58(%rdi),%rdx"
+is_mergeable_anon_vma,21,48 85 c9,test,"%rcx,%rcx"
+is_mergeable_anon_vma,24,75 4d,jne,ffffffff8149bfd7 <is_mergeable_anon_vma+0x67>
+is_mergeable_anon_vma,26,48 85 d2,test,"%rdx,%rdx"
+is_mergeable_anon_vma,29,74 48,je,ffffffff8149bfd7 <is_mergeable_anon_vma+0x67>
+is_mergeable_anon_vma,31,48 8b 47 18,mov,"0x18(%rdi),%rax"
+is_mergeable_anon_vma,35,48 8b 4f 78,mov,"0x78(%rdi),%rcx"
+is_mergeable_anon_vma,39,48 85 c0,test,"%rax,%rax"
+is_mergeable_anon_vma,42,74 1a,je,ffffffff8149bfb6 <is_mergeable_anon_vma+0x46>
+is_mergeable_anon_vma,44,48 83 78 40 00,cmpq,"$0x0,0x40(%rax)"
+is_mergeable_anon_vma,49,74 13,je,ffffffff8149bfb6 <is_mergeable_anon_vma+0x46>
+is_mergeable_anon_vma,51,48 8d 70 30,lea,"0x30(%rax),%rsi"
+is_mergeable_anon_vma,55,48 8b 50 30,mov,"0x30(%rax),%rdx"
+is_mergeable_anon_vma,59,48 39 f2,cmp,"%rsi,%rdx"
+is_mergeable_anon_vma,62,74 49,je,ffffffff8149bff9 <is_mergeable_anon_vma+0x89>
+is_mergeable_anon_vma,64,48 3b 50 38,cmp,"0x38(%rax),%rdx"
+is_mergeable_anon_vma,68,75 43,jne,ffffffff8149bff9 <is_mergeable_anon_vma+0x89>
+is_mergeable_anon_vma,70,b0 01,mov,"$0x1,%al"
+is_mergeable_anon_vma,72,48 85 c9,test,"%rcx,%rcx"
+is_mergeable_anon_vma,75,74 3e,je,ffffffff8149bffb <is_mergeable_anon_vma+0x8b>
+is_mergeable_anon_vma,77,48 83 79 40 00,cmpq,"$0x0,0x40(%rcx)"
+is_mergeable_anon_vma,82,74 37,je,ffffffff8149bffb <is_mergeable_anon_vma+0x8b>
+is_mergeable_anon_vma,84,48 8d 51 30,lea,"0x30(%rcx),%rdx"
+is_mergeable_anon_vma,88,48 8b 41 30,mov,"0x30(%rcx),%rax"
+is_mergeable_anon_vma,92,48 39 d0,cmp,"%rdx,%rax"
+is_mergeable_anon_vma,95,74 28,je,ffffffff8149bff9 <is_mergeable_anon_vma+0x89>
+is_mergeable_anon_vma,97,48 3b 41 38,cmp,"0x38(%rcx),%rax"
+is_mergeable_anon_vma,101,eb 28,jmp,ffffffff8149bfff <is_mergeable_anon_vma+0x8f>
+is_mergeable_anon_vma,103,48 85 c9,test,"%rcx,%rcx"
+is_mergeable_anon_vma,106,74 20,je,ffffffff8149bffc <is_mergeable_anon_vma+0x8c>
+is_mergeable_anon_vma,108,48 85 d2,test,"%rdx,%rdx"
+is_mergeable_anon_vma,111,75 1b,jne,ffffffff8149bffc <is_mergeable_anon_vma+0x8c>
+is_mergeable_anon_vma,113,48 85 c0,test,"%rax,%rax"
+is_mergeable_anon_vma,116,74 1d,je,ffffffff8149c003 <is_mergeable_anon_vma+0x93>
+is_mergeable_anon_vma,118,48 8d 50 30,lea,"0x30(%rax),%rdx"
+is_mergeable_anon_vma,122,48 8b 48 30,mov,"0x30(%rax),%rcx"
+is_mergeable_anon_vma,126,48 39 d1,cmp,"%rdx,%rcx"
+is_mergeable_anon_vma,129,74 06,je,ffffffff8149bff9 <is_mergeable_anon_vma+0x89>
+is_mergeable_anon_vma,131,48 3b 48 38,cmp,"0x38(%rax),%rcx"
+is_mergeable_anon_vma,135,eb 06,jmp,ffffffff8149bfff <is_mergeable_anon_vma+0x8f>
+is_mergeable_anon_vma,137,31 c0,xor,"%eax,%eax"
+is_mergeable_anon_vma,139,c3,ret,
+is_mergeable_anon_vma,140,48 39 ca,cmp,"%rcx,%rdx"
+is_mergeable_anon_vma,143,0f 94 c0,sete,%al
+is_mergeable_anon_vma,146,c3,ret,
+is_mergeable_anon_vma,147,b0 01,mov,"$0x1,%al"
+is_mergeable_anon_vma,149,c3,ret,
+vfs_statx_path,0,f3 0f 1e fa,endbr64,
+vfs_statx_path,4,0f 1f 44 00 00,nopl,"0x0(%rax,%rax,1)"
+vfs_statx_path,9,55,push,%rbp
+vfs_statx_path,10,41 56,push,%r14
+vfs_statx_path,12,53,push,%rbx
+vfs_statx_path,13,89 cd,mov,"%ecx,%ebp"
+vfs_statx_path,15,48 89 d3,mov,"%rdx,%rbx"
+vfs_statx_path,18,89 f1,mov,"%esi,%ecx"
+vfs_statx_path,20,49 89 fe,mov,"%rdi,%r14"
+vfs_statx_path,23,48 89 d6,mov,"%rdx,%rsi"
+vfs_statx_path,26,89 ea,mov,"%ebp,%edx"
+vfs_statx_path,28,e8 ef 2a ff ff,call,ffffffff814a5a70 <vfs_getattr_nosec>
+vfs_statx_path,33,85 c0,test,"%eax,%eax"
+vfs_statx_path,35,75 40,jne,ffffffff814b2fc5 <vfs_statx_path+0x65>
+vfs_statx_path,37,0f ba e5 0e,bt,"$0xe,%ebp"
+vfs_statx_path,41,49 8b 0e,mov,"(%r14),%rcx"
+vfs_statx_path,44,72 0e,jb,ffffffff814b2f9c <vfs_statx_path+0x3c>
+vfs_statx_path,46,48 63 89 ec 00 00 00,movslq,"0xec(%rcx),%rcx"
+vfs_statx_path,53,ba 00 10 00 00,mov,"$0x1000,%edx"
+vfs_statx_path,58,eb 0c,jmp,ffffffff814b2fa8 <vfs_statx_path+0x48>
+vfs_statx_path,60,48 8b 89 f0 00 00 00,mov,"0xf0(%rcx),%rcx"
+vfs_statx_path,67,ba 00 40 00 00,mov,"$0x4000,%edx"
+vfs_statx_path,72,48 89 8b 88 00 00 00,mov,"%rcx,0x88(%rbx)"
+vfs_statx_path,79,09 13,or,"%edx,(%rbx)"
+vfs_statx_path,81,49 8b 0e,mov,"(%r14),%rcx"
+vfs_statx_path,84,48 8b 09,mov,"(%rcx),%rcx"
+vfs_statx_path,87,49 3b 4e 08,cmp,"0x8(%r14),%rcx"
+vfs_statx_path,91,75 04,jne,ffffffff814b2fc1 <vfs_statx_path+0x61>
+vfs_statx_path,93,80 4b 11 20,orb,"$0x20,0x11(%rbx)"
+vfs_statx_path,97,80 4b 19 20,orb,"$0x20,0x19(%rbx)"
+vfs_statx_path,101,5b,pop,%rbx
+vfs_statx_path,102,41 5e,pop,%r14
+vfs_statx_path,104,5d,pop,%rbp
+vfs_statx_path,105,c3,ret,

@@ -1,0 +1,152 @@
+root,function,change,before,after
+sd_degenerate,__ebpfos_read_64_a8,replace,jne local+-18446744072099026536,jne local+-18446744072099026456
+sd_degenerate,__ebpfos_read_64_a8,replace,ja local+-18446744072099026536,ja local+-18446744072099026456
+sd_degenerate,__ebpfos_read_64_a8,replace,jmp local+-18446744072099026536,jmp local+-18446744072099026456
+sd_degenerate,__ebpfos_read_32_a4,replace,jne local+-18446744072099026656,jne local+-18446744072099026596
+sd_degenerate,__ebpfos_read_32_a4,replace,ja local+-18446744072099026656,ja local+-18446744072099026596
+sd_degenerate,__ebpfos_read_32_a4,replace,jmp local+-18446744072099026656,jmp local+-18446744072099026596
+sd_degenerate,sd_degenerate,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+sd_degenerate,sd_degenerate,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+sd_degenerate,sd_degenerate,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+sd_degenerate,sd_degenerate,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+group_balance_cpu,__ebpfos_read_64_a8,replace,jne local+-18446744072099027984,jne local+-18446744072099027808
+group_balance_cpu,__ebpfos_read_64_a8,replace,ja local+-18446744072099027984,ja local+-18446744072099027808
+group_balance_cpu,__ebpfos_read_64_a8,replace,jmp local+-18446744072099027984,jmp local+-18446744072099027808
+group_balance_cpu,group_balance_cpu,replace,jne local+-18446744072099027824,jne local+-18446744072099027684
+group_balance_cpu,group_balance_cpu,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+group_balance_cpu,group_balance_cpu,replace,jne local+-18446744072099027824,jne local+-18446744072099027684
+group_balance_cpu,group_balance_cpu,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+group_balance_cpu,group_balance_cpu,replace,je local+-18446744072099027824,je local+-18446744072099027684
+apic_ack_irq,apic_ack_irq,replace,jne local+-18446744072099030760,jne local+-18446744072099030240
+apic_ack_irq,apic_ack_irq,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+apic_ack_irq,apic_ack_irq,replace,je local+-18446744072099030760,je local+-18446744072099030240
+apic_ack_irq,__ebpfos_read_32_a8,replace,jne local+-18446744072099030872,jne local+-18446744072099030368
+apic_ack_irq,__ebpfos_read_32_a8,replace,ja local+-18446744072099030872,ja local+-18446744072099030368
+apic_ack_irq,__ebpfos_read_32_a8,replace,jmp local+-18446744072099030872,jmp local+-18446744072099030368
+count_mounts,__ebpfos_read_64_a8,replace,jne local+-18446744072099034012,jne local+-18446744072099032904
+count_mounts,__ebpfos_read_64_a8,replace,ja local+-18446744072099034012,ja local+-18446744072099032904
+count_mounts,__ebpfos_read_64_a8,replace,jmp local+-18446744072099034012,jmp local+-18446744072099032904
+count_mounts,count_mounts,replace,ja local+-18446744072099033508,ja local+-18446744072099032460
+count_mounts,count_mounts,replace,jmp local+-18446744072099033508,jmp local+-18446744072099032460
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,jbe local+-18446744072099033508,jbe local+-18446744072099032460
+count_mounts,count_mounts,replace,jbe local+-18446744072099033508,jbe local+-18446744072099032460
+count_mounts,count_mounts,replace,je local+-18446744072099033508,je local+-18446744072099032460
+count_mounts,count_mounts,insert,,"mov -0x8(%rbp),%edi; add $0x1,%edi; mov %edi,-0x8(%rbp)"
+count_mounts,count_mounts,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+count_mounts,count_mounts,delete,"mov -0x8(%rbp),%edi; add $0x1,%edi; mov %edi,-0x8(%rbp)",
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,je local+-18446744072099033508,je local+-18446744072099032460
+count_mounts,count_mounts,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+count_mounts,count_mounts,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,je local+-18446744072099033508,je local+-18446744072099032460
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,jmp local+-18446744072099033508; jmp local+-18446744072099033508; jmp local+-18446744072099033508,jmp local+-18446744072099032460; jmp local+-18446744072099032460; jmp local+-18446744072099032460
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,je local+-18446744072099033508,je local+-18446744072099032460
+count_mounts,count_mounts,replace,je local+-18446744072099033508,je local+-18446744072099032460
+count_mounts,count_mounts,replace,jne local+-18446744072099033508,jne local+-18446744072099032460
+count_mounts,count_mounts,replace,jmp local+-18446744072099033508; jmp local+-18446744072099033508,jmp local+-18446744072099032460; jmp local+-18446744072099032460
+count_mounts,count_mounts,replace,jmp local+-18446744072099033508,jmp local+-18446744072099032460
+count_mounts,count_mounts,replace,ja local+-18446744072099033508,ja local+-18446744072099032460
+i8042_aux_write,__ebpfos_read_64_a8,replace,jne local+-18446744072099039696,jne local+-18446744072099038416
+i8042_aux_write,__ebpfos_read_64_a8,replace,ja local+-18446744072099039696,ja local+-18446744072099038416
+i8042_aux_write,__ebpfos_read_64_a8,replace,jmp local+-18446744072099039696,jmp local+-18446744072099038416
+i8042_aux_write,i8042_aux_write,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+i8042_aux_write,i8042_aux_write,replace,jne local+-18446744072099039500,jne local+-18446744072099038284
+i8042_aux_write,i8042_aux_write,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+i8042_aux_write,i8042_aux_write,replace,je local+-18446744072099039500,je local+-18446744072099038284
+i8042_aux_write,__ebpfos_read_8_a2,replace,jne local+-18446744072099039832,jne local+-18446744072099038548
+i8042_aux_write,__ebpfos_read_8_a2,replace,ja local+-18446744072099039832,ja local+-18446744072099038548
+i8042_aux_write,__ebpfos_read_8_a2,replace,jmp local+-18446744072099039832,jmp local+-18446744072099038548
+is_mergeable_anon_vma,__ebpfos_read_64_a64,replace,jne local+-18446744072099045016,jne local+-18446744072099043736
+is_mergeable_anon_vma,__ebpfos_read_64_a64,replace,ja local+-18446744072099045016,ja local+-18446744072099043736
+is_mergeable_anon_vma,__ebpfos_read_64_a64,replace,jmp local+-18446744072099045016,jmp local+-18446744072099043736
+is_mergeable_anon_vma,__ebpfos_read_64_a8,replace,jne local+-18446744072099044880,jne local+-18446744072099043624
+is_mergeable_anon_vma,__ebpfos_read_64_a8,replace,ja local+-18446744072099044880,ja local+-18446744072099043624
+is_mergeable_anon_vma,__ebpfos_read_64_a8,replace,jmp local+-18446744072099044880,jmp local+-18446744072099043624
+is_mergeable_anon_vma,__ebpfos_read_64_a8_volatile,replace,jne local+-18446744072099045144,jne local+-18446744072099043876
+is_mergeable_anon_vma,__ebpfos_read_64_a8_volatile,replace,ja local+-18446744072099045144,ja local+-18446744072099043876
+is_mergeable_anon_vma,__ebpfos_read_64_a8_volatile,replace,jmp local+-18446744072099045144,jmp local+-18446744072099043876
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+-18446744072099044316,jne local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+-18446744072099044316,jne local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+-18446744072099044316,jne local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+-18446744072099044316,jne local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"mov %rax,%r15","mov %rax,%r14"
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"test %r15,%r15; je local+-18446744072099044316; mov %r15,%rdi","test %r14,%r14; je local+-18446744072099043168; mov %r14,%rdi"
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"je local+-18446744072099044316; mov %r15,%r14; add $0x30,%r14; mov %r14,%rdi; xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d","je local+-18446744072099043168; mov %r14,%r15; add $0x30,%r15; mov %r15,%rdi"
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"cmp %rax,%r14; je local+-18446744072099044316; add $0x38,%r15; mov %r15,%rdi; xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d","cmp %rax,%r15; je local+-18446744072099043168; add $0x38,%r14; mov %r14,%rdi"
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+-18446744072099044316,jne local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316; jmp local+-18446744072099044316,je local+-18446744072099043168; jmp local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+-18446744072099044316,jne local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316; jmp local+-18446744072099044316,je local+-18446744072099043168; jmp local+-18446744072099043168
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+-18446744072099044316,je local+-18446744072099043168
+pid_delete_dentry,__ebpfos_read_64_a8,replace,jne local+-18446744072099051984,jne local+-18446744072099050600
+pid_delete_dentry,__ebpfos_read_64_a8,replace,ja local+-18446744072099051984,ja local+-18446744072099050600
+pid_delete_dentry,__ebpfos_read_64_a8,replace,jmp local+-18446744072099051984,jmp local+-18446744072099050600
+pid_delete_dentry,pid_delete_dentry,replace,jne local+-18446744072099051796,jne local+-18446744072099050448
+pid_delete_dentry,pid_delete_dentry,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+pid_delete_dentry,pid_delete_dentry,replace,jne local+-18446744072099051796,jne local+-18446744072099050448
+pid_delete_dentry,pid_delete_dentry,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+pid_delete_dentry,pid_delete_dentry,replace,jne local+-18446744072099051796,jne local+-18446744072099050448
+pid_delete_dentry,pid_delete_dentry,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+pid_delete_dentry,pid_delete_dentry,replace,je local+-18446744072099051796,je local+-18446744072099050448
+recalc_sigpending_tsk,__ebpfos_read_64_a16,replace,jne local+-18446744072099056072,jne local+-18446744072099054496
+recalc_sigpending_tsk,__ebpfos_read_64_a16,replace,ja local+-18446744072099056072,ja local+-18446744072099054496
+recalc_sigpending_tsk,__ebpfos_read_64_a16,replace,jmp local+-18446744072099056072,jmp local+-18446744072099054496
+recalc_sigpending_tsk,__ebpfos_read_64_a8,replace,jne local+-18446744072099056228,jne local+-18446744072099054608
+recalc_sigpending_tsk,__ebpfos_read_64_a8,replace,ja local+-18446744072099056228,ja local+-18446744072099054608
+recalc_sigpending_tsk,__ebpfos_read_64_a8,replace,jmp local+-18446744072099056228,jmp local+-18446744072099054608
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,jne local+-18446744072099055892,jne local+-18446744072099054296
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,jne local+-18446744072099055892,jne local+-18446744072099054296
+recalc_sigpending_tsk,recalc_sigpending_tsk,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,jne local+-18446744072099055892,jne local+-18446744072099054296
+recalc_sigpending_tsk,recalc_sigpending_tsk,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,je local+-18446744072099055892,"je local+-18446744072099054296; mov $0x2,%esi"
+recalc_sigpending_tsk,recalc_sigpending_tsk,delete,"mov $0x2,%esi",
+tracefs_d_revalidate,__ebpfos_read_64_a8,replace,jne local+-18446744072099058980,jne local+-18446744072099057308
+tracefs_d_revalidate,__ebpfos_read_64_a8,replace,ja local+-18446744072099058980,ja local+-18446744072099057308
+tracefs_d_revalidate,__ebpfos_read_64_a8,replace,jmp local+-18446744072099058980,jmp local+-18446744072099057308
+tracefs_d_revalidate,tracefs_d_revalidate,replace,jne local+-18446744072099058840,jne local+-18446744072099057160
+tracefs_d_revalidate,tracefs_d_revalidate,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+tracefs_d_revalidate,tracefs_d_revalidate,replace,je local+-18446744072099058840,je local+-18446744072099057160
+tracefs_d_revalidate,tracefs_d_revalidate,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+tracefs_d_revalidate,__ebpfos_read_32_a8,replace,jne local+-18446744072099059116,jne local+-18446744072099057452
+tracefs_d_revalidate,__ebpfos_read_32_a8,replace,ja local+-18446744072099059116,ja local+-18446744072099057452
+tracefs_d_revalidate,__ebpfos_read_32_a8,replace,jmp local+-18446744072099059116,jmp local+-18446744072099057452
+vfs_statx_path,__ebpfos_read_64_a8,replace,jne local+-18446744072099066908,jne local+-18446744072099065384
+vfs_statx_path,__ebpfos_read_64_a8,replace,ja local+-18446744072099066908,ja local+-18446744072099065384
+vfs_statx_path,__ebpfos_read_64_a8,replace,jmp local+-18446744072099066908,jmp local+-18446744072099065384
+vfs_statx_path,vfs_statx_path,replace,jne local+-18446744072099066576,jne local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,replace,jne local+-18446744072099066576,jne local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,replace,jne local+-18446744072099066576,jne local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,replace,je local+-18446744072099066576,je local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,replace,jne local+-18446744072099066576,jne local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,replace,jne local+-18446744072099066576,jne local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,replace,jmp local+-18446744072099066576,jmp local+-18446744072099065104
+vfs_statx_path,vfs_statx_path,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,delete,"xor %esi,%esi; xor %edx,%edx; xor %ecx,%ecx; xor %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,replace,jne local+-18446744072099066576,jne local+-18446744072099065104
+vfs_statx_path,__ebpfos_read_32_a4,replace,jne local+-18446744072099067036,jne local+-18446744072099065512
+vfs_statx_path,__ebpfos_read_32_a4,replace,ja local+-18446744072099067036,ja local+-18446744072099065512
+vfs_statx_path,__ebpfos_read_32_a4,replace,jmp local+-18446744072099067036,jmp local+-18446744072099065512

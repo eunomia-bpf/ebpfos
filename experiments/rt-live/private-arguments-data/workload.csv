@@ -1,0 +1,6 @@
+arm,complete_blocks,full181_cohort_blocks,all_complete_bodies_equal_native,partial_tail_bytes
+native,2,0,True,0
+compiled,22,2,True,0
+failure,18,0,True,259
+product-kvm/compiled,21,2,True,0
+product-kvm/failure,23,0,True,362

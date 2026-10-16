@@ -259,3 +259,12 @@ call paths change. The compiler's library audit refuses explicit poison/undef
 control operands and noundef call arguments before publication, reporting
 originals/callers through the ordinary closed-subset selection. This catches an
 observed real-entry trap; it is not a general proof of source equivalence.
+
+The [private-call compaction](private-arguments-analysis.md) retains181 entries
+and removes unused scalar setup from10 programs. `build-entry.sh` installs
+`private-arguments`; the component builder discovers it next to `entry-abi` or
+accepts `--private-arguments TOOL`. The pass shortens unused integer tails of
+closed linkonce-ODR helpers, preserving pointer parameters, source contracts,
+selected exports and the helper instructions. Actual JIT dumps show140 static
+register clears removed; per-call nanoseconds remain unmeasured. The common
+native-entry switch and rollback journal are unchanged.

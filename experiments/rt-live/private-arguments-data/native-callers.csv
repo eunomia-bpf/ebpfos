@@ -1,0 +1,13 @@
+root,caller,address,kind,instruction
+sd_degenerate,cpu_attach_domain,18446744071581474074,call,ffffffff81281d1a:	e8 71 44 00 00                                  	call   ffffffff81286190 <sd_degenerate>
+sd_degenerate,cpu_attach_domain,18446744071581474240,call,ffffffff81281dc0:	e8 cb 43 00 00                                  	call   ffffffff81286190 <sd_degenerate>
+count_mounts,attach_recursive_mnt,18446744071581646519,call,ffffffff812abeb7:	e8 b4 05 00 00                                  	call   ffffffff812ac470 <count_mounts>
+count_mounts,propagate_mnt,18446744071581648783,call,ffffffff812ac78f:	e8 dc fc ff ff                                  	call   ffffffff812ac470 <count_mounts>
+recalc_sigpending_tsk,ptrace_stop,18446744071582039108,call,ffffffff8130bc44:	e8 c7 02 00 00                                  	call   ffffffff8130bf10 <recalc_sigpending_tsk>
+recalc_sigpending_tsk,recalc_sigpending,18446744071582040326,call,ffffffff8130c106:	e8 05 fe ff ff                                  	call   ffffffff8130bf10 <recalc_sigpending_tsk>
+apic_ack_irq,ioapic_ir_ack_level,18446744071582222702,call,ffffffff8133896e:	e8 0d 01 00 00                                  	call   ffffffff81338a80 <apic_ack_irq>
+vfs_statx_path,do_statx_fd,18446744071582637635,call,ffffffff8139de43:	e8 18 51 11 00                                  	call   ffffffff814b2f60 <vfs_statx_path>
+is_mergeable_anon_vma,can_vma_merge_left,18446744071583675164,call,ffffffff8149b31c:	e8 4f 0c 00 00                                  	call   ffffffff8149bf70 <is_mergeable_anon_vma>
+is_mergeable_anon_vma,can_vma_merge_right,18446744071583675288,call,ffffffff8149b398:	e8 d3 0b 00 00                                  	call   ffffffff8149bf70 <is_mergeable_anon_vma>
+vfs_statx_path,vfs_statx,18446744071583773275,call,ffffffff814b325b:	e8 00 fd ff ff                                  	call   ffffffff814b2f60 <vfs_statx_path>
+apic_ack_irq,apic_ack_edge,18446744071584456451,tail-jump,ffffffff81559f03:	e9 78 eb dd ff                                  	jmp    ffffffff81338a80 <apic_ack_irq>

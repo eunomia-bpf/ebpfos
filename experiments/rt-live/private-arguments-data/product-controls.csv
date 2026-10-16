@@ -1,0 +1,9 @@
+function,full_elf_equal,fields_equal,automatic_sibling_tool
+count_mounts,False,True,True
+apic_ack_irq,False,True,True
+i8042_aux_write,False,True,True
+is_mergeable_anon_vma,False,True,True
+pid_delete_dentry,False,True,True
+recalc_sigpending_tsk,False,True,True
+tracefs_d_revalidate,False,True,True
+vfs_statx_path,False,True,True
