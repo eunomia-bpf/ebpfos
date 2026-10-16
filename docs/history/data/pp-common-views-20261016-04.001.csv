@@ -1,0 +1,43 @@
+member,line_in_preview,record,key,value
+pp-common-views-20261016-04/reused-input.json.gz,0,json,run,/workspaces/repository/results/pp-process-versions-20261016-13
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.native_ir,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/provider-native.bc
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.native_ir_sha256,72ed49db17694099e51d92b316f13f22b3c59f196ce3f087629b0b6d358d8103
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.elf_plugin,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/prepare.so
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.elf_plugin_sha256,2e14a249d046f28e085d50a191f5c43fac231e808ae5bc5c21789306bce7de7a
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.source_symbol,special_mapping_split
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.source_body_supplied_by_driver,false
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.compiler_rule,existing lowerAddressValueArguments
+pp-common-views-20261016-04/reused-input.json.gz,0,json,source.variant,allow version remains an intentional private-page policy change
+pp-common-views-20261016-04/reused-input.json.gz,0,json,scope,unchanged retained objects; every program is freshly loaded and verified
+pp-common-views-20261016-04/wrong-return-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/wrong-return.o""], ""rc"": 0}"
+pp-common-views-20261016-04/wrong-return-bytecode.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/pp-process-versions/process_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-common-views-20261016/worker""], ""rc"": 0}"
+pp-common-views-20261016-04/worker-build.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/pp-process-versions/process_control.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-common-views-20261016/control""], ""rc"": 0}"
+pp-common-views-20261016-04/control-build.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/helper-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/helper.o""], ""rc"": 0}"
+pp-common-views-20261016-04/helper-bytecode.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/.build/pp-common-views-20261016/native-source"", ""O=/workspaces/repository/.build/pp-common-views-20261016/native-build"", ""M=/workspaces/repository/.build/pp-common-views-20261016"", ""modules"", ""-j2""], ""rc"": 0}"
+pp-common-views-20261016-04/module-build.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/module-build.log.gz,1,field,O,"/workspaces/repository/.build/pp-common-views-20261016/native-build"","
+pp-common-views-20261016-04/module-build.log.gz,1,field,M,"/workspaces/repository/.build/pp-common-views-20261016"","
+pp-common-views-20261016-04/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/probe.o""], ""rc"": 0}"
+pp-common-views-20261016-04/module-disassembly.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/module-disassembly.log.gz,844,observation,text,9a9: R_X86_64_PLT32	__stack_chk_fail-0x4
+pp-common-views-20261016-04/deny-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/deny.o""], ""rc"": 0}"
+pp-common-views-20261016-04/deny-bytecode.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/allow-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/allow.o""], ""rc"": 0}"
+pp-common-views-20261016-04/allow-bytecode.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/peer-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/view_peer.o""], ""rc"": 0}"
+pp-common-views-20261016-04/peer-disassembly.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/owner-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-common-views-20261016/view_owner.o""], ""rc"": 0}"
+pp-common-views-20261016-04/owner-disassembly.log.gz,1,json_log_field,rc,0
+pp-common-views-20261016-04/failure.log.gz,7,observation,text,RuntimeError: boundary-build: /workspaces/repository/experiments/pp-process-versions/boundary_control.cpp:25:12: error: static declaration of 'remove' follows non-static declaration
+pp-common-views-20261016-04/failure.log.gz,13,observation,text,1 error generated.
+pp-common-views-20261016-04/boundary-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/pp-process-versions/boundary_control.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-common-views-20261016/boundary""], ""rc"": 1}"
+pp-common-views-20261016-04/boundary-build.log.gz,1,json_log_field,rc,1
+pp-common-views-20261016-04/boundary-build.log.gz,2,observation,text,/workspaces/repository/experiments/pp-process-versions/boundary_control.cpp:25:12: error: static declaration of 'remove' follows non-static declaration
+pp-common-views-20261016-04/boundary-build.log.gz,8,observation,text,1 error generated.
+pp-common-views-20261016-04:artifact-counts,0,json,regular_files,35
+pp-common-views-20261016-04:artifact-counts,0,json,member_bytes,404182
+pp-common-views-20261016-04:artifact-counts,0,json,extensions..gz,35

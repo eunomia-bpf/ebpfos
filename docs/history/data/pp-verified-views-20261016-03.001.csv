@@ -1,0 +1,55 @@
+member,line_in_preview,record,key,value
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,run,/workspaces/repository/results/pp-process-versions-20261016-13
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.native_ir,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/provider-native.bc
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.native_ir_sha256,72ed49db17694099e51d92b316f13f22b3c59f196ce3f087629b0b6d358d8103
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.elf_plugin,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/prepare.so
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.elf_plugin_sha256,2e14a249d046f28e085d50a191f5c43fac231e808ae5bc5c21789306bce7de7a
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.source_symbol,special_mapping_split
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.source_body_supplied_by_driver,false
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.compiler_rule,existing lowerAddressValueArguments
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,source.variant,allow version remains an intentional private-page policy change
+pp-verified-views-20261016-03/reused-input.json.gz,0,json,scope,unchanged retained objects; every program is freshly loaded and verified
+pp-verified-views-20261016-03/wrong-return-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/wrong-return-bytecode.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/wrong-return-bytecode.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o:	file format elf64-bpf
+pp-verified-views-20261016-03/manager-raw-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-DPP_MANAGER_SECTION=\""raw_tp/sys_enter\"""", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/view_manager.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-verified-views-20261016/view-manager-raw.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/manager-raw-build.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/manager-raw-build.log.gz,1,field,DPP_MANAGER_SECTION,"\""raw_tp/sys_enter\"""","
+pp-verified-views-20261016-03/manager-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/view_manager.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-verified-views-20261016/view-manager.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/manager-build.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/helper-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/helper.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/helper-bytecode.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/helper-bytecode.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/helper.o:	file format elf64-bpf
+pp-verified-views-20261016-03/manager-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/pp-process-versions/manager_controls.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-verified-views-20261016/manager-controls""], ""rc"": 1}"
+pp-verified-views-20261016-03/manager-controls-build.log.gz,1,json_log_field,rc,1
+pp-verified-views-20261016-03/manager-controls-build.log.gz,2,observation,text,/workspaces/repository/experiments/pp-process-versions/manager_controls.cpp:14:11: error: no matching function for call to 'libbpf_register_prog_handler'
+pp-verified-views-20261016-03/manager-controls-build.log.gz,11,observation,text,1 error generated.
+pp-verified-views-20261016-03/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/.build/pp-verified-views-20261016/native-source"", ""O=/workspaces/repository/.build/pp-verified-views-20261016/native-build"", ""M=/workspaces/repository/.build/pp-verified-views-20261016"", ""modules"", ""-j2""], ""rc"": 0}"
+pp-verified-views-20261016-03/module-build.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/module-build.log.gz,1,field,O,"/workspaces/repository/.build/pp-verified-views-20261016/native-build"","
+pp-verified-views-20261016-03/module-build.log.gz,1,field,M,"/workspaces/repository/.build/pp-verified-views-20261016"","
+pp-verified-views-20261016-03/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/probe.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/module-disassembly.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/module-disassembly.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/probe.o:     file format elf64-x86-64
+pp-verified-views-20261016-03/module-disassembly.log.gz,844,observation,text,9a9: R_X86_64_PLT32	__stack_chk_fail-0x4
+pp-verified-views-20261016-03/deny-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/deny.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/deny-bytecode.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/deny-bytecode.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/deny.o:	file format elf64-bpf
+pp-verified-views-20261016-03/manager-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/view-manager.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/manager-bytecode.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/manager-bytecode.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/view-manager.o:	file format elf64-bpf
+pp-verified-views-20261016-03/allow-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/allow.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/allow-bytecode.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/allow-bytecode.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/allow.o:	file format elf64-bpf
+pp-verified-views-20261016-03/peer-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/view_peer.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/peer-disassembly.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/peer-disassembly.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/view_peer.o:     file format elf64-x86-64
+pp-verified-views-20261016-03/owner-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-verified-views-20261016/view_owner.o""], ""rc"": 0}"
+pp-verified-views-20261016-03/owner-disassembly.log.gz,1,json_log_field,rc,0
+pp-verified-views-20261016-03/owner-disassembly.log.gz,3,observation,text,/workspaces/repository/.build/pp-verified-views-20261016/view_owner.o:     file format elf64-x86-64
+pp-verified-views-20261016-03/owner-disassembly.log.gz,587,observation,text,65b: R_X86_64_PLT32	__stack_chk_fail-0x4
+pp-verified-views-20261016-03/failure.log.gz,7,observation,text,RuntimeError: manager-controls-build: /workspaces/repository/experiments/pp-process-versions/manager_controls.cpp:14:11: error: no matching function for call to 'libbpf_register_prog_handler'
+pp-verified-views-20261016-03/failure.log.gz,16,observation,text,1 error generated.
+pp-verified-views-20261016-03:artifact-counts,0,json,regular_files,43
+pp-verified-views-20261016-03:artifact-counts,0,json,member_bytes,420570
+pp-verified-views-20261016-03:artifact-counts,0,json,extensions..gz,43

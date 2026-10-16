@@ -1,0 +1,29 @@
+member,line_in_preview,record,key,value
+pp-common-views-20261016-03/module-build.log.gz,4,repeated_observation,occurrences,2
+pp-common-views-20261016-03/module-build.log.gz,4,repeated_observation,last_source_line,7
+pp-common-views-20261016-03/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/.build/pp-common-views-20261016/native-source"", ""O=/workspaces/repository/.build/pp-common-views-20261016/native-build"", ""M=/workspaces/repository/.build/pp-common-views-20261016"", ""modules"", ""-j2""], ""rc"": 2}"
+pp-common-views-20261016-03/module-build.log.gz,1,json_log_field,rc,2
+pp-common-views-20261016-03/module-build.log.gz,1,field,O,"/workspaces/repository/.build/pp-common-views-20261016/native-build"","
+pp-common-views-20261016-03/module-build.log.gz,1,field,M,"/workspaces/repository/.build/pp-common-views-20261016"","
+pp-common-views-20261016-03/module-build.log.gz,3,observation,text,view_owner.c:17:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+pp-common-views-20261016-03/module-build.log.gz,3,field,Werror,misleading-indentation]
+pp-common-views-20261016-03/module-build.log.gz,4,observation,text,17 |  if(result)*result=id;return t;
+pp-common-views-20261016-03/module-build.log.gz,4,field,result,id;return
+pp-common-views-20261016-03/module-build.log.gz,10,observation,text,make[3]: *** [/workspaces/repository/.build/pp-common-views-20261016/native-source/scripts/Makefile.build:289: view_owner.o] Error 1
+pp-common-views-20261016-03/module-build.log.gz,11,observation,text,make[2]: *** [/workspaces/repository/.build/pp-common-views-20261016/native-source/Makefile:2165: .] Error 2
+pp-common-views-20261016-03/module-build.log.gz,12,observation,text,make[1]: *** [/workspaces/repository/.build/pp-common-views-20261016/native-source/Makefile:248: __sub-make] Error 2
+pp-common-views-20261016-03/module-build.log.gz,13,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+pp-common-views-20261016-03/failure.log.gz,9,repeated_observation,occurrences,2
+pp-common-views-20261016-03/failure.log.gz,9,repeated_observation,last_source_line,12
+pp-common-views-20261016-03/failure.log.gz,7,observation,text,RuntimeError: module-build: view_owner.c: In function ‘pp_skip’:
+pp-common-views-20261016-03/failure.log.gz,8,observation,text,view_owner.c:17:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+pp-common-views-20261016-03/failure.log.gz,8,field,Werror,misleading-indentation]
+pp-common-views-20261016-03/failure.log.gz,9,observation,text,17 |  if(result)*result=id;return t;
+pp-common-views-20261016-03/failure.log.gz,9,field,result,id;return
+pp-common-views-20261016-03/failure.log.gz,15,observation,text,make[3]: *** [/workspaces/repository/.build/pp-common-views-20261016/native-source/scripts/Makefile.build:289: view_owner.o] Error 1
+pp-common-views-20261016-03/failure.log.gz,16,observation,text,make[2]: *** [/workspaces/repository/.build/pp-common-views-20261016/native-source/Makefile:2165: .] Error 2
+pp-common-views-20261016-03/failure.log.gz,17,observation,text,make[1]: *** [/workspaces/repository/.build/pp-common-views-20261016/native-source/Makefile:248: __sub-make] Error 2
+pp-common-views-20261016-03/failure.log.gz,18,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+pp-common-views-20261016-03:artifact-counts,0,json,regular_files,21
+pp-common-views-20261016-03:artifact-counts,0,json,member_bytes,31397
+pp-common-views-20261016-03:artifact-counts,0,json,extensions..gz,21
