@@ -30,6 +30,7 @@
 #include "idioms/percpu_symbol_types.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/object_writes.h"
+#include "idioms/private_pointer_spills.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
 #include "idioms/buffer_size_arguments.h"
@@ -1262,6 +1263,9 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         } else if (load->getType()->isPointerTy())return false;
       } else if (auto *store=dyn_cast<StoreInst>(instruction)) {
         if (store->getValueOperand()==state.value) {
+          // A private native-call frame preserves a spill's actual pointer;
+          // it does not publish a live reference into kernel storage.
+          if(ebpfos::privatePointerArgumentSpill(*store))continue;
           // Publishing this input into a matching native pointer cell imposes
           // a caller requirement. It supplies no stored-value/lifetime fact:
           // the independently checked global call and actual store still

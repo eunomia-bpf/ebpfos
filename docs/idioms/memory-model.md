@@ -240,6 +240,13 @@ neither a non-null pointer field nor allocation lifetime.
 emit actual untrusted global BTF contracts; canonical reads match 64/64
 separate-native results. Loaded task pointers pass the untrusted `task_prio`
 contract; typed writers still meet conservative destination restrictions.
+[Private pointer spills](../../experiments/u-imports/private-pointer-spills-20261016/analysis.md)
+retain that typed read interface when a source pointer is saved in a complete
+pointer slot of a fixed local argument frame. The frame may link to other
+local frames and reach checked native calls; IR reloads, external publication,
+integer observers and unknown consumers keep their existing lowering. This
+does not infer a stored reference or lifetime. Source instructions, NULL
+branches, native call checks and field-write authority remain unchanged.
 [Intermediate CPU/effect controls](../history/2026-10-10-memory-model-strict-control-history.md#intermediate-cpu-bindings-and-effects-2026-10-11)
 retain their original messages and differential scopes.
 

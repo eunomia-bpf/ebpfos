@@ -699,3 +699,5 @@ receipts. The29 withdrawn exploratory probes remain outside the46 final
 comparisons. Cause equality hides the two PC53→69 advances;retaining each failed
 source store prevents treating those later same-class stops as no movement.
 Both are among the prior6 advancing originals,not two more distinct functions.
+
+The [October16 private pointer-spill comparison/CSVs](../../experiments/u-imports/private-pointer-spills-20261016/analysis.md) distinguishes an address saved in a closed local native-call frame from a reference published into kernel storage. Complete source/native layouts and the existing use walk still precede the typed interface; IR reloads and external frame escapes remain unresolved. Keeping the original untrusted pointer description advances one consumer and three core caller graphs without changing instructions or authority tables. It does not establish the lifetime required by the later `_task_rq_lock` call, or make a NULL native argument non-null. Caller-root admission remains separate from the real callee's rejection. All26 selected units are compared, but25 unchanged ELF/table pairs are not25 fresh named-body KVM verdicts.
