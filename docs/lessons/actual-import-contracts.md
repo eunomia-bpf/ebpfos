@@ -4,6 +4,17 @@ A matching manifest and exporter cannot establish that the actual compiled calle
 
 ## What happened
 
+SCH's [late native checks/CSVs](../../experiments/sch-file-link/late-null-20261016/analysis.md)
+finds the same ordering problem in nullable pointer obligations: final native
+rebinding adds stricter consumers after the original NULL-use pass. Replaying
+the existing C++ check pass after the final imports and publication contracts
+adds15 explicit checks across20 candidates, preserves every owner table and
+links7 more original core.c entries in KVM.192 total bindings restore normally
+and after forced workload failure;12 candidates still refuse. Existing type,
+trust, lifetime, bounds and write checks remain. The first compiler control
+expected unsupported stock unwinding; the retained retry correctly observes
+this image's terminal UD2. No source error-path equivalence or timing follows.
+
 On 2026-10-05 [7d4c495a](https://github.com/eunomia-bpf/ebpfos/commit/7d4c495a) reproduced an accepted two-component plan with caller ELF `foo(int)` while manifest/exporter required `foo(long)`. The old export-only check missed that truncation boundary. Binary caller-import checks refused it and a second case changing an imported record from 16 to 24 bytes behind an unchanged scalar entry. Matching contracts passed with one actual caller import and none in the exporter. The full [LK status](../history/toolchain-before-end-state/lk-native-routes/STATUS.md#actual-caller-import-contracts-and-disk-cleanup-2026-10-05) records host contract/order/SCC controls, no new KVM run and no admission or performance claim. Raw: `results/lk-actual-imports-20261005.tar.gz`.
 
 An earlier October 3 failure in [d247957c](https://github.com/eunomia-bpf/ebpfos/commit/d247957c) checked the selected import but missed a second declaration that the same LLVM link operation would also resolve. The [whole S linking report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/s-composed-perf/README.md) retains a host regression requiring all compiled imports to agree before linking, including that secondary return/argument ABI mismatch and ambiguous providers. Reverse-order transitive providers still resolved, and a noinline callee emitted an ordinary BPF subprogram relocation. Checking only the first requested symbol costs less but permits another stale ABI in the resulting unit. Checking the actual set resolved by linking costs modest compiler graph work and preserves the caller’s true Linux ABI without bytecode repair or stock-rule changes. These host diagnostics were not KVM execution or admission; independent input admissions would still require a new stock load of the combined closure. Notice the omission with two imports resolved by one provider input, changing only the second signature.

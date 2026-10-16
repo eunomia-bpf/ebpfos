@@ -32,7 +32,8 @@ def main():
     with a.members.open() as f, a.inventory.open() as i:
         files = source_files(csv.DictReader(f), csv.DictReader(i, delimiter='\t'))
     with a.linked.open() as f:
-        linked = {r['function'] for r in csv.DictReader(f) if r['linked'] == '1'}
+        linked = {r['function'] for r in csv.DictReader(f)
+                  if r.get('linked', r.get('linked_in_place')) in ['1', 'True']}
     prior = set(linked)
     loads = {}
     if a.kvm:

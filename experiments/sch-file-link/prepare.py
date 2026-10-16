@@ -38,7 +38,8 @@ def main():
     with a.inventory.open() as f:
         files = source_files(members, csv.DictReader(f, delimiter='\t'))
     with a.linked.open() as f:
-        linked = {r['function'] for r in csv.DictReader(f) if r['linked'] == '1'}
+        linked = {r['function'] for r in csv.DictReader(f)
+                  if r.get('linked', r.get('linked_in_place')) in ['1', 'True']}
     roots = json.loads(gzip.decompress(a.checkpoint.read_bytes()))['roots']
     selected = [r for r in roots if files[r['function']] == a.source_file]
     if not selected:
