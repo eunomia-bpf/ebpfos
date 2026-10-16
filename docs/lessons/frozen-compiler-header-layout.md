@@ -890,3 +890,10 @@ when copying source-only compiler snapshots. This preparation failure is
 retained; no canonical IR, BTF or image is copied.
 
 The [October16 native union-storage inspection/CSVs](../../experiments/u-imports/native-union-storage-20261016/analysis.md) first includes libdw (and its system elf.h macros) before LLVM's ELFObjectFile.h, so macros such as ET_LOOS expand inside LLVM's enum declarations and Clang rejects the diagnostic helper. The product tools' frozen dependency order was unaffected. Removing the helper's unused native-allocation include completes the same inspection. Retain the failed build separately from the successful source/native type comparison; this header-order failure says nothing about a storage binding or verifier result.
+
+The [October16 literal-format image/CSVs](../../experiments/p-asm-files/native-literal-words-20261016/analysis.md)
+repeats the resumer trap with omitted `global_storage_views.h`, `finalize_btf.h`
+and the parent `btf_image.h`. Freezing the committed local headers and parent
+include layout fixes tool preparation; the final native image registers7,355
+IDs in KVM. All three incomplete snapshots remain compressed in the cited raw;
+none is counted as a compiler/verifier refusal or execution result.

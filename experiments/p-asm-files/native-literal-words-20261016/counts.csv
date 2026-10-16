@@ -1,0 +1,23 @@
+metric,value,scope
+native_literal_entries,32,all registered fixed-format entries
+legacy_entries_preserved,7323,complete catalog and prototype graphs
+registered_ids,7355,KVM registration0 replacement0
+source_callers_advanced,20,scoped source replay; not admission
+checked_literal_calls,27,ordinary NativeSet importer
+new_admissions_claimed,0,WK pending
+old_checked_contracts_lost,0,native graph and registration comparison
+format_byte_checks_removed,1783,new literal paths; old guarded entries retained
+before_complete_instructions,4362,matched scoped codegen; excludes padding
+after_instructions,660,matched scoped codegen; excludes padding
+extra_forwarding_calls_removed,32,32 new native bodies
+simd_operands,0,all32 linked native bodies
+original_bodies_unchanged,3,LLVM and scoped machine code
+old_guard_bodies_unchanged,32,LLVM and scoped machine code
+percpu_symbols_unchanged,241,same original per-CPU layout
+percpu_bytes,159040,section start-relative extent
+family_pairs,12288,KVM native C/native entry
+family_differences,0,complete returns and stores
+host_controls,8,generic family; no separate per-entry fixtures
+wrong_prototype_rejected,1,KVM libbpf -22
+longest_symbol_bytes,495,actual loaded and executed kfunc
+direct_jit_calls,1,exact native ELF target; no wrapper

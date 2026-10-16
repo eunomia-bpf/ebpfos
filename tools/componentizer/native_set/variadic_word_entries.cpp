@@ -32,7 +32,7 @@ int main(int argc, char **argv) {
     ebpfos::specializeDirectNativeVarargs(*module);
     ebpfos::lowerNativeVarargs(*module); save(*module, argv[3]); return 0;
   }
-  if (argc == 4 && StringRef(argv[1]) == "inventory") {
+  if (argc == 4 && (StringRef(argv[1]) == "inventory" || StringRef(argv[1]) == "inventory-literal")) {
     json::Array rows;
     for (auto &entry : std::filesystem::directory_iterator(argv[2])) {
       if (entry.path().extension() != ".bc") continue;
@@ -41,7 +41,7 @@ int main(int argc, char **argv) {
         for (Instruction &instruction : block) if (auto *call = dyn_cast<CallInst>(&instruction)) {
           auto *callee = call->getCalledFunction();
           if (!callee || !callee->hasFnAttribute("ebpfos.varargs")) continue;
-          auto words = recoverVariadicWords(*call);
+          auto words = recoverVariadicWords(*call, StringRef(argv[1]) == "inventory-literal" ? 6 : 5);
           rows.push_back(json::Object{{"unit", entry.path().filename().string()}, {"caller", function.getName().str()}, {"callee", callee->getName().str()},
               {"profile", words.profile}, {"fixed", words.fixed},
               {"arguments", unsigned(words.arguments.size())}, {"format", words.format}, {"reason", words.reason}});
@@ -56,11 +56,13 @@ int main(int argc, char **argv) {
     unsigned count = bindVariadicWordCalls(*module, list); save(*module, argv[4]);
     outs() << count << '\n'; return 0;
   }
-  if (argc != 9 || StringRef(argv[1]) != "export") {
-    errs() << "usage: variadic-word-entries inventory UNITS JSON\n"
+  bool literal = argc == 9 && StringRef(argv[1]) == "export-literal";
+  if (argc != 9 || (!literal && StringRef(argv[1]) != "export")) {
+    errs() << "usage: variadic-word-entries inventory|inventory-literal UNITS JSON\n"
               "  prepare ORIGINAL OUTPUT\n"
               "  rewrite INPUT DEF OUTPUT\n"
-              "  export MEMBER SOURCE ORIGINAL PROFILES_JSON OUTPUT FRAGMENT RESULTS\n";
+              "  export MEMBER SOURCE ORIGINAL PROFILES_JSON OUTPUT FRAGMENT RESULTS\n"
+              "  export-literal MEMBER SOURCE ORIGINAL PROFILES_JSON OUTPUT FRAGMENT RESULTS\n";
     return 2;
   }
   LLVMContext context; auto module = load(argv[2], context);
@@ -109,16 +111,20 @@ int main(int argc, char **argv) {
   for (const auto &item : profiles) {
     const auto &profile=item.first; const auto &format=item.second;
     if (profile.find_first_not_of("ws") != std::string::npos ||
-        profile.size() + original->arg_size() > 5 ||
+        profile.size() + original->arg_size() > (literal ? 6u : 5u) ||
         (profile.find('s') != std::string::npos && !string)) continue;
     MD5 hash; hash.update(format); MD5::MD5Result digest; hash.final(digest);
     SmallString<32> name; MD5::stringifyResult(digest,name);
     std::string suffix = std::to_string(original->arg_size()) + "_" + (profile.empty() ? "none" : profile) + "_" + name.str().str();
-    std::string source = std::string(argv[3]) + ".native_words_" + suffix;
-    std::string native = "__ebpfos_native_words_" + original->getName().str() + "_" + suffix;
+    std::string source = std::string(argv[3]) + ".native_words_" + suffix + (literal ? ".literal-format" : "");
+    std::string native = literal ? literalVariadicName(original->getName(), original->arg_size(), profile, format) :
+        "__ebpfos_native_words_" + original->getName().str() + "_" + suffix;
+    // Linux resolves a native kfunc by its complete symbol name.
+    if (literal && native.size() >= 512) continue; // KSYM_NAME_LEN.
     SmallVector<Type *> parameters; SmallVector<Metadata *> descriptions{types[0]};
     SmallVector<AttributeSet> attributes;
     for (Argument &argument : original->args()) {
+      if (literal && argument.getArgNo() == formatIndex) continue;
       parameters.push_back(argument.getType()); descriptions.push_back(types[argument.getArgNo()+1]);
       attributes.push_back(original->getAttributes().getParamAttrs(argument.getArgNo()));
     }
@@ -139,31 +145,42 @@ int main(int argc, char **argv) {
     IRBuilder<> builder(block); builder.SetCurrentDebugLocation(DILocation::get(context, scope->getLine(), 0, named));
     SmallVector<Value *> arguments;
     for (Argument &argument : helper->args()) {
-      unsigned index=argument.getArgNo();
+      unsigned slot=argument.getArgNo();
+      unsigned index=slot + (literal && slot >= formatIndex);
       std::string name=index==formatIndex ? "format__str" : index<original->arg_size() ?
           "fixed"+std::to_string(index) :
           (profile[index-original->arg_size()]=='s' ? "text"+std::to_string(index)+"__str" : "word"+std::to_string(index));
-      argument.setName(name); arguments.push_back(&argument);
-      auto *variable=debug.createParameterVariable(named,name,index+1,scope->getFile(),
-          scope->getLine(),cast<DIType>(descriptions[index+1]),true);
+      argument.setName(name);
+      if (literal && slot == formatIndex) arguments.push_back(builder.CreateGlobalStringPtr(format, "ebpfos.literal.format"));
+      arguments.push_back(&argument);
+      auto *variable=debug.createParameterVariable(named,name,slot+1,scope->getFile(),
+          scope->getLine(),cast<DIType>(descriptions[slot+1]),true);
       debug.insertDbgValueIntrinsic(&argument,variable,debug.createExpression(),
           DILocation::get(context,scope->getLine(),0,named),block);
     }
-    auto *invalid=BasicBlock::Create(context,"invalid-format",helper);
-    for (unsigned i=0; i<=format.size(); ++i) {
+    // A zero-vararg interface has no parameter after the removed format.
+    if (literal && formatIndex == helper->arg_size())
+      arguments.push_back(builder.CreateGlobalStringPtr(format, "ebpfos.literal.format"));
+    auto *invalid=literal ? nullptr : BasicBlock::Create(context,"invalid-format",helper);
+    for (unsigned i=0; !literal && i<=format.size(); ++i) {
       auto *value=builder.CreateLoad(builder.getInt8Ty(),builder.CreateConstGEP1_64(builder.getInt8Ty(),helper->getArg(formatIndex),i));
       auto *valid=BasicBlock::Create(context,"format-byte",helper);
       builder.CreateCondBr(builder.CreateICmpEQ(value,builder.getInt8(i<format.size() ? (unsigned char)format[i] : 0)),valid,invalid);
       builder.SetInsertPoint(valid);
     }
     auto *call = builder.CreateCall(original, arguments); call->setCallingConv(CallingConv::C);
+    SmallVector<AttributeSet,8> callAttributes;
+    for (unsigned i=0;i<arguments.size();++i)
+      callAttributes.push_back(i < original->arg_size() ? original->getAttributes().getParamAttrs(i) : AttributeSet());
     call->setAttributes(AttributeList::get(context, original->getAttributes().getFnAttrs(),
-        original->getAttributes().getRetAttrs(), attributes));
+        original->getAttributes().getRetAttrs(), callAttributes));
     if (original->hasFnAttribute(Attribute::NoReturn)) builder.CreateUnreachable();
     else if (original->getReturnType()->isVoidTy()) builder.CreateRetVoid(); else builder.CreateRet(call);
-    builder.SetInsertPoint(invalid);
-    if (original->getReturnType()->isVoidTy()) builder.CreateRetVoid();
-    else builder.CreateRet(ConstantInt::getSigned(original->getReturnType(),-22));
+    if (invalid) {
+      builder.SetInsertPoint(invalid);
+      if (original->getReturnType()->isVoidTy()) builder.CreateRetVoid();
+      else builder.CreateRet(ConstantInt::getSigned(original->getReturnType(),-22));
+    }
     fragment << "NATIVE_FUNCTION(\"" << source << "\", " << native << ", 0)\n";
     rows.push_back(json::Object{{"source", source}, {"native", native}, {"profile", profile}, {"format", format}, {"arguments", unsigned(arguments.size())}});
   }

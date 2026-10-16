@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "variadic_words.h"
+#include "literal_variadic_name.h"
 #include "declarations.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -54,11 +55,38 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
   DIBuilder debug(module, true); unsigned changed = 0;
   auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
   for (CallInst *call : calls) {
-    auto words = recoverVariadicWords(*call);
+    auto words = recoverVariadicWords(*call, 6);
     if (!words.reason.empty()) continue;
     std::string source = variadicWordSource(words);
-    auto mapping = list.sources.find(source);
+    // Source lowering can keep the original spelling when no escaped native
+    // body needs a private clone. Both forms carry the same source-value ABI.
+    // Accept only an explicitly registered alias; final image checks still run.
+    if (!call->getCalledFunction()->getName().starts_with("__ebpfos_direct_varargs_")) {
+      std::string cloned = "__ebpfos_direct_varargs_" + source;
+      if (list.sources.count(cloned + ".literal-format") || list.sources.count(cloned)) source = cloned;
+    }
+    // Removing the format pointer also changes its identity. Require the
+    // source's global unnamed_addr promise, an immutable whole C string, and
+    // the exact format carried by the registered target name. Named arrays,
+    // interior pointers and dynamic formats keep their ordinary boundary.
+    auto *formatValue = words.arguments[words.fixed - 1];
+    int64_t offset = 0;
+    auto *formatGlobal = dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(
+        formatValue, offset, module.getDataLayout()));
+    bool literal = formatGlobal && formatGlobal->isConstant() && formatGlobal->hasDefinitiveInitializer() &&
+        formatGlobal->hasGlobalUnnamedAddr() && !offset;
+    auto mapping = literal ? list.sources.find(source + ".literal-format") : list.sources.end();
+    if (mapping != list.sources.end()) {
+      StringRef original; unsigned fixed = 0; std::string profile, format;
+      StringRef callee = call->getCalledFunction()->getName();
+      callee.consume_front("__ebpfos_direct_varargs_");
+      literal = literalVariadicName(mapping->second, original, fixed, profile, format) &&
+          original == callee && fixed == words.fixed && profile == words.profile && format == words.format;
+      if (!literal) mapping = list.sources.end();
+    } else literal = false;
+    if (mapping == list.sources.end()) { mapping = list.sources.find(source); literal = false; }
     if (mapping == list.sources.end() || !list.entries.count(mapping->second)) continue;
+    if (!literal && words.arguments.size() > 5) continue;
     auto *old = call->getCalledFunction();
     auto *abi = old->getMetadata("ebpfos.source.value-abi");
     auto *signature = abi && abi->getNumOperands() == 1 ?
@@ -72,6 +100,7 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
     SmallVector<AttributeSet> attributes;
     bool supported = true;
     for (unsigned i = 0; i < words.arguments.size(); ++i) {
+      if (literal && i == words.fixed - 1) continue;
       auto *value = words.arguments[i]; parameters.push_back(value->getType());
       if (i < words.fixed) {
         supported &= types[i + 1] != nullptr;
@@ -96,7 +125,10 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
       helper->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {description}));
     }
     IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
-    auto *next = builder.CreateCall(helper, words.arguments);
+    SmallVector<Value *, 8> arguments;
+    for (unsigned i = 0; i < words.arguments.size(); ++i)
+      if (!literal || i != words.fixed - 1) arguments.push_back(words.arguments[i]);
+    auto *next = builder.CreateCall(helper, arguments);
     next->setCallingConv(CallingConv::C);
     next->setAttributes(AttributeList::get(module.getContext(), AttributeSet(),
         call->getAttributes().getRetAttrs(), attributes));

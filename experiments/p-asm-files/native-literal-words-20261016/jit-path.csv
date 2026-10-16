@@ -1,0 +1,11 @@
+offset,instruction,origin
+ffffffffa000009c,endbr64,stock JIT IBT landing pads
+ffffffffa00000a0,"nopl	(%rax,%rax)",stock JIT patch slots
+ffffffffa00000a5,nopl	(%rax),stock JIT patch slots
+ffffffffa00000a8,pushq	%rbp,stock JIT entry and return
+ffffffffa00000a9,"movq	%rsp, %rbp",stock JIT entry and return
+ffffffffa00000ac,endbr64,stock JIT IBT landing pads
+ffffffffa00000b0,callq	0xffffffff81201330,one direct native call; exact ELF target
+ffffffffa00000b5,"xorl	%eax, %eax",source return zero
+ffffffffa00000b7,leave,stock JIT entry and return
+ffffffffa00000b8,retq,stock JIT entry and return

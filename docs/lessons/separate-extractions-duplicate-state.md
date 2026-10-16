@@ -39,3 +39,11 @@ repeat this trap with `alternative_instructions` and
 source bodies together through the component linker, retaining one source
 object. It compiles only the two touched callers; this host check is not a
 whole-image admission measurement.
+
+The [October16 literal-format family/CSVs](../../experiments/p-asm-files/native-literal-words-20261016/analysis.md)
+repeats this with `.str`: separate normal/wide caller extractions fail with
+`symbol multiply defined!`. Extracting all three family entry roots together
+retains one source global. The corrected native C/native-entry KVM comparison
+matches12,288 complete return/store pairs. This diagnostic repair supplies no
+scheduler admission or source-storage authority. Raw failed and corrected
+commands remain in `results/p-native-literal-words-20261016/` until publication.

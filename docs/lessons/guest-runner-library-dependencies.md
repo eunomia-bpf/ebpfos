@@ -15,3 +15,9 @@ The corrected native and compiled guests match 1,408 records and exit.
 This is an infrastructure recurrence to detect during runner preparation,
 not a reason to change kernel semantics, verifier budgets or program bytes.
 [Execution evidence](../../AGENTS.md) governs the recorded claim.
+
+The [October16 literal-format boundary family/CSVs](../../experiments/p-asm-files/native-literal-words-20261016/analysis.md)
+repeats the static libelf `ZSTD_*` link failure. Retaining `-lzstd` after
+libelf builds the real loader; its KVM run executes the new checked native
+entry. The failed and corrected link commands are retained with the family
+raw, separately from the later intentional wrong-prototype refusal.

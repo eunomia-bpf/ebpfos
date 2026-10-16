@@ -534,3 +534,21 @@ control preserves them;three originals and32 image prototypes stay unchanged.
 KVM8,192 return/store pairs and24 format refusals match. Runtime format checks
 remain necessary;removing a forwarding call does not price the boundary or
 prove scheduler admission. New word exports share this same refresh.
+
+The [literal-format boundary audit/CSVs](../../experiments/p-asm-files/native-literal-words-20261016/analysis.md)
+finds1,783 byte comparisons in32 fixed-format exports. Omitting the format
+formal removes them only when the source supplies an immutable, definitive,
+whole-string `unnamed_addr` global and the complete decoded literal matches
+its registered target. [LLVM18 global-variable semantics](https://releases.llvm.org/18.1.8/docs/LangRef.html#global-variables)
+distinguish globally insignificant addresses from `local_unnamed_addr`;
+named/local-only/mutable/interior/dynamic strings retain their checked boundary.
+Encode complete bytes in base32 rather than trusting an alias hash: the longest
+281-byte format needs a495-byte symbol, within Linux's512-byte name buffer.
+The real KVM call loads/executes that symbol and rejects a wrong prototype.
+Source GP lowering can retain the original name instead of a private-clone
+spelling; try its explicitly registered clone alias while retaining the same
+source ABI and final image-prototype checks. The initial native-IR extraction
+without retained-use globals rewrites0 calls and earns no source credit.
+BTF FUNC records contain image-local type IDs; compare their prototype graphs
+and function annotations, not numeric FUNC payloads. The initial diagnostic
+reports7,323 false mismatches; the corrected graph audit matches all7,323.

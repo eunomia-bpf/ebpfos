@@ -1,0 +1,16 @@
+check,result,evidence
+legacy_family,pass,family-published/legacy-family.log
+literal_family,pass,family-published/summary.json
+original_spelling_alias,8 typed calls,family-published/original-spelling.log
+named_local_mutable_fallback,pass,family-published/*-ir.log
+wrong_callee_format_name_fallback,7 literal plus1 guarded each,family-published/*-ir.log
+repeated_application,0 changes,family-published/repeat.log
+full_export_replay,byte-identical IR and two catalogs,export-replay.log
+initial_source_extraction,0 credited calls; native retention omitted,source-commands.json.gz
+initial_BTF_audit,7323 false mismatches; numeric FUNC IDs,initial-func-record-comparison.csv.gz
+final_BTF_audit,7355 matching prototypes,prototypes.csv
+image_snapshot_attempts,missing relative headers; no execution,image.log.gz; image-02.log; image-03.log
+fixture_independent_extractions,duplicate .str refused; aggregate corrected,family-repeat.log
+fixture_named_control,invalid textual attribute replacement; corrected globals only,family.log
+static_loader_initial_link,missing libelf zstd; corrected,probe-build.log
+published_consumer_replay,all32 exports and native IR/catalogs byte-identical,work/consumer-replay.log.gz

@@ -24,7 +24,8 @@ inline llvm::json::Object inlineVariadicEntries(llvm::Module &module, const List
   std::map<std::string, SmallVector<CallInst *, 16>> groups;
   json::Array rows; unsigned changed = 0;
   for (auto &[name, registration] : list.entries) {
-    if (!StringRef(name).starts_with("__ebpfos_native_words_")) continue;
+    if (!StringRef(name).starts_with("__ebpfos_native_words_") &&
+        !StringRef(name).starts_with("__ebpfos_native_literal_words_")) continue;
     auto *entry = module.getFunction(name);
     json::Object row{{"entry", name}};
     CallInst *site = nullptr; unsigned calls = 0;

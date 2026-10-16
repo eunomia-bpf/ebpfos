@@ -52,7 +52,7 @@ inline bool variadicFormatMatches(llvm::StringRef format, llvm::StringRef profil
   }
   return argument == profile.size();
 }
-inline VariadicWords recoverVariadicWords(llvm::CallInst &call) {
+inline VariadicWords recoverVariadicWords(llvm::CallInst &call, unsigned maximum = 5) {
   using namespace llvm;
   VariadicWords result; result.call = &call;
   auto refuse = [&](StringRef why) { result.reason = why.str(); return result; };
@@ -139,7 +139,8 @@ inline VariadicWords recoverVariadicWords(llvm::CallInst &call) {
     auto *base = getUnderlyingObject(values[i]);
     if (base == list || base == saved || base == overflow) return refuse("fixed argument aliases GP frame");
   }
-  if (values.size() > 5) return refuse("more than five physical C arguments");
+  if (values.size() > maximum) return refuse(maximum == 5 ? "more than five physical C arguments" :
+      "more than " + std::to_string(maximum) + " physical C arguments");
   for (unsigned i = result.fixed; i < values.size(); ++i) {
     Value *value = values[i];
     if (value->getType()->isIntegerTy(64)) result.profile += "w";
