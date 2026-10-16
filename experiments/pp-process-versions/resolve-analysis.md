@@ -91,3 +91,10 @@ their code is a fixture for this delegated-capability protocol. The native
 VMA owner still attaches operations and updates the mm. General task-entry
 routing, automatic attachment, larger private components, layout migration,
 arbitrary-object rollback and recovery of a failed resolver remain open.
+
+After evidence commit `89c822eb8` was pushed, both owned build trees were
+removed with no live process references: 478,580,736 allocated regular-file
+bytes (456.4 MiB), counted by unique inode rather than net filesystem
+reclamation. [Build retirement](resolve-data/build-retirement.csv) records
+both paths. All 14 generated tables reproduce byte-for-byte after deletion;
+raw results, borrowed inputs and foreign changes remain.
