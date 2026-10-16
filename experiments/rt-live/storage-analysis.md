@@ -149,3 +149,14 @@ refuses the [ten remaining allocations](storage-data/remaining-storage.csv).
 and [changed functions](storage-data/array-functions.csv) retain the result.
 Raw: `late-arrays/`, including the failed fixture. No codegen, KVM admission,
 activation, function execution or new timing is claimed.
+
+After `ea2835453` was pushed, [retirement records](storage-data/retired.csv)
+record removal of seven published, analysis-cited output paths:1,441 files
+and1,811,984,384 allocated bytes whose links were all removed. This includes
+five retired scheduler/BusyBox union build directories, the recovered full
+prepared input and the stale selector replay. No active mapping or open file
+was found under those paths. Keep the complete final module3 inputs, latest
+storage plugin/frozen tool links and matching native inputs; P's borrowed
+native provider and the historical executed-object baseline remain. RT has
+two build roots. The active tool directory now selects the verified late
+linker-array storage plugin.
