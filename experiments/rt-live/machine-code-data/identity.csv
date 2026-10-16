@@ -1,0 +1,6 @@
+artifact,path,sha256
+native_elf,.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/vmlinux,d33310104045b143a8927c150c6c0550b5a8178c6c0de56ad44036111f0da524
+native_boot,.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/arch/x86/boot/bzImage,da123ff079d62ae1bcf958236f855405aca7c4436113a0da02e3586805b0331f
+baseline_component,.build/rt-scheduler-frontier-20261015-07/closed-component/component.o,049b3d974c125d4455ee6a1c9b64665f71c270028ada9b5e10e4ede8f1d1eb18
+word_division_component,.build/rt-scheduler-frontier-20261015-07/word-division-component/component.o,13e3b8c0b9f4b01d69e6cbb7dca8a3f0b7f2e8a44d911b8a8d8261e5fe806674
+dump_controller,.build/rt-scheduler-frontier-20261015-07/code-shape-transport/controller,12817eabdb8d25c56e8df7f640a2b822cec93f50c0ed544407ff2c594cfa2039

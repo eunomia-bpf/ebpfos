@@ -28,6 +28,18 @@ define void @product(i64 %al, i64 %ah, i64 %bl, i64 %bh, ptr %out) {
 }
 define i64 @keep64(i64 %a, i64 %b) { %p = mul i64 %a, %b
 ret i64 %p }
+define void @word_product(i64 %a, i64 %b, ptr %out) {
+  %aa = zext i64 %a to i128
+  %bb = zext i64 %b to i128
+  %p = mul i128 %aa, %bb
+  %low = trunc i128 %p to i64
+  %upper = lshr i128 %p, 64
+  %high = trunc i128 %upper to i64
+  store i64 %low, ptr %out, align 8
+  %next = getelementptr i64, ptr %out, i64 1
+  store i64 %high, ptr %next, align 8
+  ret void
+}
 define i256 @keep256(i256 %a, i256 %b) { %p = mul i256 %a, %b
 ret i256 %p }
 define <2 x i128> @keep_vector(<2 x i128> %a, <2 x i128> %b) {
@@ -79,7 +91,7 @@ def main():
     opt = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
            '-passes=ebpfos-wide-integers,verify']
     first = json.loads(run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert first == dict(wide_products=3, wide_shifts=3, functions=6), first
+    assert first == dict(wide_products=4, wide_shifts=3, functions=7), first
     second = json.loads(run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc']))
     assert second == dict(wide_products=0, wide_shifts=0, functions=0), second
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
@@ -88,13 +100,14 @@ def main():
     assert 'mul i128' not in text and 'mul nuw' not in text and 'mul nsw' not in text
     assert 'mul i64' in text and 'mul i256' in text and 'mul <2 x i128>' in text
     assert 'freeze i128 undef' in text
+    assert text.count('product.wide:') == 1, 'only the zero-extended word product gets a narrow branch'
     run('native-kept', [*opt, '-mtriple=x86_64-pc-linux-gnu', a.out / 'source.bc',
                        '-o', a.out / 'native-kept.bc'])
     run('native-unchanged', ['llvm-diff-18', a.out / 'source.bc', a.out / 'native-kept.bc'])
     libraries = []
     for label in ('source', 'fixed'):
         unit = a.out / (label + '-leaf.bc')
-        run(label + '-leaf', ['llvm-extract-18', '--func=product', '--func=shl', '--func=lshr',
+        run(label + '-leaf', ['llvm-extract-18', '--func=product', '--func=word_product', '--func=shl', '--func=lshr',
             '--func=ashr', a.out / (label + '.bc'), '-o', unit])
         run(label + '-host-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu',
             '-relocation-model=pic', '-filetype=obj', unit, '-o', a.out / (label + '.o')])
@@ -123,6 +136,18 @@ def main():
             out = (ctypes.c_uint64 * 2)()
             library.product(*words, out)
             assert tuple(out) == expected, (words, tuple(out), expected)
+    word_cases = [(a, b) for a in edges for b in edges]
+    word_cases += [(rng.getrandbits(32), rng.getrandbits(32)) for _ in range(10000)]
+    word_cases += [(rng.getrandbits(64), rng.getrandbits(64)) for _ in range(10000)]
+    for library in libraries:
+        fn = library.word_product
+        fn.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.POINTER(ctypes.c_uint64)]
+        fn.restype = None
+        for left, right in word_cases:
+            out = (ctypes.c_uint64 * 2)()
+            fn(left, right, out)
+            exact = left * right
+            assert tuple(out) == (exact & mask, exact >> 64), (left, right, tuple(out))
     shift_cases = [(lo, hi, count) for lo in edges for hi in edges for count in range(128)]
     shift_cases += [(rng.getrandbits(64), rng.getrandbits(64), rng.randrange(128)) for _ in range(50000)]
     for opcode in ('shl', 'lshr', 'ashr'):
@@ -141,6 +166,7 @@ def main():
                 fn(lo, hi, count, out)
                 assert tuple(out) == expected, (opcode, lo, hi, count, tuple(out), expected)
     summary = dict(host_paired_cases=len(cases), differences=0,
+                   host_paired_word_cases=len(word_cases),
                    host_paired_shift_cases=3 * len(shift_cases),
                    checked_words=2, bpf_libcalls=0, **first)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

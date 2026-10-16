@@ -2,6 +2,8 @@
 // BPF has word arithmetic, but no 128-bit multiply or dynamic wide shift.
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Support/KnownBits.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/JSON.h"
@@ -27,12 +29,38 @@ struct WideIntegers : PassInfoMixin<WideIntegers> {
         IRBuilder<> b(operation); b.SetCurrentDebugLocation(operation->getDebugLoc());
         // Each input is used in several limbs. Choose one value for an undef
         // input, rather than allowing the limbs to observe different choices.
-        Value *a = b.CreateFreeze(operation->getOperand(0));
-        Value *c = b.CreateFreeze(operation->getOperand(1));
+        auto stable = [&](Value *value) -> Value * {
+          // Freezing the source word also keeps its extension's upper bits
+          // known zero. For poison this chooses an allowed frozen value.
+          if (auto *extension = dyn_cast<ZExtInst>(value))
+            return b.CreateZExt(b.CreateFreeze(extension->getOperand(0)), value->getType());
+          return b.CreateFreeze(value);
+        };
+        Value *a = stable(operation->getOperand(0));
+        Value *c = stable(operation->getOperand(1));
         Value *al = b.CreateTrunc(a, b.getInt64Ty());
         Value *cl = b.CreateTrunc(c, b.getInt64Ty());
         Value *ah = b.CreateTrunc(b.CreateLShr(a, 64), b.getInt64Ty());
         Value *ch = b.CreateTrunc(b.CreateLShr(c, 64), b.getInt64Ty());
+        Value *low = b.CreateMul(al, cl);
+        // A common wide product is two zero-extended words. If both words
+        // fit u32, their exact product fits u64: no partial products or high
+        // carry calculation is needed. Keep the general limb path for all
+        // other values. This is an arithmetic identity, not a source range
+        // assumption, and the frozen operands are shared by both paths.
+        BasicBlock *narrow = nullptr, *wide = nullptr, *join = nullptr;
+        if (computeKnownBits(a, module.getDataLayout()).countMinLeadingZeros() >= 64 &&
+            computeKnownBits(c, module.getDataLayout()).countMinLeadingZeros() >= 64) {
+          BasicBlock *before = operation->getParent();
+          join = before->splitBasicBlock(operation, "product.join");
+          wide = BasicBlock::Create(module.getContext(), "product.wide", &function, join);
+          narrow = before;
+          b.SetInsertPoint(before->getTerminator());
+          Value *fits = b.CreateICmpULT(b.CreateOr(al, cl), b.getInt64(1ULL << 32));
+          b.CreateCondBr(fits, join, wide);
+          before->getTerminator()->eraseFromParent();
+          b.SetInsertPoint(wide);
+        }
         Value *mask = b.getInt64(0xffffffffULL);
         Value *a0 = b.CreateAnd(al, mask), *a1 = b.CreateLShr(al, 32);
         Value *c0 = b.CreateAnd(cl, mask), *c1 = b.CreateLShr(cl, 32);
@@ -46,7 +74,14 @@ struct WideIntegers : PassInfoMixin<WideIntegers> {
             b.CreateAdd(b.CreateLShr(p10, 32), b.CreateLShr(middle, 32))));
         // Terms involving both upper words vanish modulo 2^128.
         high = b.CreateAdd(high, b.CreateAdd(b.CreateMul(ah, cl), b.CreateMul(al, ch)));
-        Value *low = b.CreateMul(al, cl);
+        if (join) {
+          b.CreateBr(join);
+          b.SetInsertPoint(&*join->begin());
+          auto *selected = b.CreatePHI(b.getInt64Ty(), 2, "product.high");
+          selected->addIncoming(b.getInt64(0), narrow);
+          selected->addIncoming(high, wide);
+          high = selected;
+        }
         Value *result = b.CreateOr(b.CreateZExt(low, operation->getType()),
             b.CreateShl(b.CreateZExt(high, operation->getType()), 64));
         // Limb operations are modular. Copying nsw/nuw from the wide product

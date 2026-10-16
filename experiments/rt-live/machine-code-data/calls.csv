@@ -1,0 +1,128 @@
+form,caller,address,instruction,target
+jit,__ebpfos_native_member__raw_spin_lock,0xffffffffa00031f4,call   0xffffffff815daa30,_raw_spin_lock
+jit,__ebpfos_native_member__raw_spin_unlock,0xffffffffa0003224,call   0xffffffff815daa60,_raw_spin_unlock
+jit,balance_push_set,0xffffffffa0003076,call   0xffffffff81387ac0,bpf_per_cpu_ptr
+jit,balance_push_set,0xffffffffa0003084,call   0xffffffff815cf580,native_irq_disable
+jit,balance_push_set,0xffffffffa00030bd,call   0xffffffffa00031e0,__ebpfos_native_member__raw_spin_lock
+jit,balance_push_set,0xffffffffa000310a,jmp    0xffffffffa000310f,balance_push_set+0xc7
+jit,balance_push_set,0xffffffffa000314f,jmp    0xffffffffa0003155,balance_push_set+0x10d
+jit,balance_push_set,0xffffffffa000316f,call   0xffffffffa0003210,__ebpfos_native_member__raw_spin_unlock
+jit,balance_push_set,0xffffffffa0003184,call   0xffffffff815cf570,native_irq_enable
+jit,cputime_adjust,0xffffffffa0003ed0,call   0xffffffff815da7f0,_raw_spin_lock_irqsave
+jit,cputime_adjust,0xffffffffa0003f0f,jmp    0xffffffffa0003f15,cputime_adjust+0x85
+jit,cputime_adjust,0xffffffffa0003f42,jmp    0xffffffffa0003f48,cputime_adjust+0xb8
+jit,cputime_adjust,0xffffffffa0003f76,jmp    0xffffffffa0003f7c,cputime_adjust+0xec
+jit,cputime_adjust,0xffffffffa00040e8,call   0xffffffff815da820,_raw_spin_unlock_irqrestore
+jit,double_rq_lock,0xffffffffa0004d99,call   0xffffffff815daa30,_raw_spin_lock
+jit,double_rq_lock,0xffffffffa0004df5,call   0xffffffff815daa30,_raw_spin_lock
+jit,prio_changed_stop,0xffffffffa0006e51,jmp    0xffffffffa0006e56,prio_changed_stop+0x46
+jit,sched_cpu_starting,0xffffffffa0007532,call   0xffffffff81387ac0,bpf_per_cpu_ptr
+jit,sched_cpu_starting,0xffffffffa0007563,jmp    0xffffffffa0007569,sched_cpu_starting+0x55
+jit,sched_cpu_starting,0xffffffffa0007598,jmp    0xffffffffa000759d,sched_cpu_starting+0x89
+native,_raw_spin_lock,0xffffffff815daa50,jmp    ffffffff815da850 <queued_spin_lock_slowpath>,queued_spin_lock_slowpath
+native,_raw_spin_lock_irqsave,0xffffffff815da818,call   ffffffff815da850 <queued_spin_lock_slowpath>,queued_spin_lock_slowpath
+native,_raw_spin_lock_irqsave,0xffffffff815da81d,jmp    ffffffff815da811 <_raw_spin_lock_irqsave+0x21>,_raw_spin_lock_irqsave+0x21
+native,_raw_spin_unlock,0xffffffff815daa76,call   ffffffff81201120 <preempt_schedule_thunk>,preempt_schedule_thunk
+native,_raw_spin_unlock_irqrestore,0xffffffff815da83d,call   ffffffff81201120 <preempt_schedule_thunk>,preempt_schedule_thunk
+native,balance_push_set,0xffffffff812815de,call   ffffffff815daa30 <_raw_spin_lock>,_raw_spin_lock
+native,balance_push_set,0xffffffff81281618,call   ffffffff815daa60 <_raw_spin_unlock>,_raw_spin_unlock
+native,cputime_adjust,0xffffffff812d2c69,call   ffffffff815da7f0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave
+native,cputime_adjust,0xffffffff812d2cba,jmp    ffffffff812d2cbe <cputime_adjust+0x7e>,cputime_adjust+0x7e
+native,cputime_adjust,0xffffffff812d2cfb,jmp    ffffffff815da820 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore
+native,do_task_stat,0xffffffff812d1b15,call   ffffffff815d6680 <down_read_killable>,down_read_killable
+native,do_task_stat,0xffffffff812d1bae,call   ffffffff812c2e60 <ptrace_may_access>,ptrace_may_access
+native,do_task_stat,0xffffffff812d1bba,call   ffffffff812c3d80 <get_task_mm>,get_task_mm
+native,do_task_stat,0xffffffff812d1c54,call   ffffffff81220c20 <put_task_stack>,put_task_stack
+native,do_task_stat,0xffffffff812d1c64,jmp    ffffffff812d1c6a <do_task_stat+0x19a>,do_task_stat+0x19a
+native,do_task_stat,0xffffffff812d1c9d,call   ffffffff81228e50 <lock_task_sighand>,lock_task_sighand
+native,do_task_stat,0xffffffff812d1cc0,call   ffffffff812d2800 <tty_get_pgrp>,tty_get_pgrp
+native,do_task_stat,0xffffffff812d1cfd,call   ffffffff81256eb0 <put_pid>,put_pid
+native,do_task_stat,0xffffffff812d1d3d,jmp    ffffffff812d1d86 <do_task_stat+0x2b6>,do_task_stat+0x2b6
+native,do_task_stat,0xffffffff812d1d76,jmp    ffffffff812d1eb5 <do_task_stat+0x3e5>,do_task_stat+0x3e5
+native,do_task_stat,0xffffffff812d1e12,call   ffffffff81229050 <__task_pid_nr_ns>,__task_pid_nr_ns
+native,do_task_stat,0xffffffff812d1e3b,call   ffffffff81229050 <__task_pid_nr_ns>,__task_pid_nr_ns
+native,do_task_stat,0xffffffff812d1e43,jmp    ffffffff812d1e48 <do_task_stat+0x378>,do_task_stat+0x378
+native,do_task_stat,0xffffffff812d1e62,call   ffffffff81229050 <__task_pid_nr_ns>,__task_pid_nr_ns
+native,do_task_stat,0xffffffff812d1e7a,call   ffffffff815da820 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore
+native,do_task_stat,0xffffffff812d1ed7,jmp    ffffffff812d1ee7 <do_task_stat+0x417>,do_task_stat+0x417
+native,do_task_stat,0xffffffff812d1f09,jmp    ffffffff812d1efd <do_task_stat+0x42d>,do_task_stat+0x42d
+native,do_task_stat,0xffffffff812d1f85,jmp    ffffffff812d1f6b <do_task_stat+0x49b>,do_task_stat+0x49b
+native,do_task_stat,0xffffffff812d1f99,call   ffffffff815da7f0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave
+native,do_task_stat,0xffffffff812d1fa8,jmp    ffffffff812d1f25 <do_task_stat+0x455>,do_task_stat+0x455
+native,do_task_stat,0xffffffff812d1fc3,call   ffffffff815da820 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore
+native,do_task_stat,0xffffffff812d202a,call   ffffffff812d2d00 <thread_group_cputime>,thread_group_cputime
+native,do_task_stat,0xffffffff812d2048,call   ffffffff812d2c40 <cputime_adjust>,cputime_adjust
+native,do_task_stat,0xffffffff812d204d,jmp    ffffffff812d20a7 <do_task_stat+0x5d7>,do_task_stat+0x5d7
+native,do_task_stat,0xffffffff812d208d,call   ffffffff812d2c40 <cputime_adjust>,cputime_adjust
+native,do_task_stat,0xffffffff812d2110,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2152,call   ffffffff812d29b0 <proc_task_name>,proc_task_name
+native,do_task_stat,0xffffffff812d2195,jmp    ffffffff812d219b <do_task_stat+0x6cb>,do_task_stat+0x6cb
+native,do_task_stat,0xffffffff812d21aa,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d21be,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d21d2,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d21e6,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d21fd,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d2216,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d222a,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2240,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2254,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d226d,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2294,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d22b1,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d22cf,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d22ed,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d22ff,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d2311,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d2325,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d2338,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d234e,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2367,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d23b8,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d23ce,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d23f5,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2401,jmp    ffffffff812d244f <do_task_stat+0x97f>,do_task_stat+0x97f
+native,do_task_stat,0xffffffff812d2416,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d242c,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d244a,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2467,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d249a,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d24b3,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d24cc,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d24ec,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2507,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2523,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2542,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2558,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d256b,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d257e,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2594,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d25a7,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d25bc,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d25d4,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d25e7,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d260c,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2627,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d264d,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2665,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d267d,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d2695,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d26ad,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d26c5,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d26dd,call   ffffffff812c5d00 <seq_put_decimal_ull_width>,seq_put_decimal_ull_width
+native,do_task_stat,0xffffffff812d26e2,jmp    ffffffff812d271c <do_task_stat+0xc4c>,do_task_stat+0xc4c
+native,do_task_stat,0xffffffff812d2732,call   ffffffff812c1e70 <seq_put_decimal_ll>,seq_put_decimal_ll
+native,do_task_stat,0xffffffff812d273b,jmp    ffffffff812d2763 <do_task_stat+0xc93>,do_task_stat+0xc93
+native,do_task_stat,0xffffffff812d2784,call   ffffffff8122a5c0 <up_read>,up_read
+native,do_task_stat,0xffffffff812d27a2,call   ffffffff81295d60 <__mmput>,__mmput
+native,do_task_stat,0xffffffff812d27a7,jmp    ffffffff812d1b20 <do_task_stat+0x50>,do_task_stat+0x50
+native,do_task_stat,0xffffffff812d27b4,jmp    ffffffff812d20f5 <do_task_stat+0x625>,do_task_stat+0x625
+native,do_task_stat,0xffffffff812d27b9,call   ffffffff81201120 <preempt_schedule_thunk>,preempt_schedule_thunk
+native,do_task_stat,0xffffffff812d27be,jmp    ffffffff812d1fe8 <do_task_stat+0x518>,do_task_stat+0x518
+native,do_task_stat,0xffffffff812d27c3,call   ffffffff81201120 <preempt_schedule_thunk>,preempt_schedule_thunk
+native,do_task_stat,0xffffffff812d27c8,jmp    ffffffff812d1e55 <do_task_stat+0x385>,do_task_stat+0x385
+native,do_task_stat,0xffffffff812d27d9,jmp    ffffffff812d1c32 <do_task_stat+0x162>,do_task_stat+0x162
+native,double_rq_lock,0xffffffff812843b5,call   ffffffff815daa30 <_raw_spin_lock>,_raw_spin_lock
+native,double_rq_lock,0xffffffff812843d1,call   ffffffff815daa30 <_raw_spin_lock>,_raw_spin_lock
+native,task_cputime_adjusted,0xffffffff812d2960,call   ffffffff812d2c40 <cputime_adjust>,cputime_adjust
+native,thread_group_cputime_adjusted,0xffffffff812d28f3,call   ffffffff812d2d00 <thread_group_cputime>,thread_group_cputime
+native,thread_group_cputime_adjusted,0xffffffff812d290d,call   ffffffff812d2c40 <cputime_adjust>,cputime_adjust

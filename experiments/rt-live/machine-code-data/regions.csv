@@ -1,0 +1,44 @@
+function,start,end_exclusive,origin,native_equivalent,action
+cputime_adjust,0xffffffffa0003ebe,0xffffffffa0003ec5,NULL check,native has no NULL guard,requires real nonnull producer proof
+cputime_adjust,0xffffffffa0003ed5,0xffffffffa0003edc,NULL check,native has no NULL guard,requires real nonnull producer proof
+cputime_adjust,0xffffffffa0003eea,0xffffffffa0003f11,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+cputime_adjust,0xffffffffa0003f24,0xffffffffa0003f44,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+cputime_adjust,0xffffffffa0003f51,0xffffffffa0003f78,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+cputime_adjust,0xffffffffa0003ecc,0xffffffffa0003ed0,spill,native keeps lock address in callee-saved r14,register allocation; not a framework lookup
+cputime_adjust,0xffffffffa0003f1e,0xffffffffa0003f22,spill,native keeps previous stime in r9,register pressure
+cputime_adjust,0xffffffffa0003f88,0xffffffffa0003f9c,spill,native keeps live values across MUL/DIV in registers,wide arithmetic pressure
+cputime_adjust,0xffffffffa0003f9c,0xffffffffa0004023,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+cputime_adjust,0xffffffffa0004023,0xffffffffa000402e,divider setup,native 812d2cae DIVQ plus divisor setup,concurrent zero-high divide fix outside RT files
+cputime_adjust,0xffffffffa000402e,0xffffffffa0004089,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+cputime_adjust,0xffffffffa0004089,0xffffffffa000409d,reload,native values stay in registers,wide arithmetic pressure
+cputime_adjust,0xffffffffa00040a5,0xffffffffa00040a9,reload,native previous stime stays in r9,wide arithmetic pressure
+cputime_adjust,0xffffffffa00040e1,0xffffffffa00040e5,reload,native lock address stays in r14,register allocation
+cputime_adjust,0xffffffffa00040e8,0xffffffffa00040ed,native boundary call,native restores frame then tail-JMP unlock,standard BPF call plus return; no source lock removed
+double_rq_lock,0xffffffffa0004d40,0xffffffffa0004d4e,NULL check,native directly loads two rq CPU fields,requires actual nonnull producer proof
+double_rq_lock,0xffffffffa0004d5f,0xffffffffa0004d7f,per-CPU instruction setup,one native GS INC/DEC; same source preemption effect,constant address and scratch/output ABI expansion; retain existing operation
+double_rq_lock,0xffffffffa0004da9,0xffffffffa0004dc9,per-CPU instruction setup,one native GS INC/DEC; same source preemption effect,constant address and scratch/output ABI expansion; retain existing operation
+double_rq_lock,0xffffffffa0004dce,0xffffffffa0004dee,per-CPU instruction setup,one native GS INC/DEC; same source preemption effect,constant address and scratch/output ABI expansion; retain existing operation
+double_rq_lock,0xffffffffa0004dfa,0xffffffffa0004e1a,per-CPU instruction setup,one native GS INC/DEC; same source preemption effect,constant address and scratch/output ABI expansion; retain existing operation
+double_rq_lock,0xffffffffa0004d55,0xffffffffa0004d58,spill/reload and ordering,native CPU compare plus CMOV chooses rq order,register pressure and scalar select lowering
+double_rq_lock,0xffffffffa0004d7f,0xffffffffa0004d8a,spill/reload and ordering,native CPU compare plus CMOV chooses rq order,register pressure and scalar select lowering
+double_rq_lock,0xffffffffa0004d9e,0xffffffffa0004da9,spill/reload and ordering,native CPU compare plus CMOV chooses rq order,register pressure and scalar select lowering
+double_rq_lock,0xffffffffa0004e1a,0xffffffffa0004e3c,read/AND/write expansion,two native memory AND instructions,BPF load/ALU/store instruction set
+balance_push_set,0xffffffffa000306d,0xffffffffa000307b,per-CPU address boundary,native sign extension plus offset table load and LEA,helper adds bounds check/call/return; requires checked typed alternative
+balance_push_set,0xffffffffa0003084,0xffffffffa0003089,IRQ boundary,native CLI inline,original native IRQ helper; no new KOperation
+balance_push_set,0xffffffffa0003089,0xffffffffa00030a9,per-CPU instruction setup,one native GS INC/DEC,constant address and scratch/output ABI expansion
+balance_push_set,0xffffffffa00030c2,0xffffffffa00030e2,per-CPU instruction setup,one native GS INC/DEC,constant address and scratch/output ABI expansion
+balance_push_set,0xffffffffa00030a9,0xffffffffa00030b0,NULL check,native rq offset lookup is used directly,requires real producer bounds/non-null proof
+balance_push_set,0xffffffffa00030ec,0xffffffffa000310c,protected read,one native field load or memory operand,retain typed source checks
+balance_push_set,0xffffffffa0003131,0xffffffffa0003151,protected read,one native field load or memory operand,retain typed source checks
+balance_push_set,0xffffffffa00030bd,0xffffffffa00030c2,forwarding wrapper call,native direct E8 lock/unlock,removal tried; stock verifier rejects lost trusted-pointer boundary
+balance_push_set,0xffffffffa000316f,0xffffffffa0003174,forwarding wrapper call,native direct E8 lock/unlock,removal tried; stock verifier rejects lost trusted-pointer boundary
+balance_push_set,0xffffffffa0003174,0xffffffffa0003178,reload,native saved flags remain in r15,saved source IRQ flags
+balance_push_set,0xffffffffa0003178,0xffffffffa0003189,IRQ restore boundary,native BT/JAE/STI,mask/test/branch plus native IRQ enable call
+prio_changed_stop,0xffffffffa0006e25,0xffffffffa0006e2c,NULL check,native directly reads task priority,requires actual task producer proof
+prio_changed_stop,0xffffffffa0006e2c,0xffffffffa0006e53,protected read,one native MOVSLQ,requires actual task type/lifetime proof
+prio_changed_stop,0xffffffffa0006e56,0xffffffffa0006e5e,sign extension,native combines signed load in MOVSLQ,two shifts after unsigned BPF load
+sched_cpu_starting,0xffffffffa0007529,0xffffffffa0007537,per-CPU address boundary,native offset table load,helper bounds check/call/return remains
+sched_cpu_starting,0xffffffffa0007537,0xffffffffa000753e,NULL check,native CPU index used directly,requires actual CPU-domain proof
+sched_cpu_starting,0xffffffffa0007545,0xffffffffa0007565,protected global read,native RIP-relative global read,same real global storage; typed scalar view remains pending
+sched_cpu_starting,0xffffffffa000757a,0xffffffffa000759a,protected global read,native RIP-relative global read,same real global storage; typed scalar view remains pending
+sched_cpu_starting,0xffffffffa00075a3,0xffffffffa00075b7,constant division expansion,native MOV magic / IMUL / SHR,fixed in generic ELF preparation: nine instructions become three

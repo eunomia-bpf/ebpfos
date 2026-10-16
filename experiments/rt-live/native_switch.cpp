@@ -51,11 +51,14 @@ static void exports(Loaded &loaded,const char *label,std::ofstream &out){
  std::vector<__u64> addresses(counts.nr_jited_ksyms);
  std::vector<unsigned> lengths(counts.nr_jited_func_lens);
  std::vector<char> instructions(counts.xlated_prog_len);
+ std::vector<char> machine(counts.jited_prog_len);
  bpf_prog_info info{};info.nr_func_info=functions.size();info.func_info=(__u64)functions.data();info.func_info_rec_size=sizeof(bpf_func_info);
  info.nr_jited_ksyms=addresses.size();info.jited_ksyms=(__u64)addresses.data();info.nr_jited_func_lens=lengths.size();info.jited_func_lens=(__u64)lengths.data();size=sizeof(info);
  info.xlated_prog_len=instructions.size();info.xlated_prog_insns=(__u64)instructions.data();
+ info.jited_prog_len=machine.size();info.jited_prog_insns=(__u64)machine.data();
  if(bpf_obj_get_info_by_fd(loaded.fd,&info,&size))return;
  std::ofstream("/output/"+std::string(label)+".xlated",std::ios::binary).write(instructions.data(),std::min(size_t(info.xlated_prog_len),instructions.size()));
+ std::ofstream("/output/"+std::string(label)+".jited",std::ios::binary).write(machine.data(),std::min(size_t(info.jited_prog_len),machine.size()));
  for(unsigned i=0;i<functions.size()&&i<addresses.size()&&i<lengths.size();++i){
   auto *type=btf__type_by_id(bpf_object__btf(loaded.object),functions[i].type_id);
   if(type)resolved[{unsigned(atoi(label)),btf__name_by_offset(bpf_object__btf(loaded.object),type->name_off)}]=addresses[i];
@@ -112,7 +115,7 @@ static int workload(unsigned rounds,std::ofstream &output){
   timespec value{};int rc=sched_rr_get_interval(0,&value);output<<i<<','<<rc<<','<<value.tv_sec<<','<<value.tv_nsec<<'\n';failures+=rc!=0;usleep(1000);}return failures;
 }
 int main(int argc,char **argv){
- if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure"),prepare_only=!strcmp(argv[6],"prepare");
+ if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure"),prepare_only=!strcmp(argv[6],"prepare"),dump_only=!strcmp(argv[6],"dump");
  auto input=llvm::MemoryBuffer::getFile(argv[3]);if(!input)return 3;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed)return 3;
  auto *root=parsed->getAsObject();auto *cells=root?root->getArray("entries"):nullptr;if(!cells||cells->empty()||cells->size()>RT_ENTRY_CAPACITY)return 3;
  std::vector<std::string> names;for(auto &row:*cells){auto *o=row.getAsObject();if(!o||!o->getString("function"))return 3;names.push_back(o->getString("function")->str());}
@@ -126,6 +129,10 @@ int main(int argc,char **argv){
   if(first.fd<0||second.fd<0)return 5;
   std::ofstream exported("/output/exports.csv");exported<<"version,function,btf_id,address,jit_bytes\n";
   exports(first,"1",exported);exports(second,"2",exported);exported.close();
+  if(dump_only){
+   bpf_object__close(second.object);bpf_object__close(first.object);
+   ebpfos_field_authority_close(f.authority);return 0;
+  }
   manager=open(argv[4],nullptr,nullptr,"manager");if(manager.fd<0)return 6;
   r.first=first.fd;r.second=second.fd;
   btf *running_types=prepare_only?btf__parse("/sys/kernel/btf/vmlinux",nullptr):nullptr;

@@ -1,0 +1,62 @@
+form,function,origin,static_instructions
+jit,__ebpfos_native_member__raw_spin_lock,forwarding wrapper,9
+jit,__ebpfos_native_member__raw_spin_unlock,forwarding wrapper,9
+jit,balance_push_set,ABI frame/save/return,12
+jit,balance_push_set,IRQ boundary,1
+jit,balance_push_set,IRQ restore boundary,4
+jit,balance_push_set,Linux source/control or register allocation,25
+jit,balance_push_set,NULL check,3
+jit,balance_push_set,forwarding wrapper call,2
+jit,balance_push_set,per-CPU address boundary,3
+jit,balance_push_set,per-CPU instruction setup,12
+jit,balance_push_set,protected read,16
+jit,balance_push_set,reload,1
+jit,balance_push_set,stock JIT entry/frame,7
+jit,cputime_adjust,ABI frame/save/return,10
+jit,cputime_adjust,Linux source/control or register allocation,43
+jit,cputime_adjust,NULL check,6
+jit,cputime_adjust,divider loop,28
+jit,cputime_adjust,divider setup,3
+jit,cputime_adjust,native boundary call,1
+jit,cputime_adjust,partial product,38
+jit,cputime_adjust,protected read,26
+jit,cputime_adjust,reload,7
+jit,cputime_adjust,source native call,1
+jit,cputime_adjust,spill,7
+jit,cputime_adjust,stock JIT entry/frame,7
+jit,double_rq_lock,ABI frame/save/return,10
+jit,double_rq_lock,Linux source/control or register allocation,13
+jit,double_rq_lock,NULL check,6
+jit,double_rq_lock,per-CPU instruction setup,24
+jit,double_rq_lock,read/AND/write expansion,6
+jit,double_rq_lock,source native call,2
+jit,double_rq_lock,spill/reload and ordering,8
+jit,double_rq_lock,stock JIT entry/frame,7
+jit,prio_changed_stop,ABI frame/save/return,3
+jit,prio_changed_stop,Linux source/control or register allocation,4
+jit,prio_changed_stop,NULL check,3
+jit,prio_changed_stop,protected read,9
+jit,prio_changed_stop,sign extension,2
+jit,prio_changed_stop,stock JIT entry/frame,7
+jit,sched_cpu_starting,ABI frame/save/return,3
+jit,sched_cpu_starting,Linux source/control or register allocation,10
+jit,sched_cpu_starting,NULL check,3
+jit,sched_cpu_starting,constant division expansion,9
+jit,sched_cpu_starting,per-CPU address boundary,3
+jit,sched_cpu_starting,protected global read,16
+jit,sched_cpu_starting,stock JIT entry/frame,7
+native,_raw_spin_lock,original Linux machine code,10
+native,_raw_spin_lock_irqsave,original Linux machine code,17
+native,_raw_spin_unlock,original Linux machine code,8
+native,_raw_spin_unlock_irqrestore,original Linux machine code,11
+native,balance_push_set,original Linux machine code,39
+native,bpf_per_cpu_ptr,original Linux machine code,10
+native,cputime_adjust,original Linux machine code,61
+native,do_task_stat,original Linux machine code,767
+native,double_rq_lock,original Linux machine code,28
+native,native_irq_disable,original Linux machine code,3
+native,native_irq_enable,original Linux machine code,3
+native,prio_changed_stop,original Linux machine code,7
+native,sched_cpu_starting,original Linux machine code,16
+native,task_cputime_adjusted,original Linux machine code,17
+native,thread_group_cputime_adjusted,original Linux machine code,29
