@@ -1,0 +1,3 @@
+arm,process_groups,update_phases,real_updates,same_view_noops,changed_vma_bindings,policy_checks,unchanged_policy_checks_after_refusal,cow_pairs,private_snapshot_bytes,shared_alias_snapshot_bytes,final_backing_file_bytes_checked,prior_policy_regression_checks,errors
+native,2,5,8,2,150,128,8,40,20971520,5242880,524288,1002,0
+compiled,2,5,8,2,150,128,8,40,20971520,5242880,524288,1002,0

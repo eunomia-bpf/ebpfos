@@ -13,6 +13,10 @@
 #include "manager_client.h"
 #include "channels.h"
 #include "aligned.h"
+#ifdef PP_LATE_VIEWS
+#include <sys/mman.h>
+#include "late_view.h"
+#endif
 static bpf_object *load(unsigned version)
 {
  static char log[1<<20];memset(log,0,sizeof(log));
@@ -43,8 +47,17 @@ int pp_aligned_control_main(int argc,char **argv)
  int device=open("/dev/pp-versions",O_RDWR);auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
  if(device<0||libbpf_get_error(types))return 4;
  unsigned native=btf__find_by_name_kind(types,"special_mapping_split",BTF_KIND_FUNC);if(!native)return 5;
- int views[3];unsigned ids[3]={};bpf_object *objects[3]={};
- for(unsigned version=0;version<3;version++){
+ int views[3]={-1,-1,-1};unsigned ids[3]={};bpf_object *objects[3]={};
+#ifdef PP_LATE_VIEWS
+ int progress_file=open("/file-store/late-progress",O_CREAT|O_TRUNC|O_RDWR,0600);
+ if(progress_file<0||ftruncate(progress_file,4096))return 21;
+ auto *progress=(pp_late_progress*)mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_SHARED,progress_file,0);
+ close(progress_file);if(progress==MAP_FAILED)return 22;
+ unsigned initial_versions=2;
+#else
+ unsigned initial_versions=3;
+#endif
+ auto prepare=[&](unsigned version){
   pp_view_create request{};request.source={-1,native,0,version};
   if(compiled){
    objects[version]=load(version);if(!objects[version])return 6;
@@ -54,7 +67,9 @@ int pp_aligned_control_main(int argc,char **argv)
    ids[version]=info.id;views[version]=pp_manager_publish(&request.source,1);if(views[version]<0)return 8;
   }else{if(ioctl(device,PP_VIEW_CREATE,&request))return 8;views[version]=request.descriptor;}
   if(fcntl(views[version],F_SETFD,0))return 9;
- }
+  return 0;
+ };
+ for(unsigned version=0;version<initial_versions;version++){int error=prepare(version);if(error)return error;}
  pp_channel channels[2][2];pid_t children[2];
  for(unsigned group=0;group<2;group++)if(pp_channel_pair(channels[group]))return 10;
  for(unsigned group=0;group<2;group++){
@@ -69,10 +84,38 @@ int pp_aligned_control_main(int argc,char **argv)
   setpgid(children[group],children[group]);
  }
  for(unsigned group=0;group<2;group++)pp_channel_close(channels[group][1]);
- for(unsigned version=0;version<3;version++){close(views[version]);if(objects[version])bpf_object__close(objects[version]);}close(device);
+ for(unsigned version=0;version<initial_versions;version++){close(views[version]);if(objects[version])bpf_object__close(objects[version]);objects[version]=nullptr;}
+#ifndef PP_LATE_VIEWS
+ close(device);
+#endif
  for(unsigned phase=0;phase<PP_ALIGNED_PHASES;phase++)for(char stage:std::string("rsd")){
   for(unsigned group=0;group<2;group++)if(receive(channels[group][0],stage))return 13;
   if(stage!='d')for(unsigned group=0;group<2;group++)if(send(channels[group][0],stage))return 14;
+#ifdef PP_LATE_VIEWS
+  if(!phase&&stage=='d'){
+   unsigned long before[2],after[2];
+   for(unsigned group=0;group<2;group++)before[group]=__atomic_load_n(&progress->batches[group],__ATOMIC_SEQ_CST);
+   printf("late-publication-begin,0,2,%lu,%lu\n",before[0],before[1]);
+   int error=prepare(2);if(error)return error;
+   for(unsigned group=0;group<2;group++){
+    after[group]=__atomic_load_n(&progress->batches[group],__ATOMIC_SEQ_CST);
+    printf("late-publication-progress,%u,%lu,%lu,%lu,1024\n",group,before[group],after[group],after[group]-before[group]);
+   }
+   /* Keep the transfer source in a high slot. After closing it, do no new
+    * descriptor allocation until both closed-source refusal checks finish. */
+   int transfer=fcntl(views[2],F_DUPFD_CLOEXEC,512);if(transfer<0)return 23;
+   close(views[2]);views[2]=transfer;
+   pp_late_notice notice{getpid(),transfer,2};
+   for(unsigned group=0;group<2;group++)if(pp_late_transfer(channels[group][0].write,&notice,sizeof(notice),1))return 24;
+   for(unsigned group=0;group<2;group++)if(receive(channels[group][0],'i'))return 25;
+   close(views[2]);if(objects[2]){bpf_object__close(objects[2]);objects[2]=nullptr;}
+   for(unsigned group=0;group<2;group++)if(send(channels[group][0],'i'))return 26;
+   for(unsigned group=0;group<2;group++)if(receive(channels[group][0],'x'))return 27;
+   if(compiled){if(!alive(ids[2]))return 28;printf("late-lifetime,%u,imported-tables,1\n",ids[2]);}
+   for(unsigned group=0;group<2;group++)if(send(channels[group][0],'x'))return 29;
+   close(device);if(munmap(progress,4096))return 30;
+  }
+#endif
  }
  for(char stage:std::string("mk")){
   for(unsigned group=0;group<2;group++)if(receive(channels[group][0],stage))return 15;
@@ -89,7 +132,7 @@ int pp_aligned_control_main(int argc,char **argv)
  }
  backing=open("/file-store/aligned-policy",O_RDONLY);
  if(backing<0||read(backing,bytes.data(),bytes.size())!=(ssize_t)bytes.size()||close(backing))return 19;
- for(unsigned i=0;i<bytes.size();i++)if(bytes[i]!=((i==4096||i==4104)?0xa4:0))return 20;
- printf("aligned-summary,%s,2,3,5,24,%lu,0\n",compiled?"compiled":"native",10*PP_ALIGNED_LENGTH);
+ for(unsigned i=0;i<bytes.size();i++)if(bytes[i]!=((i==4096||i==4104)?0xa0+PP_ALIGNED_PHASES-1:0))return 20;
+ printf("aligned-summary,%s,2,3,%u,%u,%lu,0\n",compiled?"compiled":"native",PP_ALIGNED_PHASES,4*PP_ALIGNED_PHASES+4,2*PP_ALIGNED_PHASES*PP_ALIGNED_LENGTH);
  btf__free(types);return 0;
 }

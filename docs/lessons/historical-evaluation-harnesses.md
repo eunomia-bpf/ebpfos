@@ -27,3 +27,15 @@ The historical repairs narrowed quantities, retained negative rows and withheld 
 ## Notice it early
 
 Name the timed unit, actual completed work, process membership and included lifecycle before interpreting a number. Check real producer output with unrelated rows, missing fields and contradictory verdicts. Draw the full boot/timing/audit sequence rather than only the timer boundaries; the cited failures show why.
+
+## A changed phase count left an obsolete final marker, 2026-10-16
+
+The [PP late-publication run/CSVs](../../experiments/pp-process-versions/late-analysis.md)
+extends a five-phase policy workload to six phases. Both native workers finish
+their split/import checks, but the supervisor still expects the phase-five
+backing-file marker and returns20 (outer controller35). The raw native-only
+attempt `results/pp-late-20261016-01/` remains; no compiled arm runs there.
+Deriving the final expected marker from the phase count repairs the harness.
+The separate native/compiled `results/pp-late-20261016-02/` then passes. Worker
+completion alone was insufficient for a successful whole-run verdict; this
+failure concerns the harness oracle, not verifier admission or kernel policy.

@@ -10,6 +10,73 @@
 #include <stdlib.h>
 #include "abi.h"
 #include "aligned.h"
+#ifdef PP_LATE_VIEWS
+static int rendezvous(int,int,char);
+#include <pthread.h>
+#include <stdatomic.h>
+#include <sys/syscall.h>
+#include "late_view.h"
+struct old_policy_calls {
+ int device;
+ unsigned group,version;
+ unsigned char *mapping;
+ struct pp_late_progress *progress;
+ atomic_uint stop,error;
+};
+static void *old_policy_loop(void *argument)
+{
+ struct old_policy_calls *calls=argument;
+ cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(calls->group+2,&mask);
+ if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask)){atomic_store(&calls->error,1);return NULL;}
+ while(!atomic_load(&calls->stop)){
+  struct pp_file_measure sample={.address=(unsigned long)calls->mapping};
+  if(ioctl(calls->device,PP_FILE_MEASURE,&sample)||sample.result.calls!=1024||
+     sample.result.sum!=1024*pp_aligned_result(calls->version,sample.address+4096)){
+   atomic_store(&calls->error,2);break;
+  }
+  __atomic_add_fetch(&calls->progress->batches[calls->group],1,__ATOMIC_SEQ_CST);
+ }
+ return NULL;
+}
+static int late_import(int device,unsigned group,unsigned version,unsigned char *measured,
+                      int input,int output,int *imported)
+{
+ int file=open("/file-store/late-progress",O_RDWR);if(file<0)return 1;
+ struct pp_late_progress *progress=mmap(NULL,4096,PROT_READ|PROT_WRITE,MAP_SHARED,file,0);close(file);
+ if(progress==MAP_FAILED)return 2;
+ struct old_policy_calls calls={.device=device,.group=group,.version=version,.mapping=measured,.progress=progress};
+ atomic_init(&calls.stop,0);atomic_init(&calls.error,0);pthread_t thread;
+ if(pthread_create(&thread,NULL,old_policy_loop,&calls))return 3;
+ while(!__atomic_load_n(&progress->batches[group],__ATOMIC_SEQ_CST)){
+  if(atomic_load(&calls.error))return 4;sched_yield();
+ }
+ /* Both running groups report their first completed old-policy batch before
+  * the supervisor loads the new program or publishes its view. */
+ if(write(output,"d",1)!=1)return 5;
+ struct pp_late_notice notice;
+ if(pp_late_transfer(input,&notice,sizeof(notice),0))return 6;
+ atomic_store(&calls.stop,1);
+ if(pthread_join(thread,NULL)||atomic_load(&calls.error)||notice.version!=2)return 7;
+ printf("late-old-calls,%u,%u,%lu,1024,0\n",group,version,__atomic_load_n(&progress->batches[group],__ATOMIC_SEQ_CST));
+ int owner=syscall(SYS_pidfd_open,notice.owner,0);if(owner<0)return 8;
+ for(unsigned attempt=0;attempt<2;attempt++){
+  if(attempt){char token;if(read(input,&token,1)!=1||token!='i')return 9;}
+  errno=0;int duplicate=syscall(SYS_pidfd_getfd,owner,attempt?notice.descriptor:0x3fffffff,0),error=errno;
+  if(duplicate!=-1||error!=EBADF)return 10;
+  struct pp_file_measure sample={.address=(unsigned long)measured};
+  if(ioctl(device,PP_FILE_MEASURE,&sample)||sample.result.sum!=1024*pp_aligned_result(version,sample.address+4096))return 11;
+  printf("late-refusal,%u,%s,%d,1\n",group,attempt?"closed-source":"missing-source",-error);
+  if(!attempt){
+   *imported=syscall(SYS_pidfd_getfd,owner,notice.descriptor,0);
+   if(*imported<0)return 12;
+   printf("late-import,%u,%d,%d,%u,1\n",group,notice.owner,notice.descriptor,notice.version);
+   if(write(output,"i",1)!=1)return 13;
+  }
+ }
+ close(owner);if(munmap(progress,4096))return 14;
+ return rendezvous(input,output,'x');
+}
+#endif
 static int rendezvous(int input,int output,char value)
 {char actual;return write(output,&value,1)!=1||read(input,&actual,1)!=1||actual!=value;}
 static unsigned char *mapping(int device,int aligned_argument)
@@ -70,11 +137,15 @@ int main(int argc,char **argv)
    if(pages[i]!=expected)return 10;
   }
   printf("aligned-phase,%u,%u,%u,%d,%u,%lu,1\n",group,phase,version,changed,vmas,PP_ALIGNED_LENGTH);
+#ifdef PP_LATE_VIEWS
+  if(!phase){if(late_import(device,group,version,bench[0],input,output,&views[2]))return 16;}
+  else
+#endif
   if(write(output,"d",1)!=1)return 11;
  }
  for(unsigned i=0;i<3;i++)close(views[i]);close(PP_PROCESS_VIEW_FD);
  if(rendezvous(input,output,'m'))return 12;
- for(unsigned offset=0;offset<=18;offset+=18)if(policy(pages,previous,384+offset))return 13;
+ for(unsigned offset=0;offset<=18;offset+=18)if(policy(pages,previous,64*(PP_ALIGNED_PHASES+1)+offset))return 13;
  if(munmap(pages,PP_ALIGNED_LENGTH)||munmap(bench[0],PP_ALIGNED_LENGTH)||munmap(bench[1],PP_ALIGNED_LENGTH))return 14;
  if(rendezvous(input,output,'k'))return 15;
  printf("aligned-worker,%u,%d,%d,2,1\n",group,getpid(),getpgrp());return 0;

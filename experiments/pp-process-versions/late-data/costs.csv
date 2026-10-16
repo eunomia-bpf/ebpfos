@@ -1,0 +1,5 @@
+arm,version,windows,calls_per_window,median_ns_per_call,p99_window_ns_per_call,max_window_ns_per_call,extra_version_selection_instructions,scope
+native,0,640,1024,1.523470046860092,2.031293395813456,9.853726136422006,0,two groups/five update phases; one measured resident code copy per version
+native,1,640,1024,1.523470046860092,1.5527675477612477,23.59425405906399,0,two groups/five update phases; one measured resident code copy per version
+compiled,0,640,1024,2.148482422814295,2.7149005161017,9.785360852999654,0,two groups/five update phases; one measured resident code copy per version
+compiled,1,640,1024,2.1680140812035162,2.70513468690709,2.7344321744909212,0,two groups/five update phases; one measured resident code copy per version

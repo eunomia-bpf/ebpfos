@@ -1,0 +1,3 @@
+raw,arm,result,cause
+results/pp-late-20261016-01,native only,rt-control35/aligned20,six-phase worker completed; harness expected obsolete phase-five marker
+results/pp-late-20261016-02,native and compiled,all rc0,final marker follows phase count; late import/progress and all regressions pass
