@@ -17,6 +17,7 @@
 #include <linux/btf.h>
 #ifdef PP_BUILTIN
 #include <linux/ramfs.h>
+#include <linux/seq_file.h>
 #endif
 #include <asm/tsc.h>
 #include "abi.h"
@@ -173,6 +174,62 @@ static int create_shared_object(void)
  return fd;
 }
 #ifdef PP_BUILTIN
+/* A real regular file can own its immutable view and operations. The mmap
+ * constructor installs them before publication; ordinary calls and VMA copies
+ * use Linux's existing vm_file references. No post-mmap attachment is needed.
+ * Restrict this diagnostic factory to ramfs, whose methods use no private data
+ * and have no open/release state to interpose. Keep the actual inode/path,
+ * access flags, mapping and all non-mmap file operations. */
+struct policy_file {
+ struct file *view;
+ struct vm_operations_struct mapping_operations;
+};
+/* __fput reads f_op after release, so this table must outlive the file owner. */
+static struct file_operations policy_file_operations;
+static int policy_file_prepare(struct vm_area_desc *description)
+{
+ struct policy_file *owner=description->file->private_data;
+ int error=generic_file_mmap_prepare(description);
+ if(!error)description->vm_ops=&owner->mapping_operations;
+ return error;
+}
+static int policy_file_release(struct inode *inode,struct file *file)
+{
+ struct policy_file *owner=file->private_data;
+ fput(owner->view);kfree(owner);return 0;
+}
+static void policy_file_fdinfo(struct seq_file *output,struct file *file)
+{
+ struct policy_file *owner=file->private_data;
+ const struct ebpfos_function_view *view=ebpfos_function_view_data(owner->view);
+ const struct ebpfos_function_view_member *member=ebpfos_function_view_find(view,split_native_id);
+ seq_printf(output,"policy_generation: %llu\npolicy_program: %u\n",
+  view->generation,member->binding.program?member->binding.program->aux->id:0);
+}
+static int create_policy_file(const struct pp_file_create *request)
+{
+ const struct ebpfos_function_binding *binding;struct policy_file *owner;
+ struct file *source,*file;int descriptor,error;
+ source=fget(request->source);if(!source)return -EBADF;
+ if(source->f_op!=&ramfs_file_operations){fput(source);return -EOPNOTSUPP;}
+ owner=kzalloc(sizeof(*owner),GFP_KERNEL);if(!owner){fput(source);return -ENOMEM;}
+ owner->view=current_view(&binding);
+ if(IS_ERR(owner->view)){error=PTR_ERR(owner->view);goto free_owner;}
+ owner->mapping_operations=generic_file_vm_ops;
+ owner->mapping_operations.may_split=(void *)binding->address;
+ /* dentry_open retains the real path, mapping and normal VFS open checks.
+  * Copying access flags cannot amplify a read-only source descriptor. */
+ file=dentry_open(&source->f_path,source->f_flags,current_cred());
+ if(IS_ERR(file)){error=PTR_ERR(file);goto put_view;}
+ file->private_data=owner;replace_fops(file,&policy_file_operations);
+ descriptor=get_unused_fd_flags(O_CLOEXEC);
+ if(descriptor<0){fput(file);fput(source);return descriptor;}
+ fd_install(descriptor,file);fput(source);return descriptor;
+put_view:
+ fput(owner->view);
+free_owner:
+ kfree(owner);fput(source);return error;
+}
 /* Experimental owner for an existing regular-file VMA. Keep its vm_file,
  * private data and every original fault operation. Anonymous and shmem VMAs
  * use vm_ops identity as a classification tag and cannot take this route.
@@ -263,14 +320,21 @@ static int measure_file_mapping(struct pp_file_measure *request)
  int (*split)(struct vm_area_struct *,unsigned long);
  if(mmap_read_lock_killable(current->mm))return -EINTR;
  vma=find_vma(current->mm,request->address);
- if(!vma || vma->vm_start!=request->address || !vma->vm_ops ||
-    vma->vm_ops->close!=file_mapping_close){mmap_read_unlock(current->mm);return -EINVAL;}
+ if(!vma || vma->vm_start!=request->address || !vma->vm_ops)goto invalid;
+ if(vma->vm_ops->close!=file_mapping_close){
+  struct policy_file *owner;
+  if(!vma->vm_file || vma->vm_file->f_op->release!=policy_file_release)goto invalid;
+  owner=vma->vm_file->private_data;
+  if(vma->vm_ops!=&owner->mapping_operations)goto invalid;
+ }
  split=vma->vm_ops->may_split;
  request->result=(struct pp_measure){.calls=1024,.tsc_khz=tsc_khz};
  preempt_disable();begin=rdtsc_ordered();
  for(i=0;i<request->result.calls;i++)request->result.sum+=split(vma,vma->vm_start+PAGE_SIZE);
  request->result.cycles=rdtsc_ordered()-begin;preempt_enable();
  mmap_read_unlock(current->mm);return 0;
+invalid:
+ mmap_read_unlock(current->mm);return -EINVAL;
 }
 #endif
 #endif
@@ -283,6 +347,11 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
  struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
 #ifdef PP_PROCESS_VIEWS
 #ifdef PP_BUILTIN
+ if(command==PP_FILE_CREATE){
+  struct pp_file_create create;
+  if(copy_from_user(&create,(void __user*)arg,sizeof(create)))return -EFAULT;
+  return create_policy_file(&create);
+ }
  if(command==PP_FILE_REBIND)return rebind_file_mappings();
  if(command==PP_FILE_BIND){
   struct pp_file_bind bind;
@@ -401,6 +470,13 @@ static int __init pp_init(void){
  }
  if(!split_native_id)return -ENOENT;
  }
+#endif
+#if defined(PP_BUILTIN) && defined(PP_PROCESS_VIEWS)
+ policy_file_operations=ramfs_file_operations;
+ policy_file_operations.owner=THIS_MODULE;
+ policy_file_operations.mmap_prepare=policy_file_prepare;
+ policy_file_operations.release=policy_file_release;
+ policy_file_operations.show_fdinfo=policy_file_fdinfo;
 #endif
  return misc_register(&device);
 }

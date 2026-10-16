@@ -954,3 +954,20 @@ The [October16 destructive-dispatch host check](../../experiments/p-asm-files/na
 
 
 The [SC final-link producer repair/CSVs](../../experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md) catches a shared-file snapshot race:copying the live relinker captured an in-flight wrapper calling --relocate-storage while its archived C++ completer lacked that mode. The native link completed,but packaging stopped with2. Freeze shared files from one committed parent plus the owned hunk,as for publication,rather than copying neighboring live changes. The corrected rebuild and exact booted-BTF reproduction pass;the mixed wrapper and failed commands remain under results/sc-datasec-final-20261016/. Diagnostic readers also take explicit output paths:an after-reader initially reused the before CSV filename;both unchanged inputs were re-extracted before publication.
+
+## Rebuilt C owners also need current initcall selectors, 2026-10-16
+
+The [PP file-constructor refresh](../../experiments/pp-process-versions/factory-analysis.md)
+repeats the initcall trap after deleting one unnecessary C statement. The owner
+compiles and the native image links, but its selector still names line486 while
+the object emits line485. The four-byte pp_init record lands outside the actual
+level-seven initcall range. Native KVM then stops at the diagnostic device open,
+before any PP workload; the compiled arm is unexecuted. Raw image and guest:
+`results/pp-factory-image-20261016-03/`, `results/pp-factory-20261016-02/`.
+
+Regenerate the small archive and Linux initcall-order script from the rebuilt
+objects before machine linking, even when no registration source was edited.
+The corrected script selects the actual line485 record. The report extracts
+both ELF symbol positions and their initialization ranges; this diagnoses the
+missing initialization without adding a runtime identity or publication gate.
+Frozen headers, service objects and old raw output remain unchanged.

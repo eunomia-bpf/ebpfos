@@ -30,6 +30,7 @@ def main():
     p.add_argument('--evolve-views', action='store_true', help='derive from the selected view inside the process update lock')
     p.add_argument('--creation-views', action='store_true', help='serialize object construction against view update and rollback')
     p.add_argument('--resolve-views', action='store_true', help='resolve and verify component versions on request from a privileged peer')
+    p.add_argument('--factory-views', action='store_true', help='install file-owned policy operations automatically during mmap')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -73,20 +74,22 @@ def main():
             names += ['creation_control.cpp', 'creation_worker.c', 'process_updates.cpp']
         if a.resolve_views:
             names += ['resolve_control.cpp', 'resolve_worker.c', 'resolve_courier.c', 'resolve_rejected.bpf.c', 'resolver_recovery.h']
+        if a.factory_views:
+            names += ['factory_control.cpp', 'factory_worker.c']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
             pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
-        if a.process_updates or a.evolve_views or a.creation_views or a.resolve_views:
+        if a.process_updates or a.evolve_views or a.creation_views or a.resolve_views or a.factory_views:
             pack('rt-function_view_update.h', (ROOT/'experiments/rt-live/function_view_update.h').read_bytes())
-        if a.creation_views or a.resolve_views:
+        if a.creation_views or a.resolve_views or a.factory_views:
             pack('rt-function_view_create.h', (ROOT/'experiments/rt-live/function_view_create.h').read_bytes())
         if a.compose_views or a.evolve_views or a.resolve_views:
             for name in ['function_view_compose.h', 'function_view_compose.bpf.c', 'function_view_compose_client.h']:
                 pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
         if a.evolve_views:
             pack('rt-function_view_evolve_client.h', (ROOT/'experiments/rt-live/function_view_evolve_client.h').read_bytes())
-        if a.resolve_views:
+        if a.resolve_views or a.factory_views:
             pack('rt-function_view_resolver.h', (ROOT/'experiments/rt-live/function_view_resolver.h').read_bytes())
         tools = work/'tools'
         tools.mkdir()
@@ -172,6 +175,9 @@ def main():
         if a.resolve_views:
             flags.append('-DPP_RESOLVE_VIEWS')
             extra_sources.append(HERE/'resolve_control.cpp')
+        if a.factory_views:
+            flags.append('-DPP_FACTORY_VIEWS')
+            extra_sources.append(HERE/'factory_control.cpp')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
@@ -216,6 +222,9 @@ def main():
                                           '-c', HERE/'resolve_rejected.bpf.c', '-o', work/'resolve-rejected.o'])
             files['resolve-worker'] = work/'resolve-worker'
             files['resolve-rejected.o'] = work/'resolve-rejected.o'
+        if a.factory_views:
+            run('factory-worker-build', ['gcc', '-O2', '-static', '-pthread', HERE/'factory_worker.c', '-o', work/'factory-worker'])
+            files['factory-worker'] = work/'factory-worker'
         if a.shared_export:
             files['shared-export.o'] = a.shared_export.resolve()
         for name in ['deny.o', 'allow.o', 'aligned.o']:

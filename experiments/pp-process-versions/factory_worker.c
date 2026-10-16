@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include <sys/mman.h>
+#include <sys/ioctl.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <sys/syscall.h>
+#include <linux/capability.h>
+#include <dirent.h>
+#include <sched.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "abi.h"
+#include "aligned.h"
+#include "../rt-live/function_view_process.h"
+#include "../rt-live/function_view_create.h"
+#include "../rt-live/function_view_resolver.h"
+static struct rt_function_view_process owner=RT_FUNCTION_VIEW_PROCESS_INITIALIZER(PP_PROCESS_VIEW_FD);
+static unsigned group,phase,memory_id,versions[4],programs[4];
+static int device,source;
+static unsigned char *maps[4][2][2];
+static void fail(int line){printf("factory-worker-error,%u,%u,%d,%d\n",group,phase,line,errno);_exit(100);}
+#define CHECK(x) do{if(!(x))fail(__LINE__);}while(0)
+static void transfer(int fd,void *data,unsigned size,int writing)
+{CHECK(!rt_function_view_transfer(fd,data,size,writing));}
+static void token(int fd,char value,int sending)
+{char actual=value;transfer(fd,&actual,1,sending);CHECK(actual==value);}
+static unsigned description(int fd,unsigned native,unsigned *generation)
+{
+ char path[80],line[256];snprintf(path,sizeof(path),"/proc/thread-self/fdinfo/%d",fd);
+ FILE *input=fopen(path,"r");CHECK(input);unsigned program=0,id,value;
+ while(fgets(line,sizeof(line),input)){
+  if(generation&&(sscanf(line,"generation: %u",&value)==1||sscanf(line,"policy_generation: %u",&value)==1))*generation=value;
+  if(sscanf(line,"function: %u %u",&id,&value)==2&&id==native)program=value;
+  if(sscanf(line,"policy_program: %u",&value)==1)program=value;
+ }
+ fclose(input);return program;
+}
+static int construct(void *argument)
+{struct pp_file_create request={.source=*(int *)argument};return ioctl(device,PP_FILE_CREATE,&request);}
+static int unchanged(void *unused){(void)unused;return 0;}
+static unsigned fd_count(void)
+{
+ DIR *directory=opendir("/proc/thread-self/fd");CHECK(directory);unsigned count=0;struct dirent *entry;
+ while((entry=readdir(directory)))if(entry->d_name[0]!='.')count++;
+ closedir(directory);return count;
+}
+static void controls(void)
+{
+ unsigned count=fd_count();int saved=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,200),unrelated=open("/dev/null",O_RDWR);
+ CHECK(saved>=0&&unrelated>=0);
+ for(unsigned test=0;test<4;test++){
+  int input=source;
+  if(test==0)CHECK(!close(PP_PROCESS_VIEW_FD));
+  if(test==1)CHECK(dup2(unrelated,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
+  if(test==2)input=-1;
+  if(test==3)input=unrelated;
+  errno=0;int result=rt_function_view_create(&owner,construct,&input),error=errno;
+  CHECK(result==-1&&error==(test==0||test==2?EBADF:test==1?EINVAL:EOPNOTSUPP));
+  if(test<2)CHECK(dup2(saved,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
+  printf("factory-control,%u,%u,%d,%d,1\n",group,test,result,error);
+ }
+ close(saved);close(unrelated);CHECK(fd_count()==count);
+ int readonly=open("/file-store/factory-policy",O_RDONLY);CHECK(readonly>=0);
+ int file=rt_function_view_create(&owner,construct,&readonly);CHECK(file>=0);
+ CHECK((fcntl(file,F_GETFL)&O_ACCMODE)==O_RDONLY&&fcntl(file,F_GETFD)==FD_CLOEXEC);
+ errno=0;CHECK(write(file,"!",1)==-1&&errno==EBADF);
+ errno=0;CHECK(mmap(NULL,4096,PROT_READ|PROT_WRITE,MAP_SHARED,file,0)==MAP_FAILED&&errno==EACCES);
+ unsigned char *p=mmap(NULL,4096,PROT_READ,MAP_SHARED,file,0);CHECK(p!=MAP_FAILED&&p[0]=='Z'&&!munmap(p,4096));
+ close(readonly);close(file);CHECK(fd_count()==count);
+ printf("factory-control,%u,4,-1,%d,1\n",group,EACCES);
+}
+static void mapping(unsigned object,int file,unsigned version)
+{
+ versions[object]=version;unsigned generation=0;programs[object]=description(file,memory_id,&generation);CHECK(generation==version);
+ struct stat original,actual;CHECK(!fstat(source,&original)&&!fstat(file,&actual)&&original.st_dev==actual.st_dev&&original.st_ino==actual.st_ino);
+ for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++){
+  unsigned long length=PP_ALIGNED_LENGTH+131072;
+  void *reservation=mmap(NULL,length,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(reservation!=MAP_FAILED);
+  unsigned long start=((unsigned long)reservation+65535)&~65535UL;if(kind)start+=61440;
+  void *p=mmap((void*)start,PP_ALIGNED_LENGTH,PROT_READ|PROT_WRITE,(shared?MAP_SHARED:MAP_PRIVATE)|MAP_FIXED,file,0);CHECK(p!=MAP_FAILED);
+  if(start>(unsigned long)reservation)CHECK(!munmap(reservation,start-(unsigned long)reservation));
+  unsigned long end=start+PP_ALIGNED_LENGTH,limit=(unsigned long)reservation+length;
+  if(end<limit)CHECK(!munmap((void*)end,limit-end));
+  maps[object][shared][kind]=p;
+ }
+ printf("factory-created,%u,%u,%u,%u,%u,%lu,4,0\n",group,phase,object,version,programs[object],(unsigned long)actual.st_ino);
+}
+static int expected(unsigned version,unsigned shared,unsigned long address)
+{return version==0||(version==2&&(!shared||(address&65535)))?-EINVAL:0;}
+static void observe(unsigned count)
+{
+ for(unsigned object=0;object<count;object++)for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++){
+  unsigned char *p=maps[object][shared][kind];unsigned long address=(unsigned long)p+4096+phase*131072;
+  int wanted=expected(versions[object],shared,address);
+  for(unsigned window=0;window<16;window++){
+   struct pp_file_measure sample={.address=(unsigned long)p};CHECK(!ioctl(device,PP_FILE_MEASURE,&sample));
+   CHECK(sample.result.calls==1024&&sample.result.sum==1024*wanted);
+   printf("factory-cost,%u,%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%lld,%llu\n",group,phase,object,versions[object],programs[object],shared,kind,window,
+    (unsigned long long)sample.result.calls,(unsigned long long)sample.result.cycles,(long long)sample.result.sum,(unsigned long long)sample.result.tsc_khz);
+  }
+  errno=0;int rc=mprotect((void*)address,65536,PROT_READ),error=errno;
+  int actual=rc==0?0:rc==-1&&error==EINVAL?-EINVAL:1;CHECK(actual==wanted);
+  if(!actual)CHECK(!mprotect((void*)address,65536,PROT_READ|PROT_WRITE));
+  unsigned char *alias=mmap(NULL,PP_ALIGNED_LENGTH,PROT_READ|PROT_WRITE,MAP_SHARED,source,0);CHECK(alias!=MAP_FAILED);
+  unsigned byte=1048576+256*group+8*object+phase;CHECK(!p[byte]&&!alias[byte]);p[byte]=0xb0+group;
+  CHECK(p[byte]==0xb0+group&&alias[byte]==(shared?0xb0+group:0));p[byte]=0;
+  CHECK(!p[byte]&&!alias[byte]&&!munmap(alias,PP_ALIGNED_LENGTH));
+  printf("factory-policy,%u,%u,%u,%u,%u,%u,%u,%lu,%d,1\n",group,phase,object,versions[object],programs[object],shared,kind,address,actual);
+ }
+}
+static void busybox(int file)
+{
+ int pipefd[2],status;CHECK(!pipe(pipefd));pid_t child=fork();CHECK(child>=0);
+ if(!child){
+  if(dup2(file,0)!=0||dup2(pipefd[1],1)!=1)_exit(2);
+  close(pipefd[0]);close(pipefd[1]);
+  execl("/bin/busybox","busybox","dd","bs=4096","count=1","status=none",(char*)NULL);_exit(127);
+ }
+ close(pipefd[1]);char bytes[4096];transfer(pipefd[0],bytes,sizeof(bytes),0);close(pipefd[0]);
+ CHECK(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ for(unsigned i=0;i<sizeof(bytes);i++)CHECK(bytes[i]=='Z');
+ printf("factory-busybox,%u,%d,4096,1\n",group,child);
+}
+int main(int argc,char **argv)
+{
+ if(argc!=7)return 2;
+ alarm(90);setvbuf(stdout,NULL,_IOLBF,0);
+ group=atoi(argv[1]);device=atoi(argv[2]);int next=atoi(argv[3]),input=atoi(argv[5]),output=atoi(argv[6]);memory_id=atoi(argv[4]);
+ CHECK(rt_function_view_enter_private(PP_PROCESS_VIEW_FD,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
+ cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(2+group,&mask);CHECK(!sched_setaffinity(0,sizeof(mask),&mask));
+ struct __user_cap_header_struct header={_LINUX_CAPABILITY_VERSION_3,0};struct __user_cap_data_struct caps[2]={};
+ CHECK(!syscall(SYS_capget,&header,caps)&&getuid()==1000&&getgid()==1000&&!getgroups(0,NULL)&&
+  !caps[0].effective&&!caps[1].effective&&!caps[0].permitted&&!caps[1].permitted&&!caps[0].inheritable&&!caps[1].inheritable);
+ printf("factory-identity,%u,%d,%d,%d,1000,0\n",group,getpid(),getppid(),getpgrp());
+ source=open("/file-store/factory-policy",O_RDWR);CHECK(source>=0);controls();
+ int first=rt_function_view_create(&owner,construct,&source);CHECK(first>=0);
+ mapping(0,first,group+1);observe(1);token(output,'r',1);token(input,'g',0);
+ phase=1;CHECK(rt_function_view_update(&owner,next,unchanged,NULL)==0);close(next);
+ mapping(1,first,group+1);int second=rt_function_view_create(&owner,construct,&source);CHECK(second>=0);
+ mapping(2,second,2-group);observe(3);
+ struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);
+ phase=2;int peer=rt_function_view_pull(&offer);CHECK(peer>=0);mapping(3,peer,group+1);busybox(peer);
+ token(output,'r',1);token(input,'g',0);close(first);close(second);close(peer);close(PP_PROCESS_VIEW_FD);
+ observe(4);token(output,'r',1);token(input,'g',0);
+ int release[2];CHECK(!pipe(release));pid_t child=fork();CHECK(child>=0);
+ if(!child){close(release[1]);token(release[0],'g',0);phase=3;observe(4);close(release[0]);_exit(0);}
+ close(release[0]);
+ for(unsigned object=0;object<4;object++)for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++)CHECK(!munmap(maps[object][shared][kind],PP_ALIGNED_LENGTH));
+ printf("factory-child,%u,%d,%d,16\n",group,child,getpid());token(output,'r',1);token(input,'g',0);token(release[1],'g',1);close(release[1]);
+ int status;CHECK(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));close(source);close(device);
+ CHECK(!pthread_mutex_destroy(&owner.update_lock));printf("factory-worker,%u,%d,0\n",group,getpid());return 0;
+}

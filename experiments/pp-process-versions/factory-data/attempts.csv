@@ -1,0 +1,8 @@
+run,stage,result,native_pp,compiled_pp,detail
+results/pp-factory-image-20261016-01,focused image,pass,not-run,not-run,first file-owned mmap constructor
+results/pp-factory-20261016-01,KVM pair,pass,pass,pass,initial constructor includes unused reserved-field refusal
+results/pp-factory-image-20261016-02,refresh image,FileExistsError,unexecuted,unexecuted,existing linker output; old copied images retained as base inputs
+results/pp-factory-image-20261016-03,refresh image,linked,unexecuted,unexecuted,stale initcall selector486; object emits485
+results/pp-factory-20261016-02,KVM pair,preparation return4,unexecuted,unexecuted,native boot/controller fails before any PP workload; compiled guest not started
+results/pp-factory-image-20261016-04,refresh image,pass,not-run,not-run,regenerated archive/initcalls; no reserved-field refusal
+results/pp-factory-20261016-03,KVM pair,pass,pass,pass,final; object lifetime and read-only controls pass

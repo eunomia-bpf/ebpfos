@@ -30,6 +30,9 @@ int pp_creation_main(bool);
 #ifdef PP_RESOLVE_VIEWS
 int pp_resolve_main(bool);
 #endif
+#ifdef PP_FACTORY_VIEWS
+int pp_factory_main(bool);
+#endif
 static unsigned marker(const char *path)
 {unsigned value=0;std::ifstream(path)>>value;return value;}
 int main(int argc,char **argv)
@@ -79,6 +82,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef PP_RESOLVE_VIEWS
  if(!result)result=pp_resolve_main(compiled);
+#endif
+#ifdef PP_FACTORY_VIEWS
+ if(!result)result=pp_factory_main(compiled);
 #endif
  if(pp_rt_manager)bpf_object__close(pp_rt_manager);pp_rt_manager=nullptr;
  unsigned after=marker("/tmp/rt-active"),resident=marker("/output/rt-linked");

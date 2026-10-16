@@ -32,3 +32,8 @@ struct pp_file_measure { struct pp_measure result; __u64 address; };
  * Return the changed VMA count directly; no fallible response copy follows
  * publication. Existing file data/layout and fault callbacks stay intact. */
 #define PP_FILE_REBIND 0x505008
+/* Diagnostic regular-file constructor. Reopen the same inode with the source
+ * descriptor's access flags and capture the selected view once. Return a new
+ * cloexec descriptor directly. mmap then installs that object's operations. */
+#define PP_FILE_CREATE 0x505009
+struct pp_file_create { __s32 source; __u32 reserved; };

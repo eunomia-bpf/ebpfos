@@ -27,3 +27,19 @@ Run once with optional input, then with the variable absent and with it empty in
 ## Related lessons
 
 [Report field quoting](report-field-quoting.md), [disk pressure](disk-pressure.md), [offline cache validity](offline-cache-validity.md).
+
+## Copy frozen inputs without copying an old successful image, 2026-10-16
+
+The [PP file-constructor refresh](../../experiments/pp-process-versions/factory-analysis.md)
+compiled its revised owner, then stopped because the frozen relinker refuses an
+existing output directory. The orchestration had already copied the previous
+run's compressed image and object beside the new build logs. Those files were
+old inputs, not outputs of the stopped link; no KVM was launched from that run.
+Raw: `results/pp-factory-image-20261016-02/`.
+
+The refresh now copies only the frozen inputs, archives a successfully compiled
+owner immediately and uses a fresh owned linker-output directory. A completed
+link supplies the new image. The failed attempt retains the old files under
+`base-` names and its actual partial objects under `executed-` names; nothing
+is deleted to hide the stopped stage. This reuses headers and service objects
+without turning file existence into evidence of a new executable.

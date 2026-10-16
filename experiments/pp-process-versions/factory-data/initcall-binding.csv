@@ -1,0 +1,3 @@
+stage,raw,symbol,address,level_start,level_end,inside_initcall_range
+stopped,results/pp-factory-image-20261016-03,__initcall__kmod_native_set__541_485_pp_init7,0xffffffff819d7340,0xffffffff81fbd718,0xffffffff81fbd85c,0
+final,results/pp-factory-image-20261016-04,__initcall__kmod_native_set__541_485_pp_init7,0xffffffff81fbd84c,0xffffffff81fbd718,0xffffffff81fbd860,1

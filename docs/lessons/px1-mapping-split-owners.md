@@ -80,3 +80,31 @@ verifier or JIT changes. Raw: `results/pp-fork-20261016-02/` and the linked
 analysis/CSV. When testing a split policy repeatedly, ensure the next request
 actually needs a split; equal protection or a successful syscall alone does
 not establish that the policy ran.
+
+## File construction can own mapping operations, 2026-10-16
+
+The [PP file-construction experiment](../../experiments/pp-process-versions/factory-analysis.md)
+moves attachment into the file's mmap constructor. A newly created diagnostic
+regular-file object captures its immutable process view. Its original Linux
+mmap preparation still runs, then supplies the object's own operations. Later
+mappings and receivers use that file's version, rather than the current task's
+selection. Linux's ordinary `vm_file` references preserve the table and complete
+verified graph across splits, fork, descriptor closure and parent unmap; no
+extra VMA open/close lease callbacks are needed on this route.
+
+Source review exposes a second lifetime boundary: `__fput` calls `release`,
+then reads `file->f_op` again for `fops_put`. An operation table freed inside
+release would therefore die too early. The diagnostic file-operations table
+has static storage; only its per-file mapping table and view lease are freed
+on final release, when all VMAs have dropped that file. This is a source-derived
+requirement, not a reproduced use-after-free fault.
+
+The factory reopens the actual inode with the source descriptor's access flags
+through normal VFS open handling. It preserves the path, page cache and original
+non-mmap operations. Its source class is ramfs, whose methods have no private
+open/release state to replace. Generalizing to another file class requires
+preserving that class's private data and lifecycle, not merely copying its
+function pointers. Read-only construction must not grant shared writable mmap
+or write access. The linked KVM evidence separates this diagnostic constructor
+from generic compiler attachment and task-entry routing; no policy-call lookup
+or runtime admission check is introduced.
