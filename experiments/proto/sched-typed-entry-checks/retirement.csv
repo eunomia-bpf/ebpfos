@@ -1,0 +1,2 @@
+path,regular_files,logical_bytes,unique_allocated_bytes,symlinks_not_followed,active_readers,permission_skipped_processes,external_hardlinks,own_build_trees,analysis_and_csv_pushed_commit
+results/proto-sched-typed-entry-checks-20261016-01,3984,534760768,545914880,2,0,0,0,0,0412273e9724b3a25cf8dc0fe876316d17156789

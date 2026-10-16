@@ -82,3 +82,8 @@ python3 experiments/proto/sched-typed-entry-checks/controls.py --raw results/<fr
 python3 experiments/proto/sched-typed-entry-checks/audit.py --raw results/<fresh>
 python3 experiments/proto/sched-typed-entry-checks/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `0412273e9`, the completed raw tree was retired
+(3,984 files; 545,914,880 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

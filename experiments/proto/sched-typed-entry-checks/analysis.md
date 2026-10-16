@@ -138,3 +138,8 @@ proof witness, not two gains for its newer306-admission cohort. The143
 unexamined and49 uncompiled originals still prevent a complete827-body answer.
 Nothing enters product code. Canonical IR/BTF/images and borrowed build trees
 remain in place; all new artifacts belong only to this prototype.
+
+
+After analysis and CSV push `0412273e9`, the completed raw tree was retired
+(3,984 files; 545,914,880 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
