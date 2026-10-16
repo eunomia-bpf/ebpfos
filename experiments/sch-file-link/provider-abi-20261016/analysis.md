@@ -75,5 +75,7 @@ functions retain the preceding census, explicitly marked in the function CSV.
 The273-function `current-functions.json.gz` handoff retains stable artifact
 triples, including the new triple under `artifacts/init_dl_rq/`. Compiler sources,
 actual binaries, exact scoped inputs/intermediates, orchestration and readback
-receipts are retained in three archives. [Archives](archives.csv). The sole
-owned build tree will retire after publication; borrowed inputs remain in place.
+receipts are retained in three archives. [Archives](archives.csv). After feature commit `70a1bec57` was pushed, all three archives passed
+readback and the sole owned build tree was removed. All273 artifact triples
+remain present; zero SCH build trees remain. [Retirement](retirement.csv).
+Borrowed inputs remain in place; no reclaimed-byte claim is made.
