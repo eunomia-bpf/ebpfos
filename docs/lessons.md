@@ -1550,3 +1550,4 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Standalone jump threading needs analysis-manager proxies](lessons/jump-threading-needs-analysis-proxies.md) — Registering cross-manager proxies removed a diagnostic alias-analysis crash; the repaired trial still supplied no frame proof.
 
 - [Narrow source words can carry wider target register state](lessons/narrow-loop-register-state.md) — Backedge zero-extension preserves the proved source word width through BPF instruction selection; the scalar control admits while xattr retains its jump-limit stop.
+- [Importing native bodies must preserve LLVM definition users](lessons/native-import-definition-users.md) — Global preparation retains alias definitions and removes replaced internal declarations; use traversal preserves checked call sites without repeated image scans.

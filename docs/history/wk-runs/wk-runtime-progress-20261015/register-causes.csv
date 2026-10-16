@@ -1,0 +1,9 @@
+cause,functions
+emitted/native first argument contract mismatch,34
+replacement requires a scalar or void result (before instruction verification),8
+compiler_packet_remains,3
+native_register_limit,1
+newly linked,1
+dependency not compiled,0
+inline assembly,0
+unimplemented opcode,0

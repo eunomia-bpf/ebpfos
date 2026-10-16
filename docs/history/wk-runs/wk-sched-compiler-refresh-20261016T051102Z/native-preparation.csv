@@ -1,0 +1,5 @@
+case,rc,elapsed_seconds_lower_bound,elapsed_seconds,invalid_declarations,invalid_aliases
+original,-6,1147,,28,1
+validation-use-walk-only,-6,,409.7618485633284,28,1
+both-use-walks-and-declaration-repair,0,,38.43458588793874,0,0
+latest-committed-base-8ecdeaad6-plus-repair,0,,37.28528199065477,0,0

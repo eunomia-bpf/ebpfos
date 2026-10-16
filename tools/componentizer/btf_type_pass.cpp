@@ -4,6 +4,7 @@
 #include "btf_image_types.h"
 #include "btf_debug_types.h"
 #include "native_set/call_witness.h"
+#include "native_set/call_sites.h"
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
@@ -752,9 +753,18 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           (type->isPointerTy() && !type->getPointerAddressSpace()) ||
           (type->isIntegerTy() && type->getIntegerBitWidth()<=64);
     };
+    auto aliasTargets=ebpfos::native_set::definitionAliasTargets(module);
     if(preparation)for(auto at=list.sources.begin();at!=list.sources.end();) {
       auto *source=module.getFunction(at->first);
       if(!source){++at;continue;}
+      // LLVM aliases require a definition. Retain this source body during
+      // whole-image preparation; per-unit imports still require real ABI
+      // validation after extraction, with no invented alias wrapper.
+      if(aliasTargets.contains(source)) {
+        errs()<<"native preparation deferred "<<at->first<<" -> "<<at->second
+              <<": source alias requires its definition\n";
+        at=list.sources.erase(at);continue;
+      }
       auto ids=types.image.find(BTF_KIND_FUNC,at->second);
       auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
       bool compatible=proto && btf_is_func_proto(proto) && !source->isVarArg() &&
@@ -838,12 +848,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
            !supportedConvention(existing->getCallingConv()) || existing->getAddressSpace()!=0 ||
            !nativeAttributes(existing->getAttributes())))
         fail(mapping.second,"native symbol already has an incompatible LLVM ABI");
-      for(Function &caller:module)for(Instruction &instruction:instructions(caller))
-        if(auto *call=dyn_cast<CallBase>(&instruction);call &&
-            call->getCalledOperand()->stripPointerCasts()==source &&
-            (call->getFunctionType()!=source->getFunctionType() ||
+      for(auto *call:ebpfos::native_set::directCallSites(*source))
+        if(call->getFunctionType()!=source->getFunctionType() ||
              call->getCallingConv()!=source->getCallingConv() || !nativeAttributes(call->getAttributes()) ||
-             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall())))
+             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall()))
           fail(mapping.first,"callsite ABI differs from matching-image FUNC_PROTO");
       for(auto &contract:list.contracts) {
         auto &args=contract.arguments;if(args[0]!=mapping.second)continue;
@@ -959,8 +967,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           bool existing=false;for(auto *old:sourceCalls->operands())existing |= old==edge;
           if(!existing)sourceCalls->addOperand(edge);
         }
-      for(Function &caller:module)for(Instruction &instruction:instructions(caller))
-        if(auto *call=dyn_cast<CallBase>(&instruction);call && call->getCalledOperand()->stripPointerCasts()==source) {
+      for(auto *call:ebpfos::native_set::directCallSites(*source)) {
           MDNode *callRecord=record;
           if(auto *old=call->getMetadata("ebpfos.native.entry");old && old->getNumOperands()==4) {
             auto *oldSource=dyn_cast<MDString>(old->getOperand(0));
@@ -986,7 +993,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       }
       // If the alias is encountered first, the native definition is itself
       // another declared source. Capture/delete it in its own inventory row.
-      if(target!=source) {source->replaceAllUsesWith(target);source->setSubprogram(nullptr);}
+      if(target!=source)ebpfos::native_set::replaceNativeSource(*source,*target);
       target->setLinkage(GlobalValue::ExternalLinkage);target->setVisibility(GlobalValue::DefaultVisibility);
       target->setCallingConv(CallingConv::C);
       target->setDSOLocal(false);target->setComdat(nullptr);target->setSection(".ksyms");

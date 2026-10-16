@@ -1,0 +1,5 @@
+# Completed whole-image delta: scheduler function kinds
+
+The pushed a489bf255 result measures all20,965 originals:17,720 compiled/3,996 own-body admitted/2,017 closure-complete. Re-reading current and previous retained per-function metadata reproduces those counts and keeps all28 actual commit paths byte-identical to origin/main. The matching-name comparison is to wk-20261014T114931Z: compiler/image inputs changed, so this is a context delta, not isolated causal credit. [Scheduler gain/loss split](wk-20261015T143402Z-scheduler-kinds.csv) selects exactly827 source-manifest members and separates trace-forwarding wrappers, instrumentation, boot wrappers and real scheduler logic. It does not replace the later independent827-function cut.
+
+The comparison reads retained per-function metadata from results/wk-20261014T114931Z and results/wk-20261015T143402Z (or their wk-history archives); retired deep compiler/KVM payloads are no longer available. The executed reader and equality/count receipt are compressed under `results/wk-sched-compiler-refresh-20261016T051102Z/whole-image-readback/`. This saved-data readback adds no compiler, KVM, execution or timing call.

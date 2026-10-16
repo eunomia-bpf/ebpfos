@@ -1,15 +1,24 @@
 """Compare first observed stops without ordering changed bytecode positions."""
 from collections import Counter
+import csv
 import gzip
+import io
 import json
 
 
 def rows(raw, names):
-    result={}
+    all_rows=[]
     with gzip.open(raw/'per-function.jsonl.gz','rt') as stream:
         for line in stream:
             row=json.loads(line)
-            if row['function'] in names: result[row['function']]=row
+            all_rows.append(row)
+    graph_path=raw/'functions.tsv.gz'
+    if graph_path.is_file():
+        from report import dependency_rank
+        graph={r['function']:r for r in csv.DictReader(io.StringIO(
+            gzip.decompress(graph_path.read_bytes()).decode()),delimiter='\t')}
+        dependency_rank(all_rows,graph,set(names))
+    result={row['function']:row for row in all_rows if row['function'] in names}
     if result.keys()!=set(names): raise ValueError('first-stop comparison requires every named root')
     return result
 

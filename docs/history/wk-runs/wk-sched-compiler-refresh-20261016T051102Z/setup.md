@@ -9,3 +9,5 @@ Raw: `results/wk-sched-compiler-refresh-20261016T051102Z/`. Native registry meta
 Removed after5024e1c03 push: .build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T045609Z, .build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T045609Z-run.py, .build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T045609Z-scoped.py, results/wk-sched-compiler-refresh-20261016T045609Z/sched/build; 60325888 allocated bytes; compressed logs/controllers and raw evidence retained; active image/inputs untouched. Retirement receipt: `results/wk-sched-compiler-refresh-20261016T045609Z/precompile-retirement.json.gz`.
 
 Removed obsolete published raw payloads in six older scopes: 1,035,251,712 allocated bytes across30 paths; retained active readers and comparison/registration metadata. [Paths, source analyses and limitations](payload-retirement.md).
+
+Shared preparation failed before any selected-root compile or KVM call. [Actual failure/counts](preparation-failure.md); [host-verified repair](native-call-sites.md). Relaunch only after these exact analyses/CSVs and the repair push.

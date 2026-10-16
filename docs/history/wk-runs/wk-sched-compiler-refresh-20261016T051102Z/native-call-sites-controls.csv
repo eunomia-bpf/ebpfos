@@ -1,0 +1,3 @@
+case,elapsed_seconds,functions,instructions,calls,checked_direct_calls,alias_definition_targets,replacement_valid
+edge-cases,0.021648287773132324,5,22,10,6,1,True
+canonical,19.550348468124866,21482,1661894,824228,787923,2,True

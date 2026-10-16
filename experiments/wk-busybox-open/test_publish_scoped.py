@@ -16,6 +16,33 @@ publisher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publisher)
 
 
+class ReporterRefreshTests(unittest.TestCase):
+    def test_waiting_observer_does_not_keep_obsolete_failure_owners(self):
+        with patch.object(publisher, 'cause_owner', lambda cause, idioms: 'V'):
+            publisher.refresh_reporter()
+            self.assertEqual(publisher.cause_owner(
+                'native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR', []), 'WK')
+            self.assertEqual(publisher.cause_owner(
+                'kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage', []), 'U')
+            self.assertEqual(publisher.cause_owner(
+                "pointer_provenance: # invalid mem access 'scalar'", []), 'V')
+
+    def test_compiled_extern_does_not_hide_its_uncompiled_transitive_body(self):
+        rows = [dict(function='root', compiled=True, admitted=False,
+                     own_body_verdict='not_checked', verification='libbpf_failure',
+                     verifier_class='unresolved_symbol', verifier_message="resolve extern 'bridge'"),
+                dict(function='bridge', compiled=True, admitted=False),
+                dict(function='missing', compiled=False, admitted=False)]
+        graph = {name: dict(callees=callees, native_callees='', indirect='0')
+                 for name, callees in [('root', 'bridge'), ('bridge', 'missing'), ('missing', '')]}
+        roots = [dict(rows[0])]
+        publisher.refresh_root_causes(rows, graph, roots)
+        self.assertEqual(roots[0]['normalized_cause'], 'dependency not compiled')
+        self.assertEqual(rows[0]['blocking_dependencies'], ['missing'])
+        self.assertEqual(rows[0]['own_body_verdict'], 'not_checked')
+        self.assertEqual(rows[0]['verification'], 'libbpf_failure')
+
+
 class SchedulerAdmissionKindsTests(unittest.TestCase):
     def test_tracepoint_stubs_and_iterators_stay_out_of_scheduler_logic(self):
         names = ['__probestub_sched_switch', '__traceiter_sched_switch',

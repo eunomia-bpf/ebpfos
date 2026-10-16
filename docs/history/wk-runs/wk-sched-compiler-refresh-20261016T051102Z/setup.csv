@@ -15,3 +15,6 @@ raw_evidence_removed,0
 retired_older_scope_payload_paths,30
 retired_older_scope_allocated_bytes,1035251712
 active_inputs_removed,0
+phase,shared preparation failed
+selected_root_compile_attempts,0
+selected_root_KVM_calls,0

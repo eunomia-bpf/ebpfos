@@ -173,6 +173,18 @@ Raw: `results/wk-20261011T081925Z/linked-cause-control/`.
 
 ## Root cause
 
+The [October16 completed BusyBox reporting refresh/CSV](../history/wk-runs/wk-busybox-open-scope-20261016T025403Z-result/reporting-refresh.md)
+recurs in a waiting scoped publisher: its imported classifier predates the
+owner repair and assigns367 missing-frame-input and91 real-storage failures
+to V. Refresh the pure reporter at publication, assigning WK/U, and apply the
+existing recorded-graph dependency join to the scoped table and both first-stop
+arms. That join recovers127 dependency-not-compiled labels from unresolved
+symbols, including compiled first externs with missing transitive bodies.
+All1,012 measured flags and533 load receipts stay unchanged (538/100/18).
+The initial tables and failures remain compressed;31 publisher/four first-stop
+controls pass. This extends the earlier warm-reporter/helper adoption records,
+without restarting compilation or adding verifier evidence.
+
 The [completed October 11 descriptor/compiler delta and CSV](../history/wk-runs/wk-20261011T081925Z-full-delta.md)
 repeat the trailing-statistics trap with an allowed-call registration error.
 Four previously admitted bodies still compile but their actual KVM loads stop

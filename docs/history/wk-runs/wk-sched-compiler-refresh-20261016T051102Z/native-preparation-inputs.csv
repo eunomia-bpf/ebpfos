@@ -1,0 +1,9 @@
+metric,value
+inventory_functions,21051
+selected_originals,827
+selected_retained_bodies,827
+selected_native_bodies,0
+native_entries,2980
+native_calls,12999
+compiler_calls,0
+KVM_calls,0

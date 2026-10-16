@@ -164,3 +164,10 @@ repeats `PyInit_types` on October16 before staging. The private commit helper
 sits beside its LLVM `types.so`; `python3 -P` removes that unsafe search entry.
 Raw `results/p-module-native-boundary-20261016/publication-import.log.gz`
 retains the failure and the check confirms foreign staging is unchanged.
+
+The [WK native preparation replay/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites.md)
+also starts its first helper before `types.so` exists, then encounters
+`PyInit_types` when rerun beside the completed plugin. The negative import
+control is retained as `native-call-sites-readback/unsafe-import-control.log.gz`
+under that run; `python3 -P` removes the unsafe script-directory lookup.
+The import failure precedes any compiler/KVM call in that attempt.

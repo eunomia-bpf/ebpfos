@@ -1,0 +1,586 @@
+function,previous_cause,current_cause,previous_owner,current_owner
+___d_drop,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+___slab_alloc,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+___task_rq_lock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__alloc_frozen_pages_noprof,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__anon_vma_prepare,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__cleanup_sighand,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__d_lookup,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__d_lookup_rcu,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__d_lookup_unhash,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__d_rehash,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__dentry_kill,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__dequeue_signal,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__do_fault,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__do_pipe_flags,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__do_wait,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__filename_parentat,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__flush_smp_call_function_queue,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__folio_batch_add_and_move,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__fput,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__fput_deferred,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__free_frozen_pages,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__free_slab,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__get_user_pages,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__get_vm_area_node,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__hrtimer_get_next_event,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__hrtimer_run_queues,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__kernel_read,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__kmalloc_node_noprof,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__kmalloc_node_track_caller_noprof,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__kmalloc_noprof,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__kvmalloc_node_noprof,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__legitimize_mnt,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__local_bh_enable_ip,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__lookup_slow,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__mark_inode_dirty,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__mmap_complete,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__mmdrop,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__ns_ref_active_get,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__page_cache_release,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__pmd_alloc,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__ps2_command,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__pte_offset_map,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__ptrace_may_access,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__pud_alloc,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__put_anon_vma,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__put_cred,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__remove_hrtimer,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__remove_shared_vm_struct,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__send_signal_locked,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__set_current_blocked,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__set_task_blocked,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__smp_call_single_queue,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__start_dirop,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__task_pid_nr_ns,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__tlb_gather_mmu,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__traverse_mounts,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__try_to_del_timer_sync,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__unlock_mount,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__vm_enough_memory,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__vm_munmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__vma_link_file,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__vma_start_exclude_readers,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__vma_start_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__vmalloc_node_range_noprof,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__vmap_pages_range_noflush,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__wake_up_common_lock,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+__x64_sys_arch_prctl,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__x64_sys_close,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__x64_sys_dup2,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__x64_sys_fcntl,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_getppid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+__x64_sys_getrandom,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_newuname,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_prctl,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_prlimit64,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_rt_sigaction,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_rt_sigreturn,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__x64_sys_wait4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+__zap_vma_range,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+_raw_read_lock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_read_unlock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_lock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_lock_irq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_lock_irqsave,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_trylock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_unlock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_unlock_irq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_spin_unlock_irqrestore,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_write_lock_irq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+_raw_write_unlock_irq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+acct_arg_size,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+add_device_randomness,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+add_wait_queue,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+alloc_bprm,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_fd,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_file,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_file_pseudo,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+alloc_from_pcs,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_fs_context,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_pid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_pipe_info,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+alloc_vfsmnt,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+alloc_vmap_area,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+anon_pipe_read,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+anon_pipe_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+anon_vma_clone,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+anon_vma_fork,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+arch_align_stack,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+arch_do_signal_or_restart,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+arch_get_unmapped_area_topdown,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+arch_pick_mmap_layout,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+arch_setup_new_exec,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+atime_needs_update,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+attach_recursive_mnt,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+begin_new_exec,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+blake2s_compress,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+bprm_execve,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+calculate_sigpending,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+call_rcu,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+cap_bprm_creds_from_file,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+cap_mmap_addr,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+cap_task_prctl,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+change_protection,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+check_brk_limits,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+check_vma_flags,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+choose_new_asid,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+chrdev_open,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+clear_inode,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+commit_creds,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_creds,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_files,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_fpstate_to_sigframe,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+copy_from_kernel_nofault,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_fs,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_fs_struct,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+copy_mm,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_namespaces,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_oom_score_adj,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_page_range,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_process,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+copy_sighand,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_signal,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_strings,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+copy_thread,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+count,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+cp_new_stat,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+cpu_util,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+cputime_adjust,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+create_elf_tables,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+create_init_stack_vma,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+create_pipe_files,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+crng_make_state,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+current_save_fsgs,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+d_add,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_alloc,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_alloc_parallel,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+d_find_any_alias,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_instantiate,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_invalidate,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_make_persistent,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_path,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+d_set_mounted,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_splice_alias_ops,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+d_walk,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+delayed_put_task_struct,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dentry_unlink_inode,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+dequeue_entities,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dequeue_signal,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+detach_task_ctx_data,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+devtmpfs_get_tree,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+direct_splice_actor,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+disassociate_ctty,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_add_mount,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_arch_prctl_64,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+do_brk_flags,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_close_on_exec,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+do_dentry_open,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+do_dup2,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+do_execveat_common,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_exit,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_file_open,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_group_exit,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_idle,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+do_lock_mount,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+do_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_mprotect_pkey,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_notify_parent,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_open_execat,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+do_pipe2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+do_prlimit,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_sendfile,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_sigaction,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_sigaltstack,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_sys_openat2,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_task_dead,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_truncate,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+do_vmi_munmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+do_wait,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+down_read,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+down_read_killable,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+down_read_trylock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+down_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+down_write_killable,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+downgrade_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dput,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dput_to_list,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dup_fd,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+dup_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dup_task_struct,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+dup_user_cpus_ptr,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+elf_load,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+end_creating_path,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+end_dirop,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+evict,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+exec_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+exec_task_namespaces,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+exit_files,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+exit_fs,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+exit_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+exit_signals,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+exit_tasks_rcu_finish,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+exit_tasks_rcu_start,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+expand_downwards,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+expand_files,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+f_dupfd,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fc_mount,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+fd_install,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fdget,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fdget_pos,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fdget_raw,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+file_close_fd,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+file_tty_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+filemap_get_entry,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+filemap_map_pages,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+filename_lookup,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+finalize_exec,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+find_vmap_area,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+finish_dput,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+finish_fault,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+finish_rcuwait,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+finish_swait,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+finish_task_switch,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+finish_wait,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+flush_thread,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+flush_tlb_batched_pending,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+flush_tlb_func,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+flush_tlb_mm_range,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+folio_activate,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+folio_add_file_rmap_ptes,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+folio_add_lru_vma,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+folio_batch_move_lru,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+folio_mark_accessed,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+folios_put_refs,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fpregs_mark_activate,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fpstate_reset,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+fpu__clear_user_states,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+fpu__drop,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+fpu__restore_sig,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+fpu_clone,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+fpu_flush_thread,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+fput,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fput_close,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+fput_close_sync,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+free_bprm,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+free_frozen_page_commit,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+free_pages,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+free_percpu,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+free_pgd_range,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+free_pgtables,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+free_pid,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+free_to_partial_list,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+free_to_pcs,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+free_uid,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+free_unref_folios,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+futex_cleanup_begin,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+futex_exec_release,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+futex_exit_release,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+generic_fillattr,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+generic_permission,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+get_arg_page,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+get_fs_type,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+get_mm_exe_file,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_mountpoint,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+get_next_ino,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_page_from_freelist,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_pid_task,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_random_bytes_user,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_sigframe,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_signal,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_task_exe_file,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+get_task_pid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+get_vfs_caps_from_disk,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+gup_vma_lookup,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+handle_dots,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+handle_edge_irq,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+handle_irq_event,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+handle_mm_fault,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+handle_softirqs,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+has_pid_permissions,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+hrtimer_run_queues,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+hrtimer_start_range_ns,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+hrtimer_try_to_cancel,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+hrtimer_update_next_event,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+i8042_command,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+i8042_handle_data,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+igrab,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+in_group_p,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+inode_init_always_gfp,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+inode_init_owner,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+inode_io_list_del,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+inode_newsize_ok,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+inode_permission,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+inode_wait_for_writeback,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+input_set_capability,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+insert_vm_struct,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+invoke_rcu_core,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+iput,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+irq_can_handle_pm,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+irq_enter_rcu,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+irq_exit_rcu,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+iter_file_splice_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kernel_clone,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+kernel_fpu_begin_mask,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+kernel_fpu_end,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+kernel_wait4,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kernfs_active,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kernfs_dop_revalidate,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kernfs_iop_permission,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+kfree,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+kick_process,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kill_fasync,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kmem_cache_free,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+kmem_cache_prefill_sheaf,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+kmem_cache_return_sheaf,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ksys_dup3,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ksys_mmap_pgoff,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ksys_read,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ksys_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ldsem_down_read,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+link_path_walk,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+list_lru_add,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+list_lru_del,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+load_elf_binary,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+lock_for_kill,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+lock_hrtimer_base,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+lock_timer_base,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+lock_vma_under_rcu,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+lookup_dcache,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+lookup_fast,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+lookup_mnt,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+lookup_one_qstr_excl,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+lookup_open,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+lru_add,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+lru_add_drain,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+lru_add_drain_cpu,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+map_anon_folio_pte_nopf,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+map_vdso,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+may_create_dentry,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+may_expand_vm,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+maybe_free_mountpoint,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+memalloc_apply_gfp_scope,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mlock_drain_local,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mlock_future_ok,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mm_alloc,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mm_get_unmapped_area_vmflags,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mm_init,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mm_release,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+mmap_action_complete,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mmap_read_lock_maybe_expand,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+mmap_region,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mnt_drop_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mnt_get_write_access,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mnt_put_write_access,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mnt_want_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mntput_no_expire,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mount_capable,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mount_too_revealing,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+mprotect_fixup,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+mutex_trylock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+n_tty_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+namespace_unlock,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+nd_jump_link,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+nd_jump_root,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+new_inode,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+note_gp_changes,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+notify_change,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+override_release,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+path_init,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+path_openat,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+path_put,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+pcpu_alloc_area,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pcpu_alloc_noprof,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+pcpu_block_refresh_hint,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pcpu_block_update,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pcpu_chunk_refresh_hint,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+pcpu_chunk_relocate,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pcpu_find_block_fit,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+pcpu_free_area,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_adjust_freq_unthr_context,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+perf_event_comm,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_exec,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_exit_task,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_exit_task_context,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_fork,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_init_task,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_event_namespaces,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+perf_event_task,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+perf_event_task_tick,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_lock_task_context,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+perf_pin_task_context,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+pgd_alloc,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+pgd_free,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+pick_link,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+pick_next_task_fair,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pid_revalidate,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pid_vnr,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pidfs_add_pid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pidfs_exit,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+pidfs_remove_pid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pipe_lock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pipe_release,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pipe_unlock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+pmd_install,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+prep_new_page,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+prepare_creds,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+prepare_to_swait_event,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+prepare_to_wait_event,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+prepend_path,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+proc_invalidate_siblings_dcache,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+proc_pid_evict_inode,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+proc_pid_instantiate,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+proc_pid_lookup,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+proc_pid_make_base_inode,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+proc_pid_permission,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+proc_pid_readlink,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+proc_pident_lookup,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+proc_self_get_link,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+process_echoes,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ps2_command,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ps2_do_sendbyte,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ps2pp_detect,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+psmouse_apply_defaults,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+pte_offset_map_lock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ptrace_may_access,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+put_fs_context,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+put_pid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+put_pipe_info,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+put_task_stack,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+put_task_struct_rcu_user,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+put_ucounts,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+queued_spin_lock_slowpath,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+randomize_stack_top,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+raw_irqentry_exit_cond_resched,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_core,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_gp_cleanup,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_gp_fqs_loop,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_gp_init,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_gp_kthread_wake,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_note_context_switch,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_report_qs_rdp,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+rcu_report_qs_rnp,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+rcu_sched_clock_irq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_stall_kick_kthreads,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+rcu_start_this_gp,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+recalc_sigpending,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+redirected_tty_write,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+release_task,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+remove_entity_load_avg,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+restore_altstack,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+restore_fpregs_from_fpstate,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+restore_nameidata,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+ret_from_fork,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+run_timer_softirq,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+save_fpregs_to_fpstate,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+sched_balance_rq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sched_balance_softirq,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sched_cgroup_fork,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+sched_exec,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sched_fork,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sched_tick,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sched_ttwu_pending,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sched_use_asym_prio,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+schedule,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+schedule_tail,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+schedule_timeout,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+select_collect,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+select_task_rq_fair,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+serial8250_handle_irq,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+serial8250_interrupt,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+serio_interrupt,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+set_mm_exe_file,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+set_personality_64bit,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+set_root.14227,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+set_task_max_allowed_capacity,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+setattr_copy,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+setattr_prepare,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+setattr_should_drop_sgid,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+setattr_should_drop_suidgid,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+setup_arg_pages,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+setup_mnt,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+setup_new_exec,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+shmem_get_folio_gfp,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+shmem_get_unmapped_area,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+shmem_init_fs_context,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+shmem_reserve_inode,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+shrink_dcache_tree,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+shrink_dentry_list,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+signal_setup_done,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+simple_lookup,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+simple_read_from_buffer,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+slab_alloc_node,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+special_mapping_fault,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+splice_direct_to_actor,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+splice_folio_into_pipe,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+splice_from_pipe_next,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+start_dl_timer,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+start_thread,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+step_into_slowpath,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+swake_up_one,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+switch_fpu_return,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+switch_task_namespaces,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+sync_lazytime,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+task_dead_fair,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+task_dump_owner,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+task_work_add,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+task_work_run,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tear_down_vmas,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+terminate_walk,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+thread_group_cputime,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tick_periodic,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+tlb_finish_mmu,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tlb_remove_table,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tlb_table_flush,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+touch_atime,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+truncate_inode_pages_final,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+try_grab_folio,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+try_release_thread_stack_to_cache,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+try_to_unlazy,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+try_to_wake_up,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tsc_verify_tsc_adjust,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+ttwu_do_activate,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tty_kref_put,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tty_port_tty_get,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+tty_update_time,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+tty_write_lock,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uart_start,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+uart_write,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+uart_write_room,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+unlink_anon_vmas,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+unlink_file_vma_batch_process,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+unmap_vmas,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+unmapped_area_topdown,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+unshare_fd,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+unshare_files,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+unshare_sighand,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+unwind_deferred_task_exit,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+up_read,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+up_write,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+update_group_capacity,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+update_process_times,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uprobe_clear_state,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uprobe_copy_process,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uprobe_deny_signal,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uprobe_end_dup_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uprobe_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+uprobe_start_dup_mmap,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+vdso_fault,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+vfs_read,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+vfs_readlink,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+vfs_write,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+vm_area_dup,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+vm_mmap_pgoff,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+vma_complete,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+vma_link_file,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+vms_complete_munmap_vmas,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+vms_gather_munmap_vmas,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+wait_consider_task,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+wait_for_space,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+wake_up_new_task,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+workingset_activation,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+would_dump,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U
+wq_worker_running,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,V,WK
+wq_worker_sleeping,unresolved_symbol: unresolved extern or call binding,dependency not compiled,P,P/U/V/SC (callees)
+x64_setup_rt_frame,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,U

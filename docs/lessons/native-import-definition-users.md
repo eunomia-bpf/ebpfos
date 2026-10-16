@@ -1,0 +1,34 @@
+# Importing native bodies must preserve LLVM definition users
+
+The [October16 scheduler preparation failure and CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/preparation-failure.md)
+stops before any of827 selected-root compilations. Expanding the compatible
+native catalog leaves28 invalid internal declarations after replacing their
+source spellings, and `sched_clock_noinstr` still aliases a now-declared
+`native_sched_clock`. LLVM rejects both: declarations need external/weak
+linkage, and an alias needs a definition. Successful per-unit replays did not
+exercise these whole-source users.
+
+The [repair and controls](../history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites.md)
+erase an obsolete source spelling after replacing all uses with its checked
+native symbol. Global preparation conservatively retains both alias targets'
+original definitions; strict later unit imports keep their original ABI and
+argument-contract checks. No synthetic wrapper or placeholder body stands in
+for an alias. Unchanged LLVM verification passes, and the inventory retains
+all827 scheduler bodies with zero native-body substitutions.
+
+The same actual full-source run exposes two repeated image scans: validation
+and native-call marking each visit every instruction for every native symbol.
+Follow actual uses with the identical called-operand `stripPointerCasts`
+predicate. A one-pass reference census agrees on787,923 direct calls across
+21,482 functions and1,661,894 instructions; controls include casts, zero GEPs,
+a mismatched call signature, aliases, indirect values and invoke. Each
+existing ABI predicate remains in place. The validation-only candidate takes
+409.762s and still fails; repairing both scans and definition handling passes
+the same preparation in38.435s. These host times establish no admission,
+source execution, per-call cost or complete-cycle timing gain.
+
+Raw candidate scripts, exact inputs, diagnostics and controls are compressed
+under `results/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites-readback/`.
+The canonical IR/BTF/images are borrowed. Check global users and verify the
+complete prepared module before treating focused source success as a usable
+whole-image preparation.

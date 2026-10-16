@@ -1,5 +1,9 @@
 # Real-entry execution and per-call cost
 
+Latest tested on-demand register wave: **140/827 linked (98 logic/42 instrumentation),8/1,012 canonical BusyBox names**. One logic gain/0 link losses; all140 active together. All21 extractor tables reproduce. Current hits, per-call costs and per-function differentials remain unmeasured. [Matched register-wave readback and blockers](register-readback.md).
+
+The following139-entry wave is historical.
+
 Latest tested on-demand growth: **139/827 linked (97 logic/42 instrumentation),8/1,012 canonical BusyBox names**. Logic gains/losses4/0; instrumentation0/0. All139 stay active together across the next wave. All11 source/KVM tables reproduce; current individual hits, per-call costs and per-function differentials remain unmeasured. [139-entry growth readback and cause/closure handoff](refresh-readback.md).
 
 The preceding135-entry wave and older shared objects below are historical.
