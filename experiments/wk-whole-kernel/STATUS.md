@@ -24,7 +24,7 @@ PX2 paired scheduler prototype: frozen explicit-check recipe **286 known admitte
 
 
 
-Active BusyBox `20261016T145558Z`: compiler `3b35c4a37`, image `56dee84a9d81`; own-body/closure pending. [Launch/CSV](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T145558Z.md). Preceding admitted eBPF support retained; configuration/limits unchanged. Root compilation: **928/1012**; 2 gains/0 losses. [Compile worklist/CSVs](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T145558Z-compile/analysis.md).
+Active BusyBox `20261016T180014Z`: compiler `a3dabadab`, image `56dee84a9d81`; compilation/own-body/closure pending. [Launch/CSV](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T180014Z.md). Preceding admitted eBPF support retained; configuration/limits unchanged.
 
 VFS core **fs/*.c (1,684 originals)**: one-shot; **1,518 compiled /258 own /94 closure of1,684**; compilerc6d99311d,image4523b5a21be1.57 cached/1,233 fresh; causes dependency349/component ABI219/storage98. Uncompiled `___d_drop`446/`free_vfsmnt`378/`alloc_vfsmnt`181 roots (overlap). BusyBox subset260/24/2 of287. [Counts/classes/blockers](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md). Adds0 linked entries; no repeat queued.
 
