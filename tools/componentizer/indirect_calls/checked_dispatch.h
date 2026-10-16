@@ -128,34 +128,37 @@ struct CheckedDispatch {
   }
   bool supported(FunctionType *physical,unsigned prototype,bool dispatch=true) {
     auto *p=source.image.type(prototype);
+    CheckedSourceABI sourceABI(source.image,physical,prototype,native.getTargetTriple());
     if(!p || !btf_is_func_proto(p) || physical->isVarArg() ||
-       physical->getNumParams()!=btf_vlen(p) || (dispatch && !CheckedDispatchABI(physical,checkedStatus).valid) ||
+       !sourceABI.valid ||
+       (dispatch && !CheckedDispatchABI(physical,checkedStatus).valid) ||
        (!physical->getReturnType()->isVoidTy() && !registerType(physical->getReturnType())))return false;
     for(auto *type:physical->params())if(!registerType(type))return false;
     for(unsigned i=0;i<btf_vlen(p);++i)if(!btf_params(p)[i].type)return false;
-    if(dispatch && CheckedDispatchABI(physical,checkedStatus).packed)for(unsigned i=0;i<btf_vlen(p);++i)
+    if(dispatch && CheckedDispatchABI(physical,checkedStatus).packed)for(unsigned i=0;i<physical->getNumParams();++i)
       if(physical->getParamType(i)->isIntegerTy() &&
-         StringRef(btf__name_by_offset(source.image.data,btf_params(p)[i].name_off)).contains("__"))return false;
+         sourceABI.name(prototype,i).find("__")!=std::string::npos)return false;
     auto abi=[&](Type *type,unsigned id) {return checkedRegisterType(source.image,type,id);};
     if(!abi(physical->getReturnType(),p->type))return false;
-    for(unsigned i=0;i<btf_vlen(p);++i)
-      if(!abi(physical->getParamType(i),btf_params(p)[i].type))return false;
+    for(unsigned i=0;i<physical->getNumParams();++i)
+      if(!abi(physical->getParamType(i),sourceABI.slots[i].type))return false;
     return true;
   }
   // Physical C ABI obligations apply to references as well as dispatch targets:
   // an address can escape into an unchanged native callback registration.
   static bool nativeABI(Function &f,ImageTypes &source,unsigned prototype) {
     auto *p=source.image.type(prototype);
+    CheckedSourceABI sourceABI(source.image,f.getFunctionType(),prototype,f.getParent()->getTargetTriple());
     auto scalar=[&](Type *physical,unsigned id) {return checkedRegisterType(source.image,physical,id);};
     bool okay=p && btf_is_func_proto(p) && !f.isVarArg() && !f.getAddressSpace() &&
-      f.getCallingConv()==CallingConv::C && btf_vlen(p)==f.arg_size() && scalar(f.getReturnType(),p->type);
+      f.getCallingConv()==CallingConv::C && sourceABI.valid && scalar(f.getReturnType(),p->type);
     if(okay) {
       auto kind=extension(source,f.getReturnType(),p->type);
       if(kind!=Attribute::None)okay &= f.hasRetAttribute(kind);
     }
     if(okay)for(auto &arg:f.args()) {
-      okay &= scalar(arg.getType(),btf_params(p)[arg.getArgNo()].type);
-      auto kind=extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
+      okay &= scalar(arg.getType(),sourceABI.slots[arg.getArgNo()].type);
+      auto kind=extension(source,arg.getType(),sourceABI.slots[arg.getArgNo()].type);
       if(kind!=Attribute::None)okay &= arg.hasAttribute(kind);
       for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
                     Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
@@ -248,6 +251,7 @@ struct CheckedDispatch {
       return found->second;
     }
     CheckedDispatchABI abi(physical,checkedStatus);
+    CheckedSourceABI sourceABI(source.image,physical,prototype,native.getTargetTriple());
     types.supported=true;
     auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
     if(!types.supported || !signature)return nullptr;
@@ -276,11 +280,12 @@ struct CheckedDispatch {
       auto kind=extension(source,physical->getReturnType(),sourcePrototype->type);
       if(kind!=Attribute::None)defined->addRetAttr(kind);
       for(unsigned i=0;i<physical->getNumParams() && (defined==witness || !abi.packed);++i) {
-        auto attr=extension(source,physical->getParamType(i),btf_params(sourcePrototype)[i].type);
+        auto attr=extension(source,physical->getParamType(i),sourceABI.slots[i].type);
         if(attr!=Attribute::None)defined->addParamAttr(i,attr);
       }
     }
-    auto *nativeSignature=abi.signature(signature,debug);
+    auto *flattened=sourceABI.signature(signature,debug);if(!flattened)report_fatal_error("missing checked physical argument description");
+    auto *nativeSignature=abi.signature(flattened,debug);
     auto *scope=describe(f,nativeSignature);
     auto *start=BasicBlock::Create(c,"entry",f),*valid=BasicBlock::Create(c,"valid",f),
       *invalid=BasicBlock::Create(c,"invalid",f);
@@ -326,19 +331,32 @@ struct CheckedDispatch {
     // Parameter names and exact source types reach native FUNC BTF. This also
     // retains __sz/__nullable and other existing kfunc argument annotations.
     auto *p=source.image.type(prototype);
-    for(auto *described:{witness,f})for(unsigned i=0;i<described->arg_size();++i) {
-      unsigned original=i;bool sourceArgument=i<btf_vlen(p);
-      if(described==f && abi.packed) {
-        sourceArgument=i<abi.pointers.size();if(sourceArgument)original=abi.pointers[i];
+    for(auto *described:{witness,f}) {
+      std::map<unsigned,DILocalVariable *> variables;
+      for(unsigned i=0;i<described->arg_size();++i) {
+        unsigned physicalIndex=i;bool sourceArgument=i<physical->getNumParams();
+        if(described==f && abi.packed) {
+          sourceArgument=i<abi.pointers.size();if(sourceArgument)physicalIndex=abi.pointers[i];
+        }
+        unsigned logical=sourceArgument ? sourceABI.slots[physicalIndex].parameter : i;
+        auto *sp=described->getSubprogram();DIType *type=nullptr;std::string name;unsigned argument=i+1;
+        DIExpression *expression=debug.createExpression();
+        if(described==witness) {
+          argument=logical+1;type=cast<DIType>(signature->getTypeArray()[argument]);
+          name=btf__name_by_offset(source.image.data,btf_params(p)[logical].name_off);
+          if(sourceABI.slots[i].member!=~0U)
+            expression=debug.createExpression({dwarf::DW_OP_LLVM_fragment,uint64_t(sourceABI.slots[i].member)*64,64});
+        } else {
+          type=cast<DIType>(nativeSignature->getTypeArray()[i+1]);
+          name=sourceArgument ? sourceABI.name(prototype,physicalIndex) : abi.packed ?
+            (i==abi.pointers.size() ? "packet" : "packet__sz") : "target";
+        }
+        if(name.empty())name="argument";
+        auto *&variable=variables[argument];
+        if(!variable)variable=debug.createParameterVariable(sp,name,argument,file,1,type,true);
+        debug.insertDbgValueIntrinsic(described->getArg(i),variable,expression,
+          DILocation::get(c,1,0,sp),&*described->getEntryBlock().getFirstInsertionPt());
       }
-      StringRef name=sourceArgument ? btf__name_by_offset(source.image.data,btf_params(p)[original].name_off) :
-        abi.packed && described==f ? (i==abi.pointers.size() ? "packet" : "packet__sz") : "target";
-      if(name.empty())name="argument";
-      auto *sp=described->getSubprogram();
-      auto *type=cast<DIType>((described==witness ? signature : nativeSignature)->getTypeArray()[i+1]);
-      auto *variable=debug.createParameterVariable(sp,name,i+1,file,1,type,true);
-      debug.insertDbgValueIntrinsic(described->getArg(i),variable,debug.createExpression(),
-        DILocation::get(c,1,0,sp),&*described->getEntryBlock().getFirstInsertionPt());
     }
     appendToCompilerUsed(native,{f,witness});entries[prototype]=f;physicalTypes[prototype]=physical;return f;
   }

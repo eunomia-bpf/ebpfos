@@ -515,3 +515,14 @@ supply an expected prototype only: target membership, native prototype checks,
 argument contracts, failure paths and normal verification remain mandatory.
 `test_checked_callsite_types.cpp SOURCE_IR SOURCE_BTF FUNCTIONS` checks the whole
 selected group and restored checksum/location/type/CFI mutations with that env.
+
+
+The checked-call ABI also models x86-64 Linux SysV value records with two exact
+64-bit integer/pointer fields. Both fields must fit the native register bank
+without SysV rolling the whole record back to memory. The full C record stays
+in the target witness; the public kfunc interface keeps each pointer field in
+its own typed argument. Padding, bitfields, declaration contracts and other
+ABIs refuse. `test_checked_source_abi.cpp` checks layouts and refusals;
+`test_checked_register_records.py` extends the existing class PoC through real
+Clang record ABIs and complete host result/store comparisons. These diagnostics
+provide no kernel admission credit. [Whole residual group and P/WK handoff](../../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md).

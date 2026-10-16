@@ -1,0 +1,6 @@
+check,return_code,stdout,scope
+record-controls,0,"{""admitted"":0,""controls"":171,""kvm"":false,""record_shapes"":7}",host/LLVM diagnostic; no KVM
+prior-controls,0,checked_dispatch_controls=381 cases=11 host_only=1,host/LLVM diagnostic; no KVM
+record-native-codegen,0,,host/LLVM diagnostic; no KVM
+record-family,0,"{""controls"": {""KVM"": false, ""cases"": 8, ""controls"": 111, ""original_bodies_changed"": 0, ""registered_host_targets"": 8}, ""host"": {""host_pairs"": 2056, ""invalid_targets_or_spans_refused"": 4, ""differences"": 0, ""KVM"": false}, ""BPF_codegen"": {""direct_calls"": 16, ""callx"": 0, ""deepest_direct_r10_offset"": 24}, ""original_body_diffs"": 0, ""KVM"": false}",host/LLVM diagnostic; no KVM
+prior-native-bodies,0,,host/LLVM diagnostic; no KVM

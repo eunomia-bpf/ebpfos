@@ -1,0 +1,2 @@
+entry,prototype,result,parameters,stock_equivalent,choice
+__ebpfos_checked_status_p3782,3782,i32,ptr;ptr;ptr;i64,none: checked returning kernel-function dispatch,existing typed L1 generator plus record ABI model; P registration/catalog refresh pending

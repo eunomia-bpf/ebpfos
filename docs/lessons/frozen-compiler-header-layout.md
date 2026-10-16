@@ -880,3 +880,11 @@ than its forward declaration; both failures and corrected recipes are retained.
 The October 16 native-call-witness replay borrowed a completed WK build that was retired during the check. The first later rebuild consequently lost its `bpf/btf.h` include root. Rebuilding the same archived compiler sources with the repository kernel tools headers completed the three-root replay; exact failed/corrected commands are retained under `results/p-native-call-witness-20261016/`. [Replay evidence](../../experiments/p-asm-files/native-call-witness-20261016/analysis.md).
 
 The call-transport follow-up also confirms that the archived build recipe must retain the standalone linker's `-fexceptions` override after `llvm-config-18 --cxxflags`, which supplies `-fno-exceptions`. Omitting that existing product flag rejects its `throw`/`try` code before the control runs; the corrected build and72 host controls pass. Failed/corrected commands: `results/p-native-call-transport-20261016/`. [Evidence](../../experiments/p-asm-files/native-call-transport-20261016/analysis.md).
+
+
+The [Oct16 SC record-ABI check](../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md)
+first failed while copying a frozen tree: `tools/include/linux/pci_ids.h` was a
+symlink whose `include/linux/pci_ids.h` target had not been archived. Include
+that target from the same frozen kernel commit and preserve header symlinks
+when copying source-only compiler snapshots. This preparation failure is
+retained; no canonical IR, BTF or image is copied.

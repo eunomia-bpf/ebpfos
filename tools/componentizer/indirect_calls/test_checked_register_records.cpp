@@ -52,7 +52,7 @@ int main(int argc,char **argv) {
   for(auto id:{pointer,padded,shortRecord,shifted,bits,real,multiple,unionType,zero,forward})
     require(!ebpfos::checkedIntegerRecord(types,id));
   json::Array calls;
-  const char *names[]={"record_s32_case","record_u32_case","record_u64_case","record_return_case","record_nested_case","record_device_case"};
+  const char *names[]={"record_s32_case","record_u32_case","record_u64_case","record_return_case","record_nested_case","record_device_case","record_span_case","record_pair_case"};
   for(auto name:names) {
     auto *function=module->getFunction(name);auto ids=source.image.find(BTF_KIND_FUNC,name);
     require(function && !function->isDeclaration() && ids.size()==1);
@@ -67,7 +67,7 @@ int main(int argc,char **argv) {
   std::error_code definitionError;raw_fd_ostream definitions(std::string(argv[3])+".def",definitionError);require(!definitionError);
   auto report=ebpfos::checkedExports(*module,source,requests,definitions);
   {std::error_code error;raw_fd_ostream out(std::string(argv[3])+".requests.json",error);require(!error);out<<json::Value(std::move(requests));}
-  require(report.getInteger("dispatch_entries")==6);
+  require(report.getInteger("dispatch_entries")==8);
   for(auto &row:*report.getArray("entries")) {
     auto *entry=module->getFunction(*row.getAsObject()->getString("entry"));require(entry);
     auto signature=entry->getSubprogram()->getType()->getTypeArray();
@@ -85,12 +85,12 @@ int main(int argc,char **argv) {
     std::set<std::pair<unsigned,DIType *>> matched;
     require(source.describes(*id,witness->getSubprogram()->getType(),matched,true,true));
   }
-  auto index=ebpfos::CheckedDispatch::nativeCatalog(*module,source,{});require(index.first==6);
+  auto index=ebpfos::CheckedDispatch::nativeCatalog(*module,source,{});require(index.first==8);
   require(!verifyModule(*module,&errs()));
   Module callers("record-callers",c);callers.setTargetTriple("bpf");callers.setDataLayout(module->getDataLayout());
   auto *abort=Function::Create(FunctionType::get(Type::getVoidTy(c),{Type::getInt64Ty(c)},false),
     GlobalValue::ExternalLinkage,"bpf_throw",callers);abort->setSection(".ksyms");
-  for(unsigned i=0;i<6;++i) {
+  for(unsigned i=0;i<8;++i) {
     auto *original=module->getFunction(names[i]);auto *physical=original->getFunctionType();
     SmallVector<Type *,4> formals{Type::getInt64Ty(c)};formals.append(physical->param_begin(),physical->param_end());
     auto *owner=Function::Create(FunctionType::get(physical->getReturnType(),formals,false),
@@ -108,7 +108,7 @@ int main(int argc,char **argv) {
   {std::error_code error;raw_fd_ostream out(std::string(argv[3])+".callers.bc",error);require(!error);WriteBitcodeToFile(callers,out);}
   std::error_code error;raw_fd_ostream out(argv[3],error);require(!error);WriteBitcodeToFile(*module,out);
   std::ofstream mapping(argv[4]);mapping<<"symbol,prototype,entry\n";
-  for(unsigned i=0;i<6;++i){auto *row=(*report.getArray("entries"))[i].getAsObject();mapping<<names[i]<<','<<*row->getInteger("prototype")<<','<<row->getString("entry")->str()<<'\n';}
-  outs()<<json::Value(json::Object{{"controls",controls},{"registered_host_targets",index.first},{"cases",6},
+  for(unsigned i=0;i<8;++i){auto *row=(*report.getArray("entries"))[i].getAsObject();mapping<<names[i]<<','<<*row->getInteger("prototype")<<','<<row->getString("entry")->str()<<'\n';}
+  outs()<<json::Value(json::Object{{"controls",controls},{"registered_host_targets",index.first},{"cases",8},
     {"original_bodies_changed",0},{"KVM",false}})<<'\n';btf__free(b);
 }

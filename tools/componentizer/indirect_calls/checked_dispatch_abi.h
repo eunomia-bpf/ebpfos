@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "checked_register_types.h"
+#include "checked_source_abi.h"
 namespace ebpfos {
 // Wide calls keep every pointer in an ordinary typed argument register. Only
 // integer bits and the function address enter the initialized scalar buffer.

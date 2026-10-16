@@ -18,6 +18,10 @@ uint64_t record_u64_case(struct record_u64 x) { ++effects;return x.value ^ 0x012
 struct record_s64 record_return_case(struct record_s64 x) { ++effects;x.value=(int64_t)((uint64_t)x.value ^ 0x8877665544332211UL);return x; }
 uint64_t record_nested_case(struct record_nested x) { ++effects;return (uint64_t)(int64_t)x.value.value + 0x97531abcdeUL; }
 int32_t record_device_case(struct record_object *p, struct record_s32 x) { ++effects;uint64_t old=p->value;p->value += (uint64_t)(int64_t)x.value;return (int32_t)(old ^ (uint64_t)(int64_t)x.value); }
+struct record_span { struct record_object *pointer; uint64_t size; };
+struct record_pair { struct record_object *first, *second; };
+uint64_t record_span_case(struct record_span x) { ++effects;uint64_t old=x.pointer->value;x.pointer->value^=x.size;return old+x.size; }
+uint64_t record_pair_case(struct record_pair x) { ++effects;x.first->value+=x.second->value;return x.first->value^0x123456UL; }
 '''
 DRIVER=r'''
 #include <bpf/btf.h>
@@ -32,11 +36,14 @@ DRIVER=r'''
 struct record_s32 { int value; };struct record_u32 { unsigned value; };
 struct record_u64 { unsigned long value; };struct record_s64 { long value; };
 struct record_nested { record_s32 value; };struct record_object {unsigned long value;};
+struct record_span { record_object *pointer; unsigned long size; };
+struct record_pair { record_object *first,*second; };
 extern "C" {
  unsigned long effects;
  unsigned long record_s32_case(record_s32);unsigned long record_u32_case(record_u32);
  unsigned long record_u64_case(record_u64);record_s64 record_return_case(record_s64);
  unsigned long record_nested_case(record_nested);int record_device_case(record_object *,record_s32);
+ unsigned long record_span_case(record_span);unsigned long record_pair_case(record_pair);
  extern const unsigned long *const ebpfos_checked_native_functions;
  extern const unsigned ebpfos_checked_native_function_count;
 }
@@ -60,18 +67,22 @@ int main(int argc,char**argv){
  assert(argc==2);image=btf__parse(argv[0],nullptr);assert(image&&!libbpf_get_error(image));
  std::ifstream file(argv[1]);std::string line;std::getline(file,line);std::vector<void*> entries;std::vector<unsigned long> targets;
  while(std::getline(file,line)){auto split=line.find(',');targets.push_back((unsigned long)dlsym(RTLD_DEFAULT,line.substr(0,split).c_str()));entries.push_back(dlsym(RTLD_DEFAULT,line.substr(line.rfind(',')+1).c_str()));}
- assert(entries.size()==6 && ebpfos_checked_native_function_count==6);unsigned pairs=0,refusals=0;
+ assert(entries.size()==8 && ebpfos_checked_native_function_count==8);unsigned pairs=0,refusals=0;
  for(unsigned i=0;i<257;++i){unsigned long raw=(unsigned long)i*0x9e3779b97f4a7c15UL;
-  record_object direct{raw^0xabcdef123456UL},checked=direct;
-  for(unsigned j=0;j<6;++j){unsigned long expected=0;unsigned long before=effects;
+  record_object direct{raw^0xabcdef123456UL},checked=direct,other{~raw},checkedOther=other;
+  for(unsigned j=0;j<8;++j){unsigned long expected=0;unsigned long before=effects;
    switch(j){case 0:expected=record_s32_case({(int)raw});break;case 1:expected=record_u32_case({(unsigned)raw});break;
    case 2:expected=record_u64_case({raw});break;case 3:expected=(unsigned long)record_return_case({(long)raw}).value;break;
-   case 4:expected=record_nested_case({{(int)raw}});break;case 5:expected=record_device_case(&direct,{(int)raw});break;}
+   case 4:expected=record_nested_case({{(int)raw}});break;case 5:expected=record_device_case(&direct,{(int)raw});break;
+   case 6:expected=record_span_case({&direct,raw});break;
+   case 7:expected=record_pair_case({&direct,i%3?&other:&direct});break;}
    assert(effects==before+1);before=effects;
    unsigned long words[]={j==2||j==3?raw:(unsigned)(int)raw,targets[j],1};unsigned long result;
    if(j==5)result=((int(*)(record_object*,unsigned long*,unsigned))entries[j])(&checked,words,sizeof(words));
+   else if(j==6){words[0]=raw;result=((unsigned long(*)(record_object*,unsigned long*,unsigned))entries[j])(&checked,words,sizeof(words));}
+   else if(j==7){unsigned long pairWords[]={targets[j],1};result=((unsigned long(*)(record_object*,record_object*,unsigned long*,unsigned))entries[j])(&checked,i%3?&checkedOther:&checked,pairWords,sizeof(pairWords));words[2]=pairWords[1];}
    else result=((unsigned long(*)(unsigned long*,unsigned))entries[j])(words,sizeof(words));
-   assert(!words[2] && result==expected && effects==before+1 && direct.value==checked.value);++pairs;
+   assert(!words[2] && result==expected && effects==before+1 && direct.value==checked.value && other.value==checkedOther.value);++pairs;
   }
  }
  auto before=effects;unsigned long words[]={7,targets[1],1};
@@ -95,8 +106,8 @@ def main():
  run('build-controls',['clang++','-O0',here/'test_checked_register_records.cpp','-o',w/'controls','-I'+str(root/'kernel/tools/lib'),*flags,'-l:libbpf.so.1','-lelf','-lz'])
  controls=json.loads(run('record-controls',[w/'controls',w/'fixtures.bc',w/'source.btf',w/'checked.bc',w/'entries.csv']))
  run('BPF-codegen',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',w/'checked.bc.callers.bc','-o',w/'callers.o'])
- spec=importlib.util.spec_from_file_location('dispatch_controls',here/'test_checked_dispatch.py');metrics=importlib.util.module_from_spec(spec);spec.loader.exec_module(metrics);bpf=metrics.bpf_metrics(w/'callers.o',expected_calls=12)
- for n in ['record_s32_case','record_u32_case','record_u64_case','record_return_case','record_nested_case','record_device_case']:run('body-'+n,['llvm-diff-18',w/'fixtures.bc',w/'checked.bc',n])
+ spec=importlib.util.spec_from_file_location('dispatch_controls',here/'test_checked_dispatch.py');metrics=importlib.util.module_from_spec(spec);spec.loader.exec_module(metrics);bpf=metrics.bpf_metrics(w/'callers.o',expected_calls=16)
+ for n in ['record_s32_case','record_u32_case','record_u64_case','record_return_case','record_nested_case','record_device_case','record_span_case','record_pair_case']:run('body-'+n,['llvm-diff-18',w/'fixtures.bc',w/'checked.bc',n])
  run('native-IR-object',['clang-18','-g','-O1','-c',w/'checked.bc','-o',w/'checked.o'])
  run('host-link',['clang++-18','-g0','-O1','-rdynamic','-I'+str(root),'-I'+str(root/'kernel/tools/lib'),w/'driver.cpp',w/'checked.o','-o',w/'host','-l:libbpf.so.1','-lelf','-lz','-ldl'])
  run('host-BTF',['pahole','-J',w/'host']);host=json.loads(run('host-differential',[w/'host',w/'entries.csv']))

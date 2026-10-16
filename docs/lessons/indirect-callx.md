@@ -860,3 +860,22 @@ the actual target's complete prototype. Restored source/ABI controls and existin
 dispatch controls test those distinct obligations. [Whole nine-site group and
 retained failed preparations](../../experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md):
 eight sites advanced, one missing canonical prototype refused, no KVM claim.
+
+
+### 2026-10-16 — C prototype arity differs from physical register arity
+
+The complete remaining three-site ABI-conflict group contains no CFI bundles.
+`__regset_get` has a three-argument C callback whose 16-byte `membuf` becomes
+four LLVM arguments. Model the exact two full-width fields under x86-64 Linux
+SysV, retain the complete logical C record in the witness and keep pointer
+fields typed. Do not flatten a record that straddles the six native integer
+argument registers: SysV spills the entire pair. Other architectures, padding,
+field/argument contracts, bitfields and scalar substitutes for pointers refuse.
+The BPF kfunc register limit remains five.
+
+A first lazy target reader reported missing source signatures because its
+functions had no attached subprogram metadata yet. Materialize only the four
+selected target bodies before comparing their full C types; absence in the
+unmaterialized reader was not a type incompatibility. The corrected four-target
+ABI/source match is0→4. [Scoped rule, controls and retained preparations](../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md):
+one source function advances, no actual-image import gain or KVM claim.

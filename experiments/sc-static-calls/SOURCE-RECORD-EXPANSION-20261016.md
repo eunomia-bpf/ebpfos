@@ -1,0 +1,9 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---|---|
+| Full-word SysV record expansion; all three remaining ABI-conflict sites | 0 proven; source advanced1, native ABI targets advanced4, lost0 | 663 controls;2,056 host pairs, zero differences;4 invalid targets/spans refused; no KVM |
+
+`__regset_get` passes a16-byte `membuf` in two registers. Keep the complete C prototype in the target witness and every pointer field in a typed argument. Padding, contracts, bitfields, other architectures and SysV register-bank spill cases refuse. No verifier, budget or kernel change.
+
+All20 scoped functions: source15→16 calls; existing-image imports12/four addresses unchanged;21 prior native bodies equal. P: [one-entry delta](source-record-expansion-20261016.requests.json), [complete1348 requests](source-record-expansion-20261016.combined.requests.json), refresh the native callable catalog. Four original regset callbacks pass full C-type/physical-ABI checks. WK owns the next serial admission/closure measurement; scheduler layout alignment remains pending. The13-site wide-pointer class still refuses.
+
+[Sites](SOURCE-RECORD-EXPANSION-20261016-sites.csv), [functions](SOURCE-RECORD-EXPANSION-20261016-functions.csv), [targets](SOURCE-RECORD-EXPANSION-20261016-targets.csv), [counts](SOURCE-RECORD-EXPANSION-20261016-counts.csv), [checks](SOURCE-RECORD-EXPANSION-20261016-checks.csv), [native choice](SOURCE-RECORD-EXPANSION-20261016-entries.csv), [saved source reach](SOURCE-RECORD-EXPANSION-20261016-priority.csv), [inputs](SOURCE-RECORD-EXPANSION-20261016-inputs.csv). LLVM18.1.3; baseline75dfa9423. Raw `results/sc-kcfi-dispatch-20261016/`; own build `.build/sc-kcfi-dispatch-20261016/`. The initial CFI suspicion was ruled out (zero bundles); failed header/test preparations and the incomplete lazy-metadata target reading are retained separately. No real-entry execution or admission claim. Retire own raw/build after analysis/CSV push.

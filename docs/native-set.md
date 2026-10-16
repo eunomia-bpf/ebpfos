@@ -1132,3 +1132,14 @@ register shapes. [Exact fields, targets and inputs](../experiments/sc-static-cal
 [Complete source-view group, requests and controls](../experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md).
 The legacy `stub_0` source site supplies a historical call signature only; no
 removed route field, routing service or stub body is restored.
+
+
+### Expanded record dispatch entry (SC, 2026-10-16)
+
+| Declared L1 entry | Exact stock helper/kfunc equivalent | Choice |
+|---|---|---|
+| `__ebpfos_checked_status_p3782` | None supplies this typed returning kernel-call dispatch | Existing typed L1 generator with exact SysV record expansion; P registration and callable-catalog refresh pending |
+
+[Complete remaining ABI-conflict group and original target checks](../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md).
+The source `membuf` prototype stays intact; its pointer is an ordinary typed
+argument, while only its integer field joins the scalar/status packet.

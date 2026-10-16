@@ -51,11 +51,13 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       if(sourcePrototype) {
         auto *original=source.btf.type(sourcePrototype),*actual=image.image.type(native->type);
         if(!original || !actual || !layout || btf_vlen(actual)!=layout->nativeType()->getNumParams())return nullptr;
-        unsigned count=layout->packed ? layout->pointers.size() : btf_vlen(original);
+        ebpfos::CheckedSourceABI sourceABI(source.btf,layout->source,sourcePrototype,module.getTargetTriple());
+        if(!sourceABI.valid)return nullptr;
+        unsigned count=layout->packed ? layout->pointers.size() : layout->source->getNumParams();
         for(unsigned i=0;i<count;++i) {
           unsigned index=layout->packed ? layout->pointers[i] : i;
-          StringRef a=btf__name_by_offset(source.btf.data,btf_params(original)[index].name_off),
-            b=btf__name_by_offset(image.image.data,btf_params(actual)[i].name_off);
+          std::string sourceName=sourceABI.name(sourcePrototype,index);
+          StringRef a=sourceName,b=btf__name_by_offset(image.image.data,btf_params(actual)[i].name_off);
           if((a.contains("__") || b.contains("__")) && a!=b)return nullptr;
         }
         if(layout->packed) {
@@ -149,13 +151,15 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
         ebpfos::CheckedDispatchABI layout(old->getFunctionType(),true);
         for(unsigned alternative:found->second) {
           Function *entry=nullptr;auto *p=source.btf.type(alternative);
-          bool complete=layout.valid && p && btf_is_func_proto(p) && btf_vlen(p)==old->arg_size();
+          ebpfos::CheckedSourceABI sourceABI(source.btf,old->getFunctionType(),alternative,module.getTargetTriple());
+          bool complete=layout.valid && sourceABI.valid;
           if(complete)for(unsigned i:layout.scalars)
-            complete &= !StringRef(btf__name_by_offset(source.btf.data,btf_params(p)[i].name_off)).contains("__");
+            complete &= sourceABI.name(alternative,i).find("__")==std::string::npos;
           sourceDebug.supported=true;
           auto *signature=complete ? dyn_cast_or_null<DISubroutineType>(sourceDebug.get(alternative)) : nullptr;
           if(signature && sourceDebug.supported) {
-            auto *expected=layout.signature(signature,debug);
+            auto *flattened=sourceABI.signature(signature,debug);
+            auto *expected=flattened ? layout.signature(flattened,debug) : nullptr;
             for(auto &name:safeEntries(alternative))
               if((entry=import(name,layout.nativeType(),expected,alternative,&layout)))break;
           }
@@ -178,15 +182,16 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       ebpfos::CheckedDispatchABI layout(old->getFunctionType(),status);
       bool scalarContracts=false;
       auto *sourcePrototype=source.btf.type(prototype);
-      bool complete=prototype && sourcePrototype && btf_is_func_proto(sourcePrototype) &&
-        btf_vlen(sourcePrototype)==old->arg_size();
+      ebpfos::CheckedSourceABI sourceABI(source.btf,old->getFunctionType(),prototype,module.getTargetTriple());
+      bool complete=prototype && sourceABI.valid;
       if(complete && layout.packed)for(unsigned i:layout.scalars)
-        scalarContracts |= StringRef(btf__name_by_offset(source.btf.data,btf_params(sourcePrototype)[i].name_off)).contains("__");
+        scalarContracts |= sourceABI.name(prototype,i).find("__")!=std::string::npos;
       if(complete && layout.valid && !scalarContracts) {
         sourceDebug.supported=true;
         auto *signature=dyn_cast_or_null<DISubroutineType>(sourceDebug.get(prototype));
         if(signature && sourceDebug.supported) {
-          auto *expected=layout.signature(signature,debug);
+          auto *flattened=sourceABI.signature(signature,debug);
+          auto *expected=flattened ? layout.signature(flattened,debug) : nullptr;
           if(status) {
             // Equivalent source BTF IDs do not require duplicate providers.
             // Full source graphs/contracts were checked above; every actual

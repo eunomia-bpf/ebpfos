@@ -124,14 +124,9 @@ struct CheckedPrototypeValues {
     result.erase(0);return result;
   }
   bool callABI(CallBase *call,unsigned id) {
-    auto *prototype=source.btf.type(id);
-    if(!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=call->arg_size() ||
-       !ebpfos::checkedRegisterType(source.btf,call->getType(),prototype->type))return false;
-    for(unsigned i=0;i<call->arg_size();++i)
-      if(!btf_params(prototype)[i].type ||
-         !ebpfos::checkedRegisterType(source.btf,call->getArgOperand(i)->getType(),btf_params(prototype)[i].type))return false;
-    return true;
+    return ebpfos::CheckedSourceABI(source.btf,call->getFunctionType(),id,source.m.getTargetTriple()).valid;
   }
+
   bool local(Value *value,Instruction *use,std::set<unsigned> &candidates,std::set<unsigned> &preferred) {
     candidates=objects(value,use);
     auto projected=objects(value,use,0,true);
@@ -275,7 +270,7 @@ struct CheckedPrototypeValues {
         std::set<std::pair<unsigned,unsigned>> seen;
         if(!source.btf.sameGraph(selected,id,seen))return 0;
         auto *previous=source.btf.type(selected);
-        for(unsigned i=0;i<call->arg_size();++i) {
+        for(unsigned i=0;i<btf_vlen(p);++i) {
           StringRef a=btf__name_by_offset(source.btf.data,btf_params(previous)[i].name_off),
             b=btf__name_by_offset(source.btf.data,btf_params(p)[i].name_off);
           if((a.contains("__") || b.contains("__")) && a!=b)return 0;
