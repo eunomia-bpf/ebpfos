@@ -71,3 +71,8 @@ python3 experiments/proto/sched-record-word-checks/writers.py --out results/<fre
 python3 experiments/proto/sched-pointee-word-checks/run.py --out results/<fresh> --stage load --arm <arm>
 python3 experiments/proto/sched-pointee-word-checks/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `95b214dfb`, the completed raw tree was retired
+(3,637 files; 690,827,264 allocated bytes). Source and extracts remain.
+[Removed path and reader checks](retirement.md).

@@ -91,3 +91,8 @@ finish; a per-file size/hash comparison checks the archive before removing
 the uncompressed duplicate. This preserves exact compiler inputs and all
 failed load/ABI records until analysis and CSV publication. No setup failure
 or partial named check receives admission credit.
+
+
+After analysis and CSV push `95b214dfb`, the completed raw tree was retired
+(3,637 files; 690,827,264 allocated bytes). Source and extracts remain.
+[Removed path and reader checks](retirement.md).
