@@ -1,0 +1,2 @@
+path,allocated_regular_file_bytes,regular_files,previous_analysis_commit,source_fix_commit,canonical_assets_removed,active_inputs_removed
+.build/wk-typed-store-catalog-final-btf-20261016T1120Z,17600512,1399,1ef242ade,e913fddc4,0,0

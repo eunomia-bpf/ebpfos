@@ -1,0 +1,5 @@
+normalized_cause,functions
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,12
+btf_prototype: arg## fixed memory cannot erase typed write authority,3
+other: pointer store: destination is not writable,1
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1

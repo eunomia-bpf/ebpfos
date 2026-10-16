@@ -1,0 +1,8 @@
+metric,value
+old_idle_watcher_pid,980642
+new_idle_watcher_pid,1063474
+active_processes_unchanged,"{""999402"": ""662406734"", ""999407"": ""662406740"", ""1047176"": ""662555897"", ""1047178"": ""662555897"", ""3324154"": ""654988390""}"
+next_image,c4e3025fcf1302b1ce4425c9391d4b81e77eadc98d93ade2e6a7e1e850df664b
+source_fix,e913fddc4
+new_scoped_runs_started,0
+argv,"[""python3"", ""-P"", ""/workspaces/repository/experiments/wk-module-cut/followup.py"", ""--state"", ""/workspaces/repository/.build/wk-whole-kernel/scheduler-refresh-current.json"", ""--revision"", ""39f462e2b7bc67fbd4a34b0c1c4c65fdce26eeba"", ""--watch""]"

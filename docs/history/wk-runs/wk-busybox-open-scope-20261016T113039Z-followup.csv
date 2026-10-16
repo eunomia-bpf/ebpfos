@@ -1,0 +1,14 @@
+metric,value
+predecessor,wk-busybox-open-scope-20261016T113039Z
+predecessor_compiler,1ef242adeb2012b404227fbbb57bd764bc77feb0
+roots,1012
+requires_audited_prior_result,True
+requires_analysis_CSV_push,True
+requires_generated_intermediate_retirement,True
+requires_relevant_committed_compiler_change,True
+coalesce_changes_at_launch,True
+guest_image,c4e3025fcf1302b1ce4425c9391d4b81e77eadc98d93ade2e6a7e1e850df664b
+guest_cpus,4
+guest_memory_mb,4096
+new_runs_started,0
+new_entry_credit,0
