@@ -1,0 +1,5 @@
+run,arm,result,requests,reason
+results/pp-resolve-20261016-01,native,setup-refusal,0,socketpair ENOSYS errno38 on retained CONFIG_NET=n; controller.rc1; resolve_control.cpp:78
+results/pp-resolve-20261016-01,compiled,unexecuted,0,Stopped after native setup failure
+results/pp-resolve-20261016-02,native,pass,8,Existing pipes/pidfd_getfd; no image/configuration change
+results/pp-resolve-20261016-02,compiled,pass,8,Fresh per-request verification; old/unused graph retirement and shared graph preserved

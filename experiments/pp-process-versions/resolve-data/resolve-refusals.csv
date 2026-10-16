@@ -1,0 +1,5 @@
+arm,phase,group,version,load_error,raw_verifier,scalar_access_rejected
+native,1,0,3,-13,resolve-candidate-1-0.verifier.gz,1
+native,1,1,3,-13,resolve-candidate-1-1.verifier.gz,1
+compiled,1,0,3,-13,resolve-candidate-1-0.verifier.gz,1
+compiled,1,1,3,-13,resolve-candidate-1-1.verifier.gz,1

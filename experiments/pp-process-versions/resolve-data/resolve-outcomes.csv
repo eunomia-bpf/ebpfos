@@ -1,0 +1,9 @@
+arm,phase,busybox_groups,group0_version,group1_version,resolve_requests,committed_updates,verifier_refusals,apply_refusals,actual_split_requests,shared_alias_checks,private_cow_checks,timed_calls,errors
+native,0,2,1,2,2,2,0,0,8,4,4,262144,0
+native,1,2,1,2,2,0,2,0,8,4,4,262144,0
+native,2,2,2,1,2,2,0,0,8,4,4,262144,0
+native,3,2,2,1,2,0,0,2,8,4,4,262144,0
+compiled,0,2,1,2,2,2,0,0,8,4,4,262144,0
+compiled,1,2,1,2,2,0,2,0,8,4,4,262144,0
+compiled,2,2,2,1,2,2,0,0,8,4,4,262144,0
+compiled,3,2,2,1,2,0,0,2,8,4,4,262144,0

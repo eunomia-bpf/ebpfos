@@ -1,0 +1,11 @@
+arm,role,phase,group,version,program_id,verified_instructions,functions
+native,manager,-1,-1,0,3,21,1
+compiled,manager,-1,-1,0,1110,21,1
+compiled,base,-1,-1,0,1112,6,2
+compiled,shared,-2,-1,0,1114,14,2
+compiled,candidate,0,0,1,1116,8,2
+compiled,candidate,0,1,2,1118,18,2
+compiled,candidate,2,0,2,1122,18,2
+compiled,candidate,2,1,1,1124,8,2
+compiled,candidate,3,0,1,1126,8,2
+compiled,candidate,3,1,2,1128,18,2

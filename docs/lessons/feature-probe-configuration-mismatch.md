@@ -116,3 +116,17 @@ module carrier separately reruns its existing socket/SCM_RIGHTS path, including
 unload/reload and last-owner controls. Transport changes must keep the actual
 shared pages and owner lifetimes under test; successful pipe coordination
 does not establish SCM_RIGHTS support on the NET-disabled image.
+
+The [PP on-request resolver](../../experiments/pp-process-versions/resolve-analysis.md)
+repeats this trap in `results/pp-resolve-20261016-01/`: the native setup reaches
+socketpair and returns ENOSYS/38 at resolve_control.cpp:78 before resolver
+requests or worker launch; outer controller.rc is1 and the compiled arm is
+unexecuted. The corrected `-02/` uses connected pipes and stock pidfd_getfd
+on the identical NET-disabled image. A courier execs before dropping to
+UID1000, retains only the view and coordination pipes, and holds the offered
+FD until acknowledgement. This permits copying the result under normal ptrace
+permissions while direct copying from the privileged resolver remains denied.
+All eight requests, two actual verifier refusals and two no-change callback
+refusals per guest retain correct old/new decisions; graph lifetimes also pass.
+No configuration, syscall or verifier change is hidden behind the transport
+repair. The raw failed socket source and the final pipe/pidfd sources remain.
