@@ -1,0 +1,58 @@
+function,symbol,before,after
+start_thread,init_mm,missing or ambiguous image VAR,typed kernel symbol
+do_arch_prctl_64,init_mm,missing or ambiguous image VAR,typed kernel symbol
+x64_setup_rt_frame,init_mm,missing or ambiguous image VAR,typed kernel symbol
+__x64_sys_rt_sigreturn,init_mm,missing or ambiguous image VAR,typed kernel symbol
+kernel_fpu_begin_mask,init_mm,missing or ambiguous image VAR,typed kernel symbol
+fpu_clone,init_mm,source initializer only,typed kernel symbol
+fpu__drop,init_mm,missing or ambiguous image VAR,typed kernel symbol
+fpu_flush_thread,init_mm,source initializer only,typed kernel symbol
+copy_fpstate_to_sigframe,init_mm,missing or ambiguous image VAR,typed kernel symbol
+fpu__restore_sig,init_mm,missing or ambiguous image VAR,typed kernel symbol
+pte_alloc_one,init_mm,missing or ambiguous image VAR,typed kernel symbol
+pgd_alloc,init_mm,missing or ambiguous image VAR,typed kernel symbol
+choose_new_asid,init_mm,missing or ambiguous image VAR,typed kernel symbol
+flush_tlb_func,init_mm,missing or ambiguous image VAR,typed kernel symbol
+flush_tlb_one_user,init_mm,missing or ambiguous image VAR,typed kernel symbol
+flush_tlb_mm_range,init_mm,missing or ambiguous image VAR,typed kernel symbol
+__mmdrop,init_mm,missing or ambiguous image VAR,typed kernel symbol
+copy_process,init_mm,missing or ambiguous image VAR,typed kernel symbol
+kernel_clone,init_mm,missing or ambiguous image VAR,typed kernel symbol
+do_exit,init_mm,missing or ambiguous image VAR,typed kernel symbol
+__x64_sys_newuname,init_mm,source initializer only,typed kernel symbol
+override_release,init_mm,source initializer only,typed kernel symbol
+__x64_sys_prlimit64,init_mm,source initializer only,typed kernel symbol
+__x64_sys_prctl,init_mm,source initializer only,typed kernel symbol
+sched_tick,init_mm,source initializer only,typed kernel symbol
+do_idle,init_mm,source initializer only,typed kernel symbol
+rcu_note_context_switch,init_mm,source initializer only,typed kernel symbol
+rcu_core,init_mm,source initializer only,typed kernel symbol
+rcu_sched_clock_irq,init_mm,source initializer only,typed kernel symbol
+__vm_enough_memory,init_mm,source initializer only,typed kernel symbol
+pcpu_alloc_noprof,init_mm,source initializer only,typed kernel symbol
+gup_vma_lookup,init_mm,source initializer only,typed kernel symbol
+__zap_vma_range,init_mm,source initializer only,typed kernel symbol
+__pud_alloc,init_mm,missing or ambiguous image VAR,typed kernel symbol
+__pmd_alloc,init_mm,missing or ambiguous image VAR,typed kernel symbol
+may_expand_vm,init_mm,source initializer only,typed kernel symbol
+mprotect_fixup,init_mm,source initializer only,typed kernel symbol
+__vmalloc_node_range_noprof,init_mm,source initializer only,typed kernel symbol
+__vmap_pages_range_noflush,init_mm,missing or ambiguous image VAR,typed kernel symbol
+__alloc_frozen_pages_noprof,init_mm,source initializer only,typed kernel symbol
+vfs_read,init_mm,source initializer only,typed kernel symbol
+vfs_write,init_mm,source initializer only,typed kernel symbol
+alloc_file_pseudo,d_alloc_pseudo.anon_ops,missing or ambiguous image VAR,typed kernel symbol
+setup_arg_pages,init_mm,source initializer only,typed kernel symbol
+begin_new_exec,init_mm,source initializer only,typed kernel symbol
+do_execveat_common,init_mm,source initializer only,typed kernel symbol
+generic_permission,init_mm,source initializer only,typed kernel symbol
+may_create_dentry,init_mm,source initializer only,typed kernel symbol
+pick_link,init_mm,source initializer only,typed kernel symbol
+path_openat,init_mm,source initializer only,typed kernel symbol
+inode_init_owner,init_mm,source initializer only,typed kernel symbol
+setattr_prepare,init_mm,source initializer only,typed kernel symbol
+load_elf_binary,init_mm,source initializer only,typed kernel symbol
+elf_load,init_mm,source initializer only,typed kernel symbol
+create_elf_tables,init_mm,missing or ambiguous image VAR,typed kernel symbol
+proc_self_get_link,init_mm,source initializer only,typed kernel symbol
+cap_bprm_creds_from_file,init_mm,source initializer only,typed kernel symbol

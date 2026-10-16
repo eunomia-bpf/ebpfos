@@ -175,7 +175,11 @@ class DirectStorageTypes {
       }
       auto child=referenced(die);Dwarf_Attribute declared;
       if(dwarf_attr(&die,DW_AT_type,&declared) && !child)return false;
-      return child ? matches(*child,target,anchored,tag==DW_TAG_pointer_type || pointerTarget) : tag==DW_TAG_pointer_type && !target;
+      // DWARF omits DW_AT_type for void, including qualified/aliased void.
+      // BTF encodes that same leaf as type 0. Retain every wrapper and only
+      // accept the absent leaf in a pointer target, never as stored bytes.
+      return child ? matches(*child,target,anchored,tag==DW_TAG_pointer_type || pointerTarget) :
+          !target && (tag==DW_TAG_pointer_type || pointerTarget);
     }
     if(tag==DW_TAG_array_type) {
       if(!btf_is_array(type))return false;

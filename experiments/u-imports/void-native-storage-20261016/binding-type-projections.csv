@@ -1,0 +1,233 @@
+scope,symbol,field,before_btf_id,after_btf_id,complete_type_graph_equal
+do_arch_prctl_64,__tpstrtab_write_msr,storage,74391,74414,True
+do_arch_prctl_64,__tpstrtab_write_msr,var,73476,73478,True
+restore_fpregs_from_fpstate,__tpstrtab_write_msr,storage,74391,74414,True
+restore_fpregs_from_fpstate,__tpstrtab_write_msr,var,73476,73478,True
+fpu_clone,__tpstrtab_x86_fpu_regs_activated,storage,74390,74413,True
+fpu_clone,__tpstrtab_x86_fpu_regs_activated,var,73501,73503,True
+fpu_clone,__tpstrtab_x86_fpu_copy_dst,storage,74378,74401,True
+fpu_clone,__tpstrtab_x86_fpu_copy_dst,var,73499,73501,True
+fpu__drop,__tpstrtab_x86_fpu_regs_deactivated,storage,74396,74419,True
+fpu__drop,__tpstrtab_x86_fpu_regs_deactivated,var,73502,73504,True
+fpu__drop,__tpstrtab_x86_fpu_dropped,storage,74379,74402,True
+fpu__drop,__tpstrtab_x86_fpu_dropped,var,73500,73502,True
+fpu__clear_user_states,__tpstrtab_write_msr,storage,74391,74414,True
+fpu__clear_user_states,__tpstrtab_write_msr,var,73476,73478,True
+copy_fpstate_to_sigframe,__tpstrtab_x86_fpu_regs_activated,storage,74390,74413,True
+copy_fpstate_to_sigframe,__tpstrtab_x86_fpu_regs_activated,var,73501,73503,True
+fpu__restore_sig,__tpstrtab_x86_fpu_xstate_check_failed,storage,74403,74426,True
+fpu__restore_sig,__tpstrtab_x86_fpu_xstate_check_failed,var,73503,73505,True
+fpu__restore_sig,__tpstrtab_write_msr,storage,74391,74414,True
+fpu__restore_sig,__tpstrtab_write_msr,var,73476,73478,True
+tsc_verify_tsc_adjust,__tpstrtab_read_msr,storage,74388,74411,True
+tsc_verify_tsc_adjust,__tpstrtab_read_msr,var,73382,73384,True
+tsc_verify_tsc_adjust,__tpstrtab_write_msr,storage,74391,74414,True
+tsc_verify_tsc_adjust,__tpstrtab_write_msr,var,73476,73478,True
+flush_tlb_func,__tpstrtab_tlb_flush,storage,74391,74414,True
+flush_tlb_func,__tpstrtab_tlb_flush,var,73454,73456,True
+dup_mm_exe_file,dup_mm_exe_file.__already_done,storage,74369,74392,True
+dup_mm_exe_file,dup_mm_exe_file.__already_done,var,73775,73791,True
+copy_process,__tpstrtab_task_newtask,storage,74392,74415,True
+copy_process,__tpstrtab_task_newtask,var,73439,73441,True
+kernel_clone,__tpstrtab_sched_process_fork,storage,74383,74406,True
+kernel_clone,__tpstrtab_sched_process_fork,var,73410,73412,True
+do_exit,__tpstrtab_sched_process_exit,storage,74383,74406,True
+do_exit,__tpstrtab_sched_process_exit,var,73409,73411,True
+do_exit,__tpstrtab_mmap_lock_start_locking,storage,74393,74416,True
+do_exit,__tpstrtab_mmap_lock_start_locking,var,73346,73348,True
+do_exit,__tpstrtab_mmap_lock_acquire_returned,storage,74382,74405,True
+do_exit,__tpstrtab_mmap_lock_acquire_returned,var,73344,73346,True
+do_exit,__tpstrtab_mmap_lock_released,storage,74383,74406,True
+do_exit,__tpstrtab_mmap_lock_released,var,73345,73347,True
+__x64_sys_prctl,__tpstrtab_task_prctl_unknown,storage,74383,74406,True
+__x64_sys_prctl,__tpstrtab_task_prctl_unknown,var,73440,73442,True
+sched_tick,cpu_resched_latency.warned_once,storage,74369,74392,True
+sched_tick,cpu_resched_latency.warned_once,var,73745,73750,True
+do_idle,off.24409,storage,74412,74435,True
+do_idle,off.24409,var,73970,73992,True
+note_interrupt,report_bad_irq.count,storage,74412,74435,True
+note_interrupt,report_bad_irq.count,var,74082,74104,True
+rcu_note_context_switch,rcu_note_context_switch.___tp_str,storage,74372,74395,True
+rcu_note_context_switch,rcu_note_context_switch.___tp_str,var,74049,74071,True
+rcu_note_context_switch,rcu_note_context_switch.___tp_str.40,storage,74372,74395,True
+rcu_note_context_switch,rcu_note_context_switch.___tp_str.40,var,74050,74072,True
+rcu_note_context_switch,__tpstrtab_rcu_utilization,storage,74379,74402,True
+rcu_note_context_switch,__tpstrtab_rcu_utilization,var,73380,73382,True
+rcu_core,rcu_core.___tp_str,storage,74372,74395,True
+rcu_core,rcu_core.___tp_str,var,74026,74048,True
+rcu_core,rcu_core.___tp_str.145,storage,74372,74395,True
+rcu_core,rcu_core.___tp_str.145,var,74027,74049,True
+rcu_core,__tpstrtab_rcu_utilization,storage,74379,74402,True
+rcu_core,__tpstrtab_rcu_utilization,var,73380,73382,True
+rcu_sched_clock_irq,rcu_sched_clock_irq.___tp_str,storage,74372,74395,True
+rcu_sched_clock_irq,rcu_sched_clock_irq.___tp_str,var,74053,74075,True
+rcu_sched_clock_irq,rcu_sched_clock_irq.___tp_str.3,storage,74372,74395,True
+rcu_sched_clock_irq,rcu_sched_clock_irq.___tp_str.3,var,74054,74076,True
+rcu_sched_clock_irq,__tpstrtab_rcu_utilization,storage,74379,74402,True
+rcu_sched_clock_irq,__tpstrtab_rcu_utilization,var,73380,73382,True
+rcu_sched_clock_irq,__tpstrtab_sched_set_need_resched_tp,storage,74384,74407,True
+rcu_sched_clock_irq,__tpstrtab_sched_set_need_resched_tp,var,73413,73415,True
+__flush_smp_call_function_queue,__flush_smp_call_function_queue.warned,storage,74369,74392,True
+__flush_smp_call_function_queue,__tpstrtab_csd_function_entry,storage,74383,74406,True
+__flush_smp_call_function_queue,__tpstrtab_csd_function_entry,var,73230,73232,True
+__flush_smp_call_function_queue,__tpstrtab_csd_function_exit,storage,74377,74400,True
+__flush_smp_call_function_queue,__tpstrtab_csd_function_exit,var,73231,73233,True
+__vm_enough_memory,__vm_enough_memory._rs,var,73515,73517,True
+pcpu_alloc_noprof,__tpstrtab_percpu_alloc_percpu,storage,74381,74404,True
+pcpu_alloc_noprof,__tpstrtab_percpu_alloc_percpu,var,73367,73369,True
+pcpu_alloc_noprof,__tpstrtab_percpu_alloc_percpu_fail,storage,74396,74419,True
+pcpu_alloc_noprof,__tpstrtab_percpu_alloc_percpu_fail,var,73368,73370,True
+free_percpu,__tpstrtab_percpu_free_percpu,storage,74383,74406,True
+free_percpu,__tpstrtab_percpu_free_percpu,var,73371,73373,True
+gup_vma_lookup,gup_vma_lookup.next_warn,storage,74444,74467,True
+gup_vma_lookup,gup_vma_lookup.next_warn,var,73859,73875,True
+__zap_vma_range,__tpstrtab_rss_stat,storage,74388,74411,True
+__zap_vma_range,__tpstrtab_rss_stat,var,73387,73389,True
+may_expand_vm,may_expand_vm.__already_done,storage,74369,74392,True
+may_expand_vm,may_expand_vm.__already_done,var,73944,73966,True
+__vmalloc_node_range_noprof,warn_alloc.nopage_rs,var,74291,74314,True
+alloc_vmap_area,__tpstrtab_alloc_vmap_area,storage,74379,74402,True
+alloc_vmap_area,__tpstrtab_alloc_vmap_area,var,73206,73208,True
+__alloc_frozen_pages_noprof,__alloc_frozen_pages_noprof.__warned,storage,74369,74392,True
+__alloc_frozen_pages_noprof,__tpstrtab_mm_page_alloc,storage,74387,74410,True
+__alloc_frozen_pages_noprof,__tpstrtab_mm_page_alloc,var,73319,73321,True
+kfree,__tpstrtab_kfree,storage,74397,74420,True
+kfree,__tpstrtab_kfree,var,73297,73299,True
+kmem_cache_free,__tpstrtab_kmem_cache_free,storage,74379,74402,True
+kmem_cache_free,__tpstrtab_kmem_cache_free,var,73300,73302,True
+alloc_empty_file,alloc_empty_file.old_max,storage,74416,74439,True
+alloc_empty_file,alloc_empty_file.old_max,var,73682,73685,True
+setup_arg_pages,setup_arg_pages.__already_done,storage,74369,74392,True
+setup_arg_pages,setup_arg_pages.__already_done,var,74110,74132,True
+setup_arg_pages,__tpstrtab_mmap_lock_start_locking,storage,74393,74416,True
+setup_arg_pages,__tpstrtab_mmap_lock_start_locking,var,73346,73348,True
+setup_arg_pages,__tpstrtab_mmap_lock_acquire_returned,storage,74382,74405,True
+setup_arg_pages,__tpstrtab_mmap_lock_acquire_returned,var,73344,73346,True
+setup_arg_pages,__tpstrtab_mmap_lock_released,storage,74383,74406,True
+setup_arg_pages,__tpstrtab_mmap_lock_released,var,73345,73347,True
+begin_new_exec,__tpstrtab_sched_prepare_exec,storage,74383,74406,True
+begin_new_exec,__tpstrtab_sched_prepare_exec,var,73407,73409,True
+begin_new_exec,__tpstrtab_sched_set_state_tp,storage,74383,74406,True
+begin_new_exec,__tpstrtab_sched_set_state_tp,var,73414,73416,True
+do_execveat_common,do_execveat_common.__already_done,storage,74369,74392,True
+do_execveat_common,do_execveat_common.__already_done,var,73770,73786,True
+d_splice_alias_ops,d_splice_alias_ops._rs,var,73763,73769,True
+load_elf_binary,load_elf_binary._rs,var,73919,73941,True
+create_elf_tables,__tpstrtab_mmap_lock_start_locking,storage,74393,74416,True
+create_elf_tables,__tpstrtab_mmap_lock_start_locking,var,73346,73348,True
+create_elf_tables,__tpstrtab_mmap_lock_acquire_returned,storage,74382,74405,True
+create_elf_tables,__tpstrtab_mmap_lock_acquire_returned,var,73344,73346,True
+create_elf_tables,__tpstrtab_mmap_lock_released,storage,74383,74406,True
+create_elf_tables,__tpstrtab_mmap_lock_released,var,73345,73347,True
+i8042_handle_data,i8042_handle_mux.last_transmit,storage,74420,74443,True
+i8042_handle_data,i8042_handle_mux.last_transmit,var,73871,73890,True
+i8042_handle_data,i8042_handle_mux.last_port,storage,74420,74443,True
+i8042_handle_data,i8042_handle_mux.last_port,var,73870,73889,True
+ps2pp_detect,get_model_info.ps2pp_list,storage,74443,74466,True
+ps2pp_detect,get_model_info.ps2pp_list,var,73855,73871,True
+kernel/sched source cut,__tpstrtab_sched_kthread_stop,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_kthread_stop,var,73399,73401,True
+kernel/sched source cut,__tpstrtab_sched_kthread_stop_ret,storage,74390,74413,True
+kernel/sched source cut,__tpstrtab_sched_kthread_stop_ret,var,73400,73402,True
+kernel/sched source cut,__tpstrtab_sched_kthread_work_queue_work,storage,74394,74417,True
+kernel/sched source cut,__tpstrtab_sched_kthread_work_queue_work,var,73403,73405,True
+kernel/sched source cut,__tpstrtab_sched_kthread_work_execute_start,storage,74401,74424,True
+kernel/sched source cut,__tpstrtab_sched_kthread_work_execute_start,var,73402,73404,True
+kernel/sched source cut,__tpstrtab_sched_kthread_work_execute_end,storage,74402,74425,True
+kernel/sched source cut,__tpstrtab_sched_kthread_work_execute_end,var,73401,73403,True
+kernel/sched source cut,__tpstrtab_sched_waking,storage,74392,74415,True
+kernel/sched source cut,__tpstrtab_sched_waking,var,73424,73426,True
+kernel/sched source cut,__tpstrtab_sched_wakeup,storage,74392,74415,True
+kernel/sched source cut,__tpstrtab_sched_wakeup,var,73422,73424,True
+kernel/sched source cut,__tpstrtab_sched_wakeup_new,storage,74378,74401,True
+kernel/sched source cut,__tpstrtab_sched_wakeup_new,var,73423,73425,True
+kernel/sched source cut,__tpstrtab_sched_switch,storage,74392,74415,True
+kernel/sched source cut,__tpstrtab_sched_switch,var,73416,73418,True
+kernel/sched source cut,__tpstrtab_sched_migrate_task,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_migrate_task,var,73404,73406,True
+kernel/sched source cut,__tpstrtab_sched_process_free,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_process_free,var,73411,73413,True
+kernel/sched source cut,__tpstrtab_sched_process_exit,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_process_exit,var,73409,73411,True
+kernel/sched source cut,__tpstrtab_sched_wait_task,storage,74379,74402,True
+kernel/sched source cut,__tpstrtab_sched_wait_task,var,73420,73422,True
+kernel/sched source cut,__tpstrtab_sched_process_wait,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_process_wait,var,73412,73414,True
+kernel/sched source cut,__tpstrtab_sched_process_fork,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_process_fork,var,73410,73412,True
+kernel/sched source cut,__tpstrtab_sched_process_exec,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_process_exec,var,73408,73410,True
+kernel/sched source cut,__tpstrtab_sched_prepare_exec,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_prepare_exec,var,73407,73409,True
+kernel/sched source cut,__tpstrtab_sched_stat_runtime,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_stat_runtime,var,73415,73417,True
+kernel/sched source cut,__tpstrtab_sched_pi_setprio,storage,74378,74401,True
+kernel/sched source cut,__tpstrtab_sched_pi_setprio,var,73406,73408,True
+kernel/sched source cut,__tpstrtab_sched_wake_idle_without_ipi,storage,74403,74426,True
+kernel/sched source cut,__tpstrtab_sched_wake_idle_without_ipi,var,73421,73423,True
+kernel/sched source cut,__tpstrtab_pelt_cfs_tp,storage,74373,74396,True
+kernel/sched source cut,__tpstrtab_pelt_cfs_tp,var,73361,73363,True
+kernel/sched source cut,__tpstrtab_pelt_rt_tp,storage,74389,74412,True
+kernel/sched source cut,__tpstrtab_pelt_rt_tp,var,73365,73367,True
+kernel/sched source cut,__tpstrtab_pelt_dl_tp,storage,74389,74412,True
+kernel/sched source cut,__tpstrtab_pelt_dl_tp,var,73362,73364,True
+kernel/sched source cut,__tpstrtab_pelt_hw_tp,storage,74389,74412,True
+kernel/sched source cut,__tpstrtab_pelt_hw_tp,var,73363,73365,True
+kernel/sched source cut,__tpstrtab_pelt_irq_tp,storage,74373,74396,True
+kernel/sched source cut,__tpstrtab_pelt_irq_tp,var,73364,73366,True
+kernel/sched source cut,__tpstrtab_pelt_se_tp,storage,74389,74412,True
+kernel/sched source cut,__tpstrtab_pelt_se_tp,var,73366,73368,True
+kernel/sched source cut,__tpstrtab_sched_cpu_capacity_tp,storage,74395,74418,True
+kernel/sched source cut,__tpstrtab_sched_cpu_capacity_tp,var,73391,73393,True
+kernel/sched source cut,__tpstrtab_sched_overutilized_tp,storage,74395,74418,True
+kernel/sched source cut,__tpstrtab_sched_overutilized_tp,var,73405,73407,True
+kernel/sched source cut,__tpstrtab_sched_util_est_cfs_tp,storage,74395,74418,True
+kernel/sched source cut,__tpstrtab_sched_util_est_cfs_tp,var,73418,73420,True
+kernel/sched source cut,__tpstrtab_sched_util_est_se_tp,storage,74380,74403,True
+kernel/sched source cut,__tpstrtab_sched_util_est_se_tp,var,73419,73421,True
+kernel/sched source cut,__tpstrtab_sched_update_nr_running_tp,storage,74382,74405,True
+kernel/sched source cut,__tpstrtab_sched_update_nr_running_tp,var,73417,73419,True
+kernel/sched source cut,__tpstrtab_sched_compute_energy_tp,storage,74393,74416,True
+kernel/sched source cut,__tpstrtab_sched_compute_energy_tp,var,73390,73392,True
+kernel/sched source cut,__tpstrtab_sched_entry_tp,storage,74386,74409,True
+kernel/sched source cut,__tpstrtab_sched_entry_tp,var,73397,73399,True
+kernel/sched source cut,__tpstrtab_sched_exit_tp,storage,74387,74410,True
+kernel/sched source cut,__tpstrtab_sched_exit_tp,var,73398,73400,True
+kernel/sched source cut,__tpstrtab_sched_set_state_tp,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_set_state_tp,var,73414,73416,True
+kernel/sched source cut,__tpstrtab_sched_set_need_resched_tp,storage,74384,74407,True
+kernel/sched source cut,__tpstrtab_sched_set_need_resched_tp,var,73413,73415,True
+kernel/sched source cut,__tpstrtab_sched_dl_throttle_tp,storage,74380,74403,True
+kernel/sched source cut,__tpstrtab_sched_dl_throttle_tp,var,73395,73397,True
+kernel/sched source cut,__tpstrtab_sched_dl_replenish_tp,storage,74395,74418,True
+kernel/sched source cut,__tpstrtab_sched_dl_replenish_tp,var,73392,73394,True
+kernel/sched source cut,__tpstrtab_sched_dl_update_tp,storage,74383,74406,True
+kernel/sched source cut,__tpstrtab_sched_dl_update_tp,var,73396,73398,True
+kernel/sched source cut,__tpstrtab_sched_dl_server_start_tp,storage,74396,74419,True
+kernel/sched source cut,__tpstrtab_sched_dl_server_start_tp,var,73393,73395,True
+kernel/sched source cut,__tpstrtab_sched_dl_server_stop_tp,storage,74393,74416,True
+kernel/sched source cut,__tpstrtab_sched_dl_server_stop_tp,var,73394,73396,True
+kernel/sched source cut,__tpstrtab_ipi_send_cpu,storage,74392,74415,True
+kernel/sched source cut,__tpstrtab_ipi_send_cpu,var,73278,73280,True
+kernel/sched source cut,__tpstrtab_ipi_send_cpumask,storage,74378,74401,True
+kernel/sched source cut,__tpstrtab_ipi_send_cpumask,var,73279,73281,True
+kernel/sched source cut,preempt_model_str.buf,storage,74456,74482,True
+kernel/sched source cut,preempt_model_str.buf,var,73991,74013,True
+kernel/sched source cut,sched_init_smp.___done,storage,74369,74392,True
+kernel/sched source cut,sched_init_smp.___done,var,74098,74120,True
+kernel/sched source cut,sched_init_smp.___once_key,var,74099,74121,True
+kernel/sched source cut,trace_raw_output_sched_switch.__flags,storage,74487,74513,True
+kernel/sched source cut,trace_raw_output_sched_switch.__flags,var,74227,74249,True
+kernel/sched source cut,cpu_resched_latency.warned_once,storage,74369,74392,True
+kernel/sched source cut,cpu_resched_latency.warned_once,var,73745,73750,True
+kernel/sched source cut,sched_rt_handler.mutex,var,74101,74123,True
+kernel/sched source cut,sched_rr_handler.mutex,var,74100,74122,True
+kernel/sched source cut,replenish_dl_entity.__already_done,storage,74369,74392,True
+kernel/sched source cut,replenish_dl_entity.__already_done,var,74081,74103,True
+kernel/sched source cut,enqueue_task_dl.__already_done,storage,74369,74392,True
+kernel/sched source cut,enqueue_task_dl.__already_done,var,73823,73839,True
+kernel/sched source cut,resched_latency_warn.latency_check_ratelimit,var,74085,74107,True
+kernel/sched source cut,__tpstrtab_cpu_idle,storage,74388,74411,True
+kernel/sched source cut,__tpstrtab_cpu_idle,var,73225,73227,True
+kernel/sched source cut,off.24409,storage,74412,74435,True
+kernel/sched source cut,off.24409,var,73970,73992,True
