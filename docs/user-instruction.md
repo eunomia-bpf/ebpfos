@@ -367,3 +367,7 @@ Coordinator plan: three new assistant lanes.
 - SCH links kernel/sched end to end on demand, file by file.
 - EV defines the research questions and runs the evaluation experiments now.
 - PP builds per-process component versions for agent self-evolution: different processes bind different versions of a component and share the rest.
+
+> 实用性：让 agent 自己改进一个内核组件（比如调度策略），在线换上去，并测出收益。是不是要做普通没有 hook 点的, 比如说一些 driver?
+
+Coordinator: yes. The usefulness experiment targets ordinary kernel code that has no existing extension hook (the scheduler already has sched_ext): a driver, filesystem or other subsystem code that is already linkable in place. An agent changes it, the change is verified and switched in live, and the benefit is measured.
