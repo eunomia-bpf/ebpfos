@@ -7,6 +7,7 @@
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
 #include "component_link/promoted_pointer_debug.h"
+#include "component_link/transport_abi.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_argument_contracts.h"
 #include "idioms/readonly_record_views.h"
@@ -1322,7 +1323,8 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
         (result->isIntegerTy() && result->getIntegerBitWidth()<=64);
     if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
         (!scalarResult && (!result->isPointerTy() || result->getPointerAddressSpace())) ||
-        !scope->getType() || (proto && !matches(types,function,proto)))continue;
+        !scope->getType() || (proto && btf_vlen(proto)!=function.arg_size()))continue;
+    bool nativeABI=!proto || matches(types,function,proto);
     bool pointerCalls=any_of(instructions(function),[](Instruction &value) {
           return isa<CallBase>(value) && value.getType()->isPointerTy();
         });
@@ -1335,6 +1337,12 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       unsigned index=variable ? variable->getArg() : 0;
       if (!index || index>function.arg_size() || variable->getScope()!=scope) {retained.push_back(node);continue;}
       auto *argument=function.getArg(index-1);
+      // A changed neighbouring ABI slot cannot erase this unchanged pointer's
+      // native requirement. Require the retained physical position; the exact
+      // native pointee/layout and source declaration are checked below.
+      if(!nativeABI && !component_link::unchangedPointerTransport(function,index-1)) {
+        retained.push_back(node);continue;
+      }
       // At component link time a compiled publisher may need a stricter input
       // than a read-only interface. Strengthen the exact ordinary profile;
       // qualified, size, context and other contracts remain untouched. This
@@ -1349,7 +1357,16 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
         auto *value=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
         readProfile=kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:untrusted";
       }
-      if(!variable->getAnnotations().empty() && !readProfile) {retained.push_back(node);continue;}
+      // A checked non-NULL requirement supplies no nominal object role. Keep
+      // that requirement when adding the independently checked object role.
+      bool nonnullProfile=false;
+      if(variable->getAnnotations().size()==1) {
+        auto *tuple=dyn_cast<MDTuple>(variable->getAnnotations()->getOperand(0));
+        auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)):nullptr;
+        auto *value=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
+        nonnullProfile=kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:nonnull";
+      }
+      if(!variable->getAnnotations().empty() && !readProfile && !nonnullProfile) {retained.push_back(node);continue;}
       // An unobserved input needs no object contract. Keep its source pointer
       // description available to the existing zero-word argument lowering;
       // a declaration tag here would pin an otherwise unused memory input to
@@ -1396,6 +1413,7 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       SmallVector<Metadata *,1> annotations;
       auto tag=[&](StringRef name) {annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,name)}));};
+      if(nonnullProfile)annotations.push_back(variable->getAnnotations()->getOperand(0));
       tag(publication || writer ? "arg:trusted" : "arg:untrusted");
       // A mandatory source access demands an object, but does not prove all
       // callers non-NULL. Keep unknown entry nullability explicit so the

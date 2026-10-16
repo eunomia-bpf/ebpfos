@@ -1,0 +1,10 @@
+scope,metric,before,after,limit
+production gate;49 actual retained inputs,new native object roles,0,0,duplicate record name gate still refuses
+same frozen exact-graph alias overlay both arms;49 actual inputs,native object roles emitted,14,56,composition diagnostic;alias repair not included in this commit
+composition diagnostic,roots with newly classified pointer formals,0,37,source contract advance only;not verifier first-stop advance
+composition diagnostic,new typed parameter contracts,0,42,nine trusted;33 untrusted;11 retain nonnull
+composition diagnostic,previous contracts lost,0,0,49 inputs;every previous tag and required extent retained
+composition diagnostic,LLVM body differences,0,0,49 complete module comparisons
+generic PoC,checks passed,not applicable,36,six cases;host LLVM BPF codegen only
+existing object and packet suite,checks passed,not applicable,37,13 source bodies unchanged
+new KVM loads,executed,0,0,WK alone owns module/admission rerun

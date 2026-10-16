@@ -762,3 +762,17 @@ Six new identity controls fail on the prior compiler; 97 controls and 1,542
 native-host pairs pass after correction. Full emitted import types must be
 checked alongside source counts. Raw: `results/sc-dispatch-residual-20261016/`;
 no KVM or admission result follows from these checks.
+
+
+The [scheduler unchanged-pointer transport/CSVs](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+finds `sched_cgroup_fork` loses its input object role after an unrelated unused
+pointer formal becomes i64. Whole-function primitive ABI comparison suppresses
+the unchanged task pointer, and a pre-existing singleton nonnull annotation
+separately blocks nominal classification. Retain exact arity/position/source
+pointer identity across transport; independently check the native object and
+preserve nonnull while adding its role. The source `sched_class` load precedes
+dispatch, so a pointer-access rejection alone does not establish a native
+result-transport bug. With a common frozen record-alias repair,37 of49 roots
+gain42 formal contracts; without that dependency none changes. All49 bodies
+and previous contracts survive;73 controls pass. Raw
+`results/sc-callcast-20261016/`; no admission/KVM recovery is inferred.

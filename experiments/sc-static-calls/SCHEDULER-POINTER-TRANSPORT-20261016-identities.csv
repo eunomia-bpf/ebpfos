@@ -1,0 +1,12 @@
+role,path,sha256,bytes
+tested product cpp,.build/sc-callcast-20261016/publication-source/tools/componentizer/btf_type_pass.cpp,fb8d98ddaab4f05386bfcce5ccc8e6f9c4f91c660788c8230f10130d0f68af71,167526
+tested product transport header,.build/sc-callcast-20261016/publication-source/tools/componentizer/component_link/transport_abi.h,3eb532863cd39a6d8138521153089ec803f6108601eb3d53d631670267f13e53,2482
+tested generic test,.build/sc-callcast-20261016/publication-source/tools/componentizer/test_native_object_transport.py,2ba47598a5708e5d2905ee4047b6595897206f59d80a5768c485f97a58b9ee39,4978
+product BTF closure before,.build/sc-callcast-20261016/baseline-source/tools/componentizer/btf_image.h,1c6669c7299805a26985f0380dcba6a6d190dc220af1a1296e95f26cf3dea68a,6730
+common composition alias overlay,.build/sc-callcast-20261016/composition-before/tools/componentizer/btf_image.h,759a2047d4c38ea175801964027624b7dee07d74d2ea86794ac294311f072160,7750
+composition before cpp,.build/sc-callcast-20261016/composition-before/tools/componentizer/btf_type_pass.cpp,5dc687badb67a02fdfcb979f3d659862df6f92963386468bc703258434a73420,165984
+composition after cpp,.build/sc-callcast-20261016/composition-after/tools/componentizer/btf_type_pass.cpp,ff5407f7e7b4f40c09645ddbee9345e9996edc092e2d0644dbda2bf4e11665e9,167224
+publication plugin,.build/sc-callcast-20261016/btf-publication.so,e0a33853193826b456eb79b273ef6d1d3fb5d74982a4ed6c382780a703f43651,8435872
+composition before plugin,.build/sc-callcast-20261016/btf-composition-before.so,3c316306f4c984a4821520b39e49689e6574b12ab91073a93a8e1d9befbdbdcb,8429048
+composition after plugin,.build/sc-callcast-20261016/btf-composition-after.so,89e4055d2c82b50ea6f085561ef62de368d9dd7c95dee0a33f4c21e21eef61a8,8429232
+exact native image,.build/p-native-binding-bulk-20261014/checked-class/image-03/vmlinux,f25ba6cb64f4517e27056aca69f009169364488b7c3b22eb633c86c6f09730d2,71487208

@@ -79,3 +79,10 @@ header repair those uses without bypassing LLVM bookkeeping. Raw
 `results/proto-gcd-source-bound-20261011/attempt-1/shape-build.log.gz` and the
 adjacent attempts CSV retain the diagnostic. This extends the existing
 inspection-versus-mutation API lesson, not a verifier or kernel failure.
+
+
+The [October16 pointer-contract audit](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+encounters DILocalVariable annotations as MDTuple operands rather than DINodes.
+Iterating their DINodeArray facade asserts on the tuple cast; null-check the
+underlying tuple and iterate its metadata operands instead. The final reader
+checks all49 actual input pairs; the failed diagnostic establishes no verdict.

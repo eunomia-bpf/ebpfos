@@ -12,6 +12,22 @@ inline llvm::DISubroutineType *argumentTransport(const llvm::Function &function)
   return record && record->getNumOperands()==1 ?
       llvm::dyn_cast_or_null<llvm::DISubroutineType>(record->getOperand(0)):nullptr;
 }
+// Arity-preserving address-word lowering can change one formal while leaving
+// another pointer untouched. This preserves only that formal's debug identity;
+// its native object layout and every caller/store contract still need checking.
+inline bool unchangedPointerTransport(const llvm::Function &function,unsigned index) {
+  auto *saved=argumentTransport(function);
+  auto *scope=function.getSubprogram();auto *current=scope ? scope->getType():nullptr;
+  if(!saved || !current || index>=function.arg_size() ||
+     saved->getTypeArray().size()!=function.arg_size()+1 ||
+     current->getTypeArray().size()!=function.arg_size()+1)return false;
+  auto *physical=function.getArg(index)->getType();
+  auto *type=current->getTypeArray()[index+1];
+  return physical->isPointerTy() && !physical->getPointerAddressSpace() &&
+    type==saved->getTypeArray()[index+1] &&
+    parameterTypeMatches(llvm::dyn_cast_or_null<llvm::DIType>(type),physical,
+                         function.getParent()->getDataLayout());
+}
 inline bool retainArgumentTransport(llvm::Function &function) {
   using namespace llvm;
   if(function.getMetadata("ebpfos.source.transport-abi") ||

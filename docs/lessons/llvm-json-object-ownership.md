@@ -65,3 +65,9 @@ owned `std::string` while the BTF is alive; the repeated readback retains all
 and original reader source remain in
 `results/sc-call-registers-20261016/evidence.tar.gz`. This repairs reporting;
 it changes no compiler rule, BTF graph or admission result.
+
+
+The [October16 source-call diagnostic](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+finds LLVM18 JSON does not implicitly accept a DWARF enum tag: cast the tag
+to an unsigned integer. The failed diagnostic build and corrected reader
+remain under `results/sc-callcast-20261016/`; this changes no product rule.

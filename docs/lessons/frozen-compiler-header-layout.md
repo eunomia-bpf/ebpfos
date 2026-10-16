@@ -853,3 +853,12 @@ frozen header readback are retained in `results/sc-signature-groups-20261015/`;
 The [October15 bulk register ABI and merged-image check/CSVs](../../experiments/p-asm-files/native-register-class-20261015.md) repeats the snapshot trap: a fresh allocation tool read from moving HEAD was paired with an older frozen header, and a relocated linker first lacked its sibling prototype-capture C file. Capture the whole helper closure from one explicit commit; the consistent `fd1f78c98` tool/header pair resumes from the completed machine object. The older resumer also requires retained BTF, whereas the committed resumer supports fresh BTF on that object. Stopped commands remain in `results/p-native-register-class-20261015/`; final7,218-entry registration and all7,165 prior graphs/tags pass. A metadata reader initially ran while the same definition was being rewritten; its Clang crash is retained without causal attribution, and the final comparison uses a private immutable definition and temporary directory.
 
 The [October16 typed-writer compiler check](../../experiments/u-imports/typed-memory-writers-20261016/analysis.md) repeats the relative-dependency trap for the product linker: archiving componentizer alone omits tools/ownership/btf_model.h, and linking only link.cpp omits the existing BtfModel/readJson implementation. Capture the ownership headers and btf_model.cpp from the same source base and use the normal linker build recipe before comparing behavior. Both final product-linker arms then compile and reproduce all five actual source bodies; the failed setup is not a compiler admission result.
+
+
+The [October16 scheduler transport check](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+first copied a shared live BTF pass containing another lane's record-alias
+method into older frozen headers; Clang correctly reports the missing method.
+Reconstruct only the owned hunks on the frozen source. Test a separately
+labelled complete alias overlay identically in both composition arms. The
+first standalone audit also required llvm/IR/Module.h, beyond the IR reader's
+forward declaration. Failed builds stay in `results/sc-callcast-20261016/`.

@@ -1,0 +1,7 @@
+case,typed_object,body_differences,untrusted_scalar_and_opaque_preserved
+baseline,False,0,True
+candidate,True,0,True
+missing-transport,False,0,True
+changed-pointer-slot,False,0,True
+changed-layout,False,0,True
+changed-nominal,False,0,True
