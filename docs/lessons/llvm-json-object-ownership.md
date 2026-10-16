@@ -55,6 +55,14 @@ rows; rerunning both complete arms yields95 parseable matched input rows.
 The malformed report and producer binary remain in the cited raw; this is
 host reporting evidence, not a compiler/verifier rejection or execution.
 
+The [485-context initializer readback](../../experiments/sc-static-calls/INITIALIZER-STORAGE-20261016.md)
+repeats this in its24-context residual reader: a global's borrowed name outlives
+its LLVM module and produces invalid UTF-8. `.str()` retains every139 residual
+address with an owned name. The first stdout was lost during Python decoding;
+the retained malformed stdout is explicitly a reproduction, alongside its
+original reader and corrected output. The485-context storage result was already
+parseable and is unchanged; no invalid residual report receives coverage credit.
+
 
 The [single-record dispatch check/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
 repeats borrowed JSON names in a diagnostic that frees one image BTF before

@@ -1,0 +1,5 @@
+group,functions,CORE_functions,BusyBox_functions
+all stored-address obligations cleared,451,10,31
+partly cleared,17,0,0
+retained obligations,7,0,0
+no current declared-native initializer candidate,10,1,2

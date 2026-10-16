@@ -1,0 +1,140 @@
+function,symbol,source_global,storage_decision,scope
+init_IRQ,mask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,unmask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,mask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,unmask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,init_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,probe_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,i8259A_irq_pending,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+init_IRQ,make_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,mask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,unmask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,mask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,unmask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,init_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,probe_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,i8259A_irq_pending,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_calibrate_cpu_early,make_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,mask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,unmask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,mask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,unmask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,init_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,probe_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,i8259A_irq_pending,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+pit_hpet_ptimer_calibrate_cpu,make_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,native_apic_mem_eoi,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,native_apic_mem_write,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,native_apic_mem_read,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,apic_mem_wait_icr_idle,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,apic_mem_wait_icr_idle_timeout,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,default_send_IPI_mask_sequence_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,default_send_IPI_mask_allbutself_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,default_send_IPI_allbutself,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,default_send_IPI_all,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,default_send_IPI_self,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,apic_default_calc_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+stop_this_cpu,default_cpu_present_to_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+identify_cpu,default_init,default_cpu,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+identify_boot_cpu,default_init,default_cpu,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,smp_stop_nmi_callback,register_stop_handler.smp_stop_nmi_callback_na,missing or ambiguous image VAR,source-only residual; not a WK first stop
+native_stop_other_cpus,native_apic_mem_eoi,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,native_apic_mem_write,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,native_apic_mem_read,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,apic_mem_wait_icr_idle,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,apic_mem_wait_icr_idle_timeout,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,default_send_IPI_mask_sequence_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,default_send_IPI_mask_allbutself_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,default_send_IPI_allbutself,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,default_send_IPI_all,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,default_send_IPI_self,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,apic_default_calc_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_stop_other_cpus,default_cpu_present_to_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,native_apic_mem_eoi,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,native_apic_mem_write,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,native_apic_mem_read,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,apic_mem_wait_icr_idle,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,apic_mem_wait_icr_idle_timeout,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,default_send_IPI_mask_sequence_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,default_send_IPI_mask_allbutself_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,default_send_IPI_allbutself,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,default_send_IPI_all,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,default_send_IPI_self,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,apic_default_calc_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+native_kick_ap,default_cpu_present_to_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,native_apic_mem_eoi,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,native_apic_mem_write,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,native_apic_mem_read,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,apic_mem_wait_icr_idle,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,apic_mem_wait_icr_idle_timeout,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,default_send_IPI_mask_sequence_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,default_send_IPI_mask_allbutself_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,default_send_IPI_allbutself,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,default_send_IPI_all,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,default_send_IPI_self,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,apic_default_calc_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_APIC_timer,default_cpu_present_to_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,native_apic_mem_eoi,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,native_apic_mem_write,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,native_apic_mem_read,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,apic_mem_wait_icr_idle,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,apic_mem_wait_icr_idle_timeout,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,default_send_IPI_mask_sequence_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,default_send_IPI_mask_allbutself_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,default_send_IPI_allbutself,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,default_send_IPI_all,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,default_send_IPI_self,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,apic_default_calc_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_shutdown,default_cpu_present_to_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,native_apic_mem_eoi,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,native_apic_mem_write,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,native_apic_mem_read,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,apic_mem_wait_icr_idle,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,apic_mem_wait_icr_idle_timeout,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,default_send_IPI_mask_sequence_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,default_send_IPI_mask_allbutself_phys,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,default_send_IPI_allbutself,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,default_send_IPI_all,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,default_send_IPI_self,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,apic_default_calc_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+setup_local_APIC,default_cpu_present_to_apicid,apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,mask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,unmask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,mask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,unmask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,init_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,probe_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,i8259A_irq_pending,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+lapic_online,make_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,mask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,unmask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,mask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,unmask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,init_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,probe_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,i8259A_irq_pending,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_map_pin_to_irq,make_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,mask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,unmask_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,mask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,unmask_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,init_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,probe_8259A,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,i8259A_irq_pending,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+mp_irqdomain_alloc,make_8259A_irq,default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,source-only residual; not a WK first stop
+event_create_dir,system_callback,event_subsystem_dir.system_entries,missing or ambiguous image VAR,source-only residual; not a WK first stop
+event_create_dir,event_callback,event_create_dir.event_entries,missing or ambiguous image VAR,source-only residual; not a WK first stop
+event_create_dir,event_release,event_create_dir.event_entries,missing or ambiguous image VAR,source-only residual; not a WK first stop
+event_trace_init,seq_lseek,ftrace_avail_fops.8209,missing or ambiguous image VAR,source-only residual; not a WK first stop
+event_trace_init,seq_read,ftrace_avail_fops.8209,missing or ambiguous image VAR,source-only residual; not a WK first stop
+event_trace_init,seq_release,ftrace_avail_fops.8209,missing or ambiguous image VAR,source-only residual; not a WK first stop
+register_trace_uprobe,uprobe_event_define_fields,uprobe_fields_array,physical layout mismatch,source-only residual; not a WK first stop
+create_local_trace_uprobe,uprobe_event_define_fields,uprobe_fields_array,physical layout mismatch,source-only residual; not a WK first stop
+acpi_scan_drop_device,acpi_device_del_work_fn,acpi_scan_drop_device.work,missing or ambiguous image VAR,source-only residual; not a WK first stop
+device_del,status_show.22297,dev_attr_status.22287,missing or ambiguous image VAR,source-only residual; not a WK first stop
+device_link_add,status_show.22297,dev_attr_status.22287,missing or ambiguous image VAR,source-only residual; not a WK first stop
+fw_devlink_drivers_done,status_show.22297,dev_attr_status.22287,missing or ambiguous image VAR,source-only residual; not a WK first stop
+fw_devlink_probing_done,status_show.22297,dev_attr_status.22287,missing or ambiguous image VAR,source-only residual; not a WK first stop
+input_allocate_device,input_dev_show_name,dev_attr_name.23249,missing or ambiguous image VAR,source-only residual; not a WK first stop
+input_allocate_device,input_dev_show_modalias,dev_attr_modalias.23250,missing or ambiguous image VAR,source-only residual; not a WK first stop
+input_allocate_device,input_dev_show_id_version,dev_attr_version.23243,missing or ambiguous image VAR,source-only residual; not a WK first stop

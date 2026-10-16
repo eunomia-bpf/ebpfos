@@ -75,6 +75,24 @@ class PipelineRecovery(unittest.TestCase):
         self.assertLess(names.index('assembly'),names.index('kernel-globals'))
         self.assertLess(names.index('kernel-globals'),names.index('optimize'))
 
+    def test_callback_initializer_storage_precedes_native_address_rejection(self):
+        # Type recovery rejects native code addresses left in emitted data.
+        # Original kernel objects must first have their checked storage binding;
+        # otherwise valid scalar users stop at an initializer they do not own.
+        for kernel in (None,Path('/l1')):
+            with self.subTest(kernel=kernel), \
+                 patch.object(run,'FROZEN_STAGES',None), \
+                 patch.object(run,'KERNEL_BUILD',kernel):
+                stages=run.stages(None,None,None)
+            storage=[i for i,(_,_,passes) in enumerate(stages)
+                     if 'ebpfos-native-kernel-globals' in passes.split(',')]
+            recovery=[i for i,(_,_,passes) in enumerate(stages)
+                      if {'ebpfos-btf-types','ebpfos-btf-object-types'} & set(passes.split(','))]
+            self.assertEqual(len(storage),1)
+            self.assertTrue(recovery)
+            for position in recovery:
+                self.assertLess(storage[0],position)
+
     def test_typed_objects_follow_live_l1_recipe(self):
         with patch.object(run,'FROZEN_STAGES',None):
             for kernel,expected in [(None,'ebpfos-btf-types'),(Path('/l1'),'ebpfos-btf-object-types')]:

@@ -1,0 +1,7 @@
+metric,value,scope
+selected historical source class,485,485 originals; no whole-image compiler or KVM batch
+source contexts with no remaining declared-native initializer,451,existing storage proof only; not complete type pass/codegen/admission
+stored-address obligations before,2652,declared native symbols in source initializers; includes unimported prototypes
+stored-address obligations after,139,same original symbols; no prototype or lifetime waiver
+LAPIC current type pass,1,one actual native import; existing current storage-before-types recipe
+KVM runs,0,no admission or execution claim

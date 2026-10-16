@@ -1,0 +1,14 @@
+source_global,storage_decision,source_functions,functions,scope
+default_legacy_pic,not visited by storage importer; source-only scope may retain assembly/witnesses,6,init_IRQ;lapic_online;mp_irqdomain_alloc;mp_map_pin_to_irq;native_calibrate_cpu_early;pit_hpet_ptimer_calibrate_cpu,overlapping source-only residuals; not admissions
+apic_physflat,not visited by storage importer; source-only scope may retain assembly/witnesses,6,lapic_shutdown;native_kick_ap;native_stop_other_cpus;setup_APIC_timer;setup_local_APIC;stop_this_cpu,overlapping source-only residuals; not admissions
+dev_attr_status.22287,missing or ambiguous image VAR,4,device_del;device_link_add;fw_devlink_drivers_done;fw_devlink_probing_done,overlapping source-only residuals; not admissions
+default_cpu,not visited by storage importer; source-only scope may retain assembly/witnesses,2,identify_boot_cpu;identify_cpu,overlapping source-only residuals; not admissions
+uprobe_fields_array,physical layout mismatch,2,create_local_trace_uprobe;register_trace_uprobe,overlapping source-only residuals; not admissions
+register_stop_handler.smp_stop_nmi_callback_na,missing or ambiguous image VAR,1,native_stop_other_cpus,overlapping source-only residuals; not admissions
+event_subsystem_dir.system_entries,missing or ambiguous image VAR,1,event_create_dir,overlapping source-only residuals; not admissions
+event_create_dir.event_entries,missing or ambiguous image VAR,1,event_create_dir,overlapping source-only residuals; not admissions
+ftrace_avail_fops.8209,missing or ambiguous image VAR,1,event_trace_init,overlapping source-only residuals; not admissions
+acpi_scan_drop_device.work,missing or ambiguous image VAR,1,acpi_scan_drop_device,overlapping source-only residuals; not admissions
+dev_attr_name.23249,missing or ambiguous image VAR,1,input_allocate_device,overlapping source-only residuals; not admissions
+dev_attr_modalias.23250,missing or ambiguous image VAR,1,input_allocate_device,overlapping source-only residuals; not admissions
+dev_attr_version.23243,missing or ambiguous image VAR,1,input_allocate_device,overlapping source-only residuals; not admissions

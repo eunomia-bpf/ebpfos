@@ -949,3 +949,17 @@ transport check uses a guard stand-in and proves neither L1 membership nor
 admission. Existing calls/references and six native functions stay unchanged;
 three registrations and fresh WK measurement remain pending. Initial
 Twine-to-StringRef control compilation failed and is retained separately.
+
+
+### Replay storage binding before rejecting initializer addresses, 2026-10-16
+
+The [complete485-context source check](../../experiments/sc-static-calls/INITIALIZER-STORAGE-20261016.md)
+reproduces LAPIC's native-address diagnostic when type recovery runs alone;
+the actual current storage-before-types recipe passes and preserves the original
+body. A standalone pass cannot establish a current pipeline regression or
+attribute the earlier changed-image loss. Source-only residuals also retain
+unlowered assembly and witnesses; only WK supplies current first stops.
+A withdrawn duplicate-binding proposal additionally included the guarded
+btf_storage_types.h through an x86 namespace first, hiding the analysis's
+anonymous-namespace helpers and failing compilation. Its original failed
+build/source are retained; the actual product pass remains unchanged.

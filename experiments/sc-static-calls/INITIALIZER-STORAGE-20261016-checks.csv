@@ -1,0 +1,8 @@
+check,rc,scope
+lapic-before,-6,ordering counterexample must fail
+lapic-current-order,0,host diagnostic; not admission
+lapic-instruction-diff,0,host diagnostic; not admission
+lapic-codegen,-6,host diagnostic; not admission
+pipeline-controls,0,host diagnostic; not admission
+ordering-negative-control,1,ordering counterexample must fail
+candidate-build,1,withdrawn duplicate-binding proposal; namespace/include failure
