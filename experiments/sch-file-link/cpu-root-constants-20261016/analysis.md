@@ -72,5 +72,7 @@ prepares only these16 originals. The guest offer contains284 functions:
 Three readback-tested archives preserve exact compiler sources/tools, scoped
 inputs/intermediates, runtime and orchestration. Borrowed SDK binary source
 references remain the preceding SCH archives. [Archives](archives.csv).
-One owned build tree awaits post-push retirement; borrowed and raw evidence
-remain in place.
+After feature commit `fd3566550` was pushed, all three archives passed a
+second full readback and the owned build tree was deleted. All828 stable
+artifact paths remain for276 functions; zero SCH build trees remain. Borrowed
+and raw evidence remain in place. [Retirement](retirement.csv).
