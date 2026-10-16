@@ -17,7 +17,7 @@ static DISubroutineType *logicalSignature(const Function &function)
   if(original->getNumOperands()==1)return dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
  auto *scope=function.getSubprogram();return scope?scope->getType():nullptr;
 }
-static bool completeArgumentRecords(const Function &function)
+static bool completeArgumentRecords(const Function &function,bool opaquePointers=false)
 {
  auto *signature=logicalSignature(function);if(!signature)return false;
  auto types=signature->getTypeArray();
@@ -30,9 +30,13 @@ static bool completeArgumentRecords(const Function &function)
  };
  for(unsigned i=1;i<types.size();++i){
   auto *type=unqualified(dyn_cast_or_null<DIType>(types[i]));
+  bool pointerArgument=false;
   if(auto *pointer=dyn_cast_or_null<DIDerivedType>(type))
-   if(pointer->getTag()==dwarf::DW_TAG_pointer_type)type=unqualified(pointer->getBaseType());
-  if(auto *record=dyn_cast_or_null<DICompositeType>(type))if(record->isForwardDecl())return false;
+   if(pointer->getTag()==dwarf::DW_TAG_pointer_type){
+    pointerArgument=true;type=unqualified(pointer->getBaseType());
+   }
+  if(auto *record=dyn_cast_or_null<DICompositeType>(type))
+   if(record->isForwardDecl() && !(opaquePointers && pointerArgument))return false;
  }return true;
 }
 static bool sameRegisterABI(const Function &left,const Function &right,bool erasedResult=false)
@@ -346,13 +350,23 @@ inline Function *adapt(Function &declaration,Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
     declaration.getCallingConv()!=provider.getCallingConv() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
-    !declaration.getSubprogram() || !provider.getSubprogram() ||
-    !completeArgumentRecords(declaration) || !completeArgumentRecords(provider))return nullptr;
+    !declaration.getSubprogram() || !provider.getSubprogram())return nullptr;
+ bool complete=completeArgumentRecords(declaration) && completeArgumentRecords(provider);
+ // Private SSA packet forwarding neither dereferences an opaque argument nor
+ // changes its pointer identity. Its full source/transport comparison requires
+ // identical retained forward declarations, not equal names or guessed layouts.
+ // Keep incomplete interfaces excluded from native boundaries and from the
+ // unused-word, result and extension adaptations below.
+ if(!complete && (!completeArgumentRecords(declaration,true) || !completeArgumentRecords(provider,true) ||
+    declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
+    !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
+    !Triple(provider.getParent()->getTargetTriple()).isBPF()))return nullptr;
  if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
   return restorePacketArguments(declaration,provider);
  if(provider.hasFnAttribute("ebpfos.scalar-tail") &&
     declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail"))
   return repackPacketArguments(declaration,provider);
+ if(!complete)return nullptr;
  if(normalizeArgumentExtensions(declaration,provider))return &declaration;
  if(declaration.getFunctionType()==provider.getFunctionType() ||
     !component_link::sameUnitSourceTypes(declaration,provider))return nullptr;

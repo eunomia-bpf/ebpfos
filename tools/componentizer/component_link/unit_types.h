@@ -46,7 +46,7 @@ inline bool sameSourceArrayLowerBound(llvm::Metadata *left,llvm::Metadata *right
 // File/line/scope identities and typedef aliases do not change the layout.
 inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
                           std::set<std::pair<llvm::DIType *, llvm::DIType *>> &seen,
-                          bool zeroBasedArrays=false) {
+                          bool zeroBasedArrays=false, bool identicalForwards=false) {
   using namespace llvm;
   auto stripAliases = [](DIType *type) {
     std::set<DIType *> visited;
@@ -66,7 +66,10 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
   // it is not evidence of a complete layout match or verifier admission.
   if(a && b && !sameSourceAnnotations(a->getAnnotations(),b->getAnnotations()))return false;
   if (a && b && (a->isForwardDecl() || b->isForwardDecl()))
-    return a->getName() == b->getName();
+    // Packet forwarding can retain an opaque C type without knowing layout,
+    // but only if both interfaces retain the identical declaration node.
+    // The identical-node case was accepted above; names alone cannot prove it.
+    return !identicalForwards && a->getName() == b->getName();
   if (left->getSizeInBits() != right->getSizeInBits() ||
       left->getOffsetInBits() != right->getOffsetInBits() ||
       (left->getAlignInBits() && right->getAlignInBits() &&
@@ -83,7 +86,7 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
         (derived->isBitField() && derived->getStorageOffsetInBits()!=other->getStorageOffsetInBits()) ||
         (derived->getTag() == dwarf::DW_TAG_member &&
                    derived->getName() != other->getName())) return false;
-    return sameSourceType(derived->getBaseType(), other->getBaseType(), seen, zeroBasedArrays);
+    return sameSourceType(derived->getBaseType(), other->getBaseType(), seen, zeroBasedArrays, identicalForwards);
   }
   if (auto *signature = dyn_cast<DISubroutineType>(left)) {
     auto *other = dyn_cast<DISubroutineType>(right);
@@ -92,18 +95,18 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
     if (types.size() != others.size()) return false;
     for (unsigned i = 0; i < types.size(); ++i)
       if (!sameSourceType(dyn_cast_or_null<DIType>(types[i]),
-                          dyn_cast_or_null<DIType>(others[i]), seen, zeroBasedArrays)) return false;
+                          dyn_cast_or_null<DIType>(others[i]), seen, zeroBasedArrays, identicalForwards)) return false;
     return true;
   }
   if (!a || !b || a->getName() != b->getName() ||
-      !sameSourceType(a->getBaseType(), b->getBaseType(), seen, zeroBasedArrays)) return false;
+      !sameSourceType(a->getBaseType(), b->getBaseType(), seen, zeroBasedArrays, identicalForwards)) return false;
   auto elements = a->getElements(), others = b->getElements();
   if (elements.size() != others.size()) return false;
   for (unsigned i = 0; i < elements.size(); ++i) {
     auto *element = elements[i], *other = others[i];
     if (element == other) continue;
     if (auto *type = dyn_cast<DIType>(element)) {
-      if (!sameSourceType(type, dyn_cast<DIType>(other), seen, zeroBasedArrays)) return false;
+      if (!sameSourceType(type, dyn_cast<DIType>(other), seen, zeroBasedArrays, identicalForwards)) return false;
     } else if (auto *range = dyn_cast<DISubrange>(element)) {
       auto *next = dyn_cast<DISubrange>(other);
       if (!next || range->getRawCountNode()!=next->getRawCountNode() ||

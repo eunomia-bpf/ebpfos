@@ -1,0 +1,8 @@
+symbol,VFS_first_stops,CORE_first_stops,BusyBox_first_stops,saved_source_CORE_reach,saved_source_image_reach,saved_source_BusyBox_reach,reach_is_gain,newly_joined_direct_callers,new_admissions_proven
+cleanup_group_ids,122,0,22,0,269,35,False,0,0
+generic_permission,84,0,11,0,390,42,False,1,0
+inode_owner_or_capable,5,0,2,0,257,22,False,6,0
+freeze_super,2,0,0,0,7,0,False,0,0
+pollwake,2,0,0,0,13,0,False,0,0
+setattr_should_drop_sgid,2,0,2,0,98,16,False,2,0
+find_inode_fast,2,0,0,0,616,3,False,0,0

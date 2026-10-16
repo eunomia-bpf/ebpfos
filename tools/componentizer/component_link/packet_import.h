@@ -23,7 +23,7 @@ static DISubroutineType *packetInputSignature(const Function &old,const Function
  auto *a=component_link::argumentTransport(old),*b=component_link::argumentTransport(provider);
  if(a && b) {
   std::set<std::pair<DIType *,DIType *>> compared;
-  if(!a->getTypeArray().size() || !component_link::sameSourceType(a,b,compared))return nullptr;
+  if(!a->getTypeArray().size() || !component_link::sameSourceType(a,b,compared,false,true))return nullptr;
   return b;
  }
  return logical[0]->getTypeArray().size()==logical[1]->getTypeArray().size() ? logical[1]:nullptr;
@@ -133,14 +133,14 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
     old.getParent()->getDataLayout().getPointerSizeInBits()!=64 || old.use_empty())return nullptr;
  for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
   if(old.getAttributes().getRetAttrs().getAttribute(kind)!=provider.getAttributes().getRetAttrs().getAttribute(kind))return nullptr;
- // Both complete original signatures must be retained. Comparing only opaque
- // physical pointers, or changing the packet attribute, is never sufficient.
+ // Both original signatures must be retained. Opaque declarations must be
+ // identical; physical pointers or a changed packet marker are insufficient.
  auto *signature=packetInputSignature(old,provider);
  if(!signature || signature->getTypeArray().size()!=provider.arg_size()+1)return nullptr;
  for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.symbol.results","ebpfos.varargs"})
   if(old.getFnAttribute(key)!=provider.getFnAttribute(key))return nullptr;
  std::set<std::pair<DIType *,DIType *>> types;
- if(!component_link::sameSourceType(logicalSignature(old),logicalSignature(provider),types))return nullptr;
+ if(!component_link::sameSourceType(logicalSignature(old),logicalSignature(provider),types,false,true))return nullptr;
  SmallVector<PacketCall,8> proofs;SmallPtrSet<const User *,16> metadata;
  for(auto &use:old.uses()){
   if(auto *call=dyn_cast<CallInst>(use.getUser())){
@@ -271,7 +271,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
  for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
   if(old.getAttributes().getRetAttrs().getAttribute(kind)!=provider.getAttributes().getRetAttrs().getAttribute(kind))return nullptr;
  std::set<std::pair<DIType *,DIType *>> seenTypes;
- if(!component_link::sameSourceType(logicalSignature(old),logicalSignature(provider),seenTypes))return nullptr;
+ if(!component_link::sameSourceType(logicalSignature(old),logicalSignature(provider),seenTypes,false,true))return nullptr;
  PacketImport from,to;
  if(!packetLayout(old,count,from) || !packetLayout(provider,count,to) || to.indices.empty())return nullptr;
  SmallVector<bool,8> pointers(count,false);

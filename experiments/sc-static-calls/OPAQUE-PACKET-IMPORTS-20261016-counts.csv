@@ -1,0 +1,19 @@
+metric,value
+saved VFS ABI first stops ranked,219
+largest newly handled symbol first stops,84
+three handled symbols first stops,91
+CORE first stops among handled symbols,0
+BusyBox first stops among handled symbols,15
+direct callers newly joined,9
+saved joins compared including both orders,32
+previous passing caller functions unchanged,5
+previous joins lost,0
+unique actual provider bodies unchanged,5
+original new admissions proven,0
+opaque controls,24
+prior packet controls,69
+prior NULL controls,25
+host comparisons,19480
+host result/store differences,0
+new KVM calls,0
+whole-image or module rounds launched,0
