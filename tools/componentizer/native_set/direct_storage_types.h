@@ -210,20 +210,24 @@ class DirectStorageTypes {
       return array(*element,dimensions,id,anchored);
     }
     if(tag!=DW_TAG_structure_type && tag!=DW_TAG_union_type)return false;
-    if(kind!=(tag==DW_TAG_structure_type?BTF_KIND_STRUCT:BTF_KIND_UNION) ||
-        (name.empty() && !anchored) || name!=image.name(id))return false;
+    unsigned recordKind=tag==DW_TAG_structure_type?BTF_KIND_STRUCT:BTF_KIND_UNION;
+    if((name.empty() && !anchored) || name!=image.name(id))return false;
     Dwarf_Attribute annotation;
     if(dwarf_attr(&die,DW_AT_declaration,&annotation)) {
       // A pointer's declared target embeds no record layout. Its C name and
       // record kind must identify one native type; complete objects, aliases,
       // annotated declarations and ambiguous names still need their facts.
       bool declaration=false;Dwarf_Attribute size;
+      if(kind!=recordKind &&
+          (kind!=BTF_KIND_FWD || bool(btf_kflag(type))!=(tag==DW_TAG_union_type)))return false;
       auto candidates=image.find(kind,name);
       return pointerTarget && !name.empty() && !dwarf_haschildren(&die) &&
           !dwarf_attr(&die,DW_AT_byte_size,&size) &&
           !dwarf_formflag(&annotation,&declaration) && declaration &&
-          candidates.size()==1 && candidates.front()==id;
+          candidates.size()==1 && candidates.front()==id &&
+          (kind!=BTF_KIND_FWD || image.find(recordKind,name).empty());
     }
+    if(kind!=recordKind)return false;
     if(!number(die,DW_AT_byte_size,bytes) || bytes!=type->size)return false;
     unsigned index=0;Dwarf_Die member;
     if(!dwarf_child(&die,&member))do {

@@ -6,10 +6,17 @@
 #include <cstdio>
 #include <string>
 int main(int argc,char**argv){
- if(argc!=4)return 2;std::string mode=argv[2];auto*b=btf__new_empty();unsigned integer=btf__add_int(b,"int",4,BTF_INT_SIGNED);
- unsigned target=btf__add_struct(b,mode=="name"?"different":"opaque",4);btf__add_field(b,"payload",integer,0,0);
- unsigned uni=btf__add_union(b,"opaque_union",4);btf__add_field(b,"payload",integer,0,0);
- if(mode=="duplicate"){btf__add_struct(b,"opaque",4);btf__add_field(b,"payload",integer,0,0);}
+ if(argc!=4 && argc!=5)return 2;bool forward=argc==5 && std::string(argv[4])=="--forward-targets";std::string mode=argv[2];auto*b=btf__new_empty();unsigned integer=btf__add_int(b,"int",4,BTF_INT_SIGNED);
+ const char *name=mode=="name"?"different":mode=="empty-name"?"":"opaque";
+ unsigned target=forward?btf__add_fwd(b,name,mode=="target-kind"?BTF_FWD_UNION:BTF_FWD_STRUCT):btf__add_struct(b,name,4);
+ if(!forward)btf__add_field(b,"payload",integer,0,0);
+ unsigned uni=forward?btf__add_fwd(b,"opaque_union",BTF_FWD_UNION):btf__add_union(b,"opaque_union",4);
+ if(!forward)btf__add_field(b,"payload",integer,0,0);
+ if(mode=="duplicate"){
+  if(forward)btf__add_fwd(b,"opaque",BTF_FWD_STRUCT);
+  else{btf__add_struct(b,"opaque",4);btf__add_field(b,"payload",integer,0,0);}
+ }
+ if(mode=="mixed-definition"){btf__add_struct(b,"opaque",4);btf__add_field(b,"payload",integer,0,0);}
  unsigned ci=btf__add_const(b,target),alias=btf__add_typedef(b,"opaque_alias",target);
  unsigned pointer=btf__add_ptr(b,target),up=btf__add_ptr(b,uni),cp=btf__add_ptr(b,mode=="qualifier"?target:ci),ap=btf__add_ptr(b,alias);
  unsigned tag=btf__add_type_tag(b,"rcu",target),rp=btf__add_ptr(b,tag);
