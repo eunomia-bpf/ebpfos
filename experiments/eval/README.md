@@ -37,6 +37,14 @@ rebuild or whole-image compiler batch runs. Executed sources, commands,
 verifier logs and image identities are retained in raw. Extract with
 `python3 experiments/eval/integration_report.py --raw results/ev-eval-20261016-13`.
 
+After result commit `f3de8c27f` reached origin/main, cleanup archived and
+byte-checked3,866 component/manifest files plus185 other inputs/tools from
+nine guest trees and compiler preparation. Only `.build/ev-eval-20261016-13`
+was removed:4,069 files,712MB logical/724MB allocated. Raw logs, compiler and
+relocated candidates, source snapshots and both input archives remain in
+`results/ev-eval-20261016-13/`. [Cleanup counts](integration-cleanup.csv).
+Borrowed RT images, SDK and artifacts remain untouched.
+
 ## Previous single-user policy revision
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
