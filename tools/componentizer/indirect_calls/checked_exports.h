@@ -3,6 +3,19 @@
 #include "checked_dispatch.h"
 
 namespace ebpfos {
+// The catalog and typed entries must carry the same requested effect. Keep
+// this validation shared with producers which prepare catalog permissions
+// before constructing the entries themselves.
+inline bool checkedDestructiveRequests(const json::Object &requests) {
+  if(auto *mode=requests.get("checked_status");mode && !mode->getAsBoolean())
+    report_fatal_error("checked_status must be a boolean");
+  if(auto *mode=requests.get("destructive_dispatch");mode && !mode->getAsBoolean())
+    report_fatal_error("destructive_dispatch must be a boolean");
+  bool destructive=requests.getBoolean("destructive_dispatch").value_or(false);
+  if(destructive && requests.getBoolean("checked_status")!=true)
+    report_fatal_error("destructive dispatch requires verifier-visible checked status");
+  return destructive;
+}
 // Explain named field drift in an already refused record. Anonymous members
 // and all recursive types still use the unchanged full compatibility check.
 inline json::Object checkedRecordMismatch(ImageTypes &source,unsigned id,DIType *description) {
@@ -56,13 +69,7 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
     }
     return FunctionType::get(ret,args,false);
   };
-  if(auto *mode=requests.get("checked_status");mode && !mode->getAsBoolean())
-    report_fatal_error("checked_status must be a boolean");
-  if(auto *mode=requests.get("destructive_dispatch");mode && !mode->getAsBoolean())
-    report_fatal_error("destructive_dispatch must be a boolean");
-  bool destructive=requests.getBoolean("destructive_dispatch").value_or(false);
-  if(destructive && requests.getBoolean("checked_status")!=true)
-    report_fatal_error("destructive dispatch requires verifier-visible checked status");
+  bool destructive=checkedDestructiveRequests(requests);
   json::Array rows;unsigned entries=0,references=0;
   CheckedDispatch dispatch(native,source,requests.getBoolean("checked_status").value_or(false),0,destructive);
   for(auto &value:*calls) {

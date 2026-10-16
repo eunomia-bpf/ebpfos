@@ -1,0 +1,7 @@
+metric,before,after,scope
+request_only_upgrade_exports,0,1085,"producer output; old rc2, new rc0"
+catalog_callable_explicit_vs_request,19789,19789,same 4270 additional eligible functions over current 15519; not a new expansion
+prior_catalog_members_lost,0,0,monotonic catalog proof and full output byte equality
+current_native_members,15519,15519,retained WK image unchanged
+host_controls,17,33,includes malformed status/effect and stronger-contract refusals
+original_body_admissions,unmeasured,unmeasured,WK pending; no new KVM or eBPF compilation batch

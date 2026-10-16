@@ -1,0 +1,26 @@
+check,rc,seconds,raw,scope
+baseline-build,0,12.745314,results/sc-dispatch-request-mode-20261016/baseline-build.json.gz,host compiler/metadata only
+baseline-prior-controls,0,0.768271,results/sc-dispatch-request-mode-20261016/baseline-prior-controls.json.gz,host compiler/metadata only
+baseline-request-mode-failure,1,0.807661,results/sc-dispatch-request-mode-20261016/baseline-request-mode-failure.json.gz,host compiler/metadata only
+candidate-build,0,11.832137,results/sc-dispatch-request-mode-20261016/candidate-build.json.gz,host compiler/metadata only
+candidate-controls-initial-duplicate-refusal,1,1.031871,results/sc-dispatch-request-mode-20261016/candidate-controls-initial-duplicate-refusal.json.gz,host compiler/metadata only
+candidate-controls,0,2.146681,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,host compiler/metadata only
+class-before,0,75.481208,results/sc-dispatch-request-mode-20261016/class-before.json.gz,host compiler/metadata only
+class-after,0,73.961296,results/sc-dispatch-request-mode-20261016/class-after.json.gz,host compiler/metadata only
+baseline-upgrade-refusal,2,0.021889,results/sc-dispatch-request-mode-20261016/baseline-upgrade-refusal.json.gz,host compiler/metadata only
+plain,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+explicit-false,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+cli,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+request,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+cli-override-false,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+acquire,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+unknown,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+tagged-effect,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+argument-effect,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+request-extend,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+no-effect-extend,-6,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+legacy-effect,-6,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+bad-effect,-6,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+bad-status,-6,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+request-upgrade,0,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero
+plain-upgrade,2,,results/sc-dispatch-request-mode-20261016/candidate-controls.json.gz,expected refusal when rc nonzero

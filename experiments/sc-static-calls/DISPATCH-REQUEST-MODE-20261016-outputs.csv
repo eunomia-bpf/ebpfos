@@ -1,0 +1,3 @@
+output,bytes,sha256,cli_request_equal,scope
+class.bc,137502688,fce3b6dc4dbd13f9b10ca31deacd004d806b4f624e8618647aab4b91ca3337a7,True,generated native IR/definitions only; missing new L1 guard; not runnable
+class.def,129810,2d48b79053a2b8f8180673fe2ea9ad7b3f35b075960169bc2723ac0c0edf2177,True,generated native IR/definitions only; missing new L1 guard; not runnable

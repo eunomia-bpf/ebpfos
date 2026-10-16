@@ -544,3 +544,11 @@ the current image's coherent native IR/BTF, then publish/boot that image before
 WK/RT can use its added members. The function-level `bpf_kfunc` declaration tag
 only advertises registration; argument/type/context tags still refuse, and
 boundary flags plus L1's plain-call guard retain acquire/release constraints.
+
+The request's `destructive_dispatch: true` selects privileged catalog eligibility
+and typed `KF_DESTRUCTIVE` entries together; `checked_status: true` is required.
+`--destructive-dispatch` selects the same mode explicitly. Either spelling also
+supports `--upgrade-status` for all original status providers in a boundary list.
+Extension requests contain new entries only; replaying an existing export still
+refuses its symbol collision. A matching L1 guard/classifier and real registration
+remain necessary before any generated entry can execute.

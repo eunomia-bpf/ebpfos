@@ -27,7 +27,7 @@ int main(int argc,char **argv) {
   bool upgrade=argc>=2 && StringRef(argv[1])=="--upgrade-status";
   if(upgrade){--argc;++argv;}
   if((extend && argc!=6 && argc!=7) || (destructive && argc!=6 && argc!=7) ||
-     (upgrade && (!destructive || argc!=7)) ||
+     (upgrade && argc!=7) ||
      (nativeBtf && argc>=2 && (StringRef(argv[1])=="--prototype-only" ||
                               StringRef(argv[1])=="--retain-boundary"))) {
     errs()<<"native BTF/extension options require the ordinary catalog interface\n";return 2;
@@ -84,8 +84,26 @@ int main(int argc,char **argv) {
     errs()<<"       native-function-catalog --extend NATIVE_IR SOURCE_BTF OUTPUT_BC NEW_REQUESTS_JSON OUTPUT_DEF [BOUNDARY_DEF]\n";
     errs()<<"       Prefix ordinary/--extend arguments with --native-btf NATIVE_BTF to prove callable membership against the native image; exports still use SOURCE_BTF.\n";
     errs()<<"       --destructive-dispatch emits separate KF_DESTRUCTIVE status entries and retains that effect in the L1 guard. Requires matching updated L1 native IR.\n";
+    errs()<<"       A destructive_dispatch=true request selects the same catalog/entry mode.\n";
     errs()<<"       Follow with --upgrade-status to emit that interface for every existing registered status provider in BOUNDARY_DEF.\n";
     return 2;
+  }
+  json::Object requests;
+  if(argc>=6) {
+    auto buffer=MemoryBuffer::getFile(argv[4]);
+    if(!buffer) {
+      errs()<<"cannot read dispatch request JSON "<<argv[4]<<": "
+            <<buffer.getError().message()<<"\n";return 1;
+    }
+    auto parsed=json::parse((*buffer)->getBuffer());
+    if(!parsed){errs()<<toString(parsed.takeError());return 1;}
+    auto *object=parsed->getAsObject();if(!object)return 1;
+    requests=std::move(*object);
+    if(destructive)requests["destructive_dispatch"]=true;
+    destructive=ebpfos::checkedDestructiveRequests(requests);
+  }
+  if(upgrade && !destructive) {
+    errs()<<"status upgrade requires destructive dispatch requests or --destructive-dispatch\n";return 2;
   }
   LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
   if(!module){diagnostic.print(argv[0],errs());return 1;}
@@ -137,18 +155,9 @@ int main(int argc,char **argv) {
   if(argc==7 && !extend)report["retained_native_entries"]=retained;
   if(argc==7 && !extend)report["private_symbols"]=std::move(privateSymbols);
   if(argc>=6) {
-    auto buffer=MemoryBuffer::getFile(argv[4]);
-    if(!buffer) {
-      errs()<<"cannot read dispatch request JSON "<<argv[4]<<": "
-            <<buffer.getError().message()<<"\n";return 1;
-    }
-    auto parsed=json::parse((*buffer)->getBuffer());
-    if(!parsed){errs()<<toString(parsed.takeError());return 1;}
-    auto *requests=parsed->getAsObject();if(!requests)return 1;
-    if(destructive)(*requests)["destructive_dispatch"]=true;
     if(upgrade) {
-      auto *calls=requests->getArray("dispatch");
-      if(!calls || requests->getBoolean("checked_status")!=true)return 1;
+      auto *calls=requests.getArray("dispatch");
+      if(!calls || requests.getBoolean("checked_status")!=true)return 1;
       std::set<std::pair<int64_t,int64_t>> seen;
       for(auto &value:*calls) {
         auto *row=value.getAsObject();auto prototype=row ? row->getInteger("prototype") : std::nullopt;
@@ -181,7 +190,7 @@ int main(int argc,char **argv) {
       report["upgraded_requests"]=added;
     }
     std::error_code ec;raw_fd_ostream definitions(argv[5],ec);if(ec)return 1;
-    report["exports"]=ebpfos::checkedExports(*module,source,*requests,definitions);
+    report["exports"]=ebpfos::checkedExports(*module,source,requests,definitions);
   }
   if(verifyModule(*module,&errs()))return 1;
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 1;WriteBitcodeToFile(*module,output);

@@ -112,7 +112,62 @@ entry:
         for mode in ('--prototype-only','--retain-boundary'):
             result=subprocess.run([tool,'--native-btf',native,mode,saved,work/'mode.bc'],capture_output=True)
             assert result.returncode==2;cases+=1
-        print(json.dumps(dict(controls=cases,native_candidate=1,source_exports=0,kvm=False,admitted=0)))
+        # A producer request carries the effect for both catalog membership
+        # and entry registration. The equivalent CLI spelling must not be
+        # necessary to retain that permission on a later --extend replay.
+        effects=[]
+        def effect_case(label,mode=None,cli=False,flags='KF_DESTRUCTIVE',
+                        status=True,descriptor=native,extend=None,upgrade=False,refuse=False):
+            nonlocal cases
+            request=dict(checked_status=status,dispatch=[] if extend else [dict(prototype=prototype,
+                         result='void',parameters=['ptr'])],references=[])
+            if mode is not None:request['destructive_dispatch']=mode
+            requests.write_text(json.dumps(request))
+            boundary.write_text(f'NATIVE_FUNCTION(callback_case, callback_case, {flags})\n')
+            output=work/(label+'.bc');definition=work/(label+'.def')
+            argv=[tool,*(['--extend'] if extend else []),'--native-btf',descriptor,
+                  *(['--destructive-dispatch'] if cli else []),
+                  *(['--upgrade-status'] if upgrade else []),extend or work/'input.ll',
+                  native,output,requests,definition,boundary]
+            result=subprocess.run(argv,capture_output=True,text=True);cases+=1
+            effects.append(dict(case=label,rc=result.returncode))
+            if refuse:
+                assert result.returncode and not output.exists(),(label,result.stdout,result.stderr)
+                return result
+            assert result.returncode==0,(label,result.stdout,result.stderr)
+            report=json.loads(result.stdout)
+            assert report['exports']['dispatch_entries']==(0 if extend else 1),report
+            return report,output,definition
+        plain=effect_case('plain')
+        assert plain[0]['callable']==0
+        off=effect_case('explicit-false',False)
+        assert (plain[0],plain[1].read_bytes(),plain[2].read_bytes())==(off[0],off[1].read_bytes(),off[2].read_bytes())
+        explicit=effect_case('cli',cli=True)
+        inferred=effect_case('request',True)
+        assert explicit[0]['callable']==inferred[0]['callable']==1,(explicit[0],inferred[0])
+        for other in (inferred,effect_case('cli-override-false',False,cli=True)):
+            assert (explicit[0],explicit[1].read_bytes(),explicit[2].read_bytes())==(other[0],other[1].read_bytes(),other[2].read_bytes())
+        assert 'KF_DESTRUCTIVE' in inferred[2].read_text()
+        assert '__ebpfos_checked_destructive_status_p' in inferred[2].read_text()
+        for label,flags in [('acquire','KF_ACQUIRE'),('unknown','KF_DESTRUCTIVE | KF_SLEEPABLE')]:
+            assert effect_case(label,True,flags=flags)[0]['callable']==0
+        for label,descriptor in [('tagged-effect',tagged),('argument-effect',argument_tag)]:
+            assert effect_case(label,True,descriptor=descriptor)[0]['callable']==0
+        retained=effect_case('request-extend',True,extend=inferred[1])
+        assert retained[0]['callable']==1 and retained[0]['added_callable']==0
+        result=effect_case('no-effect-extend',extend=inferred[1],refuse=True)
+        assert 'remove an existing callable permission' in result.stderr
+        result=effect_case('legacy-effect',True,status=False,refuse=True)
+        assert 'verifier-visible checked status' in result.stderr
+        for label,mode,status,message in [('bad-effect','true',True,'destructive_dispatch must be a boolean'),
+                                          ('bad-status',True,'true','checked_status must be a boolean')]:
+            result=effect_case(label,mode,status=status,refuse=True)
+            assert message in result.stderr
+        effect_case('request-upgrade',True,upgrade=True)
+        result=effect_case('plain-upgrade',upgrade=True,refuse=True)
+        assert result.returncode==2 and 'status upgrade requires' in result.stderr
+        print(json.dumps(dict(controls=cases,native_candidate=1,source_exports=0,
+                              effect_modes=effects,kvm=False,admitted=0)))
 
 
 if __name__=='__main__':main()
