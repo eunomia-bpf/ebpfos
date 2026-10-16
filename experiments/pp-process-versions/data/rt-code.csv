@@ -1,0 +1,7 @@
+section,before_bytes,after_bytes,equal
+.text,3705,3705,True
+.text.bpf_ebpfos_function_entries_open_many,112,112,True
+.text.bpf_ebpfos_function_entries_open,256,256,True
+.text.bpf_ebpfos_function_entries_switch,129,129,True
+.text.bpf_ebpfos_function_entries_state,114,114,True
+.init.text,23,23,True

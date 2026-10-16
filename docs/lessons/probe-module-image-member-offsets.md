@@ -77,3 +77,17 @@ layout. [Observed offset comparison](../../experiments/proto/private-stack-subpr
 [Private subprogram frames](private-stack-subprogram-nmi.md),
 [mixed source headers](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers),
 [measurement identity](measurement-identity-drift.md).
+
+## PP recurrence, October 16
+
+The [private mapping policy run](../../experiments/pp-process-versions/analysis.md)
+repeats the same #63-image/current-header trap: the module builds and loads,
+but bpf_prog_aux.func_info moves from1120 to1136 and btf from1112 to1128.
+The cold binder refuses before publication. Full pahole listings distinguish
+this from the later genuine context refusal. Rebuilding the module against
+the image's b809cfaaf37b headers restores the original offsets; the stock
+verifier then correctly rejects a non-sleepable SYSCALL root. A normally
+verified non-sleepable RAW_TRACEPOINT load context supplies the pure global
+without attaching a tracepoint or changing verifier semantics. All failed
+runs remain in that analysis's attempts extract. Matching the actual native
+header cohort fixes the observation; suppressing the refusal would not.

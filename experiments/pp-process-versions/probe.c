@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Diagnostic VMA owner. Linux's unmodified __split_vma calls may_split. */
+#include <linux/module.h>
+#include <linux/miscdevice.h>
+#include <linux/mm.h>
+#include <linux/vmalloc.h>
+#include <linux/refcount.h>
+#include <linux/slab.h>
+#include <linux/uaccess.h>
+#include <linux/filter.h>
+#include <linux/btf.h>
+#include <asm/tsc.h>
+#include "abi.h"
+/* These unexported metadata readers are resolved once in the test image.
+ * No raw address is accepted for a published callback. */
+static unsigned long btf_address, name_address;
+module_param(btf_address,ulong,0400);
+module_param(name_address,ulong,0400);
+static const char *pp_name(const struct btf *b,u32 off)
+{return ((const char *(*)(const struct btf *,u32))name_address)(b,off);}
+static const struct btf_type *pp_skip(const struct btf *b,u32 id,u32 *result)
+{
+ const struct btf_type *t=btf_type_by_id(b,id);
+ while(t && (BTF_INFO_KIND(t->info)==BTF_KIND_CONST || BTF_INFO_KIND(t->info)==BTF_KIND_VOLATILE || BTF_INFO_KIND(t->info)==BTF_KIND_RESTRICT || btf_type_is_typedef(t) || btf_type_is_type_tag(t))){id=t->type;t=btf_type_by_id(b,id);}
+ if(result)*result=id;
+ return t;
+}
+#define btf_name_by_offset pp_name
+#define btf_type_skip_modifiers pp_skip
+#include "function_contract.h"
+#undef btf_type_skip_modifiers
+#undef btf_name_by_offset
+struct binding {struct bpf_prog *program;int (*split)(struct vm_area_struct *,unsigned long);unsigned version;};
+struct selection {struct mutex lock;struct binding bound;};
+struct mapping {refcount_t references;void *pages;struct binding bound;struct vm_operations_struct operations;};
+static noinline int native_deny(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return -EINVAL;}
+static noinline int native_allow(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return 0;}
+static void binding_put(struct binding *b){if(b->program)bpf_prog_put(b->program);memset(b,0,sizeof(*b));}
+static int binding_get(const struct pp_select *request,struct binding *out)
+{
+ struct btf *types;const struct btf_type *native;struct ebpfos_function_binding lease={};int error;
+ if(request->version>1)return -EINVAL;
+ if(request->program<0){out->split=request->version?native_allow:native_deny;out->version=request->version;return 0;}
+ types=((struct btf *(*)(void))btf_address)();
+ if(IS_ERR_OR_NULL(types))return -EINVAL;
+ native=btf_type_by_id(types,request->native_function);
+ /* The consumer fixes its slot's original function type; the request cannot
+  * substitute an unrelated native prototype. */
+ if(!native || !btf_type_is_func(native) || strcmp(pp_name(types,native->name_off),"special_mapping_split"))return -EPROTOTYPE;
+ error=ebpfos_function_binding_open_pure(&lease,request->program,BPF_PROG_TYPE_RAW_TRACEPOINT,types,native,request->compiled_function);
+ if(error)return error;
+ out->program=lease.program;out->split=(void *)lease.address;out->version=request->version;return 0;
+}
+static void mapping_open(struct vm_area_struct *vma)
+{struct mapping *m=vma->vm_private_data;refcount_inc(&m->references);}
+static void mapping_close(struct vm_area_struct *vma)
+{struct mapping *m=vma->vm_private_data;if(refcount_dec_and_test(&m->references)){binding_put(&m->bound);vfree(m->pages);kfree(m);}}
+static int pp_open(struct inode *inode,struct file *file)
+{struct selection *s=kzalloc(sizeof(*s),GFP_KERNEL);if(!s)return -ENOMEM;mutex_init(&s->lock);s->bound.split=native_deny;file->private_data=s;return 0;}
+static int pp_release(struct inode *inode,struct file *file)
+{struct selection *s=file->private_data;binding_put(&s->bound);kfree(s);return 0;}
+static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
+{
+ struct selection *s=file->private_data;struct pp_select request;struct binding next={};int error;
+ if(command==PP_SELECT){
+  if(!capable(CAP_SYS_ADMIN))return -EPERM;
+  if(copy_from_user(&request,(void __user*)arg,sizeof(request)))return -EFAULT;
+  error=binding_get(&request,&next);if(error)return error;
+  mutex_lock(&s->lock);binding_put(&s->bound);s->bound=next;mutex_unlock(&s->lock);return 0;
+ }
+ if(command==PP_MEASURE){
+  struct pp_measure result={.calls=1024,.tsc_khz=tsc_khz};unsigned i;u64 begin;
+  mutex_lock(&s->lock);preempt_disable();begin=rdtsc_ordered();
+  for(i=0;i<result.calls;i++)result.sum+=s->bound.split(NULL,0);
+  result.cycles=rdtsc_ordered()-begin;preempt_enable();mutex_unlock(&s->lock);
+  return copy_to_user((void __user*)arg,&result,sizeof(result))?-EFAULT:0;
+ }
+ return -ENOTTY;
+}
+static int pp_mmap(struct file *file,struct vm_area_struct *vma)
+{
+ struct selection *s=file->private_data;struct mapping *m;int error;
+ if(vma->vm_end-vma->vm_start!=3*PAGE_SIZE || vma->vm_pgoff)return -EINVAL;
+ m=kzalloc(sizeof(*m),GFP_KERNEL);if(!m)return -ENOMEM;
+ m->pages=vmalloc_user(3*PAGE_SIZE);if(!m->pages){kfree(m);return -ENOMEM;}
+ mutex_lock(&s->lock);m->bound=s->bound;if(m->bound.program)bpf_prog_inc(m->bound.program);mutex_unlock(&s->lock);
+ refcount_set(&m->references,1);m->operations.open=mapping_open;m->operations.close=mapping_close;m->operations.may_split=m->bound.split;
+ error=remap_vmalloc_range(vma,m->pages,0);
+ if(error){binding_put(&m->bound);vfree(m->pages);kfree(m);return error;}
+ vma->vm_private_data=m;vma->vm_ops=&m->operations;return 0;
+}
+static const struct file_operations operations={.owner=THIS_MODULE,.open=pp_open,.release=pp_release,.unlocked_ioctl=pp_ioctl,.mmap=pp_mmap};
+static struct miscdevice device={.minor=MISC_DYNAMIC_MINOR,.name="pp-versions",.fops=&operations,.mode=0600};
+static int __init pp_init(void){if(!btf_address||!name_address)return -EINVAL;return misc_register(&device);}
+static void __exit pp_exit(void){misc_deregister(&device);}
+module_init(pp_init);module_exit(pp_exit);MODULE_LICENSE("GPL");
+
+MODULE_DESCRIPTION("Private VMA policy binding KVM diagnostic");

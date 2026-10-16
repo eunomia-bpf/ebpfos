@@ -1,0 +1,3 @@
+version,compiled_median_ns,native_median_ns,additional_version_lookup_instructions,scope
+0,11.09375,13.2421875,0,same existing ops-table call; separate guests; not a speedup proof
+1,11.09375,13.2421875,0,same existing ops-table call; separate guests; not a speedup proof

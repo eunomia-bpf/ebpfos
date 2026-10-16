@@ -1,0 +1,10 @@
+run,outcome,evidence
+results/pp-process-versions-20261016-01,host build controls,initial two unavailable convenience macros and removed llseek spelling; corrected
+results/pp-process-versions-20261016-02,native pass; compiled stopped,JIT info reader reused output count fields; controller21 before binding
+results/pp-process-versions-20261016-03,host transport stopped,existing guest staging directory refused
+results/pp-process-versions-20261016-04,compiled cold refusal,module built with current bpf_prog_aux layout against old image; no binding
+results/pp-process-versions-20261016-05,compiled cold refusal,matching native header cohort; sleepable syscall root refused
+results/pp-process-versions-20261016-06,compiled cold refusal,"cold logs establish sleepable1, independently verified export; no binding"
+results/pp-process-versions-20261016-07,stock load refusal,Syscall programs can only be sleepable; no binding
+results/pp-process-versions-20261016-08,compiled KVM pass,non-sleepable RAW_TRACEPOINT load context; no tracepoint attachment or invocation
+results/pp-process-versions-20261016-09,native and compiled KVM pass,"final retained controls, negative cases and costs"

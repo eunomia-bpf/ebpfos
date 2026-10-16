@@ -1,0 +1,5 @@
+arm,version,busybox_groups,workers,fork_children,policy_checks,checked_bytes_per_mapping
+native,0,1,2,2,68,12288
+native,1,1,2,2,68,12288
+compiled,0,1,2,2,68,12288
+compiled,1,1,2,2,68,12288
