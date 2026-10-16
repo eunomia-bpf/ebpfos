@@ -1,0 +1,2 @@
+role,path,resolved_path,sha256
+actual borrowed native inline archive input,/workspaces/repository/.build/p-native-binding-bulk-20261014/destructive-dispatch/image/kernel/ebpfos/native_inline.o,/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/native-inline-2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
