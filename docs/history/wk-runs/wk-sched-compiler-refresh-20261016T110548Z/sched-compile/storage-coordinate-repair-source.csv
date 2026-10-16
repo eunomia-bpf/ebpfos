@@ -1,0 +1,17 @@
+metric,value,evidence_scope
+group,current scheduler storage compiler stops,U5623316ea paired host compiler check; not WK KVM
+roots,13,U5623316ea paired host compiler check; not WK KVM
+advanced,3,U5623316ea paired host compiler check; not WK KVM
+admitted_observed,0,U5623316ea paired host compiler check; not WK KVM
+valid_bindings_lost,0,U5623316ea paired host compiler check; not WK KVM
+before_errors,16,U5623316ea paired host compiler check; not WK KVM
+after_errors,10,U5623316ea paired host compiler check; not WK KVM
+before_storage_complete,0,U5623316ea paired host compiler check; not WK KVM
+after_storage_complete,3,U5623316ea paired host compiler check; not WK KVM
+new_bindings,13,U5623316ea paired host compiler check; not WK KVM
+body_appearances,18,U5623316ea paired host compiler check; not WK KVM
+changed_body_pairs,3,U5623316ea paired host compiler check; not WK KVM
+preserved_non_DATASEC_records,74688,U5623316ea source extract; not independently repeated
+preserved_FUNC_records,24668,U5623316ea source extract; not independently repeated
+retired_allocation_entries,15,U5623316ea source extract; not independently repeated
+surviving_exact_allocations,9557,U5623316ea source extract; not independently repeated

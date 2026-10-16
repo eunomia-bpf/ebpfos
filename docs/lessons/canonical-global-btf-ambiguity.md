@@ -53,3 +53,6 @@ arrays, parameter tags, common-type reuse and no-output refusals have host
 controls; the complete272-function rebase and subsequent KVM integration pass.
 The repair preserves nominal uniqueness and the retained base's IDs. Raw
 failed image/preparation and final seed remain retained.
+
+
+The [October16 WK coordinate readback/CSVs](../history/wk-runs/wk-sched-compiler-refresh-20261016T110548Z/sched-compile/storage-coordinate-readback.md) repeats the post-link coordinate trap in both completed and active catalog images: each has6115 exact persistent entries,3442 stale offsets and15 absent symbol names; all five scheduler classes retain232-byte extents but wrong offsets. Earlier nominal/FUNC/per-CPU comparisons did not cover other DATASEC coordinates. The span checker refuses, and declaration binding alone advances0 of the current13 roots. U's subsequent exact-storage encoder comparison retires only absent-name allocation cells (keeping nominal VAR IDs), restores all9557 surviving coordinates, and advances3 host storage stages with0 admission observed. Actual native relinking/registration must carry that metadata before WK can count verifier gains; same types and extents alone do not prove the link coordinates.
