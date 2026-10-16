@@ -76,3 +76,9 @@ python3 experiments/proto/sched-global-word-checks/run.py --out results/<fresh> 
 python3 experiments/proto/sched-global-word-checks/cost.py --out results/<fresh>
 python3 experiments/proto/sched-global-word-checks/report.py --raw results/<fresh>
 ```
+
+Raw retirement (October16): this completed run's raw tree has been removed
+after its analysis and CSV were pushed. Source and extracts remain; see the
+[retirement record](../sched-percpu-operand-checks/retirement.md). Earlier raw-retention statements describe
+the state at result publication. Rerunning the incremental commands requires
+regenerating their earlier-run inputs first.

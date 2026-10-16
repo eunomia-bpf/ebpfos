@@ -1,0 +1,4 @@
+prototype,raw,regular_files,symlinks,logical_file_bytes,path_allocated_bytes,status,own_build_trees
+sched-explicit-checks,results/proto-sched-explicit-checks-20261016-01,45302,0,2352970779,2538012672,removed after pushed analysis and CSV; no active readers,0
+sched-global-word-checks,results/proto-sched-global-word-checks-20261016-01,3895,4,471752967,483246080,removed after pushed analysis and CSV; no active readers,0
+sched-percpu-operand-checks,results/proto-sched-percpu-operand-checks-20261016-01,2874,3,433760779,442798080,removed after pushed analysis and CSV; no active readers,0

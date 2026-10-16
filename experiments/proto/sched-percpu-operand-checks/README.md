@@ -71,3 +71,9 @@ With those inputs retained, run `run.py --out results/<fresh> --stage` with
 `build`, `shape`, `prepare`, then `load`; run `host-controls.py --raw` before
 `report.py --raw`. The source implementation is C++; Python only orchestrates
 and reports.
+
+Raw retirement (October16): this completed run's raw tree has been removed
+after its analysis and CSV were pushed. Source and extracts remain; see the
+[retirement record](retirement.md). Earlier raw-retention statements describe
+the state at result publication. Rerunning the incremental commands requires
+regenerating their earlier-run inputs first.

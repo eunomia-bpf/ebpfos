@@ -72,3 +72,9 @@ No original scheduler execution, replacement, workload non-exhaustion, source
 error propagation or general Linux equivalence is established. In particular,
 an integer result need not reserve -ERANGE, and timeout failure is terminal on
 this image. These are admission alternatives, not a production error policy.
+
+Raw retirement (October16): this completed run's raw tree has been removed
+after its analysis and CSV were pushed. Source and extracts remain; see the
+[retirement record](../sched-percpu-operand-checks/retirement.md). Earlier raw-retention statements describe
+the state at result publication. Rerunning the incremental commands requires
+regenerating their earlier-run inputs first.

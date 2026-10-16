@@ -97,3 +97,9 @@ python3 experiments/proto/sched-explicit-checks/run.py --out results/<fresh> --s
 python3 experiments/proto/sched-explicit-checks/run.py --out results/<fresh> --stage load
 python3 experiments/proto/sched-explicit-checks/cost.py --out results/<fresh>
 ```
+
+Raw retirement (October16): this completed run's raw tree has been removed
+after its analysis and CSV were pushed. Source and extracts remain; see the
+[retirement record](../sched-percpu-operand-checks/retirement.md). Earlier raw-retention statements describe
+the state at result publication. Rerunning the incremental commands requires
+regenerating their earlier-run inputs first.

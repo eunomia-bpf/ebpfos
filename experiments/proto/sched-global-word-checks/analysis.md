@@ -61,3 +61,9 @@ two census KVM groups, cost guest/metadata/code and failures. It borrows
 inputs remain while this run reads them. No own `.build` tree is created or
 removed. U/V/P/WK receive the exact rule and remaining failures here; RT gets
 zero entry or activation credit. No whole-image batch or product change.
+
+Raw retirement (October16): this completed run's raw tree has been removed
+after its analysis and CSV were pushed. Source and extracts remain; see the
+[retirement record](../sched-percpu-operand-checks/retirement.md). Earlier raw-retention statements describe
+the state at result publication. Rerunning the incremental commands requires
+regenerating their earlier-run inputs first.

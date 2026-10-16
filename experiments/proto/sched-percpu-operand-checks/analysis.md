@@ -78,3 +78,9 @@ logs, host controls and merged named evidence. It borrows only its earlier
 two prototype runs and WK/image inputs in place. No canonical IR, BTF or image
 copy, product change, whole-image batch, own .build tree or RT activation
 credit. U/V/P/WK receive this exact shape and the retained boundary failure.
+
+Raw retirement (October16): this completed run's raw tree has been removed
+after its analysis and CSV were pushed. Source and extracts remain; see the
+[retirement record](retirement.md). Earlier raw-retention statements describe
+the state at result publication. Rerunning the incremental commands requires
+regenerating their earlier-run inputs first.
