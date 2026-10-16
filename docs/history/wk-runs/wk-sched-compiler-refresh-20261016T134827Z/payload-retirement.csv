@@ -1,0 +1,8 @@
+path,files,allocated_regular_file_bytes,phase
+results/wk-sched-compiler-refresh-20261016T134827Z/sched/objects,not inventoried,not measured,publisher retired after evidence push
+results/wk-sched-compiler-refresh-20261016T134827Z/sched/units,not inventoried,not measured,publisher retired after evidence push
+results/wk-sched-compiler-refresh-20261016T134827Z/sched/load-objects,not inventoried,not measured,publisher retired after evidence push
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T134827Z/sched,not inventoried,not measured,publisher retired after evidence push
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T134827Z,1,4096,after pushed analysis and CSV; owned wrappers only
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T134827Z-run.py,1,36864,after pushed analysis and CSV; owned wrappers only
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T134827Z-scoped.py,1,45056,after pushed analysis and CSV; owned wrappers only

@@ -1,0 +1,5 @@
+# Completed scheduler measurement payload retirement
+
+Removed7 generated paths after the completed810/307/81 analysis and CSVs were pushed: raw objects/units/load-objects, inner scoped build, outer finished wrapper directory and2 frozen wrapper scripts. [Exact paths](payload-retirement.csv). The prior publisher receipt still matches its exact committed evidence. Current151203 scheduler and145558 BusyBox pins remain on the verified8459 dispatch image; the sole full batch stays active. No active input, borrowed image or canonical IR/BTF/image is removed.
+
+Actual compressed KVM/per-function verdicts, all-root/admitted-source archives and P9 shared blobs remain. Raw `results/wk-sched-compiler-refresh-20261016T134827Z/sched/intermediate-retirement.json.gz` records the initial4 deletions; wrapper-retirement/ preserves the3-path before-deletion inventory, compressed wrapper sources/log and executed retirement reader. Wrapper regular-file allocation is measured; the initial4 paths have no byte inventory, so no total filesystem-reclamation claim is made. This cleanup adds0 execution/admission/link/timing results. Only active measurement build trees remain.

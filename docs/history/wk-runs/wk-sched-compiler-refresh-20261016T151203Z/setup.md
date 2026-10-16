@@ -1,0 +1,7 @@
+# Scheduler compiler follow-up
+
+All827 scheduler originals are selected on committed compiler `defed552fd405a0bf46baa052fd602ad629e7eb9`, using registered image `56dee84a9d8147e31129335ea659d3472e8e0a6143559146fe6a426eab214237` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [wk-sched-compiler-refresh-20261016T134827Z](../wk-sched-compiler-refresh-20261016T134827Z/analysis.md).
+
+This follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.
+
+Raw: `results/wk-sched-compiler-refresh-20261016T151203Z/`. Native registry metadata reuses the measured bootstrap at `/workspaces/repository/results/wk-dispatch-catalog-20261016T143517Z/registry.json.gz`; no fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.
