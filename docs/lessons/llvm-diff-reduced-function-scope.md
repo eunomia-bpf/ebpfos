@@ -38,3 +38,11 @@ The corrected in-memory diagnostic compares instruction, opcode, operand and
 subprogram identities:115 retained native bodies and124 canonical bodies stay
 unchanged. Exporter decisions and generated definition text also match. The
 initial false text comparison remains under `results/sc-reference-declarations-20261016/`.
+
+The [NULL-ABI committed-source replay/CSV](../../experiments/p-asm-files/native-null-formals-20261016/reproducibility.csv)
+finds `llvm-diff` returning0 while reporting two declarations present only on
+the left. A zero comparison status does not establish identical symbol sets.
+Check definition presence independently:all243 definitions remain and214
+native imports reproduce;only two unused declarations disappear. Executable
+instructions match,but enclosing bitcode identity is not claimed. The exact
+comparison and definition-set readback are retained in the cited raw run.
