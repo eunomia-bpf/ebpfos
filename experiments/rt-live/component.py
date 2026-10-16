@@ -20,6 +20,7 @@ def main():
         p.add_argument('--'+name.replace('_','-'),type=Path)
     p.add_argument('--publication-pass',type=Path)
     p.add_argument('--null-pass',type=Path,help='check nullable uses after native imports and publication contracts')
+    p.add_argument('--global-bounds-pass',type=Path,help='check indices into complete one-word kernel globals')
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--register-entry',type=Path,help='restore packet roots to checked native registers before C export')
     p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
@@ -136,6 +137,11 @@ def main():
             library=w/('component-contracts'+suffix+'.bc')
             command('publication-contracts'+suffix,['opt-18','-load-pass-plugin='+str(a.publication_pass.resolve()),
                 '-passes=ebpfos-btf-publication-arguments,verify',source,'-o',library])
+        if a.global_bounds_pass:
+            source=library
+            library=w/('component-global-bounds'+suffix+'.bc')
+            command('global-bounds'+suffix,['opt-18','-load-pass-plugin='+str(a.global_bounds_pass.resolve()),
+                '-passes=ebpfos-checked-global-words,verify',source,'-o',library])
         if a.null_pass:
             # Native rebinding can add stricter consumers after the original
             # source checks. Reuse the same compiled pass on the final calls.

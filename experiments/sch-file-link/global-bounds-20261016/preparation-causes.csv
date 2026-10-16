@@ -1,0 +1,18 @@
+stage,reason,functions
+image-link,image-link: CPU descriptor operand needs symbolic source emission,29
+image-link,image-link: native entry prototype changed,4
+image-link,image-link: instruction disagrees with source binding,2
+,,1
+,141: (07) r7 += 808 | mem pointer offset 536871712 is not allowed | processed 161 insns (limit 1000000) max_states_per_insn 0 total_states 14 peak_states 14 mark_read 0,1
+,296: (85) call ___ratelimit#23310 | R1 must be referenced or trusted | processed 259 insns (limit 1000000) max_states_per_insn 1 total_states 25 peak_states 25 mark_read 0,1
+,"84: (c3) r1 = atomic_fetch_add((u32 *)(r8 +40), r1) | pointer store: destination is not writable | processed 83 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0",1
+,"invalid access to memory, mem_size=8 off=536870904 size=8 | R2 min value is outside of the allowed memory range | processed 92 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",1
+emit,cpudl_heapify:missing_compiled_body:,1
+emit,cpudl_heapify:missing_compiled_body:; cpudl_heapify_up:missing_compiled_body:,1
+emit,no native entry emitted,1
+image-link,image-link: CPU root use needs symbolic source emission,1
+image-link,image-link: unmatched source storage type 4987,1
+image-link,image-link: unmatched source storage type 4997,1
+image-link,image-link: unmatched source storage type 5001,1
+image-link,image-link: unmatched source storage type 5003,1
+native-boundary,#15 0x00005e3970da8705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1

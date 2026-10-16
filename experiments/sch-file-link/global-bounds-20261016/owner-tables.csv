@@ -1,0 +1,6 @@
+function,before_available,after_available,owner_table_equal
+balance_push,True,True,True
+sched_balance_trigger,True,True,True
+select_fallback_rq,True,True,True
+wakeup_preempt_dl,True,True,True
+cpudl_find,True,True,True

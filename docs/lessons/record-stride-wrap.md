@@ -4,6 +4,16 @@ Selecting a table row independently is unsafe when multiplication by its record 
 
 ## What happened
 
+SCH's [one-word bounds rule/CSVs](../../experiments/sch-file-link/global-bounds-20261016/analysis.md)
+repeats the modular-address trap on a power-of-two stride: non-inbounds i64
+index2^61 multiplied by8 addresses byte zero in64-bit GEP arithmetic. A raw
+`index != 0` guard returns -ERANGE for the retained native read0. The product
+normalizes to the low N−3 pointer-index bits before testing and preserves
+the valid wrapped address. Eleven controls,60 valid host read/store pairs and
+6 invalid-index checks pass; its final KVM switch retains224 bindings and
+adds exactly1 original, without crediting the earlier withdrawn generic
+variant. The separate evidence is not a full source-error-path proof.
+
 On 2026-10-10 commit `dbee6e038814edbfa3919b75ba40fe59de9e394f` retained a counterexample while extending mutable scalar loads to record fields. A three-i64 record has stride 24. The non-inbounds row index `(2^64 + 8) / 24` wraps its byte address to offset eight: the second field of row zero, not the first. The pass therefore leaves the unknown-wide-index case intact. [Controls](../../tools/componentizer/idioms/test_finite_record_loads.py) check 100 such accesses during 100 mutable updates, among 5,200 matching host pairs. `results/v-core-offsets-20261010.tar.gz` retains `host/source.ll`, `host/summary.json` and the separate varied-update KVM control with 4,096 matching native/BPF pairs. [Type report](../history/2026-10-10-v-verifier-rounds.md).
 
 ## Root cause

@@ -109,3 +109,28 @@ Pointer cells, partial/mismatched fields, variable field indices, weak or
 externally initialized storage, TLS, volatile/atomic reads and larger arrays
 retain their source loads.
 Shared storage and writes remain intact; no pointer or write contract is added.
+
+For an existing `.ksyms` allocation of exactly eight bytes, an i64 load or
+store through a variable stride-eight GEP can instead check its effective
+displacement at the actual access and use a constant-zero address on success.
+The complete IR allocation and the GEP element allocation must both be eight
+bytes. Atomic accesses, escaping addresses and vector GEPs remain unchanged;
+volatile accesses keep their original width, count, order and metadata. The
+normal path reads or writes the same live kernel bytes; it copies no data.
+
+For a pointer index width of N bits, the effective displacement is
+`8 * sext_or_trunc(index, N) mod 2^N`. It is zero exactly when the low N−3
+index bits are zero. Narrower indices need only a zero test. Thus a defined
+non-inbounds address wrapping back to byte zero, such as i64 index2^61,
+retains that address. Checking the raw index instead would incorrectly
+reject it. Pointer index widths at most three bits and non-eight-byte
+allocation strides are excluded. Once every memory use is replaced, the
+unused variable GEP is removed. Source pointer types, write declarations,
+bounds and lifetime checks remain with their existing compiler/verifier paths.
+
+The failure arm returns -ERANGE bits for a32–64-bit integer interface outside
+callback closure; other interfaces use the image's existing terminal
+operation. This is an explicit out-of-allocation error policy, not proof of
+caller error propagation or equivalence on every source error path.
+`checked_global_words.cpp` implements the rule. The scoped scheduler evidence
+and controls are in `experiments/sch-file-link/global-bounds-20261016/`.

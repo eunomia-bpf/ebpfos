@@ -59,6 +59,7 @@ PLUGINS = [
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
     ('kernel-globals', 'native_set/kernel_global_storage_pass.cpp', 'core analysis passes'),
     ('null-checks', 'idioms/checked_null_uses.cpp', 'core analysis passes transformutils'),
+    ('global-bounds', 'idioms/checked_global_words.cpp', 'core analysis passes transformutils'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
     ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
     ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
@@ -559,7 +560,9 @@ def stages(build, source, work):
         # a still-live initializer remains refused by the same importer.
         # Source inline-frame reconstruction belongs to the earlier x86 pass.
         ('native-reconcile', ['types'], 'ebpfos-native-reconcile,verify'),
-    ] if NATIVE_SET or NATIVE_UNITS else [])
+    ] if NATIVE_SET or NATIVE_UNITS else []) + ([
+        ('global-bounds', ['global-bounds'], 'ebpfos-checked-global-words,verify'),
+    ] if KERNEL_BUILD else [])
 
 
 def lower(build, source, work, logdir, planned=None, stage_complete=None):

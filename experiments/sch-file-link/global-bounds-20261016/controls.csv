@@ -1,0 +1,2 @@
+controls,valid_host_pairs,error_checks,repeat_insertions,pipeline_tests,optimizer_tests,kvm_run
+11,60,6,0,9,2,False
