@@ -81,3 +81,10 @@ shells exec the C workers that issue the real split requests; this does not show
 unmodified BusyBox automatically acquiring private kernel policies. General
 task-entry routing, automatic attachment, larger components, layout migration,
 arbitrary-object rollback and resolver supervision remain open.
+
+After evidence commit `6ae5e6f1d` was pushed, all three owned build trees
+were removed with no live process references: 866,955,264 allocated regular-file
+bytes (826.8 MiB), counted by unique inode rather than net filesystem
+reclamation. All 16 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](recovery-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.
