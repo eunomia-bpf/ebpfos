@@ -1,0 +1,36 @@
+module,callee,functions,examples,state,compiler_cause,owner
+kernel/sched,__dequeue_entity,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__enqueue_entity,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__schedule,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,clear_sched_clock_stable,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,dequeue_pushable_dl_task,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,do_idle,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,dump_cpu_task,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_ipi_send_cpu,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_ipi_send_cpumask,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_stop,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_stop_ret,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_work_execute_end,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_work_execute_start,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_work_queue_work,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_migrate_task,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_pi_setprio,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_prepare_exec,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_exec,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_exit,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_fork,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_template,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_wait,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_stat_runtime,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_switch,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_wake_idle_without_ipi,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_balance_rq,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,codegen: BPF stack limit exceeded,U
+kernel/sched,sched_cpu_wait_empty,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,sched_exec,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_show_task,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,show_state_filter,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sysrq_sched_debug_show,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,wake_q_add,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+kernel/sched,wake_q_add_safe,642,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+kernel/sched,housekeeping_setup,2,"['housekeeping_isolcpus_setup', 'housekeeping_nohz_full_setup']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_clock_init_late,1,['__initstub__kmod_build_utility__808_247_sched_clock_init_late7'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V

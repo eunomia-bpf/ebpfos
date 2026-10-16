@@ -17,5 +17,6 @@ entries_executed,False
 /workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
 /workspaces/repository/results/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-handoff/candidate-definition.json.gz,fb8540d99aa1887956218982a57ee7fc3b67a9c3a7ede70c486ddc301344dd20
 next_requested_compiler,c7cc1056167558ac46092930d1d0d22442fd4d16
-next_image_unchanged,True
+next_image_unchanged,False
 next_serial_waiter_pid,177462
+next_image_sha256,4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a
