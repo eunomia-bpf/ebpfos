@@ -1,0 +1,275 @@
+path,action,kind,bytes,pushed_analysis
+.build/rt-whole-scheduler-20261016-01/storage-identities,removed,superseded whole-module/storage build,47592,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/atomic-bind,removed,superseded whole-module/storage build,2507088,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-image,removed,superseded whole-module/storage build,310724474,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/atomic-diagnostic.bc,removed,superseded whole-module/storage build,7892060,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/atomic-source,removed,superseded whole-module/storage build,11186725,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-legacy,removed,superseded whole-module/storage build,10865570,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/storage-reads,removed,superseded whole-module/storage build,76119580,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-updated-guest,removed,superseded whole-module/storage build,11156049,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/new-vmlinux.btf,removed,superseded whole-module/storage build,3041534,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-legacy-globals.so,removed,superseded whole-module/storage build,321208,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-type-inspect,removed,superseded whole-module/storage build,18560,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/scope2,removed,superseded whole-module/storage build,45957860,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-source,removed,superseded whole-module/storage build,11195776,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-legacy-encoder,removed,superseded whole-module/storage build,2031680,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/atomic-globals.so,removed,superseded whole-module/storage build,656632,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/storage-read-runner,removed,superseded whole-module/storage build,3800152,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-storage.btf,removed,superseded whole-module/storage build,3041534,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/storage-scalar-driver,removed,superseded whole-module/storage build,202152,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/old-vmlinux.btf,removed,superseded whole-module/storage build,2992808,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/source-units,removed,superseded whole-module/storage build,97,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-storage,removed,superseded whole-module/storage build,2061656,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/storage-read-tool,removed,superseded whole-module/storage build,30240,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-native-guest,removed,superseded whole-module/storage build,5590996,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/members,removed,superseded whole-module/storage build,18690,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/direct-whole-diagnostic.bc,removed,superseded whole-module/storage build,7895140,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units-check,removed,completed on-demand build/guest staging,348814,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/function_entries.o,removed,completed on-demand build/guest staging,332072,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/full-native-guest,removed,completed on-demand build/guest staging,43337491,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/extra-initcalls.lds,removed,completed on-demand build/guest staging,90,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units-trial,removed,completed on-demand build/guest staging,889406,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units-stream,removed,completed on-demand build/guest staging,348820,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/legacy-prepare-guest,removed,completed on-demand build/guest staging,13025227,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/cli-tools,removed,completed on-demand build/guest staging,6880424,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/vmlinux.o,removed,completed on-demand build/guest staging,120131624,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/trial-compiled-guest,removed,completed on-demand build/guest staging,14129370,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/full-compiled-guest,removed,completed on-demand build/guest staging,43889840,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/full-failure-guest,removed,completed on-demand build/guest staging,43889798,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/image,pruned; retained vmlinux and bzImage,native link intermediates,229791573,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4572,removed,completed refused-unit preparation,2514617,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4739,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,4382924,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4269,removed,completed refused-unit preparation,4531446,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4929,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2753595,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4254,removed,completed refused-unit preparation,2425409,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4439,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,165735,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4791,removed,completed refused-unit preparation,177208,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4740,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2789168,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4278,removed,completed refused-unit preparation,4526321,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4227,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183907,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4790,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,116175,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4252,removed,completed refused-unit preparation,4523468,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4377,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,102589,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4851,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,116260,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4839,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2840083,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4378,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,102731,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4850,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,114656,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4181,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183170,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4897,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,81911,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4669,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2818038,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4237,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3179782,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4672,removed,completed refused-unit preparation,5170733,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4547,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,81787,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4461,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2782556,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4255,removed,completed refused-unit preparation,4524738,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4924,removed,completed refused-unit preparation,2435253,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4593,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2794144,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4674,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,1779740,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4163,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3181878,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4260,removed,completed refused-unit preparation,4524829,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4509,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2795850,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4265,removed,completed refused-unit preparation,4524330,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4804,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,99860,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4257,removed,completed refused-unit preparation,4523349,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4261,removed,completed refused-unit preparation,4524405,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4177,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3181209,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4921,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2750800,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4527,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,151727,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4262,removed,completed refused-unit preparation,4527506,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4640,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2778719,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4205,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3189174,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4680,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,117309,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4607,removed,completed refused-unit preparation,155674,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4275,removed,completed refused-unit preparation,4526289,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4285,removed,completed refused-unit preparation,4523127,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4931,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2744696,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4776,removed,completed refused-unit preparation,125071,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4691,removed,completed refused-unit preparation,155693,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4507,removed,completed refused-unit preparation,161854,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4397,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,121044,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4709,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2793889,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4215,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,86351,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4444,removed,completed refused-unit preparation,147970,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4167,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3181877,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4499,removed,completed refused-unit preparation,357344,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4221,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183843,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4195,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3181934,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4193,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183396,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4363,removed,completed refused-unit preparation,2806509,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4376,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,124059,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4901,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,81971,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4582,removed,completed refused-unit preparation,2493272,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4235,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3179743,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4860,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,92240,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4213,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3182089,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4277,removed,completed refused-unit preparation,4526387,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4922,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2748397,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4282,removed,completed refused-unit preparation,4523126,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4267,removed,completed refused-unit preparation,4531429,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4187,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3180283,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4241,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3179742,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4183,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183088,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4571,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2828108,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4443,removed,completed refused-unit preparation,132094,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4219,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183799,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4259,removed,completed refused-unit preparation,4523666,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4700,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2807858,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4828,removed,completed refused-unit preparation,3328589,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4491,removed,completed refused-unit preparation,2502162,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4732,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,116695,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4207,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3188750,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4535,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2817989,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4871,removed,completed refused-unit preparation,113517,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4395,removed,completed refused-unit preparation,3945306,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4171,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3181983,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4670,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2823254,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4873,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,100409,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4272,removed,completed refused-unit preparation,3094359,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4737,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2780686,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4690,removed,completed refused-unit preparation,2484578,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4201,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3182548,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4657,removed,completed refused-unit preparation,2498669,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4175,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,126673,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4706,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,4302383,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4401,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,127560,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4191,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3182927,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4479,removed,completed refused-unit preparation,185655,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4855,removed,completed refused-unit preparation,154931,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4551,removed,completed refused-unit preparation,2110951,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4284,removed,completed refused-unit preparation,4523127,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4279,removed,completed refused-unit preparation,4523405,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4264,removed,completed refused-unit preparation,4524878,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4189,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3182059,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4725,removed,completed refused-unit preparation,2513358,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4710,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,1773206,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4490,removed,completed refused-unit preparation,2459143,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4733,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,116617,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4431,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,93504,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4251,removed,completed refused-unit preparation,3094512,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4276,removed,completed refused-unit preparation,4526356,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4856,removed,completed refused-unit preparation,142379,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4777,removed,completed refused-unit preparation,247560,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4225,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183956,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4288,removed,completed refused-unit preparation,2398114,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4287,removed,completed refused-unit preparation,2399453,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4399,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,121714,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4923,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2779499,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4372,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3212945,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4445,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,111970,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4385,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3180292,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4693,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2901965,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4608,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,4327033,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4775,removed,completed refused-unit preparation,183928,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4875,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2791456,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4203,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183152,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4286,removed,completed refused-unit preparation,2425135,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4211,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,85608,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4517,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,96466,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4660,removed,completed refused-unit preparation,2497616,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4398,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,97378,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4882,removed,completed refused-unit preparation,2563636,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4930,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2765395,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4253,removed,completed refused-unit preparation,2409678,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4926,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2781820,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4349,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3235932,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4550,removed,completed refused-unit preparation,2111016,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4425,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2218772,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4347,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,147510,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4268,removed,completed refused-unit preparation,4530222,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4928,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2748413,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4859,removed,completed refused-unit preparation,2487059,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4566,removed,completed refused-unit preparation,73931,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4743,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2797617,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4441,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,154089,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4531,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,113647,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4274,removed,completed refused-unit preparation,4526238,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4460,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2782542,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4387,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,89182,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4270,removed,completed refused-unit preparation,3094358,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4348,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3231711,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4243,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,126376,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4874,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,116388,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4568,removed,completed refused-unit preparation,74528,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4179,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3184685,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4256,removed,completed refused-unit preparation,4528768,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4185,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3184289,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4513,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,1798256,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4273,removed,completed refused-unit preparation,3094354,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4770,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,128704,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4567,removed,completed refused-unit preparation,73768,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4704,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,93600,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4440,removed,completed refused-unit preparation,125954,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4879,removed,completed refused-unit preparation,168343,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4209,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3189485,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4350,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3246976,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4470,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2799761,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4400,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,103062,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4496,removed,completed refused-unit preparation,1600227,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4852,removed,completed refused-unit preparation,112533,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4386,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3180218,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4173,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,107220,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4239,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3179745,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4647,removed,completed refused-unit preparation,2502356,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4702,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,93351,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4197,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3180839,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4476,removed,completed refused-unit preparation,153365,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4746,removed,completed refused-unit preparation,107858,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4233,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,106947,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4310,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,99382,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4797,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,94194,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4358,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3196329,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4384,removed,completed refused-unit preparation,2932281,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4774,removed,completed refused-unit preparation,142592,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4250,removed,completed refused-unit preparation,4523438,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4558,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,135986,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4857,removed,completed refused-unit preparation,125483,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4869,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2746592,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4562,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,89584,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4199,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183071,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4742,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2785863,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4245,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,89119,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4891,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2757828,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4858,removed,completed refused-unit preparation,105886,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4676,removed,completed refused-unit preparation,5181676,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4899,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,82053,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4266,removed,completed refused-unit preparation,4524259,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4576,removed,completed refused-unit preparation,3355318,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4806,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,126355,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4283,removed,completed refused-unit preparation,4523130,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4519,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,143278,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4447,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2927446,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4927,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2756865,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4263,removed,completed refused-unit preparation,4525501,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4271,removed,completed refused-unit preparation,4523381,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4438,removed,completed refused-unit preparation,136340,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4217,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,86355,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4837,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2842765,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4560,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,89811,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4229,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3180078,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4421,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3196215,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4442,removed,completed refused-unit preparation,132114,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4165,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3181991,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4705,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,93571,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4872,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2774635,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4679,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,1775108,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4895,removed,completed refused-unit preparation,112986,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4247,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,87317,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4681,removed,completed refused-unit preparation,96573,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4258,removed,completed refused-unit preparation,4526441,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4564,removed,completed refused-unit preparation,2450761,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4904,removed,completed refused-unit preparation,162897,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4677,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,1782935,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4504,removed,completed refused-unit preparation,150869,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4231,removed,completed refused-unit preparation,2793570,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4862,removed,completed refused-unit preparation,2550655,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4673,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,100335,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4223,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,3183945,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4281,removed,completed refused-unit preparation,2409431,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4427,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,2032461,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4343,removed,completed refused-unit preparation,2552509,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4169,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,85733,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4420,removed,completed refused-unit preparation,92622,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4565,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,136027,experiments/rt-live/ondemand-analysis.md
+.build/rt-whole-scheduler-20261016-01/ondemand/units/4561,pruned; retained emitted object/IR/authority/sites,completed per-unit intermediates,81902,experiments/rt-live/ondemand-analysis.md
+results/rt-whole-scheduler-storage-20261016-02,removed,completed pushed raw output,3008533,experiments/rt-live/storage-analysis.md
+results/rt-whole-scheduler-storage-20261016-03,removed,completed pushed raw output,12958404,experiments/rt-live/direct-storage-analysis.md

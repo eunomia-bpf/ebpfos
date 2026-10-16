@@ -123,3 +123,11 @@ sections match the KVM-tested binaries byte for byte
 and KVM transport commands. The complete234-unit preparation uses the recorded
 pre-streaming collector; its emitted objects are the KVM inputs. No whole-image
 eBPF batch, verifier change, raised budget or new KOperation is involved.
+
+After publication, retire1,535,153,264 logical bytes of completed RT build
+intermediates/guest staging and the two preceding storage raw roots, whose
+analyses/extracts were already pushed ([retirement](ondemand-data/retirement.csv)).
+Retain the current running-image inputs,138 emitted objects/IR/authority tables
+(including three refusal cases for triage), current JIT/verifier output, the
+shared SDK/source pool and P's borrowed `provider-native.bc`. Two owned build
+roots remain. The three previously uncited historical raw archives are untouched.
