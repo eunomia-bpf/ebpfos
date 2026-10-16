@@ -72,3 +72,5 @@ contract and immutable view API are unchanged; no verdict is reused and no
 whole-image batch runs. This remains a memory-object diagnostic, not an
 override of ordinary anonymous mappings, VVAR/vDSO policies, arbitrary direct
 kernel calls or shared scheduler state.
+
+After evidence commit4e5785b24 is pushed, remove the completed build tree: 169664512 allocated bytes ([receipt](shared-data/retirement.csv)). No live command, working directory or open file uses it. Raw output and borrowed RT/kernel inputs remain; zero PP build trees remain.
