@@ -80,7 +80,9 @@ The generated read-only allocation diagnostics **all refuse before execution**.
 Eight in-bounds reads and one one-past candidate encounter the same earlier
 `eBPFOS component context range crosses a forbidden or differently-permissioned region`
 error when their generic test root stores the result to context word5. The
-loader omitted that root's result write-region description. Thus zero reads
+scalar test root uses a six-word context, whereas the component interface
+requires its fixed call-frame ABI and permits writes only in its output
+region. Its word5 store falls in the read-only input region. Thus zero reads
 execute, and the one-past case has not reached the expected allocation-bound
 check. The real refusal and all nine cases are retained in
 [initial probe outcomes](direct-storage-data/initial-kvm-reads.csv),

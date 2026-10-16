@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Emit independent functions from retained WK verdicts; failures stay native."""
+import argparse,csv,gzip,hashlib,json,os,re,subprocess
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor,as_completed
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ for name in ['manifest','units','source-btf','image','native-set','source-authority','tools','native-pass','storage-pass','work','out']:
+  p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--module',default='kernel/sched');p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int)
+ a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
+ source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
+ def run(d,label,args,env=env):
+  args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env)
+  (d/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
+  if r.returncode:raise RuntimeError(label+': '+str(r.returncode))
+  return r.stdout
+ run(o,'source-fields',[a.tools/'field-relocate-allocated',a.source_btf,a.image,a.source_authority,w/'source-fields.tsv',w/'source-types.csv','--percpu-symbols'])
+ def prepare(row):
+  d=o/str(row['id']);d.mkdir(exist_ok=True);b=w/str(row['id']);b.mkdir(exist_ok=True);name=row['function'];stage='source'
+  try:
+   source=a.units/(str(row['id'])+'.bc');assert hashlib.sha256(source.read_bytes()).hexdigest()==row['ir_sha256']
+   stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,a.source_btf,a.image,b/'image.bc'])
+   # Only this original is compiled in this unit. All other registered calls
+   # use the normal checked native boundary, whose real entries can be linked
+   # independently in a later wave. No function-specific adapters are made.
+   declared=[]
+   symbols=set(run(d,'undefined',['llvm-nm-18','--undefined-only',b/'image.bc']).decode().split())
+   wanted=set(symbols)
+   for line in source_list:
+    m=re.fullmatch(r'\s*NATIVE_ALIAS\((.*)\)\s*',line)
+    if m:
+     alias=[x.strip().strip(chr(34))for x in m[1].split(',')]
+     if alias[0]in symbols:wanted.add(alias[1])
+   for line in source_list:
+    m=re.fullmatch(r'\s*(NATIVE_\w+)\((.*)\)\s*',line)
+    args=[x.strip().strip('"')for x in m[2].split(',')]if m else []
+    if m and ((m[1]in ['NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL','NATIVE_ALIAS']and name in args[:2])or(m[1]in ['NATIVE_ARG','NATIVE_POINTEE_TAG','NATIVE_ENUM_MAX','NATIVE_COUNT_MAX','NATIVE_PROTOTYPE']and args[0]==name)):continue
+    if m and m[1]in ['NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL']and not(wanted.intersection(args[:2])):continue
+    if m and m[1]=='NATIVE_ALIAS'and args[0]not in symbols:continue
+    if m and m[1]in ['NATIVE_ARG','NATIVE_POINTEE_TAG','NATIVE_ENUM_MAX','NATIVE_COUNT_MAX','NATIVE_PROTOTYPE']and args[0]not in wanted:continue
+    declared.append(line)
+   (b/'native.def').write_text('\n'.join(declared)+'\n')
+   stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-set,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
+   item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
+   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',w/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi','--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
+   sites=json.loads((b/'component/entry-sites.json').read_bytes())['entries'];site=next((x for x in sites if x['function']==name),None)
+   if site is None:raise RuntimeError('no native entry emitted')
+   if site['status']!='prepared':raise RuntimeError('native-entry: '+site['status'])
+   return dict(function=name,module=row.get('module',a.module),status='emitted',object=str(b/'component/component.o'),fields=str(b/'component/fields.tsv'),site=site)
+  except Exception as e:return dict(function=name,module=row.get('module',a.module),status='native',stage=stage,reason=str(e))
+ results=[]
+ with ThreadPoolExecutor(max_workers=a.jobs)as pool:
+  pending=[pool.submit(prepare,row)for row in rows]
+  for future in as_completed(pending):
+   results.append(future.result())
+   # Publish an atomic snapshot as each independent unit finishes. A switch
+   # can consume the ready prefix while other units continue compiling.
+   temporary=w/'functions.json.tmp';temporary.write_text(json.dumps(results));temporary.replace(w/'functions.json')
+ (o/'functions.json.gz').write_bytes(gzip.compress(json.dumps(results).encode()));(w/'functions.json').write_text(json.dumps(results));print(json.dumps(dict(requested=len(rows),emitted=sum(x['status']=='emitted'for x in results),native=sum(x['status']=='native'for x in results))),flush=True)
+if __name__=='__main__':main()

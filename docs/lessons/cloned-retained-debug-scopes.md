@@ -223,5 +223,5 @@ that CU, but it is absent from `llvm.dbg.cu`; LLVM verification refuses before
 emission. The scalar test driver now registers all referenced source CUs,
 without deleting metadata or changing instructions. Five mixed-CU host
 comparisons pass within1,572 total pairs. The later KVM probe stops separately
-at its undeclared context result write, executes zero reads, and is not an
+at its incompatible fixed context result write, executes zero reads, and is not an
 admission recovery claim. The first CU error remains raw.

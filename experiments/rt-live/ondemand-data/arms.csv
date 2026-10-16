@@ -1,0 +1,5 @@
+arm,linked_in_place,kernel_sched,errors,workload_ok,injected_failure,new_timing_samples
+trial-compiled,2,2,0,True,False,0
+full-native,0,0,0,True,False,0
+full-compiled,135,135,0,True,False,0
+full-failure,135,135,0,False,True,0

@@ -3,8 +3,13 @@
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 #include "function_entries.h"
+#ifdef RT_INDEPENDENT_OBJECTS
+extern int bpf_ebpfos_function_entries_open_many(
+ const struct ebpfos_function_link *entries, __u32 entries__sz) __ksym;
+#else
 extern int bpf_ebpfos_function_entries_open(__u32 first, __u32 second,
  const struct ebpfos_function_entry *entries, __u32 entries__sz) __ksym;
+#endif
 extern int bpf_ebpfos_function_entries_switch(__u32 fd, __u32 from, __u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_state(__u32 fd) __ksym;
 struct { __uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
@@ -19,7 +24,11 @@ SEC("syscall") int manage(void *context)
   __u32 count=r->count;
   if(resident>=0)result=-16;
   else if(count && count<=RT_ENTRY_CAPACITY){
+#ifdef RT_INDEPENDENT_OBJECTS
+   result=bpf_ebpfos_function_entries_open_many(r->entries,count*sizeof(r->entries[0]));
+#else
    result=bpf_ebpfos_function_entries_open(r->first,r->second,r->entries,count*sizeof(r->entries[0]));
+#endif
    if(result>=0){resident=result;result=0;}
   }
  }else if(resident<0)result=-9;

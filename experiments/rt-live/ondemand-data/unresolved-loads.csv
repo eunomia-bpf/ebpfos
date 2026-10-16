@@ -1,0 +1,4 @@
+module,function,first_rc,second_rc,stage
+kernel/sched,print_dl_stats,-13,-13,native replacement-context admission
+kernel/sched,print_rt_stats,-13,-13,native replacement-context admission
+kernel/sched,set_next_task_idle,-22,-22,native replacement-context admission

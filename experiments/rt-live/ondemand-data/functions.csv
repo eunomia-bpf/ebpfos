@@ -1,0 +1,235 @@
+module,function,emitted,first_load_rc,second_load_rc,cold_link_rc,linked_in_place,remains_native,preparation_stage,preparation_reason,per_function_differential,per_call_median_ns,per_call_tail_ns,cost_status,entry_jump_instructions,entry_jump_bytes
+kernel/sched,__bpf_trace_ipi_send_cpu,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_ipi_send_cpumask,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_pelt_cfs_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_pelt_dl_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_pelt_hw_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_pelt_irq_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_pelt_rt_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_pelt_se_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_cpu_capacity_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_dl_replenish_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_dl_server_start_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_dl_server_stop_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_dl_throttle_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_dl_update_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_entry_tp,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_exit_tp,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_kthread_stop,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_kthread_stop_ret,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_kthread_work_execute_end,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_kthread_work_execute_start,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_kthread_work_queue_work,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_migrate_task,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_overutilized_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_pi_setprio,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_prepare_exec,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_process_exec,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_process_exit,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_process_fork,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_process_template,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_process_wait,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_set_need_resched_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_stat_runtime,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_switch,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_update_nr_running_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_util_est_cfs_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_util_est_se_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_wake_idle_without_ipi,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__bpf_trace_sched_wakeup_template,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__checkparam_dl,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__cond_resched_lock,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__init_swait_queue_head,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__init_waitqueue_head,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__initstub__kmod_build_utility__840_950_schedutil_gov_init1,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__initstub__kmod_core__1269_8858_migration_initearly,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__pick_first_entity,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__pick_last_entity,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__pick_root_entity,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__probestub_ipi_send_cpu,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_ipi_send_cpumask,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_pelt_cfs_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_pelt_dl_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_pelt_hw_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_pelt_irq_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_pelt_rt_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_pelt_se_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_compute_energy_tp,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,__probestub_sched_cpu_capacity_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_dl_replenish_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_dl_server_start_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_dl_server_stop_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_dl_throttle_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_dl_update_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_entry_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_exit_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_kthread_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_kthread_stop_ret,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_kthread_work_execute_end,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_kthread_work_execute_start,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_kthread_work_queue_work,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_migrate_task,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_overutilized_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_pi_setprio,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_prepare_exec,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_process_exec,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_process_exit,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_process_fork,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_process_free,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_process_wait,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_set_need_resched_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_set_state_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_stat_runtime,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_switch,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_update_nr_running_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_util_est_cfs_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_util_est_se_tp,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_wait_task,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_wake_idle_without_ipi,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_wakeup,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_wakeup_new,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__probestub_sched_waking,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__sched_clock_gtod_offset,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,__setparam_dl,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__setparam_fair,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__x64_sys_sched_get_priority_max,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,__x64_sys_sched_get_priority_min,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,_raw_spin_rq_lock_irqsave,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,account_guest_time,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,account_idle_ticks,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,account_idle_time,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,account_process_tick,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,account_steal_time,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,account_system_time,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,account_user_time,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,alloc_rt_sched_group,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,arch_cpu_idle_exit,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,arch_cpu_idle_prepare,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,avg_vruntime,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,balance_idle,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,balance_push_set,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,balance_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,calc_global_load,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,calc_global_load_tick,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,calc_load_fold_active,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,calc_load_n,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,choose_idle_cpu,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,completion_done,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cond_tick_broadcast_enter,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,cond_tick_broadcast_exit,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,cpu_cluster_flags,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpu_core_flags,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpu_idle_poll_ctrl,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpu_in_idle,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpu_smt_flags,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpufreq_remove_update_util_hook,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpufreq_this_cpu_can_update,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,cpupri_find,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,cpus_equal_capacity,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpus_share_cache,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpus_share_resources,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,cpuset_cpumask_can_shrink,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,cputime_adjust,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_bw_alloc,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_bw_deactivate,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_bw_free,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_bw_visited,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_clear_root_domain,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_param_changed,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,dl_scaled_delta_exec,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,dl_task_check_affinity,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,dl_task_needs_bw_move,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,double_rq_lock,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,effective_cpu_util,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,entity_eligible,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,entity_lag,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,free_rt_sched_group,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,get_avenrun,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,get_rr_interval_fair,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,get_rr_interval_rt,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,group_balance_cpu,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,housekeeping_enabled,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,idle_cpu,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,in_sched_functions,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,init_cfs_rq,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,init_dl_bw,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,init_dl_rq,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,init_dl_rq_bw_ratio,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,init_rt_rq,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,init_sched_dl_class,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,init_sched_rt_class,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,local_clock,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,local_clock_noinstr,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,min_vruntime_cb_rotate,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,need_active_balance,False,,,,False,True,native-boundary,native-boundary: -6,not measured,,,no new timing study,,
+kernel/sched,nr_context_switches,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,nr_context_switches_cpu,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,nr_iowait,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,nr_iowait_cpu,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,nr_running,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,pick_earliest_pushable_dl_task,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,pick_next_pushable_dl_task,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,pick_next_pushable_task,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,pick_task_idle,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,pick_task_rt,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,pick_task_stop,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,place_entity,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,post_init_entity_util_avg,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,print_dl_stats,True,-13,-13,,False,True,,,not measured,,,no new timing study,,
+kernel/sched,print_rt_stats,True,-13,-13,,False,True,,,not measured,,,no new timing study,,
+kernel/sched,prio_changed_idle,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,prio_changed_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,proc_sched_set_task,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,raw_spin_rq_lock_nested,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,raw_spin_rq_trylock,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,rq_offline_fair,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,rq_online_fair,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,rt_task_fits_capacity,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,rto_next_cpu,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,running_clock,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_cancel_fork,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sched_cgroup_fork,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,sched_clock_cpu,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_clock_idle_sleep_event,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_clock_idle_wakeup_event,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_clock_init,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_clock_stable,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_clock_tick,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_clock_tick_stable,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_cpu_starting,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sched_debug_setup,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_get_rd,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sched_init_granularity,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,sched_post_fork,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sched_task_on_rq,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sched_update_scaling,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sched_use_asym_prio,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,select_idle_core,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,select_task_rq_idle,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,select_task_rq_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,set_next_task_idle,True,-22,-22,,False,True,,,not measured,,,no new timing study,,
+kernel/sched,set_next_task_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,set_sched_topology,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,single_task_running,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sugov_effective_cpu_perf,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sugov_iowait_apply,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sugov_iowait_boost,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,sugov_is_governor,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,switching_to_idle,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,switching_to_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,task_can_attach,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,task_curr,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,task_fork_dl,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,task_prio,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,task_tick_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,to_ratio,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,try_wait_for_completion,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,unregister_rt_sched_group,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,update_curr_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,update_max_interval,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,update_protect_slice,False,,,,False,True,emit,emit: 1,not measured,,,no new timing study,,
+kernel/sched,update_rq_avg_idle,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,vruntime_eligible,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,wait_bit_init,False,,,,False,True,emit,empty native-entry selection (StopIteration in initial producer),not measured,,,no new timing study,,
+kernel/sched,wakeup_preempt_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5
+kernel/sched,yield_task_stop,True,0,0,0,True,False,,,not measured,,,no new timing study,1,5

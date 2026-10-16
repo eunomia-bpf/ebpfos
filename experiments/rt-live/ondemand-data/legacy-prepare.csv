@@ -1,0 +1,4 @@
+step,transport_rc,result,active_version,recovery,descriptor
+invalid-function,0,-91,-1,0,-1
+open,0,0,0,0,14
+close-prepared-set,0,0,-1,0,-1

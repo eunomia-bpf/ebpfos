@@ -1,10 +1,10 @@
 stage,rc,load_rc,expected,executed,differences,bounds_refusal,pass,original_function_executed,case,reason
-load,-13,-13,1,0,0,False,False,False,0,component context result slot has no declared write region
-load,-13,-13,2,0,0,False,False,False,1,component context result slot has no declared write region
-load,-13,-13,4,0,0,False,False,False,2,component context result slot has no declared write region
-load,-13,-13,8,0,0,False,False,False,3,component context result slot has no declared write region
-load,-13,-13,16,0,0,False,False,False,4,component context result slot has no declared write region
-load,-13,-13,32,0,0,False,False,False,5,component context result slot has no declared write region
-load,-13,-13,64,0,0,False,False,False,6,component context result slot has no declared write region
-load,-13,-13,128,0,0,False,False,False,7,component context result slot has no declared write region
-load,-13,-13,0,0,0,False,False,False,8,component context result slot has no declared write region
+load,-13,-13,1,0,0,False,False,False,0,six-word scalar root writes inside fixed component input region
+load,-13,-13,2,0,0,False,False,False,1,six-word scalar root writes inside fixed component input region
+load,-13,-13,4,0,0,False,False,False,2,six-word scalar root writes inside fixed component input region
+load,-13,-13,8,0,0,False,False,False,3,six-word scalar root writes inside fixed component input region
+load,-13,-13,16,0,0,False,False,False,4,six-word scalar root writes inside fixed component input region
+load,-13,-13,32,0,0,False,False,False,5,six-word scalar root writes inside fixed component input region
+load,-13,-13,64,0,0,False,False,False,6,six-word scalar root writes inside fixed component input region
+load,-13,-13,128,0,0,False,False,False,7,six-word scalar root writes inside fixed component input region
+load,-13,-13,0,0,0,False,False,False,8,six-word scalar root writes inside fixed component input region
