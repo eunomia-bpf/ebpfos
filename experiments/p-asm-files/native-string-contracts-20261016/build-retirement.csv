@@ -1,0 +1,2 @@
+path,published,files,allocated_bytes,active_readers,external_symlinks,scope,removed
+.build/p-native-binding-bulk-20261014/packet-class,88e7169c47afd40dec80c4fd20b3bc98551928fe,53,240791552,0,0,obsolete 7165-ID P image; current WK pin is SC 56dee84a9d81; keep latest 8463-ID register-direct,True

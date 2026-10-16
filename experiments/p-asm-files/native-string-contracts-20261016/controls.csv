@@ -1,0 +1,18 @@
+control,passed
+semantic printf index,True
+ordinary annotated C interface,True
+immutable-whole-string-only,True
+missing-original,True
+missing-new,True
+different-flags,True
+extra-contract,True
+original-prototype-only,True
+idempotent,True
+unannotated,True
+variadic,True
+ambiguous,True
+bad-char-index,True
+registered-argument-contract,True
+native-context-contract,True
+native-format-name-contract,True
+host-family-diagnostic,True

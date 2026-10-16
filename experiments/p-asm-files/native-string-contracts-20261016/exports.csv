@@ -1,0 +1,35 @@
+function,status,index,native,reason
+__ftrace_vbprintk,refused,,,missing or annotated original image prototype
+__ftrace_vprintk,refused,,,missing or annotated original image prototype
+__trace_printk,refused,,,not one fixed printf contract
+_printk,refused,,,not one fixed printf contract
+_printk_deferred,refused,,,not one fixed printf contract
+alloc_workqueue_noprof,refused,,,not one fixed printf contract
+devm_alloc_workqueue_noprof,refused,,,not one fixed printf contract
+dump_stack_set_arch_desc,refused,,,not one fixed printf contract
+dynamic_dname,refused,,,not one fixed printf contract
+kasprintf,refused,,,not one fixed printf contract
+kvasprintf,exported,1,__ebpfos_native_string_1_kvasprintf,
+kvasprintf_const,refused,,,missing or annotated original image prototype
+panic,refused,,,not one fixed printf contract
+scnprintf,refused,,,not one fixed printf contract
+seq_buf_bprintf,exported,1,__ebpfos_native_string_1_seq_buf_bprintf,
+seq_buf_printf,refused,,,not one fixed printf contract
+seq_buf_vprintf,exported,1,__ebpfos_native_string_1_seq_buf_vprintf,
+seq_printf,refused,,,not one fixed printf contract
+seq_vprintf,exported,1,__ebpfos_native_string_1_seq_vprintf,
+set_worker_desc,refused,,,not one fixed printf contract
+shrinker_alloc,refused,,,not one fixed printf contract
+snprintf,refused,,,not one fixed printf contract
+sprintf,refused,,,not one fixed printf contract
+super_setup_bdi_name,refused,,,not one fixed printf contract
+trace_seq_bprintf,exported,1,__ebpfos_native_string_1_trace_seq_bprintf,
+trace_seq_printf,refused,,,not one fixed printf contract
+trace_seq_vprintf,exported,1,__ebpfos_native_string_1_trace_seq_vprintf,
+vpanic,refused,,,missing ordinary complete native C body
+vprintk,refused,,,missing or annotated original image prototype
+vprintk_deferred,refused,,,missing or annotated original image prototype
+vprintk_emit,exported,3,__ebpfos_native_string_3_vprintk_emit,
+vscnprintf,refused,,,missing or annotated original image prototype
+vsnprintf,exported,2,__ebpfos_native_string_2_vsnprintf,
+vsprintf,refused,,,missing or annotated original image prototype

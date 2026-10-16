@@ -1,0 +1,2 @@
+rule,annotations,exports,host_controls,native_pairs,differences,extra_native_instructions,forwarders,scheduler_advanced,scheduler_admitted,linked_in_place_before,linked_in_place_after,scope
+Clang printf annotation to additional stock __str interface,34,8,17,16384,0,0,0,pending,pending,237,237,adapter-family step; actual scheduler verifier and RT switch pending
