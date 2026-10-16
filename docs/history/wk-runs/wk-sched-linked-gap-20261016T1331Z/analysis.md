@@ -1,3 +1,5 @@
+**Updated after the completed121809 census:** [current572-function ranking and RT intake](current-121809/analysis.md). The initial table below retains the110548 baseline; current own-admitted/unlinked is118, with15 new production logic admissions,12 already linked.
+
 # Compiled scheduler functions still outside the switch
 
 **235/827 scheduler functions linked in place;277 across all modules.807 compile;572 compiled originals remain unlinked.** `wake_up_if_idle` is the latest1 logic arrival,0 forwarders. SCH's two RT-framework KVM arms each admit/link/restore277 with0 cold/controller errors;4,174 entry-byte checks match. All276 entries from its actual SCH276 predecessor remain identical; RT packet-cleanup276 is a separate resident/image cohort. Individual hits and current per-call cost remain unmeasured. [Scope counts](counts.csv), [SCH measured source](../../../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md).
