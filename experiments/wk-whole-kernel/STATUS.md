@@ -6,10 +6,10 @@
 |---|---|---|---|
 | Target kernel/sched | **235/827**;190 logic/42 instrumentation/3 forwarders | 58 originals observed (272-entry cohort) | Current unmeasured; task_woken_rt:80→150/140ns (224 cohort) |
 | VFS core fs/*.c | **5/1,684** | 4 observed (272-entry cohort) | Unmeasured per function |
-| Whole image (same scoped switch) | **277/20,965**;235 scheduler/42 other modules | 88 observed (272-entry cohort) | Current unmeasured; older separate memory entry30→40/30ns |
+| Whole image (same scoped switch) | **277/20,965**;235 scheduler/42 other modules | 88 observed (272-entry cohort) | Current unmeasured; separate EV18 one-entry memory:30→40ns prev/30→30ns next |
 | BusyBox paths | **69/1,012** | 56 members observed (272-entry cohort) | Unmeasured per function |
 
-Latest switch:277 linked/235 scheduler;1 logic arrival since276,0 wrappers/0 losses.4,174 entry checks pass; current277 hits/costs unmeasured. EV272 full workload observes88 total/58 scheduler/56 canonical BusyBox/4 VFS. [Compiled-but-unlinked ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/analysis.md), [EV272 raw replay](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev13-readback.md). [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest switch:277 linked/235 scheduler;1 logic arrival since276,0 wrappers/0 losses.4,174 entry checks pass; current277 hits/costs unmeasured. EV272 full workload observes88 total/58 scheduler/56 canonical BusyBox/4 VFS. [Compiled-but-unlinked ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/analysis.md), [EV272 raw replay](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev13-readback.md). [Current full-source memory price scope](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev18-readback.md). [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
