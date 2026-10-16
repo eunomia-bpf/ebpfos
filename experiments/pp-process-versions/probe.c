@@ -67,7 +67,7 @@ static struct file *current_view(const struct ebpfos_function_view **view)
  struct file *file=ebpfos_function_view_get(PP_PROCESS_VIEW_FD);
  if(IS_ERR(file))return file;
  *view=ebpfos_function_view_data(file);
- if((*view)->count!=1 || (*view)->members[0].native_function!=split_native_id){fput(file);return ERR_PTR(-EPROTOTYPE);}
+ if((*view)->count<1 || (*view)->members[0].native_function!=split_native_id){fput(file);return ERR_PTR(-EPROTOTYPE);}
  return file;
 }
 static int create_view(const struct pp_select *request)
@@ -100,6 +100,20 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
 {
  struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
 #ifdef PP_PROCESS_VIEWS
+ if(command==PP_VIEW_BATCH_CREATE){
+  struct pp_view_batch batch;struct ebpfos_function_view_source sources[2];
+  struct btf *types;int fd;unsigned i;
+  if(!capable(CAP_SYS_ADMIN))return -EPERM;
+  if(copy_from_user(&batch,(void __user*)arg,sizeof(batch)))return -EFAULT;
+  types=((struct btf *(*)(void))btf_address)();
+  if(IS_ERR_OR_NULL(types))return -EINVAL;
+  for(i=0;i<2;i++)sources[i]=(struct ebpfos_function_view_source){batch.sources[i].program,batch.sources[i].native_function,batch.sources[i].compiled_function};
+  fd=ebpfos_function_view_open_pure(sources,2,batch.sources[0].version,BPF_PROG_TYPE_RAW_TRACEPOINT,types);
+  if(fd<0)return fd;
+  batch.descriptor=fd;
+  if(copy_to_user((void __user*)arg,&batch,sizeof(batch))){close_fd(fd);return -EFAULT;}
+  return 0;
+ }
  if(command==PP_VIEW_CREATE){
   struct pp_view_create create;int fd;
   if(!capable(CAP_SYS_ADMIN))return -EPERM;

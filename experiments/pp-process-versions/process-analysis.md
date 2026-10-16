@@ -1,5 +1,8 @@
 # Process tables and independent evolution
 
+The [lifetime follow-up](ownership-analysis.md) checks the last-mapping owner,
+partial preparation and failed response copying with the same process phases.
+
 Two BusyBox groups now select immutable function tables through their own
 inherited descriptor tables. They use the same open device file and also
 fresh opens; the device file no longer selects a policy. Each new mapping
@@ -36,6 +39,7 @@ This uses no new task field, fork hook, context-switch hook or verifier rule.
 The diagnostic consumer uses descriptor127 and one typed policy slot; those
 choices are outside the generic table interface.
 
+The [object extract](process-data/objects.csv) records unchanged bytes.
 Both programs are the unchanged objects from the preceding original-Linux-IR
 run: deny is original special_mapping_split, allow is the intentional policy
 for fixture-private pages. Both are freshly verified; no verifier verdict is

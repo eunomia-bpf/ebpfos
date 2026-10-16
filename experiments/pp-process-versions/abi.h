@@ -13,3 +13,10 @@ struct pp_view_create {
  __s32 descriptor;
  __u32 reserved;
 };
+
+#define PP_VIEW_BATCH_CREATE 0x505004
+struct pp_view_batch {
+ struct pp_select sources[2];
+ __s32 descriptor;
+ __u32 reserved;
+};
