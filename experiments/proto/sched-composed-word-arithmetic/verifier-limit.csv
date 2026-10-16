@@ -1,0 +1,2 @@
+subprogram_cap,upstream_parent_cap,new_limit_changes,upstream_cap_replay,address,bytes,instruction
+2048,256,0,False,18446744071584204290,483d00080000,"cmp    $0x800,%rax"

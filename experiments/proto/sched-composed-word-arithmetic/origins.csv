@@ -1,0 +1,99 @@
+function,form,origin,instructions
+cputime_adjust,base,call boundary,2
+cputime_adjust,base,frame/register save/return,13
+cputime_adjust,base,integer arithmetic or register copy,90
+cputime_adjust,base,ordinary JIT entry/patch slots,4
+cputime_adjust,base,retained failure,2
+cputime_adjust,base,source or arithmetic or safety branch,19
+cputime_adjust,base,source or arithmetic or safety condition,16
+cputime_adjust,base,spill or reload,14
+cputime_adjust,base,word extraction or source shift,17
+cputime_adjust,composed,32-bit move with zero extension,2
+cputime_adjust,composed,call boundary,2
+cputime_adjust,composed,frame/register save/return,29
+cputime_adjust,composed,integer arithmetic or register copy,179
+cputime_adjust,composed,ordinary JIT entry/patch slots,4
+cputime_adjust,composed,ordinary word divide,5
+cputime_adjust,composed,retained failure,2
+cputime_adjust,composed,source or arithmetic or safety branch,50
+cputime_adjust,composed,source or arithmetic or safety condition,39
+cputime_adjust,composed,spill or reload,20
+cputime_adjust,composed,word extraction or source shift,30
+cputime_adjust,move,32-bit move with zero extension,8
+cputime_adjust,move,call boundary,2
+cputime_adjust,move,frame/register save/return,29
+cputime_adjust,move,integer arithmetic or register copy,174
+cputime_adjust,move,ordinary JIT entry/patch slots,4
+cputime_adjust,move,ordinary word divide,5
+cputime_adjust,move,retained failure,2
+cputime_adjust,move,source or arithmetic or safety branch,50
+cputime_adjust,move,source or arithmetic or safety condition,39
+cputime_adjust,move,spill or reload,23
+cputime_adjust,move,word extraction or source shift,18
+cputime_adjust,allocated,32-bit move with zero extension,2
+cputime_adjust,allocated,call boundary,2
+cputime_adjust,allocated,frame/register save/return,29
+cputime_adjust,allocated,integer arithmetic or register copy,179
+cputime_adjust,allocated,ordinary JIT entry/patch slots,4
+cputime_adjust,allocated,ordinary word divide,5
+cputime_adjust,allocated,retained failure,2
+cputime_adjust,allocated,source or arithmetic or safety branch,50
+cputime_adjust,allocated,source or arithmetic or safety condition,39
+cputime_adjust,allocated,spill or reload,20
+cputime_adjust,allocated,word extraction or source shift,30
+cputime_adjust,late,32-bit move with zero extension,6
+cputime_adjust,late,call boundary,2
+cputime_adjust,late,frame/register save/return,29
+cputime_adjust,late,integer arithmetic or register copy,179
+cputime_adjust,late,ordinary JIT entry/patch slots,4
+cputime_adjust,late,ordinary word divide,5
+cputime_adjust,late,retained failure,2
+cputime_adjust,late,source or arithmetic or safety branch,50
+cputime_adjust,late,source or arithmetic or safety condition,39
+cputime_adjust,late,spill or reload,20
+cputime_adjust,late,word extraction or source shift,22
+vruntime_eligible,base,32-bit move with zero extension,1
+vruntime_eligible,base,frame/register save/return,13
+vruntime_eligible,base,integer arithmetic or register copy,109
+vruntime_eligible,base,ordinary JIT entry/patch slots,4
+vruntime_eligible,base,retained failure,1
+vruntime_eligible,base,source or arithmetic or safety branch,26
+vruntime_eligible,base,source or arithmetic or safety condition,17
+vruntime_eligible,base,spill or reload,4
+vruntime_eligible,base,word extraction or source shift,14
+vruntime_eligible,composed,32-bit move with zero extension,1
+vruntime_eligible,composed,frame/register save/return,13
+vruntime_eligible,composed,integer arithmetic or register copy,109
+vruntime_eligible,composed,ordinary JIT entry/patch slots,4
+vruntime_eligible,composed,retained failure,1
+vruntime_eligible,composed,source or arithmetic or safety branch,26
+vruntime_eligible,composed,source or arithmetic or safety condition,17
+vruntime_eligible,composed,spill or reload,4
+vruntime_eligible,composed,word extraction or source shift,14
+vruntime_eligible,move,32-bit move with zero extension,5
+vruntime_eligible,move,frame/register save/return,13
+vruntime_eligible,move,integer arithmetic or register copy,102
+vruntime_eligible,move,ordinary JIT entry/patch slots,4
+vruntime_eligible,move,retained failure,1
+vruntime_eligible,move,source or arithmetic or safety branch,26
+vruntime_eligible,move,source or arithmetic or safety condition,17
+vruntime_eligible,move,spill or reload,2
+vruntime_eligible,move,word extraction or source shift,6
+vruntime_eligible,allocated,32-bit move with zero extension,1
+vruntime_eligible,allocated,frame/register save/return,13
+vruntime_eligible,allocated,integer arithmetic or register copy,109
+vruntime_eligible,allocated,ordinary JIT entry/patch slots,4
+vruntime_eligible,allocated,retained failure,1
+vruntime_eligible,allocated,source or arithmetic or safety branch,26
+vruntime_eligible,allocated,source or arithmetic or safety condition,17
+vruntime_eligible,allocated,spill or reload,4
+vruntime_eligible,allocated,word extraction or source shift,14
+vruntime_eligible,late,32-bit move with zero extension,5
+vruntime_eligible,late,frame/register save/return,13
+vruntime_eligible,late,integer arithmetic or register copy,109
+vruntime_eligible,late,ordinary JIT entry/patch slots,4
+vruntime_eligible,late,retained failure,1
+vruntime_eligible,late,source or arithmetic or safety branch,26
+vruntime_eligible,late,source or arithmetic or safety condition,17
+vruntime_eligible,late,spill or reload,4
+vruntime_eligible,late,word extraction or source shift,6

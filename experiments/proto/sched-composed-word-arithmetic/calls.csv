@@ -1,0 +1,11 @@
+function,form,callee,offset,instruction
+cputime_adjust,base,_raw_spin_lock_irqsave,64,call   0xffffffff815da9b0
+cputime_adjust,base,_raw_spin_unlock_irqrestore,600,call   0xffffffff815da9e0
+cputime_adjust,composed,_raw_spin_lock_irqsave,64,call   0xffffffff815da9b0
+cputime_adjust,composed,_raw_spin_unlock_irqrestore,1153,call   0xffffffff815da9e0
+cputime_adjust,move,_raw_spin_lock_irqsave,64,call   0xffffffff815da9b0
+cputime_adjust,move,_raw_spin_unlock_irqrestore,1116,call   0xffffffff815da9e0
+cputime_adjust,allocated,_raw_spin_lock_irqsave,64,call   0xffffffff815da9b0
+cputime_adjust,allocated,_raw_spin_unlock_irqrestore,1153,call   0xffffffff815da9e0
+cputime_adjust,late,_raw_spin_lock_irqsave,64,call   0xffffffff815da9b0
+cputime_adjust,late,_raw_spin_unlock_irqrestore,1129,call   0xffffffff815da9e0

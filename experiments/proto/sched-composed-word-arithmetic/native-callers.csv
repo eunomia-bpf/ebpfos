@@ -1,0 +1,19 @@
+function,caller,address,bytes,instruction,target
+vruntime_eligible,yield_task_fair,18446744071580997312,e89b350600,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,sysrq_sched_debug_show,18446744071581403448,e823030000,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,entity_eligible,18446744071581404237,e90e000000,jmp    ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+cputime_adjust,do_task_stat,18446744071581802568,e8f30b0000,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+cputime_adjust,do_task_stat,18446744071581802637,e8ae0b0000,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+cputime_adjust,thread_group_cputime_adjusted,18446744071581804813,e82e030000,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+cputime_adjust,task_cputime_adjusted,18446744071581804896,e8db020000,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+cputime_adjust,wait_consider_task,18446744071582023342,e88dadfcff,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+cputime_adjust,getrusage,18446744071582025119,e89ca6fcff,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+cputime_adjust,getrusage,18446744071582025315,e8d8a5fcff,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632
+vruntime_eligible,dequeue_entities,18446744071582231571,e84860f3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,can_migrate_task,18446744071582242666,e8f134f3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,pick_next_entity,18446744071582244204,e8ef2ef3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,pick_next_entity,18446744071582244245,e8c62ef3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,pick_next_entity,18446744071582244322,e8792ef3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,pick_next_entity,18446744071582244367,e84c2ef3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+vruntime_eligible,pick_next_entity,18446744071582244384,e83b2ef3ff,call   ffffffff81270c60 <vruntime_eligible>,18446744071581404256
+cputime_adjust,__x64_sys_times,18446744071582409280,e8fbc9f6ff,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632

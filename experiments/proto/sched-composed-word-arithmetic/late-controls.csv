@@ -1,0 +1,10 @@
+control,expected,selected,machine_verified
+adjacent-self,1,1,True
+adjacent-r2,1,1,True
+left31,0,0,True
+right31,0,0,True
+signed-right,0,0,True
+intervening-write,0,0,True
+intervening-read,0,0,True
+v1,0,0,True
+disabled-alu32,0,0,True

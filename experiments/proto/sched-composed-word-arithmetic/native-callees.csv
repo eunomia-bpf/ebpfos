@@ -1,0 +1,29 @@
+function,address,bytes,instruction
+_raw_spin_lock_irqsave,18446744071584983472,f30f1efa,endbr64
+_raw_spin_lock_irqsave,18446744071584983476,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+_raw_spin_lock_irqsave,18446744071584983481,53,push   %rbx
+_raw_spin_lock_irqsave,18446744071584983482,9c,pushf
+_raw_spin_lock_irqsave,18446744071584983483,5b,pop    %rbx
+_raw_spin_lock_irqsave,18446744071584983484,fa,cli
+_raw_spin_lock_irqsave,18446744071584983485,65ff0568168000,incl   %gs:0x801668(%rip)        # ffffffff81ddc02c <__preempt_count>
+_raw_spin_lock_irqsave,18446744071584983492,b901000000,"mov    $0x1,%ecx"
+_raw_spin_lock_irqsave,18446744071584983497,31c0,"xor    %eax,%eax"
+_raw_spin_lock_irqsave,18446744071584983499,f00fb10f,"lock cmpxchg %ecx,(%rdi)"
+_raw_spin_lock_irqsave,18446744071584983503,7505,jne    ffffffff815da9d6 <_raw_spin_lock_irqsave+0x26>
+_raw_spin_lock_irqsave,18446744071584983505,4889d8,"mov    %rbx,%rax"
+_raw_spin_lock_irqsave,18446744071584983508,5b,pop    %rbx
+_raw_spin_lock_irqsave,18446744071584983509,c3,ret
+_raw_spin_lock_irqsave,18446744071584983510,89c6,"mov    %eax,%esi"
+_raw_spin_lock_irqsave,18446744071584983512,e833000000,call   ffffffff815daa10 <queued_spin_lock_slowpath>
+_raw_spin_lock_irqsave,18446744071584983517,ebf2,jmp    ffffffff815da9d1 <_raw_spin_lock_irqsave+0x21>
+_raw_spin_unlock_irqrestore,18446744071584983520,f30f1efa,endbr64
+_raw_spin_unlock_irqrestore,18446744071584983524,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+_raw_spin_unlock_irqrestore,18446744071584983529,c60700,"movb   $0x0,(%rdi)"
+_raw_spin_unlock_irqrestore,18446744071584983532,0fbae609,"bt     $0x9,%esi"
+_raw_spin_unlock_irqrestore,18446744071584983536,7301,jae    ffffffff815da9f3 <_raw_spin_unlock_irqrestore+0x13>
+_raw_spin_unlock_irqrestore,18446744071584983538,fb,sti
+_raw_spin_unlock_irqrestore,18446744071584983539,65ff0d32168000,decl   %gs:0x801632(%rip)        # ffffffff81ddc02c <__preempt_count>
+_raw_spin_unlock_irqrestore,18446744071584983546,7401,je     ffffffff815da9fd <_raw_spin_unlock_irqrestore+0x1d>
+_raw_spin_unlock_irqrestore,18446744071584983548,c3,ret
+_raw_spin_unlock_irqrestore,18446744071584983549,e81e67c2ff,call   ffffffff81201120 <preempt_schedule_thunk>
+_raw_spin_unlock_irqrestore,18446744071584983554,c3,ret

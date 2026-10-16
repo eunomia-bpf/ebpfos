@@ -1,0 +1,5 @@
+function,mov32_selections,same_embedded_ir_ignoring_predecessor_comments,stage,same_other_machine_opcodes
+cputime_adjust,6,True,,
+vruntime_eligible,4,True,,
+cputime_adjust,4,True,post-allocation,True
+vruntime_eligible,4,True,post-allocation,True

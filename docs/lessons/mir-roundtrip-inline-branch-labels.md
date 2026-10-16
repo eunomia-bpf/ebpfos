@@ -1,8 +1,10 @@
 # An unmodified machine-file round trip can lose an inline branch label
 
-An instruction-selection prototype must first reproduce normal executable
-sections when restarted from LLVM machine IR. A failure in that control does
-not establish a defect in the proposed transformation.
+An instruction-selection prototype must first compare normal emission with
+an unchanged restart from LLVM machine IR. An assembly failure in that control
+does not establish a defect in the proposed transformation. If emitted bytes
+differ, account for the difference and load the unchanged restart as the paired
+control before attributing a later instruction change.
 
 ## What happened
 
@@ -36,3 +38,17 @@ crediting an instruction delta, compare normal emission with an unmodified
 restart. Preserve the actual failure and the original branch. This records
 the compiler transport limit and changes no verifier rule, budget or source
 completion policy.
+
+## After-allocation restart permuted spill offsets
+
+The October 16 [composed word-arithmetic prototype](../../experiments/proto/sched-composed-word-arithmetic/analysis.md)
+also finds a successful, non-identical restart. Stopping after `virtregrewriter`
+and resuming changes nine cputime and four scalar-fixture spill offsets while
+vruntime remains exact. All other BPF bytes match under a bijective aligned
+eight-byte spill-slot permutation. The unchanged allocated scheduler objects
+load separately and preserve instruction/stack counts; they supply the paired
+baseline for the late selection. No identical-byte claim is made for those two
+restarts. Source-IR serialization also reverses printed predecessor comments;
+retained diffs show unchanged instructions/metadata after only that comment
+normalization. Do not generalize either observed normalization to an arbitrary
+frame or opcode difference. Raw: `results/proto-sched-composed-word-arithmetic-20261016-01/`.

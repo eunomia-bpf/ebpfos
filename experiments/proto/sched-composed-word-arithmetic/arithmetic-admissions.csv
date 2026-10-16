@@ -1,0 +1,4 @@
+arm,result,slots,verified,jit_bytes,btf_id
+composed,0,205,435,866,13
+move,0,203,432,830,13
+late,0,204,433,860,13

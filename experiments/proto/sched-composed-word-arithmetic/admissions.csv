@@ -1,0 +1,11 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes,function,arm
+cputime_adjust-base,0,2,2,138,7933,702,cputime_adjust,base
+cputime_adjust-composed,0,2,2,274,9026,1255,cputime_adjust,composed
+cputime_adjust-move,0,2,2,265,9016,1218,cputime_adjust,move
+cputime_adjust-allocated,0,2,2,274,9026,1255,cputime_adjust,allocated
+cputime_adjust-late,0,2,2,270,9021,1231,cputime_adjust,late
+vruntime_eligible-base,0,0,2,94,114,760,vruntime_eligible,base
+vruntime_eligible-composed,0,0,2,94,114,760,vruntime_eligible,composed
+vruntime_eligible-move,0,0,2,81,101,709,vruntime_eligible,move
+vruntime_eligible-allocated,0,0,2,94,114,760,vruntime_eligible,allocated
+vruntime_eligible-late,0,0,2,90,110,739,vruntime_eligible,late
