@@ -482,3 +482,11 @@ ranks source users separately from WK barrier and closure counts.
 refusal. It reports the innermost failed BTF/debug comparison (type, kind,
 name and size), without changing compatibility or export decisions. See the
 [complete124-reference comparison](../../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md).
+
+Explicit pointer-sized C callback unions retain each complete source prototype.
+The planner requests every distinct member; the consumer requires every typed
+status entry and tries the next only on a pre-invocation prototype mismatch.
+Successful zero/error results exit immediately. Independent conflicting views,
+unknown members and retained CFI bundles refuse. See the [whole signature-conflict
+group check](../../../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md);
+provider requests grant neither registration nor verifier admission.

@@ -8,13 +8,20 @@ struct CheckedIndirectSites {
   struct Call {CallInst *instruction;unsigned prototype;};
   struct Reference {Use *use;Function *target;unsigned prototype;};
   SmallVector<Call,32> calls;
+  std::map<CallInst *,SmallVector<unsigned,2>> unionPrototypes;
   SmallVector<Reference,32> references;
   explicit CheckedIndirectSites(Analysis &source) {
     CheckedCallPrototypes prototypes(source);
     for(auto &f:source.m)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallInst>(&i);call && !call->isInlineAsm() && !function(call->getCalledOperand()) &&
           !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call))
-        calls.push_back({call,prototypes.get(call)});
+      {
+        unsigned prototype=prototypes.get(call);calls.push_back({call,prototype});
+        if(!prototype) {
+          auto alternatives=prototypes.values.unionAlternatives(call);
+          if(!alternatives.empty())unionPrototypes.emplace(call,std::move(alternatives));
+        }
+      }
       for(auto &operand:i.operands())if(auto *target=function(operand);target && !target->isIntrinsic()) {
         if(auto *call=dyn_cast<CallBase>(&i);call && &operand==&call->getCalledOperandUse())continue;
         references.push_back({&operand,target,source.prototype(target)});
@@ -40,6 +47,9 @@ struct CheckedIndirectRequests:PassInfoMixin<CheckedIndirectRequests> {
       ebpfos::CheckedDispatch dispatch(native,types,true);
       for(auto &[call,prototype]:sites.calls)
         if(prototype && ebpfos::CheckedDispatch::canReplace(*call,true))dispatch.entry(call->getFunctionType(),prototype);
+      for(auto &[call,prototypes]:sites.unionPrototypes)
+        if(ebpfos::CheckedDispatch::canReplace(*call,true))for(unsigned prototype:prototypes)
+          dispatch.entry(call->getFunctionType(),prototype);
       for(auto &[use,target,prototype]:sites.references)if(prototype)dispatch.reference(*target,prototype);
       requests=dispatch.requests();
     }

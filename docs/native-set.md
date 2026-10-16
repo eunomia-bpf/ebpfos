@@ -1103,3 +1103,11 @@ scheduler getters (13 source callers/14 uses). The same existing exporter
 emits124/124 on matching canonical IR/BTF and0/124 on that P native IR. P must
 repair native source/layout compatibility before provider generation and
 registration; no metadata-only declaration or prototype relaxation supplies it.
+
+Callback-union entries (2026-10-16): `__ebpfos_checked_status_p102` and
+`__ebpfos_checked_status_p104` use the existing generated L1 checked-status
+mechanism with separate complete mutable/const prototypes. No stock helper
+performs the same typed returning kernel-call dispatch. Request registration
+through P; both are absent from the measured image. [Per-entry choices and
+checks](../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md),
+[two-entry request delta](../experiments/sc-static-calls/union-call-types-20261016.requests.json).

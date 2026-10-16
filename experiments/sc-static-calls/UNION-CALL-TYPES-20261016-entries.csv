@@ -1,0 +1,3 @@
+entry,prototype,result,parameters,choice,stock_equivalent
+__ebpfos_checked_status_p102,102,i16,ptr;ptr;i32,existing checked-status L1 generator; new registration required,none: ordinary helpers do not perform this typed returning kernel call
+__ebpfos_checked_status_p104,104,i16,ptr;ptr;i32,existing checked-status L1 generator; new registration required,none: ordinary helpers do not perform this typed returning kernel call

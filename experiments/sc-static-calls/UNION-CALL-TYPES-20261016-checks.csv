@@ -1,0 +1,128 @@
+check,return_code,stdout,scope
+union-source,0,"{""admitted"":0,""controls"":39,""kvm"":false,""union_sites"":3}",host diagnostic; no KVM
+union64,0,"{""controls"":7,""entries"":[""__ebpfos_checked_status_p6"",""__ebpfos_checked_status_p7""],""failure_exits"":1,""indirect"":0,""kvm"":false,""result_bits"":64,""typed_calls"":2}",host diagnostic; no KVM
+union16,0,"{""controls"":7,""entries"":[""__ebpfos_checked_status_p7"",""__ebpfos_checked_status_p8""],""failure_exits"":1,""indirect"":0,""kvm"":false,""result_bits"":16,""typed_calls"":2}",host diagnostic; no KVM
+prior-controls,0,checked_dispatch_controls=369 cases=11 host_only=1,host diagnostic; no KVM
+union64-host,0,pairs=2048 zero_differences=1 invalid_targets=3 exactly_one_target=1 error_results_do_not_retry=1 guard=model kvm=0,host diagnostic; no KVM
+union16-host,0,pairs=2048 zero_differences=1 invalid_targets=3 exactly_one_target=1 error_results_do_not_retry=1 guard=model kvm=0,host diagnostic; no KVM
+union64-bpf-codegen,0,,host diagnostic; no KVM
+union16-bpf-codegen,0,,host diagnostic; no KVM
+qualifier-cfi,0,,host diagnostic; no KVM
+baseline-production-group,0,"{
+  ""advanced_addresses"": 0,
+  ""advanced_calls"": 5,
+  ""calls"": [
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/regset.c"",
+      ""function"": ""__regset_get"",
+      ""instruction"": 40,
+      ""line"": 23,
+      ""prototype"": 0,
+      ""status"": ""unchanged""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/bpf/helpers.c"",
+      ""function"": ""bpf_rbtree_add"",
+      ""instruction"": 69,
+      ""line"": 2655,
+      ""prototype"": 0,
+      ""status"": ""unchanged""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/ebpfos/typed_entry.c"",
+      ""function"": ""ebpfos_component_context_call"",
+      ""instruction"": 56,
+      ""line"": 75,
+      ""prototype"": 0,
+      ""status"": ""unchanged""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""entry"": ""__ebpfos_checked_status_p8547"",
+      ""failure_exit"": ""stock_exception"",
+      ""file"": ""kernel-src/lib/kobject.c"",
+      ""function"": ""internal_create_group"",
+      ""instruction"": 39,
+      ""line"": 56,
+      ""prototype"": 8547,
+      ""status"": ""checked_dispatch""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""internal_create_group"",
+      ""instruction"": 57,
+      ""line"": 37,
+      ""prototype"": 0,
+      ""status"": ""unchanged""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""entry"": ""__ebpfos_checked_status_p7647"",
+      ""failure_exit"": ""stock_exception"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""internal_create_group"",
+      ""instruction"": 70,
+      ""line"": 43,
+      ""prototype"": 7647,
+      ""status"": ""checked_dispatch""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""internal_create_group"",
+      ""instruction"": 186,
+      ""line"": 69,
+      ""prototype"": 0,
+      ""status"": ""unchanged""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""entry"": ""__ebpfos_checked_status_p7647"",
+      ""failure_exit"": ""stock_exception"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""internal_create_group"",
+      ""instruction"": 251,
+      ""line"": 102,
+      ""prototype"": 7647,
+      ""status"": ""checked_dispatch""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""entry"": ""__ebpfos_checked_status_p8539"",
+      ""failure_exit"": ""stock_exception"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""internal_create_group"",
+      ""instruction"": 265,
+      ""line"": 108,
+      ""prototype"": 8539,
+      ""status"": ""checked_dispatch""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""sysfs_group_change_owner"",
+      ""instruction"": 81,
+      ""line"": 522,
+      ""prototype"": 0,
+      ""status"": ""unchanged""
+    },
+    {
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""entry"": ""__ebpfos_checked_status_p7647"",
+      ""failure_exit"": ""stock_exception"",
+      ""file"": ""kernel-src/fs/sysfs/group.c"",
+      ""function"": ""sysfs_group_change_owner"",
+      ""instruction"": 129,
+      ""line"": 546,
+      ""prototype"": 7647,
+      ""status"": ""checked_dispatch""
+    }
+  ],
+  ""group_size"": 5,
+  ""references"": [],
+  ""registered"": false
+}",host diagnostic; no KVM

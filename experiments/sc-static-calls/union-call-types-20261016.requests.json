@@ -1,0 +1,24 @@
+{
+  "checked_status": true,
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 102,
+      "result": "i16"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 104,
+      "result": "i16"
+    }
+  ],
+  "references": []
+}

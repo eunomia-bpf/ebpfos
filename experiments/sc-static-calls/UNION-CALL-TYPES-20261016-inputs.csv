@@ -1,0 +1,7 @@
+path,bytes,sha256
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-04/vmlinux,71886856,89bcf8846eac5a1489b03b50e4a7ceebc9a9f924464cb06f87a571ef5d98698f
+/workspaces/repository/experiments/p-asm-files/native-register-class-20261015.def,600175,efa429bb573a66eda40d6a320d31908a59ffa5ab3816726f123a79b74ce29fb0
+/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv,1968102,8d4814d34b01ea7639bc52f9ee79b8be09060aa9fc984b1dd1c3586770a9d05b
+/workspaces/repository/experiments/sc-static-calls/union-call-types-20261016.combined.requests.json,182813,fabaec9e87ce4ee15db4902cb58b7bdde86b1802e9fb27d96a95eb9f49a60956

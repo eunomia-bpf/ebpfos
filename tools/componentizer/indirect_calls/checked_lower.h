@@ -144,6 +144,34 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     }
     for(auto &[old,prototype]:calls) {
       auto row=source.site(old);row["prototype"]=prototype;
+      if(auto found=sites.unionPrototypes.find(old);!prototype && found!=sites.unionPrototypes.end()) {
+        SmallVector<Function *,2> entries;json::Array prototypes,names;
+        ebpfos::CheckedDispatchABI layout(old->getFunctionType(),true);
+        for(unsigned alternative:found->second) {
+          Function *entry=nullptr;auto *p=source.btf.type(alternative);
+          bool complete=layout.valid && p && btf_is_func_proto(p) && btf_vlen(p)==old->arg_size();
+          if(complete)for(unsigned i:layout.scalars)
+            complete &= !StringRef(btf__name_by_offset(source.btf.data,btf_params(p)[i].name_off)).contains("__");
+          sourceDebug.supported=true;
+          auto *signature=complete ? dyn_cast_or_null<DISubroutineType>(sourceDebug.get(alternative)) : nullptr;
+          if(signature && sourceDebug.supported) {
+            auto *expected=layout.signature(signature,debug);
+            for(auto &name:safeEntries(alternative))
+              if((entry=import(name,layout.nativeType(),expected,alternative,&layout)))break;
+          }
+          if(!entry){entries.clear();break;}
+          entries.push_back(entry);prototypes.push_back(alternative);names.push_back(entry->getName());
+        }
+        auto *owner=old->getFunction();
+        unsigned trap=terminal && (!unwinder || callbackReachable.contains(owner)) ? terminal : 0;
+        if(!entries.empty() && ebpfos::CheckedDispatch::replaceAlternatives(*old,entries,
+             trap ? nullptr : exception(),trap)) {
+          ++advanced;row["status"]="checked_union_dispatch";row["prototypes"]=std::move(prototypes);
+          row["entries"]=std::move(names);row["failure_exit"]=trap ? "terminal_instruction" : "stock_exception";
+          failureOwners.insert(owner);
+        } else row["status"]="unchanged";
+        callRows.push_back(std::move(row));continue;
+      }
       Function *entry=nullptr;
       auto &safeNames=safeEntries(prototype);
       bool status=!safeNames.empty();

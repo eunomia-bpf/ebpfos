@@ -106,6 +106,54 @@ struct CheckedDebugPointers {
       fields(element,at%stride,result,depth+1);
     }
   }
+  // A pointer-sized C union can explicitly declare several callback types
+  // for the same cell. Keep that witness separate from conflicting views of
+  // an SSA value or unrelated records with the same physical representation.
+  bool callbackUnion(DIType *type,uint64_t at,std::set<DIType *> &result,unsigned depth=0) {
+    auto *plain=unqualified(type);if(!plain || depth>16)return false;
+    auto *record=dyn_cast<DICompositeType>(plain);
+    uint64_t width=source.m.getDataLayout().getPointerSizeInBits(0),size=plain->getSizeInBits();
+    if(!record || record->isForwardDecl() || at>size || width>size-at)return false;
+    if(record->getTag()==dwarf::DW_TAG_union_type && !at && size==width) {
+      std::set<DIType *> members;
+      for(auto *element:record->getElements()) {
+        auto *member=dyn_cast<DIDerivedType>(element);
+        auto *p=member ? pointer(member->getBaseType()) : nullptr;
+        if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||
+           member->isBitField() || member->getOffsetInBits() || member->getSizeInBits()!=width ||
+           !p || !isa_and_nonnull<DISubroutineType>(unqualified(p->getBaseType())))return false;
+        members.insert(member->getBaseType());
+      }
+      if(members.size()<2)return false;
+      result.insert(members.begin(),members.end());return true;
+    }
+    if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+    bool found=false;
+    for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element)) {
+      if(member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() || member->isBitField())continue;
+      uint64_t start=member->getOffsetInBits(),span=member->getSizeInBits();
+      if(start>size || span>size-start || at<start || at-start>span || width>span-(at-start))continue;
+      found |= callbackUnion(member->getBaseType(),at-start,result,depth+1);
+    }
+    return found;
+  }
+  std::set<DIType *> unionSignatures(Value *value,Instruction *use) {
+    std::set<DIType *> result;
+    auto *load=dyn_cast<LoadInst>(value->stripPointerCastsAndAliases());
+    if(!load || load->isAtomic() || load->getPointerAddressSpace())return result;
+    int64_t at=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),at,source.m.getDataLayout());
+    if(at<0 || uint64_t(at)>UINT64_MAX/8)return result;
+    for(auto *view:get(base,load)) {
+      auto *p=pointer(view);if(!p)continue;
+      std::set<DIType *> cells;fields(p->getBaseType(),uint64_t(at)*8,cells);
+      if(cells.empty())continue;
+      std::set<DIType *> members;
+      if(!callbackUnion(p->getBaseType(),uint64_t(at)*8,members))return {};
+      if(!result.empty() && result!=members)return {};
+      result=std::move(members);
+    }
+    return result;
+  }
   // Retain every overlapping source subobject; the caller must still
   // reconcile full callback graphs. This proves a type, never an extent.
   void subobjects(DIType *type,uint64_t at,uint64_t bits,

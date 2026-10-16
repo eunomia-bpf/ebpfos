@@ -18,7 +18,8 @@ int main(int argc,char **argv) {
   bool requireAlternatives=argc==6 && StringRef(argv[5])=="require-alternatives";
   bool requireStorage=argc==6 && StringRef(argv[5])=="require-storage";
   bool requireDecay=argc==6 && StringRef(argv[5])=="require-decay";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives && !requireStorage && !requireDecay)return 2;
+  bool requireUnion=argc==6 && StringRef(argv[5])=="require-union";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives && !requireStorage && !requireDecay && !requireUnion)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -48,6 +49,54 @@ int main(int argc,char **argv) {
       }
   }
   if(!selected.empty())return 2;
+  if(requireUnion) {
+    unsigned controls=0;DIBuilder debug(*module);
+    auto require=[&](bool condition){++controls;if(!condition)report_fatal_error("callback union control failed");};
+    for(auto *call:sites) {
+      require(!values.get(call));auto choices=values.unionAlternatives(call);require(choices.size()==2);
+      require(!values.samePrototype(choices[0],choices[1]));
+      auto *physical=call->getFunctionType();
+      call->mutateFunctionType(FunctionType::get(Type::getInt64Ty(c),physical->params(),false));
+      {CheckedPrototypeValues changed(source);require(changed.unionAlternatives(call).empty());}
+      call->mutateFunctionType(physical);
+      auto *target=call->getCalledOperand();call->setCalledOperand(PoisonValue::get(target->getType()));
+      {CheckedPrototypeValues changed(source);require(changed.unionAlternatives(call).empty());}
+      call->setCalledOperand(target);
+      SmallVector<Value *,8> args;for(auto &arg:call->args())args.push_back(arg.get());
+      SmallVector<Value *,1> inputs{ConstantInt::get(Type::getInt32Ty(c),7)};
+      OperandBundleDef bundle("kcfi",inputs);
+      auto *checked=CallInst::Create(physical,target,args,{bundle},"",call);
+      {CheckedPrototypeValues changed(source);require(changed.unionAlternatives(checked).empty());}
+      checked->eraseFromParent();
+      auto declarations=values.debugPointers.unionSignatures(target,call);require(declarations.size()==2);
+      auto *scope=call->getFunction()->getSubprogram();
+      auto *variable=debug.createAutoVariable(scope,"independent_callback",scope->getFile(),1,*declarations.begin());
+      auto *definition=debug.insertDbgValueIntrinsic(target,variable,debug.createExpression(),call->getDebugLoc(),call);
+      {CheckedPrototypeValues changed(source);require(changed.unionAlternatives(call).empty());}
+      definition->eraseFromParent();
+      // Same-sized physical layouts and unknown union members do not supply
+      // a declaration of two callable alternatives.
+      SmallVector<Metadata *,2> members;
+      for(auto *type:declarations)members.push_back(debug.createMemberType(scope,"member",scope->getFile(),1,
+        64,64,0,DINode::FlagZero,type));
+      auto *structure=debug.createStructType(scope,"separate_cells",scope->getFile(),1,128,64,
+        DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
+      std::set<DIType *> result;require(!values.debugPointers.callbackUnion(structure,0,result));
+      auto *oversized=debug.createUnionType(scope,"oversized_union",scope->getFile(),1,128,64,
+        DINode::FlagZero,debug.getOrCreateArray(members));
+      require(!values.debugPointers.callbackUnion(oversized,0,result));
+      members.push_back(debug.createMemberType(scope,"untyped",scope->getFile(),1,64,64,0,
+        DINode::FlagZero,debug.createPointerType(nullptr,64)));
+      auto *unknown=debug.createUnionType(scope,"unknown_union",scope->getFile(),1,64,64,
+        DINode::FlagZero,debug.getOrCreateArray(members));
+      require(!values.debugPointers.callbackUnion(unknown,0,result));
+      {CheckedPrototypeValues restored(source);require(restored.unionAlternatives(call)==choices);}
+      require(!verifyFunction(*call->getFunction(),&errs()));
+    }
+    debug.finalize();
+    outs()<<json::Value(json::Object{{"union_sites",int64_t(sites.size())},{"controls",controls},
+      {"admitted",0},{"kvm",false}})<<'\n';return 0;
+  }
   unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0,unknownEdges=0,mergeGroups=0;json::Array rows;
   unsigned strideRefusals=0,indexGroups=0,globalRefusals=0,globalFragments=0;
   unsigned layoutRefusals=0,layoutGroups=0,sameStrideConflicts=0;

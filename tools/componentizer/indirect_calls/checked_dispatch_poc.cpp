@@ -86,6 +86,25 @@ int main(int argc,char **argv) {
       SmallVector<unsigned,8> prototypes;for(auto *call:sites)prototypes.push_back(sourcePrototypes.at(call));
       for(unsigned i=0;i<sites.size();++i) {
         auto *old=sites[i];auto row=source.site(old);unsigned proto=prototypes[i];row["prototype"]=proto;
+        if(status && !proto)if(auto found=sourceSites.unionPrototypes.find(old);found!=sourceSites.unionPrototypes.end()) {
+          SmallVector<Function *,2> imports;json::Array choices,names;
+          for(unsigned alternative:found->second) {
+            auto *entry=dispatch.entry(old->getFunctionType(),alternative);
+            if(!entry){imports.clear();break;}
+            auto *import=module->getFunction(entry->getName());
+            if(!import)import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),*module);
+            import->setSection(".ksyms");imports.push_back(import);choices.push_back(alternative);names.push_back(entry->getName());
+          }
+          auto *abort=module->getFunction("bpf_throw");
+          if(!abort)abort=Function::Create(FunctionType::get(Type::getVoidTy(context),{Type::getInt64Ty(context)},false),
+            GlobalValue::ExternalLinkage,"bpf_throw",*module);
+          if(!abort->isDeclaration())abort->deleteBody();abort->setSection(".ksyms");
+          if(!imports.empty() && ebpfos::CheckedDispatch::replaceAlternatives(*old,imports,abort)) {
+            row["status"]="typed_union_dispatch_emitted";row["prototypes"]=std::move(choices);
+            row["entries"]=std::move(names);++changed;
+          } else {row["status"]="refused";++refused;}
+          rows.push_back(std::move(row));continue;
+        }
         Function *entry=proto ? dispatch.entry(old->getFunctionType(),proto) : nullptr;
         if(entry && old->getCallingConv()==CallingConv::C && !old->hasOperandBundles() && !old->isMustTailCall()) {
           auto *import=module->getFunction(entry->getName());

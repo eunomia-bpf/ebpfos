@@ -357,17 +357,25 @@ struct CheckedDispatch {
   // Call only after the native image has registered this exact typed entry.
   // No declaration is silently accepted as registration, and source argument
   // values, ABI extensions, evaluation order and volatile loads stay intact.
-  static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr,unsigned terminal=0) {
+  static bool replacementABI(const CallInst &old,Function &registered,Function *abort=nullptr,
+                             unsigned terminal=0,BasicBlock *refusal=nullptr) {
     bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
     auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical,status);
+    if(refusal && (!status || abort || terminal || refusal->getParent()!=old.getFunction()))return false;
     if(terminal && (abort || !old.getModule()->getNamedMetadata("ebpfos.koperation.bindings") ||
-        koperation_data::descriptorId(*old.getModule(),"ud2_terminal")!=terminal))return nullptr;
-    if(status && !terminal && (!abort || !abort->isDeclaration() || abort->getSection()!=".ksyms" ||
+        koperation_data::descriptorId(*old.getModule(),"ud2_terminal")!=terminal))return false;
+    if(status && !terminal && !refusal && (!abort || !abort->isDeclaration() || abort->getSection()!=".ksyms" ||
        abort->getName()!="bpf_throw" || abort->getCallingConv()!=CallingConv::C || abort->getAddressSpace() ||
        abort->getFunctionType()!=FunctionType::get(
-         Type::getVoidTy(old.getContext()),{Type::getInt64Ty(old.getContext())},false)))return nullptr;
-    if(!registered.isDeclaration() || registered.getSection()!=".ksyms" ||
-       !canReplace(old,status) || registered.getFunctionType()!=layout.nativeType())return nullptr;
+         Type::getVoidTy(old.getContext()),{Type::getInt64Ty(old.getContext())},false)))return false;
+    return registered.isDeclaration() && registered.getSection()==".ksyms" &&
+       canReplace(old,status) && registered.getFunctionType()==layout.nativeType();
+  }
+  static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr,
+                           unsigned terminal=0,BasicBlock *refusal=nullptr) {
+    if(!replacementABI(old,registered,abort,terminal,refusal))return nullptr;
+    bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
+    auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical,status);
     IRBuilder<> b(&old);SmallVector<Value *> args;Value *statusPointer=nullptr;
     auto *target=b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference");
     if(layout.packed) {
@@ -412,20 +420,52 @@ struct CheckedDispatch {
       for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,Attribute::NoSync,Attribute::Speculatable,Attribute::NoReturn})owner->removeFnAttr(attr);
       auto *next=old.getParent()->splitBasicBlock(old.getIterator(),"dispatch.continue");
       auto *previous=call->getParent();previous->getTerminator()->eraseFromParent();
-      auto *failure=BasicBlock::Create(old.getContext(),"dispatch.failure",old.getFunction(),next);
+      auto *failure=refusal ? refusal : BasicBlock::Create(old.getContext(),"dispatch.failure",old.getFunction(),next);
       b.SetInsertPoint(previous);
       auto *status=b.CreateLoad(b.getInt64Ty(),statusPointer,"dispatch.status");
       b.CreateCondBr(b.CreateICmpEQ(status,b.getInt64(0)),next,failure);
-      b.SetInsertPoint(failure);
-      if(terminal)asm_lifter::emitTerminalTrap(b,terminal);
-      else b.CreateCall(abort,{b.getInt64(uint64_t(-91))});
-      // Stock exceptions still need a structural BPF epilogue. The verifier
-      // terminates either failure before it, checking live references/locks.
-      auto *result=owner->getReturnType();
-      if(result->isVoidTy())b.CreateRetVoid();
-      else b.CreateRet(Constant::getNullValue(result));
+      if(!refusal) {
+        b.SetInsertPoint(failure);
+        if(terminal)asm_lifter::emitTerminalTrap(b,terminal);
+        else b.CreateCall(abort,{b.getInt64(uint64_t(-91))});
+        // Stock exceptions still need a structural BPF epilogue. The verifier
+        // terminates either failure before it, checking live references/locks.
+        auto *result=owner->getReturnType();
+        if(result->isVoidTy())b.CreateRetVoid();
+        else b.CreateRet(Constant::getNullValue(result));
+      }
     }
     old.replaceAllUsesWith(call);old.eraseFromParent();return call;
+  }
+  // Each attempt has its own ordinary typed kfunc interface. A mismatch has
+  // executed no target; only then try the next explicitly declared union
+  // member. A completed invocation (including an error result) never retries.
+  static bool replaceAlternatives(CallInst &old,ArrayRef<Function *> entries,
+                                  Function *abort=nullptr,unsigned terminal=0) {
+    if(entries.size()<2)return false;
+    for(auto *entry:entries)
+      if(!entry || !entry->getName().starts_with("__ebpfos_checked_status_p") ||
+         !replacementABI(old,*entry,abort,terminal))return false;
+    auto *owner=old.getFunction();auto *previous=old.getParent();
+    auto *join=previous->splitBasicBlock(old.getIterator(),"dispatch.union.join");
+    previous->getTerminator()->eraseFromParent();
+    SmallVector<BasicBlock *,4> attempts;
+    for(unsigned i=0;i<entries.size();++i)
+      attempts.push_back(BasicBlock::Create(old.getContext(),"dispatch.union.try",owner,join));
+    IRBuilder<>(previous).CreateBr(attempts.front());
+    auto *result=old.getType()->isVoidTy() ? nullptr : PHINode::Create(old.getType(),entries.size(),"dispatch.union.result",&old);
+    for(unsigned i=0;i<entries.size();++i) {
+      auto *copy=cast<CallInst>(old.clone());copy->insertInto(attempts[i],attempts[i]->end());
+      IRBuilder<>(attempts[i]).CreateBr(join);
+      bool last=i+1==entries.size();
+      auto *call=replace(*copy,*entries[i],last ? abort : nullptr,last ? terminal : 0,
+                        last ? nullptr : attempts[i+1]);
+      assert(call && "validated union dispatch ABI changed");
+      auto *success=cast<BranchInst>(call->getParent()->getTerminator())->getSuccessor(0);
+      if(result)result->addIncoming(call,success);
+    }
+    if(result)old.replaceAllUsesWith(result);
+    old.eraseFromParent();return true;
   }
 };
 } // namespace ebpfos

@@ -805,3 +805,15 @@ emits all124 on canonical inputs and none on those native inputs. Preserve
 full graph checks; repair the native cohort instead of accepting equal register
 shapes or guessed record identities. Raw `results/sc-reference-declarations-20261016/`;
 369 controls and unchanged exporter decisions supply no KVM/admission credit.
+
+The [complete signature-conflict group](../../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md)
+contains three calls through explicit pointer-sized callback unions in two
+functions. Mutable/const signatures have different Clang18 KCFI hashes
+(-1085496055/-442558705); Linux sysfs uses distinct struct fields under CFI and
+an overlapping union otherwise. Do not erase qualifiers or choose by registers.
+Only a complete union witness permits separate typed checked entries; retry
+only when the guard rejected before invocation, never on zero/error results.
+Unknown members, contradictory independent declarations and retained CFI bundles
+still refuse. 39 source/14 transport/369 prior controls and4,096 host pairs pass;
+current image imports remain5/5 because two providers are absent. Raw
+`results/sc-call-joins-20261016/`; model guard, no KVM/admission credit.

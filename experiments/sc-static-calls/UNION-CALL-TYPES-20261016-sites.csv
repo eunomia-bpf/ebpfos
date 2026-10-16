@@ -1,0 +1,12 @@
+function,instruction,before,after,prototypes,current_image
+__regset_get,40,refused,refused,0,unchanged
+bpf_rbtree_add,69,refused,refused,0,unchanged
+ebpfos_component_context_call,56,refused,refused,0,unchanged
+internal_create_group,39,typed_dispatch_emitted,typed_dispatch_emitted,8547,checked_dispatch
+internal_create_group,57,refused,typed_union_dispatch_emitted,102;104,unchanged
+internal_create_group,70,typed_dispatch_emitted,typed_dispatch_emitted,7647,checked_dispatch
+internal_create_group,186,refused,typed_union_dispatch_emitted,102;104,unchanged
+internal_create_group,251,typed_dispatch_emitted,typed_dispatch_emitted,7647,checked_dispatch
+internal_create_group,265,typed_dispatch_emitted,typed_dispatch_emitted,8539,checked_dispatch
+sysfs_group_change_owner,81,refused,typed_union_dispatch_emitted,102;104,unchanged
+sysfs_group_change_owner,129,typed_dispatch_emitted,typed_dispatch_emitted,7647,checked_dispatch

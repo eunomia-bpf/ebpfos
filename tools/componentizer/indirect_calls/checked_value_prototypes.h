@@ -299,4 +299,30 @@ struct CheckedPrototypeValues {
     }
     completeSignatures=false;described.clear();return result;
   }
+  SmallVector<unsigned,2> unionAlternatives(CallBase *call) {
+    SmallVector<unsigned,2> result;
+    if(!isa<CallInst>(call) || call->isInlineAsm() || call->hasOperandBundles() ||
+       call->getCallingConv()!=CallingConv::C || call->getFunctionType()->isVarArg())return result;
+    // An independent whole-value callback declaration remains mandatory;
+    // a union is not an escape hatch around conflicting declarations.
+    for(auto *type:debugPointers.get(call->getCalledOperand(),call,0,true,false)) {
+      auto *p=debugPointers.pointer(type);
+      if(p && isa_and_nonnull<DISubroutineType>(CheckedDebugPointers::unqualified(p->getBaseType())))return {};
+    }
+    auto signatures=debugPointers.unionSignatures(call->getCalledOperand(),call);
+    if(signatures.empty())return result;
+    std::set<unsigned> candidates,preferred;
+    if(!local(call->getCalledOperand(),call,candidates,preferred) || candidates.empty())return {};
+    completeSignatures=true;described.clear();
+    auto leave=make_scope_exit([&]{completeSignatures=false;described.clear();});
+    for(auto *signature:signatures) {
+      const auto &ids=description(signature);if(ids.empty())return {};
+      unsigned first=*ids.begin();
+      for(unsigned id:ids)if(!samePrototype(first,id) || !callABI(call,id))return {};
+      if(!llvm::any_of(result,[&](unsigned id){return samePrototype(first,id);}))result.push_back(first);
+    }
+    for(unsigned candidate:candidates)
+      if(!llvm::any_of(result,[&](unsigned id){return samePrototype(candidate,id);}))return {};
+    return result.size()>1 ? result : SmallVector<unsigned,2>{};
+  }
 };
