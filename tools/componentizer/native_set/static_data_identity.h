@@ -106,6 +106,18 @@ public:
           other.address<address+bytes)return {};
     return result;
   }
+  std::optional<StaticAllocation> allocationAt(uint64_t address)const {
+    if(!valid)return {};
+    uint64_t bytes=0;
+    for(auto &[name,entry]:symbols)if(entry.valid && entry.count==1 &&
+        entry.address==address && entry.bytes) {
+      if(bytes)return {};
+      bytes=entry.bytes;
+    }
+    // Resolve the actual ELF extent, retaining the existing identity and
+    // overlap checks. The caller must separately prove its storage layout.
+    return allocationAt(address,bytes);
+  }
   bool readonlyAfterInit(llvm::StringRef name,uint64_t bytes)const {
     auto first=symbols.find("__start_ro_after_init"),last=symbols.find("__end_ro_after_init");
     auto object=symbols.find(name.str());

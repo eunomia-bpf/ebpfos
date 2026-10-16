@@ -186,10 +186,22 @@ class DirectStorageTypes {
             (!number(child,DW_AT_lower_bound,lower) || lower))return false;
         if(!number(child,DW_AT_count,count)) {
           if(dwarf_attr(&child,DW_AT_count,&bound))return false;
-          if(!number(child,DW_AT_upper_bound,count) || count==UINT64_MAX)return false;
-          ++count;
+          if(number(child,DW_AT_upper_bound,count)) {
+            if(count==UINT64_MAX)return false;
+            ++count;
+          } else if(dwarf_attr(&child,DW_AT_upper_bound,&bound))return false;
         }
-        if(!count || count>UINT32_MAX)return false;
+        // An unsized C array and BTF's zero-bound array describe the same
+        // element type, without establishing an allocation extent. Dynamic
+        // bounds and strides cannot be converted into a constant count.
+        Dwarf_Word extent=0;
+        if(count>UINT32_MAX || (!count &&
+            (dwarf_attr(&child,DW_AT_byte_stride,&bound) ||
+             dwarf_attr(&child,DW_AT_bit_stride,&bound) ||
+             dwarf_attr(&die,DW_AT_byte_stride,&bound) ||
+             dwarf_attr(&die,DW_AT_bit_stride,&bound) ||
+             (dwarf_attr(&die,DW_AT_byte_size,&bound) &&
+              (!number(die,DW_AT_byte_size,extent) || extent)))))return false;
         dimensions.push_back(count);
       } while(!dwarf_siblingof(&child,&child));
       return array(*element,dimensions,0,id,depth+1,anchored);

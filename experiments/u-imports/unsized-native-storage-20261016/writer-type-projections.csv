@@ -1,0 +1,16 @@
+function,before_btf_id,after_btf_id,type_graph_equal,offset,size
+dup_mm_exe_file,74368,74369,True,0,1
+sched_tick,74368,74369,True,0,1
+note_interrupt,74411,74412,True,0,4
+__flush_smp_call_function_queue,74368,74369,True,0,1
+gup_vma_lookup,74443,74444,True,0,8
+may_expand_vm,74368,74369,True,0,1
+__alloc_frozen_pages_noprof,74368,74369,True,0,1
+alloc_empty_file,74415,74416,True,0,8
+setup_arg_pages,74368,74369,True,0,1
+do_execveat_common,74368,74369,True,0,1
+i8042_handle_data,74419,74420,True,0,8
+sched_tick,74368,74369,True,0,1
+preempt_model_str,74455,74456,True,0,8
+enqueue_task_dl,74368,74369,True,0,1
+replenish_dl_entity,74368,74369,True,0,1

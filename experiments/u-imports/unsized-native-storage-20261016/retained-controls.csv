@@ -1,0 +1,15 @@
+case,arm,completion_rc,typed_bindings,bodies_equal,original_non_allocation_types_preserved,published_partial
+poc,before,0,1,8,True,
+poc,after,0,7,8,True,
+alias,before,0,1,8,True,
+alias,after,0,6,8,True,
+init,before,0,1,8,True,
+init,after,0,6,8,True,
+no-debug,before,0,1,8,True,
+no-debug,after,0,1,8,True,
+anchor-size,before,0,1,8,True,
+anchor-size,after,7,,,,False
+anchor-missing,before,0,1,8,True,
+anchor-missing,after,7,,,,False
+anchor-section,before,0,1,8,True,
+anchor-section,after,7,,,,False

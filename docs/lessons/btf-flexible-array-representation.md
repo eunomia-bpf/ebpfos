@@ -36,3 +36,5 @@ The unused bit-walk candidate has no additional effect and is withdrawn.
 Raw: `results/sc-array-storage-20261014/evidence.tar.gz`. This is source-effect
 attribution with identical IR, not allocation authority, a closed target set
 or admission; remaining unknown writes and WK measurements stay open.
+
+The [October 16 native unsized-storage comparison/CSVs](../../experiments/u-imports/unsized-native-storage-20261016/analysis.md) matches absent/zero DWARF subrange counts to BTF zero-bound element types, then separately proves the actual unique ELF extent with the existing complete scalar-tail rule. It preserves the nominal C record size, alias/phase/contract refusals and encoded-location exact-size checks. Nine PoC objects bind; incomplete elements and conflicting layouts refuse. The 827-body scheduler cut and complete 113-root BusyBox group retain their outcomes. The actual init_mm comparison advances to the compiler matcher depth limit at 65, while its allocation proof remains open; neither a type-comparison advance nor an added prototype-capture description is a Linux function admission.

@@ -4,6 +4,7 @@
 #include "../scalar_storage_expression.h"
 #include "static_data_identity.h"
 #include "direct_storage_types.h"
+#include "flexible_storage_extent.h"
 #include <elfutils/libdw.h>
 #include <dwarf.h>
 #include <fcntl.h>
@@ -92,7 +93,8 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
           else id=0;
         }
         if(located && id && bytes>0 && (count==1 || encoded || identityScalarStorage(expression,bytes)))
-          if(auto allocation=allocations.allocationAt(address,bytes)) {
+          if(auto allocation=count==1?allocations.allocationAt(address):allocations.allocationAt(address,bytes);
+              allocation && (count!=1 || allocatedStorageExtent(image,id,allocation->bytes))) {
             auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id,count==1,encoded});
             if(!inserted && (entry->second.type!=id || entry->second.encoded!=encoded))ambiguous.insert(allocation->name);
           }
