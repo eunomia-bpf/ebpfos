@@ -209,9 +209,10 @@ int main(int argc,char **argv){
      else{
       int found=btf__find_by_name_kind(bpf_object__btf(update.object),c.name.c_str(),BTF_KIND_FUNC);if(found>0)id=found;
       probe={};probe.count=1;probe.entries[0]={c.entry.native_function,id,unsigned(update.fd),unsigned(update.fd)};
-      rc=id?request(resolver,probe,journal,"resolve-"+prefix):-2;
+      rc=id?request(resolver,probe,journal,"resolve-"+prefix):-ENOENT;
       if(!rc){address=target(update,id,"/output/"+prefix);probe.operation=3;rc=request(resolver,probe,journal,"release-cold-"+prefix);if(!address&&!rc)rc=-2;}
-      else if(probe.descriptor>=0)++errors;
+      // Only an issued resolver request can leave an uncertain cold lease.
+      else if(id && probe.descriptor>=0)++errors;
       if(rc)++update_cold_failures;
      }
      if(rc){updates<<attempt<<','<<c.wave<<','<<c.name<<','<<secondObject<<','<<secondTable<<','<<update.rc<<','<<rc<<",,,,,0\n";updates.flush();close(update);}

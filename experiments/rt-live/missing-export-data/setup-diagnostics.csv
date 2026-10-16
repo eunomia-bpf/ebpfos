@@ -1,0 +1,3 @@
+stage,cause,scope,resolution
+first fixture selection,sched_init_granularity is absent from278 manifest,host only;0 guests,use existing verified sched_domains_mutex_lock void(void) graph
+post-build manager whole-object equality assertion,different frozen source paths change ELF debug metadata,host readback; both compilations passed,actual C source and1272 syscall bytes equal; preserve both exact objects

@@ -1,0 +1,9 @@
+arm,dump_prefix,function,btf_id,address,jit_offset,jit_bytes
+compiled,entity_eligible-first,entity_eligible,65,18446744072099149192,68,77
+compiled,entity_eligible-first,vruntime_eligible,40,18446744072099149352,145,707
+compiled,entity_eligible-arrival2,entity_eligible,65,18446744072099156172,68,77
+compiled,entity_eligible-arrival2,vruntime_eligible,40,18446744072099156300,145,707
+failure,entity_eligible-first,entity_eligible,65,18446744072099149200,68,77
+failure,entity_eligible-first,vruntime_eligible,40,18446744072099149364,145,707
+failure,entity_eligible-arrival2,entity_eligible,65,18446744072099156192,68,77
+failure,entity_eligible-arrival2,vruntime_eligible,40,18446744072099156304,145,707

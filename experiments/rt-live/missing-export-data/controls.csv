@@ -1,0 +1,11 @@
+arm,step,transport_rc,result,active_version,descriptor,recovery
+compiled,wave0-arrival2-stale,0,-116,1,1535,0
+compiled,wave0-arrival2-invalid,0,-91,1,1535,0
+compiled,wave0-arrival2-prepare,0,0,1,1535,0
+compiled,wave0-arrival2-switch,0,0,2,1535,0
+compiled,wave0-final-state,0,0,2,1535,0
+failure,wave0-arrival2-stale,0,-116,1,1535,0
+failure,wave0-arrival2-invalid,0,-91,1,1535,0
+failure,wave0-arrival2-prepare,0,0,1,1535,0
+failure,wave0-arrival2-switch,0,0,2,1535,0
+failure,wave0-final-state,0,0,2,1535,0

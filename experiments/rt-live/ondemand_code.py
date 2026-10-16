@@ -21,10 +21,16 @@ def main():
     args = parser.parse_args()
     code = args.run / 'code'
     code.mkdir(exist_ok=True)
+    updates = args.out / 'update-admissions.csv'
+    applied = set()
+    if updates.is_file():
+        with updates.open() as stream:
+            applied = {r['function'] for r in csv.DictReader(stream)
+                       if r['arm'] == 'compiled' and r['applied'] == '1'}
     with (args.out / 'functions.csv').open() as stream:
         roots = {r['function']: r for r in csv.DictReader(stream)
                  if r['newly_linked'] == 'True' or r.get('updated') == 'True'
-                 or r.get('retained_first') == 'True'}
+                 or r.get('retained_first') == 'True' or r['function'] in applied}
     native_symbols = {}
     for line in subprocess.check_output(
             ['llvm-nm-18', '-n', '--defined-only', str(args.native)], text=True).splitlines():
@@ -67,7 +73,7 @@ def main():
         names = set()
         final_prefix = selected[root]['dump_prefix'] if root in selected else root + (
             '-second' if roots[root].get('jit_version', '1') == '2' else '-first')
-        versions = [(root + '-first', 'jit-before'), (final_prefix, 'jit')] if roots[root].get('updated') == 'True' else [(final_prefix, 'jit')]
+        versions = [(root + '-first', 'jit-before'), (final_prefix, 'jit')] if roots[root].get('updated') == 'True' or root in applied else [(final_prefix, 'jit')]
         for version, form in versions:
             prefix = args.run / 'kvm/compiled' / version
             exports = list(csv.DictReader(io.StringIO(

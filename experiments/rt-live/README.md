@@ -305,7 +305,12 @@ load and resolve every offer, keep the resident on refusal, prepare all accepted
 replacements per existing journal and switch once. New names use arrival batches.
 All ready arrivals are offered together. `selected.csv` records actual final
 objects, active slots and JIT dump prefixes; readers must follow it when a slot
-is reused. The optional cold preparation kfunc is weak: old images keep initial
+is reused. A loaded offer without the requested BTF export returns ENOENT;
+because it made no resolver request, it cannot acquire a new resolver lease
+and must not abort other accepted offers in that batch. Uncertain ownership
+after an issued request remains a controller error. The code reader follows
+applied update receipts even when reloaded source bytes are identical.
+The optional cold preparation kfunc is weak: old images keep initial
 snapshot support and return EOPNOTSUPP for later rebinds. Direct internal calls
 in immutable graphs stay fixed until their callers are re-emitted. Independent object descriptors are
 cold resources: the controller raises its inherited soft file-descriptor limit

@@ -1,0 +1,2 @@
+source_equal,object_equal,syscall_bytes,syscall_equal,diagnostic
+True,False,1272,True,initial post-build whole-ELF equality assertion ignored source-path debug metadata; both compilations passed
