@@ -1,0 +1,2 @@
+path,files,logical_bytes,allocated_file_bytes,published_analysis_commit,open_fd_or_mapping_readers,removed_at_utc,retained_own_build_trees
+results/proto-sched-word-extraction-width-20261016-01,358,101890916,103133184,f2ee6ab3b6859ada58055ce5907976e082839549,0,2026-10-16T04:51:22.004078+00:00,0

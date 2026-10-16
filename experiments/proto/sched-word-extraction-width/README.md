@@ -30,3 +30,6 @@ Reproduce: `run.py --out results/<fresh-run> --stage build`, then stages `dump`,
 `native_paths.py --out ...` and `report.py --out ...` after execution. At most
 two guests concurrently. The borrowed image has its historical 2048-subprogram
 cap; no limit changes, and upstream 256-cap replay remains open. Owned `.build` count: 0.
+
+[Finished raw output retired after push](cleanup.md); canonical inputs remain,
+and PX2 owns no `.build` tree.

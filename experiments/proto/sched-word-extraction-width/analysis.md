@@ -90,3 +90,6 @@ historical 2048-subprogram cap remains unchanged, upstream parent 256; these
 loads are diagnostic, not upstream-cap replay. U/P receive the exact backend
 shape, V the retained pointer/context obligations, RT the four-object recipe.
 Near-native latency and complete compiled closure remain open.
+
+[Finished raw output retired after push](cleanup.md); canonical inputs remain,
+and PX2 owns no `.build` tree.
