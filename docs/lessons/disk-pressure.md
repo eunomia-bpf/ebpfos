@@ -76,6 +76,18 @@ Keeping everything expanded eases inspection but consumes capacity. Per-run cano
 
 Check free space and largest owned outputs before expensive work. Compress or prune only completed owned artifacts; do not delete another lane’s active files.
 
+The [October16 WK scoped-payload retirement](../history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/payload-retirement.md)
+finds another recurrence after generated units and build tools have retired:
+six older scopes still retain1,035,251,712 allocated bytes in30 compressed
+source bundles, compiler/linker diagnostics, KVM payloads and completed
+diagnostic folders. Their complete current analyses and CSVs match the pushed
+versions before deletion, and active commands/open files reference none of
+those roots. The [path/byte extract](../history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/payload-retirement.csv)
+records actual removal. Keep the latest active/baseline scopes and shared
+image providers; preserve comparison and registration metadata, and state
+that retired deep raw replay is unavailable. Compressing these already packed
+payloads again would not address their retained lifetime.
+
 The [October 14 completed BusyBox bitcode retirement/CSV](../history/wk-runs/wk-busybox-bitcode-retirement-20261014T0958Z.md)
 first stops before deletion because current report bytes no longer match an
 older pushed retirement receipt. The original six changed extracts all match

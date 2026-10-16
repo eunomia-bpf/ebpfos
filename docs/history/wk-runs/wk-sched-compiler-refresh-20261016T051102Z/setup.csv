@@ -1,0 +1,17 @@
+metric,value
+compiler,5024e1c03630272b702f12dbb432b41108e59b41
+image,4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a
+baseline_compiled,562
+baseline_own_body,209
+baseline_closure,75
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+canonical_inputs_copied,0
+retired_preparation_paths,4
+retired_preparation_allocated_bytes,60325888
+raw_evidence_removed,0
+retired_older_scope_payload_paths,30
+retired_older_scope_allocated_bytes,1035251712
+active_inputs_removed,0
