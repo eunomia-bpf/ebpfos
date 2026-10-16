@@ -86,13 +86,13 @@ immutable replacements from the selected denial view. One imports a new
 memory policy; the other reloads an unchanged scheduler arithmetic export.
 Serializing only selection and object rebinding still lets the later whole
 view restore stale memory bindings. Native and compiled KVM controls each
-lose8 memory updates and produce20 wrong requested-policy decisions. The
+lose 8 memory updates and produce 20 wrong requested-policy decisions. The
 native control refreshes its single-export view rather than loading the
 compiled scheduler body.
 
 RT now includes derivation in the same writer critical section. Each
 composition reads the current selection, keeps its unaffected graph references,
-and then selects and applies the new view. All8 evolved selections per guest
+and then selects and applies the new view. All 8 evolved selections per guest
 retain the requested memory version; the compiled table also keeps the new
 scheduler program ID. Both completion orders occur in the compiled first pair.
 Failed composition leaves the selector alone; a prepared view whose callback

@@ -8,7 +8,7 @@ which refuses without changing objects restores the old selector and flags.
 The existing update API uses the same core and still pins its source before
 allocating the backup descriptor.
 
-Separate four-vCPU/2GiB native and compiled KVM guests pass in
+Separate four-vCPU/2 GiB native and compiled KVM guests pass in
 `results/pp-evolve-20261016-02/`. Two BusyBox groups run four paired rounds of
 different memory policies. Each has two competing update threads and a reader
 on another CPU. The control derives both replacements before publication;
@@ -36,8 +36,8 @@ new scheduler execution count is claimed.
 
 Eight refused updates per guest preserve selector generation and descriptor
 flags: invalid import, missing export, duplicate export and deliberate
-no-change callback refusal, each in both groups. All32 retained-object and32
-fresh-object split decisions then pass; fresh objects also pass16 alias and16
+no-change callback refusal, each in both groups. All 32 retained-object and 32
+fresh-object split decisions then pass; fresh objects also pass 16 alias and 16
 COW checks. [Refusals](evolve-data/evolve-refusals.csv),
 [decisions](evolve-data/evolve-policies.csv),
 [retained objects](evolve-data/evolve-retained.csv).
@@ -46,19 +46,19 @@ Each successful round's reader samples both old denial and new allowance:
 [Readers](evolve-data/evolve-readers.csv). These bounded observations do not
 prove every interleaving or rollback after an object has been modified.
 
-Successful-mode callback-plus-loop medians are2.178–2.734ns/call compiled
-versus3.057–3.369ns native. Allowance is2.178 versus3.057 in all four cells;
+Successful-mode callback-plus-loop medians are 2.178–2.734 ns/call compiled
+versus 3.057–3.369 ns native. Allowance is 2.178 versus 3.057 in all four cells;
 field-policy private unaligned/aligned and shared unaligned/aligned cells are
-2.432/2.432/2.432/2.734 versus3.369 each. Each cell has128 windows of1,024
-calls through one loaded policy copy. Maximum windows are44.806ns compiled
-and32.803ns native per call. Selection, composition and rebinding precede
+2.432/2.432/2.432/2.734 versus 3.369 each. Each cell has 128 windows of 1,024
+calls through one loaded policy copy. Maximum windows are 44.806 ns compiled
+and 32.803 ns native per call. Selection, composition and rebinding precede
 these windows. These are descriptive window averages, not individual-call
 tails, syscall costs or causal speedups on the shared host.
 [Costs](evolve-data/evolve-costs.csv), [samples](evolve-data/evolve-samples.csv).
 
-Fresh memory graphs verify at6/8/18 instructions; the two separately loaded
-identical scheduler graphs at14, all with two functions. Each worker's
-sleepable composition manager verifies at21 instructions/one function.
+Fresh memory graphs verify at 6/8/18 instructions; the two separately loaded
+identical scheduler graphs at 14, all with two functions. Each worker's
+sleepable composition manager verifies at 21 instructions/one function.
 All five policy/scheduler program IDs disappear after workers and source
 handles close. [Programs](evolve-data/evolve-programs.csv),
 [managers](evolve-data/evolve-identities.csv),
@@ -67,27 +67,34 @@ The prior threaded update suite still passes, including the closed-source
 descriptor regression and six refused updates per guest.
 [Regression](evolve-data/update-outcomes.csv).
 
-The retained composition image and all272 shared objects, bitcode, write
-tables and native sites are reused unchanged. All272 bindings, including230
-scheduler functions, restore;2,062 byte checks and37 complete compiled
-BusyBox blocks match native. This uses that retained set, not RT's later281
-set. The60-byte ordinary `__split_vma` caller prefix remains identical: zero
+The retained composition image and all 272 shared objects, bitcode, write
+tables and native sites are reused unchanged. All 272 bindings, including 230
+scheduler functions, restore;2,062 byte checks and 37 complete compiled
+BusyBox blocks match native. This uses that retained set, not RT's later 281
+set. The 60-byte ordinary `__split_vma` caller prefix remains identical: zero
 additional per-call selection instructions. No kernel, verifier, JIT, budget,
 Linux recompilation or whole-image batch. [Shared runtime](evolve-data/shared-runtime.csv),
 [reuse](evolve-data/reuse.csv), [caller](evolve-data/call-path.csv).
 
-The first pair, `results/pp-evolve-20261016-01/`, also passes, but all35 reader
+The first pair, `results/pp-evolve-20261016-01/`, also passes, but all 35 reader
 windows see only the old policy. The final fixture waits for a new-policy
 window before stopping; product code is identical. An initial host syntax
 check found a missing `aligned.h` include, repaired before either pair.
 [Attempts](evolve-data/attempts.csv). Both raw runs retain source, binaries,
-verifier logs and extracts. GCC13.3, Clang/LLVM18.1.3 and retained Linux7.1.8
+verifier logs and extracts. GCC 13.3, Clang/LLVM 18.1.3 and retained Linux 7.1.8
 #6 remain; the inherited verifier limits are unchanged. The header also
 compiles as C; the existing C worker executes the refactored update core.
-`evolve_report.py` reproduces15 key tables.
+`evolve_report.py` reproduces 15 key tables.
 
 The composing workers remain privileged, as the existing publication service
 requires. Each manager belongs to one update owner; import descriptors stay
 stable. The callback uses the experimental native VMA owner and its mm locking.
 General task-entry routing, automatic attachment, larger private components,
 layout migration and arbitrary-object rollback remain open.
+
+After evidence commit `86f7f802d` was pushed, both owned build trees were
+removed with no live process references: 612,229,120 allocated regular-file
+bytes (583.9 MiB), counted by unique inode rather than net filesystem
+reclamation. [Build retirement](evolve-data/build-retirement.csv) records both
+paths. All 15 generated tables reproduce byte-for-byte after deletion. Raw
+and borrowed inputs remain; foreign changes are untouched.
