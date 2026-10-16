@@ -922,6 +922,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 if rc: obj = None
             else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
             if obj:
+                from linked_authority import emit as emit_linked_authority
+                authority_source = (folder/'driver.bc' if standalone else
+                                    final_lowered_unit(folder, stages(build, None, None)))
+                emit_linked_authority(sys.modules[__name__], build, authority_source, folder, logs)
                 object_bytes = obj.read_bytes()
                 packed_compiler_output(run/'load-objects'/f'{index}.o.gz', object_bytes, share=True)
                 row['verification'] = 'ready'
@@ -953,7 +957,7 @@ def preparation_resource_failures(run, rows):
         if row['verification'] != 'link_failure': continue
         for path in (run/'link'/str(index)).glob('*.gz'):
             # Native source graphs are dependency metadata, not command exits.
-            if path.name.endswith('.json.gz'): continue
+            if path.name.endswith(('.json.gz', '.tsv.gz')): continue
             with gzip.open(path, 'rt') as stream: command = json.loads(stream.readline())
             if command['rc'] in {-9, 124}:
                 failed[index] = dict(stage=path.stem, rc=command['rc'])
@@ -993,8 +997,14 @@ def guest(build, run, indices, number, cpus):
     if fields.is_file():
         (fs/'field-authority.tsv').write_bytes(gzip.decompress(fields.read_bytes()))
         field_arg = ' /field-authority.tsv'
+    from linked_authority import table as linked_authority_table
+    for index in indices:
+        if (run/'link'/str(index)/'field-authority.tsv.gz').is_file():
+            (fs/'objects'/f'{index}.fields').write_bytes(linked_authority_table(run, index))
     (fs/'one').write_text('#!/bin/busybox sh\n'
-        '/loader /objects/$1.o /output/$1'+field_arg+' > /output/$1.libbpf 2>&1\n')
+        'fields="'+field_arg.strip()+'"\n'
+        'if [ -f /objects/$1.fields ]; then fields=/objects/$1.fields; fi\n'
+        '/loader /objects/$1.o /output/$1 $fields > /output/$1.libbpf 2>&1\n')
     (fs/'one').chmod(0o755)
     (fs/'init').write_text(f'''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -1059,7 +1069,7 @@ echo WK_COMPLETE
             context = (*context[:3], protocols.full)
             for index in results:
                 obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-                identity = verdict_key(obj,*context[:3],protocols.for_object(obj))
+                identity = verdict_key(obj,*context[:3],protocols.for_object(obj, index))
                 CACHE.save_verdict(identity,{kind:contents[f'{index}.{kind}'] for kind in ('json','verifier','libbpf')},
                                    dict(run=str(run),archive=f'{number}.tar.gz',load_id=index))
     missing = sorted(set(indices)-results.keys())
@@ -1141,9 +1151,10 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
         object_protocols = {}
         for index in pending:
             obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-            protocol = protocols.for_object(obj)
+            protocol = protocols.for_object(obj, index)
             object_protocols[str(index)] = protocol
-            identity, saved = read_verdict(CACHE,obj,*context[:3],protocol,context[3]); keys[index] = identity
+            previous = None if 'linked_field_authority_sha256' in protocol else context[3]
+            identity, saved = read_verdict(CACHE,obj,*context[:3],protocol,previous); keys[index] = identity
             from cache import content
             objects[str(index)] = content(obj)
             if saved:

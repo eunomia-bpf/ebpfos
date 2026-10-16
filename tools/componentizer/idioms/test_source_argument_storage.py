@@ -38,8 +38,8 @@ def run(label,cmd):
 (out/'source.c').write_text(source);(out/'reference.c').write_text(reference)
 run('source',['clang-18','-O1','-g','-emit-llvm','-c',out/'source.c','-o',out/'source.bc'])
 run('source-disassemble',['llvm-dis-18',out/'source.bc','-o',out/'source.ll'])
-# Model the compiler's already-published typed formals. Only fixture argument
-# attributes change; the stores and their original source descriptions stay.
+# Model already-published typed formals, alongside ordinary parameter tags.
+# Only fixture argument attributes change; the stores and their original source descriptions stay.
 lines=(out/'source.ll').read_text().splitlines(keepends=True)
 lines=[line.replace('ptr ','ptr "ebpfos.typed.object" ',1)
        if line.startswith('define ') and '@published_' in line else line for line in lines]
@@ -49,7 +49,7 @@ run('reference',['clang-18','-target','bpf','-O1','-g','-c',out/'reference.c','-
 before=hashlib.sha256((out/'source.bc').read_bytes()).hexdigest()
 run('fields',[a.tool.resolve(),'--input',out/'source.bc','--btf',out/'reference.o','--table',out/'scalar.tsv','--load-table',out/'fields.tsv','--report',out/'sites.tsv','--pointer-table',out/'pointer.tsv','--nullability',out/'nullability.tsv'])
 rows=list(csv.DictReader((out/'fields.tsv').open(),delimiter='\t'))
-expected={'absent':{(0,8)},'changed_return':{(0,8)},'changed_arity':{(16,4)},'alias_writer':{(16,4)},'pointer_writer':{(8,8)},'zero_writer':{(8,8)},'crossed':set(),'outside':set(),'dynamic':set(),'qualified':set(),'incomplete':set(),'annotated':set()}
+expected={'absent':{(0,8)},'changed_return':{(0,8)},'changed_arity':{(16,4)},'alias_writer':{(16,4)},'pointer_writer':{(8,8)},'zero_writer':{(8,8)},'crossed':set(),'outside':set(),'dynamic':set(),'qualified':set(),'incomplete':set(),'annotated':{(0,8)}}
 expected.update(published_record={(0,8)},published_pointer={(8,8)},
                 published_const=set(),published_dynamic=set(),published_crossed=set(),
                 published_outside=set(),published_unmatched=set())

@@ -1,0 +1,11 @@
+check,count,result
+KVM objects per arm,12,before 0/12; after 12/12
+KVM root field-authority failures removed,12,advanced 12 admitted 12 lost 0
+Python unit controls,115,7 suites pass
+source argument storage cases,19,pass; const/incomplete/crossed/outside/dynamic refuse
+field analysis cases,44,both production tools pass updated expectation
+pointer postcondition cases,25,pass; no read promotion
+earlier final declarations lost,0,each baseline table is a subset
+kernel source changes,0,same original image
+runtime entry executions,0,load only
+whole-image function batches,0,12 roots only

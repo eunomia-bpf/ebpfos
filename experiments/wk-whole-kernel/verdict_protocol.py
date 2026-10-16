@@ -36,6 +36,7 @@ def btf_strings(obj):
 
 class VerdictProtocols:
     def __init__(self, run, protocol):
+        self.run = run
         self.full = dict(protocol)
         self.rows = None
         path = run/'field-authority.tsv.gz'
@@ -69,7 +70,14 @@ class VerdictProtocols:
             for spelling in (name, encoded):
                 self.rows.setdefault(spelling, []).append((index, line))
 
-    def for_object(self, obj):
+    def for_object(self, obj, index=None):
+        if index is not None:
+            local = self.run/'link'/str(index)/'field-authority.tsv.gz'
+            if local.is_file():
+                # This exact sidecar also goes to the guest. Do not migrate a
+                # verdict measured with only the older prepared-source table.
+                return dict(self.for_object(obj),
+                    linked_field_authority_sha256=content(gzip.decompress(local.read_bytes())))
         if self.rows is None:
             return self.full
         names = btf_strings(obj)

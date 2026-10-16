@@ -145,6 +145,22 @@ class TerminalPreparation(unittest.TestCase):
         self.assertFalse(after.restore(self.identity(after,True),0,self.root/'miss'))
         self.assertFalse(before.restore(identity,0,self.root/'mutated'))
 
+    def test_linked_authority_round_trip_and_tool_changes_invalidate(self):
+        (self.root/'field-tool').write_bytes(b'field analysis')
+        self.runner.image_btf=lambda:self.root/'vmlinux.btf'
+        plan=self.plan();identity=self.identity(plan,True)
+        logs=self.logs()
+        authority=gzip.compress(b'function\tbtf_id\toffset\tsize\nprivate\t2\t8\t1\n')
+        logs['field-authority.tsv.gz']=authority
+        self.assertTrue(plan.save(identity,b'ELF with inlined store',logs))
+        target=self.root/'restored'
+        self.assertTrue(plan.restore(identity,3,target))
+        self.assertEqual((target/'link/3/field-authority.tsv.gz').read_bytes(),authority)
+        (self.root/'field-tool').write_bytes(b'new field analysis')
+        changed=self.plan()
+        self.assertNotEqual(identity,self.identity(changed,True))
+        self.assertFalse(plan.restore(identity,3,self.root/'stale'))
+
     def test_direct_unit_reached_inputs_still_invalidate(self):
         plan = self.plan(); identity = self.identity(plan, True)
         self.assertTrue(plan.save(identity, b'actual direct ELF', self.logs()))

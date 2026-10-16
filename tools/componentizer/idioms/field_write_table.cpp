@@ -437,13 +437,11 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       if (type && btf_is_ptr(type)) result.root=image.strip(type->type);
     }
     if (!signature && StorageTypes && formal->getParent()==&function)
-      // Published typed globals have explicit pointer-role annotations. They
-      // can also have erased unused formals, so the native FUNC no longer
-      // supplies a complete physical signature here. Recover only this
-      // writer's declared storage layout; parameter tags grant no pointer,
-      // lifetime, non-nullness or stored-value fact in a write footprint.
-      if (unsigned root=ebpfos::sourceArgumentStorage(*formal,*StorageTypes,
-          function.getAttributes().hasParamAttr(formal->getArgNo(),"ebpfos.typed.object"))) {
+      // Register packing and linked definitions can erase another formal,
+      // so the native FUNC no longer supplies a complete physical signature.
+      // Recover only this writer's complete source storage layout; parameter
+      // tags grant no pointer, lifetime, non-nullness or stored-value fact.
+      if (unsigned root=ebpfos::sourceArgumentStorage(*formal,*StorageTypes,true)) {
         result.root=root;result.origin="source_argument_layout";
         // The declared layout names writes only. Preserve unknown writer
         // lifetime/nullability in the pointer-field inference table.

@@ -29,6 +29,9 @@ class PreparationResults:
         driver_btf = runner.environment().get('EBPFOS_TYPE_BTF')
         self.driver_btf = binary(driver_btf) if driver_btf else None
         self.codegen = binary(shutil.which('llc-18'))
+        self.authority = (dict(tool=binary(build/'field-tool'),
+                               btf=binary(runner.image_btf()), stage='llc input')
+                          if (build/'field-tool').is_file() else None)
 
     def unchanged(self):
         return all(self.cache.file(path) == identity
@@ -66,6 +69,7 @@ class PreparationResults:
     def identity(self, input_hash, function, members, standalone):
         return self.recipe_key(dict(kind='load-preparation', input=input_hash, entry=function,
                         driver=self.driver, source_btf=self.btf, driver_btf=self.driver_btf,
+                        linked_authority=self.authority,
                         context=self.context(standalone),
                         route='unit' if standalone else 'image',
                         members=None if standalone else sorted(members),
@@ -167,7 +171,7 @@ class PreparationResults:
             return False
         # Native source graphs are retained JSON data, not command receipts.
         # Keep them in the payload, but inspect exits only in command logs.
-        command_logs = [raw for name, raw in logs.items() if not name.endswith('.json.gz')]
+        command_logs = [raw for name, raw in logs.items() if not name.endswith(('.json.gz', '.tsv.gz'))]
         if not command_logs or any(json.loads(gzip.decompress(raw).split(b'\n', 1)[0])['rc']
                                   for raw in command_logs):
             return False
