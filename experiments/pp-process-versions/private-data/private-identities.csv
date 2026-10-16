@@ -1,0 +1,5 @@
+arm,group,version,pid,parent_pid,process_group,uid,before_exec_result,before_exec_errno,after_exec_result,after_exec_errno,caps
+native,0,1,352,286,352,1000,-1,22,127,0,0
+native,1,2,353,286,353,1000,-1,22,127,0,0
+compiled,0,1,7162,7096,7162,1000,-1,22,127,0,0
+compiled,1,2,7163,7096,7163,1000,-1,22,127,0,0

@@ -1,0 +1,5 @@
+arm,mode,entry_result,entry_errno,caller_version,sibling_version,sibling_sentinel_cloexec,pid,caller_tid,sibling_tid,passed
+native,0,127,0,1,0,0,286,286,350,1
+native,1,-1,22,0,0,1,286,286,351,1
+compiled,0,127,0,1,0,0,7096,7096,7160,1
+compiled,1,-1,22,0,0,1,7096,7096,7161,1

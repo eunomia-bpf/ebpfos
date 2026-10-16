@@ -26,6 +26,7 @@ def main():
     p.add_argument('--process-launch', action='store_true', help='exercise shared descriptor-table isolation and exec selection')
     p.add_argument('--process-updates', action='store_true', help='exercise serialized threaded updates and selection rollback')
     p.add_argument('--compose-views', action='store_true', help='derive process views by importing checked exports')
+    p.add_argument('--private-enter', action='store_true', help='check private-mm process entry, shared-mm refusal and exec')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -61,6 +62,8 @@ def main():
             names += ['process_updates.cpp', 'process_updates_worker.c']
         if a.compose_views:
             names += ['compose_control.cpp', 'process_launch_worker.c']
+        if a.private_enter:
+            names += ['private_enter_control.cpp', 'private_enter_exec.c', 'process_launch_worker.c']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
@@ -142,10 +145,13 @@ def main():
         if a.compose_views:
             flags.append('-DPP_COMPOSE_VIEWS')
             extra_sources.append(HERE/'compose_control.cpp')
+        if a.private_enter:
+            flags.append('-DPP_PRIVATE_ENTER')
+            extra_sources.append(HERE/'private_enter_control.cpp')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
-                                '-lelf', '-lz', '-lzstd', '-o', work/'pp-control'])
+                                '-lelf', '-lz', '-lzstd', '-pthread', '-o', work/'pp-control'])
         run('worker-build', ['gcc', '-O2', '-static', '-pthread', *flags, HERE/'aligned_worker.c', '-o', work/'aligned-worker'])
         run('courier-build', ['gcc', '-O2', '-static', HERE/'view_courier.c', '-o', work/'view-courier'])
         run('view-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *includes,
@@ -161,6 +167,11 @@ def main():
             run('compose-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *includes,
                                          '-c', ROOT/'experiments/rt-live/function_view_compose.bpf.c', '-o', work/'compose-manager.o'])
             files['compose-manager.o'] = work/'compose-manager.o'
+        if a.private_enter:
+            run('private-exec-build', ['gcc', '-O2', '-static', HERE/'private_enter_exec.c', '-o', work/'private-enter-exec'])
+            run('private-worker-build', ['gcc', '-O2', '-static', '-DPP_LAUNCH_TAG="private-exec"', HERE/'process_launch_worker.c', '-o', work/'private-policy-worker'])
+            files['private-enter-exec'] = work/'private-enter-exec'
+            files['private-policy-worker'] = work/'private-policy-worker'
         if a.process_updates:
             run('updates-worker-build', ['gcc', '-O2', '-static', '-pthread', HERE/'process_updates_worker.c', '-o', work/'process-updates-worker'])
             files['process-updates-worker'] = work/'process-updates-worker'

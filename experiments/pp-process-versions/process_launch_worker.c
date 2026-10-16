@@ -12,6 +12,9 @@
 #include <stdlib.h>
 #include "abi.h"
 #include "aligned.h"
+#ifndef PP_LAUNCH_TAG
+#define PP_LAUNCH_TAG "launch"
+#endif
 static int token(int fd,char value,int send)
 {char actual=value;return (send?write(fd,&actual,1):read(fd,&actual,1))!=1||actual!=value;}
 static int expected(unsigned version,unsigned shared,unsigned long address)
@@ -44,10 +47,10 @@ int main(int argc,char **argv)
  if(syscall(SYS_capget,&header,caps)||getresuid(&uid,&euid,&suid)||getresgid(&gid,&egid,&sgid))return 4;
  if(uid!=1000||euid!=1000||suid!=1000||gid!=1000||egid!=1000||sgid!=1000||getgroups(0,NULL)||
     caps[0].effective||caps[1].effective||caps[0].permitted||caps[1].permitted||caps[0].inheritable||caps[1].inheritable)return 5;
- printf("launch-identity,%u,%u,%u,%u,%u,%u,%d,%d,%d,1000,1000,0\n",mode,test,group,desired,effective,missing,getpid(),getppid(),getpgrp());
+ printf(PP_LAUNCH_TAG "-identity,%u,%u,%u,%u,%u,%u,%d,%d,%d,1000,1000,0\n",mode,test,group,desired,effective,missing,getpid(),getppid(),getpgrp());
  errno=0;int flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD),error=errno;
  if(missing?(flags!=-1||error!=EBADF):flags!=0)return 6;
- printf("launch-fd,%u,%u,%u,%u,%d\n",mode,test,group,!missing,flags);
+ printf(PP_LAUNCH_TAG "-fd,%u,%u,%u,%u,%d\n",mode,test,group,!missing,flags);
  if(token(output,'t',1)||token(input,'g',0))return 7;
  for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++){
   unsigned char *p=mapping(shared,kind);if(p==MAP_FAILED)return 8;
@@ -61,7 +64,7 @@ int main(int argc,char **argv)
    for(unsigned window=0;window<32;window++){
     struct pp_file_measure sample={.address=(unsigned long)p};
     if(ioctl(device,PP_FILE_MEASURE,&sample)||sample.result.calls!=1024||sample.result.sum!=1024*want)return 11;
-    printf("launch-cost,%u,%u,%u,%u,%u,%u,%u,%u,%lu,%llu,%llu,%lld,%llu\n",mode,test,group,desired,effective,shared,kind,window,address,
+    printf(PP_LAUNCH_TAG "-cost,%u,%u,%u,%u,%u,%u,%u,%u,%lu,%llu,%llu,%lld,%llu\n",mode,test,group,desired,effective,shared,kind,window,address,
      (unsigned long long)sample.result.calls,(unsigned long long)sample.result.cycles,(long long)sample.result.sum,(unsigned long long)sample.result.tsc_khz);
    }
    errno=0;int rc=mprotect((void*)address,65536,PROT_READ),saved=errno;
@@ -78,9 +81,9 @@ int main(int argc,char **argv)
    if(p[byte]||alias[byte]||munmap(alias,PP_ALIGNED_LENGTH))return 17;
    data=1;
   }
-  printf("launch-policy,%u,%u,%u,%u,%u,%u,%u,%u,%lu,%d,%u,%d,%u,1\n",mode,test,group,desired,effective,missing,shared,kind,address,
+  printf(PP_LAUNCH_TAG "-policy,%u,%u,%u,%u,%u,%u,%u,%u,%lu,%d,%u,%d,%u,1\n",mode,test,group,desired,effective,missing,shared,kind,address,
    missing?bind_error:0,!missing,result,data);
   if(token(output,'c',1)||token(input,'d',0)||munmap(p,PP_ALIGNED_LENGTH))return 18;
  }
- printf("launch-worker,%u,%u,%u,%d,0\n",mode,test,group,getpid());return 0;
+ printf(PP_LAUNCH_TAG "-worker,%u,%u,%u,%d,0\n",mode,test,group,getpid());return 0;
 }

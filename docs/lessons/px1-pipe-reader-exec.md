@@ -80,3 +80,29 @@ and18 shared-alias/18 private-COW checks pass per guest after launch. This
 helper is for process entry before threads; it does not migrate existing
 objects or provide a general multithreaded task-view switch. All work precedes
 the existing bound callback; the ordinary policy path adds no instruction.
+
+## Private descriptor tables do not imply private address spaces, 2026-10-16
+
+The [PP private-entry run/CSVs](../../experiments/pp-process-versions/private-analysis.md)
+extends the process/object distinction. A CLONE_VM child can have its own
+process group and private file table while retaining the parent's mm. Its
+mm-wide policy rebind changes the parent's mappings despite the parent's
+unchanged selected view. Both native and compiled KVM reproduce six such
+parent-policy mismatches at `results/pp-private-20261016-02/`. The earlier
+launch diagnostic remains at `results/pp-private-20261016-01/`.
+
+RT's private-component entry now calls stock unshare with CLONE_VM plus
+CLONE_FILES. Linux refuses shared address spaces and live thread groups before
+copying descriptor tables or selecting a view. It does not copy a shared mm.
+All six refused cases preserve parent policy; a leader-with-sibling case also
+refuses. PID equal to TID cannot establish a single-threaded process. Read
+/proc/thread-self/fdinfo when inspecting a thread's private descriptor table.
+
+Successful exec creates the new mm: two BusyBox groups refuse private entry
+before exec and accept it afterward, with eight correct policy requests and
+an unchanged parent. The existing FD-only client remains useful to prepare a
+view before exec. CLONE_VM launch actors also share libc/TLS state unless it
+is separately established; the final fixture serializes launch code until
+exec, then runs the policy callers together. This checks entry-time scope,
+not future reachability or automatic object migration. Later mm sharing and
+live component updates still need their own ownership protocol.
