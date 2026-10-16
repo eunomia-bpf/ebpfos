@@ -50,6 +50,44 @@ class TerminalCompilation(unittest.TestCase):
         del self.runner.codegen_flags
         self.assertEqual(expected,self.plan().prefixes)
 
+    def test_late_native_inline_handoff_invalidates_its_old_failure_only(self):
+        self.runner.stages = lambda *_: [('early', ['early'], 'first,verify'),
+                                        ('types', ['late'], 'ebpfos-native-set,verify')]
+        before = self.plan()
+        failed = self.row(False); failed['compiler_stage'] = 'types'
+        logs = {'early.gz': gzip.compress(b'{"rc":0}\nprior successful pass'),
+                'types.gz': gzip.compress(b'{"rc":1}\nnative inline frames require EBPFOS_NATIVE_INLINE_IR')}
+        self.assertTrue(before.save(failed, None, None, logs))
+        early_failure = dict(self.row(False), input_ir_hash=content(b'other original unit'))
+        self.assertTrue(before.save(early_failure, None, None, self.logs(False)))
+        inline = self.root/'native-inline.bc'; inline.write_bytes(b'real retained frame fixture')
+        self.runner.lowering_environment = run.lowering_environment
+        with patch.object(run, 'environment', self.runner.environment), \
+             patch.object(run, 'native_inline_ir', return_value=inline):
+            after = self.plan()
+            self.assertEqual(before.prefixes[0], after.prefixes[0])
+            self.assertNotEqual(before.prefixes[1], after.prefixes[1])
+            self.assertIsNone(after.restore(failed['input_ir_hash'], 9, 'body', self.root/'restored'))
+            restored = after.restore(early_failure['input_ir_hash'], 10, 'other', self.root/'restored')
+            self.assertEqual(restored['compiler_stage'], 'early')
+            inline.write_bytes(b'changed actual frame fixture')
+            changed = self.plan()
+        self.assertFalse(after.stable())
+        self.assertEqual(after.prefixes[0], changed.prefixes[0])
+        self.assertNotEqual(after.prefixes[1], changed.prefixes[1])
+
+    def test_native_inline_environment_preserves_per_unit_source_and_absence(self):
+        original = {'EBPFOS_NATIVE_INLINE_IR': '/actual/per-unit/frame.bc'}
+        with patch.object(run, 'environment', return_value=original.copy()), \
+             patch.object(run, 'native_inline_ir', side_effect=AssertionError('per-unit input replaced')):
+            self.assertEqual(run.lowering_environment(self.root, 'ebpfos-native-set,verify'), original)
+        with patch.object(run, 'environment', return_value={}), \
+             patch.object(run, 'native_inline_ir', side_effect=AssertionError('unrelated pass acquired input')):
+            self.assertEqual(run.lowering_environment(self.root, 'other,verify'), {})
+        with patch.object(run, 'environment', return_value={}), \
+             patch.object(run, 'native_inline_ir', return_value=None):
+            self.assertEqual(run.lowering_environment(self.root, 'ebpfos-native-set,verify'), {})
+
     def test_isa_change_invalidates_terminal_output_but_not_ir_prefix(self):
         before=self.plan();row=self.row()
         self.assertTrue(before.save(row,b"v3 ELF",b"same IR",self.logs()))

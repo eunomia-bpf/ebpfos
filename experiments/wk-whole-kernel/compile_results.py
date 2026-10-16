@@ -19,14 +19,16 @@ class CompileResults:
             self.dependencies[path] = identity
             return path.name, identity
 
-        settings = {}
-        for name, value in runner.environment().items():
-            if name.startswith(('EBPFOS_', 'P_X86_')):
-                settings[name] = binary(value)[1] if Path(value).is_file() else value
+        def settings(passes):
+            environment = (runner.lowering_environment(build, passes)
+                           if hasattr(runner, 'lowering_environment') else runner.environment())
+            return {name: binary(value)[1] if Path(value).is_file() else value
+                    for name, value in environment.items()
+                    if name.startswith(('EBPFOS_', 'P_X86_'))}
         opt = binary(shutil.which('opt-18'))
         pipeline = [dict(stage=stage, binary=opt,
                          plugins=[binary(build/(name+'.so')) for name in plugins],
-                         passes=passes, environment=settings)
+                         passes=passes, environment=settings(passes))
                     for stage, plugins, passes in self.stages]
         # A terminal result owns both the ELF and its retained IR. Earlier
         # receipts saved types.bc even when later passes changed the program,

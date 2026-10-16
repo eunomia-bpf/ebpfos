@@ -583,7 +583,7 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
         rc, text = cached_command('lower/'+stage,
             ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
             '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'),
-            {'unit':current}, {'unit':output}, environment(), defer_outputs=True)
+            {'unit':current}, {'unit':output}, lowering_environment(build, passes), defer_outputs=True)
         if rc: return stage, text, None
         if stage_complete is not None: stage_complete(stage, output)
         current = output
@@ -591,6 +591,16 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
     rc, text = cached_command('lower/codegen', ['llc-18', *codegen_flags(), current,
         '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output}, defer_outputs=True)
     return ('codegen', text, None) if rc else ('compiled', '', output)
+
+
+def lowering_environment(build, passes):
+    """Give each native importer its real retained inline bodies, including late imports."""
+    env = environment()
+    if 'ebpfos-native-set' in passes.split(',') and 'EBPFOS_NATIVE_INLINE_IR' not in env:
+        inline = native_inline_ir(build)
+        if inline is not None:
+            env['EBPFOS_NATIVE_INLINE_IR'] = str(inline)
+    return env
 
 
 def instruction_count(obj, function):

@@ -1,0 +1,3 @@
+commit,lane,observed_change,affected_current_roots,prior_compiled_losses,prior_own_admitted_affected,causal_limit
+3c711b6a1798505ba22609c75277f3bd0402fa80,SC,adds native-reconcile after source target conversion,234,209,35,source attribution and same-tool host replay; no admission causality across changed guest
+dd8e6aaf6df2590e30d822a8351202455cd00190,WK,scoped environment supplies subset but omits retained inline input for later passes,234,209,35,host setup omission; retained native inline IR exists

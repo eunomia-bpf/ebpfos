@@ -1,0 +1,10 @@
+metric,value
+selected,234
+scheduler_logic,196
+instrumentation,38
+advanced_past_missing_inline,234
+BPF_objects_emitted,0
+own_body_admission,pending scoped rerun
+closure,pending scoped rerun
+KVM_calls,0
+elapsed_seconds,47.591

@@ -1,0 +1,10 @@
+cause,functions,scope,SC,V,P,U,other
+native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,367,compiler first stop,0,367,0,0,0
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,91,compiler first stop,0,91,0,0,0
+native-boundary: source ABI differs from matching-image FUNC_PROTO,10,compiler first stop,0,0,10,0,0
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3,compiler first stop,3,0,0,0,0
+assembly: typed CPU/context storage binding required,1,compiler first stop,0,0,0,1,0
+codegen: BPF stack limit exceeded,1,compiler first stop,0,0,0,1,0
+codegen: unsupported argument ABI,1,compiler first stop,0,1,0,0,0
+codegen: unimplemented opcode,0,compiler first stop,0,0,0,0,0
+dependency not compiled,pending,load/closure not measured,,,,,
