@@ -78,3 +78,8 @@ python3 experiments/proto/sched-array-terminal-checks/run.py --out results/<fres
 python3 experiments/proto/sched-array-terminal-checks/writers.py --raw results/<fresh>
 python3 experiments/proto/sched-array-terminal-checks/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `acaecd780`, the completed raw tree was retired
+(5,543 files; 1,268,486,144 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

@@ -133,3 +133,8 @@ Frozen loader/linker/driver and the original field table are WK062409Z's exact
 retained artifacts. The image retains approved generic typed-store/argument
 checks and a historical 2,048-subprogram cap. No checker/JIT/limit is changed;
 the measured objects need no capacity above upstream's 256.
+
+
+After analysis and CSV push `acaecd780`, the completed raw tree was retired
+(5,543 files; 1,268,486,144 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
