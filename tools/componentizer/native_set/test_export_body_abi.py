@@ -3,6 +3,7 @@
 """Generic optimized-body C export controls; no Linux entry execution."""
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -47,6 +48,10 @@ unsigned long original(struct box *b) { return helper(42, b); }
                 assert result.returncode, (label, result.stdout, result.stderr)
             else:
                 assert result.returncode == 0, (label, result.stderr)
+                if 'bitfield' in label:
+                    # LLVM can warn and drop invalid debug descriptions.
+                    # That is not the intended bitfield ABI refusal.
+                    assert not result.stderr, (label, result.stderr)
                 report = json.loads(result.stdout)
                 assert report['exported'] == int(exported), (label, report)
                 subprocess.run(['opt-18', '-passes=verify', '-disable-output', work / 'output.bc'],
@@ -244,6 +249,85 @@ int main(void) { for(unsigned long i=0;i<4096;i++) {
         check('shifted physical register fragment refuses',
               body=aggregate_ir.replace('DW_OP_LLVM_fragment, 32, 32)', 'DW_OP_LLVM_fragment, 16, 32)'),
               definition=aggregate_base,requested='aggregate_helper')
+        bitfields = '''struct box { unsigned long value, other; };
+typedef struct { unsigned low32:16; signed delta32:7; unsigned flag32:1; } bits32;
+typedef struct { unsigned long low64:48; signed long delta64:11; unsigned long flag64:1; } bits64;
+static __attribute__((noinline)) bits32 bits32_helper(struct box *p, unsigned long x) {
+ p->value ^= x*13; p->other += p->value;
+ return (bits32){(unsigned)x,(int)(x>>17),(unsigned)(p->other>>9)};
+}
+static __attribute__((noinline)) bits64 bits64_helper(struct box *p, unsigned long x) {
+ p->other ^= x*17; p->value += p->other;
+ return (bits64){x,(long)(x>>41),p->value>>7};
+}
+bits32 bits32_original(struct box *p, unsigned long x) { return bits32_helper(p,x); }
+bits64 bits64_original(struct box *p, unsigned long x) { return bits64_helper(p,x); }
+'''
+        compile_body(bitfields)
+        bitfield_ir = subprocess.check_output(['llvm-dis-18',work/'body.bc','-o','-']).decode()
+        bitfield_base = ('NATIVE_FUNCTION(bits32_helper, bits32_helper, 0)\n'
+                         'NATIVE_FUNCTION(bits64_helper, bits64_helper, 0)\n')
+        check('bounded signed/unsigned bitfield result registers', body=bitfield_ir,
+              definition=bitfield_base, requested='bits32_helper\nbits64_helper', exported=2)
+        (work/'bitfield-exported.bc').write_bytes((work/'output.bc').read_bytes())
+        (work/'bitfield-source.bc').write_bytes((work/'body.bc').read_bytes())
+        subprocess.run(['llvm-diff-18',work/'body.bc',work/'output.bc',
+                        'bits32_helper','bits64_helper','bits32_original','bits64_original'],
+                       check=True,capture_output=True)
+        checks.append('original bitfield bodies and callers remain unchanged')
+        def bitfield_change(field, old, new):
+            lines=bitfield_ir.splitlines(True); changed=0
+            for i,line in enumerate(lines):
+                if 'name: "'+field+'"' in line and 'DIFlagBitField' in line:
+                    lines[i]=line.replace(old,new); changed+=lines[i]!=line
+            assert changed==1,(field,old)
+            return ''.join(lines)
+        check('overlapping bitfields refuse',
+              body=bitfield_change('delta32','offset: 16','offset: 8'),
+              definition=bitfield_base,requested='bits32_helper')
+        check('zero-width described bitfield refuses',
+              body=bitfield_change('low32','size: 16','size: 0'),
+              definition=bitfield_base,requested='bits32_helper')
+        check('bitfield exceeds underlying integer width refuses',
+              body=bitfield_change('delta32','size: 7','size: 33'),
+              definition=bitfield_base,requested='bits32_helper')
+        check('bitfield result width mismatch refuses',
+              body=re.sub(r'(DICompositeType\(tag: DW_TAG_structure_type,[^\n]*?)size: 32,',
+                          r'\1size: 64,',bitfield_ir),
+              definition=bitfield_base,requested='bits32_helper')
+        check('unmoved pointer argument contracts remain',body=bitfield_ir,
+              definition=bitfield_base+'NATIVE_ARG(bits32_helper, 0, "__nonnull")\n',
+              requested='bits32_helper',exported=True)
+        (work/'bitfield-driver.c').write_text('''#include <stdio.h>
+struct box { unsigned long value,other; };
+typedef struct { unsigned low:16; signed delta:7; unsigned flag:1; } bits32;
+typedef struct { unsigned long low:48; signed long delta:11; unsigned long flag:1; } bits64;
+extern bits32 bits32_original(struct box *,unsigned long);
+extern bits64 bits64_original(struct box *,unsigned long);
+extern unsigned __ebpfos_native_abi_bits32_helper(struct box *,unsigned long);
+extern unsigned long __ebpfos_native_abi_bits64_helper(struct box *,unsigned long);
+int main(void) {
+ unsigned long seed=0x81923912aUL;
+ for(unsigned i=0;i<16384;i++) {
+  seed^=seed<<13;seed^=seed>>7;seed^=seed<<17;
+  struct box a={seed,~seed},b=a; bits32 x=bits32_original(&a,seed);
+  unsigned y=__ebpfos_native_abi_bits32_helper(&b,seed);
+  int delta=(int)(y<<9)>>25;
+  if(x.low!=(y&65535) || x.delta!=delta || x.flag!=((y>>23)&1) ||
+     a.value!=b.value || a.other!=b.other)return 1;
+  bits64 z=bits64_original(&a,~seed);unsigned long v=__ebpfos_native_abi_bits64_helper(&b,~seed);
+  long wide=(long)(v<<5)>>53;
+  if(z.low!=(v&0xffffffffffffUL) || z.delta!=wide || z.flag!=((v>>59)&1) ||
+     a.value!=b.value || a.other!=b.other)return 2;
+ }
+ puts("complete_result_store_pairs,32768\\ndifferences,0");return 0;
+}
+''')
+        subprocess.run(['clang-18','-O2','-static',work/'bitfield-exported.bc',
+                        work/'bitfield-driver.c','-o',work/'bitfield-family'],check=True,capture_output=True)
+        result=subprocess.check_output([work/'bitfield-family']).decode()
+        assert result=='complete_result_store_pairs,32768\ndifferences,0\n',result
+        checks.append('32768 signed/unsigned bitfield results and complete store host pairs')
         # A pointer record may use its unchanged pointer register, never a
         # scalar native description just because the storage width matches.
         pointer_record='''struct pointer_record { void *p; };

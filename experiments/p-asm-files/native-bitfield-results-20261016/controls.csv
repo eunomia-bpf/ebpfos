@@ -1,0 +1,60 @@
+case,result
+C export of actual optimized one-argument body,PASS
+bulk aliases select one physical export,PASS
+bulk matching ABI and original body remain unchanged,PASS
+bulk declared exports are idempotent,PASS
+bulk removed-argument contracts still refuse,PASS
+original native body instructions unchanged,PASS
+4096 generic host result-and-store comparisons,PASS
+existing provider name with the same source-formal proof,PASS
+existing provider name collision refuses,PASS
+killed erased debug value is not an argument value,PASS
+killed live debug value cannot establish a formal map,PASS
+live source argument contract remapped,PASS
+erased contracted formal refuses,PASS
+undeclared request refuses,PASS
+missing member body refuses,PASS
+missing debug formal refuses,PASS
+ambiguous formal refuses,PASS
+C body without optimized signature refuses,PASS
+retained integer width must match physical return,PASS
+symbol collision refuses,PASS
+explicit erased uncontracted pointer exports,PASS
+unknown erased pointer refuses,PASS
+missing erased pointer witness refuses,PASS
+late erased pointer witness refuses,PASS
+erased pointer contract refuses,PASS
+erased pointer acquire interface refuses,PASS
+erased pointer release interface refuses,PASS
+live context expression survives source-formal projection,PASS
+context expression referring to erased formal refuses,PASS
+unknown function contract refuses,PASS
+escaped context identifier refuses,PASS
+exact Boolean debug value maps beside erased source pointer,PASS
+different Boolean conversion width refuses,PASS
+signed Boolean conversion refuses,PASS
+erased pointer variable annotation refuses,PASS
+erased pointer type annotation refuses,PASS
+erased pointer pointee qualifier annotation refuses,PASS
+complete ordinary C scalar record register ABI,PASS
+scalar-only record argument and result C registers,PASS
+"4096 scalar-record argument, result and store host comparisons",PASS
+scalar record parameter contract refuses,PASS
+scalar record physical width mismatch refuses,PASS
+incomplete physical register fragments refuse,PASS
+shifted physical register fragment refuses,PASS
+bounded signed/unsigned bitfield result registers,PASS
+original bitfield bodies and callers remain unchanged,PASS
+overlapping bitfields refuse,PASS
+zero-width described bitfield refuses,PASS
+bitfield exceeds underlying integer width refuses,PASS
+bitfield result width mismatch refuses,PASS
+unmoved pointer argument contracts remain,PASS
+32768 signed/unsigned bitfield results and complete store host pairs,PASS
+pointer-bearing value record preserves its pointer,PASS
+complete registration directives survive,PASS
+lost buffer or lifetime contract refuses,PASS
+changed parameter contract refuses,PASS
+changed native flags refuse,PASS
+undeclared replacement refuses,PASS
+repeated replacement refuses,PASS

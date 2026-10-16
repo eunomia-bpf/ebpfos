@@ -1,0 +1,12 @@
+role,path,sha256
+native_IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/native.bc,9ba8bc9946c988a5a790dfc4d626d28171860ba2e7dad566c2b34900093e5b34
+image_ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/image/vmlinux,2d49f52f98898664ab73d23044ae844273f6bbbb69a333d764c0600dd5a709f2
+image_boot,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/image/arch/x86/boot/bzImage,555a4c0c3d56637a198958e57e74f3968b73ac5ef96d281f12007201bfd21131
+compiler_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/compiler.def,f5306df89c69afd9f2d2f9618bdb1c974d0c2f587b9d13a67ff4bec6f57c4f96
+registration_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/registration.def,993b8e381e99b0a8d8aff5b6698ebc898dd876a25e5faa28b9eb0740b7f598a5
+executed_family,/tmp/p-native-frontier-20261016-02/controls-final/bitfield-family,531a8ed7de4b6e5cbb1f56226abec345a54b5ca438a2c397884f94bbe96bb687
+final_controls_family,/tmp/p-native-frontier-20261016-02/controls-published/bitfield-family,5e0205dd061cce44f1a052b03adfecf707a25c39c44682494c0f2c86f1796130
+source_class,/tmp/p-native-frontier-20261016-02/source.bc,f4c44cdfc552c55847d2b46fe90a69de8ba4632fdb25c09a63e310a2eb651d02
+source_canonical,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/native.bc,51c49d0bfd5906a3d5c50eee6fddaba3939cb37b4ffddb8bce5f37a41939e3c9
+exporter,/tmp/p-native-frontier-20261016-02/export-body-abi-new,1e5f318d699c37251d1a96e51ece7171179708012002d32c981f1a75f9a1a289
+importer,/tmp/p-native-frontier-20261016-02/types.so,4e917eadc3d5cf41a56cc6adda44b23e9c9defcf02ed8b610dd36d3b3d4d2911

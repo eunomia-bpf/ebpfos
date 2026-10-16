@@ -1,0 +1,1 @@
+NATIVE_FUNCTION(choose_new_asid, __ebpfos_native_abi_choose_new_asid, KF_DESTRUCTIVE)

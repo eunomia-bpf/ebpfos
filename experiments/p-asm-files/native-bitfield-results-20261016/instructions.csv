@@ -1,0 +1,3 @@
+role,function,instructions,calls,indirect_calls,ENDBR
+original,choose_new_asid,60,0,0,8
+projected,__ebpfos_native_abi_choose_new_asid,60,0,0,8

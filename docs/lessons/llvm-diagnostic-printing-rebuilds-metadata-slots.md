@@ -113,3 +113,6 @@ in analysis copies, then compares complete debug-stripped IR and globals. All29
 units match; instruction, allocation, function-attribute and call-attribute
 mutations each refuse. Initial printouts and both audits remain compressed in
 results/p-native-owner-generation-20261015/. No product attribute is removed.
+
+
+The October16 [nine-interface ABI diagnostic](../../experiments/p-asm-files/native-bitfield-results-20261016/analysis.md) repeats per-value slot rebuilding in Value::printAsOperand. The initial inspection is stopped incomplete after the first interface. Reporting argument indices, opcode names and type tags directly supplies all nine classifications without needing printed SSA slots. Both readbacks and the interrupted command remain in the cited raw run; this is diagnostic completion, not a kernel timing or admission result.

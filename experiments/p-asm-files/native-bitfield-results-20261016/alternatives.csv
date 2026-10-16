@@ -1,0 +1,17 @@
+role,site_offset,feature,original_bytes,replacement_bytes,replacement
+original,14,117,5,5,jmp HOT+0xf4
+original,14,145,5,0,
+original,23,117,5,5,jmp HOT+0x38
+original,23,419,5,0,
+original,32,117,5,5,jmp HOT+0x38
+original,32,419,5,0,
+original,71,117,5,5,jmp HOT+0x86
+original,71,235,5,0,
+projected,14,117,5,5,jmp HOT+0xf4
+projected,14,145,5,0,
+projected,23,117,5,5,jmp HOT+0x38
+projected,23,419,5,0,
+projected,32,117,5,5,jmp HOT+0x38
+projected,32,419,5,0,
+projected,71,117,5,5,jmp HOT+0x86
+projected,71,235,5,0,

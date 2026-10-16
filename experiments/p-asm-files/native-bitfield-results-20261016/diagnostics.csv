@@ -1,0 +1,9 @@
+check,result
+nine interfaces before rule,all refused; one is a scalar register containing integer bitfields
+initial inspector build,Module.h incomplete type; added its declaring header
+initial inspector printing,stopped incomplete after rebuilding module slots per operand; argument indices/type tags finish all nine
+initial generated-output relocation,"rename from /tmp to workspace reports EXDEV; move only the generated bitcode, canonical inputs remain borrowed"
+initial subset selection,all 1012 roots excludes unadmitted choose_new_asid too; use BusyBox open per-root policy: admitted plus tested root
+initial call receipt count,"assertion expected one call; actual source has three, all three become checked; corrected receipt only, no compiler rerun"
+primary body comparison,60 primary instructions plus 12 auxiliary match; all eight alternative records/replacement targets match
+latest completed scheduler regression readback,WK084732: 778 compiled/282 own/80 closure; 11 gains/0 losses; no new P regression; these are not this rule gains

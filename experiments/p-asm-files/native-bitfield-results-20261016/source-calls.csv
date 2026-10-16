@@ -1,0 +1,7 @@
+arm,caller,native,arguments,checked,function_address_arguments
+before,switch_mm_irqs_off,choose_new_asid,2,0,0
+before,switch_mm_irqs_off,choose_new_asid,2,0,0
+before,switch_mm_irqs_off,choose_new_asid,2,0,0
+after,switch_mm_irqs_off,__ebpfos_native_abi_choose_new_asid,2,1,0
+after,switch_mm_irqs_off,__ebpfos_native_abi_choose_new_asid,2,1,0
+after,switch_mm_irqs_off,__ebpfos_native_abi_choose_new_asid,2,1,0

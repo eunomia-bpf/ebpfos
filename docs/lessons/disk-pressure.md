@@ -521,3 +521,6 @@ and raw `results/ev-eval-20261016-06/cleanup-{collision,correction}.diff.gz`
 retains both actual diffs. A generic follow-up filename can collide across
 cohorts even when every staged path is owned; scope new extracts to the cohort
 and preserve earlier records. The correction performs no additional deletion.
+
+
+The October16 [bitfield ABI replay](../../experiments/p-asm-files/native-bitfield-results-20261016/analysis.md) repeats the generated-output EXDEV above: moving the freshly generated native bitcode across the /tmp/workspace mounts succeeds after rename refuses. Canonical IR/BTF/images remain borrowed in place; the diagnostic CSV retains the failed rename.

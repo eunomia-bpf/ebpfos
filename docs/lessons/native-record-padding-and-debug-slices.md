@@ -83,3 +83,6 @@ alone does not establish admission.
 [Complete debug descriptions](debug-fragment-whole-variable.md),
 [integer record arguments](scalarized-integer-record-arguments.md),
 [source versus physical signatures](signature-btf-records.md).
+
+
+The October16 [native bitfield-result replay](../../experiments/p-asm-files/native-bitfield-results-20261016/analysis.md) finds a complete scalar return register rejected solely because its source record contains integer bitfields. Keeping that whole register requires no field reconstruction: check bounded, disjoint integer spans and their underlying widths; preserve padding in the original instructions and retain annotation/pointer exclusions. The complete6,795-body boundary pass exports one eligible body, advancing three actual calls. One KVM userspace family compares every defined signed/unsigned field and complete stores in32,768 pairs; it does not compare unspecified padding as a source value. Original instructions, all prior graphs and per-CPU layout remain unchanged.

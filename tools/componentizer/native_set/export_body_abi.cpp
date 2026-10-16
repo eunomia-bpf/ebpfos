@@ -229,12 +229,38 @@ static bool scalarRecord(DIType *source, std::set<DIType *> &seen) {
   }
   if (record->getTag() != dwarf::DW_TAG_structure_type) return false;
   bool memberSeen = false;
+  SmallVector<std::pair<uint64_t, uint64_t>, 8> spans;
   for (DINode *node : record->getElements()) {
     auto *member = dyn_cast<DIDerivedType>(node);
     if (!member || member->getTag() != dwarf::DW_TAG_member || member->isStaticMember() ||
-        member->isBitField() || !member->getAnnotations().empty() ||
+        !member->getAnnotations().empty() || !member->getSizeInBits() ||
         member->getOffsetInBits() > record->getSizeInBits() ||
         member->getSizeInBits() > record->getSizeInBits() - member->getOffsetInBits()) return false;
+    uint64_t begin = member->getOffsetInBits(), end = begin + member->getSizeInBits();
+    for (auto [priorBegin, priorEnd] : spans)
+      if (begin < priorEnd && priorBegin < end) return false;
+    spans.push_back({begin, end});
+    if (member->isBitField()) {
+      DIType *storage = member->getBaseType(); std::set<DIType *> qualifiers;
+      while (auto *derived = dyn_cast_or_null<DIDerivedType>(storage)) {
+        unsigned tag = derived->getTag();
+        if (!qualifiers.insert(storage).second || !derived->getAnnotations().empty() ||
+            (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+             tag != dwarf::DW_TAG_volatile_type)) return false;
+        storage = derived->getBaseType();
+      }
+      auto *integer = dyn_cast_or_null<DIBasicType>(storage);
+      if (!integer || !integer->getSizeInBits() || integer->getSizeInBits() > 64 ||
+          member->getSizeInBits() > integer->getSizeInBits() ||
+          (integer->getEncoding() != dwarf::DW_ATE_signed &&
+           integer->getEncoding() != dwarf::DW_ATE_unsigned &&
+           integer->getEncoding() != dwarf::DW_ATE_signed_char &&
+           integer->getEncoding() != dwarf::DW_ATE_unsigned_char &&
+           !(integer->getEncoding() == dwarf::DW_ATE_boolean && member->getSizeInBits() == 1))) return false;
+      // The entire native register is retained, including padding. No field
+      // is reconstructed, masked, extended or used as a pointer capability.
+      memberSeen = true; continue;
+    }
     auto branch = seen;
     if (!scalarRecord(member->getBaseType(), branch)) return false;
     memberSeen = true;
