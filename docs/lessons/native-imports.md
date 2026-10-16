@@ -11,6 +11,10 @@ lowering, so their presence cannot request another source transformation.
 The explicit reconciliation pass retries the same native ABI/contract checks
 while retaining the lowered instructions. Early source-frame target/layout
 checks and exact-graph refusals remain; no x86 template is retargeted.
+A first guard replay used only canonical original names and counted231
+compilations. Including WK's existing generated-helper ownership list retains
+18 wide perf-ABI helpers and one callback refusal, correcting the count to212;
+all209 prior compilations still recover. The compiler rule is unchanged.
 
 The [October16 scalar-tail refresh/CSVs](../../experiments/p-asm-files/native-packet-direct-20261016/analysis.md)
 finds165 generated entries forwarding to the original body. Inlining those

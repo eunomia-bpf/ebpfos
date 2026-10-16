@@ -3,7 +3,8 @@ check,result
 16 source-frame identity/graph/refusal control groups,pass
 7 WK pipeline controls,pass
 16 boundary-controller controls,pass
-233 emitted roots retained and existing boundary guard applied,231 pass;2 init dependencies remain
+233 emitted roots retained and existing boundary guard applied,212 pass;18 ABI helpers/1 callback/2 init dependencies remain
 pre/post KVM ABI probe,both load/run0;both return4
 pre/post probe BPF syscall instructions,identical 104 bytes
 scheduler verifier admission and closure,WK pending
+committed a9a211573 late-stage output comparison,234/234 byte-identical

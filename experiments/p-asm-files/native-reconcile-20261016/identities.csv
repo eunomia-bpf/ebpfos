@@ -4,3 +4,4 @@ focused replay BTF,/workspaces/repository/.build/wk-typed-store-final-btf-202610
 focused replay native definition,/workspaces/repository/experiments/p-asm-files/native-cpu-instances-20261016.def,b7955035d84ea335f8b24a6298adce4795af3178925b613824bddad6465c86e5
 KVM probe image,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/image/arch/x86/boot/bzImage,6332cbb5a27a5e46f669c5eedd43719549388595fd2e1c3d1d4e1966f2c63c70
 frozen boundary reader,/tmp/p-native-reconcile-20261016/unit-reader,7ecfe5b391183b999a231bf4d5c2cb98a7ce0581a3599787e01791fbd7aa1020
+importer rebuilt from committed a9a211573,/tmp/p-native-reconcile-20261016/committed.so,1cf4447d42ee2ce82f849e025756558d7165523bcfa00245d5efa34a5cead61b
