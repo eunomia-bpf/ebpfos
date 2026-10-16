@@ -1,0 +1,7 @@
+check,return_code,stdout,refusal,scope
+source-controls,0,"{""admitted"":0,""controls"":140,""kvm"":false,""recovered"":8,""refused"":1,""retained"":5}",,host compiler/metadata diagnostic; no KVM
+dispatch-controls,0,checked_dispatch_controls=381 cases=11 host_only=1,,host compiler/metadata diagnostic; no KVM
+reject-source_btf_sha256,-6,,LLVM ERROR: source call types and source BTF differ,host compiler/metadata diagnostic; no KVM
+reject-prototype,-6,,LLVM ERROR: invalid source call type row,host compiler/metadata diagnostic; no KVM
+producer-root-object,0,captures=1,,host compiler/metadata diagnostic; no KVM
+producer-outside-source-root,0,captures=0,,host compiler/metadata diagnostic; no KVM

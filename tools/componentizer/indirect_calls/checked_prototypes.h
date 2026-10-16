@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "checked_value_prototypes.h"
+#include "checked_callsite_types.h"
 // Included after Analysis. Linux records both the iterator and the fully typed
 // probe stub in each tracepoint initializer. Recover that declared signature,
 // never a signature guessed from an erased pointer or a function-name prefix.
 struct CheckedCallPrototypes {
   Analysis &source;
   CheckedPrototypeValues values;
+  CheckedCallsiteTypes callsiteTypes;
   struct Probe {GlobalVariable *object;Function *stub;unsigned arrayOffset,record,funcOffset,dataOffset;};
   std::map<Function *,SmallVector<Probe,1>> iterators;
-  explicit CheckedCallPrototypes(Analysis &source):source(source),values(source) {
+  explicit CheckedCallPrototypes(Analysis &source):source(source),values(source),callsiteTypes(source,values) {
     for(auto &g:source.m.globals()) {
       unsigned var=source.variable(&g);
       auto *record=var ? source.btf.type(source.btf.strip(source.btf.type(var)->type)) : nullptr;
@@ -95,6 +97,7 @@ struct CheckedCallPrototypes {
   unsigned get(CallBase *call) {
     if(unsigned original=source.sourceCallPrototype(call,0))return original;
     if(unsigned probe=traceProbe(call))return probe;
-    return values.get(call);
+    if(unsigned declared=values.get(call))return declared;
+    return callsiteTypes.get(call);
   }
 };

@@ -1,0 +1,9 @@
+capture,column,file,function,line,prototype,source_md5
+__ebpfos_callsite_type_0,10,kernel-src/lib/sort.c,do_cmp,159,6186,61b6dc286597aa498b26f4e12196a224
+__ebpfos_callsite_type_1,9,kernel-src/lib/sort.c,do_cmp,160,10506,61b6dc286597aa498b26f4e12196a224
+__ebpfos_callsite_type_2,3,kernel-src/lib/sort.c,do_swap,140,0,61b6dc286597aa498b26f4e12196a224
+__ebpfos_callsite_type_3,3,kernel-src/lib/sort.c,do_swap,151,10508,61b6dc286597aa498b26f4e12196a224
+__ebpfos_callsite_type_0,8,kernel-src/fs/proc/base.c,call_proc_get_link,1790,10258,e341935749f8a7e92b3c857dbb6895ab
+__ebpfos_callsite_type_1,8,kernel-src/fs/proc/base.c,proc_single_show,792,10260,e341935749f8a7e92b3c857dbb6895ab
+__ebpfos_callsite_type_0,3,kernel-src/drivers/acpi/glue.c,acpi_device_notify_remove,411,904,40bf700ea248d55346426fb1710773b5
+__ebpfos_callsite_type_0,11,kernel-src/kernel/ebpfos/function_stubs_generated.c,stub_0,14,7579,dd4ed21128e20c0250a9db2199f295a0

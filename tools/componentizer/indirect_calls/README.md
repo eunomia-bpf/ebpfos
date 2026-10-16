@@ -496,3 +496,22 @@ and changed offsets; this changes no compatibility decision. `checked_type_censu
 uses the request's `checked_status` namespace (omitted/false retains legacy).
 `test_checked_type_census.py --help` checks both modes on a borrowed status-only
 image. [Complete scheduler table and124-reference check](../../../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md).
+
+
+For calls whose C type disappears before linked IR, `capture_callsite_types.cpp`
+preserves the declared callee expression type in a diagnostic Clang unit:
+`--rewrite PREPROCESSED_I CLANG_AST_JSON SOURCE_ROOT DEBUG_PREFIX OUTPUT_I MANIFEST`.
+The AST must describe the same preprocessed input (a root object or array of
+filtered roots). Compile OUTPUT_I with full standalone debug types, then run
+`--resolve CAPTURE_BC SOURCE_BTF MANIFEST TYPES_JSON`. Only debug types are read;
+no captured body is imported. Use the original configured source/headers/Clang
+flags. Complete recursive BTF matching refuses absent or conflicting types.
+
+Set `EBPFOS_CHECKED_CALLSITE_TYPES=TYPES_JSON` for planning and lowering. Multiple
+unit manifests can be combined by concatenating `calls` only when their
+`source_btf_sha256` agrees. Original DIFile MD5, source file/function/line/column,
+physical ABI and all independent retained type facts must agree. These facts
+supply an expected prototype only: target membership, native prototype checks,
+argument contracts, failure paths and normal verification remain mandatory.
+`test_checked_callsite_types.cpp SOURCE_IR SOURCE_BTF FUNCTIONS` checks the whole
+selected group and restored checksum/location/type/CFI mutations with that env.

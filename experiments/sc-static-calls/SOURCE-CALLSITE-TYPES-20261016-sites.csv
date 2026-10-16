@@ -1,0 +1,15 @@
+function,instruction,source_before,source_after,prototype,image_before,image_after
+__sort_r,82,refused,typed_dispatch_emitted,6186,unchanged,checked_dispatch
+__sort_r,84,typed_dispatch_emitted,typed_dispatch_emitted,10506,checked_dispatch,checked_dispatch
+__sort_r,122,refused,typed_dispatch_emitted,6186,unchanged,checked_dispatch
+__sort_r,124,typed_dispatch_emitted,typed_dispatch_emitted,10506,checked_dispatch,checked_dispatch
+__sort_r,156,refused,typed_dispatch_emitted,6186,unchanged,checked_dispatch
+__sort_r,158,typed_dispatch_emitted,typed_dispatch_emitted,10506,checked_dispatch,checked_dispatch
+__sort_r,214,refused,typed_dispatch_emitted,6186,unchanged,checked_dispatch
+__sort_r,216,typed_dispatch_emitted,typed_dispatch_emitted,10506,checked_dispatch,checked_dispatch
+acpi_device_notify_remove,29,refused,typed_dispatch_emitted,904,unchanged,checked_dispatch
+call_proc_get_link,31,refused,typed_dispatch_emitted,10258,unchanged,unchanged
+do_swap,11,refused,refused,0,unchanged,unchanged
+do_swap,56,typed_dispatch_emitted,typed_dispatch_emitted,10508,checked_dispatch,checked_dispatch
+proc_single_show,35,refused,typed_dispatch_emitted,10260,unchanged,unchanged
+stub_0,36,refused,typed_dispatch_emitted,7579,unchanged,unchanged

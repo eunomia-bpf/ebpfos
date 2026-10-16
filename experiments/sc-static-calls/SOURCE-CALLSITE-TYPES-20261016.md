@@ -1,0 +1,9 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---|---|
+| Capture declared C call types before optimization; all nine missing-view sites in six functions | 0 proven; source advanced5, existing-image imports advanced2, lost0 | 140 restored source/ABI controls +381 dispatch controls +2 invalid-input refusals; no KVM |
+
+Source lowering:5→13 of14 calls; existing-image imports:5→10. Eight missing-view sites advance, including BusyBox's `call_proc_get_link`; `do_swap` still lacks a complete matching canonical BTF prototype. Independent contradictory facts, retained CFI and ABI mismatches refuse. Capture supplies expected types; actual target membership/prototype and verifier checks remain mandatory.
+
+WK: include [frontend facts](source-callsite-types-20261016.json) via `EBPFOS_CHECKED_CALLSITE_TYPES` in the next already-coalesced run. P: [three-entry delta](source-callsite-types-20261016.requests.json), [complete1347 requests](source-callsite-types-20261016.combined.requests.json), [native choices](SOURCE-CALLSITE-TYPES-20261016-entries.csv). Scheduler's historical98 already pass this compiler class; [layout alignment](REMOVED-ROUTE-TYPES-20261016.md) still blocks actual L1 targets.
+
+[All14 sites](SOURCE-CALLSITE-TYPES-20261016-sites.csv), [six functions](SOURCE-CALLSITE-TYPES-20261016-functions.csv), [captures](SOURCE-CALLSITE-TYPES-20261016-captures.csv), [counts](SOURCE-CALLSITE-TYPES-20261016-counts.csv), [checks](SOURCE-CALLSITE-TYPES-20261016-checks.csv), [saved source reach](SOURCE-CALLSITE-TYPES-20261016-priority.csv), [inputs](SOURCE-CALLSITE-TYPES-20261016-inputs.csv). LLVM18.1.3, frozen baseline d80021993. Raw `results/sc-source-formals-20261016/`; own scratch `.build/sc-source-formals-20261016/`. Failed header/include and negative-control preparations are retained. No captured body executes or enters the product. No admission or closure gain is measured; retire own raw/build only after analysis and CSV push.

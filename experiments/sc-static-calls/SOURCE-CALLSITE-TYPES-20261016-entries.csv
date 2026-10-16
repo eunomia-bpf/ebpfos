@@ -1,0 +1,4 @@
+entry,prototype,result,parameters,choice,stock_equivalent
+__ebpfos_checked_status_p7579,7579,i32,i64;i32;i32,existing L1 checked-status generator; registration pending,none: prototype-checked returning kernel-function dispatch
+__ebpfos_checked_status_p10258,10258,i32,ptr;ptr;ptr,existing L1 checked-status generator; registration pending,none: prototype-checked returning kernel-function dispatch
+__ebpfos_checked_status_p10260,10260,i32,ptr;ptr;ptr;ptr,existing L1 checked-status generator; registration pending,none: prototype-checked returning kernel-function dispatch

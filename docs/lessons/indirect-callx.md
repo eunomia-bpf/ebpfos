@@ -839,3 +839,24 @@ comparator refuses all90 callback types. Do not confuse ELF section names
 readback is excluded; five tables are present and ext is configured off.
 All124 exporter decisions/115 body hashes stay unchanged;384 controls pass.
 Raw `results/sc-record-drift-20261016/`; no new KVM/admission.
+
+
+### 2026-10-16 — Capture the C call type before container views disappear
+
+Optimized sort wrappers and `PROC_I` projections retained call locations but
+lost their declared callback/container views. Capture the callee expression's
+`__typeof__` in a diagnostic Clang unit before optimization, match its complete
+recursive type to canonical BTF, and bind the resulting expected-type fact to
+the original DIFile MD5 and exact source location. Never import captured bodies.
+Use the original source/configuration: these units needed `-fms-extensions` for
+tagged anonymous members and timeconst headers generated from CONFIG_HZ=250.
+Including a new LLVM header inside the pass's anonymous namespace also broke
+compilation; its includes belong at file scope.
+
+A trial expecting rejection of an edited, physically compatible expected-type
+fact was an invalid test: frontend facts are compiler inputs, not independently
+reconstructed declarations. They grant no target membership; L1 still compares
+the actual target's complete prototype. Restored source/ABI controls and existing
+dispatch controls test those distinct obligations. [Whole nine-site group and
+retained failed preparations](../../experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md):
+eight sites advanced, one missing canonical prototype refused, no KVM claim.

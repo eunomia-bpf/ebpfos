@@ -1119,3 +1119,16 @@ also fail the actual full-type comparator despite present witnesses. Align
 canonical IR/BTF and native image to post-removal layouts before registering
 providers; do not restore coexistence fields or replace typed checks with
 register shapes. [Exact fields, targets and inputs](../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md).
+
+
+### Source-callsite dispatch entries (SC, 2026-10-16)
+
+| Declared L1 entry | Exact stock helper/kfunc equivalent | Choice |
+|---|---|---|
+| `__ebpfos_checked_status_p7579` | None supplies prototype-checked returning kernel calls | Existing checked-status generator; P registration pending |
+| `__ebpfos_checked_status_p10258` | None supplies prototype-checked returning kernel calls | Existing checked-status generator; P registration pending |
+| `__ebpfos_checked_status_p10260` | None supplies prototype-checked returning kernel calls | Existing checked-status generator; P registration pending |
+
+[Complete source-view group, requests and controls](../experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md).
+The legacy `stub_0` source site supplies a historical call signature only; no
+removed route field, routing service or stub body is restored.

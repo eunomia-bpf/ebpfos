@@ -1,0 +1,7 @@
+function,saved_image_reverse_reach,saved_CORE_reverse_reach
+__sort_r,140,0
+acpi_device_notify_remove,446,0
+call_proc_get_link,4,0
+do_swap,141,0
+proc_single_show,1,0
+stub_0,1,0
