@@ -1,0 +1,17 @@
+metric,value
+compiled,812
+own_body_admitted,306
+closure_complete,81
+linked_all_modules,322
+linked_scheduler,239
+compiled_not_linked,573
+named_WK_rejections,340
+WK_unchecked,117
+WK_own_admitted_runtime_obligations,116
+dependency_not_compiled,30
+first_stop_advanced,13
+first_stop_regressed,6
+own_gains,0
+own_losses,1
+new_links,0
+new_readback_KVM_calls,0

@@ -1,0 +1,7 @@
+function,movement,previous_phase,previous_cause,previous_instruction,previous_function,current_phase,current_cause,current_instruction,current_function
+dequeue_task_fair,regressed,admitted,admitted,,dequeue_task_fair,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",49,dequeue_task_fair
+free_asym_cap_entry,regressed,own_body,other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,free_asym_cap_entry,load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,free_asym_cap_entry
+free_rootdomain,regressed,own_body,memory_bounds: access beyond BTF type bounds,8,free_rootdomain,load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,free_rootdomain
+rto_push_irq_work_func,regressed,own_body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",61,rto_push_irq_work_func,load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,rto_push_irq_work_func
+sugov_irq_work,regressed,own_body,ownership: # must be referenced or trusted,11,sugov_irq_work,load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,sugov_irq_work
+sugov_tunables_free,regressed,own_body,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,sugov_tunables_free,load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,sugov_tunables_free

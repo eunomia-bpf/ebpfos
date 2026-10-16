@@ -1,0 +1,5 @@
+state,verdict_reused,functions
+changed ELF,False,76
+changed ELF and protocol,False,41
+newly prepared,False,3
+unchanged object/protocol,False,690

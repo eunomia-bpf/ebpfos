@@ -1,18 +1,16 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:239/827. Compiled but unlinked:570.** Largest coherent switch:322 functions total,239 scheduler/113 BusyBox/8 VFS core. Latest complete WK211428 census:809 compiled/307 own-body admitted/81 closure-complete. 826 first stops unchanged;1 unordered cause change.770 verdicts reused/37 changed-or-new KVM load attempts. The coordinator's807/234 is an earlier checkpoint. The queued next measurement adopts the verified final-storage guest;no later admission delta is inferred.
-
-The570 names partition **333 actual named WK verifier rejections,121 unchecked WK bodies,116 WK-own-admitted bodies with separate runtime obligations**. Images/provider graphs/entry contracts differ between WK and runtime;48 already linked names lack own admission under this WK recipe. These cohorts are not one sequential funnel. R/U/A below means named rejected/unchecked/own-admitted with runtime obligation. Rank is normalized cause alone;scope and idioms/function kinds are breakdowns. [Complete CSV](scheduler-frontier.csv),[every function/PC/witness/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/functions.csv).
+**Linked in place:239/827. Compiled but unlinked:573.** Largest coherent switch:322 total,239 scheduler/113 BusyBox/8 VFS core. Latest complete WK221501:812 compiled/306 own-body admitted/81 closure-complete,delta+3/−1/0. The573 partition340 named rejects/117 unchecked/116 admitted runtime obligations. Forty-nine linked names lack WK own admission under this different recipe;do not treat the cohorts as a funnel. [Exact current gap/owners/regression](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/analysis.md). Earlier scoped paragraphs below retain their dated recipe/counts.
 
 ## One generic class per lane
 
 | Lead | Class to take now | Class size | Required boundary |
 |---|---|---:|---|
-| P | Native argument pointee transport |80|80 WK named rejects;69 instrumentation/11 logic |
-| V | Reference type/extent at arguments |66|4 named rejects/62 unchecked;retain actual allocation/type/nullable extent |
+| P | Native argument pointee transport |76|76 WK named rejects;69 instrumentation/7 logic |
+| V | Reference type/extent at arguments |67|retain current named/unchecked scopes;;retain actual allocation/type/nullable extent |
 | SC | Native entry argument/context transport |42|38 trace forwarders/4 logic;U/V retain the4 logic contracts |
-| U | Referenced/trusted pointer provenance and lifetime |26|26 logic;25 current WK rejects/1 prior runtime obligation |
-| SCH | Real-callee closure/provider joining |38|37 logic/1 init;coordinate actual callee compiler owners;no placeholders |
+| U | Referenced/trusted pointer provenance and lifetime |29|logic contracts;actual source lifetime and caller authority |
+| SCH | Real-callee closure/provider joining |30|actual callee compiler owners;;coordinate actual callee compiler owners;no placeholders |
 
 SC's diagnostic replay finds **all38 trace callbacks in the42-entry class also lack a native entry trace site**. Context repair alone supplies0 publications through that interface;SC/P need context transport and RT needs callback publication without that site. The4 logic members have sites and retain U/V type/extent stops. [Independent132-output readback/CSVs](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/entry-obligations-readback.md). Primary cause counts below stay disjoint;these38 secondary obligations overlap the42 rows.
 
@@ -44,23 +42,23 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 
 | Normalized cause | Count | R/U/A | Owners |
 |---|---:|---:|---|
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 80 | 80/0/0 | P / V |
-| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 66 | 4/62/0 | P / V |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 76 | 76/0/0 | P / V |
+| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 67 | 4/63/0 | P / V |
 | link: native entry argument contract | 42 | 0/0/42 | P / SC / RT; U / V |
-| dependency not compiled | 38 | 0/38/0 | P / U / V / SC |
-| btf_prototype: arg## fixed memory cannot erase typed write authority | 26 | 11/10/5 | U / V |
-| ownership: # must be referenced or trusted | 26 | 25/0/1 | U / V |
+| dependency not compiled | 30 | 0/30/0 | P / U / V / SC |
+| ownership: # must be referenced or trusted | 29 | 28/0/1 | U / V |
+| btf_prototype: arg## fixed memory cannot erase typed write authority | 25 | 10/10/5 | U / V |
 | other: pointer store: destination is not writable | 21 | 21/0/0 | U / V |
+| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 20 | 20/0/0 | U / V |
 | pointer_provenance: # invalid mem access 'scalar' | 20 | 20/0/0 | U / V |
 | link: no native entry trace site | 18 | 0/0/18 | RT; SCH / RT |
-| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 16 | 16/0/0 | U / V |
+| other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_ | 15 | 15/0/0 | U / V |
+| btf_prototype: Caller passes invalid args into func## ('<symbol>') | 13 | 3/10/0 | P / V |
 | memory_bounds: access beyond BTF type bounds | 13 | 12/0/1 | SC / V; U / V |
-| other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_ | 13 | 13/0/0 | U / V |
 | link: native entry ABI selection refused | 12 | 0/0/12 | P / V; SCH / RT / P |
 | link: outside live core text | 10 | 0/0/10 | RT |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 9 | 7/0/2 | U / V |
 | global_linkage: callback function not static | 9 | 9/0/0 | U / V |
-| other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | 9 | 0/9/0 | U / V |
 | link: replacement result requires scalar or void | 8 | 0/0/8 | P / V / RT |
 | other: # type=scalar expected=fp | 7 | 7/0/0 | U / V |
 | pointer_provenance: Possibly NULL pointer passed to trusted arg2 | 7 | 7/0/0 | V |
@@ -68,29 +66,30 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #) | 6 | 6/0/0 | U / V |
 | return_abi: At subprogram exit the register # is not a scalar value (ptr_) | 6 | 6/0/0 | P / V |
 | link: compiled call source ABI mismatch | 5 | 0/0/5 | SCH / P / V; SCH / U |
+| other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #) | 5 | 5/0/0 | U / V |
 | other: # is ptr_sched_dl_entity invalid negative access: off=-# | 5 | 5/0/0 | U / V |
 | other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_ | 5 | 4/0/1 | U / V |
 | memory_alignment: misaligned access off (#; #)+# size # | 4 | 4/0/0 | U / V |
-| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 4 | 4/0/0 | U / V |
+| offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed | 4 | 4/0/0 | U / V |
 | other: # is ptr_list_head invalid negative access: off=-# | 4 | 3/0/1 | U / V |
-| other: kernel function kfree args## pointer type UNKNOWN  is not supported | 4 | 4/0/0 | U / V |
-| btf_prototype: Caller passes invalid args into func## ('<symbol>') | 3 | 3/0/0 | P / V |
-| offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
+| field_authority: pointer store: field authority missing for func## type=# off=# size=# | 3 | 3/0/0 | U / V |
+| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 3 | 3/0/0 | U / V |
 | offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
 | other: # cannot write into rdonly_untrusted_mem | 3 | 3/0/0 | U / V |
+| other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #) | 3 | 3/0/0 | U / V |
 | other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #) | 3 | 3/0/0 | U / V |
 | other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_ | 3 | 3/0/0 | U / V |
 | other: arg1 expected pointer to func | 3 | 3/0/0 | U / V |
 | return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_) | 3 | 3/0/0 | P / V |
 | return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_) | 3 | 3/0/0 | P / V |
-| field_authority: pointer store: field authority missing for func## type=# off=# size=# | 2 | 2/0/0 | U / V |
 | global_linkage: load succeeded without independent global-root prototype verification | 2 | 0/2/0 | P / V |
 | link: runtime dispatch target set unestablished | 2 | 0/0/2 | SC |
 | memory_bounds: invalid access to memory, mem_size=# off=-# size=# | 2 | 2/0/0 | U / V |
 | offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed | 2 | 2/0/0 | U / V |
 | other: # is ptr_hrtimer invalid negative access: off=-# | 2 | 2/0/0 | U / V |
-| other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #) | 2 | 2/0/0 | U / V |
 | other: # is ptr_wait_queue_entry invalid negative access: off=-# | 2 | 2/0/0 | U / V |
+| other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | 2 | 0/2/0 | U / V |
+| other: kernel function kfree args## pointer type UNKNOWN  is not supported | 2 | 2/0/0 | U / V |
 | other: pointer store: immediate is not a nullable null pointer | 2 | 2/0/0 | U / V |
 | other: pointer store: stored value is untrusted or expired | 2 | 2/0/0 | U / V |
 | btf_metadata: pointer store: incompatible BTF pointee | 1 | 1/0/0 | U / V |
@@ -103,7 +102,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | other: # is ptr_callback_head invalid negative access: off=-# | 1 | 1/0/0 | U / V |
 | other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #) | 1 | 1/0/0 | U / V |
 | other: # is ptr_cpufreq_policy invalid variable offset: off=#, var_off=(#; #) | 1 | 1/0/0 | U / V |
-| other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #) | 1 | 1/0/0 | U / V |
 | other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #) | 1 | 1/0/0 | U / V |
 | other: # is ptr_sched_entity invalid negative access: off=-# | 1 | 1/0/0 | U / V |
 | other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #) | 1 | 1/0/0 | U / V |
@@ -111,7 +109,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | other: arg2 expected pointer to func | 1 | 1/0/0 | U / V |
 | other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size # | 1 | 1/0/0 | WK |
 | other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported | 1 | 1/0/0 | U / V |
-| other: negative offset trusted_ptr_ ptr # off=-# disallowed | 1 | 1/0/0 | U / V |
 | pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first | 1 | 1/0/0 | V |
 | pointer_provenance: # pointer arithmetic with <<= operator prohibited | 1 | 1/0/0 | U / V |
 | return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null) | 1 | 1/0/0 | P / V |
@@ -120,6 +117,8 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | inline assembly | 0 | 0/0/0 | P |
 | unimplemented opcode | 0 | 0/0/0 | U |
 
-The full table sums570;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T211428Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The current full table sums573;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
 
 211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).
+
+Latest221501:0 own gains/1 logic loss(dequeue_task_fair PC49,U/V),13 phase advances/6 phase regressions;all810 fresh,84.66min. Current classes and uncompiled rank are rebuilt over573;__schedule is now compiled and is removed from the uncompiled list. Earlier544/543 source-blocker descriptions belong to their old cohorts. [Current counts/rank/actual regression](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/analysis.md).

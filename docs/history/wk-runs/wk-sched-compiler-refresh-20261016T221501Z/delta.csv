@@ -1,0 +1,4 @@
+metric,previous,current,gained,lost,net
+compiled,809,812,3,0,3
+own_body_admitted,307,306,0,1,-1
+closure_complete,81,81,0,0,0
