@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--raw', type=Path, required=True)
     p.add_argument('--prefix', default='live-record', help='name this result without replacing earlier extracts')
+    p.add_argument('--after-refusal', action='store_true', help='include two extra transactions and batches before any healthy publication')
     args = p.parse_args(); raw = args.raw
     labels = {r['function']: r for r in rows(raw / 'cohort-labels.csv.gz')}
     complete, checks, work, loads, requests, gaps, events, refusals, calls, misses = [], [], [], [], [], [], [], [], [], []
@@ -63,7 +64,8 @@ def main():
         assert all(r['data_ok'] == '1' and int(r['vmas']) >= 0 for r in es)
         for r in es: hashes[r['label'], r['sequence']].add((r['transactions'], r['snapshots'], r['checksum']))
         final = es[-1]; assert final['label'] == 'cleanup' and final['remaining'] == '0'
-        assert final['transactions'] == '1163271' and final['snapshots'] == '119'
+        assert int(final['transactions']) == 1163271 + (32770 if args.after_refusal else 0)
+        assert int(final['snapshots']) == 119 + (34 if args.after_refusal else 0)
         stream = next(r for r in es if r['label'] == 'stream-done'); begin = int(stream['begin_ns']); end = int(stream['end_ns'])
         assert stream['transactions'] == '1048576'
         blocks = rows(root / 'live-records-blocks.csv.gz'); assert len(blocks) == 16384
@@ -92,7 +94,7 @@ def main():
             refusals.append(dict(**key, **r))
         if key['group'] == 'coverage':
             attached = rows(root / 'count-attachments.csv.gz'); assert len(attached) == s['functions'] * (1 if s['native'] else 2) and all(r['rc'] == '0' for r in attached)
-            cs = rows(root / 'live-records-calls.csv.gz'); assert len(cs) == 7 * s['functions'] * (1 if s['native'] else 2)
+            cs = rows(root / 'live-records-calls.csv.gz'); assert len(cs) == (9 if args.after_refusal else 7) * s['functions'] * (1 if s['native'] else 2)
             for r in cs:
                 assert r['lookup_rc'] == '0' and int(r['after']) - int(r['before']) == int(r['calls']) >= 0
                 name = r['function']; label = labels[name]

@@ -66,6 +66,20 @@ subtracted from individual spans. This one-entry result also cannot replace
 the earlier 272-entry cohort's workload ratios. Raw:
 `results/ev-eval-20261016-18/`.
 
+The [post-refusal record continuation](../../experiments/eval/safety/refusal-analysis.md)
+adds application work before healthy republication. Earlier retained-process
+refusal tests immediately selected healthy code, so later successful work did
+not isolate the still-active version after rejection. The new counted guest
+records 32,768 calls to the active predicate and zero to its inactive copy in
+each post-refusal batch; timestamped requests exclude intervening publication.
+Entry-byte agreement and outcomes alone do not establish that execution path.
+These six active refusals plus three cold refusals remain distinct, and the
+bounded result establishes neither execution of faulty code nor a state
+inverse. The initial analysis writer also stops on textual True membership
+flags where it expects integers; reading the actual CSV schema fixes only the
+analysis, with its initial source/error retained and no guest rerun. Earlier fragmentation/ENOMEM after code rollback stays. Raw:
+`results/ev-eval-20261016-19/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

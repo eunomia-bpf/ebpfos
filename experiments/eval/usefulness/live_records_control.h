@@ -6,12 +6,13 @@ struct EvLiveRecords {
  bool native,counted;pid_t worker=-1;int commands=-1,reports=-1;
  std::vector<Candidate> &ready;
  std::function<void(const char *,int,int)> check;
- std::ofstream events,calls,refusals;
+ std::ofstream events,calls,refusals,survivors;
  EvLiveRecords(bool n,bool c,std::vector<Candidate> &r,std::function<void(const char *,int,int)> f):
-  native(n),counted(c),ready(r),check(f),events("/output/live-records.csv"),calls("/output/live-records-calls.csv"),refusals("/output/live-records-refusals.csv") {
+  native(n),counted(c),ready(r),check(f),events("/output/live-records.csv"),calls("/output/live-records-calls.csv"),refusals("/output/live-records-refusals.csv"),survivors("/output/live-records-survivors.csv") {
   events<<"label,requested_version,active_version,phase,sequence,pid,arena,begin_ns,end_ns,transactions,snapshots,checksum,transaction_ns,wait_ns,open_ns,finish_ns,vmas,remaining,data_ok\n";
   calls<<"sequence,active_version,observed_version,function,before,after,calls,lookup_rc\n";
   refusals<<"sequence,active_version,admission_rc,admission_ns,entry_matched,reported_state\n";
+  survivors<<"sequence,active_version,attempted,admission_rc,admission_begin_ns,admission_end_ns,work_begin_ns,commit_end_ns,batch_end_ns,transactions_before,transactions_after,snapshots_before,snapshots_after,entry_matched,reported_state\n";
  }
  void send(unsigned operation,unsigned sequence,uint64_t rounds=0) {
   ev_live_command command{operation,sequence,rounds};check("live-record-command",ev_lifecycle_transfer(commands,&command,sizeof(command),1),0);
@@ -37,23 +38,35 @@ struct EvLiveRecords {
    for(auto value:per_cpu)values[v*ready.size()+i]+=value;
   }return 0;
  }
- void batch(unsigned sequence,unsigned requested,unsigned active) {
+ ev_live_sample batch(unsigned sequence,unsigned requested,unsigned active,const std::string &label="batch") {
   std::vector<unsigned long long> before,after;count_phase(0);int first=snapshot(before);if(counted)check("live-record-counter-before",first,0);
-  count_phase(3);send(EV_LR_BATCH,sequence,16384);receive(EV_LR_BATCH_DONE,requested,active,"batch");count_phase(0);
+  count_phase(3);send(EV_LR_BATCH,sequence,16384);auto sample=receive(EV_LR_BATCH_DONE,requested,active,label);count_phase(0);
   int last=snapshot(after);if(counted){check("live-record-counter-after",last,0);
    for(unsigned v=0;!first&&!last&&v<(native?1u:2u);++v)for(unsigned i=0;i<ready.size();++i){unsigned at=v*ready.size()+i;
     calls<<sequence<<','<<active<<','<<(native?0:v+1)<<','<<ready[i].name<<','<<before[at]<<','<<after[at]<<','<<after[at]-before[at]<<",0\n";}
-   calls.flush();}
+   calls.flush();}return sample;
  }
  template<class Switch>void controlled(Loaded &manager,rt_entry_request &r,std::ofstream &timing,std::ofstream &journal,std::ofstream &bytes,
   const std::string &fault_name,const std::string &fault_object,const std::string &fault_fields,Switch switch_to) {
   auto resident=std::find_if(ready.begin(),ready.end(),[](const Candidate &c){return c.name=="is_mergeable_anon_vma";});
   check("live-record-resident",resident!=ready.end(),1);if(resident==ready.end())return;
-  for(unsigned i=0;i<6;++i){unsigned target=i%2?2:1;count_phase(0);send(EV_LR_OPEN,i);receive(EV_LR_OPENED,target,native?0:r.state,"opened");
+  for(unsigned i=0;i<6;++i){unsigned target=i%2?2:1;count_phase(0);send(EV_LR_OPEN,i);auto opened=receive(EV_LR_OPENED,target,native?0:r.state,"opened");
+   uint64_t admission_begin=0,admission_end=0;int admission_rc=0;bool attempted=false;
    if(!native&&(i==1||i==2)&&!fault_name.empty()){
-    int state=r.state;auto begin=now_ns();auto bad=load(fault_object.c_str(),fault_name.c_str(),fault_fields.c_str(),"/output/live-records-faulty-"+std::to_string(i));auto duration=now_ns()-begin;int rc=bad.rc;check("live-record-fault-refused",rc<0,1);close(bad);
+    int state=r.state;admission_begin=now_ns();auto bad=load(fault_object.c_str(),fault_name.c_str(),fault_fields.c_str(),"/output/live-records-faulty-"+std::to_string(i));admission_end=now_ns();auto duration=admission_end-admission_begin;int rc=bad.rc;admission_rc=rc;attempted=true;check("live-record-fault-refused",rc<0,1);close(bad);
     bool matched=code(manager,r,journal,bytes,*resident,state,"live-record-fault");check("live-record-fault-entry",matched,1);check("live-record-fault-state",r.state,state);
     refusals<<i<<','<<state<<','<<rc<<','<<duration<<','<<matched<<','<<r.state<<'\n';refusals.flush();
+   }
+   if(getenv("EV_AFTER_REFUSAL")&&(i==1||i==2)){
+    unsigned active=native?0:r.state;auto begin=now_ns();
+    send(EV_LR_FINISH,i);auto committed=receive(EV_LR_COMMITTED,active,active,"after-refusal-committed");
+    auto done=batch(100+i,active,active,"after-refusal-batch");
+    bool matched=native||code(manager,r,journal,bytes,*resident,active,"after-refusal-work");
+    check("after-refusal-work-entry",matched,1);if(!native)check("after-refusal-work-state",r.state,active);
+    check("after-refusal-work-transactions",done.transactions-opened.transactions,16385);
+    check("after-refusal-work-snapshots",done.snapshots-opened.snapshots,17);
+    survivors<<i<<','<<active<<','<<attempted<<','<<admission_rc<<','<<admission_begin<<','<<admission_end<<','<<begin<<','<<committed.end_ns<<','<<done.end_ns<<','<<opened.transactions<<','<<done.transactions<<','<<opened.snapshots<<','<<done.snapshots<<','<<matched<<','<<(native?0:r.state)<<'\n';survivors.flush();
+    send(EV_LR_OPEN,i);receive(EV_LR_OPENED,target,active,"after-refusal-reopened");
    }
    switch_to(target,"live-record-switch-"+std::to_string(i));
    if(!native)check("live-record-active-entry",code(manager,r,journal,bytes,*resident,target,"live-record-switch"),1);

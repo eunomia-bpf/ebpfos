@@ -1,5 +1,40 @@
 # Evaluation, 2026-10-16
 
+<!-- refusal-begin -->
+The retained-process experiment now runs application work after faulty
+replacement admission fails and before any healthy publication. Raw:
+`results/ev-eval-20261016-19/`. The [five paper questions](../../docs/paper/STATUS.md)
+remain unchanged.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | 272 installed; 48 entries observed in record batches; 65,536 active memory calls after rejection and 0 inactive-version calls | [Scope](coverage/refusal-analysis.md), [post-refusal calls](coverage/refusal-survivor-calls.csv) |
+| Overhead | Ordinary 272-entry BusyBox 0.997–1.025x/accounting 1.254–1.597x native; plain and counted arms separate | [Costs](overhead/refusal-analysis.md), [ratios](overhead/refusal-ratios.csv) |
+| Switching | 33 loaded retargets; three unchanged selections separate; ordinary medians 23.02/23.02 ms | [Order and limits](switching/refusal-analysis.md), [work-before-publication](switching/refusal-work-order.csv) |
+| Safety | Six active refusals followed by 98,310 transactions and 102 snapshots before healthy publication; three cold refusals separate | [Checks](safety/refusal-analysis.md), [survivor windows](safety/refusal-survivors.csv) |
+| Usefulness | Ordinary memory-policy batch cost falls 62.0–65.8%; same process/arena survives the protocol | [Benefit](usefulness/refusal-analysis.md), [batch comparison](usefulness/refusal-benefit.csv) |
+
+Six KVM guests pass 192 fixed jobs, 7,176,246 record transactions,
+918 fork/COW snapshots and 1,665 entry-byte checks. The counted compiled
+guest records 32,768 calls to the active predicate and 0 to its inactive copy
+in each post-refusal batch. Native controls run the same additional work.
+This closes the earlier gap where healthy publication immediately followed
+refusal. It does not establish automatic recovery from executing faulty code,
+old-frame drain, a general state inverse or broad application benefit. Earlier
+fragmentation/ENOMEM after code rollback remains.
+
+The controller rebuild uses frozen EV16 runtime sources with only the
+evaluation protocol changed. All 272 compiled bodies and the manager/counters
+are reused from the executed EV17 cohort. Per-call spans and native-policy
+controls remain separate historical results. No whole-image batch or
+verifier/JIT/budget/authority change. The inherited 2,048-subprogram cap stays.
+[Run recipe](refusal_run.py), [reader](refusal_report.py). Extract with
+`python3 experiments/eval/refusal_report.py --raw results/ev-eval-20261016-19`.
+The historical reader defaults reproduce EV16's CSVs unchanged.
+
+## Earlier: matched current-body spans
+
+<!-- refusal-end -->
 <!-- current-state-begin -->
 The current complete-source memory body now has a focused native per-call
 comparison, alongside separate ordinary and observed KVM runs. Raw:

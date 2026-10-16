@@ -8,18 +8,18 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: current full-source memory code now has matched per-call
-spans: unchanged compiled/native medians 40/30 ns for previous-VMA merging
-and 30/30 ns for next-VMA merging, in two pairs. These warmed instrumented
-spans do not establish zero production overhead; observed commands cost
-1.34–1.62x ordinary copies. Eight new KVM guests pass 320 fixed jobs,
-25.6 million timed mprotect calls and 64 COW checks; four cold faulty admissions
-refuse. Ordinary one-entry BusyBox is 1.015–1.083x native, distinct from
-the earlier 272-entry cohort's variable overhead. 44 compiled retargets are
-separate from four initial publications. The memory-policy loop improves
-58.8–59.3%; the earlier complete-lifetime native-policy oracle and
-retained-process continuity retain their scopes. Full-subsystem execution,
-all-entry per-call costs, broad applications, frame drain and state recovery
-remain open. Earlier late-limit ENOMEM after code rollback remains. The
-inherited 2,048-subprogram cap stays. Latest analyses/CSVs: `current-state-*`
-in the five experiment directories; raw `results/ev-eval-20261016-18/`.
+Latest EV evidence: six KVM guests test application work after admission
+refuses faulty code and before any healthy publication. Six active refusals
+are followed by 98,310 successful record transactions and 102 COW snapshots.
+The counted compiled guest records 32,768 active-body calls and 0 inactive-body
+calls per post-refusal batch. 272 entries are installed; 48 are observed in
+record batches. All 192 fixed jobs, 7,176,246 transactions, 918 snapshots
+and 1,665 entry-byte comparisons pass. Ordinary full-cohort BusyBox costs
+0.997–1.025x native and accounting 1.254–1.597x; memory-policy batches improve 62.0–65.8%.
+33 loaded retargets are separate from three unchanged selections and earlier
+initial publications. Prior per-call spans and native-policy controls retain
+their own scope. Full-subsystem execution, all-entry per-call costs, broad
+applications, old-frame drain and state recovery remain open. Earlier
+fragmentation/ENOMEM after code rollback remains. The inherited 2,048-subprogram
+cap stays. Latest analyses/CSVs: `refusal-*` in the five experiment directories;
+raw `results/ev-eval-20261016-19/`.
