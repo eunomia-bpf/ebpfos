@@ -142,3 +142,11 @@ source/runtime closure, manifests and executed recipes. Shared compiler/SDK
 binaries are byte-checked against the retained catalog archive. No whole-image
 batch, new KOperation or new timing study runs. RT's remaining logging ENOSPC
 retry and future complete verified arrivals remain next work.
+
+After feature `9f2ba61c7` and its analysis/extracts reached origin/main,
+removed the finished context8459 scratch:7,965 files/1,752,544,870
+logical bytes. The per-file inventory preceded deletion; both input archives
+and all three compressed machine/storage inputs passed full readback. All338
+canonical triples, actual final/diagnostic images, reusable runtime, complete
+control/input/graph closure, eight raw boots and decoded code remain. Two RT
+build roots remain. [Retirement](context8459-data/retirement.csv).
