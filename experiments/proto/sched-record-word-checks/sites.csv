@@ -1,0 +1,20 @@
+id,unit,btf_id,failure,field_btf_id,function,object,offset,operation
+4328,rq_attach_root,65616,existing terminal operation,49994,rq_attach_root,root_domain,32,load
+4328,rq_attach_root,65616,existing terminal operation,49994,rq_attach_root,root_domain,24,lowered memory instruction
+4328,rq_attach_root,65616,existing terminal operation,49994,rq_attach_root,root_domain,24,lowered memory instruction
+4014,find_lock_lowest_rq,68271,existing terminal operation,49993,find_lock_lowest_rq,task_struct,808,load
+4052,cpudl_set,49724,existing terminal operation,49994,cpudl_set,cpudl,8,lowered memory instruction
+3753,__set_cpus_allowed_ptr_locked,68271,integer -ERANGE bits,49993,__set_cpus_allowed_ptr_locked,task_struct,808,load
+4091,dequeue_pushable_dl_task,65616,existing terminal operation,49994,dequeue_pushable_dl_task,root_domain,48,lowered memory instruction
+4027,rq_offline_rt,65616,existing terminal operation,49994,rq_offline_rt,root_domain,176,lowered memory instruction
+4076,rq_offline_dl,65616,existing terminal operation,49994,rq_offline_dl,root_domain,48,lowered memory instruction
+4075,rq_online_dl,65616,existing terminal operation,49994,rq_online_dl,root_domain,48,lowered memory instruction
+4077,find_lock_later_rq,68271,existing terminal operation,49993,find_lock_later_rq,task_struct,808,load
+4042,dequeue_pushable_task,65616,existing terminal operation,49994,dequeue_pushable_task,root_domain,176,lowered memory instruction
+4101,enqueue_pushable_dl_task,65616,existing terminal operation,49994,enqueue_pushable_dl_task,root_domain,48,lowered memory instruction
+4277,sugov_should_update_freq,49796,existing terminal operation,49994,sugov_should_update_freq,cpufreq_policy,0,load
+4043,enqueue_pushable_task,65616,existing terminal operation,49994,enqueue_pushable_task,root_domain,176,lowered memory instruction
+3745,__resched_curr,64659,existing terminal operation,71382,__resched_curr,task_struct,0,atomicrmw
+4049,cpudl_clear,49724,existing terminal operation,49994,cpudl_clear,cpudl,8,lowered memory instruction
+4049,cpudl_clear,49724,existing terminal operation,49994,cpudl_clear,cpudl,8,lowered memory instruction
+4026,rq_online_rt,65616,existing terminal operation,49994,rq_online_rt,root_domain,176,lowered memory instruction

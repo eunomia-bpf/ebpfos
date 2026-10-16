@@ -1,0 +1,293 @@
+arm,id,rc,errno,stage,slots,functions,log_full,processed,limit,cause,raw
+before,4019,-13,13,load,563,0,False,76,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,4017,-13,13,load,488,0,False,14,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,4016,-22,22,load,508,0,False,42,1000000,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,4008,-13,13,load,1902,0,False,63,1000000,"invalid access to memory, mem_size=32 off=32 size=4",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,4014,-22,22,load,753,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,4009,-13,13,load,1789,0,False,25,1000000,R6 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3969,-22,22,load,3012,0,False,70,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3967,-22,22,load,1575,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3939,-22,22,load,1432,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3962,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [1695] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3955,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6238] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3954,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6787] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3906,-22,22,load,3134,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3941,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5712] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3926,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5414] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3911,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4824] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3907,-22,22,load,340,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3910,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4827] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3908,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5152] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3903,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3901,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5256] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3894,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5233] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3893,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [529] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3868,-13,13,load,1636,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3892,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6008] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3891,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6020] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3890,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3889,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3887,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [4954] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3888,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5751] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3865,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3863,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3831,-22,22,load,1787,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3852,-22,22,load,1176,0,False,4,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3820,-13,13,load,2212,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3827,-22,22,load,1773,0,False,23,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3812,-22,22,load,1030,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3814,-13,13,load,363,0,False,79,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3795,-13,13,load,297,0,False,114,1000000,"R6 is ptr_task_struct invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3809,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5782] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3808,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5336] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3792,-13,13,load,2244,0,False,12,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3778,-13,13,load,2221,0,False,13,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3794,-13,13,load,249,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3793,-13,13,load,249,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3755,-13,13,load,2613,0,False,29,1000000,R1 type=scalar expected=fp,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3767,-22,22,load,990,0,False,8,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3773,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5072] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3772,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5074] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3762,-13,13,load,956,0,False,14,1000000,R1 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3756,-22,22,load,879,0,False,86,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3754,-22,22,load,930,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3753,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [4592] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3751,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5070] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3745,-13,13,load,249,0,False,49,1000000,"R6 is ptr_task_struct invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3750,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5305] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3744,-13,13,load,750,0,False,9,1000000,R7 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3742,-13,13,load,1047,0,False,33,1000000,R1 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3741,-22,22,load,1346,0,False,261,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3738,-22,22,load,834,0,False,44,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3729,-22,22,load,2212,0,False,145,1000000,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3728,-13,13,load,2210,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3736,-13,13,load,1475,0,False,17,1000000,R1 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,3734,-13,13,load,318,0,False,20,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/0.tar.gz
+before,4232,-13,13,load,2284,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4212,-13,13,load,2287,0,False,25,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4211,-13,13,load,2237,0,False,16,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4195,-13,13,load,2319,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4210,-13,13,load,2248,0,False,27,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4189,-13,13,load,2226,0,False,19,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4175,-13,13,load,255,0,False,12,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4180,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4183,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4971] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4177,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4167,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5904] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4147,-22,22,load,1639,0,False,41,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4138,-22,22,load,1354,0,False,157,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4166,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5885] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4165,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5548] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4160,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4136,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4134,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4123,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [2913] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4122,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4121,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4102,-22,22,load,1108,0,False,100,1000000,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4104,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [704] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4098,-22,22,load,1754,0,False,4,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4097,-22,22,load,1766,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4095,-13,13,load,1287,0,False,158,1000000,R0 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4101,-13,13,load,100,0,False,56,1000000,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4090,-13,13,load,1020,0,False,17,1000000,R6 is ptr_sched_dl_entity invalid negative access: off=-412,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4091,-13,13,load,99,0,False,41,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4081,-22,22,load,3301,0,False,60,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4083,-22,22,load,1347,0,False,33,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4085,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [768] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4080,-22,22,load,1693,0,False,60,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4084,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5073] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4082,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4077,-22,22,load,818,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4078,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5717] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4070,-22,22,load,3123,0,False,47,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4073,-22,22,load,1797,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4076,-13,13,load,371,0,False,17,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4075,-13,13,load,449,0,False,30,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4067,-13,13,load,1349,0,False,254,1000000,R0 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4068,-13,13,load,1169,0,False,26,1000000,access beyond struct rb_node at off 256 size 8,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4069,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6023] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4066,-22,22,load,514,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4038,-13,13,load,1799,0,False,10,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4065,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4064,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4052,-22,22,load,331,0,False,31,1000000,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4049,-22,22,load,342,0,False,31,1000000,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4043,-13,13,load,70,0,False,64,1000000,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4042,-13,13,load,60,0,False,25,1000000,R1 is ptr_list_head invalid negative access: off=-836,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4036,-13,13,load,849,0,False,18,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4034,-13,13,load,1297,0,False,180,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4031,-22,22,load,1349,0,False,35,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4030,-22,22,load,3084,0,False,45,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4029,-22,22,load,1329,0,False,28,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4028,-13,13,load,1634,0,False,16,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4027,-13,13,load,71,0,False,21,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4023,-22,22,load,3119,0,False,49,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4026,-13,13,load,118,0,False,30,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4025,-22,22,load,1825,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4020,-13,13,load,1340,0,False,243,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4022,-13,13,load,1381,0,False,16,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/before/kvm/1.tar.gz
+before,4333,-22,22,load,2066,0,False,5,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4354,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4332,-22,22,load,2072,0,False,10,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4349,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [1246] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4348,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4346,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4316,-13,13,load,2253,0,False,14,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4315,-13,13,load,2257,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4328,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [782] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4274,-13,13,load,777,0,False,6,1000000,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4275,-13,13,load,827,0,False,6,1000000,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4273,-13,13,load,726,0,False,6,1000000,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4277,-13,13,load,83,0,False,24,1000000,"R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4234,-13,13,load,2238,0,False,14,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4246,-13,13,load,2261,0,False,53,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4248,-13,13,load,2257,0,False,42,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4247,-13,13,load,2257,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+before,4239,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5309] section: -2,results/proto-sched-record-word-checks-20261016-01/before/kvm/2.tar.gz
+after,4019,-13,13,load,564,0,False,76,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,4017,-13,13,load,489,0,False,14,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,4016,-22,22,load,509,0,False,42,1000000,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,4008,-13,13,load,1906,0,False,63,1000000,"invalid access to memory, mem_size=32 off=32 size=4",results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,4014,-22,22,load,756,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,4009,-13,13,load,1793,0,False,25,1000000,R6 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3969,-22,22,load,3013,0,False,70,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3967,-22,22,load,1576,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3939,-22,22,load,1433,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3962,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [1695] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3955,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6238] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3954,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6787] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3941,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5712] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3906,-22,22,load,3135,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3926,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5414] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3911,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4824] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3907,-22,22,load,341,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3910,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4827] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3908,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5152] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3903,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3901,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5256] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3894,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5233] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3893,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [529] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3868,-13,13,load,1641,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3891,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6020] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3892,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6008] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3890,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3889,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3888,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5751] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3887,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [4954] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3852,-22,22,load,1177,0,False,4,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3831,-22,22,load,1788,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3865,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3863,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3827,-22,22,load,1774,0,False,23,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3820,-13,13,load,2213,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3812,-22,22,load,1031,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3814,-13,13,load,364,0,False,79,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3809,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5782] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3795,-13,13,load,298,0,False,114,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3808,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5336] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3792,-13,13,load,2245,0,False,12,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3778,-13,13,load,2222,0,False,13,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3794,-13,13,load,250,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3793,-13,13,load,250,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3767,-22,22,load,991,0,False,8,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3755,-13,13,load,2614,0,False,29,1000000,R1 type=scalar expected=fp,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3773,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5072] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3772,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5074] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3756,-22,22,load,880,0,False,86,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3754,-22,22,load,931,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3762,-13,13,load,957,0,False,14,1000000,R1 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3751,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5070] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3753,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [4592] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3745,-13,13,load,250,0,False,49,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3750,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5305] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3742,-13,13,load,1048,0,False,33,1000000,R1 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3741,-22,22,load,1347,0,False,261,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3744,-13,13,load,751,0,False,9,1000000,R7 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3738,-22,22,load,835,0,False,44,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3729,-22,22,load,2213,0,False,145,1000000,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3728,-13,13,load,2211,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3736,-13,13,load,1476,0,False,17,1000000,R1 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,3734,-13,13,load,319,0,False,20,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/0.tar.gz
+after,4232,-13,13,load,2285,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4212,-13,13,load,2288,0,False,25,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4211,-13,13,load,2238,0,False,16,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4195,-13,13,load,2320,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4189,-13,13,load,2227,0,False,19,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4210,-13,13,load,2249,0,False,27,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4175,-13,13,load,256,0,False,12,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4183,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4971] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4180,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4177,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4972] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4147,-22,22,load,1640,0,False,41,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4167,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5904] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4166,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5885] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4138,-22,22,load,1358,0,False,157,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4165,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5548] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4160,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4136,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4134,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4123,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [2913] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4122,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4121,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [4674] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4102,-22,22,load,1113,0,False,100,1000000,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4104,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [704] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4098,-22,22,load,1759,0,False,4,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4097,-22,22,load,1771,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4095,-13,13,load,1288,0,False,158,1000000,R0 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4101,-13,13,load,101,0,False,56,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4090,-13,13,load,1025,0,False,17,1000000,R6 is ptr_sched_dl_entity invalid negative access: off=-412,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4091,-13,13,load,100,0,False,41,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4081,-22,22,load,3306,0,False,60,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4083,-22,22,load,1348,0,False,33,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4085,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [768] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4080,-22,22,load,1694,0,False,60,1000000,R1 must be referenced or trusted,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4084,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5073] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4082,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4077,-22,22,load,822,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4078,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5717] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4070,-22,22,load,3129,0,False,47,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4073,-22,22,load,1802,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4076,-13,13,load,376,0,False,17,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4075,-13,13,load,455,0,False,30,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4067,-13,13,load,1350,0,False,254,1000000,R0 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4068,-13,13,load,1174,0,False,26,1000000,access beyond struct rb_node at off 256 size 8,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4066,-22,22,load,515,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4069,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [6023] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4065,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4038,-13,13,load,1803,0,False,10,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4052,-22,22,load,332,0,False,31,1000000,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4064,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5370] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4049,-22,22,load,346,0,False,31,1000000,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4043,-13,13,load,71,0,False,64,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4042,-13,13,load,61,0,False,25,1000000,R1 is ptr_list_head invalid negative access: off=-836,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4030,-22,22,load,3088,0,False,45,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4036,-13,13,load,850,0,False,18,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4034,-13,13,load,1298,0,False,180,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4031,-22,22,load,1350,0,False,35,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4029,-22,22,load,1330,0,False,28,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4028,-13,13,load,1635,0,False,16,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4027,-13,13,load,72,0,False,21,1000000,pointer store: destination is not writable,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4026,-13,13,load,119,0,False,30,1000000,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4023,-22,22,load,3124,0,False,49,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4025,-22,22,load,1829,0,False,7,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4020,-13,13,load,1341,0,False,243,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4022,-13,13,load,1382,0,False,16,1000000,R2 invalid mem access 'scalar',results/proto-sched-record-word-checks-20261016-01/after/kvm/1.tar.gz
+after,4333,-22,22,load,2070,0,False,5,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4332,-22,22,load,2076,0,False,10,1000000,callback function not static,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4354,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4349,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [1246] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4348,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4346,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4316,-13,13,load,2254,0,False,14,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4315,-13,13,load,2258,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4328,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [782] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4275,-13,13,load,827,0,False,6,1000000,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4273,-13,13,load,726,0,False,6,1000000,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4274,-13,13,load,777,0,False,6,1000000,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4277,0,0,load,83,2,False,83,1000000,,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4248,-13,13,load,2258,0,False,42,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4246,-13,13,load,2262,0,False,53,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4234,-13,13,load,2239,0,False,14,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4247,-13,13,load,2258,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz
+after,4239,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5309] section: -2,results/proto-sched-record-word-checks-20261016-01/after/kvm/2.tar.gz

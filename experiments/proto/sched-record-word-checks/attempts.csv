@@ -1,0 +1,3 @@
+stage,failure,fix,verifier_effect
+plugin build,LLVM18 Argument::getAttribute accepts enum kinds only,read the parameter string attribute through the function AttributeList,none; build failed before any object
+authority preparation,unchanged unit4110 was requested from the changed-only directory,read its seven-rule control unit; both arms keep the prior ten derived rows,none; failure before loading

@@ -1,0 +1,11 @@
+function,btf_id,offset,size,origin
+account_system_index_time,31811,149408,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149416,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149424,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149432,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149440,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149448,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149456,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149464,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149472,8,same prior compiler-derived per-CPU write rows in both arms
+account_system_index_time,31811,149480,8,same prior compiler-derived per-CPU write rows in both arms
