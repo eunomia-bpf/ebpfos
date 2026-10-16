@@ -1,0 +1,13 @@
+check,result
+timekeeping fixed-global formals,captured; both refuse genuine nested file mismatch: native160B/17 fields vs source168B/18 including f_ebpfos_route
+initial inspector build,missing libbpf include; corrected include roots
+initial export,LLVM rejects unlocated cloned call; assign generated scope locations
+source analysis attributes,retained physical inputs preserved; known callback analysis facts do not change native ABI
+batch extraction,retains exact callback identity; final actual consumer passes
+initial snapshot guest launcher,missing tools/kvm_guest.py companion; frozen companion retained before execution
+initial guest wrapper,wrong rc filename; raw completed guest contains passing family and registration; final guest uses execution.rc
+initial source diagnostic assertion,backtrace tail omitted failure headline; complete compressed stderr retains genuine before refusal
+active tool removed,P pahole1.31 tree disappeared after completed image; final small family uses installed1.25 with explicit identity
+normalized native control,new export keeps saved logical positions; changed old native prototypes still refuse source binding
+final export replay,"selected body verified equal by reduced llvm-diff, empty output and rc0"
+newly admitted originals,none claimed; WK remains sole verifier batch owner

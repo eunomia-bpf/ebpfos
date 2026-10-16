@@ -1,0 +1,13 @@
+role,path,sha256
+prepared_busybox,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/native.bc,51c49d0bfd5906a3d5c50eee6fddaba3939cb37b4ffddb8bce5f37a41939e3c9
+native_input,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/native.bc,9ba8bc9946c988a5a790dfc4d626d28171860ba2e7dad566c2b34900093e5b34
+before_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/bitfield-results/image/vmlinux,2d49f52f98898664ab73d23044ae844273f6bbbb69a333d764c0600dd5a709f2
+after_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/image/vmlinux,250fa43f3ffaaea976fdfcdd30ba43f9fe115567e4763c5377d268e165eb65c4
+boot_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-callbacks/image/arch/x86/boot/bzImage,ca426f35786918c50e62d6ef871598029af1379753d1f64e347adc1665c605ed
+executed_family,/tmp/p-constant-types-20261016/family-23-final/family,feb96fa51a21510d3b61c965d698b38fe4d9d56bec543ad1220b2531bee8fef2
+compiler_plugin,/tmp/p-constant-types-20261016/types.so,d4e4c5c51b8b41caa5ea416fc339217c2806a666c1d903f979bb3f8a88229d51
+unit_extractor,/tmp/p-constant-types-20261016/units,fbd90486b3c5915f7acead88a461049ee3caf461e31a13aef31b8a7c6629857c
+pahole_family,/usr/bin/pahole,5c0192f277a7e45db8847072ca048c03412cfc8450fbc2b1a86fcc3b54967042
+compiler_headers_base,git,05c80a36001aa2fe2e16acf9c45c8bb241d66ad5
+image_encoder,removed .build/p-entry-callbacks-20261015/pahole-build/pahole,version 1.31; image completed before removal
+family_encoder,/usr/bin/pahole,version 1.25

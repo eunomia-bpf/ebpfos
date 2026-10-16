@@ -1,0 +1,5 @@
+function,captured,formal,native_id,native_kind,native_name,native_bytes,debug_tag,debug_name,debug_bits
+__timekeeping_advance,1,0,54888,4,file,160,19,file,1344
+__timekeeping_advance,1,1,match,,,,,,
+timekeeping_update_from_shadow,1,0,54888,4,file,160,19,file,1344
+timekeeping_update_from_shadow,1,1,match,,,,,,

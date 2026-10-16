@@ -1,0 +1,21 @@
+metric,value
+selected_union,1746
+selected_defined,1746
+scheduler_members,827
+busybox_members,1012
+new_exports,1
+source_callers_advanced,1
+source_calls_advanced,1
+new_scheduler_direct_callers,0
+admissions,WK pending
+prior_bindings,7370
+prior_binding_losses,0
+registered,7371
+percpu_symbols,241
+percpu_bytes,159040
+instructions_before,20
+instructions_after,20
+extra_native_instructions,0
+KVM_pairs,16384
+KVM_differences,0
+host_controls,49

@@ -1,0 +1,41 @@
+role,instruction,offset,code
+original,0,0,endbr64
+original,1,4,push   %rbx
+original,2,5,"mov    %rdi,%rbx"
+original,3,8,"mov    $0xffffffff,%eax"
+original,4,13,"lock xadd %eax,(%rdi)"
+original,5,17,"cmp    $0x1,%eax"
+original,6,20,jne    HOT+0x33
+original,7,22,"mov    0x8(%rbx),%rdi"
+original,8,26,"shl    $0xc,%rdi"
+original,9,30,"mov    0x10(%rbx),%rsi"
+original,10,34,"add    %rdi,%rsi"
+original,11,37,call   <pat_pagerange_is_ram>
+original,12,42,"mov    %rbx,%rdi"
+original,13,45,pop    %rbx
+original,14,46,jmp    <kfree>
+original,15,51,jl     HOT+0x37
+original,16,53,pop    %rbx
+original,17,54,ret
+original,18,55,"movl   $0xc0000000,(%rbx)"
+original,19,61,jmp    HOT+0x35
+exported,0,0,endbr64
+exported,1,4,push   %rbx
+exported,2,5,"mov    %rdi,%rbx"
+exported,3,8,"mov    $0xffffffff,%eax"
+exported,4,13,"lock xadd %eax,(%rdi)"
+exported,5,17,"cmp    $0x1,%eax"
+exported,6,20,jne    HOT+0x33
+exported,7,22,"mov    0x8(%rbx),%rdi"
+exported,8,26,"shl    $0xc,%rdi"
+exported,9,30,"mov    0x10(%rbx),%rsi"
+exported,10,34,"add    %rdi,%rsi"
+exported,11,37,call   <pat_pagerange_is_ram>
+exported,12,42,"mov    %rbx,%rdi"
+exported,13,45,pop    %rbx
+exported,14,46,jmp    <kfree>
+exported,15,51,jl     HOT+0x37
+exported,16,53,pop    %rbx
+exported,17,54,ret
+exported,18,55,"movl   $0xc0000000,(%rbx)"
+exported,19,61,jmp    HOT+0x35

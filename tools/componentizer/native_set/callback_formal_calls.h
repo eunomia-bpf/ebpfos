@@ -2,6 +2,7 @@
 #pragma once
 #include "callback_formal_name.h"
 #include "declarations.h"
+#include "erased_callback_formals.h"
 #include "../btf_image_types.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -28,6 +29,55 @@ inline unsigned bindCallbackFormalCalls(llvm::Module &module,List &list,
     auto selected=list.sources.find(alias);
     if(selected==list.sources.end() || selected->second!=target)continue;
     auto *source=module.getFunction(original);
+    auto erased=source?erasedCallbackFormals(*source):std::nullopt;
+    if(erased) {
+      auto oldIDs=types.image.find(BTF_KIND_FUNC,original),newIDs=types.image.find(BTF_KIND_FUNC,target),callbackIDs=types.image.find(BTF_KIND_FUNC,callback);
+      bool valid=erased->index==index && erased->fixed->getName()==callback && !source->hasAddressTaken() &&
+          oldIDs.size()==1 && newIDs.size()==1 && callbackIDs.size()==1;
+      StringRef flags=registration.arguments.back();
+      valid &= !flags.contains("KF_ACQUIRE") && !flags.contains("KF_RELEASE");
+      for(auto &contract:list.contracts)if(contract.arguments[0]==original || contract.arguments[0]==target)valid=false;
+      if(!valid || types.functionSignatureTags.count(oldIDs[0]) || types.functionSignatureTags.count(newIDs[0]) ||
+          types.functionSignatureTags.count(callbackIDs[0]) ||
+          !erasedCallbackImage(types,*source,*erased,types.image.type(oldIDs[0])->type,types.image.type(callbackIDs[0])->type))continue;
+      auto *after=types.image.type(types.image.type(newIDs[0])->type);
+      SmallVector<Type *,8> parameters;SmallVector<AttributeSet,8> attrs;
+      for(unsigned i:erased->arguments){parameters.push_back(source->getArg(i)->getType());attrs.push_back(source->getAttributes().getParamAttrs(i));}
+      auto *physical=FunctionType::get(source->getReturnType(),parameters,false);
+      if(!compilerImportABI(types,physical,types.image.type(newIDs[0])->type))continue;
+      auto *description=debug.createSubroutineType(debug.getOrCreateTypeArray(erased->descriptions));
+      if(!types.describesParameter(types.image.type(newIDs[0])->type,description))continue;
+      unsigned slot=0;
+      for(unsigned i=0;i<erased->signature->getTypeArray().size()-1;++i)if(i!=index)
+        valid &= StringRef(btf__name_by_offset(types.image.data,btf_params(after)[slot++].name_off))=="arg"+std::to_string(i);
+      SmallVector<CallInst *,8> calls;
+      for(User *user:source->users()) {
+        auto *call=dyn_cast<CallInst>(user);
+        if(!call || call->getCalledFunction()!=source || call->getFunctionType()!=source->getFunctionType() ||
+            call->getCallingConv()!=source->getCallingConv() || call->hasOperandBundles() ||
+            call->isMustTailCall() || !callbackOrdinary(call->getAttributes(),true)){valid=false;break;}
+        calls.push_back(call);
+      }
+      if(!valid || calls.empty() || module.getNamedValue(alias))continue;
+      auto *entry=Function::Create(physical,GlobalValue::ExternalLinkage,alias,module);
+      entry->setCallingConv(source->getCallingConv());
+      entry->setAttributes(AttributeList::get(module.getContext(),source->getAttributes().getFnAttrs(),source->getAttributes().getRetAttrs(),attrs));
+      auto *scope=source->getSubprogram();
+      if(!scope){entry->eraseFromParent();continue;}
+      entry->setSubprogram(DISubprogram::get(module.getContext(),scope->getScope(),alias,alias,
+          scope->getFile(),scope->getLine(),description,scope->getScopeLine(),nullptr,0,0,
+          DINode::FlagPrototyped,DISubprogram::SPFlagZero,nullptr));
+      entry->setMetadata("ebpfos.source.value-abi",MDNode::get(module.getContext(),{description}));
+      for(CallInst *call:calls) {
+        IRBuilder<> b(call);b.SetCurrentDebugLocation(call->getDebugLoc());SmallVector<Value *,8> args;SmallVector<AttributeSet,8> attrs;
+        for(unsigned i:erased->arguments){args.push_back(call->getArgOperand(i));attrs.push_back(call->getAttributes().getParamAttrs(i));}
+        auto *next=b.CreateCall(entry,args);next->setCallingConv(call->getCallingConv());
+        next->setAttributes(AttributeList::get(module.getContext(),call->getAttributes().getFnAttrs(),call->getAttributes().getRetAttrs(),attrs));
+        next->setTailCallKind(call->getTailCallKind());next->copyMetadata(*call);next->setMetadata("ebpfos.binding",nullptr);
+        call->replaceAllUsesWith(next);call->eraseFromParent();++changed;
+      }
+      source->eraseFromParent();continue;
+    }
     if(!source || source->isVarArg() || source->arg_size()>16 || index>=source->arg_size() ||
         source->getAddressSpace() || source->hasFnAttribute(Attribute::Naked) ||
         (source->getCallingConv()!=CallingConv::C && source->getCallingConv()!=CallingConv::Fast) ||

@@ -225,3 +225,6 @@ without deleting metadata or changing instructions. Five mixed-CU host
 comparisons pass within1,572 total pairs. The later KVM probe stops separately
 at its incompatible fixed context result write, executes zero reads, and is not an
 admission recovery claim. The first CU error remains raw.
+
+
+The October16 [erased callback export](../../experiments/p-asm-files/native-erased-callbacks-20261016/analysis.md) repeats the unlocated-call failure after stripping cloned debug information and assigning a new native scope. Give cloned instructions that generated scope's location, and remove the old logical signature/constant-map metadata from the newly projected entry. The compressed initial rejection and final normalized-position controls are retained in the cited raw run.

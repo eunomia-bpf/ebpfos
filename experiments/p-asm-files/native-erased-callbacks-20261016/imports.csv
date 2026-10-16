@@ -1,0 +1,3 @@
+function,arm,rc,diagnostic
+vm_area_free,before,-6,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
+vm_area_free,after,0,strict native import passes; 1 erased callback/2 native calls

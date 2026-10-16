@@ -1,0 +1,1 @@
+NATIVE_FUNCTION("__ebpfos_native_callback_1_8_kref_put_pfnmap_track_ctx_release.source-callback", __ebpfos_native_callback_1_8_kref_put_pfnmap_track_ctx_release, KF_DESTRUCTIVE)

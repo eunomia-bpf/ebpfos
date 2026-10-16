@@ -4,9 +4,11 @@
 #include "compiler_imports.h"
 #include "declarations.h"
 #include "inline_packet_body.h"
+#include "erased_callback_formals.h"
 #include "../native_constant_formals.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -14,6 +16,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include <fstream>
 using namespace llvm;
 using namespace ebpfos::native_set;
@@ -30,6 +33,62 @@ int main(int argc,char **argv) {
     auto *body=m->getFunction(original),*fixed=m->getFunction(callback);std::string reason;
     auto ids=image.image.find(BTF_KIND_FUNC,original),cbIDs=image.image.find(BTF_KIND_FUNC,callback);
     auto *scope=body?body->getSubprogram():nullptr;auto signature=scope&&scope->getType()?scope->getType()->getTypeArray():DITypeRefArray();
+    auto erased=body?erasedCallbackFormals(*body):std::nullopt;
+    if(erased) {
+      std::string target=callbackFormalName(original,index,callback);
+      bool valid=erased->index==index && erased->fixed==fixed && body && !body->isDeclaration() &&
+          fixed && !fixed->isDeclaration() && fixed->getCallingConv()==CallingConv::C &&
+          scope && scope->getAnnotations().empty() && body->isDSOLocal() && !body->isInterposable() &&
+          !body->getSection().contains("init") && !body->getSection().contains("exit") &&
+          !fixed->getSection().contains("init") && !fixed->getSection().contains("exit") &&
+          callbackIdentifier(original) && callbackIdentifier(callback) &&
+          ids.size()==1 && cbIDs.size()==1 && list.entries.count(original) &&
+          !image.functionSignatureTags.count(ids[0]) && !image.functionSignatureTags.count(cbIDs[0]) &&
+          target.size()<512 && !m->getNamedValue(target);
+      if(valid)valid=erasedCallbackImage(image,*body,*erased,image.image.type(ids[0])->type,
+          image.image.type(cbIDs[0])->type);
+      // Reference acquisition/release has positional lifetime obligations;
+      // this class does not project those contracts through erased formals.
+      if(valid) {
+        StringRef flags=list.entries.at(original).arguments.back();
+        valid &= !flags.contains("KF_ACQUIRE") && !flags.contains("KF_RELEASE");
+      }
+      for(auto &contract:list.contracts)if(contract.arguments[0]==original)valid=false;
+      if(!valid) {
+        row["status"]="refused";row["reason"]="fixed erased callback lacks complete native evidence";
+        rows.push_back(std::move(row));continue;
+      }
+      SmallVector<Type *,8> parameters;SmallVector<AttributeSet,8> attrs;
+      for(unsigned i:erased->arguments){parameters.push_back(body->getArg(i)->getType());attrs.push_back(body->getAttributes().getParamAttrs(i));}
+      auto *entry=Function::Create(FunctionType::get(body->getReturnType(),parameters,false),GlobalValue::ExternalLinkage,target,*m);
+      ValueToValueMapTy values;unsigned slot=0;
+      for(unsigned i:erased->arguments)values[body->getArg(i)]=entry->getArg(slot++);
+      SmallVector<ReturnInst *,8> returns;
+      CloneFunctionInto(entry,body,values,CloneFunctionChangeType::LocalChangesOnly,returns);
+      stripDebugInfo(*entry);entry->setCallingConv(CallingConv::C);
+      entry->setMetadata(ebpfos::nativeConstantFormals,nullptr);
+      entry->setMetadata("ebpfos.source.value-abi",nullptr);
+      entry->setAttributes(AttributeList::get(c,body->getAttributes().getFnAttrs(),body->getAttributes().getRetAttrs(),attrs));
+      entry->removeFnAttr(Attribute::AlwaysInline);entry->addFnAttr(Attribute::NoInline);
+      auto *sp=debug.createFunction(scope->getScope(),target,target,scope->getFile(),scope->getLine(),
+          debug.createSubroutineType(debug.getOrCreateTypeArray(erased->descriptions)),scope->getLine(),
+          scope->getFlags(),DISubprogram::SPFlagDefinition|DISubprogram::SPFlagOptimized);
+      sp->replaceUnit(scope->getUnit());entry->setSubprogram(sp);
+      auto *location=DILocation::get(c,scope->getLine(),0,sp);SmallVector<Metadata *,8> retained;
+      for(Instruction &instruction:instructions(*entry))instruction.setDebugLoc(location);
+      auto logical=erased->signature->getTypeArray();
+      slot=0;
+      for(unsigned i=0;i<logical.size()-1;++i)if(i!=index) {
+        auto *var=debug.createParameterVariable(sp,"arg"+std::to_string(i),slot+1,scope->getFile(),scope->getLine(),
+            cast<DIType>(logical[i+1]),false);retained.push_back(var);
+        debug.insertDbgValueIntrinsic(entry->getArg(slot++),var,debug.createExpression(),location,
+            &*entry->getEntryBlock().getFirstInsertionPt());
+      }
+      sp->replaceRetainedNodes(debug.getOrCreateArray(retained));appendToCompilerUsed(*m,{entry});
+      fragment<<"NATIVE_FUNCTION(\""<<target<<".source-callback\", "<<target<<", "<<list.entries.at(original).arguments.back()<<")\n";
+      row["status"]="exported";row["native"]=target;row["erased_callback"]=true;
+      rows.push_back(std::move(row));++count;continue;
+    }
     if(!body || body->isDeclaration() || !fixed || fixed->isDeclaration() ||
         ids.size()!=1 || cbIDs.size()!=1 || !list.entries.count(original))reason="missing actual native body or image prototype";
     else if(body->isVarArg() || body->arg_size()>6 || index>=body->arg_size() ||

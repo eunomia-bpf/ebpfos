@@ -1,0 +1,2 @@
+callback,erased_callback,index,native,original,status
+pfnmap_track_ctx_release,True,1,__ebpfos_native_callback_1_8_kref_put_pfnmap_track_ctx_release,kref_put,exported

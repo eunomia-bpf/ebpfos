@@ -524,3 +524,6 @@ and preserve earlier records. The correction performs no additional deletion.
 
 
 The October16 [bitfield ABI replay](../../experiments/p-asm-files/native-bitfield-results-20261016/analysis.md) repeats the generated-output EXDEV above: moving the freshly generated native bitcode across the /tmp/workspace mounts succeeds after rename refuses. Canonical IR/BTF/images remain borrowed in place; the diagnostic CSV retains the failed rename.
+
+
+The October16 [erased callback step](../../experiments/p-asm-files/native-erased-callbacks-20261016/analysis.md) observes the P pahole1.31 build tree disappear after image linking but before its next family invocation. A tool can be an active run input between opens; absence of an open descriptor at one instant does not establish retirement safety. The completed image/registration evidence remains valid; final small-family controls explicitly use installed1.25. No claim is made about who removed that tree.

@@ -1,0 +1,3 @@
+arm,caller,native,arguments,checked,function_address_arguments
+before,vm_area_free,kref_put,1,0,0
+after,vm_area_free,__ebpfos_native_callback_1_8_kref_put_pfnmap_track_ctx_release,1,1,0

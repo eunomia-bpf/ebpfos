@@ -81,7 +81,14 @@ inline llvm::MDNode *sourceNativeConstantFormals(llvm::Function &function) {
       bool expression=expr.empty() || (value->getType()->isIntegerTy(1) && expr==ArrayRef<uint64_t>(boolean));
       bool eligible=expression && nativeFormalType(type,value->getType());
       if(auto *a=dyn_cast<Argument>(value))eligible &= a->getParent()==&function;
-      else if(auto *c=dyn_cast<Constant>(value))eligible &= nativeFormalConstant(c);
+      else if(auto *c=dyn_cast<Constant>(value)) {
+        // Retain a fixed code identity for the encoded callback boundary too.
+        // The ordinary constant-formal importer still refuses Function values;
+        // only the callback importer may consume them, after prototype checks.
+        auto *fixed=dyn_cast<Function>(c);
+        eligible &= nativeFormalConstant(c) || (fixed && v->getAnnotations().empty() && !fixed->isInterposable() &&
+            fixed->isDSOLocal() && !fixed->getAddressSpace());
+      }
       else eligible=false;
       if(!eligible || (values[index] && values[index]!=value))invalid[index]=true;
       else values[index]=value;
