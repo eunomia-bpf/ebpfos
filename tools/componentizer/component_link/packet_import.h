@@ -150,9 +150,20 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
    for(unsigned i=0;i<plan.indices.size();++i){
     Type *type=provider.getFunctionType()->getParamType(plan.indices[i]);
     if(type->isPointerTy()){
-     auto *bits=dyn_cast<PtrToIntInst>(proof.words[i]);
-     if(!bits || bits->getPointerOperand()->getType()!=type)return nullptr;
-     proof.words[i]=bits->getPointerOperand();
+     // LLVM folds ptrtoint(null) to the literal zero packet word. On BPF's
+     // integral AS0 pointers that denotes NULL, without recovering an address
+     // or granting any pointee/lifetime permission. All nonzero/dynamic words
+     // still require the original, exactly typed SSA pointer below.
+     if(auto *zero=dyn_cast<ConstantInt>(proof.words[i]);zero && zero->isZero() &&
+        Triple(old.getParent()->getTargetTriple()).isBPF() &&
+        Triple(provider.getParent()->getTargetTriple()).isBPF() &&
+        !old.getParent()->getDataLayout().isNonIntegralPointerType(type)) {
+      proof.words[i]=ConstantPointerNull::get(cast<PointerType>(type));
+     }else{
+      auto *bits=dyn_cast<PtrToIntInst>(proof.words[i]);
+      if(!bits || bits->getPointerOperand()->getType()!=type)return nullptr;
+      proof.words[i]=bits->getPointerOperand();
+     }
     }
    }
    proofs.push_back(std::move(proof));

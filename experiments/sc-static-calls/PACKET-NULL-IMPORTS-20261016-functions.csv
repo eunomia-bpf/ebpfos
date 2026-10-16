@@ -1,0 +1,33 @@
+function,symbol,order,before_rc,after_rc,advanced,lost,after_stop
+chown_common,setattr_should_drop_sgid,0,1,1,0,0,component unit ABI mismatch: setattr_should_drop_sgid
+chown_common,setattr_should_drop_sgid,1,1,1,0,0,component unit ABI mismatch: setattr_should_drop_sgid
+filesystems_freeze_callback,freeze_super,0,1,1,0,0,component unit ABI mismatch: freeze_super
+filesystems_freeze_callback,freeze_super,1,1,1,0,0,component unit ABI mismatch: freeze_super
+inode_permission,generic_permission,0,1,1,0,0,component unit ABI mismatch: generic_permission
+inode_permission,generic_permission,1,1,1,0,0,component unit ABI mismatch: generic_permission
+may_open,inode_owner_or_capable,0,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+may_open,inode_owner_or_capable,1,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+may_linkat,inode_owner_or_capable,0,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+may_linkat,inode_owner_or_capable,1,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+__pollwait,pollwake,0,1,1,0,0,component unit ABI mismatch: pollwake
+__pollwait,pollwake,1,1,1,0,0,component unit ABI mismatch: pollwake
+ilookup,find_inode_fast,0,0,0,0,0,
+ilookup,find_inode_fast,1,0,0,0,0,
+iget_locked,find_inode_fast,0,0,0,0,0,
+iget_locked,find_inode_fast,1,0,0,0,0,
+setattr_should_drop_suidgid,setattr_should_drop_sgid,0,1,1,0,0,component unit ABI mismatch: setattr_should_drop_sgid
+setattr_should_drop_suidgid,setattr_should_drop_sgid,1,1,1,0,0,component unit ABI mismatch: setattr_should_drop_sgid
+setattr_prepare,inode_owner_or_capable,0,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+setattr_prepare,inode_owner_or_capable,1,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+may_setattr,inode_owner_or_capable,0,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+may_setattr,inode_owner_or_capable,1,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+attach_recursive_mnt,cleanup_group_ids,0,1,0,1,0,
+attach_recursive_mnt,cleanup_group_ids,1,1,0,1,0,
+invent_group_ids,cleanup_group_ids,0,0,0,0,0,
+invent_group_ids,cleanup_group_ids,1,0,0,0,0,
+do_mount_setattr,cleanup_group_ids,0,1,0,1,0,
+do_mount_setattr,cleanup_group_ids,1,1,0,1,0,
+xattr_permission,inode_owner_or_capable,0,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+xattr_permission,inode_owner_or_capable,1,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+vfs_fileattr_set,inode_owner_or_capable,0,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable
+vfs_fileattr_set,inode_owner_or_capable,1,1,1,0,0,component unit ABI mismatch: inode_owner_or_capable

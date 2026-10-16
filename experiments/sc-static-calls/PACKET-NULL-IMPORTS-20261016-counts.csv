@@ -1,0 +1,17 @@
+metric,value
+VFS ABI first stops ranked,219
+largest symbol VFS first stops,122
+largest symbol direct callers checked,3
+direct callers newly joined,2
+saved caller/provider joins compared,32
+previous joins lost,0
+original new admissions proven,0
+NULL controls,25
+prior packet controls,69
+NULL host comparisons,8192
+prior packet host comparisons,3096
+host differences,0
+unchanged actual provider bodies,1
+unchanged prior live caller joins,1
+new KVM calls,0
+whole-image or module rounds launched,0

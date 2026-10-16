@@ -1,0 +1,95 @@
+scope,case,accepted,diagnostic
+NULL family,null-before,False,component unit ABI mismatch: provider
+NULL family,null,True,restored_packet_import provider calls=1
+NULL family,null-reverse,True,restored_packet_import zz_provider calls=1
+NULL family,live,True,restored_packet_import provider calls=1
+NULL family,live-before,True,restored_packet_import provider calls=1
+NULL family,nonzero,False,component unit ABI mismatch: provider
+NULL family,all-ones,False,component unit ABI mismatch: provider
+NULL family,undef,False,component unit ABI mismatch: provider
+NULL family,poison,False,component unit ABI mismatch: provider
+NULL family,numeric-input,False,component unit ABI mismatch: provider
+NULL family,computed-zero,False,component unit ABI mismatch: provider
+NULL family,frozen-zero,False,component unit ABI mismatch: provider
+NULL family,selected-zero,False,component unit ABI mismatch: provider
+NULL family,native-target,False,component unit ABI mismatch: provider
+NULL family,native-declaration,False,component unit target/layout mismatch: root
+NULL family,captured-packet,False,component unit ABI mismatch: provider
+NULL family,volatile-store,False,component unit ABI mismatch: provider
+NULL family,duplicate-store,False,component unit ABI mismatch: provider
+NULL family,missing-store,False,component unit ABI mismatch: provider
+NULL family,source-layout,False,component unit ABI mismatch: provider
+NULL family,result-contract,False,component unit ABI mismatch: provider
+NULL family,missing-source,False,component unit ABI mismatch: provider
+NULL family,address-use,False,component unit ABI mismatch: provider
+NULL family,null-packet,False,component unit ABI mismatch: provider
+NULL family,ordinary-source-mode,False,component unit ABI mismatch: provider
+prior packets,2-32-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,2-32-pointer-register,True,restored_packet_import provider calls=1
+prior packets,2-32-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,2-32-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,2-32-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,2-32-all-packet,True,restored_packet_import provider calls=1
+prior packets,2-64-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,2-64-pointer-register,True,restored_packet_import provider calls=1
+prior packets,2-64-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,2-64-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,2-64-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,2-64-all-packet,True,restored_packet_import provider calls=1
+prior packets,3-32-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,3-32-pointer-register,True,restored_packet_import provider calls=1
+prior packets,3-32-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,3-32-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,3-32-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,3-32-all-packet,True,restored_packet_import provider calls=1
+prior packets,3-64-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,3-64-pointer-register,True,restored_packet_import provider calls=1
+prior packets,3-64-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,3-64-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,3-64-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,3-64-all-packet,True,restored_packet_import provider calls=1
+prior packets,4-32-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,4-32-pointer-register,True,restored_packet_import provider calls=1
+prior packets,4-32-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,4-32-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,4-32-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,4-32-all-packet,True,restored_packet_import provider calls=1
+prior packets,4-64-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,4-64-pointer-register,True,restored_packet_import provider calls=1
+prior packets,4-64-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,4-64-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,4-64-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,4-64-all-packet,True,restored_packet_import provider calls=1
+prior packets,5-32-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,5-32-pointer-register,True,restored_packet_import provider calls=1
+prior packets,5-32-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,5-32-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,5-32-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,5-32-all-packet,True,restored_packet_import provider calls=1
+prior packets,5-64-pointer-register-before,True,restored_packet_import provider calls=1
+prior packets,5-64-pointer-register,True,restored_packet_import provider calls=1
+prior packets,5-64-pointer-packet-before,True,restored_packet_import provider calls=1
+prior packets,5-64-pointer-packet,True,restored_packet_import provider calls=1
+prior packets,5-64-all-packet-before,True,restored_packet_import provider calls=1
+prior packets,5-64-all-packet,True,restored_packet_import provider calls=1
+prior packets,runtime-address,False,component unit ABI mismatch: provider
+prior packets,captured-packet,False,component unit ABI mismatch: provider
+prior packets,repeated-store,False,component unit ABI mismatch: provider
+prior packets,volatile-store,False,component unit ABI mismatch: provider
+prior packets,missing-store,False,component unit ABI mismatch: provider
+prior packets,arithmetic-address,False,component unit ABI mismatch: provider
+prior packets,arbitrary-address,False,component unit ABI mismatch: provider
+prior packets,packet-read,False,component unit ABI mismatch: provider
+prior packets,null-packet,False,component unit ABI mismatch: provider
+prior packets,missing-source,False,component unit ABI mismatch: provider
+prior packets,malformed-descriptor,False,component unit ABI mismatch: provider
+prior packets,unbounded-descriptor,False,component unit ABI mismatch: provider
+prior packets,wrong-width,False,component unit ABI mismatch: provider
+prior packets,wrong-extension,False,component unit ABI mismatch: provider
+prior packets,extra-call,False,component unit ABI mismatch: provider
+prior packets,operand-bundle,False,component unit ABI mismatch: provider
+prior packets,call-convention,False,component unit ABI mismatch: provider
+prior packets,observed-packet-offset,False,component unit ABI mismatch: provider
+prior packets,changed-source-layout,False,component unit ABI mismatch: provider
+prior packets,ordinary-source-mode,False,component unit ABI mismatch: provider
+prior packets,reverse-unit-order,True,restored_packet_import zz_provider calls=1
