@@ -92,3 +92,5 @@ reported66 members; it was discarded and rerun with the frozen canonical1,012
 path cohort, restoring65. This was extraction drift, not new execution coverage.
 
 After this result/CSV push, removed532737565 logical bytes across5670 files: both finished RT scratch leaves and pushed prior ready254/rejected-inline verifier/transport bulk. All254 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](resident-refusal-data/retirement.csv).
+
+After the [258-entry successor](ready258-analysis.md) pushed, its [inventory](ready258-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.

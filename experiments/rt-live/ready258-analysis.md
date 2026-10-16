@@ -12,7 +12,7 @@ arrived during RT's resident-preservation cleanup. Four names are new to RT:
 account_system_index_time, ttwu_queue_wakelist, resched_cpu and
 call_function_single_prep_ipi. Every ready arrival enters one journal at the
 next switch point; no per-function activation code or configuration is added.
-The latter two wakeup/IPI helpers ttwu_queue_wakelist and
+The wakeup/IPI helpers ttwu_queue_wakelist and
 call_function_single_prep_ipi are the two new canonical BusyBox members.
 [Exact source files and load outcomes](ready258-data/candidates.csv).
 
@@ -79,3 +79,5 @@ The current manifest is `results/rt-ready258-20261016-01/current-functions.json.
 Its258 artifact triples are RT-owned. Active execution image:
 `.build/rt-whole-scheduler-20261016-01/native-complete-image/`; operational
 controller remains `arrivals/controller-resident` in that same RT root.
+
+After this result/CSV push, removed236050991 logical bytes across2632 files: finished ready258 scratch and pushed prior resident-refusal verifier/transport bulk. All258 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](ready258-data/retirement.csv).
