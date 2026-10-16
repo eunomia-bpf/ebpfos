@@ -1,0 +1,2 @@
+run,removed_build,regular_files,logical_bytes,allocated_bytes,unlinked_symlinks,guest_trees,component_files,tool_files,byte_checks,result_commit
+ev-eval-20261016-19,/workspaces/repository/.build/ev-eval-20261016-19,3977,576025604,587886592,0,6,3300,665,3965,2cf1e6773ca02172b852936db65e177f6b3b8efc

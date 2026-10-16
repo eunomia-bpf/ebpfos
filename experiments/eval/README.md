@@ -32,6 +32,12 @@ verifier/JIT/budget/authority change. The inherited 2,048-subprogram cap stays.
 `python3 experiments/eval/refusal_report.py --raw results/ev-eval-20261016-19`.
 The historical reader defaults reproduce EV16's CSVs unchanged.
 
+After result commit `2cf1e6773` reached origin/main, cleanup archived and
+byte-checked 3,965 retained files and removed only `.build/ev-eval-20261016-19`
+(3,977 regular files, 576,025,604 logical bytes). Exact guest inputs, source
+and raw output remain under the run. The reader reproduces every CSV after
+removal. [Cleanup extract](refusal-cleanup.csv).
+
 ## Earlier: matched current-body spans
 
 <!-- refusal-end -->
