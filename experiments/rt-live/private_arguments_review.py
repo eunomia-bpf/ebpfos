@@ -11,7 +11,7 @@ def main():
  def write(path,rows):
   assert rows
   with(a.out/path).open('w',newline='')as f:
-   writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
+   writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows({k:v.rstrip()if isinstance(v,str)else v for k,v in row.items()}for row in rows)
   assert(a.out/path).stat().st_size<=1000000
  def blocks(arm):
   text=read(arm+'/workload.log');ms=list(re.finditer(r'RT_WORK_BLOCK_BEGIN (\d+) (\d+)\n(.*?)RT_WORK_BLOCK_END \1 \2 (\d+)\n',text,re.S));assert ms and all(m[4]=='0'for m in ms);return ms,text[ms[-1].end():]
