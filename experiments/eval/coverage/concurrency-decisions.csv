@@ -1,0 +1,16 @@
+group,arm,version,policy,phase,case,cpu,high_map_count,multiple_mm_users,returned_true,calls
+coverage,compiled-counted,2,revised,1,6,0,0,1,1,32768
+coverage,compiled-counted,2,revised,1,7,0,0,1,1,32768
+coverage,compiled-counted,2,revised,1,7,3,0,1,1,32768
+coverage,compiled-counted,1,original,2,6,0,0,1,1,32768
+coverage,compiled-counted,1,original,2,7,0,0,1,1,32768
+coverage,compiled-counted,1,original,2,7,3,0,1,1,32768
+coverage,compiled-counted,2,revised,2,6,0,0,1,1,32768
+coverage,compiled-counted,2,revised,2,7,0,0,1,1,32768
+coverage,compiled-counted,2,revised,2,7,3,0,1,1,32768
+coverage,native-counted,0,native,1,6,0,0,1,1,32768
+coverage,native-counted,0,native,1,7,0,0,1,1,32768
+coverage,native-counted,0,native,1,7,3,0,1,1,32768
+coverage,native-counted,0,native,2,6,0,0,1,1,65536
+coverage,native-counted,0,native,2,7,0,0,1,1,65536
+coverage,native-counted,0,native,2,7,3,0,1,1,65536

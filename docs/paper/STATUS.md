@@ -8,7 +8,20 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: the existing ordinary-memory proposal is measured in
+Latest EV evidence: six KVM guests pass 60 jobs, 6,881,280 guarded updates,
+840 buffer COW checks and 1,260 access probes under one/four fork workers and
+one/four worker threads. There is no demonstrated new concurrent-client benefit.
+Locked cases and unlocked fork workers make zero selected-entry calls;
+unlocked threads reach both bodies, but all observed returns are true with
+multiple mm users, outside the agent's single-user guard. Only CPUs 0/3 have
+four-thread target calls. Thirty-five of 36 requests intersect timed loops;
+983,040 fresh-buffer updates pass after native restoration. Three cold actual
+faulty-body refusals are separate from the earlier active-refusal result.
+Analyses/18 CSVs: `experiments/eval/*/concurrency-*`; raw
+`results/ev-eval-20261016-30/`. Allocation history and timings differ from the
+positive case; no new policy or whole-image batch.
+
+Prior balanced usefulness evidence: the existing ordinary-memory proposal is measured in
 balanced shuffled order on the same live libsodium allocation. Sixteen KVM
 guests pass 128 jobs, 33,816,576 updates, 16,640 COW checks and 96 access probes.
 Unlocked revised/original geometric paired ratios are 0.4020/0.3825 across two
@@ -32,7 +45,7 @@ original scopes; these are finite cases, not whole-subsystem/security coverage.
 
 Usefulness remains conditional on explicit unlock. Earlier pool-size controls
 show 10.5–17.0% lower cost at eight allocations and regressions at larger pools;
-those timers exclude COW, unlike the new batches. No new source policy is
+those timers exclude COW, unlike the balanced batches. No new source policy is
 proposed in this step. Full-subsystem execution,
 broad application benefit, all-entry per-call costs and general state recovery remain open.
 Earlier ENOMEM after memory-code rollback and the inherited 2,048-subprogram

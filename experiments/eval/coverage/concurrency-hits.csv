@@ -1,0 +1,11 @@
+group,arm,function,version,phase,cpu,entries
+coverage,compiled-counted,is_mergeable_anon_vma,1,2,0,65536
+coverage,compiled-counted,is_mergeable_anon_vma,1,2,3,32768
+coverage,compiled-counted,is_mergeable_anon_vma,2,1,0,65536
+coverage,compiled-counted,is_mergeable_anon_vma,2,1,3,32768
+coverage,compiled-counted,is_mergeable_anon_vma,2,2,0,65536
+coverage,compiled-counted,is_mergeable_anon_vma,2,2,3,32768
+coverage,native-counted,is_mergeable_anon_vma,0,1,0,65536
+coverage,native-counted,is_mergeable_anon_vma,0,1,3,32768
+coverage,native-counted,is_mergeable_anon_vma,0,2,0,131072
+coverage,native-counted,is_mergeable_anon_vma,0,2,3,65536

@@ -1,5 +1,27 @@
 # Evaluation, 2026-10-16
 
+<!-- concurrency-begin -->
+Concurrent-client controls narrow the existing ordinary-memory usefulness claim.
+Six KVM guests pass 60 fixed jobs, 6,881,280 updates, 840 buffer COW checks and
+1,260 access probes. All 420 allocations are freed.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Unlocked threads reach both bodies with multiple mm users; fork workers and locked cases make zero selected-entry calls | [Scope](coverage/concurrency-analysis.md), [cases](coverage/concurrency-cases.csv), [snapshots](coverage/concurrency-decisions.csv) |
+| Overhead | One/four-process and one/four-thread costs, both source-slot orders and whole BusyBox/simple commands retained | [Methods/costs](overhead/concurrency-analysis.md), [command ratios](overhead/concurrency-job-ratios.csv) |
+| Switching | 35 of 36 requests intersect timed worker loops; 33 retargets, three initial publications | [Limits](switching/concurrency-analysis.md), [requests](switching/concurrency-requests.csv), [intersections](switching/concurrency-overlap.csv) |
+| Safety | Three cold actual faulty-body refusals; all data/COW/access/free checks and 983,040 fresh native-restoration updates pass | [Scope](safety/concurrency-analysis.md), [completions](safety/concurrency-completions.csv), [fault probes](safety/concurrency-access.csv) |
+| Usefulness | No demonstrated new concurrent-client benefit; thread observations fall outside the single-mm-user guard | [Result/negative cases](usefulness/concurrency-analysis.md), [all ratios](usefulness/concurrency-ratios.csv) |
+
+Raw: `results/ev-eval-20261016-30/`. The earlier balanced single-process
+59.8–61.8% gain remains scoped to that workload. Fork-worker allocation history
+differs; zero out-of-line calls must not be promoted to a source-path claim.
+Threaded target execution occurs on CPUs 0/3, not every worker CPU. Same earlier
+memory-policy image and frozen bodies/runtime; no new policy, kernel,
+product-runtime, verifier/JIT, authority or budget change, no whole-image batch.
+[Runner](concurrency_run.py), [reader](concurrency_report.py). The five RQs remain.
+<!-- concurrency-end -->
+
 <!-- balanced-begin -->
 Balanced, shuffled selections strengthen the existing ordinary-memory
 usefulness comparison. Sixteen KVM guests pass 128 fixed jobs, 33,816,576

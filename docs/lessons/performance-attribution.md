@@ -105,6 +105,17 @@ allocations. Permission-fault/COW checks and code restoration do not establish
 general security equivalence or undo earlier memory-state effects. Raw:
 `results/ev-eval-20261016-22/`.
 
+The [concurrent guarded-memory follow-up](../../experiments/eval/coverage/concurrency-analysis.md)
+finds zero selected-entry calls in unlocked fork workers even though the earlier
+single-process client used that entry. Allocation and fork history changed;
+API names and COW checks do not establish the same path. Unlocked threads do
+reach both bodies, but post-call observations have multiple mm users and true
+returns, outside the single-user policy guard. Even one worker thread shares
+its mm with waiting main. Keep these zero-hit/guard-inactive controls and all
+costs; do not generalize the earlier gain or infer all-worker-CPU coverage from
+four pinned workers. Raw: `results/ev-eval-20261016-30/`; adjacent case/decision
+CSVs retain the observations.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

@@ -1,0 +1,9 @@
+case,mode,model,workers,native_calls,native_false_returns,native_multi_user_calls,native_high_map_calls,native_cpus,original_calls,original_false_returns,original_multi_user_calls,original_high_map_calls,original_cpus,revised_calls,revised_false_returns,revised_multi_user_calls,revised_high_map_calls,revised_cpus
+0,default-locked,processes,1,0,0,0,0,,0,0,0,0,,0,0,0,0,
+1,default-locked,processes,4,0,0,0,0,,0,0,0,0,,0,0,0,0,
+2,default-locked,threads,1,0,0,0,0,,0,0,0,0,,0,0,0,0,
+3,default-locked,threads,4,0,0,0,0,,0,0,0,0,,0,0,0,0,
+4,explicit-unlock,processes,1,0,0,0,0,,0,0,0,0,,0,0,0,0,
+5,explicit-unlock,processes,4,0,0,0,0,,0,0,0,0,,0,0,0,0,
+6,explicit-unlock,threads,1,65536,0,65536,0,0,32768,0,32768,0,0,32768,0,32768,0,0
+7,explicit-unlock,threads,4,131072,0,131072,0,0|3,65536,0,65536,0,0|3,65536,0,65536,0,0|3

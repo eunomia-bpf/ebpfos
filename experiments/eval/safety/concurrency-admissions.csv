@@ -1,0 +1,7 @@
+group,arm,version,policy,jit_bytes,processed_instructions,instruction_limit
+coverage,compiled-counted,1,original,508,220,1000000
+coverage,compiled-counted,2,revised,720,279,1000000
+ordinary/repeat-00,compiled-plain,1,original,508,220,1000000
+ordinary/repeat-00,compiled-plain,2,revised,720,279,1000000
+ordinary/repeat-01,compiled-plain,1,revised,720,279,1000000
+ordinary/repeat-01,compiled-plain,2,original,508,220,1000000
