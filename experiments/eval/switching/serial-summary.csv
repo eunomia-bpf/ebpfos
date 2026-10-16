@@ -1,0 +1,9 @@
+group,arm,kind,requests,median_ns,p99_ns,maximum_ns
+coverage,compiled-counted,initial-native-publication,1,1797822,1797822,1797822
+coverage,compiled-counted,compiled-retarget,11,2441887,2540349,2540349
+observed,compiled-observed,initial-native-publication,1,2709102,2709102,2709102
+observed,compiled-observed,compiled-retarget,11,3437838,3758716,3758716
+ordinary/repeat-00,compiled-plain,initial-native-publication,1,7980584,7980584,7980584
+ordinary/repeat-00,compiled-plain,compiled-retarget,11,3695121,29222019,29222019
+ordinary/repeat-01,compiled-plain,initial-native-publication,1,6705226,6705226,6705226
+ordinary/repeat-01,compiled-plain,compiled-retarget,11,2546795,3412424,3412424

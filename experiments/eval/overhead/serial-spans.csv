@@ -1,0 +1,13 @@
+group,arm,function,version,calls,samples,minimum_ns,median_ns,p99_ns,maximum_ns
+observed,compiled-observed,io_serial_in,1,154293,2371,13240,24270,62791,122933
+observed,compiled-observed,io_serial_in,2,154178,2372,13110,24025.5,57391,131133
+observed,compiled-observed,io_serial_out,1,70831,4096,16010,30146.0,89232,212375
+observed,compiled-observed,io_serial_out,2,70832,4096,13450,29931.0,84172,148483
+observed,compiled-observed,tty_port_default_wakeup,1,4356,2308,220,890.0,3280,28181
+observed,compiled-observed,tty_port_default_wakeup,2,4356,2308,220,910.0,2300,31741
+observed,compiled-observed,uart_flush_chars,1,0,0,,,,
+observed,compiled-observed,uart_flush_chars,2,0,0,,,,
+observed,native-observed,io_serial_in,0,308229,2952,12940,18800.0,59901,213205
+observed,native-observed,io_serial_out,0,141664,4096,13260,29781.0,86462,896540
+observed,native-observed,tty_port_default_wakeup,0,8712,2824,190,660.0,2680,24840
+observed,native-observed,uart_flush_chars,0,0,0,,,,

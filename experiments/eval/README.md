@@ -1,5 +1,28 @@
 # Evaluation, 2026-10-16
 
+<!-- serial-begin -->
+A focused ordinary-driver run now reaches three previously unobserved serial
+functions through normal UART callers. Eight KVM guests pass 320 jobs,
+9,728 checked packets/1,323,008 bytes and 32 entry-byte checks.
+Four entries install; `uart_flush_chars` remains uncalled. Other cohort entries
+are native in this experiment. Raw: `results/ev-eval-20261016-24/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Three ordinary driver functions execute in both compiled copies; one explicit zero | [Scope](coverage/serial-analysis.md), [entry counts](coverage/serial-entries.csv) |
+| Overhead | Serial sessions 1.013–1.055x/BusyBox 1.013–1.039x native; instrumented entry medians and tails retained | [Costs](overhead/serial-analysis.md), [ratios](overhead/serial-ratios.csv), [spans](overhead/serial-comparisons.csv) |
+| Switching | All 48 loaded requests overlap checked I/O on one open descriptor; 44 true retargets | [Limits](switching/serial-analysis.md), [summary](switching/serial-summary.csv), [overlap](switching/serial-request-io.csv) |
+| Safety | Native restoration followed by correct serial I/O; 32 prefix checks; bounded refusals pass | [Scope](safety/serial-analysis.md), [outcomes](safety/serial-completions.csv), [recovery](safety/serial-recovery-io.csv) |
+| Usefulness | No new policy in these unchanged driver bodies; prior memory benefit remains conditional | [Existing agent change](usefulness/sodium-analysis.md), [default/unlocked result](usefulness/sodium-benefit.csv) |
+
+The shared-host emulated UART workload does not establish physical-device
+performance, whole-driver coverage or a disruption bound. No kernel, product
+runtime, verifier/JIT, authority or budget change and no whole-image batch.
+[Runner](serial_run.py), [reader](serial_report.py). The five RQs stay unchanged.
+
+<!-- serial-end -->
+## Earlier: current 281-entry cohort
+
 <!-- current-cohort-begin -->
 The frozen RT281 handoff now has fresh execution counts and ordinary workload
 costs. Eight matching-image KVM guests pass 256 jobs and 2,248 entry-byte checks.

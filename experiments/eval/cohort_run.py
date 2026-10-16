@@ -16,11 +16,8 @@ sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from component_run import guest, packed
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    for name in ['handoff','image','sdk','libbpf','scheduler-load','work','out']:
-        p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();work,out=a.work.resolve(),a.out.resolve()
+def prepare(a,selected_functions=None,extra_source=None):
+    work,out=a.work.resolve(),a.out.resolve()
     inputs,source=work/'inputs',work/'source'
     inputs.mkdir(parents=True);source.mkdir();out.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(a.handoff/'inputs.zip') as archive:
@@ -38,6 +35,9 @@ def main():
     header=source/'experiments/rt-live/function_entries_observe.h'
     header.write_bytes((ROOT/'experiments/rt-live/function_entries_observe.h').read_bytes())
     rows=json.loads(gzip.decompress((a.handoff/'current-functions.json.gz').read_bytes()))
+    if selected_functions is not None:
+        rows=[r for r in rows if r['function'] in selected_functions]
+        assert {r['function'] for r in rows}==set(selected_functions)
     packed(out/'host-manifest.json.gz',json.dumps(rows,indent=2).encode())
     capacity=len(rows)
     functions=[]
@@ -57,11 +57,13 @@ def main():
     llvm=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
     builds=[('controller',['clang++-18','-static','-O2','-std=c++17',*defines,*includes,'-I/usr/lib/llvm-18/include',str(source/'experiments/eval/controller.cpp'),str(inputs/'field_authority.o'),str(inputs/'field_authority_load.o'),str(a.libbpf.resolve()),*llvm,'-lelf','-lz','-lzstd']),
             ('bench',['gcc','-static','-O2','-Wall','-Wextra',str(source/'experiments/eval/bench.c')])]
+    if extra_source is not None:
+        builds.append(('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',str(extra_source.resolve())]))
     for label,path in [('manager','experiments/rt-live/function_entries.bpf.c'),('invalid','experiments/eval/invalid.bpf.c'),('hits','experiments/eval/coverage/hits.bpf.c'),('observer','experiments/eval/overhead/cohort_spans.bpf.c')]:
         builds.append((label,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*defines,*includes,'-I/usr/include/x86_64-linux-gnu','-c',str(source/path)]))
     dependencies=set()
     for label,argv in builds:
-        output=inputs/(label if label in ['controller','bench']else label+'.o')
+        output=inputs/(label if label in ['controller','bench','extra-bench']else label+'.o')
         argv += ['-MD','-MF',str(work/(label+'.d')),'-o',str(output)]
         result=subprocess.run(argv,capture_output=True)
         packed(out/(label+'-build.log.gz'),json.dumps(dict(argv=argv,rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr)
@@ -73,6 +75,15 @@ def main():
     canonical={r['function']for r in csv.DictReader((ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/paths-01.csv').open())}
     labels='function,module,canonical_BusyBox_member\n'+''.join(r['function']+','+r['module']+','+str(int(r['function']in canonical))+'\n'for r in rows)
     packed(out/'cohort-labels.csv.gz',labels.encode())
+    return inputs,rows
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ['handoff','image','sdk','libbpf','scheduler-load','work','out']:
+        p.add_argument('--'+name,type=Path,required=True)
+    a=p.parse_args();work,out=a.work.resolve(),a.out.resolve()
+    inputs,rows=prepare(a);capacity=len(rows)
     packed(out/'method.json.gz',json.dumps(dict(argv=sys.argv,handoff=str(a.handoff),installed_functions=capacity,versions='unchanged handoff bodies in two independent copies',fixed_job_counters=True,span_functions=['get_next_ino','has_pid_permissions'],span_phase=2,background_events_in_windows=True,new_policy=False),indent=2).encode())
     files={p.name:p for p in inputs.iterdir()if p.is_file()and p.name not in ['field_authority.o','field_authority_load.o']}
     plans=[(Path('ordinary/repeat-00'),['native-plain','compiled-plain']),

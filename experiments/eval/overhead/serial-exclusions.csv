@@ -1,0 +1,13 @@
+group,arm,function,version,residual_entries,entries,total,omitted,unpaired,migrated,switched,entry_lost
+observed,compiled-observed,io_serial_in,1,0,154294,154293,151922,0,0,1,0
+observed,compiled-observed,io_serial_in,2,0,154178,154178,151806,0,0,0,0
+observed,compiled-observed,io_serial_out,1,0,70832,70831,66735,0,0,1,0
+observed,compiled-observed,io_serial_out,2,0,70832,70832,66736,0,0,0,0
+observed,compiled-observed,tty_port_default_wakeup,1,0,4356,4356,2048,0,0,0,0
+observed,compiled-observed,tty_port_default_wakeup,2,0,4356,4356,2048,0,0,0,0
+observed,compiled-observed,uart_flush_chars,1,0,0,0,0,0,0,0,0
+observed,compiled-observed,uart_flush_chars,2,0,0,0,0,0,0,0,0
+observed,native-observed,io_serial_in,0,0,308229,308229,305277,0,0,0,0
+observed,native-observed,io_serial_out,0,0,141664,141664,137568,0,0,0,0
+observed,native-observed,tty_port_default_wakeup,0,0,8712,8712,5888,0,0,0,0
+observed,native-observed,uart_flush_chars,0,0,0,0,0,0,0,0,0

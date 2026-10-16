@@ -1,0 +1,13 @@
+group,arm,function,version,slot,rc
+coverage,compiled-counted,io_serial_in,1,0,0
+coverage,compiled-counted,io_serial_in,2,4,0
+coverage,compiled-counted,io_serial_out,1,1,0
+coverage,compiled-counted,io_serial_out,2,5,0
+coverage,compiled-counted,tty_port_default_wakeup,1,2,0
+coverage,compiled-counted,tty_port_default_wakeup,2,6,0
+coverage,compiled-counted,uart_flush_chars,1,3,0
+coverage,compiled-counted,uart_flush_chars,2,7,0
+coverage,native-counted,io_serial_in,0,0,0
+coverage,native-counted,io_serial_out,0,1,0
+coverage,native-counted,tty_port_default_wakeup,0,2,0
+coverage,native-counted,uart_flush_chars,0,3,0

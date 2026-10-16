@@ -8,23 +8,24 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: eight matching-image RT281 KVM guests pass 256 jobs and
-2,248 entry-byte checks. All 281 entries install; 92 execute in fixed/BusyBox
-windows, including 59 canonical BusyBox members. Scheduler coverage is 237/827
-installed and 60 observed. Both new ordinary filesystem entries execute.
-Ordinary BusyBox cost is 0.922–1.005x/accounting 1.660–1.814x native.
-Observed entry medians: get_next_ino 55 ns native versus 130/60 ns in identical
-compiled copies; has_pid_permissions 100 versus 130/130 ns. These are one
-instrumented pair, not universal compiler prices. 44 loaded retargets pass;
-ordinary medians 34.031/18.515 ms. Analyses/CSVs:
-`experiments/eval/{coverage,overhead,switching,safety}/current-cohort-*`;
-raw `results/ev-eval-20261016-23/`.
+Latest EV evidence: eight focused serial-driver KVM guests pass 320 jobs,
+9,728 checked packets/1,323,008 bytes and 32 entry-byte checks.
+Four ordinary driver entries install; three execute in both compiled copies,
+with `uart_flush_chars` an explicit zero. Ordinary serial sessions cost
+1.013–1.055x/BusyBox 1.013–1.039x native. All 48 loaded update
+requests overlap checked I/O on a persistent descriptor per guest; 44 are true retargets,
+with ordinary medians 3.695/2.547 ms. Native restoration passes fresh serial I/O.
+Analyses/CSVs: `experiments/eval/{coverage,overhead,switching,safety}/serial-*`;
+raw `results/ev-eval-20261016-24/`. This four-entry selection leaves other code
+native and does not establish whole-driver coverage or a disruption bound.
+The prior 281-entry run retains its separate 92 observed entries/59 canonical
+BusyBox members and measured filesystem costs; its driver zeros stay historical.
 
 Usefulness remains the ordinary memory-policy proposal: the prior libsodium
 explicit-unlock control lowers batch cost 61.2–62.5%; default locked batches
 have 0 target calls and no policy benefit. Real active faulty-body refusals and
-continued application work remain separate prior evidence. These results are
-not remeasured on the new image. Full-subsystem execution, broad application
-benefit, all-entry per-call costs and general state recovery remain open.
+continued application work remain separate prior evidence. Those usefulness
+results are not remeasured on this serial-driver image. Full-subsystem execution,
+broad application benefit, all-entry per-call costs and general state recovery remain open.
 Earlier ENOMEM after memory-code rollback and the inherited 2,048-subprogram
 cap remain. No scheduler policy is used for usefulness.

@@ -267,7 +267,9 @@ int main(int argc,char **argv) {
  // Failed workload recovery changes bindings, not prior Linux memory effects.
  if(!native){switch_to(1,"before-failure");pid_t child=fork();if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sleep","20",(char*)nullptr);_exit(127);}setpgid(child,child);kill(-child,SIGTERM);waitpid(child,&status,0);check("workload-failure-observed",WIFSIGNALED(status),1);
   r.operation=4;check("failure-rollback",measured_request(manager,r,timing,"failure-rollback"),0);inspect(0,"restored");
-  count_phase(3);check("post-rollback-workload",run_work("/bin/busybox sh /workload","/output/recovery-workload.log"),0);count_phase(0);r.operation=3;check("close",measured_request(manager,r,timing,"close"),0);
+  count_phase(3);check("post-rollback-workload",run_work("/bin/busybox sh /workload","/output/recovery-workload.log"),0);
+  if(getenv("EV_RECOVERY_EXTRA")&&exists("/extra-bench"))check("post-rollback-extra",run_work("/extra-bench /output/recovery-extra","/output/recovery-extra.log"),0);
+  count_phase(0);r.operation=3;check("close",measured_request(manager,r,timing,"close"),0);
  }
  marker("/tmp/heartbeat-stop",1);waitpid(heartbeat,&status,0);check("heartbeat",status,0);
  detach_watches();std::ofstream spans("/output/spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";

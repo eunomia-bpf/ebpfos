@@ -1,0 +1,5 @@
+function,module,installed,native_fixed_calls,first_fixed_calls,second_fixed_calls,native_serial_calls,first_serial_calls,second_serial_calls
+io_serial_in,drivers/tty,1,309763,154143,153956,309763,154143,153956
+io_serial_out,drivers/tty,1,141664,70832,70832,141664,70832,70832
+tty_port_default_wakeup,drivers/tty,1,8712,4356,4356,8712,4356,4356
+uart_flush_chars,drivers/tty,1,0,0,0,0,0,0
