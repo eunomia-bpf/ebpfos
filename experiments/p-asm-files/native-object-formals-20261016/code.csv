@@ -1,0 +1,5 @@
+function,original_instructions,fixed_instructions,forwarder_to_original,SIMD
+__timekeeping_advance,327,303,False,False
+crng_fast_key_erasure,81,72,False,False
+preload_this_cpu_lock,44,26,False,False
+timekeeping_update_from_shadow,131,123,False,False

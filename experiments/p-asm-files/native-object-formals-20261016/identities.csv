@@ -1,0 +1,11 @@
+role,path,bytes,sha256
+compiler-base,/tmp/p-boundary-formals-20261016/base-commit,41,81fae5a3596a97d2c68c9f9a7e90d7062c0bf142565d7e7a28c30400d26c9711
+native-ir,/workspaces/repository/.build/p-native-binding-bulk-20261014/object-formals/native.bc,137541504,aae38187ebe933fb69990047eed6d4ef5dd6d50d8e40e61209a48bf444ef0b28
+compiler-definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/object-formals/compiler.def,755718,6fab0fef417f193b7f0223bf20ba5db178c293557b959cac4a85e6601cc2e0ed
+registration-definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/object-formals/registration.def,793536,73b06e4b2443ba4331b522d98e70d901162d81e6cc61f12b0b29250831ca35d6
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/object-formals/image/arch/x86/boot/bzImage,3445760,e3a9787874240ed4fccde362dffe9139b29832a743c66173aa4fb308dbc41488
+BTF-ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/object-formals/image/vmlinux,77216160,22249f7546ddcba4b49cb96a82ca68b4709e5e08f66bd1fe39291e84026907d1
+family,/tmp/p-boundary-formals-20261016/tests-checked/family,792576,d45fb75848955db2a22b4bb3e591ad7884099b7dd7cfc5774d7f86ec745892ce
+producer,/tmp/p-boundary-formals-20261016/export-object-formals,199184,5502d5f15860b61c68670b8ae0280d706c7e5dee7e7e09a478a85cd81a25cbc6
+plugin-before,/tmp/p-boundary-formals-20261016/types-before.so,2192352,45dd5d999f3f03efdf7c780c1a1c7804c63b4d073391f363c28d3b6ce7dd9581
+plugin-after,/tmp/p-boundary-formals-20261016/types-after.so,2218656,400a903684d5a9a01b2f243cc461d4f4f409d9ff4ecdd9a63590ffada52ec630

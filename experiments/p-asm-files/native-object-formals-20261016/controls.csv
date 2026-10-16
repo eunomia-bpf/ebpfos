@@ -1,0 +1,11 @@
+control,passed
+complete fixed-object body and source binding,True
+numeric-analysis,True
+unknown-attribute,True
+native-nonzero,True
+source-nonzero,True
+changed-pointer-cell,True
+changed-extent,True
+acquire-contract,True
+parameter-contract,True
+registered entry refuses same-extent wrong pointer placement,True

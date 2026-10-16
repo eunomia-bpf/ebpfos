@@ -1,0 +1,7 @@
+diagnostic,result,execution_credit
+initial bulk source path retired by WK,producer failed before output; re-run borrows retained prepared IR,0
+erased pointer changes ArgMem to global Other memory,first aggregate stopped; final producer invalidates summary,0
+prepared scalar analysis annotation,initial real imports refuse; exact numeric marker accepted; unknown marker refused,0
+root-only alias exclusion,incorrect cut auto-readded root; corrected cut excludes root entry and aliases,0
+long ELF symbol used as filename,ENAMETOOLONG; use short role filenames and retain full symbol in contents,0
+pahole VAR omission and unsupported advertised option,existing actual-debug VAR appender; no assumed allocation,0

@@ -48,3 +48,6 @@ a verifier result or a reason to relax the product's source-contract checks.
 
 
 The [October16 destructive-dispatch composition](../../experiments/p-asm-files/native-destructive-dispatch-20261016/analysis.md) repeats the cached-raw mutation trap when refreshing a private VAR without appending types. Enter libbpf's mutable representation with btf__add_str before editing the old record; the zero-added-types control then serializes the update. Trailing temporary VAR anchors carry split-dedup remapping but are not published. Pahole also omitted the private static VAR: recover it only from its actual LLVM debug description and an exactly matching complete encoded graph. Five field/layout controls pass; old IDs/tags stay intact.
+
+
+The [fixed-object family controls/CSVs](../../experiments/p-asm-files/native-object-formals-20261016/analysis.md) again find no ordinary global VAR after relocatable-object encoding with pahole1.31 global_var enabled. Its help advertises --encode_btf_global_vars, but the binary rejects that option. Recover the VAR only from its actual LLVM debug description and a complete matching encoded type graph using the existing appender; neither an assumed option nor a guessed allocation is evidence. The failed encodings and final ten controls remain in the cited compressed raw.

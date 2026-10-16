@@ -1,0 +1,1108 @@
+function,role,address,instruction
+__timekeeping_advance,original,ffffffff812b8820,endbr64
+__timekeeping_advance,original,ffffffff812b8824,"nopl	(%rax,%rax)"
+__timekeeping_advance,original,ffffffff812b8829,"cmpl	$0x0, 0xe3390c(%rip) # 0xffffffff820ec13c <timekeeping_suspended>"
+__timekeeping_advance,original,ffffffff812b8830,jne	0xffffffff812b8cbf <__timekeeping_advance+0x49f>
+__timekeeping_advance,original,ffffffff812b8836,pushq	%rbp
+__timekeeping_advance,original,ffffffff812b8837,pushq	%r15
+__timekeeping_advance,original,ffffffff812b8839,pushq	%r14
+__timekeeping_advance,original,ffffffff812b883b,pushq	%r13
+__timekeeping_advance,original,ffffffff812b883d,pushq	%r12
+__timekeeping_advance,original,ffffffff812b883f,pushq	%rbx
+__timekeeping_advance,original,ffffffff812b8840,"subq	$0x28, %rsp"
+__timekeeping_advance,original,ffffffff812b8844,"movl	%esi, %ebp"
+__timekeeping_advance,original,ffffffff812b8846,"movq	%rdi, %rbx"
+__timekeeping_advance,original,ffffffff812b8849,"leaq	0x138(%rdi), %r15"
+__timekeeping_advance,original,ffffffff812b8850,"movq	(%r15), %rdi"
+__timekeeping_advance,original,ffffffff812b8853,"cmpl	$0x0, 0xf6d05e(%rip) # 0xffffffff822258b8 <clocksource_read_inlined>"
+__timekeeping_advance,original,ffffffff812b885a,jle	0xffffffff812b8cc2 <__timekeeping_advance+0x4a2>
+__timekeeping_advance,original,ffffffff812b8860,rdtsc
+__timekeeping_advance,original,ffffffff812b8862,nop
+__timekeeping_advance,original,ffffffff812b8863,nop
+__timekeeping_advance,original,ffffffff812b8864,nop
+__timekeeping_advance,original,ffffffff812b8865,"shlq	$0x20, %rdx"
+__timekeeping_advance,original,ffffffff812b8869,"orq	%rax, %rdx"
+__timekeeping_advance,original,ffffffff812b886c,"movq	0x138(%rbx), %rcx"
+__timekeeping_advance,original,ffffffff812b8873,"subq	0x148(%rbx), %rdx"
+__timekeeping_advance,original,ffffffff812b887a,"andq	0x140(%rbx), %rdx"
+__timekeeping_advance,original,ffffffff812b8881,"xorl	%eax, %eax"
+__timekeeping_advance,original,ffffffff812b8883,"cmpq	0x30(%rcx), %rdx"
+__timekeeping_advance,original,ffffffff812b8887,"movl	$0x0, %r14d"
+__timekeeping_advance,original,ffffffff812b888d,"cmovbeq	%rdx, %r14"
+__timekeeping_advance,original,ffffffff812b8891,"testl	%ebp, %ebp"
+__timekeeping_advance,original,ffffffff812b8893,jne	0xffffffff812b88a2 <__timekeeping_advance+0x82>
+__timekeeping_advance,original,ffffffff812b8895,"cmpq	0xf0(%rbx), %r14"
+__timekeeping_advance,original,ffffffff812b889c,jb	0xffffffff812b8bec <__timekeeping_advance+0x3cc>
+__timekeeping_advance,original,ffffffff812b88a2,"movl	$0xffffffff, %edi # imm = 0xFFFFFFFF"
+__timekeeping_advance,original,ffffffff812b88a7,"movl	$0xffffffff, %edx # imm = 0xFFFFFFFF"
+__timekeeping_advance,original,ffffffff812b88ac,"bsrq	%r14, %rdx"
+__timekeeping_advance,original,ffffffff812b88b0,"movq	0x220(%rbx), %rsi"
+__timekeeping_advance,original,ffffffff812b88b7,"movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF"
+__timekeeping_advance,original,ffffffff812b88bc,"bsrq	%rsi, %rcx"
+__timekeeping_advance,original,ffffffff812b88c0,"movl	0x1ac(%rbx), %eax"
+__timekeeping_advance,original,ffffffff812b88c6,"imulq	$0x68, %rax, %rax"
+__timekeeping_advance,original,ffffffff812b88ca,"movq	-0x7df5bb48(%rax), %rax"
+__timekeeping_advance,original,ffffffff812b88d1,"bsrq	%rax, %rdi"
+__timekeeping_advance,original,ffffffff812b88d5,"cmpq	%rsi, %r14"
+__timekeeping_advance,original,ffffffff812b88d8,"movq	%r14, 0x20(%rsp)"
+__timekeeping_advance,original,ffffffff812b88dd,jae	0xffffffff812b88ea <__timekeeping_advance+0xca>
+__timekeeping_advance,original,ffffffff812b88df,"xorl	%ecx, %ecx"
+__timekeeping_advance,original,ffffffff812b88e1,"movq	%rcx, (%rsp)"
+__timekeeping_advance,original,ffffffff812b88e5,jmp	0xffffffff812b8afe <__timekeeping_advance+0x2de>
+__timekeeping_advance,original,ffffffff812b88ea,"movq	%r15, 0x18(%rsp)"
+__timekeeping_advance,original,ffffffff812b88ef,"subl	%ecx, %edx"
+__timekeeping_advance,original,ffffffff812b88f1,"xorl	%eax, %eax"
+__timekeeping_advance,original,ffffffff812b88f3,"testl	%edx, %edx"
+__timekeeping_advance,original,ffffffff812b88f5,"cmovlel	%eax, %edx"
+__timekeeping_advance,original,ffffffff812b88f8,"movl	$0x3e, %ecx"
+__timekeeping_advance,original,ffffffff812b88fd,"subl	%edi, %ecx"
+__timekeeping_advance,original,ffffffff812b88ff,"cmpl	%ecx, %edx"
+__timekeeping_advance,original,ffffffff812b8901,"cmovll	%edx, %ecx"
+__timekeeping_advance,original,ffffffff812b8904,"xorl	%eax, %eax"
+__timekeeping_advance,original,ffffffff812b8906,"movq	%rax, (%rsp)"
+__timekeeping_advance,original,ffffffff812b890a,"movq	%rsi, %rax"
+__timekeeping_advance,original,ffffffff812b890d,"shlq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b8910,"movl	%ecx, %r13d"
+__timekeeping_advance,original,ffffffff812b8913,"movq	%r14, %r12"
+__timekeeping_advance,original,ffffffff812b8916,"subq	%rax, %r12"
+__timekeeping_advance,original,ffffffff812b8919,jb	0xffffffff812b8a07 <__timekeeping_advance+0x1e7>
+__timekeeping_advance,original,ffffffff812b891f,"addq	%rax, 0x148(%rbx)"
+__timekeeping_advance,original,ffffffff812b8926,"addq	%rax, 0x1c0(%rbx)"
+__timekeeping_advance,original,ffffffff812b892d,"movq	0x228(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8934,"movl	%r13d, %ecx"
+__timekeeping_advance,original,ffffffff812b8937,"shlq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b893a,"addq	0x158(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8941,"movq	%rax, 0x158(%rbx)"
+__timekeeping_advance,original,ffffffff812b8948,"movb	0x154(%rbx), %cl"
+__timekeeping_advance,original,ffffffff812b894e,"movl	$0x3b9aca00, %r15d # imm = 0x3B9ACA00"
+__timekeeping_advance,original,ffffffff812b8954,"shlq	%cl, %r15"
+__timekeeping_advance,original,ffffffff812b8957,"xorl	%r14d, %r14d"
+__timekeeping_advance,original,ffffffff812b895a,"cmpq	%r15, %rax"
+__timekeeping_advance,original,ffffffff812b895d,jae	0xffffffff812b8a1f <__timekeeping_advance+0x1ff>
+__timekeeping_advance,original,ffffffff812b8963,"movq	0x238(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b896a,"movl	%r13d, %ecx"
+__timekeeping_advance,original,ffffffff812b896d,"shlq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b8970,"addq	0x1d0(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8977,"movq	%rax, 0x1d0(%rbx)"
+__timekeeping_advance,original,ffffffff812b897e,"movb	0x1cc(%rbx), %cl"
+__timekeeping_advance,original,ffffffff812b8984,"movl	$0x3b9aca00, %edx # imm = 0x3B9ACA00"
+__timekeeping_advance,original,ffffffff812b8989,"shlq	%cl, %rdx"
+__timekeeping_advance,original,ffffffff812b898c,"cmpq	%rdx, %rax"
+__timekeeping_advance,original,ffffffff812b898f,jb	0xffffffff812b89b1 <__timekeeping_advance+0x191>
+__timekeeping_advance,original,ffffffff812b8991,"movq	0x1e8(%rbx), %rcx"
+__timekeeping_advance,original,ffffffff812b8998,"subq	%rdx, %rax"
+__timekeeping_advance,original,ffffffff812b899b,incq	%rcx
+__timekeeping_advance,original,ffffffff812b899e,"cmpq	%rdx, %rax"
+__timekeeping_advance,original,ffffffff812b89a1,jae	0xffffffff812b8998 <__timekeeping_advance+0x178>
+__timekeeping_advance,original,ffffffff812b89a3,"movq	%rax, 0x1d0(%rbx)"
+__timekeeping_advance,original,ffffffff812b89aa,"movq	%rcx, 0x1e8(%rbx)"
+__timekeeping_advance,original,ffffffff812b89b1,"movq	(%rsp), %rax"
+__timekeeping_advance,original,ffffffff812b89b5,"orl	%r14d, %eax"
+__timekeeping_advance,original,ffffffff812b89b8,"movq	%rax, (%rsp)"
+__timekeeping_advance,original,ffffffff812b89bc,"movq	0x248(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b89c3,"movl	%r13d, %ecx"
+__timekeeping_advance,original,ffffffff812b89c6,"shlq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b89c9,"addq	0x250(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b89d0,"movq	0x220(%rbx), %rsi"
+__timekeeping_advance,original,ffffffff812b89d7,"movq	0x230(%rbx), %rdx"
+__timekeeping_advance,original,ffffffff812b89de,"addq	0x228(%rbx), %rdx"
+__timekeeping_advance,original,ffffffff812b89e5,"movl	0x258(%rbx), %ecx"
+__timekeeping_advance,original,ffffffff812b89eb,"addl	%r13d, %ecx"
+__timekeeping_advance,original,ffffffff812b89ee,"shlq	%cl, %rdx"
+__timekeeping_advance,original,ffffffff812b89f1,"subq	%rdx, %rax"
+__timekeeping_advance,original,ffffffff812b89f4,"movq	%rax, 0x250(%rbx)"
+__timekeeping_advance,original,ffffffff812b89fb,"movq	%rsi, %rax"
+__timekeeping_advance,original,ffffffff812b89fe,"movl	%r13d, %ecx"
+__timekeeping_advance,original,ffffffff812b8a01,"shlq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b8a04,"movq	%r12, %r14"
+__timekeeping_advance,original,ffffffff812b8a07,"cmpq	%rax, %r14"
+__timekeeping_advance,original,ffffffff812b8a0a,"sbbl	$0x0, %r13d"
+__timekeeping_advance,original,ffffffff812b8a0e,"movl	%r13d, %ecx"
+__timekeeping_advance,original,ffffffff812b8a11,"cmpq	%rsi, %r14"
+__timekeeping_advance,original,ffffffff812b8a14,jae	0xffffffff812b890a <__timekeeping_advance+0xea>
+__timekeeping_advance,original,ffffffff812b8a1a,jmp	0xffffffff812b8ae8 <__timekeeping_advance+0x2c8>
+__timekeeping_advance,original,ffffffff812b8a1f,"xorl	%r14d, %r14d"
+__timekeeping_advance,original,ffffffff812b8a22,"subq	%r15, %rax"
+__timekeeping_advance,original,ffffffff812b8a25,"movq	%rax, 0x158(%rbx)"
+__timekeeping_advance,original,ffffffff812b8a2c,"movq	0x170(%rbx), %rsi"
+__timekeeping_advance,original,ffffffff812b8a33,incq	%rsi
+__timekeeping_advance,original,ffffffff812b8a36,"movq	%rsi, 0x170(%rbx)"
+__timekeeping_advance,original,ffffffff812b8a3d,"cmpl	$0x0, 0x260(%rbx)"
+__timekeeping_advance,original,ffffffff812b8a44,jne	0xffffffff812b8a66 <__timekeeping_advance+0x246>
+__timekeeping_advance,original,ffffffff812b8a46,"movl	0x1ac(%rbx), %edi"
+__timekeeping_advance,original,ffffffff812b8a4c,callq	0xffffffff812b8db0 <second_overflow>
+__timekeeping_advance,original,ffffffff812b8a51,"testl	%eax, %eax"
+__timekeeping_advance,original,ffffffff812b8a53,jne	0xffffffff812b8a72 <__timekeeping_advance+0x252>
+__timekeeping_advance,original,ffffffff812b8a55,"movq	0x158(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8a5c,"cmpq	%r15, %rax"
+__timekeeping_advance,original,ffffffff812b8a5f,jae	0xffffffff812b8a22 <__timekeeping_advance+0x202>
+__timekeeping_advance,original,ffffffff812b8a61,jmp	0xffffffff812b8963 <__timekeeping_advance+0x143>
+__timekeeping_advance,original,ffffffff812b8a66,"movl	$0x0, 0x260(%rbx)"
+__timekeeping_advance,original,ffffffff812b8a70,jmp	0xffffffff812b8a55 <__timekeeping_advance+0x235>
+__timekeeping_advance,original,ffffffff812b8a72,"movl	%eax, %ebp"
+__timekeeping_advance,original,ffffffff812b8a74,cltq
+__timekeeping_advance,original,ffffffff812b8a76,"addq	%rax, 0x170(%rbx)"
+__timekeeping_advance,original,ffffffff812b8a7d,"movq	0x180(%rbx), %rsi"
+__timekeeping_advance,original,ffffffff812b8a84,"movq	0x188(%rbx), %rdx"
+__timekeeping_advance,original,ffffffff812b8a8b,"xorl	%ecx, %ecx"
+__timekeeping_advance,original,ffffffff812b8a8d,"movq	%rcx, 0x10(%rsp)"
+__timekeeping_advance,original,ffffffff812b8a92,"movq	%rcx, 0x8(%rsp)"
+__timekeeping_advance,original,ffffffff812b8a97,"subq	%rax, %rsi"
+__timekeeping_advance,original,ffffffff812b8a9a,"leaq	0x8(%rsp), %rdi"
+__timekeeping_advance,original,ffffffff812b8a9f,callq	0xffffffff8125c3c0 <set_normalized_timespec64>
+__timekeeping_advance,original,ffffffff812b8aa4,"movq	0x8(%rsp), %rsi"
+__timekeeping_advance,original,ffffffff812b8aa9,"movq	0x10(%rsp), %rdx"
+__timekeeping_advance,original,ffffffff812b8aae,"movq	0x18(%rsp), %rdi"
+__timekeeping_advance,original,ffffffff812b8ab3,callq	0xffffffff812b9000 <tk_set_wall_to_mono>
+__timekeeping_advance,original,ffffffff812b8ab8,"movl	0x264(%rbx), %eax"
+__timekeeping_advance,original,ffffffff812b8abe,"subl	%ebp, %eax"
+__timekeeping_advance,original,ffffffff812b8ac0,"movl	%eax, 0x264(%rbx)"
+__timekeeping_advance,original,ffffffff812b8ac6,cltq
+__timekeeping_advance,original,ffffffff812b8ac8,"imulq	$0x3b9aca00, %rax, %rax # imm = 0x3B9ACA00"
+__timekeeping_advance,original,ffffffff812b8acf,"addq	0x190(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8ad6,"movq	%rax, 0x1a0(%rbx)"
+__timekeeping_advance,original,ffffffff812b8add,"movl	$0x2, %r14d"
+__timekeeping_advance,original,ffffffff812b8ae3,jmp	0xffffffff812b8a55 <__timekeeping_advance+0x235>
+__timekeeping_advance,original,ffffffff812b8ae8,"movl	0x1ac(%rbx), %eax"
+__timekeeping_advance,original,ffffffff812b8aee,"imulq	$0x68, %rax, %rax"
+__timekeeping_advance,original,ffffffff812b8af2,"movq	-0x7df5bb48(%rax), %rax"
+__timekeeping_advance,original,ffffffff812b8af9,"movq	0x18(%rsp), %r15"
+__timekeeping_advance,original,ffffffff812b8afe,"cmpq	%rax, 0x248(%rbx)"
+__timekeeping_advance,original,ffffffff812b8b05,jne	0xffffffff812b8ccc <__timekeeping_advance+0x4ac>
+__timekeeping_advance,original,ffffffff812b8b0b,"movl	0x150(%rbx), %edx"
+__timekeeping_advance,original,ffffffff812b8b11,"movl	%edx, %eax"
+__timekeeping_advance,original,ffffffff812b8b13,"subl	0x25c(%rbx), %eax"
+__timekeeping_advance,original,ffffffff812b8b19,"xorl	%ecx, %ecx"
+__timekeeping_advance,original,ffffffff812b8b1b,"cmpq	$0x0, 0x250(%rbx)"
+__timekeeping_advance,original,ffffffff812b8b23,setg	%cl
+__timekeeping_advance,original,ffffffff812b8b26,"movl	%ecx, 0x25c(%rbx)"
+__timekeeping_advance,original,ffffffff812b8b2c,"addl	%ecx, %eax"
+__timekeeping_advance,original,ffffffff812b8b2e,"movl	%eax, %edi"
+__timekeeping_advance,original,ffffffff812b8b30,"subl	%edx, %edi"
+__timekeeping_advance,original,ffffffff812b8b32,"cmpl	$0x1, %edi"
+__timekeeping_advance,original,ffffffff812b8b35,je	0xffffffff812b8b4b <__timekeeping_advance+0x32b>
+__timekeeping_advance,original,ffffffff812b8b37,"testl	%edi, %edi"
+__timekeeping_advance,original,ffffffff812b8b39,je	0xffffffff812b8b79 <__timekeeping_advance+0x359>
+__timekeeping_advance,original,ffffffff812b8b3b,"cmpl	$-0x1, %edi"
+__timekeeping_advance,original,ffffffff812b8b3e,jne	0xffffffff812b8b50 <__timekeeping_advance+0x330>
+__timekeeping_advance,original,ffffffff812b8b40,negq	%rsi
+__timekeeping_advance,original,ffffffff812b8b43,"movq	%r14, %rcx"
+__timekeeping_advance,original,ffffffff812b8b46,negq	%rcx
+__timekeeping_advance,original,ffffffff812b8b49,jmp	0xffffffff812b8b63 <__timekeeping_advance+0x343>
+__timekeeping_advance,original,ffffffff812b8b4b,"movq	%r14, %rcx"
+__timekeeping_advance,original,ffffffff812b8b4e,jmp	0xffffffff812b8b5f <__timekeeping_advance+0x33f>
+__timekeeping_advance,original,ffffffff812b8b50,"movslq	%edi, %rcx"
+__timekeeping_advance,original,ffffffff812b8b53,"imulq	%rcx, %rsi"
+__timekeeping_advance,original,ffffffff812b8b57,"imulq	%r14, %rcx"
+__timekeeping_advance,original,ffffffff812b8b5b,"testl	%edi, %edi"
+__timekeeping_advance,original,ffffffff812b8b5d,jle	0xffffffff812b8b63 <__timekeeping_advance+0x343>
+__timekeeping_advance,original,ffffffff812b8b5f,"addl	%edx, %edi"
+__timekeeping_advance,original,ffffffff812b8b61,jb	0xffffffff812b8b79 <__timekeeping_advance+0x359>
+__timekeeping_advance,original,ffffffff812b8b63,"movl	%eax, 0x150(%rbx)"
+__timekeeping_advance,original,ffffffff812b8b69,"addq	%rsi, 0x228(%rbx)"
+__timekeeping_advance,original,ffffffff812b8b70,"subq	%rcx, 0x158(%rbx)"
+__timekeeping_advance,original,ffffffff812b8b77,"movl	%eax, %edx"
+__timekeeping_advance,original,ffffffff812b8b79,"movq	(%r15), %rsi"
+__timekeeping_advance,original,ffffffff812b8b7c,"movl	0x20(%rsi), %eax"
+__timekeeping_advance,original,ffffffff812b8b7f,"testq	%rax, %rax"
+__timekeeping_advance,original,ffffffff812b8b82,je	0xffffffff812b8b9e <__timekeeping_advance+0x37e>
+__timekeeping_advance,original,ffffffff812b8b84,"movl	0x10(%rsi), %ecx"
+__timekeeping_advance,original,ffffffff812b8b87,"movl	%edx, %edi"
+__timekeeping_advance,original,ffffffff812b8b89,"subl	%ecx, %edi"
+__timekeeping_advance,original,ffffffff812b8b8b,"movl	%edi, %r8d"
+__timekeeping_advance,original,ffffffff812b8b8e,negl	%r8d
+__timekeeping_advance,original,ffffffff812b8b91,"cmovsl	%edi, %r8d"
+__timekeeping_advance,original,ffffffff812b8b95,"cmpl	%eax, %r8d"
+__timekeeping_advance,original,ffffffff812b8b98,ja	0xffffffff812b8d13 <__timekeeping_advance+0x4f3>
+__timekeeping_advance,original,ffffffff812b8b9e,"movq	0x158(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8ba5,"movb	0x154(%rbx), %cl"
+__timekeeping_advance,original,ffffffff812b8bab,"movl	$0x3b9aca00, %r12d # imm = 0x3B9ACA00"
+__timekeeping_advance,original,ffffffff812b8bb1,"shlq	%cl, %r12"
+__timekeeping_advance,original,ffffffff812b8bb4,"testq	%rax, %rax"
+__timekeeping_advance,original,ffffffff812b8bb7,js	0xffffffff812b8cf3 <__timekeeping_advance+0x4d3>
+__timekeeping_advance,original,ffffffff812b8bbd,"xorl	%ebp, %ebp"
+__timekeeping_advance,original,ffffffff812b8bbf,"cmpq	%r12, %rax"
+__timekeeping_advance,original,ffffffff812b8bc2,jae	0xffffffff812b8bfb <__timekeeping_advance+0x3db>
+__timekeeping_advance,original,ffffffff812b8bc4,"orl	(%rsp), %ebp"
+__timekeeping_advance,original,ffffffff812b8bc7,"cmpq	%r14, 0x20(%rsp)"
+__timekeeping_advance,original,ffffffff812b8bcc,je	0xffffffff812b8bdd <__timekeeping_advance+0x3bd>
+__timekeeping_advance,original,ffffffff812b8bce,"movb	0x154(%rbx), %cl"
+__timekeeping_advance,original,ffffffff812b8bd4,"shrq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b8bd7,"movl	%eax, 0x1a8(%rbx)"
+__timekeeping_advance,original,ffffffff812b8bdd,"movq	%rbx, %rdi"
+__timekeeping_advance,original,ffffffff812b8be0,"movl	%ebp, %esi"
+__timekeeping_advance,original,ffffffff812b8be2,callq	0xffffffff8127f6f0 <timekeeping_update_from_shadow>
+__timekeeping_advance,original,ffffffff812b8be7,"testl	%ebp, %ebp"
+__timekeeping_advance,original,ffffffff812b8be9,setne	%al
+__timekeeping_advance,original,ffffffff812b8bec,"addq	$0x28, %rsp"
+__timekeeping_advance,original,ffffffff812b8bf0,popq	%rbx
+__timekeeping_advance,original,ffffffff812b8bf1,popq	%r12
+__timekeeping_advance,original,ffffffff812b8bf3,popq	%r13
+__timekeeping_advance,original,ffffffff812b8bf5,popq	%r14
+__timekeeping_advance,original,ffffffff812b8bf7,popq	%r15
+__timekeeping_advance,original,ffffffff812b8bf9,popq	%rbp
+__timekeeping_advance,original,ffffffff812b8bfa,retq
+__timekeeping_advance,original,ffffffff812b8bfb,"xorl	%ebp, %ebp"
+__timekeeping_advance,original,ffffffff812b8bfd,"subq	%r12, %rax"
+__timekeeping_advance,original,ffffffff812b8c00,"movq	%rax, 0x158(%rbx)"
+__timekeeping_advance,original,ffffffff812b8c07,"movq	0x170(%rbx), %rsi"
+__timekeeping_advance,original,ffffffff812b8c0e,incq	%rsi
+__timekeeping_advance,original,ffffffff812b8c11,"movq	%rsi, 0x170(%rbx)"
+__timekeeping_advance,original,ffffffff812b8c18,"cmpl	$0x0, 0x260(%rbx)"
+__timekeeping_advance,original,ffffffff812b8c1f,jne	0xffffffff812b8c3e <__timekeeping_advance+0x41e>
+__timekeeping_advance,original,ffffffff812b8c21,"movl	0x1ac(%rbx), %edi"
+__timekeeping_advance,original,ffffffff812b8c27,callq	0xffffffff812b8db0 <second_overflow>
+__timekeeping_advance,original,ffffffff812b8c2c,"testl	%eax, %eax"
+__timekeeping_advance,original,ffffffff812b8c2e,jne	0xffffffff812b8c4a <__timekeeping_advance+0x42a>
+__timekeeping_advance,original,ffffffff812b8c30,"movq	0x158(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8c37,"cmpq	%r12, %rax"
+__timekeeping_advance,original,ffffffff812b8c3a,jae	0xffffffff812b8bfd <__timekeeping_advance+0x3dd>
+__timekeeping_advance,original,ffffffff812b8c3c,jmp	0xffffffff812b8bc4 <__timekeeping_advance+0x3a4>
+__timekeeping_advance,original,ffffffff812b8c3e,"movl	$0x0, 0x260(%rbx)"
+__timekeeping_advance,original,ffffffff812b8c48,jmp	0xffffffff812b8c30 <__timekeeping_advance+0x410>
+__timekeeping_advance,original,ffffffff812b8c4a,"movl	%eax, %r13d"
+__timekeeping_advance,original,ffffffff812b8c4d,cltq
+__timekeeping_advance,original,ffffffff812b8c4f,"addq	%rax, 0x170(%rbx)"
+__timekeeping_advance,original,ffffffff812b8c56,"movq	0x180(%rbx), %rsi"
+__timekeeping_advance,original,ffffffff812b8c5d,"movq	0x188(%rbx), %rdx"
+__timekeeping_advance,original,ffffffff812b8c64,"xorl	%ecx, %ecx"
+__timekeeping_advance,original,ffffffff812b8c66,"movq	%rcx, 0x10(%rsp)"
+__timekeeping_advance,original,ffffffff812b8c6b,"movq	%rcx, 0x8(%rsp)"
+__timekeeping_advance,original,ffffffff812b8c70,"subq	%rax, %rsi"
+__timekeeping_advance,original,ffffffff812b8c73,"leaq	0x8(%rsp), %rdi"
+__timekeeping_advance,original,ffffffff812b8c78,callq	0xffffffff8125c3c0 <set_normalized_timespec64>
+__timekeeping_advance,original,ffffffff812b8c7d,"movq	0x8(%rsp), %rsi"
+__timekeeping_advance,original,ffffffff812b8c82,"movq	0x10(%rsp), %rdx"
+__timekeeping_advance,original,ffffffff812b8c87,"movq	%r15, %rdi"
+__timekeeping_advance,original,ffffffff812b8c8a,callq	0xffffffff812b9000 <tk_set_wall_to_mono>
+__timekeeping_advance,original,ffffffff812b8c8f,"movl	0x264(%rbx), %eax"
+__timekeeping_advance,original,ffffffff812b8c95,"subl	%r13d, %eax"
+__timekeeping_advance,original,ffffffff812b8c98,"movl	%eax, 0x264(%rbx)"
+__timekeeping_advance,original,ffffffff812b8c9e,cltq
+__timekeeping_advance,original,ffffffff812b8ca0,"imulq	$0x3b9aca00, %rax, %rax # imm = 0x3B9ACA00"
+__timekeeping_advance,original,ffffffff812b8ca7,"addq	0x190(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8cae,"movq	%rax, 0x1a0(%rbx)"
+__timekeeping_advance,original,ffffffff812b8cb5,"movl	$0x2, %ebp"
+__timekeeping_advance,original,ffffffff812b8cba,jmp	0xffffffff812b8c30 <__timekeeping_advance+0x410>
+__timekeeping_advance,original,ffffffff812b8cbf,"xorl	%eax, %eax"
+__timekeeping_advance,original,ffffffff812b8cc1,retq
+__timekeeping_advance,original,ffffffff812b8cc2,callq	*(%rdi)
+__timekeeping_advance,original,ffffffff812b8cc4,"movq	%rax, %rdx"
+__timekeeping_advance,original,ffffffff812b8cc7,jmp	0xffffffff812b886c <__timekeeping_advance+0x4c>
+__timekeeping_advance,original,ffffffff812b8ccc,"movq	%rax, 0x248(%rbx)"
+__timekeeping_advance,original,ffffffff812b8cd3,"movb	0x258(%rbx), %cl"
+__timekeeping_advance,original,ffffffff812b8cd9,"shrq	%cl, %rax"
+__timekeeping_advance,original,ffffffff812b8cdc,"subq	0x230(%rbx), %rax"
+__timekeeping_advance,original,ffffffff812b8ce3,"xorl	%edx, %edx"
+__timekeeping_advance,original,ffffffff812b8ce5,divq	%rsi
+__timekeeping_advance,original,ffffffff812b8ce8,"movl	0x150(%rbx), %edx"
+__timekeeping_advance,original,ffffffff812b8cee,jmp	0xffffffff812b8b19 <__timekeeping_advance+0x2f9>
+__timekeeping_advance,original,ffffffff812b8cf3,"addq	%r12, %rax"
+__timekeeping_advance,original,ffffffff812b8cf6,"movq	%rax, 0x158(%rbx)"
+__timekeeping_advance,original,ffffffff812b8cfd,decq	0x170(%rbx)
+__timekeeping_advance,original,ffffffff812b8d04,"movl	$0x1, 0x260(%rbx)"
+__timekeeping_advance,original,ffffffff812b8d0e,jmp	0xffffffff812b8bbd <__timekeeping_advance+0x39d>
+__timekeeping_advance,original,ffffffff812b8d13,"cmpb	$0x0, 0xe27db5(%rip) # 0xffffffff820e0acf <timekeeping_adjust.__already_done>"
+__timekeeping_advance,original,ffffffff812b8d1a,jne	0xffffffff812b8b9e <__timekeeping_advance+0x37e>
+__timekeeping_advance,original,ffffffff812b8d20,"movb	$0x1, 0xe27da8(%rip) # 0xffffffff820e0acf <timekeeping_adjust.__already_done>"
+__timekeeping_advance,original,ffffffff812b8d27,"movq	0x38(%rsi), %rsi"
+__timekeeping_advance,original,ffffffff812b8d2b,"movl	%edx, %edx"
+__timekeeping_advance,original,ffffffff812b8d2d,"addq	%rax, %rcx"
+__timekeeping_advance,original,ffffffff812b8d30,"movq	$-0x7e6bdc2c, %rdi # imm = 0x819423D4"
+__timekeeping_advance,original,ffffffff812b8d37,callq	0xffffffff81200000 <_printk>
+__timekeeping_advance,original,ffffffff812b8d3c,jmp	0xffffffff812b8b9e <__timekeeping_advance+0x37e>
+__timekeeping_advance,original,ffffffff812b8d41,int3
+__timekeeping_advance,original,ffffffff812b8d42,int3
+__timekeeping_advance,original,ffffffff812b8d43,int3
+__timekeeping_advance,original,ffffffff812b8d44,int3
+__timekeeping_advance,original,ffffffff812b8d45,int3
+__timekeeping_advance,original,ffffffff812b8d46,int3
+__timekeeping_advance,original,ffffffff812b8d47,int3
+__timekeeping_advance,original,ffffffff812b8d48,int3
+__timekeeping_advance,original,ffffffff812b8d49,int3
+__timekeeping_advance,original,ffffffff812b8d4a,int3
+__timekeeping_advance,original,ffffffff812b8d4b,int3
+__timekeeping_advance,original,ffffffff812b8d4c,int3
+__timekeeping_advance,original,ffffffff812b8d4d,int3
+__timekeeping_advance,original,ffffffff812b8d4e,int3
+__timekeeping_advance,original,ffffffff812b8d4f,int3
+__timekeeping_advance,fixed,ffffffff81397817,endbr64
+__timekeeping_advance,fixed,ffffffff8139781b,"nopl	(%rax,%rax)"
+__timekeeping_advance,fixed,ffffffff81397820,pushq	%rbp
+__timekeeping_advance,fixed,ffffffff81397821,pushq	%r15
+__timekeeping_advance,fixed,ffffffff81397823,pushq	%r14
+__timekeeping_advance,fixed,ffffffff81397825,pushq	%r13
+__timekeeping_advance,fixed,ffffffff81397827,pushq	%r12
+__timekeeping_advance,fixed,ffffffff81397829,pushq	%rbx
+__timekeeping_advance,fixed,ffffffff8139782a,"subq	$0x18, %rsp"
+__timekeeping_advance,fixed,ffffffff8139782e,"cmpl	$0x0, 0xd54907(%rip) # 0xffffffff820ec13c <timekeeping_suspended>"
+__timekeeping_advance,fixed,ffffffff81397835,jne	0xffffffff81397c9e <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x487>
+__timekeeping_advance,fixed,ffffffff8139783b,"movl	%edi, %ebp"
+__timekeeping_advance,fixed,ffffffff8139783d,"movq	0xe8def4(%rip), %rdi # 0xffffffff82225738 <timekeeper_data+0x138>"
+__timekeeping_advance,fixed,ffffffff81397844,"cmpl	$0x0, 0xe8e06d(%rip) # 0xffffffff822258b8 <clocksource_read_inlined>"
+__timekeeping_advance,fixed,ffffffff8139784b,jle	0xffffffff81397ca5 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x48e>
+__timekeeping_advance,fixed,ffffffff81397851,rdtsc
+__timekeeping_advance,fixed,ffffffff81397853,nop
+__timekeeping_advance,fixed,ffffffff81397854,nop
+__timekeeping_advance,fixed,ffffffff81397855,nop
+__timekeeping_advance,fixed,ffffffff81397856,"shlq	$0x20, %rdx"
+__timekeeping_advance,fixed,ffffffff8139785a,"orq	%rax, %rdx"
+__timekeeping_advance,fixed,ffffffff8139785d,"movq	0xe8ded4(%rip), %rax # 0xffffffff82225738 <timekeeper_data+0x138>"
+__timekeeping_advance,fixed,ffffffff81397864,"subq	0xe8dedd(%rip), %rdx # 0xffffffff82225748 <timekeeper_data+0x148>"
+__timekeeping_advance,fixed,ffffffff8139786b,"andq	0xe8dece(%rip), %rdx # 0xffffffff82225740 <timekeeper_data+0x140>"
+__timekeeping_advance,fixed,ffffffff81397872,"xorl	%ebx, %ebx"
+__timekeeping_advance,fixed,ffffffff81397874,"cmpq	0x30(%rax), %rdx"
+__timekeeping_advance,fixed,ffffffff81397878,"movl	$0x0, %r12d"
+__timekeeping_advance,fixed,ffffffff8139787e,"cmovbeq	%rdx, %r12"
+__timekeeping_advance,fixed,ffffffff81397882,"testl	%ebp, %ebp"
+__timekeeping_advance,fixed,ffffffff81397884,jne	0xffffffff81397893 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x7c>
+__timekeeping_advance,fixed,ffffffff81397886,"cmpq	0xe8de63(%rip), %r12 # 0xffffffff822256f0 <timekeeper_data+0xf0>"
+__timekeeping_advance,fixed,ffffffff8139788d,jb	0xffffffff81397bc5 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x3ae>
+__timekeeping_advance,fixed,ffffffff81397893,"movl	$0xffffffff, %edi # imm = 0xFFFFFFFF"
+__timekeeping_advance,fixed,ffffffff81397898,"movl	$0xffffffff, %edx # imm = 0xFFFFFFFF"
+__timekeeping_advance,fixed,ffffffff8139789d,"bsrq	%r12, %rdx"
+__timekeeping_advance,fixed,ffffffff813978a1,"movq	0xe8df78(%rip), %rsi # 0xffffffff82225820 <timekeeper_data+0x220>"
+__timekeeping_advance,fixed,ffffffff813978a8,"movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF"
+__timekeeping_advance,fixed,ffffffff813978ad,"bsrq	%rsi, %rcx"
+__timekeeping_advance,fixed,ffffffff813978b1,"movl	0xe8def5(%rip), %eax # 0xffffffff822257ac <timekeeper_data+0x1ac>"
+__timekeeping_advance,fixed,ffffffff813978b7,"imulq	$0x68, %rax, %rax"
+__timekeeping_advance,fixed,ffffffff813978bb,"movq	-0x7df5bb48(%rax), %rax"
+__timekeeping_advance,fixed,ffffffff813978c2,"bsrq	%rax, %rdi"
+__timekeeping_advance,fixed,ffffffff813978c6,"cmpq	%rsi, %r12"
+__timekeeping_advance,fixed,ffffffff813978c9,"movq	%r12, 0x10(%rsp)"
+__timekeeping_advance,fixed,ffffffff813978ce,jb	0xffffffff81397ad0 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x2b9>
+__timekeeping_advance,fixed,ffffffff813978d4,"subl	%ecx, %edx"
+__timekeeping_advance,fixed,ffffffff813978d6,"xorl	%eax, %eax"
+__timekeeping_advance,fixed,ffffffff813978d8,"testl	%edx, %edx"
+__timekeeping_advance,fixed,ffffffff813978da,"cmovlel	%eax, %edx"
+__timekeeping_advance,fixed,ffffffff813978dd,"movl	$0x3e, %ecx"
+__timekeeping_advance,fixed,ffffffff813978e2,"subl	%edi, %ecx"
+__timekeeping_advance,fixed,ffffffff813978e4,"cmpl	%ecx, %edx"
+__timekeeping_advance,fixed,ffffffff813978e6,"cmovll	%edx, %ecx"
+__timekeeping_advance,fixed,ffffffff813978e9,"xorl	%ebx, %ebx"
+__timekeeping_advance,fixed,ffffffff813978eb,"movq	%rsi, %rax"
+__timekeeping_advance,fixed,ffffffff813978ee,"shlq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff813978f1,"movl	%ecx, %r15d"
+__timekeeping_advance,fixed,ffffffff813978f4,"movq	%r12, %r13"
+__timekeeping_advance,fixed,ffffffff813978f7,"subq	%rax, %r13"
+__timekeeping_advance,fixed,ffffffff813978fa,jb	0xffffffff813979e0 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x1c9>
+__timekeeping_advance,fixed,ffffffff81397900,"addq	%rax, 0xe8de41(%rip) # 0xffffffff82225748 <timekeeper_data+0x148>"
+__timekeeping_advance,fixed,ffffffff81397907,"addq	%rax, 0xe8deb2(%rip) # 0xffffffff822257c0 <timekeeper_data+0x1c0>"
+__timekeeping_advance,fixed,ffffffff8139790e,"movq	0xe8df13(%rip), %rax # 0xffffffff82225828 <timekeeper_data+0x228>"
+__timekeeping_advance,fixed,ffffffff81397915,"movl	%r15d, %ecx"
+__timekeeping_advance,fixed,ffffffff81397918,"shlq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff8139791b,"addq	0xe8de36(%rip), %rax # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397922,"movq	%rax, 0xe8de2f(%rip) # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397929,"movb	0xe8de25(%rip), %cl # 0xffffffff82225754 <timekeeper_data+0x154>"
+__timekeeping_advance,fixed,ffffffff8139792f,"movl	$0x3b9aca00, %r14d # imm = 0x3B9ACA00"
+__timekeeping_advance,fixed,ffffffff81397935,"shlq	%cl, %r14"
+__timekeeping_advance,fixed,ffffffff81397938,"xorl	%r12d, %r12d"
+__timekeeping_advance,fixed,ffffffff8139793b,"cmpq	%r14, %rax"
+__timekeeping_advance,fixed,ffffffff8139793e,jae	0xffffffff813979f8 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x1e1>
+__timekeeping_advance,fixed,ffffffff81397944,"movq	0xe8deed(%rip), %rax # 0xffffffff82225838 <timekeeper_data+0x238>"
+__timekeeping_advance,fixed,ffffffff8139794b,"movl	%r15d, %ecx"
+__timekeeping_advance,fixed,ffffffff8139794e,"shlq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff81397951,"addq	0xe8de78(%rip), %rax # 0xffffffff822257d0 <timekeeper_data+0x1d0>"
+__timekeeping_advance,fixed,ffffffff81397958,"movq	%rax, 0xe8de71(%rip) # 0xffffffff822257d0 <timekeeper_data+0x1d0>"
+__timekeeping_advance,fixed,ffffffff8139795f,"movb	0xe8de67(%rip), %cl # 0xffffffff822257cc <timekeeper_data+0x1cc>"
+__timekeeping_advance,fixed,ffffffff81397965,"movl	$0x3b9aca00, %edx # imm = 0x3B9ACA00"
+__timekeeping_advance,fixed,ffffffff8139796a,"shlq	%cl, %rdx"
+__timekeeping_advance,fixed,ffffffff8139796d,"cmpq	%rdx, %rax"
+__timekeeping_advance,fixed,ffffffff81397970,jb	0xffffffff81397992 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x17b>
+__timekeeping_advance,fixed,ffffffff81397972,"movq	0xe8de6f(%rip), %rcx # 0xffffffff822257e8 <timekeeper_data+0x1e8>"
+__timekeeping_advance,fixed,ffffffff81397979,"subq	%rdx, %rax"
+__timekeeping_advance,fixed,ffffffff8139797c,incq	%rcx
+__timekeeping_advance,fixed,ffffffff8139797f,"cmpq	%rdx, %rax"
+__timekeeping_advance,fixed,ffffffff81397982,jae	0xffffffff81397979 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x162>
+__timekeeping_advance,fixed,ffffffff81397984,"movq	%rax, 0xe8de45(%rip) # 0xffffffff822257d0 <timekeeper_data+0x1d0>"
+__timekeeping_advance,fixed,ffffffff8139798b,"movq	%rcx, 0xe8de56(%rip) # 0xffffffff822257e8 <timekeeper_data+0x1e8>"
+__timekeeping_advance,fixed,ffffffff81397992,"movq	0xe8deaf(%rip), %rax # 0xffffffff82225848 <timekeeper_data+0x248>"
+__timekeeping_advance,fixed,ffffffff81397999,"movl	%r15d, %ecx"
+__timekeeping_advance,fixed,ffffffff8139799c,"shlq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff8139799f,"addq	0xe8deaa(%rip), %rax # 0xffffffff82225850 <timekeeper_data+0x250>"
+__timekeeping_advance,fixed,ffffffff813979a6,"movq	0xe8de83(%rip), %rdx # 0xffffffff82225830 <timekeeper_data+0x230>"
+__timekeeping_advance,fixed,ffffffff813979ad,"addq	0xe8de74(%rip), %rdx # 0xffffffff82225828 <timekeeper_data+0x228>"
+__timekeeping_advance,fixed,ffffffff813979b4,"orl	%r12d, %ebx"
+__timekeeping_advance,fixed,ffffffff813979b7,"movl	0xe8de9b(%rip), %ecx # 0xffffffff82225858 <timekeeper_data+0x258>"
+__timekeeping_advance,fixed,ffffffff813979bd,"addl	%r15d, %ecx"
+__timekeeping_advance,fixed,ffffffff813979c0,"shlq	%cl, %rdx"
+__timekeeping_advance,fixed,ffffffff813979c3,"subq	%rdx, %rax"
+__timekeeping_advance,fixed,ffffffff813979c6,"movq	%rax, 0xe8de83(%rip) # 0xffffffff82225850 <timekeeper_data+0x250>"
+__timekeeping_advance,fixed,ffffffff813979cd,"movq	0xe8de4c(%rip), %rsi # 0xffffffff82225820 <timekeeper_data+0x220>"
+__timekeeping_advance,fixed,ffffffff813979d4,"movq	%rsi, %rax"
+__timekeeping_advance,fixed,ffffffff813979d7,"movl	%r15d, %ecx"
+__timekeeping_advance,fixed,ffffffff813979da,"shlq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff813979dd,"movq	%r13, %r12"
+__timekeeping_advance,fixed,ffffffff813979e0,"cmpq	%rax, %r12"
+__timekeeping_advance,fixed,ffffffff813979e3,"sbbl	$0x0, %r15d"
+__timekeeping_advance,fixed,ffffffff813979e7,"movl	%r15d, %ecx"
+__timekeeping_advance,fixed,ffffffff813979ea,"cmpq	%rsi, %r12"
+__timekeeping_advance,fixed,ffffffff813979ed,jae	0xffffffff813978eb <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0xd4>
+__timekeeping_advance,fixed,ffffffff813979f3,jmp	0xffffffff81397abf <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x2a8>
+__timekeeping_advance,fixed,ffffffff813979f8,"xorl	%r12d, %r12d"
+__timekeeping_advance,fixed,ffffffff813979fb,"subq	%r14, %rax"
+__timekeeping_advance,fixed,ffffffff813979fe,"movq	%rax, 0xe8dd53(%rip) # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397a05,"movq	0xe8dd64(%rip), %rsi # 0xffffffff82225770 <timekeeper_data+0x170>"
+__timekeeping_advance,fixed,ffffffff81397a0c,incq	%rsi
+__timekeeping_advance,fixed,ffffffff81397a0f,"movq	%rsi, 0xe8dd5a(%rip) # 0xffffffff82225770 <timekeeper_data+0x170>"
+__timekeeping_advance,fixed,ffffffff81397a16,"cmpl	$0x0, 0xe8de43(%rip) # 0xffffffff82225860 <timekeeper_data+0x260>"
+__timekeeping_advance,fixed,ffffffff81397a1d,jne	0xffffffff81397a3f <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x228>
+__timekeeping_advance,fixed,ffffffff81397a1f,"movl	0xe8dd87(%rip), %edi # 0xffffffff822257ac <timekeeper_data+0x1ac>"
+__timekeeping_advance,fixed,ffffffff81397a25,callq	0xffffffff812b8db0 <second_overflow>
+__timekeeping_advance,fixed,ffffffff81397a2a,"testl	%eax, %eax"
+__timekeeping_advance,fixed,ffffffff81397a2c,jne	0xffffffff81397a4b <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x234>
+__timekeeping_advance,fixed,ffffffff81397a2e,"movq	0xe8dd23(%rip), %rax # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397a35,"cmpq	%r14, %rax"
+__timekeeping_advance,fixed,ffffffff81397a38,jae	0xffffffff813979fb <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x1e4>
+__timekeeping_advance,fixed,ffffffff81397a3a,jmp	0xffffffff81397944 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x12d>
+__timekeeping_advance,fixed,ffffffff81397a3f,"movl	$0x0, 0xe8de17(%rip) # 0xffffffff82225860 <timekeeper_data+0x260>"
+__timekeeping_advance,fixed,ffffffff81397a49,jmp	0xffffffff81397a2e <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x217>
+__timekeeping_advance,fixed,ffffffff81397a4b,"movl	%eax, %ebp"
+__timekeeping_advance,fixed,ffffffff81397a4d,cltq
+__timekeeping_advance,fixed,ffffffff81397a4f,"addq	%rax, 0xe8dd1a(%rip) # 0xffffffff82225770 <timekeeper_data+0x170>"
+__timekeeping_advance,fixed,ffffffff81397a56,"movq	0xe8dd23(%rip), %rsi # 0xffffffff82225780 <timekeeper_data+0x180>"
+__timekeeping_advance,fixed,ffffffff81397a5d,"movq	0xe8dd24(%rip), %rdx # 0xffffffff82225788 <timekeeper_data+0x188>"
+__timekeeping_advance,fixed,ffffffff81397a64,"xorl	%ecx, %ecx"
+__timekeeping_advance,fixed,ffffffff81397a66,"movq	%rcx, 0x8(%rsp)"
+__timekeeping_advance,fixed,ffffffff81397a6b,"movq	%rcx, (%rsp)"
+__timekeeping_advance,fixed,ffffffff81397a6f,"subq	%rax, %rsi"
+__timekeeping_advance,fixed,ffffffff81397a72,"movq	%rsp, %rdi"
+__timekeeping_advance,fixed,ffffffff81397a75,callq	0xffffffff8125c3c0 <set_normalized_timespec64>
+__timekeeping_advance,fixed,ffffffff81397a7a,"movq	(%rsp), %rsi"
+__timekeeping_advance,fixed,ffffffff81397a7e,"movq	0x8(%rsp), %rdx"
+__timekeeping_advance,fixed,ffffffff81397a83,"movq	$-0x7ddda8c8, %rdi # imm = 0x82225738"
+__timekeeping_advance,fixed,ffffffff81397a8a,callq	0xffffffff812b9000 <tk_set_wall_to_mono>
+__timekeeping_advance,fixed,ffffffff81397a8f,"movl	0xe8ddcf(%rip), %eax # 0xffffffff82225864 <timekeeper_data+0x264>"
+__timekeeping_advance,fixed,ffffffff81397a95,"subl	%ebp, %eax"
+__timekeeping_advance,fixed,ffffffff81397a97,"movl	%eax, 0xe8ddc7(%rip) # 0xffffffff82225864 <timekeeper_data+0x264>"
+__timekeeping_advance,fixed,ffffffff81397a9d,cltq
+__timekeeping_advance,fixed,ffffffff81397a9f,"imulq	$0x3b9aca00, %rax, %rax # imm = 0x3B9ACA00"
+__timekeeping_advance,fixed,ffffffff81397aa6,"addq	0xe8dce3(%rip), %rax # 0xffffffff82225790 <timekeeper_data+0x190>"
+__timekeeping_advance,fixed,ffffffff81397aad,"movq	%rax, 0xe8dcec(%rip) # 0xffffffff822257a0 <timekeeper_data+0x1a0>"
+__timekeeping_advance,fixed,ffffffff81397ab4,"movl	$0x2, %r12d"
+__timekeeping_advance,fixed,ffffffff81397aba,jmp	0xffffffff81397a2e <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x217>
+__timekeeping_advance,fixed,ffffffff81397abf,"movl	0xe8dce7(%rip), %eax # 0xffffffff822257ac <timekeeper_data+0x1ac>"
+__timekeeping_advance,fixed,ffffffff81397ac5,"imulq	$0x68, %rax, %rax"
+__timekeeping_advance,fixed,ffffffff81397ac9,"movq	-0x7df5bb48(%rax), %rax"
+__timekeeping_advance,fixed,ffffffff81397ad0,"cmpq	%rax, 0xe8dd71(%rip) # 0xffffffff82225848 <timekeeper_data+0x248>"
+__timekeeping_advance,fixed,ffffffff81397ad7,jne	0xffffffff81397caf <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x498>
+__timekeeping_advance,fixed,ffffffff81397add,"movl	0xe8dc6d(%rip), %edx # 0xffffffff82225750 <timekeeper_data+0x150>"
+__timekeeping_advance,fixed,ffffffff81397ae3,"movl	%edx, %eax"
+__timekeeping_advance,fixed,ffffffff81397ae5,"subl	0xe8dd71(%rip), %eax # 0xffffffff8222585c <timekeeper_data+0x25c>"
+__timekeeping_advance,fixed,ffffffff81397aeb,"xorl	%ecx, %ecx"
+__timekeeping_advance,fixed,ffffffff81397aed,"cmpq	$0x0, 0xe8dd5b(%rip) # 0xffffffff82225850 <timekeeper_data+0x250>"
+__timekeeping_advance,fixed,ffffffff81397af5,setg	%cl
+__timekeeping_advance,fixed,ffffffff81397af8,"movl	%ecx, 0xe8dd5e(%rip) # 0xffffffff8222585c <timekeeper_data+0x25c>"
+__timekeeping_advance,fixed,ffffffff81397afe,"addl	%ecx, %eax"
+__timekeeping_advance,fixed,ffffffff81397b00,"movl	%eax, %edi"
+__timekeeping_advance,fixed,ffffffff81397b02,"subl	%edx, %edi"
+__timekeeping_advance,fixed,ffffffff81397b04,"cmpl	$0x1, %edi"
+__timekeeping_advance,fixed,ffffffff81397b07,je	0xffffffff81397b1d <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x306>
+__timekeeping_advance,fixed,ffffffff81397b09,"testl	%edi, %edi"
+__timekeeping_advance,fixed,ffffffff81397b0b,je	0xffffffff81397b4b <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x334>
+__timekeeping_advance,fixed,ffffffff81397b0d,"cmpl	$-0x1, %edi"
+__timekeeping_advance,fixed,ffffffff81397b10,jne	0xffffffff81397b22 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x30b>
+__timekeeping_advance,fixed,ffffffff81397b12,negq	%rsi
+__timekeeping_advance,fixed,ffffffff81397b15,"movq	%r12, %rcx"
+__timekeeping_advance,fixed,ffffffff81397b18,negq	%rcx
+__timekeeping_advance,fixed,ffffffff81397b1b,jmp	0xffffffff81397b35 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x31e>
+__timekeeping_advance,fixed,ffffffff81397b1d,"movq	%r12, %rcx"
+__timekeeping_advance,fixed,ffffffff81397b20,jmp	0xffffffff81397b31 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x31a>
+__timekeeping_advance,fixed,ffffffff81397b22,"movslq	%edi, %rcx"
+__timekeeping_advance,fixed,ffffffff81397b25,"imulq	%rcx, %rsi"
+__timekeeping_advance,fixed,ffffffff81397b29,"imulq	%r12, %rcx"
+__timekeeping_advance,fixed,ffffffff81397b2d,"testl	%edi, %edi"
+__timekeeping_advance,fixed,ffffffff81397b2f,jle	0xffffffff81397b35 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x31e>
+__timekeeping_advance,fixed,ffffffff81397b31,"addl	%edx, %edi"
+__timekeeping_advance,fixed,ffffffff81397b33,jb	0xffffffff81397b4b <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x334>
+__timekeeping_advance,fixed,ffffffff81397b35,"movl	%eax, 0xe8dc15(%rip) # 0xffffffff82225750 <timekeeper_data+0x150>"
+__timekeeping_advance,fixed,ffffffff81397b3b,"addq	%rsi, 0xe8dce6(%rip) # 0xffffffff82225828 <timekeeper_data+0x228>"
+__timekeeping_advance,fixed,ffffffff81397b42,"subq	%rcx, 0xe8dc0f(%rip) # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397b49,"movl	%eax, %edx"
+__timekeeping_advance,fixed,ffffffff81397b4b,"movq	0xe8dbe6(%rip), %rsi # 0xffffffff82225738 <timekeeper_data+0x138>"
+__timekeeping_advance,fixed,ffffffff81397b52,"movl	0x20(%rsi), %eax"
+__timekeeping_advance,fixed,ffffffff81397b55,"testq	%rax, %rax"
+__timekeeping_advance,fixed,ffffffff81397b58,je	0xffffffff81397b74 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x35d>
+__timekeeping_advance,fixed,ffffffff81397b5a,"movl	0x10(%rsi), %ecx"
+__timekeeping_advance,fixed,ffffffff81397b5d,"movl	%edx, %edi"
+__timekeeping_advance,fixed,ffffffff81397b5f,"subl	%ecx, %edi"
+__timekeeping_advance,fixed,ffffffff81397b61,"movl	%edi, %r8d"
+__timekeeping_advance,fixed,ffffffff81397b64,negl	%r8d
+__timekeeping_advance,fixed,ffffffff81397b67,"cmovsl	%edi, %r8d"
+__timekeeping_advance,fixed,ffffffff81397b6b,"cmpl	%eax, %r8d"
+__timekeeping_advance,fixed,ffffffff81397b6e,ja	0xffffffff81397cf6 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x4df>
+__timekeeping_advance,fixed,ffffffff81397b74,"movq	0xe8dbdd(%rip), %rax # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397b7b,"movb	0xe8dbd3(%rip), %cl # 0xffffffff82225754 <timekeeper_data+0x154>"
+__timekeeping_advance,fixed,ffffffff81397b81,"movl	$0x3b9aca00, %r13d # imm = 0x3B9ACA00"
+__timekeeping_advance,fixed,ffffffff81397b87,"shlq	%cl, %r13"
+__timekeeping_advance,fixed,ffffffff81397b8a,"testq	%rax, %rax"
+__timekeeping_advance,fixed,ffffffff81397b8d,js	0xffffffff81397cd6 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x4bf>
+__timekeeping_advance,fixed,ffffffff81397b93,"xorl	%ebp, %ebp"
+__timekeeping_advance,fixed,ffffffff81397b95,"cmpq	%r13, %rax"
+__timekeeping_advance,fixed,ffffffff81397b98,jae	0xffffffff81397bd6 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x3bf>
+__timekeeping_advance,fixed,ffffffff81397b9a,"orl	%ebx, %ebp"
+__timekeeping_advance,fixed,ffffffff81397b9c,"cmpq	%r12, 0x10(%rsp)"
+__timekeeping_advance,fixed,ffffffff81397ba1,je	0xffffffff81397bb2 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x39b>
+__timekeeping_advance,fixed,ffffffff81397ba3,"movb	0xe8dbab(%rip), %cl # 0xffffffff82225754 <timekeeper_data+0x154>"
+__timekeeping_advance,fixed,ffffffff81397ba9,"shrq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff81397bac,"movl	%eax, 0xe8dbf6(%rip) # 0xffffffff822257a8 <timekeeper_data+0x1a8>"
+__timekeeping_advance,fixed,ffffffff81397bb2,"movq	$-0x7dddaa00, %rdi # imm = 0x82225600"
+__timekeeping_advance,fixed,ffffffff81397bb9,"movl	%ebp, %esi"
+__timekeeping_advance,fixed,ffffffff81397bbb,callq	0xffffffff8127f6f0 <timekeeping_update_from_shadow>
+__timekeeping_advance,fixed,ffffffff81397bc0,"testl	%ebp, %ebp"
+__timekeeping_advance,fixed,ffffffff81397bc2,setne	%bl
+__timekeeping_advance,fixed,ffffffff81397bc5,"movl	%ebx, %eax"
+__timekeeping_advance,fixed,ffffffff81397bc7,"addq	$0x18, %rsp"
+__timekeeping_advance,fixed,ffffffff81397bcb,popq	%rbx
+__timekeeping_advance,fixed,ffffffff81397bcc,popq	%r12
+__timekeeping_advance,fixed,ffffffff81397bce,popq	%r13
+__timekeeping_advance,fixed,ffffffff81397bd0,popq	%r14
+__timekeeping_advance,fixed,ffffffff81397bd2,popq	%r15
+__timekeeping_advance,fixed,ffffffff81397bd4,popq	%rbp
+__timekeeping_advance,fixed,ffffffff81397bd5,retq
+__timekeeping_advance,fixed,ffffffff81397bd6,"xorl	%r14d, %r14d"
+__timekeeping_advance,fixed,ffffffff81397bd9,"xorl	%ebp, %ebp"
+__timekeeping_advance,fixed,ffffffff81397bdb,"subq	%r13, %rax"
+__timekeeping_advance,fixed,ffffffff81397bde,"movq	%rax, 0xe8db73(%rip) # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397be5,"movq	0xe8db84(%rip), %rsi # 0xffffffff82225770 <timekeeper_data+0x170>"
+__timekeeping_advance,fixed,ffffffff81397bec,incq	%rsi
+__timekeeping_advance,fixed,ffffffff81397bef,"movq	%rsi, 0xe8db7a(%rip) # 0xffffffff82225770 <timekeeper_data+0x170>"
+__timekeeping_advance,fixed,ffffffff81397bf6,"cmpl	$0x0, 0xe8dc63(%rip) # 0xffffffff82225860 <timekeeper_data+0x260>"
+__timekeeping_advance,fixed,ffffffff81397bfd,jne	0xffffffff81397c1f <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x408>
+__timekeeping_advance,fixed,ffffffff81397bff,"movl	0xe8dba7(%rip), %edi # 0xffffffff822257ac <timekeeper_data+0x1ac>"
+__timekeeping_advance,fixed,ffffffff81397c05,callq	0xffffffff812b8db0 <second_overflow>
+__timekeeping_advance,fixed,ffffffff81397c0a,"testl	%eax, %eax"
+__timekeeping_advance,fixed,ffffffff81397c0c,jne	0xffffffff81397c2b <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x414>
+__timekeeping_advance,fixed,ffffffff81397c0e,"movq	0xe8db43(%rip), %rax # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397c15,"cmpq	%r13, %rax"
+__timekeeping_advance,fixed,ffffffff81397c18,jae	0xffffffff81397bdb <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x3c4>
+__timekeeping_advance,fixed,ffffffff81397c1a,jmp	0xffffffff81397b9a <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x383>
+__timekeeping_advance,fixed,ffffffff81397c1f,"movl	$0x0, 0xe8dc37(%rip) # 0xffffffff82225860 <timekeeper_data+0x260>"
+__timekeeping_advance,fixed,ffffffff81397c29,jmp	0xffffffff81397c0e <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x3f7>
+__timekeeping_advance,fixed,ffffffff81397c2b,"movl	%eax, %r15d"
+__timekeeping_advance,fixed,ffffffff81397c2e,cltq
+__timekeeping_advance,fixed,ffffffff81397c30,"addq	%rax, 0xe8db39(%rip) # 0xffffffff82225770 <timekeeper_data+0x170>"
+__timekeeping_advance,fixed,ffffffff81397c37,"movq	0xe8db42(%rip), %rsi # 0xffffffff82225780 <timekeeper_data+0x180>"
+__timekeeping_advance,fixed,ffffffff81397c3e,"movq	0xe8db43(%rip), %rdx # 0xffffffff82225788 <timekeeper_data+0x188>"
+__timekeeping_advance,fixed,ffffffff81397c45,"movq	%r14, 0x8(%rsp)"
+__timekeeping_advance,fixed,ffffffff81397c4a,"movq	%r14, (%rsp)"
+__timekeeping_advance,fixed,ffffffff81397c4e,"subq	%rax, %rsi"
+__timekeeping_advance,fixed,ffffffff81397c51,"movq	%rsp, %rdi"
+__timekeeping_advance,fixed,ffffffff81397c54,callq	0xffffffff8125c3c0 <set_normalized_timespec64>
+__timekeeping_advance,fixed,ffffffff81397c59,"movq	(%rsp), %rsi"
+__timekeeping_advance,fixed,ffffffff81397c5d,"movq	0x8(%rsp), %rdx"
+__timekeeping_advance,fixed,ffffffff81397c62,"movq	$-0x7ddda8c8, %rdi # imm = 0x82225738"
+__timekeeping_advance,fixed,ffffffff81397c69,callq	0xffffffff812b9000 <tk_set_wall_to_mono>
+__timekeeping_advance,fixed,ffffffff81397c6e,"movl	0xe8dbf0(%rip), %eax # 0xffffffff82225864 <timekeeper_data+0x264>"
+__timekeeping_advance,fixed,ffffffff81397c74,"subl	%r15d, %eax"
+__timekeeping_advance,fixed,ffffffff81397c77,"movl	%eax, 0xe8dbe7(%rip) # 0xffffffff82225864 <timekeeper_data+0x264>"
+__timekeeping_advance,fixed,ffffffff81397c7d,cltq
+__timekeeping_advance,fixed,ffffffff81397c7f,"imulq	$0x3b9aca00, %rax, %rax # imm = 0x3B9ACA00"
+__timekeeping_advance,fixed,ffffffff81397c86,"addq	0xe8db03(%rip), %rax # 0xffffffff82225790 <timekeeper_data+0x190>"
+__timekeeping_advance,fixed,ffffffff81397c8d,"movq	%rax, 0xe8db0c(%rip) # 0xffffffff822257a0 <timekeeper_data+0x1a0>"
+__timekeeping_advance,fixed,ffffffff81397c94,"movl	$0x2, %ebp"
+__timekeeping_advance,fixed,ffffffff81397c99,jmp	0xffffffff81397c0e <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x3f7>
+__timekeeping_advance,fixed,ffffffff81397c9e,"xorl	%ebx, %ebx"
+__timekeeping_advance,fixed,ffffffff81397ca0,jmp	0xffffffff81397bc5 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x3ae>
+__timekeeping_advance,fixed,ffffffff81397ca5,callq	*(%rdi)
+__timekeeping_advance,fixed,ffffffff81397ca7,"movq	%rax, %rdx"
+__timekeeping_advance,fixed,ffffffff81397caa,jmp	0xffffffff8139785d <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x46>
+__timekeeping_advance,fixed,ffffffff81397caf,"movq	%rax, 0xe8db92(%rip) # 0xffffffff82225848 <timekeeper_data+0x248>"
+__timekeeping_advance,fixed,ffffffff81397cb6,"movb	0xe8db9c(%rip), %cl # 0xffffffff82225858 <timekeeper_data+0x258>"
+__timekeeping_advance,fixed,ffffffff81397cbc,"shrq	%cl, %rax"
+__timekeeping_advance,fixed,ffffffff81397cbf,"subq	0xe8db6a(%rip), %rax # 0xffffffff82225830 <timekeeper_data+0x230>"
+__timekeeping_advance,fixed,ffffffff81397cc6,"xorl	%edx, %edx"
+__timekeeping_advance,fixed,ffffffff81397cc8,divq	%rsi
+__timekeeping_advance,fixed,ffffffff81397ccb,"movl	0xe8da7f(%rip), %edx # 0xffffffff82225750 <timekeeper_data+0x150>"
+__timekeeping_advance,fixed,ffffffff81397cd1,jmp	0xffffffff81397aeb <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x2d4>
+__timekeeping_advance,fixed,ffffffff81397cd6,"addq	%r13, %rax"
+__timekeeping_advance,fixed,ffffffff81397cd9,"movq	%rax, 0xe8da78(%rip) # 0xffffffff82225758 <timekeeper_data+0x158>"
+__timekeeping_advance,fixed,ffffffff81397ce0,decq	0xe8da89(%rip)  # 0xffffffff82225770 <timekeeper_data+0x170>
+__timekeeping_advance,fixed,ffffffff81397ce7,"movl	$0x1, 0xe8db6f(%rip) # 0xffffffff82225860 <timekeeper_data+0x260>"
+__timekeeping_advance,fixed,ffffffff81397cf1,jmp	0xffffffff81397b93 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x37c>
+__timekeeping_advance,fixed,ffffffff81397cf6,"cmpb	$0x0, 0xd48dd2(%rip) # 0xffffffff820e0acf <timekeeping_adjust.__already_done>"
+__timekeeping_advance,fixed,ffffffff81397cfd,jne	0xffffffff81397b74 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x35d>
+__timekeeping_advance,fixed,ffffffff81397d03,"movb	$0x1, 0xd48dc5(%rip) # 0xffffffff820e0acf <timekeeping_adjust.__already_done>"
+__timekeeping_advance,fixed,ffffffff81397d0a,"movq	0x38(%rsi), %rsi"
+__timekeeping_advance,fixed,ffffffff81397d0e,"movl	%edx, %edx"
+__timekeeping_advance,fixed,ffffffff81397d10,"addq	%rax, %rcx"
+__timekeeping_advance,fixed,ffffffff81397d13,"movq	$-0x7e6bdc2c, %rdi # imm = 0x819423D4"
+__timekeeping_advance,fixed,ffffffff81397d1a,callq	0xffffffff81200000 <_printk>
+__timekeeping_advance,fixed,ffffffff81397d1f,jmp	0xffffffff81397b74 <__ebpfos_native_object_0_21___timekeeping_advance_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x35d>
+crng_fast_key_erasure,original,ffffffff812bfdc0,endbr64
+crng_fast_key_erasure,original,ffffffff812bfdc4,"nopl	(%rax,%rax)"
+crng_fast_key_erasure,original,ffffffff812bfdc9,pushq	%rbp
+crng_fast_key_erasure,original,ffffffff812bfdca,"movq	%rsp, %rbp"
+crng_fast_key_erasure,original,ffffffff812bfdcd,pushq	%r15
+crng_fast_key_erasure,original,ffffffff812bfdcf,pushq	%r14
+crng_fast_key_erasure,original,ffffffff812bfdd1,pushq	%r13
+crng_fast_key_erasure,original,ffffffff812bfdd3,pushq	%r12
+crng_fast_key_erasure,original,ffffffff812bfdd5,pushq	%rbx
+crng_fast_key_erasure,original,ffffffff812bfdd6,"andq	$-0x10, %rsp"
+crng_fast_key_erasure,original,ffffffff812bfdda,"subq	$0x60, %rsp"
+crng_fast_key_erasure,original,ffffffff812bfdde,"movq	%rdx, 0x8(%rsp)"
+crng_fast_key_erasure,original,ffffffff812bfde3,"cmpq	$0x21, %rcx"
+crng_fast_key_erasure,original,ffffffff812bfde7,jae	0xffffffff812bfed7 <crng_fast_key_erasure+0x117>
+crng_fast_key_erasure,original,ffffffff812bfded,"movq	%rcx, %rbx"
+crng_fast_key_erasure,original,ffffffff812bfdf0,"movq	%rdi, %r15"
+crng_fast_key_erasure,original,ffffffff812bfdf3,"xorl	%r14d, %r14d"
+crng_fast_key_erasure,original,ffffffff812bfdf6,"leaq	0x30(%rsp), %r12"
+crng_fast_key_erasure,original,ffffffff812bfdfb,"movq	%r14, 0x18(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe00,"movq	%r14, 0x10(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe05,"movq	%r14, 0x8(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe0a,"movq	%r14, (%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe0e,"movq	%r14, -0x8(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe13,"movq	%r14, -0x10(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe18,"movq	%r14, -0x18(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe1d,"movq	%r14, -0x20(%r12)"
+crng_fast_key_erasure,original,ffffffff812bfe22,"movabsq	$0x3320646e61707865, %rax # imm = 0x3320646E61707865"
+crng_fast_key_erasure,original,ffffffff812bfe2c,"movq	%rax, (%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe2f,"movabsq	$0x6b20657479622d32, %rax # imm = 0x6B20657479622D32"
+crng_fast_key_erasure,original,ffffffff812bfe39,"movq	%rax, 0x8(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe3d,"movq	(%rdi), %rax"
+crng_fast_key_erasure,original,ffffffff812bfe40,"movq	0x8(%rdi), %rcx"
+crng_fast_key_erasure,original,ffffffff812bfe44,"movq	%rax, 0x10(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe48,"movq	%rcx, 0x18(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe4c,"movq	0x10(%rdi), %rax"
+crng_fast_key_erasure,original,ffffffff812bfe50,"movq	%rax, 0x20(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe54,"movq	0x18(%rdi), %rax"
+crng_fast_key_erasure,original,ffffffff812bfe58,"movq	%rax, 0x28(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe5c,"movq	%r14, 0x30(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe60,"movq	%r14, 0x38(%rsi)"
+crng_fast_key_erasure,original,ffffffff812bfe64,"leaq	0x10(%rsp), %r13"
+crng_fast_key_erasure,original,ffffffff812bfe69,"movq	%rsi, %rdi"
+crng_fast_key_erasure,original,ffffffff812bfe6c,"movq	%r13, %rsi"
+crng_fast_key_erasure,original,ffffffff812bfe6f,"movl	$0x14, %edx"
+crng_fast_key_erasure,original,ffffffff812bfe74,callq	0xffffffff812bfae0 <chacha_block_generic>
+crng_fast_key_erasure,original,ffffffff812bfe79,"movq	0x18(%r13), %rax"
+crng_fast_key_erasure,original,ffffffff812bfe7d,"movq	%rax, 0x18(%r15)"
+crng_fast_key_erasure,original,ffffffff812bfe81,"movq	0x10(%r13), %rax"
+crng_fast_key_erasure,original,ffffffff812bfe85,"movq	%rax, 0x10(%r15)"
+crng_fast_key_erasure,original,ffffffff812bfe89,"movq	(%r13), %rax"
+crng_fast_key_erasure,original,ffffffff812bfe8d,"movq	0x8(%r13), %rcx"
+crng_fast_key_erasure,original,ffffffff812bfe91,"movq	%rcx, 0x8(%r15)"
+crng_fast_key_erasure,original,ffffffff812bfe95,"movq	%rax, (%r15)"
+crng_fast_key_erasure,original,ffffffff812bfe98,"movq	0x8(%rsp), %rdi"
+crng_fast_key_erasure,original,ffffffff812bfe9d,"movq	%r12, %rsi"
+crng_fast_key_erasure,original,ffffffff812bfea0,"movq	%rbx, %rdx"
+crng_fast_key_erasure,original,ffffffff812bfea3,callq	0xffffffff8161ec50 <memcpy>
+crng_fast_key_erasure,original,ffffffff812bfea8,"movq	%r14, (%r13)"
+crng_fast_key_erasure,original,ffffffff812bfeac,"movq	%r14, 0x8(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfeb0,"movq	%r14, 0x10(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfeb4,"movq	%r14, 0x18(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfeb8,"movq	%r14, 0x20(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfebc,"movq	%r14, 0x28(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfec0,"movq	%r14, 0x30(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfec4,"movq	%r14, 0x38(%r13)"
+crng_fast_key_erasure,original,ffffffff812bfec8,"leaq	-0x28(%rbp), %rsp"
+crng_fast_key_erasure,original,ffffffff812bfecc,popq	%rbx
+crng_fast_key_erasure,original,ffffffff812bfecd,popq	%r12
+crng_fast_key_erasure,original,ffffffff812bfecf,popq	%r13
+crng_fast_key_erasure,original,ffffffff812bfed1,popq	%r14
+crng_fast_key_erasure,original,ffffffff812bfed3,popq	%r15
+crng_fast_key_erasure,original,ffffffff812bfed5,popq	%rbp
+crng_fast_key_erasure,original,ffffffff812bfed6,retq
+crng_fast_key_erasure,original,ffffffff812bfed7,ud2
+crng_fast_key_erasure,original,ffffffff812bfed9,int3
+crng_fast_key_erasure,original,ffffffff812bfeda,int3
+crng_fast_key_erasure,original,ffffffff812bfedb,int3
+crng_fast_key_erasure,original,ffffffff812bfedc,int3
+crng_fast_key_erasure,original,ffffffff812bfedd,int3
+crng_fast_key_erasure,original,ffffffff812bfede,int3
+crng_fast_key_erasure,original,ffffffff812bfedf,int3
+crng_fast_key_erasure,fixed,ffffffff81397d24,endbr64
+crng_fast_key_erasure,fixed,ffffffff81397d28,"nopl	(%rax,%rax)"
+crng_fast_key_erasure,fixed,ffffffff81397d2d,"cmpq	$0x21, %rdx"
+crng_fast_key_erasure,fixed,ffffffff81397d31,jae	0xffffffff81397e4b <__ebpfos_native_object_0_21_crng_fast_key_erasure_9_base_crng_b48_a8_c0_i8x32_i64x1_i32x1_+0x127>
+crng_fast_key_erasure,fixed,ffffffff81397d37,pushq	%rbp
+crng_fast_key_erasure,fixed,ffffffff81397d38,"movq	%rsp, %rbp"
+crng_fast_key_erasure,fixed,ffffffff81397d3b,pushq	%r15
+crng_fast_key_erasure,fixed,ffffffff81397d3d,pushq	%r14
+crng_fast_key_erasure,fixed,ffffffff81397d3f,pushq	%r13
+crng_fast_key_erasure,fixed,ffffffff81397d41,pushq	%r12
+crng_fast_key_erasure,fixed,ffffffff81397d43,pushq	%rbx
+crng_fast_key_erasure,fixed,ffffffff81397d44,"andq	$-0x10, %rsp"
+crng_fast_key_erasure,fixed,ffffffff81397d48,"subq	$0x50, %rsp"
+crng_fast_key_erasure,fixed,ffffffff81397d4c,"movq	%rdx, %rbx"
+crng_fast_key_erasure,fixed,ffffffff81397d4f,"movq	%rsi, %r14"
+crng_fast_key_erasure,fixed,ffffffff81397d52,"xorl	%r13d, %r13d"
+crng_fast_key_erasure,fixed,ffffffff81397d55,"leaq	0x20(%rsp), %r15"
+crng_fast_key_erasure,fixed,ffffffff81397d5a,"movq	%r13, 0x18(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d5e,"movq	%r13, 0x10(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d62,"movq	%r13, 0x8(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d66,"movq	%r13, (%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d69,"movq	%r13, -0x8(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d6d,"movq	%r13, -0x10(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d71,"movq	%r13, -0x18(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d75,"movq	%r13, -0x20(%r15)"
+crng_fast_key_erasure,fixed,ffffffff81397d79,"movabsq	$0x3320646e61707865, %rax # imm = 0x3320646E61707865"
+crng_fast_key_erasure,fixed,ffffffff81397d83,"movq	%rax, (%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397d86,"movabsq	$0x6b20657479622d32, %rax # imm = 0x6B20657479622D32"
+crng_fast_key_erasure,fixed,ffffffff81397d90,"movq	%rax, 0x8(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397d94,"movq	0xea242d(%rip), %rax # 0xffffffff8223a1c8 <base_crng>"
+crng_fast_key_erasure,fixed,ffffffff81397d9b,"movq	%rax, 0x10(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397d9f,"movq	0xea242a(%rip), %rax # 0xffffffff8223a1d0 <base_crng+0x8>"
+crng_fast_key_erasure,fixed,ffffffff81397da6,"movq	%rax, 0x18(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397daa,"movq	0xea2427(%rip), %rax # 0xffffffff8223a1d8 <base_crng+0x10>"
+crng_fast_key_erasure,fixed,ffffffff81397db1,"movq	%rax, 0x20(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397db5,"movq	0xea2424(%rip), %rax # 0xffffffff8223a1e0 <base_crng+0x18>"
+crng_fast_key_erasure,fixed,ffffffff81397dbc,"movq	%rax, 0x28(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397dc0,"movq	%r13, 0x30(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397dc4,"movq	%r13, 0x38(%rdi)"
+crng_fast_key_erasure,fixed,ffffffff81397dc8,"movq	%rsp, %r12"
+crng_fast_key_erasure,fixed,ffffffff81397dcb,"movq	%r12, %rsi"
+crng_fast_key_erasure,fixed,ffffffff81397dce,"movl	$0x14, %edx"
+crng_fast_key_erasure,fixed,ffffffff81397dd3,callq	0xffffffff812bfae0 <chacha_block_generic>
+crng_fast_key_erasure,fixed,ffffffff81397dd8,"movq	0x18(%r12), %rax"
+crng_fast_key_erasure,fixed,ffffffff81397ddd,"movq	%rax, 0xea23fc(%rip) # 0xffffffff8223a1e0 <base_crng+0x18>"
+crng_fast_key_erasure,fixed,ffffffff81397de4,"movq	0x10(%r12), %rax"
+crng_fast_key_erasure,fixed,ffffffff81397de9,"movq	%rax, 0xea23e8(%rip) # 0xffffffff8223a1d8 <base_crng+0x10>"
+crng_fast_key_erasure,fixed,ffffffff81397df0,"movq	(%r12), %rax"
+crng_fast_key_erasure,fixed,ffffffff81397df4,"movq	0x8(%r12), %rcx"
+crng_fast_key_erasure,fixed,ffffffff81397df9,"movq	%rcx, 0xea23d0(%rip) # 0xffffffff8223a1d0 <base_crng+0x8>"
+crng_fast_key_erasure,fixed,ffffffff81397e00,"movq	%rax, 0xea23c1(%rip) # 0xffffffff8223a1c8 <base_crng>"
+crng_fast_key_erasure,fixed,ffffffff81397e07,"movq	%r14, %rdi"
+crng_fast_key_erasure,fixed,ffffffff81397e0a,"movq	%r15, %rsi"
+crng_fast_key_erasure,fixed,ffffffff81397e0d,"movq	%rbx, %rdx"
+crng_fast_key_erasure,fixed,ffffffff81397e10,callq	0xffffffff8161ec50 <memcpy>
+crng_fast_key_erasure,fixed,ffffffff81397e15,"movq	%r13, (%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e19,"movq	%r13, 0x8(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e1e,"movq	%r13, 0x10(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e23,"movq	%r13, 0x18(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e28,"movq	%r13, 0x20(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e2d,"movq	%r13, 0x28(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e32,"movq	%r13, 0x30(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e37,"movq	%r13, 0x38(%r12)"
+crng_fast_key_erasure,fixed,ffffffff81397e3c,"leaq	-0x28(%rbp), %rsp"
+crng_fast_key_erasure,fixed,ffffffff81397e40,popq	%rbx
+crng_fast_key_erasure,fixed,ffffffff81397e41,popq	%r12
+crng_fast_key_erasure,fixed,ffffffff81397e43,popq	%r13
+crng_fast_key_erasure,fixed,ffffffff81397e45,popq	%r14
+crng_fast_key_erasure,fixed,ffffffff81397e47,popq	%r15
+crng_fast_key_erasure,fixed,ffffffff81397e49,popq	%rbp
+crng_fast_key_erasure,fixed,ffffffff81397e4a,retq
+crng_fast_key_erasure,fixed,ffffffff81397e4b,ud2
+preload_this_cpu_lock,original,ffffffff8123d690,endbr64
+preload_this_cpu_lock,original,ffffffff8123d694,pushq	%r14
+preload_this_cpu_lock,original,ffffffff8123d696,pushq	%rbx
+preload_this_cpu_lock,original,ffffffff8123d697,"movq	%rdi, %r14"
+preload_this_cpu_lock,original,ffffffff8123d69a,"movq	%gs:0xfaf24e(%rip), %rax"
+preload_this_cpu_lock,original,ffffffff8123d6a2,"testq	%rax, %rax"
+preload_this_cpu_lock,original,ffffffff8123d6a5,je	0xffffffff8123d6b2 <preload_this_cpu_lock+0x22>
+preload_this_cpu_lock,original,ffffffff8123d6a7,"movq	%r14, %rdi"
+preload_this_cpu_lock,original,ffffffff8123d6aa,popq	%rbx
+preload_this_cpu_lock,original,ffffffff8123d6ab,popq	%r14
+preload_this_cpu_lock,original,ffffffff8123d6ad,jmp	0xffffffff81629070 <_raw_spin_lock>
+preload_this_cpu_lock,original,ffffffff8123d6b2,"movq	0xff265f(%rip), %rdi # 0xffffffff8222fd18 <vmap_area_cachep>"
+preload_this_cpu_lock,original,ffffffff8123d6b9,callq	0xffffffff8123d640 <kmem_cache_alloc_node_noprof>
+preload_this_cpu_lock,original,ffffffff8123d6be,"movq	%rax, %rbx"
+preload_this_cpu_lock,original,ffffffff8123d6c1,"movq	%r14, %rdi"
+preload_this_cpu_lock,original,ffffffff8123d6c4,callq	0xffffffff81629070 <_raw_spin_lock>
+preload_this_cpu_lock,original,ffffffff8123d6c9,"testq	%rbx, %rbx"
+preload_this_cpu_lock,original,ffffffff8123d6cc,je	0xffffffff8123d6db <preload_this_cpu_lock+0x4b>
+preload_this_cpu_lock,original,ffffffff8123d6ce,"xorl	%eax, %eax"
+preload_this_cpu_lock,original,ffffffff8123d6d0,"cmpxchgq	%rbx, %gs:0xfaf217(%rip)"
+preload_this_cpu_lock,original,ffffffff8123d6d9,jne	0xffffffff8123d6df <preload_this_cpu_lock+0x4f>
+preload_this_cpu_lock,original,ffffffff8123d6db,popq	%rbx
+preload_this_cpu_lock,original,ffffffff8123d6dc,popq	%r14
+preload_this_cpu_lock,original,ffffffff8123d6de,retq
+preload_this_cpu_lock,original,ffffffff8123d6df,"movq	0xff2632(%rip), %rdi # 0xffffffff8222fd18 <vmap_area_cachep>"
+preload_this_cpu_lock,original,ffffffff8123d6e6,"movq	%rbx, %rsi"
+preload_this_cpu_lock,original,ffffffff8123d6e9,popq	%rbx
+preload_this_cpu_lock,original,ffffffff8123d6ea,popq	%r14
+preload_this_cpu_lock,original,ffffffff8123d6ec,jmp	0xffffffff81215a20 <kmem_cache_free>
+preload_this_cpu_lock,original,ffffffff8123d6f1,int3
+preload_this_cpu_lock,original,ffffffff8123d6f2,int3
+preload_this_cpu_lock,original,ffffffff8123d6f3,int3
+preload_this_cpu_lock,original,ffffffff8123d6f4,int3
+preload_this_cpu_lock,original,ffffffff8123d6f5,int3
+preload_this_cpu_lock,original,ffffffff8123d6f6,int3
+preload_this_cpu_lock,original,ffffffff8123d6f7,int3
+preload_this_cpu_lock,original,ffffffff8123d6f8,int3
+preload_this_cpu_lock,original,ffffffff8123d6f9,int3
+preload_this_cpu_lock,original,ffffffff8123d6fa,int3
+preload_this_cpu_lock,original,ffffffff8123d6fb,int3
+preload_this_cpu_lock,original,ffffffff8123d6fc,int3
+preload_this_cpu_lock,original,ffffffff8123d6fd,int3
+preload_this_cpu_lock,original,ffffffff8123d6fe,int3
+preload_this_cpu_lock,original,ffffffff8123d6ff,int3
+preload_this_cpu_lock,fixed,ffffffff81397e4d,endbr64
+preload_this_cpu_lock,fixed,ffffffff81397e51,pushq	%rbx
+preload_this_cpu_lock,fixed,ffffffff81397e52,"movq	%gs:0xe54a96(%rip), %rax"
+preload_this_cpu_lock,fixed,ffffffff81397e5a,"testq	%rax, %rax"
+preload_this_cpu_lock,fixed,ffffffff81397e5d,je	0xffffffff81397e6c <__ebpfos_native_object_0_21_preload_this_cpu_lock_19_free_vmap_area_lock_b4_a4_c0_i32x1_+0x1f>
+preload_this_cpu_lock,fixed,ffffffff81397e5f,"movq	$-0x7ddd02e0, %rdi # imm = 0x8222FD20"
+preload_this_cpu_lock,fixed,ffffffff81397e66,popq	%rbx
+preload_this_cpu_lock,fixed,ffffffff81397e67,jmp	0xffffffff81629070 <_raw_spin_lock>
+preload_this_cpu_lock,fixed,ffffffff81397e6c,"movl	%esi, %edx"
+preload_this_cpu_lock,fixed,ffffffff81397e6e,"movl	%edi, %esi"
+preload_this_cpu_lock,fixed,ffffffff81397e70,"movq	0xe97ea1(%rip), %rdi # 0xffffffff8222fd18 <vmap_area_cachep>"
+preload_this_cpu_lock,fixed,ffffffff81397e77,callq	0xffffffff8123d640 <kmem_cache_alloc_node_noprof>
+preload_this_cpu_lock,fixed,ffffffff81397e7c,"movq	%rax, %rbx"
+preload_this_cpu_lock,fixed,ffffffff81397e7f,"movq	$-0x7ddd02e0, %rdi # imm = 0x8222FD20"
+preload_this_cpu_lock,fixed,ffffffff81397e86,callq	0xffffffff81629070 <_raw_spin_lock>
+preload_this_cpu_lock,fixed,ffffffff81397e8b,"testq	%rbx, %rbx"
+preload_this_cpu_lock,fixed,ffffffff81397e8e,je	0xffffffff81397e9d <__ebpfos_native_object_0_21_preload_this_cpu_lock_19_free_vmap_area_lock_b4_a4_c0_i32x1_+0x50>
+preload_this_cpu_lock,fixed,ffffffff81397e90,"xorl	%eax, %eax"
+preload_this_cpu_lock,fixed,ffffffff81397e92,"cmpxchgq	%rbx, %gs:0xe54a55(%rip)"
+preload_this_cpu_lock,fixed,ffffffff81397e9b,jne	0xffffffff81397e9f <__ebpfos_native_object_0_21_preload_this_cpu_lock_19_free_vmap_area_lock_b4_a4_c0_i32x1_+0x52>
+preload_this_cpu_lock,fixed,ffffffff81397e9d,popq	%rbx
+preload_this_cpu_lock,fixed,ffffffff81397e9e,retq
+preload_this_cpu_lock,fixed,ffffffff81397e9f,"movq	0xe97e72(%rip), %rdi # 0xffffffff8222fd18 <vmap_area_cachep>"
+preload_this_cpu_lock,fixed,ffffffff81397ea6,"movq	%rbx, %rsi"
+preload_this_cpu_lock,fixed,ffffffff81397ea9,popq	%rbx
+preload_this_cpu_lock,fixed,ffffffff81397eaa,jmp	0xffffffff81215a20 <kmem_cache_free>
+timekeeping_update_from_shadow,original,ffffffff8127f6f0,endbr64
+timekeeping_update_from_shadow,original,ffffffff8127f6f4,"nopl	(%rax,%rax)"
+timekeeping_update_from_shadow,original,ffffffff8127f6f9,pushq	%rbp
+timekeeping_update_from_shadow,original,ffffffff8127f6fa,pushq	%r14
+timekeeping_update_from_shadow,original,ffffffff8127f6fc,pushq	%rbx
+timekeeping_update_from_shadow,original,ffffffff8127f6fd,"movq	%rdi, %rbx"
+timekeeping_update_from_shadow,original,ffffffff8127f700,incl	(%rdi)
+timekeeping_update_from_shadow,original,ffffffff8127f702,"movl	%esi, %ebp"
+timekeeping_update_from_shadow,original,ffffffff8127f704,"testb	$0x1, %bpl"
+timekeeping_update_from_shadow,original,ffffffff8127f708,je	0xffffffff8127f720 <timekeeping_update_from_shadow+0x30>
+timekeeping_update_from_shadow,original,ffffffff8127f70a,"movq	$0x0, 0x250(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f715,"movl	0x1ac(%rbx), %edi"
+timekeeping_update_from_shadow,original,ffffffff8127f71b,callq	0xffffffff8127f910 <ntp_clear>
+timekeeping_update_from_shadow,original,ffffffff8127f720,"movl	0x1ac(%rbx), %eax"
+timekeeping_update_from_shadow,original,ffffffff8127f726,"testl	%eax, %eax"
+timekeeping_update_from_shadow,original,ffffffff8127f728,jne	0xffffffff8127f73c <timekeeping_update_from_shadow+0x4c>
+timekeeping_update_from_shadow,original,ffffffff8127f72a,"cmpl	$0x1, 0xe24d97(%rip) # 0xffffffff820a44c8 <tk_ntp_data+0x18>"
+timekeeping_update_from_shadow,original,ffffffff8127f731,jne	0xffffffff8127f73c <timekeeping_update_from_shadow+0x4c>
+timekeeping_update_from_shadow,original,ffffffff8127f733,"testb	$0x10, 0xe24d92(%rip) # 0xffffffff820a44cc <tk_ntp_data+0x1c>"
+timekeeping_update_from_shadow,original,ffffffff8127f73a,jne	0xffffffff8127f756 <timekeeping_update_from_shadow+0x66>
+timekeeping_update_from_shadow,original,ffffffff8127f73c,"movabsq	$0x7fffffffffffffff, %rcx # imm = 0x7FFFFFFFFFFFFFFF"
+timekeeping_update_from_shadow,original,ffffffff8127f746,"movq	%rcx, 0x240(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f74d,"movq	0x190(%rbx), %rdx"
+timekeeping_update_from_shadow,original,ffffffff8127f754,jmp	0xffffffff8127f784 <timekeeping_update_from_shadow+0x94>
+timekeeping_update_from_shadow,original,ffffffff8127f756,"movq	0xe24db3(%rip), %rcx # 0xffffffff820a4510 <tk_ntp_data+0x60>"
+timekeeping_update_from_shadow,original,ffffffff8127f75d,"movabsq	$0x225c17d04, %rdx # imm = 0x225C17D04"
+timekeeping_update_from_shadow,original,ffffffff8127f767,"cmpq	%rdx, %rcx"
+timekeeping_update_from_shadow,original,ffffffff8127f76a,jge	0xffffffff8127f73c <timekeeping_update_from_shadow+0x4c>
+timekeeping_update_from_shadow,original,ffffffff8127f76c,"imulq	$0x3b9aca00, %rcx, %rcx # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,original,ffffffff8127f773,"movq	0x190(%rbx), %rdx"
+timekeeping_update_from_shadow,original,ffffffff8127f77a,"subq	%rdx, %rcx"
+timekeeping_update_from_shadow,original,ffffffff8127f77d,"movq	%rcx, 0x240(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f784,"movq	0x180(%rbx), %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f78b,"addq	0x170(%rbx), %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f792,"leaq	0x138(%rbx), %r14"
+timekeeping_update_from_shadow,original,ffffffff8127f799,"movq	0x188(%rbx), %rdi"
+timekeeping_update_from_shadow,original,ffffffff8127f7a0,"imulq	$0x3b9aca00, %rsi, %rcx # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,original,ffffffff8127f7a7,"movl	%edi, %r8d"
+timekeeping_update_from_shadow,original,ffffffff8127f7aa,"addq	%rcx, %r8"
+timekeeping_update_from_shadow,original,ffffffff8127f7ad,"movq	0x158(%rbx), %r9"
+timekeeping_update_from_shadow,original,ffffffff8127f7b4,"movl	0x154(%rbx), %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f7ba,"shrq	%cl, %r9"
+timekeeping_update_from_shadow,original,ffffffff8127f7bd,"addl	%edi, %r9d"
+timekeeping_update_from_shadow,original,ffffffff8127f7c0,"andl	$0xfffffe00, %r9d # imm = 0xFFFFFE00"
+timekeeping_update_from_shadow,original,ffffffff8127f7c7,"cmpl	$0x3b9aca00, %r9d # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,original,ffffffff8127f7ce,"sbbq	$-0x1, %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f7d2,"imulq	$0x3b9aca00, 0x1e8(%rbx), %rdi # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,original,ffffffff8127f7dd,"addq	%r8, %rdx"
+timekeeping_update_from_shadow,original,ffffffff8127f7e0,"movq	%r8, 0x160(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f7e7,"movq	%rsi, 0x178(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f7ee,"movq	%rdi, 0x1d8(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f7f5,"movq	%rdx, 0x168(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f7fc,"testl	%eax, %eax"
+timekeeping_update_from_shadow,original,ffffffff8127f7fe,jne	0xffffffff8127f8dd <timekeeping_update_from_shadow+0x1ed>
+timekeeping_update_from_shadow,original,ffffffff8127f804,"movq	(%r14), %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f807,"testb	$0x4, 0x61(%rsi)"
+timekeeping_update_from_shadow,original,ffffffff8127f80b,je	0xffffffff8127f84b <timekeeping_update_from_shadow+0x15b>
+timekeeping_update_from_shadow,original,ffffffff8127f80d,"movl	0x150(%rbx), %edi"
+timekeeping_update_from_shadow,original,ffffffff8127f813,"cmpl	0x20(%rbx), %edi"
+timekeeping_update_from_shadow,original,ffffffff8127f816,jne	0xffffffff8127f81d <timekeeping_update_from_shadow+0x12d>
+timekeeping_update_from_shadow,original,ffffffff8127f818,"cmpl	0x24(%rbx), %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f81b,je	0xffffffff8127f84b <timekeeping_update_from_shadow+0x15b>
+timekeeping_update_from_shadow,original,ffffffff8127f81d,"addl	0x1f8(%rbx), %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f823,"movl	$0x1, %eax"
+timekeeping_update_from_shadow,original,ffffffff8127f828,"shlq	%cl, %rax"
+timekeeping_update_from_shadow,original,ffffffff8127f82b,"xorl	%edx, %edx"
+timekeeping_update_from_shadow,original,ffffffff8127f82d,divq	%rdi
+timekeeping_update_from_shadow,original,ffffffff8127f830,"movl	%eax, 0x1f4(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f836,"movq	0x8(%rsi), %rcx"
+timekeeping_update_from_shadow,original,ffffffff8127f83a,"movl	%eax, %esi"
+timekeeping_update_from_shadow,original,ffffffff8127f83c,"movq	%rcx, %rax"
+timekeeping_update_from_shadow,original,ffffffff8127f83f,"xorl	%edx, %edx"
+timekeeping_update_from_shadow,original,ffffffff8127f841,divq	%rsi
+timekeeping_update_from_shadow,original,ffffffff8127f844,"movq	%rax, 0x200(%rbx)"
+timekeeping_update_from_shadow,original,ffffffff8127f84b,"movq	%r14, %rdi"
+timekeeping_update_from_shadow,original,ffffffff8127f84e,callq	0xffffffff8127f9f0 <update_vsyscall>
+timekeeping_update_from_shadow,original,ffffffff8127f853,"movl	%ebp, %esi"
+timekeeping_update_from_shadow,original,ffffffff8127f855,shrl	%esi
+timekeeping_update_from_shadow,original,ffffffff8127f857,"andl	$0x1, %esi"
+timekeeping_update_from_shadow,original,ffffffff8127f85a,"movq	$-0x7ddda780, %rdi # imm = 0x82225880"
+timekeeping_update_from_shadow,original,ffffffff8127f861,"movq	%r14, %rdx"
+timekeeping_update_from_shadow,original,ffffffff8127f864,"movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF"
+timekeeping_update_from_shadow,original,ffffffff8127f869,"xorl	%r8d, %r8d"
+timekeeping_update_from_shadow,original,ffffffff8127f86c,callq	0xffffffff8122b530 <notifier_call_chain>
+timekeeping_update_from_shadow,original,ffffffff8127f871,incl	0xe24a49(%rip)  # 0xffffffff820a42c0 <tk_fast_mono>
+timekeeping_update_from_shadow,original,ffffffff8127f877,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f87c,"movq	$-0x7df5bd38, %rdi # imm = 0x820A42C8"
+timekeeping_update_from_shadow,original,ffffffff8127f883,"movq	%r14, %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f886,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,original,ffffffff8127f889,incl	0xe24a31(%rip)  # 0xffffffff820a42c0 <tk_fast_mono>
+timekeeping_update_from_shadow,original,ffffffff8127f88f,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f894,"movq	$-0x7df5bd00, %rdi # imm = 0x820A4300"
+timekeeping_update_from_shadow,original,ffffffff8127f89b,"movq	$-0x7df5bd38, %rsi # imm = 0x820A42C8"
+timekeeping_update_from_shadow,original,ffffffff8127f8a2,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,original,ffffffff8127f8a5,incl	0xe24a95(%rip)  # 0xffffffff820a4340 <tk_fast_raw>
+timekeeping_update_from_shadow,original,ffffffff8127f8ab,"leaq	0x1b0(%rbx), %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f8b2,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f8b7,"movq	$-0x7df5bcb8, %rdi # imm = 0x820A4348"
+timekeeping_update_from_shadow,original,ffffffff8127f8be,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,original,ffffffff8127f8c1,incl	0xe24a79(%rip)  # 0xffffffff820a4340 <tk_fast_raw>
+timekeeping_update_from_shadow,original,ffffffff8127f8c7,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,original,ffffffff8127f8cc,"movq	$-0x7df5bc80, %rdi # imm = 0x820A4380"
+timekeeping_update_from_shadow,original,ffffffff8127f8d3,"movq	$-0x7df5bcb8, %rsi # imm = 0x820A4348"
+timekeeping_update_from_shadow,original,ffffffff8127f8da,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,original,ffffffff8127f8dd,"testb	$0x2, %bpl"
+timekeeping_update_from_shadow,original,ffffffff8127f8e1,je	0xffffffff8127f8e9 <timekeeping_update_from_shadow+0x1f9>
+timekeeping_update_from_shadow,original,ffffffff8127f8e3,incl	0x208(%rbx)
+timekeeping_update_from_shadow,original,ffffffff8127f8e9,"leaq	0x8(%rbx), %rdi"
+timekeeping_update_from_shadow,original,ffffffff8127f8ed,"movl	$0x130, %edx    # imm = 0x130"
+timekeeping_update_from_shadow,original,ffffffff8127f8f2,"movq	%r14, %rsi"
+timekeeping_update_from_shadow,original,ffffffff8127f8f5,callq	0xffffffff8161ec50 <memcpy>
+timekeeping_update_from_shadow,original,ffffffff8127f8fa,incl	(%rbx)
+timekeeping_update_from_shadow,original,ffffffff8127f8fc,popq	%rbx
+timekeeping_update_from_shadow,original,ffffffff8127f8fd,popq	%r14
+timekeeping_update_from_shadow,original,ffffffff8127f8ff,popq	%rbp
+timekeeping_update_from_shadow,original,ffffffff8127f900,retq
+timekeeping_update_from_shadow,original,ffffffff8127f901,int3
+timekeeping_update_from_shadow,original,ffffffff8127f902,int3
+timekeeping_update_from_shadow,original,ffffffff8127f903,int3
+timekeeping_update_from_shadow,original,ffffffff8127f904,int3
+timekeeping_update_from_shadow,original,ffffffff8127f905,int3
+timekeeping_update_from_shadow,original,ffffffff8127f906,int3
+timekeeping_update_from_shadow,original,ffffffff8127f907,int3
+timekeeping_update_from_shadow,original,ffffffff8127f908,int3
+timekeeping_update_from_shadow,original,ffffffff8127f909,int3
+timekeeping_update_from_shadow,original,ffffffff8127f90a,int3
+timekeeping_update_from_shadow,original,ffffffff8127f90b,int3
+timekeeping_update_from_shadow,original,ffffffff8127f90c,int3
+timekeeping_update_from_shadow,original,ffffffff8127f90d,int3
+timekeeping_update_from_shadow,original,ffffffff8127f90e,int3
+timekeeping_update_from_shadow,original,ffffffff8127f90f,int3
+timekeeping_update_from_shadow,fixed,ffffffff81397eaf,endbr64
+timekeeping_update_from_shadow,fixed,ffffffff81397eb3,"nopl	(%rax,%rax)"
+timekeeping_update_from_shadow,fixed,ffffffff81397eb8,pushq	%rbx
+timekeeping_update_from_shadow,fixed,ffffffff81397eb9,incl	0xe8d741(%rip)  # 0xffffffff82225600 <timekeeper_data>
+timekeeping_update_from_shadow,fixed,ffffffff81397ebf,"movl	%edi, %ebx"
+timekeeping_update_from_shadow,fixed,ffffffff81397ec1,"testb	$0x1, %bl"
+timekeeping_update_from_shadow,fixed,ffffffff81397ec4,je	0xffffffff81397edc <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x2d>
+timekeeping_update_from_shadow,fixed,ffffffff81397ec6,"movq	$0x0, 0xe8d97f(%rip) # 0xffffffff82225850 <timekeeper_data+0x250>"
+timekeeping_update_from_shadow,fixed,ffffffff81397ed1,"movl	0xe8d8d5(%rip), %edi # 0xffffffff822257ac <timekeeper_data+0x1ac>"
+timekeeping_update_from_shadow,fixed,ffffffff81397ed7,callq	0xffffffff8127f910 <ntp_clear>
+timekeeping_update_from_shadow,fixed,ffffffff81397edc,"movl	0xe8d8ca(%rip), %eax # 0xffffffff822257ac <timekeeper_data+0x1ac>"
+timekeeping_update_from_shadow,fixed,ffffffff81397ee2,"testl	%eax, %eax"
+timekeeping_update_from_shadow,fixed,ffffffff81397ee4,jne	0xffffffff81397ef8 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x49>
+timekeeping_update_from_shadow,fixed,ffffffff81397ee6,"cmpl	$0x1, 0xd0c5db(%rip) # 0xffffffff820a44c8 <tk_ntp_data+0x18>"
+timekeeping_update_from_shadow,fixed,ffffffff81397eed,jne	0xffffffff81397ef8 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x49>
+timekeeping_update_from_shadow,fixed,ffffffff81397eef,"testb	$0x10, 0xd0c5d6(%rip) # 0xffffffff820a44cc <tk_ntp_data+0x1c>"
+timekeeping_update_from_shadow,fixed,ffffffff81397ef6,jne	0xffffffff81397f12 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x63>
+timekeeping_update_from_shadow,fixed,ffffffff81397ef8,"movabsq	$0x7fffffffffffffff, %rcx # imm = 0x7FFFFFFFFFFFFFFF"
+timekeeping_update_from_shadow,fixed,ffffffff81397f02,"movq	%rcx, 0xe8d937(%rip) # 0xffffffff82225840 <timekeeper_data+0x240>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f09,"movq	0xe8d880(%rip), %rdx # 0xffffffff82225790 <timekeeper_data+0x190>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f10,jmp	0xffffffff81397f40 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x91>
+timekeeping_update_from_shadow,fixed,ffffffff81397f12,"movq	0xd0c5f7(%rip), %rcx # 0xffffffff820a4510 <tk_ntp_data+0x60>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f19,"movabsq	$0x225c17d04, %rdx # imm = 0x225C17D04"
+timekeeping_update_from_shadow,fixed,ffffffff81397f23,"cmpq	%rdx, %rcx"
+timekeeping_update_from_shadow,fixed,ffffffff81397f26,jge	0xffffffff81397ef8 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x49>
+timekeeping_update_from_shadow,fixed,ffffffff81397f28,"imulq	$0x3b9aca00, %rcx, %rcx # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,fixed,ffffffff81397f2f,"movq	0xe8d85a(%rip), %rdx # 0xffffffff82225790 <timekeeper_data+0x190>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f36,"subq	%rdx, %rcx"
+timekeeping_update_from_shadow,fixed,ffffffff81397f39,"movq	%rcx, 0xe8d900(%rip) # 0xffffffff82225840 <timekeeper_data+0x240>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f40,"movq	0xe8d839(%rip), %rsi # 0xffffffff82225780 <timekeeper_data+0x180>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f47,"addq	0xe8d822(%rip), %rsi # 0xffffffff82225770 <timekeeper_data+0x170>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f4e,"movq	0xe8d833(%rip), %rdi # 0xffffffff82225788 <timekeeper_data+0x188>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f55,"imulq	$0x3b9aca00, %rsi, %rcx # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,fixed,ffffffff81397f5c,"movl	%edi, %r8d"
+timekeeping_update_from_shadow,fixed,ffffffff81397f5f,"addq	%rcx, %r8"
+timekeeping_update_from_shadow,fixed,ffffffff81397f62,"movq	0xe8d7ef(%rip), %r9 # 0xffffffff82225758 <timekeeper_data+0x158>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f69,"movl	0xe8d7e5(%rip), %ecx # 0xffffffff82225754 <timekeeper_data+0x154>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f6f,"shrq	%cl, %r9"
+timekeeping_update_from_shadow,fixed,ffffffff81397f72,"addl	%edi, %r9d"
+timekeeping_update_from_shadow,fixed,ffffffff81397f75,"andl	$0xfffffe00, %r9d # imm = 0xFFFFFE00"
+timekeeping_update_from_shadow,fixed,ffffffff81397f7c,"cmpl	$0x3b9aca00, %r9d # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,fixed,ffffffff81397f83,"sbbq	$-0x1, %rsi"
+timekeeping_update_from_shadow,fixed,ffffffff81397f87,"imulq	$0x3b9aca00, 0xe8d856(%rip), %rdi # imm = 0x3B9ACA00"
+timekeeping_update_from_shadow,fixed,ffffffff81397f92,"addq	%r8, %rdx"
+timekeeping_update_from_shadow,fixed,ffffffff81397f95,"movq	%r8, 0xe8d7c4(%rip) # 0xffffffff82225760 <timekeeper_data+0x160>"
+timekeeping_update_from_shadow,fixed,ffffffff81397f9c,"movq	%rsi, 0xe8d7d5(%rip) # 0xffffffff82225778 <timekeeper_data+0x178>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fa3,"movq	%rdi, 0xe8d82e(%rip) # 0xffffffff822257d8 <timekeeper_data+0x1d8>"
+timekeeping_update_from_shadow,fixed,ffffffff81397faa,"movq	%rdx, 0xe8d7b7(%rip) # 0xffffffff82225768 <timekeeper_data+0x168>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fb1,"testl	%eax, %eax"
+timekeeping_update_from_shadow,fixed,ffffffff81397fb3,jne	0xffffffff813980a8 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x1f9>
+timekeeping_update_from_shadow,fixed,ffffffff81397fb9,"movq	0xe8d778(%rip), %rsi # 0xffffffff82225738 <timekeeper_data+0x138>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fc0,"testb	$0x4, 0x61(%rsi)"
+timekeeping_update_from_shadow,fixed,ffffffff81397fc4,je	0xffffffff8139800a <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x15b>
+timekeeping_update_from_shadow,fixed,ffffffff81397fc6,"movl	0xe8d784(%rip), %edi # 0xffffffff82225750 <timekeeper_data+0x150>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fcc,"cmpl	0xe8d64e(%rip), %edi # 0xffffffff82225620 <timekeeper_data+0x20>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fd2,jne	0xffffffff81397fdc <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x12d>
+timekeeping_update_from_shadow,fixed,ffffffff81397fd4,"cmpl	0xe8d64a(%rip), %ecx # 0xffffffff82225624 <timekeeper_data+0x24>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fda,je	0xffffffff8139800a <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x15b>
+timekeeping_update_from_shadow,fixed,ffffffff81397fdc,"addl	0xe8d816(%rip), %ecx # 0xffffffff822257f8 <timekeeper_data+0x1f8>"
+timekeeping_update_from_shadow,fixed,ffffffff81397fe2,"movl	$0x1, %eax"
+timekeeping_update_from_shadow,fixed,ffffffff81397fe7,"shlq	%cl, %rax"
+timekeeping_update_from_shadow,fixed,ffffffff81397fea,"xorl	%edx, %edx"
+timekeeping_update_from_shadow,fixed,ffffffff81397fec,divq	%rdi
+timekeeping_update_from_shadow,fixed,ffffffff81397fef,"movl	%eax, 0xe8d7ff(%rip) # 0xffffffff822257f4 <timekeeper_data+0x1f4>"
+timekeeping_update_from_shadow,fixed,ffffffff81397ff5,"movq	0x8(%rsi), %rcx"
+timekeeping_update_from_shadow,fixed,ffffffff81397ff9,"movl	%eax, %esi"
+timekeeping_update_from_shadow,fixed,ffffffff81397ffb,"movq	%rcx, %rax"
+timekeeping_update_from_shadow,fixed,ffffffff81397ffe,"xorl	%edx, %edx"
+timekeeping_update_from_shadow,fixed,ffffffff81398000,divq	%rsi
+timekeeping_update_from_shadow,fixed,ffffffff81398003,"movq	%rax, 0xe8d7f6(%rip) # 0xffffffff82225800 <timekeeper_data+0x200>"
+timekeeping_update_from_shadow,fixed,ffffffff8139800a,"movq	$-0x7ddda8c8, %rdi # imm = 0x82225738"
+timekeeping_update_from_shadow,fixed,ffffffff81398011,callq	0xffffffff8127f9f0 <update_vsyscall>
+timekeeping_update_from_shadow,fixed,ffffffff81398016,"movl	%ebx, %esi"
+timekeeping_update_from_shadow,fixed,ffffffff81398018,shrl	%esi
+timekeeping_update_from_shadow,fixed,ffffffff8139801a,"andl	$0x1, %esi"
+timekeeping_update_from_shadow,fixed,ffffffff8139801d,"movq	$-0x7ddda780, %rdi # imm = 0x82225880"
+timekeeping_update_from_shadow,fixed,ffffffff81398024,"movq	$-0x7ddda8c8, %rdx # imm = 0x82225738"
+timekeeping_update_from_shadow,fixed,ffffffff8139802b,"movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF"
+timekeeping_update_from_shadow,fixed,ffffffff81398030,"xorl	%r8d, %r8d"
+timekeeping_update_from_shadow,fixed,ffffffff81398033,callq	0xffffffff8122b530 <notifier_call_chain>
+timekeeping_update_from_shadow,fixed,ffffffff81398038,incl	0xd0c282(%rip)  # 0xffffffff820a42c0 <tk_fast_mono>
+timekeeping_update_from_shadow,fixed,ffffffff8139803e,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,fixed,ffffffff81398043,"movq	$-0x7df5bd38, %rdi # imm = 0x820A42C8"
+timekeeping_update_from_shadow,fixed,ffffffff8139804a,"movq	$-0x7ddda8c8, %rsi # imm = 0x82225738"
+timekeeping_update_from_shadow,fixed,ffffffff81398051,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,fixed,ffffffff81398054,incl	0xd0c266(%rip)  # 0xffffffff820a42c0 <tk_fast_mono>
+timekeeping_update_from_shadow,fixed,ffffffff8139805a,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,fixed,ffffffff8139805f,"movq	$-0x7df5bd00, %rdi # imm = 0x820A4300"
+timekeeping_update_from_shadow,fixed,ffffffff81398066,"movq	$-0x7df5bd38, %rsi # imm = 0x820A42C8"
+timekeeping_update_from_shadow,fixed,ffffffff8139806d,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,fixed,ffffffff81398070,incl	0xd0c2ca(%rip)  # 0xffffffff820a4340 <tk_fast_raw>
+timekeeping_update_from_shadow,fixed,ffffffff81398076,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,fixed,ffffffff8139807b,"movq	$-0x7df5bcb8, %rdi # imm = 0x820A4348"
+timekeeping_update_from_shadow,fixed,ffffffff81398082,"movq	$-0x7ddda850, %rsi # imm = 0x822257B0"
+timekeeping_update_from_shadow,fixed,ffffffff81398089,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,fixed,ffffffff8139808c,incl	0xd0c2ae(%rip)  # 0xffffffff820a4340 <tk_fast_raw>
+timekeeping_update_from_shadow,fixed,ffffffff81398092,"movl	$0x7, %ecx"
+timekeeping_update_from_shadow,fixed,ffffffff81398097,"movq	$-0x7df5bc80, %rdi # imm = 0x820A4380"
+timekeeping_update_from_shadow,fixed,ffffffff8139809e,"movq	$-0x7df5bcb8, %rsi # imm = 0x820A4348"
+timekeeping_update_from_shadow,fixed,ffffffff813980a5,"rep		movsq	(%rsi), %es:(%rdi)"
+timekeeping_update_from_shadow,fixed,ffffffff813980a8,"testb	$0x2, %bl"
+timekeeping_update_from_shadow,fixed,ffffffff813980ab,je	0xffffffff813980b3 <__ebpfos_native_object_0_30_timekeeping_update_from_shadow_15_timekeeper_data_b640_a64_c0_i32x1_g4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x4_p64x1_i64x2_i32x2_i64x10_i32x2_p64x1_i64x2_i32x2_i64x4_i32x3_g4_i64x1_i32x1_i8x2_g2_i64x9_i32x5_i8x20_+0x204>
+timekeeping_update_from_shadow,fixed,ffffffff813980ad,incl	0xe8d755(%rip)  # 0xffffffff82225808 <timekeeper_data+0x208>
+timekeeping_update_from_shadow,fixed,ffffffff813980b3,"movl	$0x130, %edx    # imm = 0x130"
+timekeeping_update_from_shadow,fixed,ffffffff813980b8,"movq	$-0x7ddda9f8, %rdi # imm = 0x82225608"
+timekeeping_update_from_shadow,fixed,ffffffff813980bf,"movq	$-0x7ddda8c8, %rsi # imm = 0x82225738"
+timekeeping_update_from_shadow,fixed,ffffffff813980c6,callq	0xffffffff8161ec50 <memcpy>
+timekeeping_update_from_shadow,fixed,ffffffff813980cb,incl	0xe8d52f(%rip)  # 0xffffffff82225600 <timekeeper_data>
+timekeeping_update_from_shadow,fixed,ffffffff813980d1,popq	%rbx
+timekeeping_update_from_shadow,fixed,ffffffff813980d2,retq
+timekeeping_update_from_shadow,fixed,ffffffff813980d3,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980d4,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980d5,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980d6,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980d7,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980d8,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980d9,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980da,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980db,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980dc,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980dd,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980de,int3
+timekeeping_update_from_shadow,fixed,ffffffff813980df,int3

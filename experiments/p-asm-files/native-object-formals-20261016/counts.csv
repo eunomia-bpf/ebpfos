@@ -1,0 +1,24 @@
+group,metric,value
+image-audit,final_exact_storage,10770
+image-audit,stripped_aliases,15
+image-audit,permanent_exact_storage,9557
+image-audit,previous_ids,8459
+image-audit,current_ids,8463
+image-audit,old_non_DATASEC_records_unchanged,78096
+image-audit,old_native_bodies_unchanged,26838
+image-audit,new_native_bodies,4
+image-audit,percpu_objects,241
+image-audit,percpu_bytes,159040
+image-audit,allocated_sections_unchanged,41
+image-audit,source_mappings_examined,8418
+KVM,pairs,16384
+KVM,differences,0
+KVM,registered_ids,8463
+KVM,registration_rc,0
+KVM,replacement_rc,0
+source-import,cases,5
+source-import,advanced,2
+source-import,losses,0
+source-import,source_admissions,WK pending
+source-import,source_activation,0
+source-import,timing_samples,0
