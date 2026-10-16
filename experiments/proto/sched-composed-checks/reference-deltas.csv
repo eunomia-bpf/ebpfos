@@ -1,0 +1,5 @@
+function,prior_five_rule,composed,scope
+sched_getaffinity,not_checked,admitted,different preparation; not an isolated rule delta
+housekeeping_test_cpu,rejected,admitted,different preparation; not an isolated rule delta
+cpufreq_default_governor,not_checked,rejected,different preparation; not an isolated rule delta
+tl_pkg_mask,not_checked,rejected,different preparation; not an isolated rule delta

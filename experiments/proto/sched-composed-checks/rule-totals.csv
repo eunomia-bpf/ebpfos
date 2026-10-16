@@ -1,0 +1,8 @@
+rule,checked_accesses,changed_units,root_access_checks,constant_cases
+integer-array,61,16,61,888
+global-word,68,49,68,0
+operand,30,30,30,0
+atomic,5,5,5,0
+percpu-array,1,1,1,10
+terminal-array,18,12,18,210
+loaded-word,1,1,1,0
