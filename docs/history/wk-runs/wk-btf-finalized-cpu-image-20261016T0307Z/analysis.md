@@ -1,0 +1,7 @@
+# Finalized BTF image for the retained per-CPU boundary
+
+The active7,321-ID image still contains two nominal rq records(65674/65675) and two task_struct records(68311/68312). U's seven writer-class admissions use a separately finalized7,218-ID image; its result cannot be credited to a compiler-only replay on the active image. A normal Linux relink now reuses the unchanged7,321-ID aggregate machine object, native definition and pinned kernel source while running fresh DWARF/storage preparation and final BTF deduplication before numeric ID resolution. [Pending setup](setup.csv).
+
+The source helper is frozen from committed main. Its complete retained SDK and modern pahole are borrowed from the same inputs used by U's successful relink; the smaller derived image alone lacks boot command sidecars, and system pahole1.25 is not substituted. No canonical IR/BTF/image is copied. Configuration comes from the same retained SDK; verifier instructions and budgets are not changed. Historical2,048 versus upstream256 remains explicit. No bootstrap, registration, per-function gain, whole-module admission, activation or timing is claimed yet.
+
+The full image, scheduler and BusyBox batches keep their existing inputs. The candidate remains unused until its actual ELF/BTF, native boundary, configuration and KVM registration are read back. Its host linker result remains a diagnostic until then. Raw commands, frozen-source revision, worker and compressed linker logs: `results/wk-btf-finalized-cpu-image-20261016T0307Z/`.

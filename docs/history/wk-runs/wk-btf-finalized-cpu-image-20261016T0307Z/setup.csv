@@ -1,0 +1,13 @@
+metric,value
+phase,native metadata relink running; no verification guest switch
+source_revision,3471d5793197a3f56c9e9b9dd3828349332ee31e
+kernel_pin,c863c7c01d700bc3bbb44de3354cec7c730fb950
+provider_native_registrations,7321
+current_rq_nominal_records,2
+current_task_struct_nominal_records,2
+new_image,pending
+bootstrap,pending
+BPF_compiler_calls,0
+KVM_calls,0
+canonical_inputs_copied,0
+controller_pid,188007
