@@ -1,0 +1,6 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+mmap_read_lock_maybe_expand,6,0,3,41264,41264,b730130a000000008540000030a10000
+mmap_read_lock_maybe_expand,17,0,3,41264,41264,b730130a000000008540000030a10000
+mmap_read_lock_maybe_expand,30,0,3,41264,41264,b730130a000000008540000030a10000
+mmap_read_lock_maybe_expand,36,0,3,41264,41264,b730130a000000008540000030a10000
+mmap_read_lock_maybe_expand,57,0,3,41264,41264,b730130a000000008540000030a10000

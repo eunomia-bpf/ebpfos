@@ -1,0 +1,15 @@
+arm,case,load_rc,cold_rc,expected_cold_rc,state,descriptor,closed,matched,manager_load_rc
+controls-before,unused-diagnostic-helper,0,-95,-95,-1,-1,-1,1,
+controls-before,direct-helper,0,-95,-95,-1,-1,-1,1,
+controls-before,callee-helper,0,-95,-95,-1,-1,-1,1,
+controls-before,safe-loop-callback,0,-95,-95,-1,-1,-1,1,
+controls-before,callback-helper,0,-95,-95,-1,-1,-1,1,
+controls-before,safe-address-callback,0,-95,-95,-1,-1,-1,1,
+controls-before,callback-address-helper,0,-95,-95,-1,-1,-1,1,
+controls-patched,unused-diagnostic-helper,0,0,0,0,11,0,1,0
+controls-patched,direct-helper,0,-95,-95,-1,-1,-1,1,0
+controls-patched,callee-helper,0,-95,-95,-1,-1,-1,1,0
+controls-patched,safe-loop-callback,0,0,0,0,11,0,1,0
+controls-patched,callback-helper,0,-95,-95,-1,-1,-1,1,0
+controls-patched,safe-address-callback,0,0,0,0,11,0,1,0
+controls-patched,callback-address-helper,0,-95,-95,-1,-1,-1,1,0

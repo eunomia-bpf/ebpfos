@@ -1,0 +1,8 @@
+path,bytes,sha256,scope
+results/rt-context8459-20261016-01/inputs.zip,94584308,324114ea9910baad1782b53d9fd2ff7afd110be5194c94417b1d0833651299c4,"all338 final graph/authority/IR triples,16 preceding candidate triples,actual five control input sets,source/runtime closure,manifests and executed recipes"
+results/rt-context8459-20261016-01/image-inputs.zip,5599426,e63d70713c4c3414e94aac872337da283c4e6ac4ed761c7fa278f941eeae4848,"actual changed entry source/object,preprocessed include closure,BTF,regenerated and obsolete initcall selectors,frozen relinker source"
+results/rt-context8459-20261016-01/original-SC-aggregate.o.gz,38402009,b719b771e2a01cdb085b8a3283a77a2f31892256f919ee9fea933e95669e9470,actual unmodified SC machine aggregate used as base
+results/rt-context8459-20261016-01/native-aggregate.o.gz,38328871,8764dafe43ecb1db63c30da5718dedd5a855042902e4415540ca0a0b8476a442,actual final SC plus changed RT machine aggregate
+results/rt-context8459-20261016-01/native-storage-source.bc.gz,64023424,d8b9ef72da581bca0305c36a24621591a4cabeafe58e8c82ee084b743e3c6030,actual original native storage-source IR used by image assembly
+results/rt-catalog8459-20261016-01/inputs.zip,239492061,c082b1059d17e897608cd9a2e9cc31bb574c310d7cded6a08066b4bc279dbb89,"unchanged compiler/SDK and runtime binaries,full readback"
+results/rt-catalog8459-20261016-01/image-inputs.zip,5186596,5b0e87c42f2d6c6eb0df73ffcb5b706a1cae36b807fb88e3d5ea88348cb4d513,preceding actual RT contract/binding headers and original shared assembly inputs

@@ -1,0 +1,4 @@
+role,path,sha256,bytes
+actual final ELF,results/rt-context8459-20261016-01/execution-image/vmlinux,3e8f9bd6039b42ed6ab74fd262930c0e6559782c1f153a1ed4dba92c3b842f7c,77327904
+actual boot image,results/rt-context8459-20261016-01/execution-image/bzImage,9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d,3437568
+preceding RT ELF,results/rt-catalog8459-20261016-01/execution-image/vmlinux,5ed9d92306ca707c79107978731e763073c890a0d94a661dda0dd93a9d2f5514,77326464

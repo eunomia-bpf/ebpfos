@@ -1,0 +1,6 @@
+stage,observation,correction,evidence,switches
+host image input restore,archived source overwrote patched C,interrupt only owned obsolete host assembly;restore exact patch after all archives,host-source-correction/;host-source-interrupt.json.gz,0
+initial cold negative control,stock fixups inlined map lookup;all inactive controls opened,use retained helper call and both inlined/address callbacks,controls-inlined-map-diagnostic/,0
+first patched image,stale line318 initcall selector omitted line352 runtime registration;manager EACCES,Linux generate_initcall_order.pl on actual changed object,controls/controls-missing-initcall/;initcall-build-commands.json.gz,0
+post-run class reader,intake linked column precedes publication;assertion stopped reader,join final linked.csv and entry-byte receipts,class-readback-first-refusal.txt.gz,0
+instruction attribution,coverage assertion found native return jump224 absent,include it in success-return group;all249/98 offsets covered,scripts/rt-context8459-attribution.py in inputs.zip,0

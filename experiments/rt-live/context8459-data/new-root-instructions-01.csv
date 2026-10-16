@@ -1,0 +1,1904 @@
+function,form,offset,bytes,instruction
+arch_pick_mmap_layout,jit,0,f30f1efa,endbr64
+arch_pick_mmap_layout,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+arch_pick_mmap_layout,jit,9,0f1f00,nopl   (%rax)
+arch_pick_mmap_layout,jit,12,55,push   %rbp
+arch_pick_mmap_layout,jit,13,4889e5,"mov    %rsp,%rbp"
+arch_pick_mmap_layout,jit,16,f30f1efa,endbr64
+arch_pick_mmap_layout,jit,20,53,push   %rbx
+arch_pick_mmap_layout,jit,21,4155,push   %r13
+arch_pick_mmap_layout,jit,23,4156,push   %r14
+arch_pick_mmap_layout,jit,25,4157,push   %r15
+arch_pick_mmap_layout,jit,27,4989f5,"mov    %rsi,%r13"
+arch_pick_mmap_layout,jit,30,4889fb,"mov    %rdi,%rbx"
+arch_pick_mmap_layout,jit,33,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+arch_pick_mmap_layout,jit,42,4989c6,"mov    %rax,%r14"
+arch_pick_mmap_layout,jit,45,48c7c7dcfc2282,"mov    $0xffffffff8222fcdc,%rdi"
+arch_pick_mmap_layout,jit,52,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+arch_pick_mmap_layout,jit,59,4989fb,"mov    %rdi,%r11"
+arch_pick_mmap_layout,jit,62,4d29d3,"sub    %r10,%r11"
+arch_pick_mmap_layout,jit,65,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+arch_pick_mmap_layout,jit,75,4d39d3,"cmp    %r10,%r11"
+arch_pick_mmap_layout,jit,78,7704,ja     0xffffffffa003d964
+arch_pick_mmap_layout,jit,80,31ff,"xor    %edi,%edi"
+arch_pick_mmap_layout,jit,82,eb03,jmp    0xffffffffa003d967
+arch_pick_mmap_layout,jit,84,8b7f00,"mov    0x0(%rdi),%edi"
+arch_pick_mmap_layout,jit,87,418b9600040000,"mov    0x400(%r14),%edx"
+arch_pick_mmap_layout,jit,94,81e200002000,"and    $0x200000,%edx"
+arch_pick_mmap_layout,jit,100,09fa,"or     %edi,%edx"
+arch_pick_mmap_layout,jit,102,be01000000,"mov    $0x1,%esi"
+arch_pick_mmap_layout,jit,107,85d2,"test   %edx,%edx"
+arch_pick_mmap_layout,jit,109,7402,je     0xffffffffa003d981
+arch_pick_mmap_layout,jit,111,31f6,"xor    %esi,%esi"
+arch_pick_mmap_layout,jit,113,4885db,"test   %rbx,%rbx"
+arch_pick_mmap_layout,jit,116,7502,jne    0xffffffffa003d988
+arch_pick_mmap_layout,jit,118,0f0b,ud2
+arch_pick_mmap_layout,jit,120,4889df,"mov    %rbx,%rdi"
+arch_pick_mmap_layout,jit,123,4881c773040000,"add    $0x473,%rdi"
+arch_pick_mmap_layout,jit,130,83e601,"and    $0x1,%esi"
+arch_pick_mmap_layout,jit,133,85f6,"test   %esi,%esi"
+arch_pick_mmap_layout,jit,135,7515,jne    0xffffffffa003d9ae
+arch_pick_mmap_layout,jit,137,be7f000000,"mov    $0x7f,%esi"
+arch_pick_mmap_layout,jit,142,f0402037,"lock and %sil,(%rdi)"
+arch_pick_mmap_layout,jit,146,ba00000000,"mov    $0x0,%edx"
+arch_pick_mmap_layout,jit,151,b800000000,"mov    $0x0,%eax"
+arch_pick_mmap_layout,jit,156,eb13,jmp    0xffffffffa003d9c1
+arch_pick_mmap_layout,jit,158,be80000000,"mov    $0x80,%esi"
+arch_pick_mmap_layout,jit,163,f0400837,"lock or %sil,(%rdi)"
+arch_pick_mmap_layout,jit,167,ba00000000,"mov    $0x0,%edx"
+arch_pick_mmap_layout,jit,172,b800000000,"mov    $0x0,%eax"
+arch_pick_mmap_layout,jit,177,31c0,"xor    %eax,%eax"
+arch_pick_mmap_layout,jit,179,418b7e2c,"mov    0x2c(%r14),%edi"
+arch_pick_mmap_layout,jit,183,81e700004000,"and    $0x400000,%edi"
+arch_pick_mmap_layout,jit,189,85ff,"test   %edi,%edi"
+arch_pick_mmap_layout,jit,191,7446,je     0xffffffffa003da17
+arch_pick_mmap_layout,jit,193,48c7c710c50e82,"mov    $0xffffffff820ec510,%rdi"
+arch_pick_mmap_layout,jit,200,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+arch_pick_mmap_layout,jit,207,4989fb,"mov    %rdi,%r11"
+arch_pick_mmap_layout,jit,210,4d29d3,"sub    %r10,%r11"
+arch_pick_mmap_layout,jit,213,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+arch_pick_mmap_layout,jit,223,4d39d3,"cmp    %r10,%r11"
+arch_pick_mmap_layout,jit,226,7704,ja     0xffffffffa003d9f8
+arch_pick_mmap_layout,jit,228,31ff,"xor    %edi,%edi"
+arch_pick_mmap_layout,jit,230,eb03,jmp    0xffffffffa003d9fb
+arch_pick_mmap_layout,jit,232,8b7f00,"mov    0x0(%rdi),%edi"
+arch_pick_mmap_layout,jit,235,49c7c7ffffffff,"mov    $0xffffffffffffffff,%r15"
+arch_pick_mmap_layout,jit,242,c442c1f7ff,"shlx   %rdi,%r15,%r15"
+arch_pick_mmap_layout,jit,247,4983f7ff,"xor    $0xffffffffffffffff,%r15"
+arch_pick_mmap_layout,jit,251,e8102f28e1,call   0xffffffff812c0920
+arch_pick_mmap_layout,jit,256,4c21f8,"and    %r15,%rax"
+arch_pick_mmap_layout,jit,259,48c1e00c,"shl    $0xc,%rax"
+arch_pick_mmap_layout,jit,263,48be00b0aaaaaa2a0000,"movabs $0x2aaaaaaab000,%rsi"
+arch_pick_mmap_layout,jit,273,4889c7,"mov    %rax,%rdi"
+arch_pick_mmap_layout,jit,276,4801f7,"add    %rsi,%rdi"
+arch_pick_mmap_layout,jit,279,48897b58,"mov    %rdi,0x58(%rbx)"
+arch_pick_mmap_layout,jit,283,48c7c6dcfc2282,"mov    $0xffffffff8222fcdc,%rsi"
+arch_pick_mmap_layout,jit,290,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+arch_pick_mmap_layout,jit,297,4989f3,"mov    %rsi,%r11"
+arch_pick_mmap_layout,jit,300,4d29d3,"sub    %r10,%r11"
+arch_pick_mmap_layout,jit,303,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+arch_pick_mmap_layout,jit,313,4d39d3,"cmp    %r10,%r11"
+arch_pick_mmap_layout,jit,316,7704,ja     0xffffffffa003da52
+arch_pick_mmap_layout,jit,318,31f6,"xor    %esi,%esi"
+arch_pick_mmap_layout,jit,320,eb03,jmp    0xffffffffa003da55
+arch_pick_mmap_layout,jit,322,8b7600,"mov    0x0(%rsi),%esi"
+arch_pick_mmap_layout,jit,325,418b9600040000,"mov    0x400(%r14),%edx"
+arch_pick_mmap_layout,jit,332,81e200002000,"and    $0x200000,%edx"
+arch_pick_mmap_layout,jit,338,09f2,"or     %esi,%edx"
+arch_pick_mmap_layout,jit,340,85d2,"test   %edx,%edx"
+arch_pick_mmap_layout,jit,342,0f85bc000000,jne    0xffffffffa003db28
+arch_pick_mmap_layout,jit,348,4d85ed,"test   %r13,%r13"
+arch_pick_mmap_layout,jit,351,7502,jne    0xffffffffa003da73
+arch_pick_mmap_layout,jit,353,0f0b,ud2
+arch_pick_mmap_layout,jit,355,418b7e2c,"mov    0x2c(%r14),%edi"
+arch_pick_mmap_layout,jit,359,81e700004000,"and    $0x400000,%edi"
+arch_pick_mmap_layout,jit,365,31f6,"xor    %esi,%esi"
+arch_pick_mmap_layout,jit,367,85ff,"test   %edi,%edi"
+arch_pick_mmap_layout,jit,369,740a,je     0xffffffffa003da8d
+arch_pick_mmap_layout,jit,371,48be00f0ffff03000000,"movabs $0x3fffff000,%rsi"
+arch_pick_mmap_layout,jit,381,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+arch_pick_mmap_layout,jit,388,4d89eb,"mov    %r13,%r11"
+arch_pick_mmap_layout,jit,391,4d29d3,"sub    %r10,%r11"
+arch_pick_mmap_layout,jit,394,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+arch_pick_mmap_layout,jit,404,4d39d3,"cmp    %r10,%r11"
+arch_pick_mmap_layout,jit,407,7704,ja     0xffffffffa003daad
+arch_pick_mmap_layout,jit,409,31d2,"xor    %edx,%edx"
+arch_pick_mmap_layout,jit,411,eb04,jmp    0xffffffffa003dab1
+arch_pick_mmap_layout,jit,413,498b5500,"mov    0x0(%r13),%rdx"
+arch_pick_mmap_layout,jit,417,48c7c770520c82,"mov    $0xffffffff820c5270,%rdi"
+arch_pick_mmap_layout,jit,424,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+arch_pick_mmap_layout,jit,431,4989fb,"mov    %rdi,%r11"
+arch_pick_mmap_layout,jit,434,4d29d3,"sub    %r10,%r11"
+arch_pick_mmap_layout,jit,437,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+arch_pick_mmap_layout,jit,447,4d39d3,"cmp    %r10,%r11"
+arch_pick_mmap_layout,jit,450,7704,ja     0xffffffffa003dad8
+arch_pick_mmap_layout,jit,452,31ff,"xor    %edi,%edi"
+arch_pick_mmap_layout,jit,454,eb04,jmp    0xffffffffa003dadc
+arch_pick_mmap_layout,jit,456,488b7f00,"mov    0x0(%rdi),%rdi"
+arch_pick_mmap_layout,jit,460,4801d7,"add    %rdx,%rdi"
+arch_pick_mmap_layout,jit,463,4801f7,"add    %rsi,%rdi"
+arch_pick_mmap_layout,jit,466,4839d7,"cmp    %rdx,%rdi"
+arch_pick_mmap_layout,jit,469,7703,ja     0xffffffffa003daea
+arch_pick_mmap_layout,jit,471,4889d7,"mov    %rdx,%rdi"
+arch_pick_mmap_layout,jit,474,4881ff00000008,"cmp    $0x8000000,%rdi"
+arch_pick_mmap_layout,jit,481,7705,ja     0xffffffffa003daf8
+arch_pick_mmap_layout,jit,483,bf00000008,"mov    $0x8000000,%edi"
+arch_pick_mmap_layout,jit,488,48be529daaaaaa6a0000,"movabs $0x6aaaaaaa9d52,%rsi"
+arch_pick_mmap_layout,jit,498,4839f7,"cmp    %rsi,%rdi"
+arch_pick_mmap_layout,jit,501,720a,jb     0xffffffffa003db11
+arch_pick_mmap_layout,jit,503,48bf529daaaaaa6a0000,"movabs $0x6aaaaaaa9d52,%rdi"
+arch_pick_mmap_layout,jit,513,4801f8,"add    %rdi,%rax"
+arch_pick_mmap_layout,jit,516,48bfffffffffff7f0000,"movabs $0x7fffffffffff,%rdi"
+arch_pick_mmap_layout,jit,526,4829c7,"sub    %rax,%rdi"
+arch_pick_mmap_layout,jit,529,4881e700f0ffff,"and    $0xfffffffffffff000,%rdi"
+arch_pick_mmap_layout,jit,536,48897b50,"mov    %rdi,0x50(%rbx)"
+arch_pick_mmap_layout,jit,540,415f,pop    %r15
+arch_pick_mmap_layout,jit,542,415e,pop    %r14
+arch_pick_mmap_layout,jit,544,415d,pop    %r13
+arch_pick_mmap_layout,jit,546,5b,pop    %rbx
+arch_pick_mmap_layout,jit,547,c9,leave
+arch_pick_mmap_layout,jit,548,c3,ret
+arch_pick_mmap_layout,native,0,f30f1efa,endbr64
+arch_pick_mmap_layout,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+arch_pick_mmap_layout,native,9,55,push   %rbp
+arch_pick_mmap_layout,native,10,4157,push   %r15
+arch_pick_mmap_layout,native,12,4156,push   %r14
+arch_pick_mmap_layout,native,14,53,push   %rbx
+arch_pick_mmap_layout,native,15,4989f6,"mov    %rsi,%r14"
+arch_pick_mmap_layout,native,18,4889fb,"mov    %rdi,%rbx"
+arch_pick_mmap_layout,native,21,654c8b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%r15"
+arch_pick_mmap_layout,native,30,b800002000,"mov    $0x200000,%eax"
+arch_pick_mmap_layout,native,35,41238700040000,"and    0x400(%r15),%eax"
+arch_pick_mmap_layout,native,42,0b054c27e500,"or     0xe5274c(%rip),%eax        # ffffffff8222fcdc <sysctl_legacy_va_layout>"
+arch_pick_mmap_layout,native,48,750a,jne    ffffffff813dd59c <arch_pick_mmap_layout+0x3c>
+arch_pick_mmap_layout,native,50,f0808b7304000080,"lock orb $0x80,0x473(%rbx)"
+arch_pick_mmap_layout,native,58,eb08,jmp    ffffffff813dd5a4 <arch_pick_mmap_layout+0x44>
+arch_pick_mmap_layout,native,60,f080a3730400007f,"lock andb $0x7f,0x473(%rbx)"
+arch_pick_mmap_layout,native,68,41f6472e40,"testb  $0x40,0x2e(%r15)"
+arch_pick_mmap_layout,native,73,7504,jne    ffffffff813dd5af <arch_pick_mmap_layout+0x4f>
+arch_pick_mmap_layout,native,75,31d2,"xor    %edx,%edx"
+arch_pick_mmap_layout,native,77,eb22,jmp    ffffffff813dd5d1 <arch_pick_mmap_layout+0x71>
+arch_pick_mmap_layout,native,79,408a2d5aefd000,"mov    0xd0ef5a(%rip),%bpl        # ffffffff820ec510 <mmap_rnd_bits>"
+arch_pick_mmap_layout,native,86,e86533eeff,call   ffffffff812c0920 <get_random_u64>
+arch_pick_mmap_layout,native,91,48c7c2ffffffff,"mov    $0xffffffffffffffff,%rdx"
+arch_pick_mmap_layout,native,98,89e9,"mov    %ebp,%ecx"
+arch_pick_mmap_layout,native,100,48d3e2,"shl    %cl,%rdx"
+arch_pick_mmap_layout,native,103,48f7d2,not    %rdx
+arch_pick_mmap_layout,native,106,4821c2,"and    %rax,%rdx"
+arch_pick_mmap_layout,native,109,48c1e20c,"shl    $0xc,%rdx"
+arch_pick_mmap_layout,native,113,48b800b0aaaaaa2a0000,"movabs $0x2aaaaaaab000,%rax"
+arch_pick_mmap_layout,native,123,4801d0,"add    %rdx,%rax"
+arch_pick_mmap_layout,native,126,48894358,"mov    %rax,0x58(%rbx)"
+arch_pick_mmap_layout,native,130,b900002000,"mov    $0x200000,%ecx"
+arch_pick_mmap_layout,native,135,41238f00040000,"and    0x400(%r15),%ecx"
+arch_pick_mmap_layout,native,142,0b0de826e500,"or     0xe526e8(%rip),%ecx        # ffffffff8222fcdc <sysctl_legacy_va_layout>"
+arch_pick_mmap_layout,native,148,7561,jne    ffffffff813dd657 <arch_pick_mmap_layout+0xf7>
+arch_pick_mmap_layout,native,150,498b06,"mov    (%r14),%rax"
+arch_pick_mmap_layout,native,153,488b0d707cce00,"mov    0xce7c70(%rip),%rcx        # ffffffff820c5270 <stack_guard_gap>"
+arch_pick_mmap_layout,native,160,4801c1,"add    %rax,%rcx"
+arch_pick_mmap_layout,native,163,48be00f0ffff03000000,"movabs $0x3fffff000,%rsi"
+arch_pick_mmap_layout,native,173,4801ce,"add    %rcx,%rsi"
+arch_pick_mmap_layout,native,176,41f6472e40,"testb  $0x40,0x2e(%r15)"
+arch_pick_mmap_layout,native,181,480f44f1,"cmove  %rcx,%rsi"
+arch_pick_mmap_layout,native,185,4839c6,"cmp    %rax,%rsi"
+arch_pick_mmap_layout,native,188,480f46f0,"cmovbe %rax,%rsi"
+arch_pick_mmap_layout,native,192,4881fe01000008,"cmp    $0x8000001,%rsi"
+arch_pick_mmap_layout,native,199,b800000008,"mov    $0x8000000,%eax"
+arch_pick_mmap_layout,native,204,480f43c6,"cmovae %rsi,%rax"
+arch_pick_mmap_layout,native,208,48b9529daaaaaa6a0000,"movabs $0x6aaaaaaa9d52,%rcx"
+arch_pick_mmap_layout,native,218,4839c8,"cmp    %rcx,%rax"
+arch_pick_mmap_layout,native,221,480f43c1,"cmovae %rcx,%rax"
+arch_pick_mmap_layout,native,225,4801c2,"add    %rax,%rdx"
+arch_pick_mmap_layout,native,228,48b8ffffffffff7f0000,"movabs $0x7fffffffffff,%rax"
+arch_pick_mmap_layout,native,238,4829d0,"sub    %rdx,%rax"
+arch_pick_mmap_layout,native,241,482500f0ffff,"and    $0xfffffffffffff000,%rax"
+arch_pick_mmap_layout,native,247,48894350,"mov    %rax,0x50(%rbx)"
+arch_pick_mmap_layout,native,251,5b,pop    %rbx
+arch_pick_mmap_layout,native,252,415e,pop    %r14
+arch_pick_mmap_layout,native,254,415f,pop    %r15
+arch_pick_mmap_layout,native,256,5d,pop    %rbp
+arch_pick_mmap_layout,native,257,c3,ret
+atime_needs_update,jit,0,f30f1efa,endbr64
+atime_needs_update,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+atime_needs_update,jit,9,0f1f00,nopl   (%rax)
+atime_needs_update,jit,12,55,push   %rbp
+atime_needs_update,jit,13,4889e5,"mov    %rsp,%rbp"
+atime_needs_update,jit,16,f30f1efa,endbr64
+atime_needs_update,jit,20,4881ec18000000,"sub    $0x18,%rsp"
+atime_needs_update,jit,27,53,push   %rbx
+atime_needs_update,jit,28,4155,push   %r13
+atime_needs_update,jit,30,4156,push   %r14
+atime_needs_update,jit,32,4157,push   %r15
+atime_needs_update,jit,34,4989f5,"mov    %rsi,%r13"
+atime_needs_update,jit,37,e866020000,call   0xffffffffa003e520
+atime_needs_update,jit,42,4989c6,"mov    %rax,%r14"
+atime_needs_update,jit,45,4d85ed,"test   %r13,%r13"
+atime_needs_update,jit,48,7502,jne    0xffffffffa003e2c4
+atime_needs_update,jit,50,0f0b,ud2
+atime_needs_update,jit,52,31db,"xor    %ebx,%ebx"
+atime_needs_update,jit,54,418b7d04,"mov    0x4(%r13),%edi"
+atime_needs_update,jit,58,83e702,"and    $0x2,%edi"
+atime_needs_update,jit,61,85ff,"test   %edi,%edi"
+atime_needs_update,jit,63,0f85ca010000,jne    0xffffffffa003e49f
+atime_needs_update,jit,69,4d85f6,"test   %r14,%r14"
+atime_needs_update,jit,72,7502,jne    0xffffffffa003e2dc
+atime_needs_update,jit,74,0f0b,ud2
+atime_needs_update,jit,76,4c89f7,"mov    %r14,%rdi"
+atime_needs_update,jit,79,4883c718,"add    $0x18,%rdi"
+atime_needs_update,jit,83,e8b4020000,call   0xffffffffa003e59c
+atime_needs_update,jit,88,418b7d08,"mov    0x8(%r13),%edi"
+atime_needs_update,jit,92,beffffffff,"mov    $0xffffffff,%esi"
+atime_needs_update,jit,97,48c7c2f8a20c82,"mov    $0xffffffff820ca2f8,%rdx"
+atime_needs_update,jit,104,4839d0,"cmp    %rdx,%rax"
+atime_needs_update,jit,107,7402,je     0xffffffffa003e2ff
+atime_needs_update,jit,109,89fe,"mov    %edi,%esi"
+atime_needs_update,jit,111,48c7c280600d82,"mov    $0xffffffff820d6080,%rdx"
+atime_needs_update,jit,118,4839d0,"cmp    %rdx,%rax"
+atime_needs_update,jit,121,7402,je     0xffffffffa003e30d
+atime_needs_update,jit,123,89f7,"mov    %esi,%edi"
+atime_needs_update,jit,125,83ffff,"cmp    $0xffffffff,%edi"
+atime_needs_update,jit,128,0f8489010000,je     0xffffffffa003e49f
+atime_needs_update,jit,134,418b7d0c,"mov    0xc(%r13),%edi"
+atime_needs_update,jit,138,beffffffff,"mov    $0xffffffff,%esi"
+atime_needs_update,jit,143,48c7c2f8a20c82,"mov    $0xffffffff820ca2f8,%rdx"
+atime_needs_update,jit,150,4839d0,"cmp    %rdx,%rax"
+atime_needs_update,jit,153,7402,je     0xffffffffa003e32d
+atime_needs_update,jit,155,89fe,"mov    %edi,%esi"
+atime_needs_update,jit,157,48c7c280600d82,"mov    $0xffffffff820d6080,%rdx"
+atime_needs_update,jit,164,4839d0,"cmp    %rdx,%rax"
+atime_needs_update,jit,167,7402,je     0xffffffffa003e33b
+atime_needs_update,jit,169,89f7,"mov    %esi,%edi"
+atime_needs_update,jit,171,83ffff,"cmp    $0xffffffff,%edi"
+atime_needs_update,jit,174,0f845b010000,je     0xffffffffa003e49f
+atime_needs_update,jit,180,498b7d18,"mov    0x18(%r13),%rdi"
+atime_needs_update,jit,184,4885ff,"test   %rdi,%rdi"
+atime_needs_update,jit,187,7502,jne    0xffffffffa003e34f
+atime_needs_update,jit,189,0f0b,ud2
+atime_needs_update,jit,191,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+atime_needs_update,jit,198,4989fb,"mov    %rdi,%r11"
+atime_needs_update,jit,201,4981c350000000,"add    $0x50,%r11"
+atime_needs_update,jit,208,4d29d3,"sub    %r10,%r11"
+atime_needs_update,jit,211,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+atime_needs_update,jit,221,4d39d3,"cmp    %r10,%r11"
+atime_needs_update,jit,224,7704,ja     0xffffffffa003e376
+atime_needs_update,jit,226,31ff,"xor    %edi,%edi"
+atime_needs_update,jit,228,eb04,jmp    0xffffffffa003e37a
+atime_needs_update,jit,230,488b7f50,"mov    0x50(%rdi),%rdi"
+atime_needs_update,jit,234,4889fe,"mov    %rdi,%rsi"
+atime_needs_update,jit,237,4881e601040000,"and    $0x401,%rsi"
+atime_needs_update,jit,244,4885f6,"test   %rsi,%rsi"
+atime_needs_update,jit,247,0f8512010000,jne    0xffffffffa003e49f
+atime_needs_update,jit,253,4881e700080000,"and    $0x800,%rdi"
+atime_needs_update,jit,260,4885ff,"test   %rdi,%rdi"
+atime_needs_update,jit,263,7417,je     0xffffffffa003e3b0
+atime_needs_update,jit,265,490fb77d00,"movzwq 0x0(%r13),%rdi"
+atime_needs_update,jit,270,81e700f00000,"and    $0xf000,%edi"
+atime_needs_update,jit,276,81ff00400000,"cmp    $0x4000,%edi"
+atime_needs_update,jit,282,0f84ef000000,je     0xffffffffa003e49f
+atime_needs_update,jit,288,4983c610,"add    $0x10,%r14"
+atime_needs_update,jit,292,4c89f7,"mov    %r14,%rdi"
+atime_needs_update,jit,295,e854020000,call   0xffffffffa003e610
+atime_needs_update,jit,300,89c7,"mov    %eax,%edi"
+atime_needs_update,jit,302,83e708,"and    $0x8,%edi"
+atime_needs_update,jit,305,85ff,"test   %edi,%edi"
+atime_needs_update,jit,307,0f85d6000000,jne    0xffffffffa003e49f
+atime_needs_update,jit,313,83e010,"and    $0x10,%eax"
+atime_needs_update,jit,316,85c0,"test   %eax,%eax"
+atime_needs_update,jit,318,7417,je     0xffffffffa003e3e7
+atime_needs_update,jit,320,490fb77d00,"movzwq 0x0(%r13),%rdi"
+atime_needs_update,jit,325,81e700f00000,"and    $0xf000,%edi"
+atime_needs_update,jit,331,81ff00400000,"cmp    $0x4000,%edi"
+atime_needs_update,jit,337,0f84b8000000,je     0xffffffffa003e49f
+atime_needs_update,jit,343,48c745f800000000,"movq   $0x0,-0x8(%rbp)"
+atime_needs_update,jit,351,48c745f000000000,"movq   $0x0,-0x10(%rbp)"
+atime_needs_update,jit,359,4889ee,"mov    %rbp,%rsi"
+atime_needs_update,jit,362,4883c6f0,"add    $0xfffffffffffffff0,%rsi"
+atime_needs_update,jit,366,4c89ef,"mov    %r13,%rdi"
+atime_needs_update,jit,369,e8fabd30e1,call   0xffffffff8134a200
+atime_needs_update,jit,374,488b7df8,"mov    -0x8(%rbp),%rdi"
+atime_needs_update,jit,378,48897de8,"mov    %rdi,-0x18(%rbp)"
+atime_needs_update,jit,382,4c8b7df0,"mov    -0x10(%rbp),%r15"
+atime_needs_update,jit,386,4c89f7,"mov    %r14,%rdi"
+atime_needs_update,jit,389,e8f6010000,call   0xffffffffa003e610
+atime_needs_update,jit,394,498b7d40,"mov    0x40(%r13),%rdi"
+atime_needs_update,jit,398,418b7558,"mov    0x58(%r13),%esi"
+atime_needs_update,jit,402,83e020,"and    $0x20,%eax"
+atime_needs_update,jit,405,85c0,"test   %eax,%eax"
+atime_needs_update,jit,407,7458,je     0xffffffffa003e481
+atime_needs_update,jit,409,498b5548,"mov    0x48(%r13),%rdx"
+atime_needs_update,jit,413,4839fa,"cmp    %rdi,%rdx"
+atime_needs_update,jit,416,7c10,jl     0xffffffffa003e442
+atime_needs_update,jit,418,4839fa,"cmp    %rdi,%rdx"
+atime_needs_update,jit,421,7f4a,jg     0xffffffffa003e481
+atime_needs_update,jit,423,418b555c,"mov    0x5c(%r13),%edx"
+atime_needs_update,jit,427,29f2,"sub    %esi,%edx"
+atime_needs_update,jit,429,83faff,"cmp    $0xffffffff,%edx"
+atime_needs_update,jit,432,7f3f,jg     0xffffffffa003e481
+atime_needs_update,jit,434,498b5550,"mov    0x50(%r13),%rdx"
+atime_needs_update,jit,438,4839fa,"cmp    %rdi,%rdx"
+atime_needs_update,jit,441,7c27,jl     0xffffffffa003e472
+atime_needs_update,jit,443,4839fa,"cmp    %rdi,%rdx"
+atime_needs_update,jit,446,7f31,jg     0xffffffffa003e481
+atime_needs_update,jit,448,418b5560,"mov    0x60(%r13),%edx"
+atime_needs_update,jit,452,81e2ffffff7f,"and    $0x7fffffff,%edx"
+atime_needs_update,jit,458,29f2,"sub    %esi,%edx"
+atime_needs_update,jit,460,83faff,"cmp    $0xffffffff,%edx"
+atime_needs_update,jit,463,7f20,jg     0xffffffffa003e481
+atime_needs_update,jit,465,4c89fa,"mov    %r15,%rdx"
+atime_needs_update,jit,468,4829fa,"sub    %rdi,%rdx"
+atime_needs_update,jit,471,4881fa7f510100,"cmp    $0x1517f,%rdx"
+atime_needs_update,jit,478,7f11,jg     0xffffffffa003e481
+atime_needs_update,jit,480,eb2d,jmp    0xffffffffa003e49f
+atime_needs_update,jit,482,4c89fa,"mov    %r15,%rdx"
+atime_needs_update,jit,485,4829fa,"sub    %rdi,%rdx"
+atime_needs_update,jit,488,4881fa80510100,"cmp    $0x15180,%rdx"
+atime_needs_update,jit,495,7c1e,jl     0xffffffffa003e49f
+atime_needs_update,jit,497,bb01000000,"mov    $0x1,%ebx"
+atime_needs_update,jit,502,ba01000000,"mov    $0x1,%edx"
+atime_needs_update,jit,507,488b4de8,"mov    -0x18(%rbp),%rcx"
+atime_needs_update,jit,511,4839f1,"cmp    %rsi,%rcx"
+atime_needs_update,jit,514,7502,jne    0xffffffffa003e496
+atime_needs_update,jit,516,31d2,"xor    %edx,%edx"
+atime_needs_update,jit,518,4939ff,"cmp    %rdi,%r15"
+atime_needs_update,jit,521,7502,jne    0xffffffffa003e49d
+atime_needs_update,jit,523,31db,"xor    %ebx,%ebx"
+atime_needs_update,jit,525,09d3,"or     %edx,%ebx"
+atime_needs_update,jit,527,83e301,"and    $0x1,%ebx"
+atime_needs_update,jit,530,89d8,"mov    %ebx,%eax"
+atime_needs_update,jit,532,415f,pop    %r15
+atime_needs_update,jit,534,415e,pop    %r14
+atime_needs_update,jit,536,415d,pop    %r13
+atime_needs_update,jit,538,5b,pop    %rbx
+atime_needs_update,jit,539,c9,leave
+atime_needs_update,jit,540,c3,ret
+atime_needs_update,native,0,f30f1efa,endbr64
+atime_needs_update,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+atime_needs_update,native,9,f6460402,"testb  $0x2,0x4(%rsi)"
+atime_needs_update,native,13,755d,jne    ffffffff812ad6ac <atime_needs_update+0x6c>
+atime_needs_update,native,15,4156,push   %r14
+atime_needs_update,native,17,53,push   %rbx
+atime_needs_update,native,18,4889f3,"mov    %rsi,%rbx"
+atime_needs_update,native,21,4c8b37,"mov    (%rdi),%r14"
+atime_needs_update,native,24,498b4618,"mov    0x18(%r14),%rax"
+atime_needs_update,native,28,8b5608,"mov    0x8(%rsi),%edx"
+atime_needs_update,native,31,483df8a20c82,"cmp    $0xffffffff820ca2f8,%rax"
+atime_needs_update,native,37,b9ffffffff,"mov    $0xffffffff,%ecx"
+atime_needs_update,native,42,89d6,"mov    %edx,%esi"
+atime_needs_update,native,44,0f44f1,"cmove  %ecx,%esi"
+atime_needs_update,native,47,483d80600d82,"cmp    $0xffffffff820d6080,%rax"
+atime_needs_update,native,53,0f44f2,"cmove  %edx,%esi"
+atime_needs_update,native,56,83feff,"cmp    $0xffffffff,%esi"
+atime_needs_update,native,59,7429,je     ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,61,483df8a20c82,"cmp    $0xffffffff820ca2f8,%rax"
+atime_needs_update,native,67,8b530c,"mov    0xc(%rbx),%edx"
+atime_needs_update,native,70,0f45ca,"cmovne %edx,%ecx"
+atime_needs_update,native,73,483d80600d82,"cmp    $0xffffffff820d6080,%rax"
+atime_needs_update,native,79,0f44ca,"cmove  %edx,%ecx"
+atime_needs_update,native,82,83f9ff,"cmp    $0xffffffff,%ecx"
+atime_needs_update,native,85,740f,je     ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,87,488b4318,"mov    0x18(%rbx),%rax"
+atime_needs_update,native,91,488b4050,"mov    0x50(%rax),%rax"
+atime_needs_update,native,95,a901040000,"test   $0x401,%eax"
+atime_needs_update,native,100,7409,je     ffffffff812ad6af <atime_needs_update+0x6f>
+atime_needs_update,native,102,31c0,"xor    %eax,%eax"
+atime_needs_update,native,104,5b,pop    %rbx
+atime_needs_update,native,105,415e,pop    %r14
+atime_needs_update,native,107,c3,ret
+atime_needs_update,native,108,31c0,"xor    %eax,%eax"
+atime_needs_update,native,110,c3,ret
+atime_needs_update,native,111,0fbae00b,"bt     $0xb,%eax"
+atime_needs_update,native,115,730f,jae    ffffffff812ad6c4 <atime_needs_update+0x84>
+atime_needs_update,native,117,0fb703,"movzwl (%rbx),%eax"
+atime_needs_update,native,120,2500f00000,"and    $0xf000,%eax"
+atime_needs_update,native,125,3d00400000,"cmp    $0x4000,%eax"
+atime_needs_update,native,130,74e2,je     ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,132,418b4610,"mov    0x10(%r14),%eax"
+atime_needs_update,native,136,a808,"test   $0x8,%al"
+atime_needs_update,native,138,75da,jne    ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,140,a810,"test   $0x10,%al"
+atime_needs_update,native,142,740f,je     ffffffff812ad6df <atime_needs_update+0x9f>
+atime_needs_update,native,144,0fb703,"movzwl (%rbx),%eax"
+atime_needs_update,native,147,2500f00000,"and    $0xf000,%eax"
+atime_needs_update,native,152,3d00400000,"cmp    $0x4000,%eax"
+atime_needs_update,native,157,74c7,je     ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,159,4889df,"mov    %rbx,%rdi"
+atime_needs_update,native,162,e809f5faff,call   ffffffff8125cbf0 <current_time>
+atime_needs_update,native,167,41f6461020,"testb  $0x20,0x10(%r14)"
+atime_needs_update,native,172,488b7340,"mov    0x40(%rbx),%rsi"
+atime_needs_update,native,176,8b4b58,"mov    0x58(%rbx),%ecx"
+atime_needs_update,native,179,750e,jne    ffffffff812ad703 <atime_needs_update+0xc3>
+atime_needs_update,native,181,4831f0,"xor    %rsi,%rax"
+atime_needs_update,native,184,4831ca,"xor    %rcx,%rdx"
+atime_needs_update,native,187,4809c2,"or     %rax,%rdx"
+atime_needs_update,native,190,0f95c0,setne  %al
+atime_needs_update,native,193,eba5,jmp    ffffffff812ad6a8 <atime_needs_update+0x68>
+atime_needs_update,native,195,488b7b48,"mov    0x48(%rbx),%rdi"
+atime_needs_update,native,199,4839f7,"cmp    %rsi,%rdi"
+atime_needs_update,native,202,7c09,jl     ffffffff812ad715 <atime_needs_update+0xd5>
+atime_needs_update,native,204,7fe7,jg     ffffffff812ad6f5 <atime_needs_update+0xb5>
+atime_needs_update,native,206,8b7b5c,"mov    0x5c(%rbx),%edi"
+atime_needs_update,native,209,29cf,"sub    %ecx,%edi"
+atime_needs_update,native,211,79e0,jns    ffffffff812ad6f5 <atime_needs_update+0xb5>
+atime_needs_update,native,213,488b7b50,"mov    0x50(%rbx),%rdi"
+atime_needs_update,native,217,4839f7,"cmp    %rsi,%rdi"
+atime_needs_update,native,220,7d15,jge    ffffffff812ad733 <atime_needs_update+0xf3>
+atime_needs_update,native,222,4889c7,"mov    %rax,%rdi"
+atime_needs_update,native,225,4829f7,"sub    %rsi,%rdi"
+atime_needs_update,native,228,4881ff80510100,"cmp    $0x15180,%rdi"
+atime_needs_update,native,235,0f8c75ffffff,jl     ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,241,ebc2,jmp    ffffffff812ad6f5 <atime_needs_update+0xb5>
+atime_needs_update,native,243,7fc0,jg     ffffffff812ad6f5 <atime_needs_update+0xb5>
+atime_needs_update,native,245,bfffffff7f,"mov    $0x7fffffff,%edi"
+atime_needs_update,native,250,237b60,"and    0x60(%rbx),%edi"
+atime_needs_update,native,253,29cf,"sub    %ecx,%edi"
+atime_needs_update,native,255,79b4,jns    ffffffff812ad6f5 <atime_needs_update+0xb5>
+atime_needs_update,native,257,4889c7,"mov    %rax,%rdi"
+atime_needs_update,native,260,4829f7,"sub    %rsi,%rdi"
+atime_needs_update,native,263,4881ff7f510100,"cmp    $0x1517f,%rdi"
+atime_needs_update,native,270,0f8e52ffffff,jle    ffffffff812ad6a6 <atime_needs_update+0x66>
+atime_needs_update,native,276,eb9f,jmp    ffffffff812ad6f5 <atime_needs_update+0xb5>
+clear_inode,jit,0,f30f1efa,endbr64
+clear_inode,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+clear_inode,jit,9,0f1f00,nopl   (%rax)
+clear_inode,jit,12,55,push   %rbp
+clear_inode,jit,13,4889e5,"mov    %rsp,%rbp"
+clear_inode,jit,16,f30f1efa,endbr64
+clear_inode,jit,20,53,push   %rbx
+clear_inode,jit,21,4155,push   %r13
+clear_inode,jit,23,4889fb,"mov    %rdi,%rbx"
+clear_inode,jit,26,4885db,"test   %rbx,%rbx"
+clear_inode,jit,29,7502,jne    0xffffffffa003ea0d
+clear_inode,jit,31,0f0b,ud2
+clear_inode,jit,33,4989dd,"mov    %rbx,%r13"
+clear_inode,jit,36,4981c548010000,"add    $0x148,%r13"
+clear_inode,jit,43,4c89ef,"mov    %r13,%rdi"
+clear_inode,jit,46,e881b35ee1,call   0xffffffff81629da0
+clear_inode,jit,51,488bbb90010000,"mov    0x190(%rbx),%rdi"
+clear_inode,jit,58,4885ff,"test   %rdi,%rdi"
+clear_inode,jit,61,7402,je     0xffffffffa003ea2d
+clear_inode,jit,63,0f0b,ud2
+clear_inode,jit,65,4c89ef,"mov    %r13,%rdi"
+clear_inode,jit,68,e89bb35ee1,call   0xffffffff81629dd0
+clear_inode,jit,73,8b7b78,"mov    0x78(%rbx),%edi"
+clear_inode,jit,76,81e700010000,"and    $0x100,%edi"
+clear_inode,jit,82,85ff,"test   %edi,%edi"
+clear_inode,jit,84,7502,jne    0xffffffffa003ea44
+clear_inode,jit,86,0f0b,ud2
+clear_inode,jit,88,8b7b78,"mov    0x78(%rbx),%edi"
+clear_inode,jit,91,81e700020000,"and    $0x200,%edi"
+clear_inode,jit,97,85ff,"test   %edi,%edi"
+clear_inode,jit,99,7402,je     0xffffffffa003ea53
+clear_inode,jit,101,0f0b,ud2
+clear_inode,jit,103,488bbbf0000000,"mov    0xf0(%rbx),%rdi"
+clear_inode,jit,110,4889de,"mov    %rbx,%rsi"
+clear_inode,jit,113,4881c6f0000000,"add    $0xf0,%rsi"
+clear_inode,jit,120,4839f7,"cmp    %rsi,%rdi"
+clear_inode,jit,123,7402,je     0xffffffffa003ea6b
+clear_inode,jit,125,0f0b,ud2
+clear_inode,jit,127,c7437800030000,"movl   $0x300,0x78(%rbx)"
+clear_inode,jit,134,415d,pop    %r13
+clear_inode,jit,136,5b,pop    %rbx
+clear_inode,jit,137,c9,leave
+clear_inode,jit,138,c3,ret
+clear_inode,native,0,f30f1efa,endbr64
+clear_inode,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+clear_inode,native,9,4156,push   %r14
+clear_inode,native,11,53,push   %rbx
+clear_inode,native,12,4889fb,"mov    %rdi,%rbx"
+clear_inode,native,15,4c8db748010000,"lea    0x148(%rdi),%r14"
+clear_inode,native,22,4c89f7,"mov    %r14,%rdi"
+clear_inode,native,25,e872ae3d00,call   ffffffff81629da0 <_raw_spin_lock_irq>
+clear_inode,native,30,4883bb9001000000,"cmpq   $0x0,0x190(%rbx)"
+clear_inode,native,38,7534,jne    ffffffff8124ef6c <clear_inode+0x5c>
+clear_inode,native,40,4c89f7,"mov    %r14,%rdi"
+clear_inode,native,43,e890ae3d00,call   ffffffff81629dd0 <_raw_spin_unlock_irq>
+clear_inode,native,48,0fba637808,"btl    $0x8,0x78(%rbx)"
+clear_inode,native,53,7327,jae    ffffffff8124ef6e <clear_inode+0x5e>
+clear_inode,native,55,0fba637809,"btl    $0x9,0x78(%rbx)"
+clear_inode,native,60,7222,jb     ffffffff8124ef70 <clear_inode+0x60>
+clear_inode,native,62,488d83f0000000,"lea    0xf0(%rbx),%rax"
+clear_inode,native,69,488b8bf0000000,"mov    0xf0(%rbx),%rcx"
+clear_inode,native,76,4839c1,"cmp    %rax,%rcx"
+clear_inode,native,79,7511,jne    ffffffff8124ef72 <clear_inode+0x62>
+clear_inode,native,81,c7437800030000,"movl   $0x300,0x78(%rbx)"
+clear_inode,native,88,5b,pop    %rbx
+clear_inode,native,89,415e,pop    %r14
+clear_inode,native,91,c3,ret
+clear_inode,native,92,0f0b,ud2
+clear_inode,native,94,0f0b,ud2
+clear_inode,native,96,0f0b,ud2
+clear_inode,native,98,0f0b,ud2
+d_flags_for_inode,jit,0,f30f1efa,endbr64
+d_flags_for_inode,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+d_flags_for_inode,jit,9,0f1f00,nopl   (%rax)
+d_flags_for_inode,jit,12,55,push   %rbp
+d_flags_for_inode,jit,13,4889e5,"mov    %rsp,%rbp"
+d_flags_for_inode,jit,16,f30f1efa,endbr64
+d_flags_for_inode,jit,20,31c0,"xor    %eax,%eax"
+d_flags_for_inode,jit,22,4885ff,"test   %rdi,%rdi"
+d_flags_for_inode,jit,25,0f84e9000000,je     0xffffffffa003ef58
+d_flags_for_inode,jit,31,480fb77702,"movzwq 0x2(%rdi),%rsi"
+d_flags_for_inode,jit,36,480fb75700,"movzwq 0x0(%rdi),%rdx"
+d_flags_for_inode,jit,41,81e200f00000,"and    $0xf000,%edx"
+d_flags_for_inode,jit,47,81fa00400000,"cmp    $0x4000,%edx"
+d_flags_for_inode,jit,53,751d,jne    0xffffffffa003eea4
+d_flags_for_inode,jit,55,89f2,"mov    %esi,%edx"
+d_flags_for_inode,jit,57,83e202,"and    $0x2,%edx"
+d_flags_for_inode,jit,60,b800001000,"mov    $0x100000,%eax"
+d_flags_for_inode,jit,65,85d2,"test   %edx,%edx"
+d_flags_for_inode,jit,67,0f85ad000000,jne    0xffffffffa003ef46
+d_flags_for_inode,jit,73,488b5710,"mov    0x10(%rdi),%rdx"
+d_flags_for_inode,jit,77,4885d2,"test   %rdx,%rdx"
+d_flags_for_inode,jit,80,751a,jne    0xffffffffa003eebc
+d_flags_for_inode,jit,82,0f0b,ud2
+d_flags_for_inode,jit,84,89f1,"mov    %esi,%ecx"
+d_flags_for_inode,jit,86,83e104,"and    $0x4,%ecx"
+d_flags_for_inode,jit,89,85c9,"test   %ecx,%ecx"
+d_flags_for_inode,jit,91,0f8583000000,jne    0xffffffffa003ef34
+d_flags_for_inode,jit,97,488b4f10,"mov    0x10(%rdi),%rcx"
+d_flags_for_inode,jit,101,4885c9,"test   %rcx,%rcx"
+d_flags_for_inode,jit,104,753e,jne    0xffffffffa003eef8
+d_flags_for_inode,jit,106,0f0b,ud2
+d_flags_for_inode,jit,108,b800001800,"mov    $0x180000,%eax"
+d_flags_for_inode,jit,113,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+d_flags_for_inode,jit,120,4989d3,"mov    %rdx,%r11"
+d_flags_for_inode,jit,123,4d29d3,"sub    %r10,%r11"
+d_flags_for_inode,jit,126,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+d_flags_for_inode,jit,136,4d39d3,"cmp    %r10,%r11"
+d_flags_for_inode,jit,139,7704,ja     0xffffffffa003eee1
+d_flags_for_inode,jit,141,31d2,"xor    %edx,%edx"
+d_flags_for_inode,jit,143,eb04,jmp    0xffffffffa003eee5
+d_flags_for_inode,jit,145,488b5200,"mov    0x0(%rdx),%rdx"
+d_flags_for_inode,jit,149,4885d2,"test   %rdx,%rdx"
+d_flags_for_inode,jit,152,745c,je     0xffffffffa003ef46
+d_flags_for_inode,jit,154,83ce02,"or     $0x2,%esi"
+d_flags_for_inode,jit,157,66897702,"mov    %si,0x2(%rdi)"
+d_flags_for_inode,jit,161,b800001000,"mov    $0x100000,%eax"
+d_flags_for_inode,jit,166,eb4e,jmp    0xffffffffa003ef46
+d_flags_for_inode,jit,168,b800003000,"mov    $0x300000,%eax"
+d_flags_for_inode,jit,173,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+d_flags_for_inode,jit,180,4989cb,"mov    %rcx,%r11"
+d_flags_for_inode,jit,183,4981c308000000,"add    $0x8,%r11"
+d_flags_for_inode,jit,190,4d29d3,"sub    %r10,%r11"
+d_flags_for_inode,jit,193,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+d_flags_for_inode,jit,203,4d39d3,"cmp    %r10,%r11"
+d_flags_for_inode,jit,206,7704,ja     0xffffffffa003ef24
+d_flags_for_inode,jit,208,31c9,"xor    %ecx,%ecx"
+d_flags_for_inode,jit,210,eb04,jmp    0xffffffffa003ef28
+d_flags_for_inode,jit,212,488b4908,"mov    0x8(%rcx),%rcx"
+d_flags_for_inode,jit,216,4885c9,"test   %rcx,%rcx"
+d_flags_for_inode,jit,219,7519,jne    0xffffffffa003ef46
+d_flags_for_inode,jit,221,83ce04,"or     $0x4,%esi"
+d_flags_for_inode,jit,224,66897702,"mov    %si,0x2(%rdi)"
+d_flags_for_inode,jit,228,b800002000,"mov    $0x200000,%eax"
+d_flags_for_inode,jit,233,81fa00800000,"cmp    $0x8000,%edx"
+d_flags_for_inode,jit,239,7405,je     0xffffffffa003ef46
+d_flags_for_inode,jit,241,b800002800,"mov    $0x280000,%eax"
+d_flags_for_inode,jit,246,8b7f04,"mov    0x4(%rdi),%edi"
+d_flags_for_inode,jit,249,81e700080000,"and    $0x800,%edi"
+d_flags_for_inode,jit,255,85ff,"test   %edi,%edi"
+d_flags_for_inode,jit,257,7405,je     0xffffffffa003ef58
+d_flags_for_inode,jit,259,0d00000100,"or     $0x10000,%eax"
+d_flags_for_inode,jit,264,c9,leave
+d_flags_for_inode,jit,265,c3,ret
+d_flags_for_inode,native,0,f30f1efa,endbr64
+d_flags_for_inode,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+d_flags_for_inode,native,9,4885ff,"test   %rdi,%rdi"
+d_flags_for_inode,native,12,7430,je     ffffffff812bec0e <d_flags_for_inode+0x3e>
+d_flags_for_inode,native,14,0fb707,"movzwl (%rdi),%eax"
+d_flags_for_inode,native,17,2500f00000,"and    $0xf000,%eax"
+d_flags_for_inode,native,22,0fb74f02,"movzwl 0x2(%rdi),%ecx"
+d_flags_for_inode,native,26,3d00400000,"cmp    $0x4000,%eax"
+d_flags_for_inode,native,31,7520,jne    ffffffff812bec11 <d_flags_for_inode+0x41>
+d_flags_for_inode,native,33,b800001000,"mov    $0x100000,%eax"
+d_flags_for_inode,native,38,f6c102,"test   $0x2,%cl"
+d_flags_for_inode,native,41,752b,jne    ffffffff812bec26 <d_flags_for_inode+0x56>
+d_flags_for_inode,native,43,488b5710,"mov    0x10(%rdi),%rdx"
+d_flags_for_inode,native,47,48833a00,"cmpq   $0x0,(%rdx)"
+d_flags_for_inode,native,51,7449,je     ffffffff812bec4e <d_flags_for_inode+0x7e>
+d_flags_for_inode,native,53,83c902,"or     $0x2,%ecx"
+d_flags_for_inode,native,56,66894f02,"mov    %cx,0x2(%rdi)"
+d_flags_for_inode,native,60,eb18,jmp    ffffffff812bec26 <d_flags_for_inode+0x56>
+d_flags_for_inode,native,62,31c0,"xor    %eax,%eax"
+d_flags_for_inode,native,64,c3,ret
+d_flags_for_inode,native,65,f6c104,"test   $0x4,%cl"
+d_flags_for_inode,native,68,741d,je     ffffffff812bec33 <d_flags_for_inode+0x63>
+d_flags_for_inode,native,70,0fb7c8,"movzwl %ax,%ecx"
+d_flags_for_inode,native,73,b800002000,"mov    $0x200000,%eax"
+d_flags_for_inode,native,78,81f900800000,"cmp    $0x8000,%ecx"
+d_flags_for_inode,native,84,7521,jne    ffffffff812bec47 <d_flags_for_inode+0x77>
+d_flags_for_inode,native,86,f6470508,"testb  $0x8,0x5(%rdi)"
+d_flags_for_inode,native,90,7501,jne    ffffffff812bec2d <d_flags_for_inode+0x5d>
+d_flags_for_inode,native,92,c3,ret
+d_flags_for_inode,native,93,0d00000100,"or     $0x10000,%eax"
+d_flags_for_inode,native,98,c3,ret
+d_flags_for_inode,native,99,488b5710,"mov    0x10(%rdi),%rdx"
+d_flags_for_inode,native,103,48837a0800,"cmpq   $0x0,0x8(%rdx)"
+d_flags_for_inode,native,108,7517,jne    ffffffff812bec55 <d_flags_for_inode+0x85>
+d_flags_for_inode,native,110,83c904,"or     $0x4,%ecx"
+d_flags_for_inode,native,113,66894f02,"mov    %cx,0x2(%rdi)"
+d_flags_for_inode,native,117,ebcf,jmp    ffffffff812bec16 <d_flags_for_inode+0x46>
+d_flags_for_inode,native,119,b800002800,"mov    $0x280000,%eax"
+d_flags_for_inode,native,124,ebd8,jmp    ffffffff812bec26 <d_flags_for_inode+0x56>
+d_flags_for_inode,native,126,b800001800,"mov    $0x180000,%eax"
+d_flags_for_inode,native,131,ebd1,jmp    ffffffff812bec26 <d_flags_for_inode+0x56>
+d_flags_for_inode,native,133,b800003000,"mov    $0x300000,%eax"
+d_flags_for_inode,native,138,ebca,jmp    ffffffff812bec26 <d_flags_for_inode+0x56>
+down_write,jit,0,f30f1efa,endbr64
+down_write,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+down_write,jit,9,0f1f00,nopl   (%rax)
+down_write,jit,12,55,push   %rbp
+down_write,jit,13,4889e5,"mov    %rsp,%rbp"
+down_write,jit,16,f30f1efa,endbr64
+down_write,jit,20,53,push   %rbx
+down_write,jit,21,4155,push   %r13
+down_write,jit,23,4156,push   %r14
+down_write,jit,25,4989fd,"mov    %rdi,%r13"
+down_write,jit,28,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+down_write,jit,35,be01000000,"mov    $0x1,%esi"
+down_write,jit,40,4889f3,"mov    %rsi,%rbx"
+down_write,jit,43,65ff872c400100,incl   %gs:0x1402c(%rdi)
+down_write,jit,50,ba00000000,"mov    $0x0,%edx"
+down_write,jit,55,b800000000,"mov    $0x0,%eax"
+down_write,jit,60,4d85ed,"test   %r13,%r13"
+down_write,jit,63,7502,jne    0xffffffffa003f2cf
+down_write,jit,65,0f0b,ud2
+down_write,jit,67,be01000000,"mov    $0x1,%esi"
+down_write,jit,72,4c89ef,"mov    %r13,%rdi"
+down_write,jit,75,31d2,"xor    %edx,%edx"
+down_write,jit,77,4889d0,"mov    %rdx,%rax"
+down_write,jit,80,f0480fb137,"lock cmpxchg %rsi,(%rdi)"
+down_write,jit,85,4885c0,"test   %rax,%rax"
+down_write,jit,88,750f,jne    0xffffffffa003f2f5
+down_write,jit,90,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+down_write,jit,99,49894508,"mov    %rax,0x8(%r13)"
+down_write,jit,103,eb0d,jmp    0xffffffffa003f302
+down_write,jit,105,4c89ef,"mov    %r13,%rdi"
+down_write,jit,108,be02000000,"mov    $0x2,%esi"
+down_write,jit,113,e80e5a5ee1,call   0xffffffff81624d10
+down_write,jit,118,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+down_write,jit,125,be01000000,"mov    $0x1,%esi"
+down_write,jit,130,4889f3,"mov    %rsi,%rbx"
+down_write,jit,133,65ff8f2c400100,decl   %gs:0x1402c(%rdi)
+down_write,jit,140,ba00000000,"mov    $0x0,%edx"
+down_write,jit,145,b800000000,"mov    $0x0,%eax"
+down_write,jit,150,0f94c0,sete   %al
+down_write,jit,153,25ff000000,"and    $0xff,%eax"
+down_write,jit,158,85c0,"test   %eax,%eax"
+down_write,jit,160,7405,je     0xffffffffa003f333
+down_write,jit,162,e8ed2d1ce1,call   0xffffffff81202120
+down_write,jit,167,415e,pop    %r14
+down_write,jit,169,415d,pop    %r13
+down_write,jit,171,5b,pop    %rbx
+down_write,jit,172,c9,leave
+down_write,jit,173,c3,ret
+down_write,native,0,f30f1efa,endbr64
+down_write,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+down_write,native,9,65ff055c83bb00,incl   %gs:0xbb835c(%rip)        # ffffffff821dd02c <__preempt_count>
+down_write,native,16,b901000000,"mov    $0x1,%ecx"
+down_write,native,21,31c0,"xor    %eax,%eax"
+down_write,native,23,f0480fb10f,"lock cmpxchg %rcx,(%rdi)"
+down_write,native,28,750f,jne    ffffffff81624ced <down_write+0x2d>
+down_write,native,30,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+down_write,native,39,48894708,"mov    %rax,0x8(%rdi)"
+down_write,native,43,eb0a,jmp    ffffffff81624cf7 <down_write+0x37>
+down_write,native,45,be02000000,"mov    $0x2,%esi"
+down_write,native,50,e819000000,call   ffffffff81624d10 <rwsem_down_write_slowpath>
+down_write,native,55,65ff0d2e83bb00,decl   %gs:0xbb832e(%rip)        # ffffffff821dd02c <__preempt_count>
+down_write,native,62,7401,je     ffffffff81624d01 <down_write+0x41>
+down_write,native,64,c3,ret
+down_write,native,65,e81ad4bdff,call   ffffffff81202120 <preempt_schedule_thunk>
+down_write,native,70,c3,ret
+down_write_killable,jit,0,f30f1efa,endbr64
+down_write_killable,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+down_write_killable,jit,9,0f1f00,nopl   (%rax)
+down_write_killable,jit,12,55,push   %rbp
+down_write_killable,jit,13,4889e5,"mov    %rsp,%rbp"
+down_write_killable,jit,16,f30f1efa,endbr64
+down_write_killable,jit,20,53,push   %rbx
+down_write_killable,jit,21,4155,push   %r13
+down_write_killable,jit,23,4156,push   %r14
+down_write_killable,jit,25,4989fd,"mov    %rdi,%r13"
+down_write_killable,jit,28,be01000000,"mov    $0x1,%esi"
+down_write_killable,jit,33,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+down_write_killable,jit,40,4889f3,"mov    %rsi,%rbx"
+down_write_killable,jit,43,65ff872c400100,incl   %gs:0x1402c(%rdi)
+down_write_killable,jit,50,ba00000000,"mov    $0x0,%edx"
+down_write_killable,jit,55,b800000000,"mov    $0x0,%eax"
+down_write_killable,jit,60,4d85ed,"test   %r13,%r13"
+down_write_killable,jit,63,7502,jne    0xffffffffa003f6d3
+down_write_killable,jit,65,0f0b,ud2
+down_write_killable,jit,67,be01000000,"mov    $0x1,%esi"
+down_write_killable,jit,72,4c89ef,"mov    %r13,%rdi"
+down_write_killable,jit,75,31d2,"xor    %edx,%edx"
+down_write_killable,jit,77,4889d0,"mov    %rdx,%rax"
+down_write_killable,jit,80,f0480fb137,"lock cmpxchg %rsi,(%rdi)"
+down_write_killable,jit,85,4885c0,"test   %rax,%rax"
+down_write_killable,jit,88,750f,jne    0xffffffffa003f6f9
+down_write_killable,jit,90,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+down_write_killable,jit,99,49894508,"mov    %rax,0x8(%r13)"
+down_write_killable,jit,103,eb1c,jmp    0xffffffffa003f715
+down_write_killable,jit,105,4c89ef,"mov    %r13,%rdi"
+down_write_killable,jit,108,be02010000,"mov    $0x102,%esi"
+down_write_killable,jit,113,e80a565ee1,call   0xffffffff81624d10
+down_write_killable,jit,118,41bdfcffffff,"mov    $0xfffffffc,%r13d"
+down_write_killable,jit,124,4881f800f0ffff,"cmp    $0xfffffffffffff000,%rax"
+down_write_killable,jit,131,7703,ja     0xffffffffa003f718
+down_write_killable,jit,133,4531ed,"xor    %r13d,%r13d"
+down_write_killable,jit,136,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+down_write_killable,jit,143,be01000000,"mov    $0x1,%esi"
+down_write_killable,jit,148,4889f3,"mov    %rsi,%rbx"
+down_write_killable,jit,151,65ff8f2c400100,decl   %gs:0x1402c(%rdi)
+down_write_killable,jit,158,ba00000000,"mov    $0x0,%edx"
+down_write_killable,jit,163,b800000000,"mov    $0x0,%eax"
+down_write_killable,jit,168,0f94c0,sete   %al
+down_write_killable,jit,171,25ff000000,"and    $0xff,%eax"
+down_write_killable,jit,176,85c0,"test   %eax,%eax"
+down_write_killable,jit,178,7405,je     0xffffffffa003f749
+down_write_killable,jit,180,e8d7291ce1,call   0xffffffff81202120
+down_write_killable,jit,185,4489e8,"mov    %r13d,%eax"
+down_write_killable,jit,188,415e,pop    %r14
+down_write_killable,jit,190,415d,pop    %r13
+down_write_killable,jit,192,5b,pop    %rbx
+down_write_killable,jit,193,c9,leave
+down_write_killable,jit,194,c3,ret
+down_write_killable,native,0,f30f1efa,endbr64
+down_write_killable,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+down_write_killable,native,9,65ff05fc6ebb00,incl   %gs:0xbb6efc(%rip)        # ffffffff821dd02c <__preempt_count>
+down_write_killable,native,16,31c9,"xor    %ecx,%ecx"
+down_write_killable,native,18,ba01000000,"mov    $0x1,%edx"
+down_write_killable,native,23,31c0,"xor    %eax,%eax"
+down_write_killable,native,25,f0480fb117,"lock cmpxchg %rdx,(%rdi)"
+down_write_killable,native,30,750f,jne    ffffffff8162614f <down_write_killable+0x2f>
+down_write_killable,native,32,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+down_write_killable,native,41,48894708,"mov    %rax,0x8(%rdi)"
+down_write_killable,native,45,eb1c,jmp    ffffffff8162616b <down_write_killable+0x4b>
+down_write_killable,native,47,be02010000,"mov    $0x102,%esi"
+down_write_killable,native,52,e8b7ebffff,call   ffffffff81624d10 <rwsem_down_write_slowpath>
+down_write_killable,native,57,31c9,"xor    %ecx,%ecx"
+down_write_killable,native,59,483d01f0ffff,"cmp    $0xfffffffffffff001,%rax"
+down_write_killable,native,65,0f92c1,setb   %cl
+down_write_killable,native,68,8d0c8dfcffffff,"lea    -0x4(,%rcx,4),%ecx"
+down_write_killable,native,75,65ff0dba6ebb00,decl   %gs:0xbb6eba(%rip)        # ffffffff821dd02c <__preempt_count>
+down_write_killable,native,82,7403,je     ffffffff81626177 <down_write_killable+0x57>
+down_write_killable,native,84,89c8,"mov    %ecx,%eax"
+down_write_killable,native,86,c3,ret
+down_write_killable,native,87,e8a4bfbdff,call   ffffffff81202120 <preempt_schedule_thunk>
+down_write_killable,native,92,ebf6,jmp    ffffffff81626174 <down_write_killable+0x54>
+finish_rcuwait,jit,0,f30f1efa,endbr64
+finish_rcuwait,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+finish_rcuwait,jit,9,0f1f00,nopl   (%rax)
+finish_rcuwait,jit,12,55,push   %rbp
+finish_rcuwait,jit,13,4889e5,"mov    %rsp,%rbp"
+finish_rcuwait,jit,16,f30f1efa,endbr64
+finish_rcuwait,jit,20,53,push   %rbx
+finish_rcuwait,jit,21,4156,push   %r14
+finish_rcuwait,jit,23,4885ff,"test   %rdi,%rdi"
+finish_rcuwait,jit,26,7502,jne    0xffffffffa003fab6
+finish_rcuwait,jit,28,0f0b,ud2
+finish_rcuwait,jit,30,48c7470000000000,"movq   $0x0,0x0(%rdi)"
+finish_rcuwait,jit,38,48c7c3c0560e82,"mov    $0xffffffff820e56c0,%rbx"
+finish_rcuwait,jit,45,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+finish_rcuwait,jit,52,4989db,"mov    %rbx,%r11"
+finish_rcuwait,jit,55,4981c308000000,"add    $0x8,%r11"
+finish_rcuwait,jit,62,4d29d3,"sub    %r10,%r11"
+finish_rcuwait,jit,65,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+finish_rcuwait,jit,75,4d39d3,"cmp    %r10,%r11"
+finish_rcuwait,jit,78,7704,ja     0xffffffffa003faec
+finish_rcuwait,jit,80,31ff,"xor    %edi,%edi"
+finish_rcuwait,jit,82,eb03,jmp    0xffffffffa003faef
+finish_rcuwait,jit,84,8b7b08,"mov    0x8(%rbx),%edi"
+finish_rcuwait,jit,87,83ff01,"cmp    $0x1,%edi"
+finish_rcuwait,jit,90,7c42,jl     0xffffffffa003fb36
+finish_rcuwait,jit,92,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+finish_rcuwait,jit,101,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+finish_rcuwait,jit,108,4989db,"mov    %rbx,%r11"
+finish_rcuwait,jit,111,4981c308000000,"add    $0x8,%r11"
+finish_rcuwait,jit,118,4d29d3,"sub    %r10,%r11"
+finish_rcuwait,jit,121,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+finish_rcuwait,jit,131,4d39d3,"cmp    %r10,%r11"
+finish_rcuwait,jit,134,7704,ja     0xffffffffa003fb24
+finish_rcuwait,jit,136,31ff,"xor    %edi,%edi"
+finish_rcuwait,jit,138,eb03,jmp    0xffffffffa003fb27
+finish_rcuwait,jit,140,8b7b08,"mov    0x8(%rbx),%edi"
+finish_rcuwait,jit,143,83ff01,"cmp    $0x1,%edi"
+finish_rcuwait,jit,146,7c0a,jl     0xffffffffa003fb36
+finish_rcuwait,jit,148,4889c7,"mov    %rax,%rdi"
+finish_rcuwait,jit,151,31f6,"xor    %esi,%esi"
+finish_rcuwait,jit,153,e8ea201ee1,call   0xffffffff81221c20
+finish_rcuwait,jit,158,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+finish_rcuwait,jit,167,c7401800000000,"movl   $0x0,0x18(%rax)"
+finish_rcuwait,jit,174,415e,pop    %r14
+finish_rcuwait,jit,176,5b,pop    %rbx
+finish_rcuwait,jit,177,c9,leave
+finish_rcuwait,jit,178,c3,ret
+finish_rcuwait,native,0,f30f1efa,endbr64
+finish_rcuwait,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+finish_rcuwait,native,9,48c70700000000,"movq   $0x0,(%rdi)"
+finish_rcuwait,native,16,833de1b6e80000,"cmpl   $0x0,0xe8b6e1(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+finish_rcuwait,native,23,7f11,jg     ffffffff81259ffa <finish_rcuwait+0x2a>
+finish_rcuwait,native,25,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+finish_rcuwait,native,34,c7401800000000,"movl   $0x0,0x18(%rax)"
+finish_rcuwait,native,41,c3,ret
+finish_rcuwait,native,42,65488b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%rdi"
+finish_rcuwait,native,51,833dbeb6e80000,"cmpl   $0x0,0xe8b6be(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+finish_rcuwait,native,58,7edd,jle    ffffffff81259fe9 <finish_rcuwait+0x19>
+finish_rcuwait,native,60,31f6,"xor    %esi,%esi"
+finish_rcuwait,native,62,e80d7cfcff,call   ffffffff81221c20 <__do_trace_sched_set_state_tp>
+finish_rcuwait,native,67,ebd4,jmp    ffffffff81259fe9 <finish_rcuwait+0x19>
+flush_tlb_batched_pending,jit,0,f30f1efa,endbr64
+flush_tlb_batched_pending,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+flush_tlb_batched_pending,jit,9,0f1f00,nopl   (%rax)
+flush_tlb_batched_pending,jit,12,55,push   %rbp
+flush_tlb_batched_pending,jit,13,4889e5,"mov    %rsp,%rbp"
+flush_tlb_batched_pending,jit,16,f30f1efa,endbr64
+flush_tlb_batched_pending,jit,20,53,push   %rbx
+flush_tlb_batched_pending,jit,21,4155,push   %r13
+flush_tlb_batched_pending,jit,23,4156,push   %r14
+flush_tlb_batched_pending,jit,25,4889fb,"mov    %rdi,%rbx"
+flush_tlb_batched_pending,jit,28,4885db,"test   %rbx,%rbx"
+flush_tlb_batched_pending,jit,31,7502,jne    0xffffffffa003fe77
+flush_tlb_batched_pending,jit,33,0f0b,ud2
+flush_tlb_batched_pending,jit,35,448bab8c040000,"mov    0x48c(%rbx),%r13d"
+flush_tlb_batched_pending,jit,42,4589ee,"mov    %r13d,%r14d"
+flush_tlb_batched_pending,jit,45,4181e6ff7f0000,"and    $0x7fff,%r14d"
+flush_tlb_batched_pending,jit,52,4489ef,"mov    %r13d,%edi"
+flush_tlb_batched_pending,jit,55,c1ff10,"sar    $0x10,%edi"
+flush_tlb_batched_pending,jit,58,4139fe,"cmp    %edi,%r14d"
+flush_tlb_batched_pending,jit,61,742c,je     0xffffffffa003febf
+flush_tlb_batched_pending,jit,63,4889df,"mov    %rbx,%rdi"
+flush_tlb_batched_pending,jit,66,31f6,"xor    %esi,%esi"
+flush_tlb_batched_pending,jit,68,48c7c2ffffffff,"mov    $0xffffffffffffffff,%rdx"
+flush_tlb_batched_pending,jit,75,31c9,"xor    %ecx,%ecx"
+flush_tlb_batched_pending,jit,77,41b801000000,"mov    $0x1,%r8d"
+flush_tlb_batched_pending,jit,83,e894511fe1,call   0xffffffff81235040
+flush_tlb_batched_pending,jit,88,4569f601000100,"imul   $0x10001,%r14d,%r14d"
+flush_tlb_batched_pending,jit,95,4489e8,"mov    %r13d,%eax"
+flush_tlb_batched_pending,jit,98,f0440fb1b38c040000,"lock cmpxchg %r14d,0x48c(%rbx)"
+flush_tlb_batched_pending,jit,107,415e,pop    %r14
+flush_tlb_batched_pending,jit,109,415d,pop    %r13
+flush_tlb_batched_pending,jit,111,5b,pop    %rbx
+flush_tlb_batched_pending,jit,112,c9,leave
+flush_tlb_batched_pending,jit,113,c3,ret
+flush_tlb_batched_pending,native,0,f30f1efa,endbr64
+flush_tlb_batched_pending,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+flush_tlb_batched_pending,native,9,55,push   %rbp
+flush_tlb_batched_pending,native,10,4156,push   %r14
+flush_tlb_batched_pending,native,12,53,push   %rbx
+flush_tlb_batched_pending,native,13,8baf8c040000,"mov    0x48c(%rdi),%ebp"
+flush_tlb_batched_pending,native,19,4189ee,"mov    %ebp,%r14d"
+flush_tlb_batched_pending,native,22,4181e6ff7f0000,"and    $0x7fff,%r14d"
+flush_tlb_batched_pending,native,29,89e8,"mov    %ebp,%eax"
+flush_tlb_batched_pending,native,31,c1f810,"sar    $0x10,%eax"
+flush_tlb_batched_pending,native,34,4139c6,"cmp    %eax,%r14d"
+flush_tlb_batched_pending,native,37,742c,je     ffffffff81252513 <flush_tlb_batched_pending+0x53>
+flush_tlb_batched_pending,native,39,4889fb,"mov    %rdi,%rbx"
+flush_tlb_batched_pending,native,42,31f6,"xor    %esi,%esi"
+flush_tlb_batched_pending,native,44,48c7c2ffffffff,"mov    $0xffffffffffffffff,%rdx"
+flush_tlb_batched_pending,native,51,31c9,"xor    %ecx,%ecx"
+flush_tlb_batched_pending,native,53,41b801000000,"mov    $0x1,%r8d"
+flush_tlb_batched_pending,native,59,e8402bfeff,call   ffffffff81235040 <flush_tlb_mm_range>
+flush_tlb_batched_pending,native,64,4489f1,"mov    %r14d,%ecx"
+flush_tlb_batched_pending,native,67,c1e110,"shl    $0x10,%ecx"
+flush_tlb_batched_pending,native,70,4409f1,"or     %r14d,%ecx"
+flush_tlb_batched_pending,native,73,89e8,"mov    %ebp,%eax"
+flush_tlb_batched_pending,native,75,f00fb18b8c040000,"lock cmpxchg %ecx,0x48c(%rbx)"
+flush_tlb_batched_pending,native,83,5b,pop    %rbx
+flush_tlb_batched_pending,native,84,415e,pop    %r14
+flush_tlb_batched_pending,native,86,5d,pop    %rbp
+flush_tlb_batched_pending,native,87,c3,ret
+inode_update_time,jit,0,f30f1efa,endbr64
+inode_update_time,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+inode_update_time,jit,9,0f1f00,nopl   (%rax)
+inode_update_time,jit,12,55,push   %rbp
+inode_update_time,jit,13,4889e5,"mov    %rsp,%rbp"
+inode_update_time,jit,16,f30f1efa,endbr64
+inode_update_time,jit,20,4881ec28000000,"sub    $0x28,%rsp"
+inode_update_time,jit,27,53,push   %rbx
+inode_update_time,jit,28,4155,push   %r13
+inode_update_time,jit,30,4156,push   %r14
+inode_update_time,jit,32,4157,push   %r15
+inode_update_time,jit,34,4889fb,"mov    %rdi,%rbx"
+inode_update_time,jit,37,83fe01,"cmp    $0x1,%esi"
+inode_update_time,jit,40,7414,je     0xffffffffa004054e
+inode_update_time,jit,42,b8fbffffff,"mov    $0xfffffffb,%eax"
+inode_update_time,jit,47,85f6,"test   %esi,%esi"
+inode_update_time,jit,49,0f8549020000,jne    0xffffffffa0040790
+inode_update_time,jit,55,4885db,"test   %rbx,%rbx"
+inode_update_time,jit,58,750c,jne    0xffffffffa0040558
+inode_update_time,jit,60,0f0b,ud2
+inode_update_time,jit,62,8955e8,"mov    %edx,-0x18(%rbp)"
+inode_update_time,jit,65,4885db,"test   %rbx,%rbx"
+inode_update_time,jit,68,7557,jne    0xffffffffa00405ad
+inode_update_time,jit,70,0f0b,ud2
+inode_update_time,jit,72,448b6b58,"mov    0x58(%rbx),%r13d"
+inode_update_time,jit,76,4c8b7340,"mov    0x40(%rbx),%r14"
+inode_update_time,jit,80,48c745f800000000,"movq   $0x0,-0x8(%rbp)"
+inode_update_time,jit,88,48c745f000000000,"movq   $0x0,-0x10(%rbp)"
+inode_update_time,jit,96,4889ee,"mov    %rbp,%rsi"
+inode_update_time,jit,99,4883c6f0,"add    $0xfffffffffffffff0,%rsi"
+inode_update_time,jit,103,4889df,"mov    %rbx,%rdi"
+inode_update_time,jit,106,e8819c30e1,call   0xffffffff8134a200
+inode_update_time,jit,111,488b7df8,"mov    -0x8(%rbp),%rdi"
+inode_update_time,jit,115,488b75f0,"mov    -0x10(%rbp),%rsi"
+inode_update_time,jit,119,4c39f6,"cmp    %r14,%rsi"
+inode_update_time,jit,122,750b,jne    0xffffffffa0040597
+inode_update_time,jit,124,31c0,"xor    %eax,%eax"
+inode_update_time,jit,126,4c39ef,"cmp    %r13,%rdi"
+inode_update_time,jit,129,0f84f9010000,je     0xffffffffa0040790
+inode_update_time,jit,135,48897340,"mov    %rsi,0x40(%rbx)"
+inode_update_time,jit,139,897b58,"mov    %edi,0x58(%rbx)"
+inode_update_time,jit,142,488b7b18,"mov    0x18(%rbx),%rdi"
+inode_update_time,jit,146,4885ff,"test   %rdi,%rdi"
+inode_update_time,jit,149,0f85e5000000,jne    0xffffffffa0040690
+inode_update_time,jit,155,0f0b,ud2
+inode_update_time,jit,157,448b6b5c,"mov    0x5c(%rbx),%r13d"
+inode_update_time,jit,161,8b7b60,"mov    0x60(%rbx),%edi"
+inode_update_time,jit,164,48897dd8,"mov    %rdi,-0x28(%rbp)"
+inode_update_time,jit,168,488b7b50,"mov    0x50(%rbx),%rdi"
+inode_update_time,jit,172,48897de0,"mov    %rdi,-0x20(%rbp)"
+inode_update_time,jit,176,4c8b7348,"mov    0x48(%rbx),%r14"
+inode_update_time,jit,180,48c745f800000000,"movq   $0x0,-0x8(%rbp)"
+inode_update_time,jit,188,48c745f000000000,"movq   $0x0,-0x10(%rbp)"
+inode_update_time,jit,196,4889ee,"mov    %rbp,%rsi"
+inode_update_time,jit,199,4883c6f0,"add    $0xfffffffffffffff0,%rsi"
+inode_update_time,jit,203,4889df,"mov    %rbx,%rdi"
+inode_update_time,jit,206,e8389c30e1,call   0xffffffff8134a21b
+inode_update_time,jit,211,41bf01000000,"mov    $0x1,%r15d"
+inode_update_time,jit,217,488b55f8,"mov    -0x8(%rbp),%rdx"
+inode_update_time,jit,221,bf01000000,"mov    $0x1,%edi"
+inode_update_time,jit,226,4c39ea,"cmp    %r13,%rdx"
+inode_update_time,jit,229,7502,jne    0xffffffffa00405f9
+inode_update_time,jit,231,31ff,"xor    %edi,%edi"
+inode_update_time,jit,233,488b4df0,"mov    -0x10(%rbp),%rcx"
+inode_update_time,jit,237,4c39f1,"cmp    %r14,%rcx"
+inode_update_time,jit,240,7503,jne    0xffffffffa0040605
+inode_update_time,jit,242,4531ff,"xor    %r15d,%r15d"
+inode_update_time,jit,245,4109ff,"or     %edi,%r15d"
+inode_update_time,jit,248,4489ff,"mov    %r15d,%edi"
+inode_update_time,jit,251,83e701,"and    $0x1,%edi"
+inode_update_time,jit,254,85ff,"test   %edi,%edi"
+inode_update_time,jit,256,7527,jne    0xffffffffa0040639
+inode_update_time,jit,258,488b7de0,"mov    -0x20(%rbp),%rdi"
+inode_update_time,jit,262,4939fe,"cmp    %rdi,%r14"
+inode_update_time,jit,265,751e,jne    0xffffffffa0040639
+inode_update_time,jit,267,488b7dd8,"mov    -0x28(%rbp),%rdi"
+inode_update_time,jit,271,81e7ffffff7f,"and    $0x7fffffff,%edi"
+inode_update_time,jit,277,4839fa,"cmp    %rdi,%rdx"
+inode_update_time,jit,280,750f,jne    0xffffffffa0040639
+inode_update_time,jit,282,488b7b18,"mov    0x18(%rbx),%rdi"
+inode_update_time,jit,286,4885ff,"test   %rdi,%rdi"
+inode_update_time,jit,289,0f85a3000000,jne    0xffffffffa00406da
+inode_update_time,jit,295,0f0b,ud2
+inode_update_time,jit,297,488b7b18,"mov    0x18(%rbx),%rdi"
+inode_update_time,jit,301,4885ff,"test   %rdi,%rdi"
+inode_update_time,jit,304,7502,jne    0xffffffffa0040644
+inode_update_time,jit,306,0f0b,ud2
+inode_update_time,jit,308,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+inode_update_time,jit,315,4989fb,"mov    %rdi,%r11"
+inode_update_time,jit,318,4981c350000000,"add    $0x50,%r11"
+inode_update_time,jit,325,4d29d3,"sub    %r10,%r11"
+inode_update_time,jit,328,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+inode_update_time,jit,338,4d39d3,"cmp    %r10,%r11"
+inode_update_time,jit,341,7704,ja     0xffffffffa004066b
+inode_update_time,jit,343,31ff,"xor    %edi,%edi"
+inode_update_time,jit,345,eb04,jmp    0xffffffffa004066f
+inode_update_time,jit,347,488b7f50,"mov    0x50(%rdi),%rdi"
+inode_update_time,jit,351,4889fe,"mov    %rdi,%rsi"
+inode_update_time,jit,354,4881e600000002,"and    $0x2000000,%rsi"
+inode_update_time,jit,361,41be10000000,"mov    $0x10,%r14d"
+inode_update_time,jit,367,4885f6,"test   %rsi,%rsi"
+inode_update_time,jit,370,0f8480000000,je     0xffffffffa0040708
+inode_update_time,jit,376,41be00100000,"mov    $0x1000,%r14d"
+inode_update_time,jit,382,eb78,jmp    0xffffffffa0040708
+inode_update_time,jit,384,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+inode_update_time,jit,391,4989fb,"mov    %rdi,%r11"
+inode_update_time,jit,394,4981c350000000,"add    $0x50,%r11"
+inode_update_time,jit,401,4d29d3,"sub    %r10,%r11"
+inode_update_time,jit,404,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+inode_update_time,jit,414,4d39d3,"cmp    %r10,%r11"
+inode_update_time,jit,417,7704,ja     0xffffffffa00406b7
+inode_update_time,jit,419,31ff,"xor    %edi,%edi"
+inode_update_time,jit,421,eb04,jmp    0xffffffffa00406bb
+inode_update_time,jit,423,488b7f50,"mov    0x50(%rdi),%rdi"
+inode_update_time,jit,427,4881e700000002,"and    $0x2000000,%rdi"
+inode_update_time,jit,434,b810000000,"mov    $0x10,%eax"
+inode_update_time,jit,439,4885ff,"test   %rdi,%rdi"
+inode_update_time,jit,442,0f84c0000000,je     0xffffffffa0040790
+inode_update_time,jit,448,b800100000,"mov    $0x1000,%eax"
+inode_update_time,jit,453,e9b6000000,jmp    0xffffffffa0040790
+inode_update_time,jit,458,4531f6,"xor    %r14d,%r14d"
+inode_update_time,jit,461,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+inode_update_time,jit,468,4989fb,"mov    %rdi,%r11"
+inode_update_time,jit,471,4981c350000000,"add    $0x50,%r11"
+inode_update_time,jit,478,4d29d3,"sub    %r10,%r11"
+inode_update_time,jit,481,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+inode_update_time,jit,491,4d39d3,"cmp    %r10,%r11"
+inode_update_time,jit,494,7704,ja     0xffffffffa0040704
+inode_update_time,jit,496,31ff,"xor    %edi,%edi"
+inode_update_time,jit,498,eb04,jmp    0xffffffffa0040708
+inode_update_time,jit,500,488b7f50,"mov    0x50(%rdi),%rdi"
+inode_update_time,jit,504,4889fe,"mov    %rdi,%rsi"
+inode_update_time,jit,507,4881e600008000,"and    $0x800000,%rsi"
+inode_update_time,jit,514,4885f6,"test   %rsi,%rsi"
+inode_update_time,jit,517,7463,je     0xffffffffa004077a
+inode_update_time,jit,519,8b75e8,"mov    -0x18(%rbp),%esi"
+inode_update_time,jit,522,83e608,"and    $0x8,%esi"
+inode_update_time,jit,525,85f6,"test   %esi,%esi"
+inode_update_time,jit,527,7423,je     0xffffffffa0040744
+inode_update_time,jit,529,b8f5ffffff,"mov    $0xfffffff5,%eax"
+inode_update_time,jit,534,4881e700000002,"and    $0x2000000,%rdi"
+inode_update_time,jit,541,4885ff,"test   %rdi,%rdi"
+inode_update_time,jit,544,745e,je     0xffffffffa0040790
+inode_update_time,jit,546,488bbb10010000,"mov    0x110(%rbx),%rdi"
+inode_update_time,jit,553,4883e701,"and    $0x1,%rdi"
+inode_update_time,jit,557,4885ff,"test   %rdi,%rdi"
+inode_update_time,jit,560,7438,je     0xffffffffa004077a
+inode_update_time,jit,562,eb4c,jmp    0xffffffffa0040790
+inode_update_time,jit,564,48894de8,"mov    %rcx,-0x18(%rbp)"
+inode_update_time,jit,568,4989d5,"mov    %rdx,%r13"
+inode_update_time,jit,571,be01000000,"mov    $0x1,%esi"
+inode_update_time,jit,576,4181fe00100000,"cmp    $0x1000,%r14d"
+inode_update_time,jit,583,7502,jne    0xffffffffa004075b
+inode_update_time,jit,585,31f6,"xor    %esi,%esi"
+inode_update_time,jit,587,4889df,"mov    %rbx,%rdi"
+inode_update_time,jit,590,e82dc821e1,call   0xffffffff8125cf90
+inode_update_time,jit,595,4489f7,"mov    %r14d,%edi"
+inode_update_time,jit,598,83cf10,"or     $0x10,%edi"
+inode_update_time,jit,601,85c0,"test   %eax,%eax"
+inode_update_time,jit,603,7503,jne    0xffffffffa0040770
+inode_update_time,jit,605,4489f7,"mov    %r14d,%edi"
+inode_update_time,jit,608,4189fe,"mov    %edi,%r14d"
+inode_update_time,jit,611,4c89ea,"mov    %r13,%rdx"
+inode_update_time,jit,614,488b4de8,"mov    -0x18(%rbp),%rcx"
+inode_update_time,jit,618,4183e701,"and    $0x1,%r15d"
+inode_update_time,jit,622,4489f0,"mov    %r14d,%eax"
+inode_update_time,jit,625,4585ff,"test   %r15d,%r15d"
+inode_update_time,jit,628,740a,je     0xffffffffa0040790
+inode_update_time,jit,630,48894b48,"mov    %rcx,0x48(%rbx)"
+inode_update_time,jit,634,89535c,"mov    %edx,0x5c(%rbx)"
+inode_update_time,jit,637,4489f0,"mov    %r14d,%eax"
+inode_update_time,jit,640,415f,pop    %r15
+inode_update_time,jit,642,415e,pop    %r14
+inode_update_time,jit,644,415d,pop    %r13
+inode_update_time,jit,646,5b,pop    %rbx
+inode_update_time,jit,647,c9,leave
+inode_update_time,jit,648,c3,ret
+inode_update_time,native,0,f30f1efa,endbr64
+inode_update_time,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+inode_update_time,native,9,55,push   %rbp
+inode_update_time,native,10,4157,push   %r15
+inode_update_time,native,12,4156,push   %r14
+inode_update_time,native,14,4155,push   %r13
+inode_update_time,native,16,4154,push   %r12
+inode_update_time,native,18,53,push   %rbx
+inode_update_time,native,19,4889fb,"mov    %rdi,%rbx"
+inode_update_time,native,22,83fe01,"cmp    $0x1,%esi"
+inode_update_time,native,25,7451,je     ffffffff8125cd5c <inode_update_time+0x6c>
+inode_update_time,native,27,b8fbffffff,"mov    $0xfffffffb,%eax"
+inode_update_time,native,32,85f6,"test   %esi,%esi"
+inode_update_time,native,34,0f85f7000000,jne    ffffffff8125ce0f <inode_update_time+0x11f>
+inode_update_time,native,40,4c8b7b40,"mov    0x40(%rbx),%r15"
+inode_update_time,native,44,448b7358,"mov    0x58(%rbx),%r14d"
+inode_update_time,native,48,4889df,"mov    %rbx,%rdi"
+inode_update_time,native,51,e8c8feffff,call   ffffffff8125cbf0 <current_time>
+inode_update_time,native,56,4889c1,"mov    %rax,%rcx"
+inode_update_time,native,59,4c39f8,"cmp    %r15,%rax"
+inode_update_time,native,62,750b,jne    ffffffff8125cd3b <inode_update_time+0x4b>
+inode_update_time,native,64,31c0,"xor    %eax,%eax"
+inode_update_time,native,66,4c39f2,"cmp    %r14,%rdx"
+inode_update_time,native,69,0f84d4000000,je     ffffffff8125ce0f <inode_update_time+0x11f>
+inode_update_time,native,75,48894b40,"mov    %rcx,0x40(%rbx)"
+inode_update_time,native,79,895358,"mov    %edx,0x58(%rbx)"
+inode_update_time,native,82,488b4318,"mov    0x18(%rbx),%rax"
+inode_update_time,native,86,f6405302,"testb  $0x2,0x53(%rax)"
+inode_update_time,native,90,b910000000,"mov    $0x10,%ecx"
+inode_update_time,native,95,b800100000,"mov    $0x1000,%eax"
+inode_update_time,native,100,0f44c1,"cmove  %ecx,%eax"
+inode_update_time,native,103,e9b3000000,jmp    ffffffff8125ce0f <inode_update_time+0x11f>
+inode_update_time,native,108,89d5,"mov    %edx,%ebp"
+inode_update_time,native,110,4c8b6348,"mov    0x48(%rbx),%r12"
+inode_update_time,native,114,4c8b7b50,"mov    0x50(%rbx),%r15"
+inode_update_time,native,118,448b6b60,"mov    0x60(%rbx),%r13d"
+inode_update_time,native,122,448b735c,"mov    0x5c(%rbx),%r14d"
+inode_update_time,native,126,4889df,"mov    %rbx,%rdi"
+inode_update_time,native,129,e8ca000000,call   ffffffff8125ce40 <inode_set_ctime_current>
+inode_update_time,native,134,4889c6,"mov    %rax,%rsi"
+inode_update_time,native,137,4c31e0,"xor    %r12,%rax"
+inode_update_time,native,140,4931d6,"xor    %rdx,%r14"
+inode_update_time,native,143,4909c6,"or     %rax,%r14"
+inode_update_time,native,146,400f95c7,setne  %dil
+inode_update_time,native,150,741d,je     ffffffff8125cda5 <inode_update_time+0xb5>
+inode_update_time,native,152,488b4318,"mov    0x18(%rbx),%rax"
+inode_update_time,native,156,488b4850,"mov    0x50(%rax),%rcx"
+inode_update_time,native,160,0fbae119,"bt     $0x19,%ecx"
+inode_update_time,native,164,b810000000,"mov    $0x10,%eax"
+inode_update_time,native,169,41bd00100000,"mov    $0x1000,%r13d"
+inode_update_time,native,175,440f43e8,"cmovae %eax,%r13d"
+inode_update_time,native,179,eb1c,jmp    ffffffff8125cdc1 <inode_update_time+0xd1>
+inode_update_time,native,181,4d39fc,"cmp    %r15,%r12"
+inode_update_time,native,184,75de,jne    ffffffff8125cd88 <inode_update_time+0x98>
+inode_update_time,native,186,4181e5ffffff7f,"and    $0x7fffffff,%r13d"
+inode_update_time,native,193,4c39ea,"cmp    %r13,%rdx"
+inode_update_time,native,196,75d2,jne    ffffffff8125cd88 <inode_update_time+0x98>
+inode_update_time,native,198,488b4318,"mov    0x18(%rbx),%rax"
+inode_update_time,native,202,488b4850,"mov    0x50(%rax),%rcx"
+inode_update_time,native,206,4531ed,"xor    %r13d,%r13d"
+inode_update_time,native,209,0fbae117,"bt     $0x17,%ecx"
+inode_update_time,native,213,7339,jae    ffffffff8125ce00 <inode_update_time+0x110>
+inode_update_time,native,215,4189fc,"mov    %edi,%r12d"
+inode_update_time,native,218,4989f7,"mov    %rsi,%r15"
+inode_update_time,native,221,4989d6,"mov    %rdx,%r14"
+inode_update_time,native,224,40f6c508,"test   $0x8,%bpl"
+inode_update_time,native,228,7544,jne    ffffffff8125ce1a <inode_update_time+0x12a>
+inode_update_time,native,230,31f6,"xor    %esi,%esi"
+inode_update_time,native,232,4181fd00100000,"cmp    $0x1000,%r13d"
+inode_update_time,native,239,400f95c6,setne  %sil
+inode_update_time,native,243,4889df,"mov    %rbx,%rdi"
+inode_update_time,native,246,e8a5010000,call   ffffffff8125cf90 <inode_maybe_inc_iversion>
+inode_update_time,native,251,4489e9,"mov    %r13d,%ecx"
+inode_update_time,native,254,83c910,"or     $0x10,%ecx"
+inode_update_time,native,257,84c0,"test   %al,%al"
+inode_update_time,native,259,440f45e9,"cmovne %ecx,%r13d"
+inode_update_time,native,263,4c89f2,"mov    %r14,%rdx"
+inode_update_time,native,266,4c89fe,"mov    %r15,%rsi"
+inode_update_time,native,269,4489e7,"mov    %r12d,%edi"
+inode_update_time,native,272,4084ff,"test   %dil,%dil"
+inode_update_time,native,275,7407,je     ffffffff8125ce0c <inode_update_time+0x11c>
+inode_update_time,native,277,48897348,"mov    %rsi,0x48(%rbx)"
+inode_update_time,native,281,89535c,"mov    %edx,0x5c(%rbx)"
+inode_update_time,native,284,4489e8,"mov    %r13d,%eax"
+inode_update_time,native,287,5b,pop    %rbx
+inode_update_time,native,288,415c,pop    %r12
+inode_update_time,native,290,415d,pop    %r13
+inode_update_time,native,292,415e,pop    %r14
+inode_update_time,native,294,415f,pop    %r15
+inode_update_time,native,296,5d,pop    %rbp
+inode_update_time,native,297,c3,ret
+inode_update_time,native,298,b8f5ffffff,"mov    $0xfffffff5,%eax"
+inode_update_time,native,303,0fbae119,"bt     $0x19,%ecx"
+inode_update_time,native,307,73ea,jae    ffffffff8125ce0f <inode_update_time+0x11f>
+inode_update_time,native,309,48f7831001000001000000,"testq  $0x1,0x110(%rbx)"
+inode_update_time,native,320,4c89f2,"mov    %r14,%rdx"
+inode_update_time,native,323,4c89fe,"mov    %r15,%rsi"
+inode_update_time,native,326,4489e7,"mov    %r12d,%edi"
+inode_update_time,native,329,74c5,je     ffffffff8125ce00 <inode_update_time+0x110>
+inode_update_time,native,331,ebd2,jmp    ffffffff8125ce0f <inode_update_time+0x11f>
+mmap_read_lock_maybe_expand,jit,0,f30f1efa,endbr64
+mmap_read_lock_maybe_expand,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+mmap_read_lock_maybe_expand,jit,9,0f1f00,nopl   (%rax)
+mmap_read_lock_maybe_expand,jit,12,55,push   %rbp
+mmap_read_lock_maybe_expand,jit,13,4889e5,"mov    %rsp,%rbp"
+mmap_read_lock_maybe_expand,jit,16,f30f1efa,endbr64
+mmap_read_lock_maybe_expand,jit,20,4881ec08000000,"sub    $0x8,%rsp"
+mmap_read_lock_maybe_expand,jit,27,53,push   %rbx
+mmap_read_lock_maybe_expand,jit,28,4155,push   %r13
+mmap_read_lock_maybe_expand,jit,30,4156,push   %r14
+mmap_read_lock_maybe_expand,jit,32,4157,push   %r15
+mmap_read_lock_maybe_expand,jit,34,4989d7,"mov    %rdx,%r15"
+mmap_read_lock_maybe_expand,jit,37,4989f6,"mov    %rsi,%r14"
+mmap_read_lock_maybe_expand,jit,40,4889fb,"mov    %rdi,%rbx"
+mmap_read_lock_maybe_expand,jit,43,83e101,"and    $0x1,%ecx"
+mmap_read_lock_maybe_expand,jit,46,85c9,"test   %ecx,%ecx"
+mmap_read_lock_maybe_expand,jit,48,7410,je     0xffffffffa0040faa
+mmap_read_lock_maybe_expand,jit,50,4d85f6,"test   %r14,%r14"
+mmap_read_lock_maybe_expand,jit,53,7502,jne    0xffffffffa0040fa1
+mmap_read_lock_maybe_expand,jit,55,0f0b,ud2
+mmap_read_lock_maybe_expand,jit,57,498b7e00,"mov    0x0(%r14),%rdi"
+mmap_read_lock_maybe_expand,jit,61,4c39ff,"cmp    %r15,%rdi"
+mmap_read_lock_maybe_expand,jit,64,7778,ja     0xffffffffa0041022
+mmap_read_lock_maybe_expand,jit,66,48c7c700520e82,"mov    $0xffffffff820e5200,%rdi"
+mmap_read_lock_maybe_expand,jit,73,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,80,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,83,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,90,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,93,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,103,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,106,7704,ja     0xffffffffa0040fd8
+mmap_read_lock_maybe_expand,jit,108,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,110,eb03,jmp    0xffffffffa0040fdb
+mmap_read_lock_maybe_expand,jit,112,8b7708,"mov    0x8(%rdi),%esi"
+mmap_read_lock_maybe_expand,jit,115,83fe01,"cmp    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,118,0f8cd7000000,jl     0xffffffffa00410bb
+mmap_read_lock_maybe_expand,jit,124,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,131,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,134,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,141,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,144,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,154,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,157,7704,ja     0xffffffffa004100b
+mmap_read_lock_maybe_expand,jit,159,31ff,"xor    %edi,%edi"
+mmap_read_lock_maybe_expand,jit,161,eb03,jmp    0xffffffffa004100e
+mmap_read_lock_maybe_expand,jit,163,8b7f08,"mov    0x8(%rdi),%edi"
+mmap_read_lock_maybe_expand,jit,166,83ff01,"cmp    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,169,0f8ca4000000,jl     0xffffffffa00410bb
+mmap_read_lock_maybe_expand,jit,175,4885db,"test   %rbx,%rbx"
+mmap_read_lock_maybe_expand,jit,178,0f8591000000,jne    0xffffffffa00410b1
+mmap_read_lock_maybe_expand,jit,184,0f0b,ud2
+mmap_read_lock_maybe_expand,jit,186,4531ed,"xor    %r13d,%r13d"
+mmap_read_lock_maybe_expand,jit,189,498b7e20,"mov    0x20(%r14),%rdi"
+mmap_read_lock_maybe_expand,jit,193,4881e700010000,"and    $0x100,%rdi"
+mmap_read_lock_maybe_expand,jit,200,4885ff,"test   %rdi,%rdi"
+mmap_read_lock_maybe_expand,jit,203,0f840e030000,je     0xffffffffa0041347
+mmap_read_lock_maybe_expand,jit,209,48c7c700520e82,"mov    $0xffffffff820e5200,%rdi"
+mmap_read_lock_maybe_expand,jit,216,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,223,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,226,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,233,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,236,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,246,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,249,7704,ja     0xffffffffa0041067
+mmap_read_lock_maybe_expand,jit,251,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,253,eb03,jmp    0xffffffffa004106a
+mmap_read_lock_maybe_expand,jit,255,8b7708,"mov    0x8(%rdi),%esi"
+mmap_read_lock_maybe_expand,jit,258,83fe01,"cmp    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,261,0f8cf2000000,jl     0xffffffffa0041165
+mmap_read_lock_maybe_expand,jit,267,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,274,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,277,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,284,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,287,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,297,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,300,7704,ja     0xffffffffa004109a
+mmap_read_lock_maybe_expand,jit,302,31ff,"xor    %edi,%edi"
+mmap_read_lock_maybe_expand,jit,304,eb03,jmp    0xffffffffa004109d
+mmap_read_lock_maybe_expand,jit,306,8b7f08,"mov    0x8(%rdi),%edi"
+mmap_read_lock_maybe_expand,jit,309,83ff01,"cmp    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,312,0f8cbf000000,jl     0xffffffffa0041165
+mmap_read_lock_maybe_expand,jit,318,4885db,"test   %rbx,%rbx"
+mmap_read_lock_maybe_expand,jit,321,0f85a9000000,jne    0xffffffffa0041158
+mmap_read_lock_maybe_expand,jit,327,0f0b,ud2
+mmap_read_lock_maybe_expand,jit,329,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,332,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,334,e8c5e721e1,call   0xffffffff8125f880
+mmap_read_lock_maybe_expand,jit,339,4885db,"test   %rbx,%rbx"
+mmap_read_lock_maybe_expand,jit,342,7502,jne    0xffffffffa00410c2
+mmap_read_lock_maybe_expand,jit,344,0f0b,ud2
+mmap_read_lock_maybe_expand,jit,346,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,349,4881c788000000,"add    $0x88,%rdi"
+mmap_read_lock_maybe_expand,jit,356,e8df365ee1,call   0xffffffff816247b0
+mmap_read_lock_maybe_expand,jit,361,41bd01000000,"mov    $0x1,%r13d"
+mmap_read_lock_maybe_expand,jit,367,48c7c740520e82,"mov    $0xffffffff820e5240,%rdi"
+mmap_read_lock_maybe_expand,jit,374,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,381,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,384,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,391,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,394,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,404,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,407,7704,ja     0xffffffffa0041105
+mmap_read_lock_maybe_expand,jit,409,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,411,eb03,jmp    0xffffffffa0041108
+mmap_read_lock_maybe_expand,jit,413,8b7708,"mov    0x8(%rdi),%esi"
+mmap_read_lock_maybe_expand,jit,416,83fe01,"cmp    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,419,0f8c36020000,jl     0xffffffffa0041347
+mmap_read_lock_maybe_expand,jit,425,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,432,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,435,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,442,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,445,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,455,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,458,7704,ja     0xffffffffa0041138
+mmap_read_lock_maybe_expand,jit,460,31ff,"xor    %edi,%edi"
+mmap_read_lock_maybe_expand,jit,462,eb03,jmp    0xffffffffa004113b
+mmap_read_lock_maybe_expand,jit,464,8b7f08,"mov    0x8(%rdi),%edi"
+mmap_read_lock_maybe_expand,jit,467,83ff01,"cmp    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,470,0f8c03020000,jl     0xffffffffa0041347
+mmap_read_lock_maybe_expand,jit,476,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,479,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,481,ba01000000,"mov    $0x1,%edx"
+mmap_read_lock_maybe_expand,jit,486,e87de621e1,call   0xffffffff8125f7d0
+mmap_read_lock_maybe_expand,jit,491,e9ef010000,jmp    0xffffffffa0041347
+mmap_read_lock_maybe_expand,jit,496,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,499,be01000000,"mov    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,504,e81be721e1,call   0xffffffff8125f880
+mmap_read_lock_maybe_expand,jit,509,4885db,"test   %rbx,%rbx"
+mmap_read_lock_maybe_expand,jit,512,7502,jne    0xffffffffa004116c
+mmap_read_lock_maybe_expand,jit,514,0f0b,ud2
+mmap_read_lock_maybe_expand,jit,516,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,519,4881c788000000,"add    $0x88,%rdi"
+mmap_read_lock_maybe_expand,jit,526,48897df8,"mov    %rdi,-0x8(%rbp)"
+mmap_read_lock_maybe_expand,jit,530,e8413b5ee1,call   0xffffffff81624cc0
+mmap_read_lock_maybe_expand,jit,535,8bbbc0000000,"mov    0xc0(%rbx),%edi"
+mmap_read_lock_maybe_expand,jit,541,83c701,"add    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,544,89bbc0000000,"mov    %edi,0xc0(%rbx)"
+mmap_read_lock_maybe_expand,jit,550,48c7c740520e82,"mov    $0xffffffff820e5240,%rdi"
+mmap_read_lock_maybe_expand,jit,557,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,564,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,567,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,574,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,577,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,587,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,590,7704,ja     0xffffffffa00411bc
+mmap_read_lock_maybe_expand,jit,592,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,594,eb03,jmp    0xffffffffa00411bf
+mmap_read_lock_maybe_expand,jit,596,8b7708,"mov    0x8(%rdi),%esi"
+mmap_read_lock_maybe_expand,jit,599,83fe01,"cmp    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,602,7c41,jl     0xffffffffa0041205
+mmap_read_lock_maybe_expand,jit,604,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,611,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,614,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,621,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,624,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,634,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,637,7704,ja     0xffffffffa00411eb
+mmap_read_lock_maybe_expand,jit,639,31ff,"xor    %edi,%edi"
+mmap_read_lock_maybe_expand,jit,641,eb03,jmp    0xffffffffa00411ee
+mmap_read_lock_maybe_expand,jit,643,8b7f08,"mov    0x8(%rdi),%edi"
+mmap_read_lock_maybe_expand,jit,646,83ff01,"cmp    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,649,7c12,jl     0xffffffffa0041205
+mmap_read_lock_maybe_expand,jit,651,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,654,be01000000,"mov    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,659,ba01000000,"mov    $0x1,%edx"
+mmap_read_lock_maybe_expand,jit,664,e8cbe521e1,call   0xffffffff8125f7d0
+mmap_read_lock_maybe_expand,jit,669,4c89f7,"mov    %r14,%rdi"
+mmap_read_lock_maybe_expand,jit,672,4c89fe,"mov    %r15,%rsi"
+mmap_read_lock_maybe_expand,jit,675,e8b0ab28e1,call   0xffffffff812cbdc0
+mmap_read_lock_maybe_expand,jit,680,85c0,"test   %eax,%eax"
+mmap_read_lock_maybe_expand,jit,682,0f8496000000,je     0xffffffffa00412ae
+mmap_read_lock_maybe_expand,jit,688,48c7c780520e82,"mov    $0xffffffff820e5280,%rdi"
+mmap_read_lock_maybe_expand,jit,695,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,702,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,705,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,712,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,715,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,725,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,728,7704,ja     0xffffffffa0041246
+mmap_read_lock_maybe_expand,jit,730,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,732,eb03,jmp    0xffffffffa0041249
+mmap_read_lock_maybe_expand,jit,734,8b7708,"mov    0x8(%rdi),%esi"
+mmap_read_lock_maybe_expand,jit,737,83fe01,"cmp    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,740,7c3c,jl     0xffffffffa004128a
+mmap_read_lock_maybe_expand,jit,742,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,749,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,752,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,759,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,762,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,772,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,775,7704,ja     0xffffffffa0041275
+mmap_read_lock_maybe_expand,jit,777,31ff,"xor    %edi,%edi"
+mmap_read_lock_maybe_expand,jit,779,eb03,jmp    0xffffffffa0041278
+mmap_read_lock_maybe_expand,jit,781,8b7f08,"mov    0x8(%rdi),%edi"
+mmap_read_lock_maybe_expand,jit,784,83ff01,"cmp    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,787,7c0d,jl     0xffffffffa004128a
+mmap_read_lock_maybe_expand,jit,789,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,792,be01000000,"mov    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,797,e8068420e1,call   0xffffffff81249690
+mmap_read_lock_maybe_expand,jit,802,488bbb88000000,"mov    0x88(%rbx),%rdi"
+mmap_read_lock_maybe_expand,jit,809,8bbbc0000000,"mov    0xc0(%rbx),%edi"
+mmap_read_lock_maybe_expand,jit,815,83c701,"add    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,818,89bbc0000000,"mov    %edi,0xc0(%rbx)"
+mmap_read_lock_maybe_expand,jit,824,488b7df8,"mov    -0x8(%rbp),%rdi"
+mmap_read_lock_maybe_expand,jit,828,e8076b1fe1,call   0xffffffff81237db0
+mmap_read_lock_maybe_expand,jit,833,e999000000,jmp    0xffffffffa0041347
+mmap_read_lock_maybe_expand,jit,838,48c7c740520e82,"mov    $0xffffffff820e5240,%rdi"
+mmap_read_lock_maybe_expand,jit,845,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,852,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,855,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,862,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,865,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,875,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,878,7704,ja     0xffffffffa00412dc
+mmap_read_lock_maybe_expand,jit,880,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,882,eb03,jmp    0xffffffffa00412df
+mmap_read_lock_maybe_expand,jit,884,8b7708,"mov    0x8(%rdi),%esi"
+mmap_read_lock_maybe_expand,jit,887,83fe01,"cmp    $0x1,%esi"
+mmap_read_lock_maybe_expand,jit,890,7c3e,jl     0xffffffffa0041322
+mmap_read_lock_maybe_expand,jit,892,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+mmap_read_lock_maybe_expand,jit,899,4989fb,"mov    %rdi,%r11"
+mmap_read_lock_maybe_expand,jit,902,4981c308000000,"add    $0x8,%r11"
+mmap_read_lock_maybe_expand,jit,909,4d29d3,"sub    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,912,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+mmap_read_lock_maybe_expand,jit,922,4d39d3,"cmp    %r10,%r11"
+mmap_read_lock_maybe_expand,jit,925,7704,ja     0xffffffffa004130b
+mmap_read_lock_maybe_expand,jit,927,31ff,"xor    %edi,%edi"
+mmap_read_lock_maybe_expand,jit,929,eb03,jmp    0xffffffffa004130e
+mmap_read_lock_maybe_expand,jit,931,8b7f08,"mov    0x8(%rdi),%edi"
+mmap_read_lock_maybe_expand,jit,934,83ff01,"cmp    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,937,7c0f,jl     0xffffffffa0041322
+mmap_read_lock_maybe_expand,jit,939,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,jit,942,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,jit,944,ba01000000,"mov    $0x1,%edx"
+mmap_read_lock_maybe_expand,jit,949,e8aee421e1,call   0xffffffff8125f7d0
+mmap_read_lock_maybe_expand,jit,954,488bbb88000000,"mov    0x88(%rbx),%rdi"
+mmap_read_lock_maybe_expand,jit,961,8bbbc0000000,"mov    0xc0(%rbx),%edi"
+mmap_read_lock_maybe_expand,jit,967,83c701,"add    $0x1,%edi"
+mmap_read_lock_maybe_expand,jit,970,89bbc0000000,"mov    %edi,0xc0(%rbx)"
+mmap_read_lock_maybe_expand,jit,976,488b7df8,"mov    -0x8(%rbp),%rdi"
+mmap_read_lock_maybe_expand,jit,980,e84fad28e1,call   0xffffffff812cc090
+mmap_read_lock_maybe_expand,jit,985,41bd01000000,"mov    $0x1,%r13d"
+mmap_read_lock_maybe_expand,jit,991,4489e8,"mov    %r13d,%eax"
+mmap_read_lock_maybe_expand,jit,994,415f,pop    %r15
+mmap_read_lock_maybe_expand,jit,996,415e,pop    %r14
+mmap_read_lock_maybe_expand,jit,998,415d,pop    %r13
+mmap_read_lock_maybe_expand,jit,1000,5b,pop    %rbx
+mmap_read_lock_maybe_expand,jit,1001,c9,leave
+mmap_read_lock_maybe_expand,jit,1002,c3,ret
+mmap_read_lock_maybe_expand,native,0,f30f1efa,endbr64
+mmap_read_lock_maybe_expand,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+mmap_read_lock_maybe_expand,native,9,55,push   %rbp
+mmap_read_lock_maybe_expand,native,10,4157,push   %r15
+mmap_read_lock_maybe_expand,native,12,4156,push   %r14
+mmap_read_lock_maybe_expand,native,14,4154,push   %r12
+mmap_read_lock_maybe_expand,native,16,53,push   %rbx
+mmap_read_lock_maybe_expand,native,17,4889fb,"mov    %rdi,%rbx"
+mmap_read_lock_maybe_expand,native,20,85c9,"test   %ecx,%ecx"
+mmap_read_lock_maybe_expand,native,22,7477,je     ffffffff81326c0f <mmap_read_lock_maybe_expand+0x8f>
+mmap_read_lock_maybe_expand,native,24,4989d7,"mov    %rdx,%r15"
+mmap_read_lock_maybe_expand,native,27,4989f4,"mov    %rsi,%r12"
+mmap_read_lock_maybe_expand,native,30,483916,"cmp    %rdx,(%rsi)"
+mmap_read_lock_maybe_expand,native,33,766c,jbe    ffffffff81326c0f <mmap_read_lock_maybe_expand+0x8f>
+mmap_read_lock_maybe_expand,native,35,41f644242101,"testb  $0x1,0x21(%r12)"
+mmap_read_lock_maybe_expand,native,41,7460,je     ffffffff81326c0b <mmap_read_lock_maybe_expand+0x8b>
+mmap_read_lock_maybe_expand,native,43,833d56e6db0000,"cmpl   $0x0,0xdbe656(%rip)        # ffffffff820e5208 <__tracepoint_mmap_lock_start_locking+0x8>"
+mmap_read_lock_maybe_expand,native,50,0f8fd9000000,jg     ffffffff81326c91 <mmap_read_lock_maybe_expand+0x111>
+mmap_read_lock_maybe_expand,native,56,4c8db388000000,"lea    0x88(%rbx),%r14"
+mmap_read_lock_maybe_expand,native,63,4c89f7,"mov    %r14,%rdi"
+mmap_read_lock_maybe_expand,native,66,e8f9e02f00,call   ffffffff81624cc0 <down_write>
+mmap_read_lock_maybe_expand,native,71,ff83c0000000,incl   0xc0(%rbx)
+mmap_read_lock_maybe_expand,native,77,833d74e6db0000,"cmpl   $0x0,0xdbe674(%rip)        # ffffffff820e5248 <__tracepoint_mmap_lock_acquire_returned+0x8>"
+mmap_read_lock_maybe_expand,native,84,0f8fd6000000,jg     ffffffff81326cb0 <mmap_read_lock_maybe_expand+0x130>
+mmap_read_lock_maybe_expand,native,90,4c89e7,"mov    %r12,%rdi"
+mmap_read_lock_maybe_expand,native,93,4c89fe,"mov    %r15,%rsi"
+mmap_read_lock_maybe_expand,native,96,e8db51faff,call   ffffffff812cbdc0 <expand_downwards>
+mmap_read_lock_maybe_expand,native,101,85c0,"test   %eax,%eax"
+mmap_read_lock_maybe_expand,native,103,7452,je     ffffffff81326c3b <mmap_read_lock_maybe_expand+0xbb>
+mmap_read_lock_maybe_expand,native,105,833d98e6db0000,"cmpl   $0x0,0xdbe698(%rip)        # ffffffff820e5288 <__tracepoint_mmap_lock_released+0x8>"
+mmap_read_lock_maybe_expand,native,112,0f8fde000000,jg     ffffffff81326cd4 <mmap_read_lock_maybe_expand+0x154>
+mmap_read_lock_maybe_expand,native,118,488b8388000000,"mov    0x88(%rbx),%rax"
+mmap_read_lock_maybe_expand,native,125,ff83c0000000,incl   0xc0(%rbx)
+mmap_read_lock_maybe_expand,native,131,4c89f7,"mov    %r14,%rdi"
+mmap_read_lock_maybe_expand,native,134,e8a511f1ff,call   ffffffff81237db0 <up_write>
+mmap_read_lock_maybe_expand,native,139,31ed,"xor    %ebp,%ebp"
+mmap_read_lock_maybe_expand,native,141,eb21,jmp    ffffffff81326c30 <mmap_read_lock_maybe_expand+0xb0>
+mmap_read_lock_maybe_expand,native,143,833df2e5db0000,"cmpl   $0x0,0xdbe5f2(%rip)        # ffffffff820e5208 <__tracepoint_mmap_lock_start_locking+0x8>"
+mmap_read_lock_maybe_expand,native,150,7f4a,jg     ffffffff81326c62 <mmap_read_lock_maybe_expand+0xe2>
+mmap_read_lock_maybe_expand,native,152,488dbb88000000,"lea    0x88(%rbx),%rdi"
+mmap_read_lock_maybe_expand,native,159,e88cdb2f00,call   ffffffff816247b0 <down_read>
+mmap_read_lock_maybe_expand,native,164,40b501,"mov    $0x1,%bpl"
+mmap_read_lock_maybe_expand,native,167,833d1ae6db0000,"cmpl   $0x0,0xdbe61a(%rip)        # ffffffff820e5248 <__tracepoint_mmap_lock_acquire_returned+0x8>"
+mmap_read_lock_maybe_expand,native,174,7f47,jg     ffffffff81326c77 <mmap_read_lock_maybe_expand+0xf7>
+mmap_read_lock_maybe_expand,native,176,89e8,"mov    %ebp,%eax"
+mmap_read_lock_maybe_expand,native,178,5b,pop    %rbx
+mmap_read_lock_maybe_expand,native,179,415c,pop    %r12
+mmap_read_lock_maybe_expand,native,181,415e,pop    %r14
+mmap_read_lock_maybe_expand,native,183,415f,pop    %r15
+mmap_read_lock_maybe_expand,native,185,5d,pop    %rbp
+mmap_read_lock_maybe_expand,native,186,c3,ret
+mmap_read_lock_maybe_expand,native,187,833d06e6db0000,"cmpl   $0x0,0xdbe606(%rip)        # ffffffff820e5248 <__tracepoint_mmap_lock_acquire_returned+0x8>"
+mmap_read_lock_maybe_expand,native,194,0f8fab000000,jg     ffffffff81326cf3 <mmap_read_lock_maybe_expand+0x173>
+mmap_read_lock_maybe_expand,native,200,488b8388000000,"mov    0x88(%rbx),%rax"
+mmap_read_lock_maybe_expand,native,207,ff83c0000000,incl   0xc0(%rbx)
+mmap_read_lock_maybe_expand,native,213,4c89f7,"mov    %r14,%rdi"
+mmap_read_lock_maybe_expand,native,216,e83354faff,call   ffffffff812cc090 <downgrade_write>
+mmap_read_lock_maybe_expand,native,221,40b501,"mov    $0x1,%bpl"
+mmap_read_lock_maybe_expand,native,224,ebce,jmp    ffffffff81326c30 <mmap_read_lock_maybe_expand+0xb0>
+mmap_read_lock_maybe_expand,native,226,833d9fe5db0000,"cmpl   $0x0,0xdbe59f(%rip)        # ffffffff820e5208 <__tracepoint_mmap_lock_start_locking+0x8>"
+mmap_read_lock_maybe_expand,native,233,7ead,jle    ffffffff81326c18 <mmap_read_lock_maybe_expand+0x98>
+mmap_read_lock_maybe_expand,native,235,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,native,238,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,native,240,e80b8cf3ff,call   ffffffff8125f880 <__do_trace_mmap_lock_start_locking>
+mmap_read_lock_maybe_expand,native,245,eba1,jmp    ffffffff81326c18 <mmap_read_lock_maybe_expand+0x98>
+mmap_read_lock_maybe_expand,native,247,833dcae5db0000,"cmpl   $0x0,0xdbe5ca(%rip)        # ffffffff820e5248 <__tracepoint_mmap_lock_acquire_returned+0x8>"
+mmap_read_lock_maybe_expand,native,254,7eb0,jle    ffffffff81326c30 <mmap_read_lock_maybe_expand+0xb0>
+mmap_read_lock_maybe_expand,native,256,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,native,259,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,native,261,ba01000000,"mov    $0x1,%edx"
+mmap_read_lock_maybe_expand,native,266,e8418bf3ff,call   ffffffff8125f7d0 <__do_trace_mmap_lock_acquire_returned>
+mmap_read_lock_maybe_expand,native,271,eb9f,jmp    ffffffff81326c30 <mmap_read_lock_maybe_expand+0xb0>
+mmap_read_lock_maybe_expand,native,273,833d70e5db0000,"cmpl   $0x0,0xdbe570(%rip)        # ffffffff820e5208 <__tracepoint_mmap_lock_start_locking+0x8>"
+mmap_read_lock_maybe_expand,native,280,0f8e1affffff,jle    ffffffff81326bb8 <mmap_read_lock_maybe_expand+0x38>
+mmap_read_lock_maybe_expand,native,286,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,native,289,be01000000,"mov    $0x1,%esi"
+mmap_read_lock_maybe_expand,native,294,e8d58bf3ff,call   ffffffff8125f880 <__do_trace_mmap_lock_start_locking>
+mmap_read_lock_maybe_expand,native,299,e908ffffff,jmp    ffffffff81326bb8 <mmap_read_lock_maybe_expand+0x38>
+mmap_read_lock_maybe_expand,native,304,833d91e5db0000,"cmpl   $0x0,0xdbe591(%rip)        # ffffffff820e5248 <__tracepoint_mmap_lock_acquire_returned+0x8>"
+mmap_read_lock_maybe_expand,native,311,0f8e1dffffff,jle    ffffffff81326bda <mmap_read_lock_maybe_expand+0x5a>
+mmap_read_lock_maybe_expand,native,317,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,native,320,be01000000,"mov    $0x1,%esi"
+mmap_read_lock_maybe_expand,native,325,ba01000000,"mov    $0x1,%edx"
+mmap_read_lock_maybe_expand,native,330,e8018bf3ff,call   ffffffff8125f7d0 <__do_trace_mmap_lock_acquire_returned>
+mmap_read_lock_maybe_expand,native,335,e906ffffff,jmp    ffffffff81326bda <mmap_read_lock_maybe_expand+0x5a>
+mmap_read_lock_maybe_expand,native,340,833dade5db0000,"cmpl   $0x0,0xdbe5ad(%rip)        # ffffffff820e5288 <__tracepoint_mmap_lock_released+0x8>"
+mmap_read_lock_maybe_expand,native,347,0f8e15ffffff,jle    ffffffff81326bf6 <mmap_read_lock_maybe_expand+0x76>
+mmap_read_lock_maybe_expand,native,353,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,native,356,be01000000,"mov    $0x1,%esi"
+mmap_read_lock_maybe_expand,native,361,e8a229f2ff,call   ffffffff81249690 <__do_trace_mmap_lock_released>
+mmap_read_lock_maybe_expand,native,366,e903ffffff,jmp    ffffffff81326bf6 <mmap_read_lock_maybe_expand+0x76>
+mmap_read_lock_maybe_expand,native,371,833d4ee5db0000,"cmpl   $0x0,0xdbe54e(%rip)        # ffffffff820e5248 <__tracepoint_mmap_lock_acquire_returned+0x8>"
+mmap_read_lock_maybe_expand,native,378,0f8e48ffffff,jle    ffffffff81326c48 <mmap_read_lock_maybe_expand+0xc8>
+mmap_read_lock_maybe_expand,native,384,4889df,"mov    %rbx,%rdi"
+mmap_read_lock_maybe_expand,native,387,31f6,"xor    %esi,%esi"
+mmap_read_lock_maybe_expand,native,389,ba01000000,"mov    $0x1,%edx"
+mmap_read_lock_maybe_expand,native,394,e8c18af3ff,call   ffffffff8125f7d0 <__do_trace_mmap_lock_acquire_returned>
+mmap_read_lock_maybe_expand,native,399,e934ffffff,jmp    ffffffff81326c48 <mmap_read_lock_maybe_expand+0xc8>
+set_dumpable,jit,0,f30f1efa,endbr64
+set_dumpable,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+set_dumpable,jit,9,0f1f00,nopl   (%rax)
+set_dumpable,jit,12,55,push   %rbp
+set_dumpable,jit,13,4889e5,"mov    %rsp,%rbp"
+set_dumpable,jit,16,f30f1efa,endbr64
+set_dumpable,jit,20,4881ec10000000,"sub    $0x10,%rsp"
+set_dumpable,jit,27,48c745f0ffff0000,"movq   $0xffff,-0x10(%rbp)"
+set_dumpable,jit,35,48c745f800000000,"movq   $0x0,-0x8(%rbp)"
+set_dumpable,jit,43,83fe02,"cmp    $0x2,%esi"
+set_dumpable,jit,46,0f8796000000,ja     0xffffffffa0041876
+set_dumpable,jit,52,4885ff,"test   %rdi,%rdi"
+set_dumpable,jit,55,7502,jne    0xffffffffa00417e7
+set_dumpable,jit,57,0f0b,ud2
+set_dumpable,jit,59,89f1,"mov    %esi,%ecx"
+set_dumpable,jit,61,488b9770040000,"mov    0x470(%rdi),%rdx"
+set_dumpable,jit,68,4889d6,"mov    %rdx,%rsi"
+set_dumpable,jit,71,4883e6fc,"and    $0xfffffffffffffffc,%rsi"
+set_dumpable,jit,75,4809ce,"or     %rcx,%rsi"
+set_dumpable,jit,78,4889d0,"mov    %rdx,%rax"
+set_dumpable,jit,81,f0480fb1b770040000,"lock cmpxchg %rsi,0x470(%rdi)"
+set_dumpable,jit,90,4889c6,"mov    %rax,%rsi"
+set_dumpable,jit,93,41b801000000,"mov    $0x1,%r8d"
+set_dumpable,jit,99,4839d6,"cmp    %rdx,%rsi"
+set_dumpable,jit,102,7403,je     0xffffffffa0041817
+set_dumpable,jit,104,4531c0,"xor    %r8d,%r8d"
+set_dumpable,jit,107,4183e001,"and    $0x1,%r8d"
+set_dumpable,jit,111,4585c0,"test   %r8d,%r8d"
+set_dumpable,jit,114,7556,jne    0xffffffffa0041876
+set_dumpable,jit,116,4889f2,"mov    %rsi,%rdx"
+set_dumpable,jit,119,4883e2fc,"and    $0xfffffffffffffffc,%rdx"
+set_dumpable,jit,123,4809ca,"or     %rcx,%rdx"
+set_dumpable,jit,126,4889f0,"mov    %rsi,%rax"
+set_dumpable,jit,129,f0480fb19770040000,"lock cmpxchg %rdx,0x470(%rdi)"
+set_dumpable,jit,138,ba01000000,"mov    $0x1,%edx"
+set_dumpable,jit,143,4839f0,"cmp    %rsi,%rax"
+set_dumpable,jit,146,7402,je     0xffffffffa0041842
+set_dumpable,jit,148,31d2,"xor    %edx,%edx"
+set_dumpable,jit,150,83e201,"and    $0x1,%edx"
+set_dumpable,jit,153,85d2,"test   %edx,%edx"
+set_dumpable,jit,155,752d,jne    0xffffffffa0041876
+set_dumpable,jit,157,4c8b55f0,"mov    -0x10(%rbp),%r10"
+set_dumpable,jit,161,4d85d2,"test   %r10,%r10"
+set_dumpable,jit,164,741b,je     0xffffffffa004186d
+set_dumpable,jit,166,4983ea01,"sub    $0x1,%r10"
+set_dumpable,jit,170,4d85d2,"test   %r10,%r10"
+set_dumpable,jit,173,750c,jne    0xffffffffa0041867
+set_dumpable,jit,175,49c7c2f0ffffff,"mov    $0xfffffffffffffff0,%r10"
+set_dumpable,jit,182,e8f91a1ce1,call   0xffffffff81203360
+set_dumpable,jit,187,4c8955f0,"mov    %r10,-0x10(%rbp)"
+set_dumpable,jit,191,eb02,jmp    0xffffffffa004186f
+set_dumpable,jit,193,eb05,jmp    0xffffffffa0041874
+set_dumpable,jit,195,4889c6,"mov    %rax,%rsi"
+set_dumpable,jit,198,ebac,jmp    0xffffffffa0041820
+set_dumpable,jit,200,0f0b,ud2
+set_dumpable,jit,202,c9,leave
+set_dumpable,jit,203,c3,ret
+set_dumpable,native,0,f30f1efa,endbr64
+set_dumpable,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+set_dumpable,native,9,83fe02,"cmp    $0x2,%esi"
+set_dumpable,native,12,771e,ja     ffffffff81328c5c <set_dumpable+0x2c>
+set_dumpable,native,14,89f1,"mov    %esi,%ecx"
+set_dumpable,native,16,488b8770040000,"mov    0x470(%rdi),%rax"
+set_dumpable,native,23,4889c2,"mov    %rax,%rdx"
+set_dumpable,native,26,4883e2fc,"and    $0xfffffffffffffffc,%rdx"
+set_dumpable,native,30,4809ca,"or     %rcx,%rdx"
+set_dumpable,native,33,f0480fb19770040000,"lock cmpxchg %rdx,0x470(%rdi)"
+set_dumpable,native,42,7501,jne    ffffffff81328c5d <set_dumpable+0x2d>
+set_dumpable,native,44,c3,ret
+set_dumpable,native,45,4889c2,"mov    %rax,%rdx"
+set_dumpable,native,48,4883e2fc,"and    $0xfffffffffffffffc,%rdx"
+set_dumpable,native,52,4809ca,"or     %rcx,%rdx"
+set_dumpable,native,55,f0480fb19770040000,"lock cmpxchg %rdx,0x470(%rdi)"
+set_dumpable,native,64,74ea,je     ffffffff81328c5c <set_dumpable+0x2c>
+set_dumpable,native,66,ebe9,jmp    ffffffff81328c5d <set_dumpable+0x2d>
+truncate_inode_pages_final,jit,0,f30f1efa,endbr64
+truncate_inode_pages_final,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+truncate_inode_pages_final,jit,9,0f1f00,nopl   (%rax)
+truncate_inode_pages_final,jit,12,55,push   %rbp
+truncate_inode_pages_final,jit,13,4889e5,"mov    %rsp,%rbp"
+truncate_inode_pages_final,jit,16,f30f1efa,endbr64
+truncate_inode_pages_final,jit,20,53,push   %rbx
+truncate_inode_pages_final,jit,21,4155,push   %r13
+truncate_inode_pages_final,jit,23,4157,push   %r15
+truncate_inode_pages_final,jit,25,4889fb,"mov    %rdi,%rbx"
+truncate_inode_pages_final,jit,28,4885db,"test   %rbx,%rbx"
+truncate_inode_pages_final,jit,31,7502,jne    0xffffffffa0041beb
+truncate_inode_pages_final,jit,33,0f0b,ud2
+truncate_inode_pages_final,jit,35,4889df,"mov    %rbx,%rdi"
+truncate_inode_pages_final,jit,38,4883c768,"add    $0x68,%rdi"
+truncate_inode_pages_final,jit,42,be10000000,"mov    $0x10,%esi"
+truncate_inode_pages_final,jit,47,f0400837,"lock or %sil,(%rdi)"
+truncate_inode_pages_final,jit,51,ba00000000,"mov    $0x0,%edx"
+truncate_inode_pages_final,jit,56,b800000000,"mov    $0x0,%eax"
+truncate_inode_pages_final,jit,61,488b7b10,"mov    0x10(%rbx),%rdi"
+truncate_inode_pages_final,jit,65,4885ff,"test   %rdi,%rdi"
+truncate_inode_pages_final,jit,68,7417,je     0xffffffffa0041c25
+truncate_inode_pages_final,jit,70,4989dd,"mov    %rbx,%r13"
+truncate_inode_pages_final,jit,73,4983c508,"add    $0x8,%r13"
+truncate_inode_pages_final,jit,77,4c89ef,"mov    %r13,%rdi"
+truncate_inode_pages_final,jit,80,e883815ee1,call   0xffffffff81629da0
+truncate_inode_pages_final,jit,85,4c89ef,"mov    %r13,%rdi"
+truncate_inode_pages_final,jit,88,e8ab815ee1,call   0xffffffff81629dd0
+truncate_inode_pages_final,jit,93,4889df,"mov    %rbx,%rdi"
+truncate_inode_pages_final,jit,96,31f6,"xor    %esi,%esi"
+truncate_inode_pages_final,jit,98,48c7c2ffffffff,"mov    $0xffffffffffffffff,%rdx"
+truncate_inode_pages_final,jit,105,e8ead420e1,call   0xffffffff8124f120
+truncate_inode_pages_final,jit,110,415f,pop    %r15
+truncate_inode_pages_final,jit,112,415d,pop    %r13
+truncate_inode_pages_final,jit,114,5b,pop    %rbx
+truncate_inode_pages_final,jit,115,c9,leave
+truncate_inode_pages_final,jit,116,c3,ret
+truncate_inode_pages_final,native,0,f30f1efa,endbr64
+truncate_inode_pages_final,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+truncate_inode_pages_final,native,9,4156,push   %r14
+truncate_inode_pages_final,native,11,53,push   %rbx
+truncate_inode_pages_final,native,12,4889fb,"mov    %rdi,%rbx"
+truncate_inode_pages_final,native,15,f0804f6810,"lock orb $0x10,0x68(%rdi)"
+truncate_inode_pages_final,native,20,48837f1000,"cmpq   $0x0,0x10(%rdi)"
+truncate_inode_pages_final,native,25,7414,je     ffffffff8124eeef <truncate_inode_pages_final+0x2f>
+truncate_inode_pages_final,native,27,4c8d7308,"lea    0x8(%rbx),%r14"
+truncate_inode_pages_final,native,31,4c89f7,"mov    %r14,%rdi"
+truncate_inode_pages_final,native,34,e8b9ae3d00,call   ffffffff81629da0 <_raw_spin_lock_irq>
+truncate_inode_pages_final,native,39,4c89f7,"mov    %r14,%rdi"
+truncate_inode_pages_final,native,42,e8e1ae3d00,call   ffffffff81629dd0 <_raw_spin_unlock_irq>
+truncate_inode_pages_final,native,47,4889df,"mov    %rbx,%rdi"
+truncate_inode_pages_final,native,50,31f6,"xor    %esi,%esi"
+truncate_inode_pages_final,native,52,48c7c2ffffffff,"mov    $0xffffffffffffffff,%rdx"
+truncate_inode_pages_final,native,59,5b,pop    %rbx
+truncate_inode_pages_final,native,60,415e,pop    %r14
+truncate_inode_pages_final,native,62,e91d020000,jmp    ffffffff8124f120 <truncate_inode_pages_range>
+truncate_setsize,jit,0,f30f1efa,endbr64
+truncate_setsize,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+truncate_setsize,jit,9,0f1f00,nopl   (%rax)
+truncate_setsize,jit,12,55,push   %rbp
+truncate_setsize,jit,13,4889e5,"mov    %rsp,%rbp"
+truncate_setsize,jit,16,f30f1efa,endbr64
+truncate_setsize,jit,20,53,push   %rbx
+truncate_setsize,jit,21,4155,push   %r13
+truncate_setsize,jit,23,4889f3,"mov    %rsi,%rbx"
+truncate_setsize,jit,26,4989fd,"mov    %rdi,%r13"
+truncate_setsize,jit,29,4d85ed,"test   %r13,%r13"
+truncate_setsize,jit,32,7502,jne    0xffffffffa0042044
+truncate_setsize,jit,34,0f0b,ud2
+truncate_setsize,jit,36,498b7538,"mov    0x38(%r13),%rsi"
+truncate_setsize,jit,40,49895d38,"mov    %rbx,0x38(%r13)"
+truncate_setsize,jit,44,4839de,"cmp    %rbx,%rsi"
+truncate_setsize,jit,47,7d0b,jge    0xffffffffa004205c
+truncate_setsize,jit,49,4c89ef,"mov    %r13,%rdi"
+truncate_setsize,jit,52,4889da,"mov    %rbx,%rdx"
+truncate_setsize,jit,55,e824642ee1,call   0xffffffff81328480
+truncate_setsize,jit,60,4c89ef,"mov    %r13,%rdi"
+truncate_setsize,jit,63,4889de,"mov    %rbx,%rsi"
+truncate_setsize,jit,66,e879652ee1,call   0xffffffff813285e0
+truncate_setsize,jit,71,415d,pop    %r13
+truncate_setsize,jit,73,5b,pop    %rbx
+truncate_setsize,jit,74,c9,leave
+truncate_setsize,jit,75,c3,ret
+truncate_setsize,native,0,f30f1efa,endbr64
+truncate_setsize,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+truncate_setsize,native,9,4156,push   %r14
+truncate_setsize,native,11,53,push   %rbx
+truncate_setsize,native,12,4889f3,"mov    %rsi,%rbx"
+truncate_setsize,native,15,4989fe,"mov    %rdi,%r14"
+truncate_setsize,native,18,488b7738,"mov    0x38(%rdi),%rsi"
+truncate_setsize,native,22,48895f38,"mov    %rbx,0x38(%rdi)"
+truncate_setsize,native,26,4839de,"cmp    %rbx,%rsi"
+truncate_setsize,native,29,7d0b,jge    ffffffff8132846a <truncate_setsize+0x2a>
+truncate_setsize,native,31,4c89f7,"mov    %r14,%rdi"
+truncate_setsize,native,34,4889da,"mov    %rbx,%rdx"
+truncate_setsize,native,37,e816000000,call   ffffffff81328480 <pagecache_isize_extended>
+truncate_setsize,native,42,4c89f7,"mov    %r14,%rdi"
+truncate_setsize,native,45,4889de,"mov    %rbx,%rsi"
+truncate_setsize,native,48,5b,pop    %rbx
+truncate_setsize,native,49,415e,pop    %r14
+truncate_setsize,native,51,e968010000,jmp    ffffffff813285e0 <truncate_pagecache>
+up_write,jit,0,f30f1efa,endbr64
+up_write,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+up_write,jit,9,0f1f00,nopl   (%rax)
+up_write,jit,12,55,push   %rbp
+up_write,jit,13,4889e5,"mov    %rsp,%rbp"
+up_write,jit,16,f30f1efa,endbr64
+up_write,jit,20,53,push   %rbx
+up_write,jit,21,4155,push   %r13
+up_write,jit,23,4989fd,"mov    %rdi,%r13"
+up_write,jit,26,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+up_write,jit,33,be01000000,"mov    $0x1,%esi"
+up_write,jit,38,4889f3,"mov    %rsi,%rbx"
+up_write,jit,41,65ff872c400100,incl   %gs:0x1402c(%rdi)
+up_write,jit,48,ba00000000,"mov    $0x0,%edx"
+up_write,jit,53,b800000000,"mov    $0x0,%eax"
+up_write,jit,58,4d85ed,"test   %r13,%r13"
+up_write,jit,61,7502,jne    0xffffffffa004239d
+up_write,jit,63,0f0b,ud2
+up_write,jit,65,49c7450800000000,"movq   $0x0,0x8(%r13)"
+up_write,jit,73,48c7c7ffffffff,"mov    $0xffffffffffffffff,%rdi"
+up_write,jit,80,f0490fc17d00,"lock xadd %rdi,0x0(%r13)"
+up_write,jit,86,4883e702,"and    $0x2,%rdi"
+up_write,jit,90,4885ff,"test   %rdi,%rdi"
+up_write,jit,93,7408,je     0xffffffffa00423c3
+up_write,jit,95,4c89ef,"mov    %r13,%rdi"
+up_write,jit,98,e82da41ee1,call   0xffffffff8122c7f0
+up_write,jit,103,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+up_write,jit,110,be01000000,"mov    $0x1,%esi"
+up_write,jit,115,4889f3,"mov    %rsi,%rbx"
+up_write,jit,118,65ff8f2c400100,decl   %gs:0x1402c(%rdi)
+up_write,jit,125,ba00000000,"mov    $0x0,%edx"
+up_write,jit,130,b800000000,"mov    $0x0,%eax"
+up_write,jit,135,0f94c0,sete   %al
+up_write,jit,138,25ff000000,"and    $0xff,%eax"
+up_write,jit,143,85c0,"test   %eax,%eax"
+up_write,jit,145,7405,je     0xffffffffa00423f4
+up_write,jit,147,e82cfd1be1,call   0xffffffff81202120
+up_write,jit,152,415d,pop    %r13
+up_write,jit,154,5b,pop    %rbx
+up_write,jit,155,c9,leave
+up_write,jit,156,c3,ret
+up_write,native,0,f30f1efa,endbr64
+up_write,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+up_write,native,9,65ff056c52fa00,incl   %gs:0xfa526c(%rip)        # ffffffff821dd02c <__preempt_count>
+up_write,native,16,48c7470800000000,"movq   $0x0,0x8(%rdi)"
+up_write,native,24,48c7c0ffffffff,"mov    $0xffffffffffffffff,%rax"
+up_write,native,31,f0480fc107,"lock xadd %rax,(%rdi)"
+up_write,native,36,a802,"test   $0x2,%al"
+up_write,native,38,750a,jne    ffffffff81237de2 <up_write+0x32>
+up_write,native,40,65ff0d4d52fa00,decl   %gs:0xfa524d(%rip)        # ffffffff821dd02c <__preempt_count>
+up_write,native,47,7408,je     ffffffff81237de9 <up_write+0x39>
+up_write,native,49,c3,ret
+up_write,native,50,e8094affff,call   ffffffff8122c7f0 <rwsem_wake>
+up_write,native,55,ebef,jmp    ffffffff81237dd8 <up_write+0x28>
+up_write,native,57,e832a3fcff,call   ffffffff81202120 <preempt_schedule_thunk>
+up_write,native,62,c3,ret
+uprobe_munmap,jit,0,f30f1efa,endbr64
+uprobe_munmap,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+uprobe_munmap,jit,9,0f1f00,nopl   (%rax)
+uprobe_munmap,jit,12,55,push   %rbp
+uprobe_munmap,jit,13,4889e5,"mov    %rsp,%rbp"
+uprobe_munmap,jit,16,f30f1efa,endbr64
+uprobe_munmap,jit,20,53,push   %rbx
+uprobe_munmap,jit,21,4155,push   %r13
+uprobe_munmap,jit,23,4156,push   %r14
+uprobe_munmap,jit,25,4157,push   %r15
+uprobe_munmap,jit,27,4989d5,"mov    %rdx,%r13"
+uprobe_munmap,jit,30,4989f6,"mov    %rsi,%r14"
+uprobe_munmap,jit,33,4889fb,"mov    %rdi,%rbx"
+uprobe_munmap,jit,36,48c7c740f92282,"mov    $0xffffffff8222f940,%rdi"
+uprobe_munmap,jit,43,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+uprobe_munmap,jit,50,4989fb,"mov    %rdi,%r11"
+uprobe_munmap,jit,53,4d29d3,"sub    %r10,%r11"
+uprobe_munmap,jit,56,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+uprobe_munmap,jit,66,4d39d3,"cmp    %r10,%r11"
+uprobe_munmap,jit,69,7704,ja     0xffffffffa0042897
+uprobe_munmap,jit,71,31ff,"xor    %edi,%edi"
+uprobe_munmap,jit,73,eb04,jmp    0xffffffffa004289b
+uprobe_munmap,jit,75,488b7f00,"mov    0x0(%rdi),%rdi"
+uprobe_munmap,jit,79,4885ff,"test   %rdi,%rdi"
+uprobe_munmap,jit,82,0f84a8000000,je     0xffffffffa004294c
+uprobe_munmap,jit,88,4885db,"test   %rbx,%rbx"
+uprobe_munmap,jit,91,7502,jne    0xffffffffa00428ab
+uprobe_munmap,jit,93,0f0b,ud2
+uprobe_munmap,jit,95,488b7b58,"mov    0x58(%rbx),%rdi"
+uprobe_munmap,jit,99,4885ff,"test   %rdi,%rdi"
+uprobe_munmap,jit,102,0f8494000000,je     0xffffffffa004294c
+uprobe_munmap,jit,108,488b7b20,"mov    0x20(%rbx),%rdi"
+uprobe_munmap,jit,112,4881e7c0004000,"and    $0x4000c0,%rdi"
+uprobe_munmap,jit,119,4883ff40,"cmp    $0x40,%rdi"
+uprobe_munmap,jit,123,0f857f000000,jne    0xffffffffa004294c
+uprobe_munmap,jit,129,4c8b7b10,"mov    0x10(%rbx),%r15"
+uprobe_munmap,jit,133,4d85ff,"test   %r15,%r15"
+uprobe_munmap,jit,136,7502,jne    0xffffffffa00428d8
+uprobe_munmap,jit,138,0f0b,ud2
+uprobe_munmap,jit,140,4c89ff,"mov    %r15,%rdi"
+uprobe_munmap,jit,143,4883c770,"add    $0x70,%rdi"
+uprobe_munmap,jit,147,e8cc000000,call   0xffffffffa00429b0
+uprobe_munmap,jit,152,85c0,"test   %eax,%eax"
+uprobe_munmap,jit,154,7464,je     0xffffffffa004294c
+uprobe_munmap,jit,156,4981c770040000,"add    $0x470,%r15"
+uprobe_munmap,jit,163,4c89ff,"mov    %r15,%rdi"
+uprobe_munmap,jit,166,e831010000,call   0xffffffffa0042a28
+uprobe_munmap,jit,171,482500000800,"and    $0x80000,%rax"
+uprobe_munmap,jit,177,4885c0,"test   %rax,%rax"
+uprobe_munmap,jit,180,744a,je     0xffffffffa004294c
+uprobe_munmap,jit,182,4c89ff,"mov    %r15,%rdi"
+uprobe_munmap,jit,185,e81e010000,call   0xffffffffa0042a28
+uprobe_munmap,jit,190,482500001000,"and    $0x100000,%rax"
+uprobe_munmap,jit,196,4885c0,"test   %rax,%rax"
+uprobe_munmap,jit,199,7537,jne    0xffffffffa004294c
+uprobe_munmap,jit,201,4889df,"mov    %rbx,%rdi"
+uprobe_munmap,jit,204,4c89f6,"mov    %r14,%rsi"
+uprobe_munmap,jit,207,4c89ea,"mov    %r13,%rdx"
+uprobe_munmap,jit,210,e88dff20e1,call   0xffffffff812528b0
+uprobe_munmap,jit,215,85c0,"test   %eax,%eax"
+uprobe_munmap,jit,217,7425,je     0xffffffffa004294c
+uprobe_munmap,jit,219,488b7b10,"mov    0x10(%rbx),%rdi"
+uprobe_munmap,jit,223,4885ff,"test   %rdi,%rdi"
+uprobe_munmap,jit,226,7502,jne    0xffffffffa0042932
+uprobe_munmap,jit,228,0f0b,ud2
+uprobe_munmap,jit,230,4881c772040000,"add    $0x472,%rdi"
+uprobe_munmap,jit,237,be10000000,"mov    $0x10,%esi"
+uprobe_munmap,jit,242,f0400837,"lock or %sil,(%rdi)"
+uprobe_munmap,jit,246,ba00000000,"mov    $0x0,%edx"
+uprobe_munmap,jit,251,b800000000,"mov    $0x0,%eax"
+uprobe_munmap,jit,256,415f,pop    %r15
+uprobe_munmap,jit,258,415e,pop    %r14
+uprobe_munmap,jit,260,415d,pop    %r13
+uprobe_munmap,jit,262,5b,pop    %rbx
+uprobe_munmap,jit,263,c9,leave
+uprobe_munmap,jit,264,c3,ret
+uprobe_munmap,native,0,f30f1efa,endbr64
+uprobe_munmap,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+uprobe_munmap,native,9,53,push   %rbx
+uprobe_munmap,native,10,48833dced5fd0000,"cmpq   $0x0,0xfdd5ce(%rip)        # ffffffff8222f940 <uprobes_tree>"
+uprobe_munmap,native,18,7453,je     ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,20,4889fb,"mov    %rdi,%rbx"
+uprobe_munmap,native,23,48837f5800,"cmpq   $0x0,0x58(%rdi)"
+uprobe_munmap,native,28,7449,je     ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,30,b8c0004000,"mov    $0x4000c0,%eax"
+uprobe_munmap,native,35,234320,"and    0x20(%rbx),%eax"
+uprobe_munmap,native,38,83f840,"cmp    $0x40,%eax"
+uprobe_munmap,native,41,753c,jne    ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,43,488b4310,"mov    0x10(%rbx),%rax"
+uprobe_munmap,native,47,83787000,"cmpl   $0x0,0x70(%rax)"
+uprobe_munmap,native,51,7432,je     ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,53,488b8870040000,"mov    0x470(%rax),%rcx"
+uprobe_munmap,native,60,0fbae113,"bt     $0x13,%ecx"
+uprobe_munmap,native,64,7325,jae    ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,66,488b8070040000,"mov    0x470(%rax),%rax"
+uprobe_munmap,native,73,0fbae014,"bt     $0x14,%eax"
+uprobe_munmap,native,77,7218,jb     ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,79,4889df,"mov    %rbx,%rdi"
+uprobe_munmap,native,82,e8f9040000,call   ffffffff812528b0 <vma_has_uprobes>
+uprobe_munmap,native,87,84c0,"test   %al,%al"
+uprobe_munmap,native,89,740c,je     ffffffff812523c7 <uprobe_munmap+0x67>
+uprobe_munmap,native,91,488b4310,"mov    0x10(%rbx),%rax"
+uprobe_munmap,native,95,f080887204000010,"lock orb $0x10,0x472(%rax)"
+uprobe_munmap,native,103,5b,pop    %rbx
+uprobe_munmap,native,104,c3,ret
+vm_stat_account,jit,0,f30f1efa,endbr64
+vm_stat_account,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+vm_stat_account,jit,9,0f1f00,nopl   (%rax)
+vm_stat_account,jit,12,55,push   %rbp
+vm_stat_account,jit,13,4889e5,"mov    %rsp,%rbp"
+vm_stat_account,jit,16,f30f1efa,endbr64
+vm_stat_account,jit,20,4885ff,"test   %rdi,%rdi"
+vm_stat_account,jit,23,7502,jne    0xffffffffa0042e03
+vm_stat_account,jit,25,0f0b,ud2
+vm_stat_account,jit,27,488b8f28010000,"mov    0x128(%rdi),%rcx"
+vm_stat_account,jit,34,4801d1,"add    %rdx,%rcx"
+vm_stat_account,jit,37,48898f28010000,"mov    %rcx,0x128(%rdi)"
+vm_stat_account,jit,44,4889f1,"mov    %rsi,%rcx"
+vm_stat_account,jit,47,4881e106010000,"and    $0x106,%rcx"
+vm_stat_account,jit,54,4883f904,"cmp    $0x4,%rcx"
+vm_stat_account,jit,58,7513,jne    0xffffffffa0042e37
+vm_stat_account,jit,60,488bb748010000,"mov    0x148(%rdi),%rsi"
+vm_stat_account,jit,67,4801d6,"add    %rdx,%rsi"
+vm_stat_account,jit,70,4889b748010000,"mov    %rsi,0x148(%rdi)"
+vm_stat_account,jit,77,eb3d,jmp    0xffffffffa0042e74
+vm_stat_account,jit,79,4889f1,"mov    %rsi,%rcx"
+vm_stat_account,jit,82,4881e100010000,"and    $0x100,%rcx"
+vm_stat_account,jit,89,4885c9,"test   %rcx,%rcx"
+vm_stat_account,jit,92,7413,je     0xffffffffa0042e59
+vm_stat_account,jit,94,488bb750010000,"mov    0x150(%rdi),%rsi"
+vm_stat_account,jit,101,4801d6,"add    %rdx,%rsi"
+vm_stat_account,jit,104,4889b750010000,"mov    %rsi,0x150(%rdi)"
+vm_stat_account,jit,111,eb1b,jmp    0xffffffffa0042e74
+vm_stat_account,jit,113,4883e60a,"and    $0xa,%rsi"
+vm_stat_account,jit,117,4883fe02,"cmp    $0x2,%rsi"
+vm_stat_account,jit,121,7511,jne    0xffffffffa0042e74
+vm_stat_account,jit,123,488bb740010000,"mov    0x140(%rdi),%rsi"
+vm_stat_account,jit,130,4801d6,"add    %rdx,%rsi"
+vm_stat_account,jit,133,4889b740010000,"mov    %rsi,0x140(%rdi)"
+vm_stat_account,jit,140,c9,leave
+vm_stat_account,jit,141,c3,ret
+vm_stat_account,native,0,f30f1efa,endbr64
+vm_stat_account,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+vm_stat_account,native,9,48019728010000,"add    %rdx,0x128(%rdi)"
+vm_stat_account,native,16,89f0,"mov    %esi,%eax"
+vm_stat_account,native,18,2506010000,"and    $0x106,%eax"
+vm_stat_account,native,23,83f804,"cmp    $0x4,%eax"
+vm_stat_account,native,26,7508,jne    ffffffff812cc5d4 <vm_stat_account+0x24>
+vm_stat_account,native,28,48019748010000,"add    %rdx,0x148(%rdi)"
+vm_stat_account,native,35,c3,ret
+vm_stat_account,native,36,0fbae608,"bt     $0x8,%esi"
+vm_stat_account,native,40,7210,jb     ffffffff812cc5ea <vm_stat_account+0x3a>
+vm_stat_account,native,42,83e60a,"and    $0xa,%esi"
+vm_stat_account,native,45,83fe02,"cmp    $0x2,%esi"
+vm_stat_account,native,48,7507,jne    ffffffff812cc5e9 <vm_stat_account+0x39>
+vm_stat_account,native,50,48019740010000,"add    %rdx,0x140(%rdi)"
+vm_stat_account,native,57,c3,ret
+vm_stat_account,native,58,48019750010000,"add    %rdx,0x150(%rdi)"
+vm_stat_account,native,65,c3,ret

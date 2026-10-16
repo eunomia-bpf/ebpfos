@@ -1,0 +1,250 @@
+function,offset,bytes,instruction,target,group,origin
+mmap_read_lock_maybe_expand,0,f30f1efa,endbr64,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,9,0f1f00,nopl   (%rax),,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,12,55,push   %rbp,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,13,4889e5,"mov    %rsp,%rbp",,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,16,f30f1efa,endbr64,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,20,4881ec08000000,"sub    $0x8,%rsp",,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,27,53,push   %rbx,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,28,4155,push   %r13,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,30,4156,push   %r14,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,32,4157,push   %r15,,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,34,4989d7,"mov    %rdx,%r15",,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,37,4989f6,"mov    %rsi,%r14",,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,40,4889fb,"mov    %rdi,%rbx",,entry frame and preserved arguments,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,43,83e101,"and    $0x1,%ecx",,boolean branch,extra scalar-bit mask before test
+mmap_read_lock_maybe_expand,46,85c9,"test   %ecx,%ecx",,boolean branch,extra scalar-bit mask before test
+mmap_read_lock_maybe_expand,48,7410,je     0xffffffffa0040faa,,boolean branch,extra scalar-bit mask before test
+mmap_read_lock_maybe_expand,50,4d85f6,"test   %r14,%r14",,vma nonnull guard,typed source pointer check and existing invalid-op trap
+mmap_read_lock_maybe_expand,53,7502,jne    0xffffffffa0040fa1,,vma nonnull guard,typed source pointer check and existing invalid-op trap
+mmap_read_lock_maybe_expand,55,0f0b,ud2,,vma nonnull guard,typed source pointer check and existing invalid-op trap
+mmap_read_lock_maybe_expand,57,498b7e00,"mov    0x0(%r14),%rdi",,address comparison,split BPF load/compare versus native memory compare
+mmap_read_lock_maybe_expand,61,4c39ff,"cmp    %r15,%rdi",,address comparison,split BPF load/compare versus native memory compare
+mmap_read_lock_maybe_expand,64,7778,ja     0xffffffffa0041022,,address comparison,split BPF load/compare versus native memory compare
+mmap_read_lock_maybe_expand,66,48c7c700520e82,"mov    $0xffffffff820e5200,%rdi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,73,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,80,4989fb,"mov    %rdi,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,83,4981c308000000,"add    $0x8,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,90,4d29d3,"sub    %r10,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,93,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,103,4d39d3,"cmp    %r10,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,106,7704,ja     0xffffffffa0040fd8,,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,108,31f6,"xor    %esi,%esi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,110,eb03,jmp    0xffffffffa0040fdb,0xffffffffa0040fdb,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,112,8b7708,"mov    0x8(%rdi),%esi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,115,83fe01,"cmp    $0x1,%esi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,118,0f8cd7000000,jl     0xffffffffa00410bb,,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,124,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,131,4989fb,"mov    %rdi,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,134,4981c308000000,"add    $0x8,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,141,4d29d3,"sub    %r10,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,144,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,154,4d39d3,"cmp    %r10,%r11",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,157,7704,ja     0xffffffffa004100b,,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,159,31ff,"xor    %edi,%edi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,161,eb03,jmp    0xffffffffa004100e,0xffffffffa004100e,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,163,8b7f08,"mov    0x8(%rdi),%edi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,166,83ff01,"cmp    $0x1,%edi",,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,169,0f8ca4000000,jl     0xffffffffa00410bb,,read start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,175,4885db,"test   %rbx,%rbx",,read mm nonnull guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,178,0f8591000000,jne    0xffffffffa00410b1,,read mm nonnull guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,184,0f0b,ud2,,read mm nonnull guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,186,4531ed,"xor    %r13d,%r13d",,failure result,same zero-result initialization at different branch location
+mmap_read_lock_maybe_expand,189,498b7e20,"mov    0x20(%r14),%rdi",,vma flag branch,BPF load/mask/test versus native memory test
+mmap_read_lock_maybe_expand,193,4881e700010000,"and    $0x100,%rdi",,vma flag branch,BPF load/mask/test versus native memory test
+mmap_read_lock_maybe_expand,200,4885ff,"test   %rdi,%rdi",,vma flag branch,BPF load/mask/test versus native memory test
+mmap_read_lock_maybe_expand,203,0f840e030000,je     0xffffffffa0041347,,vma flag branch,BPF load/mask/test versus native memory test
+mmap_read_lock_maybe_expand,209,48c7c700520e82,"mov    $0xffffffff820e5200,%rdi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,216,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,223,4989fb,"mov    %rdi,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,226,4981c308000000,"add    $0x8,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,233,4d29d3,"sub    %r10,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,236,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,246,4d39d3,"cmp    %r10,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,249,7704,ja     0xffffffffa0041067,,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,251,31f6,"xor    %esi,%esi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,253,eb03,jmp    0xffffffffa004106a,0xffffffffa004106a,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,255,8b7708,"mov    0x8(%rdi),%esi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,258,83fe01,"cmp    $0x1,%esi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,261,0f8cf2000000,jl     0xffffffffa0041165,,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,267,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,274,4989fb,"mov    %rdi,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,277,4981c308000000,"add    $0x8,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,284,4d29d3,"sub    %r10,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,287,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,297,4d39d3,"cmp    %r10,%r11",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,300,7704,ja     0xffffffffa004109a,,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,302,31ff,"xor    %edi,%edi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,304,eb03,jmp    0xffffffffa004109d,0xffffffffa004109d,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,306,8b7f08,"mov    0x8(%rdi),%edi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,309,83ff01,"cmp    $0x1,%edi",,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,312,0f8cbf000000,jl     0xffffffffa0041165,,write start trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,318,4885db,"test   %rbx,%rbx",,write mm nonnull guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,321,0f85a9000000,jne    0xffffffffa0041158,,write mm nonnull guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,327,0f0b,ud2,,write mm nonnull guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,329,4889df,"mov    %rbx,%rdi",,read start trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,332,31f6,"xor    %esi,%esi",,read start trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,334,e8c5e721e1,call   0xffffffff8125f880,__do_trace_mmap_lock_start_locking,read start trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,339,4885db,"test   %rbx,%rbx",,read lock mm guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,342,7502,jne    0xffffffffa00410c2,,read lock mm guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,344,0f0b,ud2,,read lock mm guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,346,4889df,"mov    %rbx,%rdi",,down_read boundary,BPF copy/add versus native LEA; same direct checked native call
+mmap_read_lock_maybe_expand,349,4881c788000000,"add    $0x88,%rdi",,down_read boundary,BPF copy/add versus native LEA; same direct checked native call
+mmap_read_lock_maybe_expand,356,e8df365ee1,call   0xffffffff816247b0,down_read,down_read boundary,BPF copy/add versus native LEA; same direct checked native call
+mmap_read_lock_maybe_expand,361,41bd01000000,"mov    $0x1,%r13d",,read success result,same true result in different register width
+mmap_read_lock_maybe_expand,367,48c7c740520e82,"mov    $0xffffffff820e5240,%rdi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,374,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,381,4989fb,"mov    %rdi,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,384,4981c308000000,"add    $0x8,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,391,4d29d3,"sub    %r10,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,394,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,404,4d39d3,"cmp    %r10,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,407,7704,ja     0xffffffffa0041105,,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,409,31f6,"xor    %esi,%esi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,411,eb03,jmp    0xffffffffa0041108,0xffffffffa0041108,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,413,8b7708,"mov    0x8(%rdi),%esi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,416,83fe01,"cmp    $0x1,%esi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,419,0f8c36020000,jl     0xffffffffa0041347,,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,425,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,432,4989fb,"mov    %rdi,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,435,4981c308000000,"add    $0x8,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,442,4d29d3,"sub    %r10,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,445,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,455,4d39d3,"cmp    %r10,%r11",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,458,7704,ja     0xffffffffa0041138,,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,460,31ff,"xor    %edi,%edi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,462,eb03,jmp    0xffffffffa004113b,0xffffffffa004113b,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,464,8b7f08,"mov    0x8(%rdi),%edi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,467,83ff01,"cmp    $0x1,%edi",,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,470,0f8c03020000,jl     0xffffffffa0041347,,read acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,476,4889df,"mov    %rbx,%rdi",,read acquired trace call,"same arguments, native trace call and branch transfer"
+mmap_read_lock_maybe_expand,479,31f6,"xor    %esi,%esi",,read acquired trace call,"same arguments, native trace call and branch transfer"
+mmap_read_lock_maybe_expand,481,ba01000000,"mov    $0x1,%edx",,read acquired trace call,"same arguments, native trace call and branch transfer"
+mmap_read_lock_maybe_expand,486,e87de621e1,call   0xffffffff8125f7d0,__do_trace_mmap_lock_acquire_returned,read acquired trace call,"same arguments, native trace call and branch transfer"
+mmap_read_lock_maybe_expand,491,e9ef010000,jmp    0xffffffffa0041347,0xffffffffa0041347,read acquired trace call,"same arguments, native trace call and branch transfer"
+mmap_read_lock_maybe_expand,496,4889df,"mov    %rbx,%rdi",,write start trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,499,be01000000,"mov    $0x1,%esi",,write start trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,504,e81be721e1,call   0xffffffff8125f880,__do_trace_mmap_lock_start_locking,write start trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,509,4885db,"test   %rbx,%rbx",,write lock mm guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,512,7502,jne    0xffffffffa004116c,,write lock mm guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,514,0f0b,ud2,,write lock mm guard,typed source pointer check and trap
+mmap_read_lock_maybe_expand,516,4889df,"mov    %rbx,%rdi",,down_write boundary and lock address,BPF copy/add and stack spill of lock address versus native LEA/register; same native call
+mmap_read_lock_maybe_expand,519,4881c788000000,"add    $0x88,%rdi",,down_write boundary and lock address,BPF copy/add and stack spill of lock address versus native LEA/register; same native call
+mmap_read_lock_maybe_expand,526,48897df8,"mov    %rdi,-0x8(%rbp)",,down_write boundary and lock address,BPF copy/add and stack spill of lock address versus native LEA/register; same native call
+mmap_read_lock_maybe_expand,530,e8413b5ee1,call   0xffffffff81624cc0,down_write,down_write boundary and lock address,BPF copy/add and stack spill of lock address versus native LEA/register; same native call
+mmap_read_lock_maybe_expand,535,8bbbc0000000,"mov    0xc0(%rbx),%edi",,write sequence increment,split load/add/store versus native memory increment
+mmap_read_lock_maybe_expand,541,83c701,"add    $0x1,%edi",,write sequence increment,split load/add/store versus native memory increment
+mmap_read_lock_maybe_expand,544,89bbc0000000,"mov    %edi,0xc0(%rbx)",,write sequence increment,split load/add/store versus native memory increment
+mmap_read_lock_maybe_expand,550,48c7c740520e82,"mov    $0xffffffff820e5240,%rdi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,557,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,564,4989fb,"mov    %rdi,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,567,4981c308000000,"add    $0x8,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,574,4d29d3,"sub    %r10,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,577,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,587,4d39d3,"cmp    %r10,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,590,7704,ja     0xffffffffa00411bc,,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,592,31f6,"xor    %esi,%esi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,594,eb03,jmp    0xffffffffa00411bf,0xffffffffa00411bf,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,596,8b7708,"mov    0x8(%rdi),%esi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,599,83fe01,"cmp    $0x1,%esi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,602,7c41,jl     0xffffffffa0041205,,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,604,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,611,4989fb,"mov    %rdi,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,614,4981c308000000,"add    $0x8,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,621,4d29d3,"sub    %r10,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,624,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,634,4d39d3,"cmp    %r10,%r11",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,637,7704,ja     0xffffffffa00411eb,,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,639,31ff,"xor    %edi,%edi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,641,eb03,jmp    0xffffffffa00411ee,0xffffffffa00411ee,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,643,8b7f08,"mov    0x8(%rdi),%edi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,646,83ff01,"cmp    $0x1,%edi",,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,649,7c12,jl     0xffffffffa0041205,,write acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,651,4889df,"mov    %rbx,%rdi",,write acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,654,be01000000,"mov    $0x1,%esi",,write acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,659,ba01000000,"mov    $0x1,%edx",,write acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,664,e8cbe521e1,call   0xffffffff8125f7d0,__do_trace_mmap_lock_acquire_returned,write acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,669,4c89f7,"mov    %r14,%rdi",,expansion call and branch,"same native expand_downwards call, arguments and result branch"
+mmap_read_lock_maybe_expand,672,4c89fe,"mov    %r15,%rsi",,expansion call and branch,"same native expand_downwards call, arguments and result branch"
+mmap_read_lock_maybe_expand,675,e8b0ab28e1,call   0xffffffff812cbdc0,expand_downwards,expansion call and branch,"same native expand_downwards call, arguments and result branch"
+mmap_read_lock_maybe_expand,680,85c0,"test   %eax,%eax",,expansion call and branch,"same native expand_downwards call, arguments and result branch"
+mmap_read_lock_maybe_expand,682,0f8496000000,je     0xffffffffa00412ae,,expansion call and branch,"same native expand_downwards call, arguments and result branch"
+mmap_read_lock_maybe_expand,688,48c7c780520e82,"mov    $0xffffffff820e5280,%rdi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,695,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,702,4989fb,"mov    %rdi,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,705,4981c308000000,"add    $0x8,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,712,4d29d3,"sub    %r10,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,715,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,725,4d39d3,"cmp    %r10,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,728,7704,ja     0xffffffffa0041246,,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,730,31f6,"xor    %esi,%esi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,732,eb03,jmp    0xffffffffa0041249,0xffffffffa0041249,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,734,8b7708,"mov    0x8(%rdi),%esi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,737,83fe01,"cmp    $0x1,%esi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,740,7c3c,jl     0xffffffffa004128a,,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,742,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,749,4989fb,"mov    %rdi,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,752,4981c308000000,"add    $0x8,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,759,4d29d3,"sub    %r10,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,762,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,772,4d39d3,"cmp    %r10,%r11",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,775,7704,ja     0xffffffffa0041275,,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,777,31ff,"xor    %edi,%edi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,779,eb03,jmp    0xffffffffa0041278,0xffffffffa0041278,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,781,8b7f08,"mov    0x8(%rdi),%edi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,784,83ff01,"cmp    $0x1,%edi",,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,787,7c0d,jl     0xffffffffa004128a,,released trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,789,4889df,"mov    %rbx,%rdi",,released trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,792,be01000000,"mov    $0x1,%esi",,released trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,797,e8068420e1,call   0xffffffff81249690,__do_trace_mmap_lock_released,released trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,802,488bbb88000000,"mov    0x88(%rbx),%rdi",,release sequence and up_write,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,809,8bbbc0000000,"mov    0xc0(%rbx),%edi",,release sequence and up_write,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,815,83c701,"add    $0x1,%edi",,release sequence and up_write,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,818,89bbc0000000,"mov    %edi,0xc0(%rbx)",,release sequence and up_write,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,824,488b7df8,"mov    -0x8(%rbp),%rdi",,release sequence and up_write,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,828,e8076b1fe1,call   0xffffffff81237db0,up_write,release sequence and up_write,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,833,e999000000,jmp    0xffffffffa0041347,0xffffffffa0041347,release return transfer,same return branch at different location
+mmap_read_lock_maybe_expand,838,48c7c740520e82,"mov    $0xffffffff820e5240,%rdi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,845,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,852,4989fb,"mov    %rdi,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,855,4981c308000000,"add    $0x8,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,862,4d29d3,"sub    %r10,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,865,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,875,4d39d3,"cmp    %r10,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,878,7704,ja     0xffffffffa00412dc,,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,880,31f6,"xor    %esi,%esi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,882,eb03,jmp    0xffffffffa00412df,0xffffffffa00412df,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,884,8b7708,"mov    0x8(%rdi),%esi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,887,83fe01,"cmp    $0x1,%esi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,890,7c3e,jl     0xffffffffa0041322,,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,892,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,899,4989fb,"mov    %rdi,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,902,4981c308000000,"add    $0x8,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,909,4d29d3,"sub    %r10,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,912,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,922,4d39d3,"cmp    %r10,%r11",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,925,7704,ja     0xffffffffa004130b,,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,927,31ff,"xor    %edi,%edi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,929,eb03,jmp    0xffffffffa004130e,0xffffffffa004130e,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,931,8b7f08,"mov    0x8(%rdi),%edi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,934,83ff01,"cmp    $0x1,%edi",,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,937,7c0f,jl     0xffffffffa0041322,,downgrade acquired trace guards,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,939,4889df,"mov    %rbx,%rdi",,downgrade acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,942,31f6,"xor    %esi,%esi",,downgrade acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,944,ba01000000,"mov    $0x1,%edx",,downgrade acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,949,e8aee421e1,call   0xffffffff8125f7d0,__do_trace_mmap_lock_acquire_returned,downgrade acquired trace call,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,954,488bbb88000000,"mov    0x88(%rbx),%rdi",,downgrade sequence and boundary,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,961,8bbbc0000000,"mov    0xc0(%rbx),%edi",,downgrade sequence and boundary,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,967,83c701,"add    $0x1,%edi",,downgrade sequence and boundary,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,970,89bbc0000000,"mov    %edi,0xc0(%rbx)",,downgrade sequence and boundary,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,976,488b7df8,"mov    -0x8(%rbp),%rdi",,downgrade sequence and boundary,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,980,e84fad28e1,call   0xffffffff812cc090,downgrade_write,downgrade sequence and boundary,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,985,41bd01000000,"mov    $0x1,%r13d",,downgrade success result,same true result; native has return jump
+mmap_read_lock_maybe_expand,991,4489e8,"mov    %r13d,%eax",,result and return frame,same result move and saved-register restoration; JIT uses leave
+mmap_read_lock_maybe_expand,994,415f,pop    %r15,,result and return frame,same result move and saved-register restoration; JIT uses leave
+mmap_read_lock_maybe_expand,996,415e,pop    %r14,,result and return frame,same result move and saved-register restoration; JIT uses leave
+mmap_read_lock_maybe_expand,998,415d,pop    %r13,,result and return frame,same result move and saved-register restoration; JIT uses leave
+mmap_read_lock_maybe_expand,1000,5b,pop    %rbx,,result and return frame,same result move and saved-register restoration; JIT uses leave
+mmap_read_lock_maybe_expand,1001,c9,leave,,result and return frame,same result move and saved-register restoration; JIT uses leave
+mmap_read_lock_maybe_expand,1002,c3,ret,,result and return frame,same result move and saved-register restoration; JIT uses leave

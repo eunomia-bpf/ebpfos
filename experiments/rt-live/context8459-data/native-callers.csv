@@ -1,0 +1,2 @@
+function,caller,address,bytes,instruction
+mmap_read_lock_maybe_expand,get_arg_page,0xffffffff81326ab1,e8ca000000,call   ffffffff81326b80 <mmap_read_lock_maybe_expand>

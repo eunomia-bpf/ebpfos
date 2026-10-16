@@ -1,0 +1,17 @@
+function,module,JIT_instructions,JIT_bytes,native_instructions,native_bytes,static_instruction_difference,jit_prefix,per_call_median_ns,per_call_tail_ns,new_timing_samples
+arch_pick_mmap_layout,arch/x86/mm,139,549,60,258,79,arch_pick_mmap_layout-second,,,0
+atime_needs_update,fs,153,541,86,278,67,atime_needs_update-second,,,0
+clear_inode,fs,43,139,28,100,15,clear_inode-second,,,0
+d_flags_for_inode,fs,73,266,43,140,30,d_flags_for_inode-second,,,0
+down_write,kernel/locking,48,174,17,71,31,down_write-second,,,0
+down_write_killable,kernel/locking,53,195,23,94,30,down_write_killable-second,,,0
+finish_rcuwait,kernel/rcu,47,179,14,69,33,finish_rcuwait-second,,,0
+flush_tlb_batched_pending,mm,34,114,27,88,7,flush_tlb_batched_pending-second,,,0
+inode_update_time,fs,177,649,100,333,77,inode_update_time-second,,,0
+mmap_read_lock_maybe_expand,mm,249,1003,98,404,151,mmap_read_lock_maybe_expand-second,,,0
+set_dumpable,fs,57,204,18,68,39,set_dumpable-second,,,0
+truncate_inode_pages_final,mm,37,117,19,67,18,truncate_inode_pages_final-second,,,0
+truncate_setsize,mm,27,76,18,56,9,truncate_setsize-second,,,0
+up_write,kernel/locking,41,157,15,63,26,up_write-second,,,0
+uprobe_munmap,kernel/events,76,265,29,105,47,uprobe_munmap-second,,,0
+vm_stat_account,mm,36,142,18,66,18,vm_stat_account-second,,,0

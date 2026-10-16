@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+mmap_read_lock_maybe_expand,6,rbx,21,21,0,23,False,False
+mmap_read_lock_maybe_expand,7,r13,4,4,0,6,False,False
+mmap_read_lock_maybe_expand,8,r14,5,5,0,7,False,False
+mmap_read_lock_maybe_expand,9,r15,3,3,0,5,False,False

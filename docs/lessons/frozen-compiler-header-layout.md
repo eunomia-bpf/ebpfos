@@ -1,5 +1,7 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [RT selected-export context repair](../../experiments/rt-live/context8459-analysis.md) repeats both preparation traps: restoring a later input archive overwrote the patched entry source, then retaining an older generated initcall selector omitted runtime registration after its source line moved318→352. The first host assembly was interrupted before KVM; the missing-registration boot refused manager loads before any switch. Copy the changed source after all restores and regenerate Linux initcall order from the actual final object. Exact old sources/selectors, failed boots and corrected assembly inputs remain in results/rt-context8459-20261016-01/.
+
 The October16 [RT resident rebind/CSVs](../../experiments/rt-live/rebind-analysis.md)
 repeats the native-image preparation trap. Source counter/line changes move
 initcall section names; regenerate Linux's selector from the actual final C

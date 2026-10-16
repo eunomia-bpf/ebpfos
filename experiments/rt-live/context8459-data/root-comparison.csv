@@ -1,0 +1,33 @@
+function,group,JIT_instructions,native_instructions,static_difference,native_offsets,origin
+mmap_read_lock_maybe_expand,entry frame and preserved arguments,14,10,4,0;4;9;10;12;14;16;17;24;27,"JIT landing pads/NOPs, frame pointer and local slot; native also preserves five registers"
+mmap_read_lock_maybe_expand,boolean branch,3,2,1,20;22,extra scalar-bit mask before test
+mmap_read_lock_maybe_expand,vma nonnull guard,3,0,3,,typed source pointer check and existing invalid-op trap
+mmap_read_lock_maybe_expand,address comparison,3,2,1,30;33,split BPF load/compare versus native memory compare
+mmap_read_lock_maybe_expand,read start trace guards,25,4,21,143;150;226;233,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,read mm nonnull guard,3,0,3,,typed source pointer check and trap
+mmap_read_lock_maybe_expand,failure result,1,1,0,139,same zero-result initialization at different branch location
+mmap_read_lock_maybe_expand,vma flag branch,4,2,2,35;41,BPF load/mask/test versus native memory test
+mmap_read_lock_maybe_expand,write start trace guards,25,4,21,43;50;273;280,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,write mm nonnull guard,3,0,3,,typed source pointer check and trap
+mmap_read_lock_maybe_expand,read start trace call,3,4,-1,235;238;240;245,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,read lock mm guard,3,0,3,,typed source pointer check and trap
+mmap_read_lock_maybe_expand,down_read boundary,3,2,1,152;159,BPF copy/add versus native LEA; same direct checked native call
+mmap_read_lock_maybe_expand,read success result,1,1,0,164,same true result in different register width
+mmap_read_lock_maybe_expand,read acquired trace guards,25,4,21,167;174;247;254,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,read acquired trace call,5,5,0,256;259;261;266;271,"same arguments, native trace call and branch transfer"
+mmap_read_lock_maybe_expand,write start trace call,3,4,-1,286;289;294;299,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,write lock mm guard,3,0,3,,typed source pointer check and trap
+mmap_read_lock_maybe_expand,down_write boundary and lock address,4,3,1,56;63;66,BPF copy/add and stack spill of lock address versus native LEA/register; same native call
+mmap_read_lock_maybe_expand,write sequence increment,3,1,2,71,split load/add/store versus native memory increment
+mmap_read_lock_maybe_expand,write acquired trace guards,25,4,21,77;84;304;311,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,write acquired trace call,4,5,-1,317;320;325;330;335,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,expansion call and branch,5,5,0,90;93;96;101;103,"same native expand_downwards call, arguments and result branch"
+mmap_read_lock_maybe_expand,released trace guards,25,4,21,105;112;340;347,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,released trace call,3,4,-1,353;356;361;366,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,release sequence and up_write,6,4,2,118;125;131;134,split memory increment and reloaded saved lock address; original count load and native up_write retained
+mmap_read_lock_maybe_expand,release return transfer,1,1,0,141,same return branch at different location
+mmap_read_lock_maybe_expand,downgrade acquired trace guards,25,4,21,187;194;371;378,two stock x86 BPF_PROBE_MEM filters plus global materialization and split comparisons
+mmap_read_lock_maybe_expand,downgrade acquired trace call,4,5,-1,384;387;389;394;399,same native trace call and arguments; native has return jump
+mmap_read_lock_maybe_expand,downgrade sequence and boundary,6,4,2,200;207;213;216,split memory increment and reloaded saved lock address; original count load and native downgrade_write retained
+mmap_read_lock_maybe_expand,downgrade success result,1,2,-1,221;224,same true result; native has return jump
+mmap_read_lock_maybe_expand,result and return frame,7,7,0,176;178;179;181;183;185;186,same result move and saved-register restoration; JIT uses leave
