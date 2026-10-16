@@ -93,3 +93,10 @@ results/pp-delegated-20261016-01 --pre-exec-run results/pp-delegated-20261016-02
 --out <directory>`.
 `rt_run.py --delegated-views` builds only the focused C/C++ callers,
 controllers and small BPF objects, then uses the saved image.
+
+After evidence commit `42ddb8c61` was pushed, the three owned build trees
+were removed: 104,202,240 allocated bytes (99.4 MiB), with no live process
+references and no remaining PP build trees. The [retirement CSV](delegated-data/build-retirement.csv)
+and `results/pp-delegated-20261016-03/build-retirement.json.gz` record this
+cleanup. All three raw attempts, compressed sources/binaries and borrowed
+kernel/SDK inputs remain available.
