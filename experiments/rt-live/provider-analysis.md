@@ -140,3 +140,10 @@ earlier poison/native caller handoff plus distinct-version code evidence in
 `prior-poison/`, `prior-native-callers/`, `prior-arrival-code/` and
 `prior-arrival-inputs.zip`. Only two RT build roots remain; shared SDK/provider
 and native images remain available. No active guest reads the removed files.
+
+After the [checked C import step](c-import-analysis.md) is pushed, completed
+bulk raw for this run is retired. Its committed extracts remain. The small
+`source-inputs.zip`, `followup-inputs.zip`, prior source/code handoff directories
+and the three first-version forwarding-refusal logs remain here for U/V;
+185 current artifacts are retained by the successor. Its
+[retirement record](c-import-data/retirement.csv) includes this bulk removal.

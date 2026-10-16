@@ -96,3 +96,12 @@ no control credit (`automatic-stale-output-check.json.gz`); only the fresh
 successful preparation above counts. A native-call audit first used the old
 output-directory spelling; its corrected run supplies the three edges. None
 of these host diagnostics receives KVM execution credit.
+
+After publication, retire **171,157,397 logical bytes** across8,451 completed
+guest/preparation/diagnostic files and preceding published provider bulk raw.
+[Retirement](c-import-data/retirement.csv). Keep all185 current ELF/field pairs
+in `imports/current-functions.json`, current KVM/code evidence,
+`compiler-source.zip` and `inspected-inputs.zip`. The prior provider run retains
+its source/forwarding-refusal archives and small poison/native caller handoff
+at their existing paths. Only two RT build roots remain, including the shared
+SDK/provider and native images; no active guest uses the removed files.

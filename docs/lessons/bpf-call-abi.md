@@ -4,6 +4,16 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [checked C import join/CSVs](../../experiments/rt-live/c-import-analysis.md)
+finds a real provider refusal with matching physical/register ABI and source
+records but different LLVM calling conventions. Retained original C signatures
+permit resolving direct Fast calls to the C export at compilation, with all
+operands/attributes unchanged. Source/packet mismatches, escaping addresses,
+musttail, bundles and extension conflicts still refuse. Twelve compiler
+controls and4,097 host return/memory pairs pass; three KVM guests link185
+entries together with native-equal complete BusyBox blocks and rollback.
+This adds no runtime adapter or pointer fact; per-call costs remain unmeasured.
+
 The [October 15 WK preparation recovery/CSV](../history/wk-runs/wk-killed-formal-preparation-20261015.md)
 repeats the killed-location trap in `sourceNativeConstantFormals`:
 `tk_setup_internals` has one debug location operand but no LLVM value, and
