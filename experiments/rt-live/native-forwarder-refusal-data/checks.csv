@@ -1,0 +1,15 @@
+case,expected_inlines,inlines,native_contract_retained,exported_forwarder_retained,product_hook,idempotent,passed
+global,1,1,True,True,True,True,True
+scalar,1,1,True,True,True,True,True
+formal,0,0,True,True,True,True,True
+offset,0,0,True,True,True,True,True
+private,0,0,True,True,True,True,True
+null,0,0,True,True,True,True,True
+changed_argument,0,0,True,True,True,True,True
+changed_result,0,0,True,True,True,True,True
+extra_effect,0,0,True,True,True,True,True
+two_calls,0,0,True,True,True,True,True
+missing_metadata,0,0,True,True,True,True,True
+different_metadata,0,0,True,True,True,True,True
+ordinary_source,0,0,True,True,True,True,True
+native_target,0,0,True,True,True,True,True

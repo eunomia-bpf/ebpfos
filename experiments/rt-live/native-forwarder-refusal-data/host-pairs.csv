@@ -1,0 +1,15 @@
+case,host_pairs,return_or_storage_differences
+global,1027,0
+scalar,1027,0
+formal,1027,0
+offset,1027,0
+private,1027,0
+null,0,0
+changed_argument,1027,0
+changed_result,1027,0
+extra_effect,1027,0
+two_calls,1027,0
+missing_metadata,1027,0
+different_metadata,1027,0
+ordinary_source,1027,0
+native_target,1027,0
