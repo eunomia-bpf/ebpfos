@@ -110,3 +110,12 @@ entries in both final arms. Frame/read-helper instructions discussed in the
 have vanished follows from this growth. Retained graphs protect suspended old
 frames; stop-machine completion and entry restoration do not prove physical
 code retirement, all-function execution, or reversal of source effects.
+
+After `42f6664dd` is pushed, retire **527,578,462 logical bytes** from completed
+BusyBox guest/preparation builds, duplicate selected sources and the preceding
+published `rt-register-20261016-01` raw root. [Retirement extract](busybox-link-data/retirement.csv).
+The current raw retains the actual fault serial, both rejected typed inputs,
+small preceding code-audit handoff and181-entry JIT exports for the active
+compiler/call-path follow-up. Keep50 final arrival objects/IR/fields and all140
+preceding linked inputs, the cold controller/tools and borrowed provider/SDK;
+there remain only two RT build roots. No active guest input is removed.
