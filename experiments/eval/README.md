@@ -20,6 +20,13 @@ Threaded target execution occurs on CPUs 0/3, not every worker CPU. Same earlier
 memory-policy image and frozen bodies/runtime; no new policy, kernel,
 product-runtime, verifier/JIT, authority or budget change, no whole-image batch.
 [Runner](concurrency_run.py), [reader](concurrency_report.py). The five RQs remain.
+
+After result commit `3d5c58156` reached origin/main, cleanup archived and
+byte-checked 244 exact input files from all six guest trees, then removed only
+`.build/ev-eval-20261016-30` (256 regular files, 136,355,049 logical bytes).
+Raw output, build sources, component/tool archives and borrowed images/SDKs
+remain. All 18 CSVs and the JSON summary reproduce after cleanup.
+[Cleanup extract](concurrency-cleanup.csv).
 <!-- concurrency-end -->
 
 <!-- balanced-begin -->
