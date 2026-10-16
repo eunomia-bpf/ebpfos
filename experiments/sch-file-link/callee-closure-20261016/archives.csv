@@ -1,0 +1,5 @@
+archive,members,uncompressed_bytes,compressed_bytes,sha256,readback
+results/sch-callee-closure-20261016-08/compiler.zip,748,32690078,12402325,0049abd2dc6a456437a7616bbb99b020f1afdf96fcc2304ac8bffd1ef514b345,full CRC passed
+results/sch-callee-closure-20261016-08/image.zip,2,80642712,36263478,2c12b8df825c9fbb83bc362ddd26fa6b500dd6c28805a088c243b8b56b84d894,full CRC passed
+results/sch-callee-closure-20261016-08/inputs.zip,822,1847988877,960575386,de24ebc11b742fb28ed9fdc96b924e16e5ca9200760433ad0d74854a97a0d062,full CRC passed
+results/sch-callee-closure-20261016-08/orchestration.zip,104,1028584,307052,37de51bf68062e141b68010573bbef5117c35cc75c2376a9de035ce44f642cc4,full CRC passed

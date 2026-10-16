@@ -1,0 +1,12 @@
+metric,value
+assigned_callers,37
+scoped_prepared_callers,37
+fresh_complete_KVM_load_records,37
+named_own_body_admissions,0
+named_own_body_rejections,8
+own_bodies_unchecked,29
+whole_load_admissions,0
+recovered_real_provider_bodies,3
+newly_linked_in_place,0
+last_verified_scheduler_linked,237
+scheduler_denominator,827

@@ -1,0 +1,3 @@
+function,arm,frame_bytes,slots,codegen_rc,compiled,admitted,production_pipeline_changed
+sched_balance_rq,baseline,616,28,1,False,False,False
+sched_balance_rq,diagnostic local record scalar replacement,576,60,1,False,False,False

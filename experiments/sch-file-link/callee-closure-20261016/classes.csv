@@ -1,0 +1,12 @@
+stop_class,owner,functions
+uncompiled real callee: sched_balance_rq,SCH/U,22
+typed bitmap variable offset,V/SCH,3
+uncompiled real callee: do_idle,U,2
+uncompiled real callee: housekeeping_setup,P,2
+pointer trust/lifetime,U/V,2
+uncompiled real callee: sched_clock_init_late,U,1
+field write authority,U/V,1
+typed object bounds,V/U,1
+typed address index lower bound,SCH/V,1
+argument reference type/extent,P/V,1
+uncompiled real callee: sched_show_task,U,1
