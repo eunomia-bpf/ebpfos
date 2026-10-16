@@ -1,0 +1,10 @@
+cause,functions,owner
+entry-ready; whole-graph admission pending,68,RT
+native_entry_dependency,17,P/SCH/RT
+missing_compiled_dependency,13,U/P/SCH
+missing_compiled_dependency,9,U/SC
+emitted_native_contract_argument_0,4,P/RT/V
+missing_compiled_dependency,4,SC
+register ABI selector refused,4,P/RT
+emitted_native_contract_argument_1,2,P/RT/V
+native boundary refused,2,P/U

@@ -1,0 +1,22 @@
+function,group,JIT_instructions,native_instructions,static_difference,native_offsets,origin
+fpstate_reset,entry and frame,8,2,6,0;4,JIT landing/frame and saved BPF registers
+fpstate_reset,nonnull input,3,0,3,,source typed-object guard and existing invalid-op trap
+fpstate_reset,buffer pointer,3,2,1,9;13,BPF copy/add versus native LEA
+fpstate_reset,guest flag test,4,2,2,17;21,BPF load/mask/test versus native memory test
+fpstate_reset,configuration branch loads,99,15,84,23;29;36;43;50;56;59;62;64;70;77;84;90;93;96,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,selected config stores,3,3,0,99;103;107,same three source stores
+fpstate_reset,user config loads and first store,22,3,19,111;118;122,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,remaining state stores,7,7,0,129;133;137;140;144;148;151,same seven source stores
+fpstate_reset,return,4,1,3,155,saved BPF registers and frame restoration
+set_next_task_idle,entry frame and arguments,10,6,4,0;4;9;11;12;15,JIT landing/frame and native argument preservation
+set_next_task_idle,SMT key load and test,12,2,10,18;25,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,rq nonnull on native call,3,0,3,,source typed-object guard/trap
+set_next_task_idle,native helper call,2,3,-1,130;133;138,same real __update_idle_core;different branch layout removes native return jump
+set_next_task_idle,rq nonnull on stores,3,0,3,,source typed-object guard/trap
+set_next_task_idle,task nonnull on store,3,0,3,,source typed-object guard/trap
+set_next_task_idle,timestamp transfer,2,2,0,27;34,same source load/store
+set_next_task_idle,load counters and threshold,7,5,2,41;47;53;59;65,BPF split loads/adds versus native memory operands
+set_next_task_idle,elapsed state update,6,3,3,67;70;77,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,timestamp store,1,1,0,84,same source store
+set_next_task_idle,statistics copies and subtraction,6,5,1,91;98;105;112;119,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,return,4,3,1,126;127;129,JIT frame restoration

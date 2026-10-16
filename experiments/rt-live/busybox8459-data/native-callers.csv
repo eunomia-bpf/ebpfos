@@ -1,0 +1,4 @@
+function,caller,address,bytes,instruction
+fpstate_reset,fpu_clone,0xffffffff81314eaf,e84c050000,call   ffffffff81315400 <fpstate_reset>
+fpstate_reset,fpu_flush_thread,0xffffffff813d105a,e8a143f4ff,call   ffffffff81315400 <fpstate_reset>
+fpstate_reset,fpu__init_disable_system_xstate,0xffffffff8212d649,e9b27d1eff,jmp    ffffffff81315400 <fpstate_reset>

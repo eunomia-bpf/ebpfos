@@ -1,0 +1,2 @@
+stage,reason,failure,correction,new_guest_runs
+host failure extract,___free_pages log contains an earlier extent message and a terminal pointer-lower-bound refusal,results/rt-busybox8459-20261016-01/stops-first-error.txt.gz,select the last actual cause occurrence; preserve complete log and validation scope,0

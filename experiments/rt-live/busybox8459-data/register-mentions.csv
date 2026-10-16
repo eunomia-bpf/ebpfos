@@ -1,0 +1,9 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+fpstate_reset,6,rbx,7,7,0,10,False,False
+fpstate_reset,7,r13,3,3,0,5,False,False
+fpstate_reset,8,r14,0,0,0,0,False,False
+fpstate_reset,9,r15,0,0,0,0,False,False
+set_next_task_idle,6,rbx,17,17,0,19,False,False
+set_next_task_idle,7,r13,3,3,0,5,False,False
+set_next_task_idle,8,r14,0,0,0,0,False,False
+set_next_task_idle,9,r15,0,0,0,0,False,False

@@ -1,0 +1,185 @@
+function,form,offset,bytes,instruction
+update_process_times,jit,132,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+update_process_times,jit,139,4989db,"mov    %rbx,%r11"
+update_process_times,jit,142,4d29d3,"sub    %r10,%r11"
+update_process_times,jit,145,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+update_process_times,jit,155,4d39d3,"cmp    %r10,%r11"
+update_process_times,jit,158,7704,ja     0xffffffffa003cffc
+update_process_times,jit,160,31f6,"xor    %esi,%esi"
+update_process_times,jit,162,eb04,jmp    0xffffffffa003d000
+update_process_times,jit,164,488b7300,"mov    0x0(%rbx),%rsi"
+update_process_times,jit,168,4829f7,"sub    %rsi,%rdi"
+update_process_times,jit,171,4885ff,"test   %rdi,%rdi"
+update_process_times,jit,174,0f8cc2000000,jl     0xffffffffa003d0ce
+update_process_times,jit,180,48c7c7fc552282,"mov    $0xffffffff822255fc,%rdi"
+update_process_times,jit,187,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+update_process_times,jit,194,4989fb,"mov    %rdi,%r11"
+update_process_times,jit,197,4d29d3,"sub    %r10,%r11"
+update_process_times,jit,200,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+update_process_times,jit,210,4d39d3,"cmp    %r10,%r11"
+update_process_times,jit,213,7704,ja     0xffffffffa003d033
+update_process_times,jit,215,31f6,"xor    %esi,%esi"
+update_process_times,jit,217,eb03,jmp    0xffffffffa003d036
+update_process_times,jit,219,8b7700,"mov    0x0(%rdi),%esi"
+update_process_times,jit,222,48c7c700170e82,"mov    $0xffffffff820e1700,%rdi"
+update_process_times,jit,229,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+update_process_times,jit,236,4989fb,"mov    %rdi,%r11"
+update_process_times,jit,239,4981c308000000,"add    $0x8,%r11"
+update_process_times,jit,246,4d29d3,"sub    %r10,%r11"
+update_process_times,jit,249,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+update_process_times,jit,259,4d39d3,"cmp    %r10,%r11"
+update_process_times,jit,262,7704,ja     0xffffffffa003d064
+update_process_times,jit,264,31ff,"xor    %edi,%edi"
+update_process_times,jit,266,eb03,jmp    0xffffffffa003d067
+update_process_times,jit,268,8b7f08,"mov    0x8(%rdi),%edi"
+update_process_times,jit,271,83fe01,"cmp    $0x1,%esi"
+update_process_times,jit,274,7c32,jl     0xffffffffa003d09e
+update_process_times,jit,276,83ff01,"cmp    $0x1,%edi"
+update_process_times,jit,279,7c0a,jl     0xffffffffa003d07b
+update_process_times,jit,281,bf01000000,"mov    $0x1,%edi"
+update_process_times,jit,286,e885971de1,call   0xffffffff81216800
+update_process_times,jit,291,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+update_process_times,jit,298,be02000000,"mov    $0x2,%esi"
+update_process_times,jit,303,4889f3,"mov    %rsi,%rbx"
+update_process_times,jit,306,654809b7306b0100,"or     %rsi,%gs:0x16b30(%rdi)"
+update_process_times,jit,314,ba00000000,"mov    $0x0,%edx"
+update_process_times,jit,319,b800000000,"mov    $0x0,%eax"
+update_process_times,jit,324,eb30,jmp    0xffffffffa003d0ce
+update_process_times,jit,326,83ff01,"cmp    $0x1,%edi"
+update_process_times,jit,329,7c0a,jl     0xffffffffa003d0ad
+update_process_times,jit,331,bf01000000,"mov    $0x1,%edi"
+update_process_times,jit,336,e853971de1,call   0xffffffff81216800
+update_process_times,jit,341,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+update_process_times,jit,348,be02000000,"mov    $0x2,%esi"
+update_process_times,jit,353,4889f3,"mov    %rsi,%rbx"
+update_process_times,jit,356,656609b730400100,"or     %si,%gs:0x14030(%rdi)"
+update_process_times,jit,364,ba00000000,"mov    $0x0,%edx"
+update_process_times,jit,369,b800000000,"mov    $0x0,%eax"
+update_process_times,jit,374,4489ef,"mov    %r13d,%edi"
+update_process_times,jit,377,e8aaa927e1,call   0xffffffff812b7a80
+update_process_times,jit,382,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+update_process_times,jit,389,658b872c400100,"mov    %gs:0x1402c(%rdi),%eax"
+update_process_times,jit,396,482500000f00,"and    $0xf0000,%rax"
+update_process_times,jit,402,4885c0,"test   %rax,%rax"
+update_process_times,jit,405,7405,je     0xffffffffa003d0f4
+update_process_times,jit,407,e81cad27e1,call   0xffffffff812b7e10
+update_process_times,jit,412,e867ad27e1,call   0xffffffff812b7e60
+update_process_times,jit,417,415e,pop    %r14
+update_process_times,jit,419,415d,pop    %r13
+update_process_times,jit,421,5b,pop    %rbx
+update_process_times,jit,422,c9,leave
+update_process_times,jit,423,c3,ret
+update_process_times,native,0,f30f1efa,endbr64
+update_process_times,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+update_process_times,native,9,4156,push   %r14
+update_process_times,native,11,53,push   %rbx
+update_process_times,native,12,89fb,"mov    %edi,%ebx"
+update_process_times,native,14,65488b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%rdi"
+update_process_times,native,23,89de,"mov    %ebx,%esi"
+update_process_times,native,25,e882000000,call   ffffffff812b7870 <account_process_tick>
+update_process_times,native,30,654c8b352258f200,"mov    %gs:0xf25822(%rip),%r14        # ffffffff821dd018 <this_cpu_off>"
+update_process_times,native,38,e805010000,call   ffffffff812b7900 <hrtimer_run_queues>
+update_process_times,native,43,488b053e02d500,"mov    0xd5023e(%rip),%rax        # ffffffff82007a40 <jiffies>"
+update_process_times,native,50,493b8658041e82,"cmp    -0x7de1fba8(%r14),%rax"
+update_process_times,native,57,781c,js     ffffffff812b7827 <update_process_times+0x57>
+update_process_times,native,59,833deaddf60000,"cmpl   $0x0,0xf6ddea(%rip)        # ffffffff822255fc <force_irqthreads_key>"
+update_process_times,native,66,8b05f09ee200,"mov    0xe29ef0(%rip),%eax        # ffffffff820e1708 <__tracepoint_softirq_raise+0x8>"
+update_process_times,native,72,7f2f,jg     ffffffff812b7849 <update_process_times+0x79>
+update_process_times,native,74,85c0,"test   %eax,%eax"
+update_process_times,native,76,7f3a,jg     ffffffff812b7858 <update_process_times+0x88>
+update_process_times,native,78,6566830d0958f20002,"orw    $0x2,%gs:0xf25809(%rip)        # ffffffff821dd030 <__softirq_pending>"
+update_process_times,native,87,89df,"mov    %ebx,%edi"
+update_process_times,native,89,e852020000,call   ffffffff812b7a80 <rcu_sched_clock_irq>
+update_process_times,native,94,658b05f757f200,"mov    %gs:0xf257f7(%rip),%eax        # ffffffff821dd02c <__preempt_count>"
+update_process_times,native,101,a900000f00,"test   $0xf0000,%eax"
+update_process_times,native,106,7405,je     ffffffff812b7841 <update_process_times+0x71>
+update_process_times,native,108,e8cf050000,call   ffffffff812b7e10 <irq_work_tick>
+update_process_times,native,113,5b,pop    %rbx
+update_process_times,native,114,415e,pop    %r14
+update_process_times,native,116,e917060000,jmp    ffffffff812b7e60 <sched_tick>
+update_process_times,native,121,85c0,"test   %eax,%eax"
+update_process_times,native,123,7f17,jg     ffffffff812b7864 <update_process_times+0x94>
+update_process_times,native,125,6548830dda82f20002,"orq    $0x2,%gs:0xf282da(%rip)        # ffffffff821dfb30 <pending_timer_softirq>"
+update_process_times,native,134,ebcf,jmp    ffffffff812b7827 <update_process_times+0x57>
+update_process_times,native,136,bf01000000,"mov    $0x1,%edi"
+update_process_times,native,141,e89eeff5ff,call   ffffffff81216800 <__do_trace_softirq_raise>
+update_process_times,native,146,ebba,jmp    ffffffff812b781e <update_process_times+0x4e>
+update_process_times,native,148,bf01000000,"mov    $0x1,%edi"
+update_process_times,native,153,e892eff5ff,call   ffffffff81216800 <__do_trace_softirq_raise>
+update_process_times,native,158,ebdd,jmp    ffffffff812b784d <update_process_times+0x7d>
+workingset_activation,jit,0,f30f1efa,endbr64
+workingset_activation,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+workingset_activation,jit,9,0f1f00,nopl   (%rax)
+workingset_activation,jit,12,55,push   %rbp
+workingset_activation,jit,13,4889e5,"mov    %rsp,%rbp"
+workingset_activation,jit,16,f30f1efa,endbr64
+workingset_activation,jit,20,53,push   %rbx
+workingset_activation,jit,21,4155,push   %r13
+workingset_activation,jit,23,4156,push   %r14
+workingset_activation,jit,25,4989fd,"mov    %rdi,%r13"
+workingset_activation,jit,28,41be01000000,"mov    $0x1,%r14d"
+workingset_activation,jit,34,be01000000,"mov    $0x1,%esi"
+workingset_activation,jit,39,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+workingset_activation,jit,46,4889f3,"mov    %rsi,%rbx"
+workingset_activation,jit,49,65ff872c400100,incl   %gs:0x1402c(%rdi)
+workingset_activation,jit,56,ba00000000,"mov    $0x0,%edx"
+workingset_activation,jit,61,b800000000,"mov    $0x0,%eax"
+workingset_activation,jit,66,4d85ed,"test   %r13,%r13"
+workingset_activation,jit,69,7502,jne    0xffffffffa003d31d
+workingset_activation,jit,71,0f0b,ud2
+workingset_activation,jit,73,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+workingset_activation,jit,80,4d89eb,"mov    %r13,%r11"
+workingset_activation,jit,83,4d29d3,"sub    %r10,%r11"
+workingset_activation,jit,86,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+workingset_activation,jit,96,4d39d3,"cmp    %r10,%r11"
+workingset_activation,jit,99,7704,ja     0xffffffffa003d33d
+workingset_activation,jit,101,31ff,"xor    %edi,%edi"
+workingset_activation,jit,103,eb04,jmp    0xffffffffa003d341
+workingset_activation,jit,105,498b7d00,"mov    0x0(%r13),%rdi"
+workingset_activation,jit,109,4883e740,"and    $0x40,%rdi"
+workingset_activation,jit,113,4885ff,"test   %rdi,%rdi"
+workingset_activation,jit,116,7437,je     0xffffffffa003d381
+workingset_activation,jit,118,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+workingset_activation,jit,125,4d89eb,"mov    %r13,%r11"
+workingset_activation,jit,128,4981c340000000,"add    $0x40,%r11"
+workingset_activation,jit,135,4d29d3,"sub    %r10,%r11"
+workingset_activation,jit,138,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+workingset_activation,jit,148,4d39d3,"cmp    %r10,%r11"
+workingset_activation,jit,151,7704,ja     0xffffffffa003d371
+workingset_activation,jit,153,31ff,"xor    %edi,%edi"
+workingset_activation,jit,155,eb04,jmp    0xffffffffa003d375
+workingset_activation,jit,157,498b7d40,"mov    0x40(%r13),%rdi"
+workingset_activation,jit,161,4881e7ff000000,"and    $0xff,%rdi"
+workingset_activation,jit,168,c442c1f7f6,"shlx   %rdi,%r14,%r14"
+workingset_activation,jit,173,48c7c780f50d82,"mov    $0xffffffff820df580,%rdi"
+workingset_activation,jit,180,f04c01b7e80f0000,"lock add %r14,0xfe8(%rdi)"
+workingset_activation,jit,188,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi"
+workingset_activation,jit,195,be01000000,"mov    $0x1,%esi"
+workingset_activation,jit,200,4889f3,"mov    %rsi,%rbx"
+workingset_activation,jit,203,65ff8f2c400100,decl   %gs:0x1402c(%rdi)
+workingset_activation,jit,210,ba00000000,"mov    $0x0,%edx"
+workingset_activation,jit,215,b800000000,"mov    $0x0,%eax"
+workingset_activation,jit,220,0f94c0,sete   %al
+workingset_activation,jit,223,25ff000000,"and    $0xff,%eax"
+workingset_activation,jit,228,85c0,"test   %eax,%eax"
+workingset_activation,jit,230,7405,je     0xffffffffa003d3c1
+workingset_activation,jit,232,e85f4d1ce1,call   0xffffffff81202120
+workingset_activation,jit,237,415e,pop    %r14
+workingset_activation,jit,239,415d,pop    %r13
+workingset_activation,jit,241,5b,pop    %rbx
+workingset_activation,jit,242,c9,leave
+workingset_activation,jit,243,c3,ret
+workingset_activation,native,0,f30f1efa,endbr64
+workingset_activation,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+workingset_activation,native,9,65ff055c60fa00,incl   %gs:0xfa605c(%rip)        # ffffffff821dd02c <__preempt_count>
+workingset_activation,native,16,b801000000,"mov    $0x1,%eax"
+workingset_activation,native,21,48f70740000000,"testq  $0x40,(%rdi)"
+workingset_activation,native,28,7406,je     ffffffff81236fe4 <workingset_activation+0x24>
+workingset_activation,native,30,8a4f40,"mov    0x40(%rdi),%cl"
+workingset_activation,native,33,48d3e0,"shl    %cl,%rax"
+workingset_activation,native,36,f04801057c95ea00,"lock add %rax,0xea957c(%rip)        # ffffffff820e0568 <contig_page_data+0xfe8>"
+workingset_activation,native,44,65ff0d3960fa00,decl   %gs:0xfa6039(%rip)        # ffffffff821dd02c <__preempt_count>
+workingset_activation,native,51,7401,je     ffffffff81236ff6 <workingset_activation+0x36>
+workingset_activation,native,53,c3,ret
+workingset_activation,native,54,e825b1fcff,call   ffffffff81202120 <preempt_schedule_thunk>
+workingset_activation,native,59,c3,ret

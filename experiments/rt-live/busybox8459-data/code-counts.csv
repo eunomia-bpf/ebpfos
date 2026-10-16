@@ -1,0 +1,11 @@
+root,function,form,symbol_present,instructions,bytes
+fpstate_reset,fpstate_reset,jit,True,153,619
+fpstate_reset,fpstate_reset,native,True,35,156
+fpstate_reset,fpstate_reset,execution-native,True,35,156
+set_next_task_idle,set_next_task_idle,jit,True,59,229
+set_next_task_idle,__update_idle_core,native,True,44,178
+set_next_task_idle,__update_idle_core,execution-native,True,44,178
+set_next_task_idle,set_next_task_idle,native,True,30,140
+set_next_task_idle,set_next_task_idle,execution-native,True,30,140
+set_next_task_idle,preempt_schedule_thunk,native,True,23,37
+set_next_task_idle,preempt_schedule_thunk,execution-native,True,23,37

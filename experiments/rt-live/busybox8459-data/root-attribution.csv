@@ -1,0 +1,213 @@
+function,offset,bytes,instruction,target,group,origin
+fpstate_reset,0,f30f1efa,endbr64,,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,9,0f1f00,nopl   (%rax),,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,12,55,push   %rbp,,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,13,4889e5,"mov    %rsp,%rbp",,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,16,f30f1efa,endbr64,,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,20,53,push   %rbx,,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,21,4155,push   %r13,,entry and frame,JIT landing/frame and saved BPF registers
+fpstate_reset,23,4885ff,"test   %rdi,%rdi",,nonnull input,source typed-object guard and existing invalid-op trap
+fpstate_reset,26,7502,jne    0xffffffffa00396c2,,nonnull input,source typed-object guard and existing invalid-op trap
+fpstate_reset,28,0f0b,ud2,,nonnull input,source typed-object guard and existing invalid-op trap
+fpstate_reset,30,4889fe,"mov    %rdi,%rsi",,buffer pointer,BPF copy/add versus native LEA
+fpstate_reset,33,4883c640,"add    $0x40,%rsi",,buffer pointer,BPF copy/add versus native LEA
+fpstate_reset,37,48897710,"mov    %rsi,0x10(%rdi)",,buffer pointer,BPF copy/add versus native LEA
+fpstate_reset,41,480fb67760,"movzbq 0x60(%rdi),%rsi",,guest flag test,BPF load/mask/test versus native memory test
+fpstate_reset,46,83e602,"and    $0x2,%esi",,guest flag test,BPF load/mask/test versus native memory test
+fpstate_reset,49,85f6,"test   %esi,%esi",,guest flag test,BPF load/mask/test versus native memory test
+fpstate_reset,51,0f84bf000000,je     0xffffffffa003979c,,guest flag test,BPF load/mask/test versus native memory test
+fpstate_reset,57,31c0,"xor    %eax,%eax",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,59,48c7c658c29e81,"mov    $0xffffffff819ec258,%rsi",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,66,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,73,4989f3,"mov    %rsi,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,76,4981c304000000,"add    $0x4,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,83,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,86,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,96,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,99,7705,ja     0xffffffffa003970e,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,101,4531c0,"xor    %r8d,%r8d",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,104,eb04,jmp    0xffffffffa0039712,0xffffffffa0039712,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,106,448b4604,"mov    0x4(%rsi),%r8d",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,110,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,117,4989f3,"mov    %rsi,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,120,4981c310000000,"add    $0x10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,127,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,130,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,140,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,143,7704,ja     0xffffffffa0039739,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,145,31c9,"xor    %ecx,%ecx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,147,eb04,jmp    0xffffffffa003973d,0xffffffffa003973d,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,149,488b4e10,"mov    0x10(%rsi),%rcx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,153,48c7c2e8d29e81,"mov    $0xffffffff819ed2e8,%rdx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,160,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,167,4989d3,"mov    %rdx,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,170,4981c308000000,"add    $0x8,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,177,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,180,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,190,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,193,7704,ja     0xffffffffa003976b,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,195,31f6,"xor    %esi,%esi",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,197,eb04,jmp    0xffffffffa003976f,0xffffffffa003976f,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,199,488b7208,"mov    0x8(%rdx),%rsi",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,203,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,210,4989d3,"mov    %rdx,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,213,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,216,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,226,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,229,7704,ja     0xffffffffa003978f,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,231,31d2,"xor    %edx,%edx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,233,eb03,jmp    0xffffffffa0039792,0xffffffffa0039792,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,235,8b5200,"mov    0x0(%rdx),%edx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,238,89d3,"mov    %edx,%ebx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,240,4989f5,"mov    %rsi,%r13",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,243,e9eb000000,jmp    0xffffffffa0039887,0xffffffffa0039887,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,248,48c7c6e8d29e81,"mov    $0xffffffff819ed2e8,%rsi",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,255,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,262,4989f3,"mov    %rsi,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,265,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,268,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,278,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,281,7704,ja     0xffffffffa00397c3,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,283,31d2,"xor    %edx,%edx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,285,eb03,jmp    0xffffffffa00397c6,0xffffffffa00397c6,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,287,8b5600,"mov    0x0(%rsi),%edx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,290,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,297,4989f3,"mov    %rsi,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,300,4981c308000000,"add    $0x8,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,307,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,310,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,320,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,323,7704,ja     0xffffffffa00397ed,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,325,31f6,"xor    %esi,%esi",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,327,eb04,jmp    0xffffffffa00397f1,0xffffffffa00397f1,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,329,488b7608,"mov    0x8(%rsi),%rsi",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,333,48c7c180c29e81,"mov    $0xffffffff819ec280,%rcx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,340,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,347,4989cb,"mov    %rcx,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,350,4981c318000000,"add    $0x18,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,357,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,360,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,370,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,373,7704,ja     0xffffffffa003981f,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,375,31c0,"xor    %eax,%eax",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,377,eb04,jmp    0xffffffffa0039823,0xffffffffa0039823,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,379,488b4118,"mov    0x18(%rcx),%rax",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,383,49c7c058c29e81,"mov    $0xffffffff819ec258,%r8",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,390,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,397,4d89c3,"mov    %r8,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,400,4981c310000000,"add    $0x10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,407,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,410,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,420,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,423,7704,ja     0xffffffffa0039851,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,425,31c9,"xor    %ecx,%ecx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,427,eb04,jmp    0xffffffffa0039855,0xffffffffa0039855,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,429,498b4810,"mov    0x10(%r8),%rcx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,433,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,440,4d89c3,"mov    %r8,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,443,4981c304000000,"add    $0x4,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,450,4d29d3,"sub    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,453,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,463,4d39d3,"cmp    %r10,%r11",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,466,7705,ja     0xffffffffa003987d,,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,468,4531c0,"xor    %r8d,%r8d",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,471,eb04,jmp    0xffffffffa0039881,0xffffffffa0039881,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,473,458b4004,"mov    0x4(%r8),%r8d",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,477,4489c3,"mov    %r8d,%ebx",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,480,4989cd,"mov    %rcx,%r13",,configuration branch loads,two source branches;address materialization and nine x86 BPF_PROBE_MEM filters plus register selection
+fpstate_reset,483,48894758,"mov    %rax,0x58(%rdi)",,selected config stores,same three source stores
+fpstate_reset,487,4c896f48,"mov    %r13,0x48(%rdi)",,selected config stores,same three source stores
+fpstate_reset,491,895f40,"mov    %ebx,0x40(%rdi)",,selected config stores,same three source stores
+fpstate_reset,494,48c7c0c0d29e81,"mov    $0xffffffff819ed2c0,%rax",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,501,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,508,4989c3,"mov    %rax,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,511,4981c304000000,"add    $0x4,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,518,4d29d3,"sub    %r10,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,521,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,531,4d39d3,"cmp    %r10,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,534,7704,ja     0xffffffffa00398c0,,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,536,31db,"xor    %ebx,%ebx",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,538,eb03,jmp    0xffffffffa00398c3,0xffffffffa00398c3,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,540,8b5804,"mov    0x4(%rax),%ebx",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,543,895f44,"mov    %ebx,0x44(%rdi)",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,546,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,553,4989c3,"mov    %rax,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,556,4981c310000000,"add    $0x10,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,563,4d29d3,"sub    %r10,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,566,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,576,4d39d3,"cmp    %r10,%r11",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,579,7704,ja     0xffffffffa00398ed,,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,581,31c0,"xor    %eax,%eax",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,583,eb04,jmp    0xffffffffa00398f1,0xffffffffa00398f1,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,585,488b4010,"mov    0x10(%rax),%rax",,user config loads and first store,global materialization and two BPF_PROBE_MEM filters;one source store
+fpstate_reset,589,44894728,"mov    %r8d,0x28(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,593,895f2c,"mov    %ebx,0x2c(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,596,895738,"mov    %edx,0x38(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,599,48894f20,"mov    %rcx,0x20(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,603,48894750,"mov    %rax,0x50(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,607,48897730,"mov    %rsi,0x30(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,611,895f3c,"mov    %ebx,0x3c(%rdi)",,remaining state stores,same seven source stores
+fpstate_reset,614,415d,pop    %r13,,return,saved BPF registers and frame restoration
+fpstate_reset,616,5b,pop    %rbx,,return,saved BPF registers and frame restoration
+fpstate_reset,617,c9,leave,,return,saved BPF registers and frame restoration
+fpstate_reset,618,c3,ret,,return,saved BPF registers and frame restoration
+set_next_task_idle,0,f30f1efa,endbr64,,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,9,0f1f00,nopl   (%rax),,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,12,55,push   %rbp,,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,13,4889e5,"mov    %rsp,%rbp",,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,16,f30f1efa,endbr64,,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,20,53,push   %rbx,,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,21,4155,push   %r13,,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,23,4989f5,"mov    %rsi,%r13",,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,26,4889fb,"mov    %rdi,%rbx",,entry frame and arguments,JIT landing/frame and native argument preservation
+set_next_task_idle,29,48c7c7d0302082,"mov    $0xffffffff822030d0,%rdi",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,36,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,43,4989fb,"mov    %rdi,%r11",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,46,4d29d3,"sub    %r10,%r11",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,49,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,59,4d39d3,"cmp    %r10,%r11",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,62,7704,ja     0xffffffffa003c1ac,,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,64,31ff,"xor    %edi,%edi",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,66,eb03,jmp    0xffffffffa003c1af,0xffffffffa003c1af,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,68,8b7f00,"mov    0x0(%rdi),%edi",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,71,83ff01,"cmp    $0x1,%edi",,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,74,7c0f,jl     0xffffffffa003c1c3,,SMT key load and test,global address and x86 BPF_PROBE_MEM filter;register comparison
+set_next_task_idle,76,4885db,"test   %rbx,%rbx",,rq nonnull on native call,source typed-object guard/trap
+set_next_task_idle,79,7502,jne    0xffffffffa003c1bb,,rq nonnull on native call,source typed-object guard/trap
+set_next_task_idle,81,0f0b,ud2,,rq nonnull on native call,source typed-object guard/trap
+set_next_task_idle,83,4889df,"mov    %rbx,%rdi",,native helper call,same real __update_idle_core;different branch layout removes native return jump
+set_next_task_idle,86,e8ed6022e1,call   0xffffffff812622b0,__update_idle_core,native helper call,same real __update_idle_core;different branch layout removes native return jump
+set_next_task_idle,91,4885db,"test   %rbx,%rbx",,rq nonnull on stores,source typed-object guard/trap
+set_next_task_idle,94,7502,jne    0xffffffffa003c1ca,,rq nonnull on stores,source typed-object guard/trap
+set_next_task_idle,96,0f0b,ud2,,rq nonnull on stores,source typed-object guard/trap
+set_next_task_idle,98,4d85ed,"test   %r13,%r13",,task nonnull on store,source typed-object guard/trap
+set_next_task_idle,101,7502,jne    0xffffffffa003c1d1,,task nonnull on store,source typed-object guard/trap
+set_next_task_idle,103,0f0b,ud2,,task nonnull on store,source typed-object guard/trap
+set_next_task_idle,105,488bbbc0090000,"mov    0x9c0(%rbx),%rdi",,timestamp transfer,same source load/store
+set_next_task_idle,112,4989bde0000000,"mov    %rdi,0xe0(%r13)",,timestamp transfer,same source load/store
+set_next_task_idle,119,8bb318010000,"mov    0x118(%rbx),%esi",,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,125,8b93980a0000,"mov    0xa98(%rbx),%edx",,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,131,01f2,"add    %esi,%edx",,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,133,8bb3d80a0000,"mov    0xad8(%rbx),%esi",,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,139,01f2,"add    %esi,%edx",,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,141,81fa823dd902,"cmp    $0x2d93d82,%edx",,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,147,721e,jb     0xffffffffa003c21b,,load counters and threshold,BPF split loads/adds versus native memory operands
+set_next_task_idle,149,488bb3c8090000,"mov    0x9c8(%rbx),%rsi",,elapsed state update,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,156,4889fa,"mov    %rdi,%rdx",,elapsed state update,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,159,4829f2,"sub    %rsi,%rdx",,elapsed state update,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,162,488bb3d8090000,"mov    0x9d8(%rbx),%rsi",,elapsed state update,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,169,4801f2,"add    %rsi,%rdx",,elapsed state update,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,172,488993d8090000,"mov    %rdx,0x9d8(%rbx)",,elapsed state update,BPF split load/sub/load/add/store versus native memory operations
+set_next_task_idle,179,4889bbc8090000,"mov    %rdi,0x9c8(%rbx)",,timestamp store,same source store
+set_next_task_idle,186,488bbbd0090000,"mov    0x9d0(%rbx),%rdi",,statistics copies and subtraction,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,193,4889bbf0090000,"mov    %rdi,0x9f0(%rbx)",,statistics copies and subtraction,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,200,488bbbd8090000,"mov    0x9d8(%rbx),%rdi",,statistics copies and subtraction,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,207,488bb3c8090000,"mov    0x9c8(%rbx),%rsi",,statistics copies and subtraction,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,214,4829fe,"sub    %rdi,%rsi",,statistics copies and subtraction,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,217,4889b3e8090000,"mov    %rsi,0x9e8(%rbx)",,statistics copies and subtraction,BPF extra load for subtraction;source operations preserved
+set_next_task_idle,224,415d,pop    %r13,,return,JIT frame restoration
+set_next_task_idle,226,5b,pop    %rbx,,return,JIT frame restoration
+set_next_task_idle,227,c9,leave,,return,JIT frame restoration
+set_next_task_idle,228,c3,ret,,return,JIT frame restoration

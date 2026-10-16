@@ -128,3 +128,17 @@ pointer-result contract waiver supplies the correction.
 
 
 The [admitted-frontier WK readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/admitted-refresh-readback.md) resolves set_task_cpu's later arrival using actual journal and linked ledger,not the earlier candidate table's linked=0. It adds1 logic link while all281 prior records remain unchanged.4506 entry-byte matches still give no individual execution hit or per-call cost. The initial reader wrongly required every journal result0;both arms correctly retain wave0-invalid/wave1-invalid selector refusals−91 with transport0. The corrected reader requires those exact controls and zero for other steps. Another initial assertion generalized all load refusals to−22;actual receipts retain44 EINVAL,20 EACCES and4 successes. Join function/arm/copy codes rather than erasing the distinction. The initial frontier reader also assumed source-blocker leaders stayed545 after removing the new link;exact traversal reduces them to544 among571 remaining roots. Runtime graph closure and conservative source reach remain different scopes. Failed readers/diagnostics are compressed with the readback;no guest rerun or safety relaxation.
+
+The [complete admitted BusyBox intake/CSVs](../../experiments/rt-live/busybox8459-analysis.md)
+then links40 of123 nonresident own-admitted source names,raising282→322 and
+238→239 scheduler/73→113 canonical BusyBox. Current source verdicts and older
+residents are different cohorts; exclude9 extra archived source rows lacking
+current admission,without dropping old accepted graphs. Sixteen other graphs
+load but the cold context guard rejects their diagnostic entry's bpf_find_vma.
+The guard scans every subprogram;source-export reachability and callback/private
+stack obligations need a real generic proof before narrowing it. A seventeenth
+uninstalled graph returns logging ENOSPC with a full16MiB buffer and a named
+safe footer;it has no loaded descriptor and gets no binding/admission credit.
+The actual root/body check,load interface,callable context and observed execution
+remain distinct. Complete native-equal BusyBox output establishes none of the
+unmeasured individual equivalences or per-call prices.

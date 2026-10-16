@@ -1,0 +1,406 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__checkparam_dl,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__cond_resched_lock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__init_swait_queue_head,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__init_waitqueue_head,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_ipi_send_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_ipi_send_cpumask,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pelt_cfs_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pelt_dl_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pelt_hw_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pelt_irq_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pelt_rt_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pelt_se_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_cpu_capacity_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_dl_replenish_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_dl_server_start_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_dl_server_stop_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_dl_throttle_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_dl_update_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_entry_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_exit_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_kthread_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_kthread_stop_ret,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_kthread_work_execute_end,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_kthread_work_execute_start,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_kthread_work_queue_work,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_migrate_task,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_overutilized_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_pi_setprio,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_prepare_exec,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_process_exec,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_process_exit,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_process_fork,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_process_free,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_process_wait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_set_need_resched_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_set_state_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_stat_runtime,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_switch,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_update_nr_running_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_util_est_cfs_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_util_est_se_tp,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_wait_task,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_wake_idle_without_ipi,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_wakeup,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_wakeup_new,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_sched_waking,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__setparam_dl,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__setparam_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_sched_get_priority_max,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_sched_get_priority_min,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_guest_time,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_idle_ticks,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_idle_time,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_steal_time,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_user_time,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+arch_cpu_idle_exit,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+arch_cpu_idle_prepare,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+avg_vruntime,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+balance_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+balance_push_set,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+balance_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+calc_global_load,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+calc_global_load_tick,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+calc_load_fold_active,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+calc_load_n,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+completion_done,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpu_cluster_flags,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpu_core_flags,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpu_idle_poll_ctrl,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpu_in_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpu_smt_flags,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpufreq_remove_update_util_hook,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpus_equal_capacity,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpus_share_cache,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpus_share_resources,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cputime_adjust,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_bw_alloc,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_bw_deactivate,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_bw_free,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_bw_visited,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_clear_root_domain,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_param_changed,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+double_rq_lock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+effective_cpu_util,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+get_rr_interval_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+get_rr_interval_rt,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+housekeeping_enabled,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+idle_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+in_sched_functions,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+init_cfs_rq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+init_dl_bw,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+init_dl_rq_bw_ratio,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+init_rt_rq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+local_clock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+nr_context_switches,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+nr_context_switches_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+nr_iowait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+nr_iowait_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+nr_running,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+post_init_entity_util_avg,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+prio_changed_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+prio_changed_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+proc_sched_set_task,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+raw_spin_rq_lock_nested,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+raw_spin_rq_trylock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rq_offline_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rq_online_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rto_next_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_cancel_fork,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_cpu_starting,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_get_rd,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_post_fork,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_task_on_rq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_update_scaling,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+select_task_rq_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+select_task_rq_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+set_next_task_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+single_task_running,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sugov_effective_cpu_perf,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sugov_iowait_apply,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sugov_iowait_boost,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+switching_to_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+switching_to_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_can_attach,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_fork_dl,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_prio,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_tick_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+to_ratio,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+try_wait_for_completion,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_curr_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_max_interval,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_rq_avg_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+vruntime_eligible,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wakeup_preempt_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+yield_task_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__cond_resched_rwlock_read,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__cond_resched_rwlock_write,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sd_degenerate,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_fork_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+group_balance_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_mmap,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_rseq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+arch_scale_freq_tick,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+apic_ack_irq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+calc_wheel_index,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+bprm_stack_limits,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+count_mounts,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+deactivate_super,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+default_send_IPI_single_phys,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+devtmpfs_init_fs_context,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+fault_in_kernel_space,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+flush_smp_call_function_queue,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+hrtimer_active,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+i8042_aux_write,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+i8042_wait_write,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+inode_just_drop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+io_serial_in,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+io_serial_out,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+irq_fpu_usable,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+is_mergeable_anon_vma,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+ktime_expiry_to_cycles,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+ktime_get_coarse_real_ts64_mg,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+native_send_call_func_single_ipi,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+lapic_next_deadline,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+native_smp_send_reschedule,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+pid_delete_dentry,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+randomize_page,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rcu_core_si,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rcu_gp_slow,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rcu_gpnum_ovf,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rcu_is_cpu_rrupt_from_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+recalc_sigpending_tsk,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+set_normalized_timespec64,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sigaction_compat_abi,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+tick_handle_periodic,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+tracefs_d_revalidate,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+tty_port_default_wakeup,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+uart_flush_chars,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_vsyscall,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+vfs_statx_path,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+vm_unmapped_area,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dequeue_task_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_system_time,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+place_entity,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+internal_add_timer,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+schedule_preempt_disabled,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wake_up_process,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__set_cpus_allowed_ptr,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__trace_set_need_resched,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+resched_curr,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+resched_curr_lazy,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wake_up_state,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+call_trace_sched_update_nr_running,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+migrate_task_rq_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_dead_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+complete_all,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_process_tick,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+complete_with_flags,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+cpufreq_this_cpu_can_update,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+swake_up_one,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_woken_rt,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+push_rt_tasks,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_woken_dl,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_scaled_delta_exec,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+push_dl_tasks,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_server_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+set_user_nice,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+add_wait_queue_priority_exclusive,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+add_wait_queue_exclusive,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wakeup_preempt_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+put_prev_task_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_tick_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_curr_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion_timeout,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion_state,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion_killable_timeout,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion_killable,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion_interruptible_timeout,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion_interruptible,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_for_completion,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+complete,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+complete_on_current_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+enqueue_task_stop,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_other_load_avgs,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+bit_wait_timeout,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_sched_getscheduler,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+check_same_owner,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_domains_mutex_lock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_domains_mutex_unlock,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wait_woken,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_balance_trigger,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+schedule,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+io_schedule_timeout,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+io_schedule,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__trace_set_current_state,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+schedule_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+preempt_schedule_irq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rt_mutex_schedule,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rt_mutex_pre_schedule,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+rt_mutex_post_schedule,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+io_schedule_prepare,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+io_schedule_finish,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+prepare_to_swait_exclusive,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__finish_swait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+prepare_to_swait_event,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__prepare_to_swait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+finish_swait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sched_getaffinity,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+prepare_to_wait_exclusive,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+finish_wait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+do_wait_intr_irq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+do_wait_intr,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+bit_wait_io,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+bit_wait,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+account_system_index_time,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+ttwu_queue_wakelist,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+resched_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+call_function_single_prep_ipi,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_curr_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+choose_idle_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+need_active_balance,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__update_idle_core,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+print_cfs_stats,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_task_needs_bw_move,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dl_task_check_affinity,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+sugov_is_governor,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+call_cpuidle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+get_wchan,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+dequeue_task_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+prio_changed_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+switched_to_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+swake_up_all_locked,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+init_dl_rq,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+set_cpus_allowed_common,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+entity_eligible,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+task_cputime_adjusted,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+wake_up_if_idle,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+set_cpus_allowed_fair,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+update_deadline,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+get_next_ino,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+has_pid_permissions,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+set_task_cpu,,True,True,False,False,False,False,False,,,0,0,0,1,0,,,
+__d_alloc,fs/dcache.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__d_alloc"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+___free_pages,mm/page_alloc.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"mark_precise: frame0: regs=r2 stack= before 79: (6c) w2 <<= w6 | mark_precise: frame0: regs=r2,r6 stack= before 78: (b4) w2 = 1 | mark_precise: frame0: regs=r6 stack= before 77: (04) w6 += -1 | mark_precise: frame0: regs=r6 stack= before 76: (61) r6 = *(u32 *)(r4 +16) | math between trusted_ptr_ pointer and register with unbounded min value is not allowed | processed 139 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 22 mark_read 0"
+__local_bh_enable_ip,kernel/softirq.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__mmdrop,kernel/fork.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__mmdrop"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__mmdrop"", ""function"": ""__mmdrop"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__mmdrop"", ""function"": ""__mmdrop"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""mm_free_global_asid"", ""function"": ""__mmdrop"", ""reason"": ""missing_compiled_body""}]}]"
+__note_gp_changes,kernel/rcu/tree.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__note_gp_changes"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""rcu_gpnum_ovf"", ""function"": ""__note_gp_changes"", ""reason"": ""missing_compiled_body""}]}]"
+__sched_fork,kernel/sched/core.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__sched_fork"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""__sched_fork"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}]}]"
+__set_task_blocked,kernel/signal.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__set_task_blocked"", ""status"": ""emitted_native_contract_argument_1""}]"
+__sysvec_call_function_single,arch/x86/kernel/smp.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_arch_prctl,arch/x86/kernel/process.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__x64_sys_exit_group,kernel/exit.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,func#0 @0 | func#1 @5 | Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit_group' is rejected. | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+__zone_watermark_ok,mm/page_alloc.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__zone_watermark_ok"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""__zone_watermark_ok"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}]"
+_raw_read_lock,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_read_unlock,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_lock,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_lock_irq,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_lock_irqsave,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_trylock,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_unlock,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_unlock_irq,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_spin_unlock_irqrestore,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_write_lock_irq,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_raw_write_unlock_irq,kernel/locking/spinlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+arch_align_stack,arch/x86/kernel/process.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+arch_pick_mmap_layout,arch/x86/mm/mmap.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+arch_setup_new_exec,arch/x86/kernel/process.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+atime_needs_update,fs/inode.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+can_vma_merge_left,mm/vma.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""can_vma_merge_left"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""is_mergeable_anon_vma"", ""function"": ""can_vma_merge_left"", ""reason"": ""missing_compiled_body""}]}]"
+can_vma_merge_right,mm/vma.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""can_vma_merge_right"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""is_mergeable_anon_vma"", ""function"": ""can_vma_merge_right"", ""reason"": ""missing_compiled_body""}]}]"
+chacha_block_generic,lib/crypto/chacha-block-generic.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""chacha_block_generic"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""chacha_permute"", ""function"": ""chacha_block_generic"", ""reason"": ""missing_compiled_body""}]}]"
+check_vma_flags,mm/gup.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""check_vma_flags"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""vma_needs_dirty_tracking"", ""function"": ""check_vma_flags"", ""reason"": ""missing_compiled_body""}]}]"
+chacha_permute,lib/crypto/chacha-block-generic.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""chacha_permute"", ""status"": ""emitted_native_contract_argument_0""}]"
+clockevents_program_event,kernel/time/clockevents.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""clockevents_program_event"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__ebpfos_checked_status_p3680"", ""function"": ""clockevents_program_event"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}, {""callee"": ""__ebpfos_checked_status_p3678"", ""function"": ""clockevents_program_event"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}, {""callee"": ""__ebpfos_checked_status_p3678"", ""function"": ""clockevents_program_event"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]}]"
+clear_inode,fs/inode.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+copy_from_kernel_nofault_allowed,arch/x86/mm/maccess.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (79) r2 = *(u64 *)(r1 +0)          ; R1=map_value(ks=4,vs=8) R2=scalar() | 3: (18) r1 = 0xffff88800bdf9f50       ; R1=map_value(ks=4,vs=1) | 5: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('copy_from_kernel_nofault_allowed') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+current_save_fsgs,arch/x86/kernel/process_64.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+current_time,fs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""current_time"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""timestamp_truncate"", ""function"": ""current_time"", ""reason"": ""missing_compiled_body""}]}]"
+d_lru_add,fs/dcache.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""d_lru_add"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""d_lru_add"", ""function"": ""d_lru_add"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""d_lru_add"", ""function"": ""d_lru_add"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+d_flags_for_inode,fs/dcache.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+d_lru_del,fs/dcache.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""d_lru_del"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""d_lru_del"", ""function"": ""d_lru_del"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""d_lru_del"", ""function"": ""d_lru_del"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+do_truncate,fs/open.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""do_truncate"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""do_truncate"", ""function"": ""do_truncate"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""do_truncate"", ""function"": ""do_truncate"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+d_op_flags,fs/dcache.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+down_write,kernel/locking/rwsem.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+down_write_killable,kernel/locking/rwsem.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+dput,fs/dcache.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dput_to_list,fs/dcache.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,51: (07) r7 += 128                    ; R7=trusted_ptr_dentry(imm=128) | ;  @ spinlock.h:390 | 52: (bf) r1 = r7                      ; R1=trusted_ptr_dentry(imm=128) R7=trusted_ptr_dentry(imm=128) | 53: (85) call _raw_spin_unlock#37077 | kernel function _raw_spin_unlock args#0 expected pointer to STRUCT raw_spinlock but R1 has a pointer to STRUCT dentry | processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+entity_lag,kernel/sched/fair.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""entity_lag"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""entity_lag"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}]}]"
+exact_lock,fs/char_dev.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""exact_lock"", ""status"": ""emitted_native_contract_argument_1""}]"
+exact_match,fs/char_dev.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,func#0 @0 | func#1 @10 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+fast_mix,drivers/char/random.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""fast_mix"", ""status"": ""emitted_native_contract_argument_0""}]"
+finish_rcuwait,kernel/rcu/update.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+flush_tlb_batched_pending,mm/rmap.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+flush_tlb_one_user,arch/x86/mm/tlb.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41106 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+fpstate_reset,arch/x86/kernel/fpu/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+futex_cleanup,kernel/futex/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+futex_cleanup_begin,kernel/futex/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+futex_exec_release,kernel/futex/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+futex_exit_release,kernel/futex/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+generic_fillattr,fs/stat.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""generic_fillattr"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""generic_fillattr"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}]"
+generic_permission,fs/namei.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""generic_permission"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""generic_permission"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}]}]"
+handle_irq_event_percpu,kernel/irq/handle.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,func#0 @0 | func#1 @4 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+i8042_command,drivers/input/serio/i8042.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,14: (56) if w1 != 0x1 goto pc+14      ; R1=1 | ;  @ spinlock.h:619 | 15: (18) r1 = 0xffffffff8223a898      ; R1=ptr_spinlock() | 17: (85) call _raw_spin_lock_irqsave#37073 | R1 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+in_group_p,kernel/groups.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""in_group_p"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""in_group_p"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}]}]"
+inode_init_owner,fs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""inode_init_owner"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""inode_init_owner"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}]"
+inode_set_ctime_current,fs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""inode_set_ctime_current"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""timestamp_truncate"", ""function"": ""inode_set_ctime_current"", ""reason"": ""missing_compiled_body""}, {""callee"": ""timestamp_truncate"", ""function"": ""inode_set_ctime_current"", ""reason"": ""missing_compiled_body""}]}]"
+inode_set_ctime_to_ts,fs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""inode_set_ctime_to_ts"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""inode_set_ctime_to_ts"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}]}]"
+inode_update_time,fs/inode.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+iput,fs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""iput"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__ebpfos_checked_status_p8372"", ""function"": ""iput"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}, {""callee"": ""iput"", ""function"": ""iput"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""iput"", ""function"": ""iput"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+irq_enter_rcu,kernel/softirq.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+is_valid_gup_args,mm/gup.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+kernel_fpu_end,arch/x86/kernel/fpu/core.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41185 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+kernfs_active,fs/kernfs/dir.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+lru_add_drain_cpu,mm/swap.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""lru_add_drain_cpu"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__ebpfos_callback_136"", ""function"": ""lru_add_drain_cpu"", ""reason"": ""missing_compiled_body""}, {""callee"": ""__ebpfos_callback_137"", ""function"": ""lru_add_drain_cpu"", ""reason"": ""missing_compiled_body""}, {""callee"": ""__ebpfos_callback_138"", ""function"": ""lru_add_drain_cpu"", ""reason"": ""missing_compiled_body""}, {""callee"": ""__ebpfos_callback_139"", ""function"": ""lru_add_drain_cpu"", ""reason"": ""missing_compiled_body""}, {""callee"": ""__ebpfos_callback_140"", ""function"": ""lru_add_drain_cpu"", ""reason"": ""missing_compiled_body""}, {""callee"": ""__ebpfos_callback_141"", ""function"": ""lru_add_drain_cpu"", ""reason"": ""missing_compiled_body""}]}]"
+lru_add_drain,mm/swap.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+may_create_dentry,fs/namei.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""may_create_dentry"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""may_create_dentry"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}]}]"
+memalloc_apply_gfp_scope,mm/vmalloc.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+memfd_check_seals_mmap,mm/memfd.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""memfd_check_seals_mmap"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""memfd_check_seals_mmap"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}]}]"
+mlock_drain_local,mm/mlock.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+mm_free_global_asid,arch/x86/mm/tlb.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""mm_free_global_asid"", ""status"": ""emitted_native_contract_argument_0""}]"
+mmap_action_prepare,mm/util.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""mmap_action_prepare"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""simple_ioremap_prepare"", ""function"": ""mmap_action_prepare"", ""reason"": ""missing_compiled_body""}]}]"
+mprotect_folio_pte_batch,mm/mprotect.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""mprotect_folio_pte_batch"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""mprotect_folio_pte_batch"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}]"
+name_to_int,fs/proc/util.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+mmap_read_lock_maybe_expand,mm/mmap.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+pcpu_chunk_refresh_hint,mm/percpu.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""pcpu_chunk_refresh_hint"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""pcpu_block_update"", ""function"": ""pcpu_chunk_refresh_hint"", ""reason"": ""missing_compiled_body""}]}]"
+pcpu_block_update,mm/percpu.c,True,False,False,False,False,False,False,,,-28,-28,-28,0,,,,mark_precise: frame0: regs=r7 stack= before 11: (bc) w7 = w2 | mark_precise: frame0: parent state regs= stack=:  R1=mem(sz=32) R2=Pscalar() R3=scalar() R10=fp0 |  | from 19 to 21: safe | Func#1 ('pcpu_block_update') is safe for any args that match its prototype | processed 38251 insns (limit 1000000) max_states_per_insn 4 total_states 4241 peak_states 63 mark_read 0
+pcpu_find_block_fit,mm/percpu.c,False,False,False,False,False,False,False,,native-boundary,,,,,,,,LLVM ERROR: native-set _find_next_bit: source ABI differs from matching-image FUNC_PROTO
+pcpu_next_fit_region,mm/percpu.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+pcpu_next_md_free_region,mm/percpu.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+pick_next_task_fair,kernel/sched/fair.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""pick_next_task_fair"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""pick_next_task_fair"", ""function"": ""pick_next_task_fair"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__ebpfos_checked_status_p4975"", ""function"": ""pick_next_task_fair"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}, {""callee"": ""__ebpfos_checked_status_p4977"", ""function"": ""pick_next_task_fair"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]}]"
+pid_child_should_wake,kernel/exit.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+proc_alloc_inode,fs/proc/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""proc_alloc_inode"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""proc_alloc_inode"", ""function"": ""proc_alloc_inode"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""proc_alloc_inode"", ""function"": ""proc_alloc_inode"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+ptrace_may_access,kernel/ptrace.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+randomize_stack_top,mm/util.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+rcu_accelerate_cbs,kernel/rcu/tree.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""rcu_accelerate_cbs"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""rcu_segcblist_accelerate"", ""function"": ""rcu_accelerate_cbs"", ""reason"": ""missing_compiled_body""}]}]"
+raw_irqentry_exit_cond_resched,kernel/entry/common.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+rcu_watching_snap_save,kernel/rcu/tree.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""rcu_watching_snap_save"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""rcu_gpnum_ovf"", ""function"": ""rcu_watching_snap_save"", ""reason"": ""missing_compiled_body""}]}]"
+rcu_gp_kthread_wake,kernel/rcu/tree.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,25: (7b) *(u64 *)(r1 +768) = r2       ; R1=ptr_rcu_state() R2=scalar() | ;  @ tree.c:1128 | 26: (07) r1 += 728                    ; R1=ptr_rcu_state(imm=728) | 27: (85) call swake_up_one#72447 | R1 must be referenced or trusted | processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+reusable_anon_vma,mm/vma.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+sane_fdtable_size,fs/file.c,False,False,False,False,False,False,False,,native-boundary,,,,,,,,LLVM ERROR: native-set _find_last_bit: source ABI differs from matching-image FUNC_PROTO
+rw_verify_area,fs/read_write.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""rw_verify_area"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""rw_verify_area"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}]"
+sched_cgroup_fork,kernel/sched/core.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""sched_cgroup_fork"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__ebpfos_checked_status_p4990"", ""function"": ""sched_cgroup_fork"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]}]"
+sched_use_asym_prio,kernel/sched/fair.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""sched_use_asym_prio"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""sched_use_asym_prio"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""used_pointer_became_scalar""}]}]"
+set_dumpable,fs/exec.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+set_next_task_idle,kernel/sched/idle.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+set_tracefs_inode_owner,fs/tracefs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""set_tracefs_inode_owner"", ""status"": ""emitted_native_contract_argument_0""}]"
+setattr_should_drop_sgid,fs/attr.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""setattr_should_drop_sgid"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""setattr_should_drop_sgid"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}]}]"
+shmem_alloc_inode,mm/shmem.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""shmem_alloc_inode"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""shmem_alloc_inode"", ""function"": ""shmem_alloc_inode"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""shmem_alloc_inode"", ""function"": ""shmem_alloc_inode"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]"
+shmem_file_open,mm/shmem.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""shmem_file_open"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""shmem_file_open"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}]}]"
+signal_setup_done,kernel/signal.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+simple_setattr,fs/libfs.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""simple_setattr"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""simple_setattr"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}]}]"
+signal_wake_up_state,kernel/signal.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tick_periodic,kernel/time/tick-common.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""tick_periodic"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""calc_global_load"", ""function"": ""tick_periodic"", ""reason"": ""missing_compiled_body""}]}]"
+sync_lazytime,fs/fs-writeback.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""sync_lazytime"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__ebpfos_checked_status_p7694"", ""function"": ""sync_lazytime"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]}]"
+timestamp_truncate,fs/inode.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""timestamp_truncate"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""timestamp_truncate"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}]}]"
+truncate_inode_pages_final,mm/truncate.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+truncate_setsize,mm/truncate.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+try_release_thread_stack_to_cache,kernel/fork.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41160 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+ttwu_do_activate,kernel/sched/core.c,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""ttwu_do_activate"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""__ebpfos_checked_status_p4983"", ""function"": ""ttwu_do_activate"", ""reason"": ""native_dispatch_target_set"", ""status"": ""runtime_targets_unestablished""}]}]"
+up_write,kernel/locking/rwsem.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+tty_write_lock,drivers/tty/tty_io.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uprobe_munmap,kernel/events/uprobes.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+update_process_times,kernel/time/timer.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+vm_stat_account,mm/mmap.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+workingset_activation,mm/workingset.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
