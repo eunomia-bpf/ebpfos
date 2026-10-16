@@ -60,8 +60,9 @@ finds two further causes on that same path. Mixing old header-dependent objects
 with only newer `btf.o`/`verifier.o` retained incompatible verifier layouts;
 rebuilding the 19 actual Kbuild header dependents leaves one native VMA identity.
 Even then, top-level capability lookup missed `btf_offset` in an anonymous union
-and emitted no enclosing contract. Follow anonymous records for member visibility,
-require support in every retained layout, and keep nominal identity separate.
+and emitted no enclosing contract. Follow anonymous records for member visibility.
+The check then required support in every retained layout while keeping nominal
+identity separate.
 The corrected contract emits, but the map caller lacks its required enclosing
 object at offset 136. Both real callbacks still stop earlier on nullable memory
 and scalar child-pointer loads. Two focused KVM checks admit zero originals;
@@ -100,3 +101,5 @@ Two wrappers still need the blocked provider. All99 host controls pass; no
 new object emits, no fresh KVM run or admission is claimed, and the scheduler's
 last measured237/827 count remains. The separate actual memory, entry and
 lifetime obligations stay intact.
+
+The October16 [scheduler vocabulary comparison/CSVs](../../experiments/u-imports/container-vocabulary-20261016/analysis.md) refines that older unanimity check: the real verifier entry reaches the current argument record, while an unrelated older namesake remains in BTF. For mixed vocabulary, follow every retained `btf_prepare_func_args` prototype through its actual environment/subprogram/argument arrays; a new unused record cannot enable an older active verifier. Nominal enclosing-object layout and every caller obligation remain separate. Nine controls and the existing enclosing suite pass. The complete26-root/102-body comparison removes one body-trust diagnostic but exposes its earlier map-caller offset refusal: advanced0/admitted0/lost0, with no callee-body or native-entry claim. All source instructions retain meaning; loaded-field lifetime and write authority stay unresolved.

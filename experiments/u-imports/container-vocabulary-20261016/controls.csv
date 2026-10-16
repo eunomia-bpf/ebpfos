@@ -1,0 +1,10 @@
+case,supported,contracts,original_instructions_equal
+current,True,1,True
+older,False,0,True
+current-with-old,True,1,True
+old-with-new,False,0,True
+unanchored-mixed,False,0,True
+hidden-offset,False,0,True
+empty-args,False,0,True
+wrong-path,False,0,True
+wrong-environment,False,0,True

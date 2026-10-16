@@ -11,11 +11,48 @@ namespace ebpfos {
 inline bool hasContainerArgumentContracts(const BTF &image) {
   auto ids=image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info");
   if(ids.empty())return false;
-  // The offset lives in an anonymous union in the verifier's actual layout.
-  // This tests vocabulary support, not nominal object identity. Every retained
-  // layout must support it; selecting the enclosing object remains separate.
-  for(unsigned id:ids)
-    if(!image.hasMember(id,"has_btf_offset") || !image.hasMember(id,"btf_offset"))return false;
+  auto supported=[&](unsigned id) {
+    return image.hasMember(id,"has_btf_offset") && image.hasMember(id,"btf_offset");
+  };
+  bool all=true,any=false;
+  for(unsigned id:ids) {all &= supported(id);any |= supported(id);}
+  if(all || !any)return all;
+  // Retained BTF can also contain an older, unrelated record with this name.
+  // In a mixed image, use the argument state reached by the actual verifier
+  // entry's prototype, rather than selecting a record by name or size. Every
+  // retained entry must reach a supported state; a new but unused record is
+  // insufficient to enable declaration vocabulary on an older verifier.
+  auto entries=image.find(BTF_KIND_FUNC,"btf_prepare_func_args");
+  if(entries.empty())return false;
+  auto member=[&](unsigned id,llvm::StringRef name)->unsigned {
+    auto *record=image.type(image.strip(id));unsigned result=0;
+    if(!record || !btf_is_struct(record))return 0;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      auto field=btf_members(record)[i];
+      if(llvm::StringRef(btf__name_by_offset(image.data,field.name_off))!=name)continue;
+      if(result)return 0;
+      result=image.strip(field.type);
+    }
+    return result;
+  };
+  auto arrayElement=[&](unsigned id)->unsigned {
+    auto *type=image.type(image.strip(id));
+    return type && btf_is_array(type) && btf_array(type)->nelems ?
+        image.strip(btf_array(type)->type):0;
+  };
+  for(unsigned entry:entries) {
+    auto *function=image.type(entry);
+    auto *prototype=image.type(image.strip(function->type));
+    if(!prototype || !btf_is_func_proto(prototype) || !btf_vlen(prototype))return false;
+    auto *pointer=image.type(image.strip(btf_params(prototype)[0].type));
+    if(!pointer || !btf_is_ptr(pointer))return false;
+    unsigned env=image.strip(pointer->type);
+    if(image.name(env)!="bpf_verifier_env")return false;
+    unsigned subprogram=arrayElement(member(env,"subprog_info"));
+    if(!subprogram || image.name(subprogram)!="bpf_subprog_info")return false;
+    unsigned argument=arrayElement(member(subprogram,"args"));
+    if(!argument || !llvm::is_contained(ids,argument) || !supported(argument))return false;
+  }
   return true;
 }
 // A source view describes an argument's required enclosing object. It supplies
