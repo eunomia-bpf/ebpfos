@@ -1,0 +1,5 @@
+previous_phase,previous_cause,functions
+load_or_dependency,dependency not compiled,27
+compiler,native-boundary: outside module function lacks a checked native binding,18
+compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,10
+compiler,native-boundary: source ABI differs from matching-image FUNC_PROTO,1

@@ -1,0 +1,6 @@
+state,functions,fresh_KVM
+changed ELF,79,True
+changed ELF and protocol,615,True
+changed protocol,11,True
+newly prepared,29,True
+unchanged object/protocol,71,True

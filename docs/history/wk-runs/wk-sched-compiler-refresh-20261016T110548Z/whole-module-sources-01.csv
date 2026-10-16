@@ -1,0 +1,828 @@
+function,id,member,compiled,own_body_admitted,closure_complete,status,ir_sha256,compressed_bytes,cause
+___migrate_enable,3771,units/3771.bc.gz,True,False,False,retained,ec983758ff0339f94ae79038950717678beb4fe026a2b6d921555827bf1a5463,484068,dependency not compiled
+___task_rq_lock,3730,units/3730.bc.gz,True,False,False,retained,1d48d221a070b69e1dccf809d244a894fa245f2d925b98be333251ecee948cdb,253169,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+__accumulate_pelt_segments,4037,units/4037.bc.gz,True,False,False,retained,69eba2da77b0c601b03f1905213c218bfd18e14d7c1c81fc26f24d6e6b01ce1a,8155,"other: # is ptr___btf_global_storage_7553 invalid variable offset: off=#, var_off=(#; #)"
+__balance_callbacks,3830,units/3830.bc.gz,True,False,False,retained,afbd2151b1cfcac26cb62268ce6d1832cd15bbf56d463d5bc620f09ddc6c56c6,254191,other: pointer store: destination is not writable
+__balance_push_cpu_stop,3829,units/3829.bc.gz,True,False,False,retained,6019c0553e8c05827cf96185f16a396d7f12b0f8a85c490a8383a13a26a1c725,445437,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__bpf_trace_ipi_send_cpu,3725,units/3725.bc.gz,True,True,False,retained,7fc22f02bf6005b5d0fa966c96452ddc1986ef2e6a630354ac2bff993c19f838,191979,admitted
+__bpf_trace_ipi_send_cpumask,3724,units/3724.bc.gz,True,True,False,retained,f27ec042f03ce60faa27b0a426c9c7fd865ba2b1c74fdaba9065eac724823ea9,192139,admitted
+__bpf_trace_pelt_cfs_tp,3723,units/3723.bc.gz,True,True,False,retained,79b994dc3499952c0d3d82e34fe23b45712f91373ba6b2128b62ec26ac689335,194634,admitted
+__bpf_trace_pelt_dl_tp,3722,units/3722.bc.gz,True,True,False,retained,7755d7f27a83b398ffc8c7f7a7719bf53a3eea9a55850b894f555e1f1cd21e70,391060,admitted
+__bpf_trace_pelt_hw_tp,3721,units/3721.bc.gz,True,True,False,retained,4b3539644e714bd2e2b7564c246deadbe1bf389e45fbb9e04e82310ab55ac5f8,391060,admitted
+__bpf_trace_pelt_irq_tp,3720,units/3720.bc.gz,True,True,False,retained,9fe82724990cb6d67d3563c2ab4c34d3489f6e7f304e06360f57ead47cbddfd6,391064,admitted
+__bpf_trace_pelt_rt_tp,3719,units/3719.bc.gz,True,True,False,retained,a78ba0c84fe87a4c58758cf010d3fc2431969878413b75f2ee2b37885fc3fdc5,391061,admitted
+__bpf_trace_pelt_se_tp,3718,units/3718.bc.gz,True,True,False,retained,c5db9ee8b608eb8755d267416bc0c2f4e50621a8a876618de45efe3c12c60eee,193131,admitted
+__bpf_trace_sched_compute_energy_tp,3717,units/3717.bc.gz,True,True,False,retained,181560dcfa536b81d00dcf9156a0557983cfaecadb3a0e0eb5edcca681a19dce,252994,admitted
+__bpf_trace_sched_cpu_capacity_tp,3716,units/3716.bc.gz,True,True,False,retained,85db2acd393275a425f70e4d0ad3b6803e334790a0b666c7214ec88066b99820,391079,admitted
+__bpf_trace_sched_dl_replenish_tp,3715,units/3715.bc.gz,True,True,False,retained,f19d6fe21e816214245c78a67e78dc42f261dd1b8588c51ef76f9e775688c354,391281,admitted
+__bpf_trace_sched_dl_server_start_tp,3714,units/3714.bc.gz,True,True,False,retained,9294252f5d69422014bef9eceaf8e772933e4192b4da2e428725d4f020b3989e,391282,admitted
+__bpf_trace_sched_dl_server_stop_tp,3713,units/3713.bc.gz,True,True,False,retained,19a4cdeba857330ed42ec8b6b08cc2b0a0e8d40fdf2f3ab7abdf56869c3faa35,391286,admitted
+__bpf_trace_sched_dl_throttle_tp,3712,units/3712.bc.gz,True,True,False,retained,60fdc5c84e441aa1ac8a9293e778e158166a230d0f08321af01c8f02d3530823,391274,admitted
+__bpf_trace_sched_dl_update_tp,3711,units/3711.bc.gz,True,True,False,retained,46b755d7f88391dc6ed7906c8fc9497b7e0d0ab024ac379176f08dd313c7f5cb,391275,admitted
+__bpf_trace_sched_entry_tp,3710,units/3710.bc.gz,True,True,False,retained,db5afaabb9c813071dd22ffaebb78677bb0351949f77aa35fabd981c659f065f,191397,admitted
+__bpf_trace_sched_exit_tp,3709,units/3709.bc.gz,True,True,False,retained,de7121143881d1d96c9ebd733b75f80575b607f816a399b1295a8af43ea0ab3b,191400,admitted
+__bpf_trace_sched_kthread_stop,3708,units/3708.bc.gz,True,True,False,retained,922983a42c6eb44e4ac919d0a5e3abce173339cc53bdf5242b197e72242d802d,390802,admitted
+__bpf_trace_sched_kthread_stop_ret,3707,units/3707.bc.gz,True,True,False,retained,f92a9a1c23be115643f9a59f5569729f1c07071de9cbc1abbc0d23bba85ce557,191371,admitted
+__bpf_trace_sched_kthread_work_execute_end,3706,units/3706.bc.gz,True,True,False,retained,6a4b6076cee1251d3cc40616e257c6c2a4926ddaefd27afce5314baaae7fb263,390019,admitted
+__bpf_trace_sched_kthread_work_execute_start,3705,units/3705.bc.gz,True,True,False,retained,6d368ee6375b17462a557aab740ed32520071c0ef2958a20f005d93ce3459487,389616,admitted
+__bpf_trace_sched_kthread_work_queue_work,3704,units/3704.bc.gz,True,True,False,retained,b17ec9f37395353e19b3bcce14ea4b23149ec5db08b39a4c83a4869c3954a8eb,389934,admitted
+__bpf_trace_sched_migrate_task,3703,units/3703.bc.gz,True,True,False,retained,535b6763230218ef67d7bfc44c3c008b1ebb56b227c93f8a071262cc68574786,390936,admitted
+__bpf_trace_sched_overutilized_tp,3702,units/3702.bc.gz,True,True,False,retained,c6735df3b31b369909d65b916758d8dda61ac51552a0a0ea4fc64780939c2bf0,391298,admitted
+__bpf_trace_sched_pi_setprio,3701,units/3701.bc.gz,True,True,False,retained,3e75a4de70595ef7903b32b9ac1fd3c62430e139c56a3c4e57323a8f0af68a66,391001,admitted
+__bpf_trace_sched_prepare_exec,3700,units/3700.bc.gz,True,True,False,retained,40fbc6cbdf17eddf6845b48827ec1440b3dcfcf3bcc63cd923f7ebb48df13351,391402,admitted
+__bpf_trace_sched_process_exec,3699,units/3699.bc.gz,True,True,False,retained,1a5f940d612b61335f2ccd5feeb02518a8a98b77a32d1a028330e305f1d8d4fc,391469,admitted
+__bpf_trace_sched_process_exit,3698,units/3698.bc.gz,True,True,False,retained,3b5b8440bb24f8e1b904dd77696eb5b6ba53c3cfca034af5955122de2ee2830e,391201,admitted
+__bpf_trace_sched_process_fork,3697,units/3697.bc.gz,True,True,False,retained,977216a639cc29378900df0043c8c5ed7bbcbbc454b3503184a1e9eb592afcaa,391209,admitted
+__bpf_trace_sched_process_template,3689,units/3689.bc.gz,True,True,False,retained,6ae41c0946207e7d683ce5d0d8102b651f4cb26c624135547f5d70df1e333364,390777,admitted
+__bpf_trace_sched_process_wait,3696,units/3696.bc.gz,True,True,False,retained,d9f3903f100009c930fa2b6e4373f29b8154ad51f6bcac336d5a933cfd6f3126,390834,admitted
+__bpf_trace_sched_set_need_resched_tp,3695,units/3695.bc.gz,True,True,False,retained,e8d261cc500322ce46a12a56715b5baafffda598b43acb0ba98f22cee30b6670,391307,admitted
+__bpf_trace_sched_stat_runtime,3694,units/3694.bc.gz,True,True,False,retained,dccfa03ab02cadde9e896eca7a6a15968cb69dc8adc43b060176f219bb78c91f,390865,admitted
+__bpf_trace_sched_switch,3693,units/3693.bc.gz,True,True,False,retained,9bfbb6858a1e4b8af40eea7e36479cec01b022c98cb897babd2615d932046b2b,391428,admitted
+__bpf_trace_sched_update_nr_running_tp,3692,units/3692.bc.gz,True,True,False,retained,642f149f8ed91d7bae010f222cb1a865b3fe481626c0b82b02ab6bbdec9c4d81,391384,admitted
+__bpf_trace_sched_util_est_cfs_tp,3691,units/3691.bc.gz,True,True,False,retained,9532d32c236ac7c48fbc8cb2be97f1932091eac636f3ddf2e3e081980e97e4cc,194656,admitted
+__bpf_trace_sched_util_est_se_tp,3690,units/3690.bc.gz,True,True,False,retained,e47d16c94ca52fbb6ea8bcc5abe353fc02829cb2a37111161893e9e37e4408a1,193154,admitted
+__bpf_trace_sched_wake_idle_without_ipi,3688,units/3688.bc.gz,True,True,False,retained,300520367a206144bc3bb0e6b07b83773b35346b79d9c38819ae97cd876b5d33,191376,admitted
+__bpf_trace_sched_wakeup_template,3687,units/3687.bc.gz,True,True,False,retained,9f28e513db2427db6956ccaf6eb93f7bcedfd85185a5446895f921286d7e0c67,390775,admitted
+__checkparam_dl,3968,units/3968.bc.gz,True,True,False,retained,4cdb595efa2a2c8dab7bc814a7de32ae09e285ed540fb714f7513250201b1f97,8507,admitted
+__cond_resched_lock,3784,units/3784.bc.gz,True,True,False,retained,d3063efb43300978dbcbe1066213e50836df17b8f2d40e9481e004eadec84be3,11300,admitted
+__cond_resched_rwlock_read,3783,units/3783.bc.gz,True,True,False,retained,ed22e33ade2f051fa47b69add042729bcd96c6eaaabd0d8b440d991507ee017d,11669,admitted
+__cond_resched_rwlock_write,3782,units/3782.bc.gz,True,True,False,retained,0e6b1680aa96e1805fe5a5d71f3d249733958bafc2d7d2e704cc765bd1d2cf02,11709,admitted
+__dequeue_entity,3914,units/3914.bc.gz,True,False,False,retained,1b8b460a3889670575d5f4a6f057480501fcff0799a759676f11fe3cb7f83877,23502,other: pointer store: stored value is untrusted or expired
+__dl_server_attach_root,4126,units/4126.bc.gz,True,False,False,retained,3124d85f370e3b60c01d7d1ceff08027fefaf895e7412761ec2f2d5f3c91bd95,330393,ownership: # must be referenced or trusted
+__do_trace_cpu_idle,3986,units/3986.bc.gz,True,False,False,retained,4c29d7a6a40723af8ed0e655abcf1144561f528b2f671cf74a525c0e25a76014,232108,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_ipi_send_cpu,3745,units/3745.bc.gz,True,False,False,retained,f22822bbf5962ec67ed89f952c9fd40bc9a3f0ea8332c41760946bb9d3a81154,171861,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_pelt_cfs_tp,3920,units/3920.bc.gz,True,False,False,retained,8b6977c4344378c496ff2312217dc56b33ee5b7f748513a21e4df7f164e92975,258832,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_pelt_cfs_tp.4967,4057,units/4057.bc.gz,True,False,False,retained,b951fb55f0550551a24250fe34e0a419c8a0b15514196b7391f7e85302df0820,259185,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_pelt_dl_tp,4059,units/4059.bc.gz,True,False,False,retained,d7b334d6d7952b0a16a19ed1291b7e8c297239a7dced9b163d32dcb187363f03,343894,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_pelt_rt_tp,4038,units/4038.bc.gz,True,False,False,retained,44489ecdb1f9b8b8dc8093a968a80ee380d6713e8dd790a1766e8e986e5bea3f,343893,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_pelt_se_tp,4054,units/4054.bc.gz,True,False,False,retained,e799b1bf81ae5634d6fe2ca061fed9b1e98d63ef514d881a82fb14e2516d7ebc,258105,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_cpu_capacity_tp,3938,units/3938.bc.gz,True,False,False,retained,4213173a9b7f1bde61930bcb30729ca1dd40126f9f660af911cb7efa86563321,343106,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_dl_replenish_tp,4085,units/4085.bc.gz,True,False,False,retained,fdefdc72a31fa522005ca10b840b7950d68afdbd3b7f3cfbafc379e4817733c1,341790,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_dl_server_start_tp,4122,units/4122.bc.gz,True,False,False,retained,136839cc463bffd3cc0963db49d84a6e481689e4b9f0b852a8a748a8eadcffe4,341768,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_dl_server_stop_tp,4101,units/4101.bc.gz,True,False,False,retained,fc0d676cf1d21fe2824b14d116a23d0d3a5e908e84225c39202989d07cb6ae63,341659,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_dl_throttle_tp,4087,units/4087.bc.gz,True,False,False,retained,076573f7ba116ebff2908329960ba5e4b1fff8ce35c48bd4e55f644e1e7822e2,341736,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_dl_update_tp,4091,units/4091.bc.gz,True,False,False,retained,4fa1616a77cd4b92a203dd67e4e8b26aa38346b570c8de1de94427d89c666856,341759,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_entry_tp,3758,units/3758.bc.gz,True,False,False,retained,2016ae191335eafbb79d6b866cdc0e09c50ac62a40dc5c21955214a2037d78fd,171856,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_exit_tp,3764,units/3764.bc.gz,True,False,False,retained,4e618ca21101fc9928308f91eae58e6e184d49666fe56ef60a8f6f1651f6ab24,171907,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_migrate_task,3738,units/3738.bc.gz,True,False,False,retained,b39de46d22f3c9dfbd986e4356e1ed4d84b0002c7001d2a692ce6dd4b26d29b3,275593,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_pi_setprio,3851,units/3851.bc.gz,True,False,False,retained,ce185b0653e126889dced1e24e50b59655ec0b2abb86b99dcdc0bfa4dbfe9837,275765,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_set_need_resched_tp,3744,units/3744.bc.gz,True,False,False,retained,73931cf5f543777d53ed7a0fcfd48debe7e6ed774aaca66d944081c511e2534c,275843,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_set_state_tp,3779,units/3779.bc.gz,True,False,False,retained,097c4200750dc2873bde8a8042bb85098237fdd120948ead07118b3635dc52be,276546,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_stat_runtime,3912,units/3912.bc.gz,True,False,False,retained,e1c9e0cd4c8873948a6edb77bf5b570cecb470e2a1eb300500d0088885042eb4,346743,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_switch,3762,units/3762.bc.gz,True,False,False,retained,65b99e8846cc2500d31253b9fbb3bb63deb6522ee9c41d599b6dcca99e8cdac3,275917,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_update_nr_running_tp,3872,units/3872.bc.gz,True,False,False,retained,82bd4e2198e089efb0feb47646de08f2f50a53890f9755b06c24d0b1e089fedd,271774,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_util_est_cfs_tp,3942,units/3942.bc.gz,True,False,False,retained,95567d97361db08f803178d97a421dc94558dade54a2efbe19c5ec869f798db5,258913,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_util_est_se_tp,3923,units/3923.bc.gz,True,False,False,retained,fed92fb7b45b283f153d76f37e7fbfbbd84ca508a1fc89dbcbc70f63eea199df,257840,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_wait_task,3802,units/3802.bc.gz,True,False,False,retained,0d7cc136e34f4b449668ae986a16a9c5dbea77d12f1984793a03f37b9071b93c,275553,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_wake_idle_without_ipi,3746,units/3746.bc.gz,True,False,False,retained,8a68621abb222f0f58aba80731a6105dd64855ee531278ba2d25e0786da9eff7,171901,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_wakeup,3729,units/3729.bc.gz,True,False,False,retained,214fd76024a5dea8c3cf09f9eb10be828b1e26113c273e36420398d94fab67b6,275821,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_wakeup_new,3826,units/3826.bc.gz,True,False,False,retained,5bced25e5b9b7cd64757d19b4b03df7da9d045b7d8cda3370abcc056faf6cec6,275667,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__do_trace_sched_waking,3728,units/3728.bc.gz,True,False,False,retained,e6507e36fcff642e5ff394fecb96fca9f7da23ed3bceba4b7cf33db5b13583aa,275821,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__enqueue_entity,3915,units/3915.bc.gz,True,False,False,retained,510e602fff3bc2142b8f71c596563385458e200c2880c69adab776f7466c4739,22981,other: arg2 expected pointer to func
+__finish_swait,4197,units/4197.bc.gz,True,False,False,retained,4e3030768f7d062be6219f4273c9dc34366d87173df9b63669eae247a0a24bfc,654281,other: pointer store: destination is not writable
+__getparam_dl,4132,units/4132.bc.gz,True,False,False,retained,e28d2283e58f90e64c5fd9426abe9b02aa053700a5a970c99b40e33d130d0f0c,607996,btf_prototype: arg## fixed memory cannot erase typed write authority
+__init_swait_queue_head,4288,units/4288.bc.gz,True,True,False,retained,720fd84e11859b910f02a8669f8e52b664bb80ce52f9e4110979728eb4e80697,8408,admitted
+__init_waitqueue_head,4287,units/4287.bc.gz,True,True,False,retained,199b1a25cbcc3641595c4d435aa57d0c46a6a0222a667536be7cafbf82e90326,8599,admitted
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,3990,units/3990.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,3989,units/3989.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,4285,units/4285.bc.gz,True,False,False,retained,9edecfacf5c2a22860f71cc1740bc1f95387bdb3a1532a3751ec13f8db29bd22,6148,dependency not compiled
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,4265,units/4265.bc.gz,True,True,False,retained,ed04bd8985c66b926c88b1f9f0dad10763c46db1c93eba91eb9eb2596215dfea,210063,admitted
+__initstub__kmod_build_utility__844_641_sched_init_debug7,4262,units/4262.bc.gz,True,True,False,retained,b1e1f97d216a1397c07460013d58130173c28e6aa03b698eea31f211d2b78e01,6130,admitted
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,3781,units/3781.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__initstub__kmod_core__1269_8858_migration_initearly,3780,units/3780.bc.gz,True,True,False,retained,6a762c37f23ccbace5312c7b7af09687231dafb7c9abe8b477f58092482305b9,158049,admitted
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,3874,units/3874.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__migrate_task,3765,units/3765.bc.gz,True,False,False,retained,9ca72f103045c08cae4abf176100ee3cd9e429f73daa81e8c8f095b2b43b9c32,481714,btf_prototype: arg## fixed memory cannot erase typed write authority
+__pick_first_entity,3880,units/3880.bc.gz,True,True,False,retained,0f6a6abba52835dfd2325bf3987a3e4df52f8bad1bbf1c3252a67ae3594de3eb,11621,admitted
+__pick_last_entity,3881,units/3881.bc.gz,True,True,False,retained,2f7f25efa81f976617fcea54c55677766b072d0133c2f820c7ddd72d1a97af0e,13367,admitted
+__pick_root_entity,3879,units/3879.bc.gz,True,True,False,retained,ff7bc09168a458f23533ca27a66d4a78bdcddeba085ce8f4c4e295fcd039286f,11615,admitted
+__prepare_to_swait,4315,units/4315.bc.gz,True,False,False,retained,3f39bc9242b043f68dc8c3aea28626486c0f3fda614608217db0fea20b3d2b51,274983,other: pointer store: stored value is untrusted or expired
+__probestub_ipi_send_cpu,3684,units/3684.bc.gz,True,True,True,retained,3f809efc2cce1daacab1d37cb66629ead253415c55a7e394b92f443ac9c428e4,6200,admitted
+__probestub_ipi_send_cpumask,3682,units/3682.bc.gz,True,True,True,retained,9e4d51b652558ed617ff2c5090177a21da5a6653ac9a65c1a776c0c233fa7e57,6380,admitted
+__probestub_pelt_cfs_tp,3680,units/3680.bc.gz,True,True,True,retained,7575b990b0266b6dc11e0138656770a45cd4e9cc7c753a8d632304aa44bcf9cf,9482,admitted
+__probestub_pelt_dl_tp,3678,units/3678.bc.gz,True,True,True,retained,63e4234702ccb73f2385682eecc188244a830d10e0e867479a0535e4df1ebe60,248195,admitted
+__probestub_pelt_hw_tp,3676,units/3676.bc.gz,True,True,True,retained,825fd3bc3d4db11443a5370a6ae217635c839c32728ddd507e2404d9d7aa50d9,248195,admitted
+__probestub_pelt_irq_tp,3674,units/3674.bc.gz,True,True,True,retained,7a4ff70b86f35e375c3ca3f5e412f10e029756bb6ceba75a06df97dbb04dab34,248198,admitted
+__probestub_pelt_rt_tp,3672,units/3672.bc.gz,True,True,True,retained,27f22e5d00bcae488b1f516568521a73ab9b80ec9d48f6944e5c2572cd6cb9a2,248191,admitted
+__probestub_pelt_se_tp,3670,units/3670.bc.gz,True,True,True,retained,722f99caf2975fd3e0052e2f6e170e94a73279c63f9b508fcc0c9e6fde3b55f2,8011,admitted
+__probestub_sched_compute_energy_tp,3668,units/3668.bc.gz,True,True,False,retained,c156631afc913a11fb92d8c1e9c2e96f4b0ff28f518e182743584a61370b9b2c,249552,admitted
+__probestub_sched_cpu_capacity_tp,3666,units/3666.bc.gz,True,True,True,retained,36e3d6b573231ee01e67bd03496189188f984155632054fe5207336ec00fe9c1,248218,admitted
+__probestub_sched_dl_replenish_tp,3664,units/3664.bc.gz,True,True,True,retained,72c7477d0b4b11ae5ca79731aefeafe907df06a57ffc1adabd89502da64f594b,248468,admitted
+__probestub_sched_dl_server_start_tp,3662,units/3662.bc.gz,True,True,True,retained,7a384a04ba45dd87937b75506ff675c924bbc33d257eae1bacf83cfb8139c943,248472,admitted
+__probestub_sched_dl_server_stop_tp,3660,units/3660.bc.gz,True,True,True,retained,7c0e19f1fced28097ddd1a09cac8a56b2617e72586f5174fb4db7e283e84e413,248472,admitted
+__probestub_sched_dl_throttle_tp,3658,units/3658.bc.gz,True,True,True,retained,9b9c3d43400cca28f3cc44ffc3d00112ea1bfa1b1569e3f8bdef7e0419a3a8ff,248462,admitted
+__probestub_sched_dl_update_tp,3656,units/3656.bc.gz,True,True,True,retained,d3969cc1c58bbf8644212bf594eeef36a3ca83dc58386cfe932f4de013a8be46,248463,admitted
+__probestub_sched_entry_tp,3654,units/3654.bc.gz,True,True,True,retained,99eec7a87cb2f2d8ba14738dadf5ac72e15ec770c5e7c6253cc69e8a5861e9b1,6103,admitted
+__probestub_sched_exit_tp,3652,units/3652.bc.gz,True,True,True,retained,25760bf6f4f6bf712824dcaafc438720d93a3cdbda63c24d1884f3559633c549,6106,admitted
+__probestub_sched_kthread_stop,3650,units/3650.bc.gz,True,True,True,retained,3d6ce265bf65eab98234739038ecd404d6f71600b513186f17f7c4877b1bba0b,248270,admitted
+__probestub_sched_kthread_stop_ret,3648,units/3648.bc.gz,True,True,True,retained,852a9fbe17efc84d8f70dcbd212fe98296748571450932b39a0aa66e1463fcdf,6053,admitted
+__probestub_sched_kthread_work_execute_end,3646,units/3646.bc.gz,True,True,True,retained,a21d716cbd57ce2725a701c96835eb97a034ad270621d71f5369773a68538ba3,249151,admitted
+__probestub_sched_kthread_work_execute_start,3644,units/3644.bc.gz,True,True,True,retained,3d3e2a3d5ff6b02699f7ce6dfbff24818dee10d7d36722a179daddefd24543f1,249059,admitted
+__probestub_sched_kthread_work_queue_work,3642,units/3642.bc.gz,True,True,True,retained,968eb41921787a1b8d42ebca9e19a0df0dcf14c1d75429c073733abe2480c117,249038,admitted
+__probestub_sched_migrate_task,3640,units/3640.bc.gz,True,True,True,retained,8f8e57a4ee900e34c9f65d74744c0761cba58a2742693ec0f98d8c61b4ed14dc,245032,admitted
+__probestub_sched_overutilized_tp,3638,units/3638.bc.gz,True,True,True,retained,17a6395831337941a6da8175e32e8aa754daa5aeb0624b1f09e78f5d1a1c2862,248664,admitted
+__probestub_sched_pi_setprio,3636,units/3636.bc.gz,True,True,True,retained,8e6a45a53cf02cbfdc0528ebf4a3d6b8c7b71618b29f141b19dfe3a6362df1d1,245067,admitted
+__probestub_sched_prepare_exec,3634,units/3634.bc.gz,True,True,True,retained,3cdaa72731c49d19112ca9a039d6304cacef990fd2c3fab7c5228cf459d7fb28,247992,admitted
+__probestub_sched_process_exec,3632,units/3632.bc.gz,True,True,True,retained,e1e521dd9553a8c01998b60d96eed4990c08112109f1190b7128beb6c2e3b338,247979,admitted
+__probestub_sched_process_exit,3630,units/3630.bc.gz,True,True,True,retained,bd44696a74477d05bf90878e7de805b6e99d928ede9a741c3329f3e325302e81,245136,admitted
+__probestub_sched_process_fork,3628,units/3628.bc.gz,True,True,True,retained,a228bce9c4218a9d42d5e00c9781898f0a20dd65b2d243474d592b101163d7ed,245180,admitted
+__probestub_sched_process_free,3626,units/3626.bc.gz,True,True,True,retained,8aa49a161d1d1a41d8e7aa7ef17002191f60cb038489288c61b24011523c4f72,244774,admitted
+__probestub_sched_process_wait,3624,units/3624.bc.gz,True,True,True,retained,3fbbfe5943a6a489f6d205b3ce9315ad597b729f1bba930b65e963b911d04b34,247820,admitted
+__probestub_sched_set_need_resched_tp,3622,units/3622.bc.gz,True,True,True,retained,adb4b59c78de8b51de81c8bccfc56c9825fee3a913eccbaec409ad0d09061cdf,245235,admitted
+__probestub_sched_set_state_tp,3620,units/3620.bc.gz,True,True,True,retained,654bbcabfca9b07c169bba9ca4e197a83352892aaa5f1cc6cba17de99cb93138,245092,admitted
+__probestub_sched_stat_runtime,3618,units/3618.bc.gz,True,True,True,retained,92e716eb06da73605581402f51b99488d682767f9d7540ef466342af61292ed3,245110,admitted
+__probestub_sched_switch,3616,units/3616.bc.gz,True,True,True,retained,ab937933fc4eb31d815485af85e03970b6aee58a91a2fc223ad86d334cb2359e,245167,admitted
+__probestub_sched_update_nr_running_tp,3614,units/3614.bc.gz,True,True,True,retained,d7a22bb0261d7eb28a6241b16bc773e6112e6e1546a18ff778cde8305d419e55,248318,admitted
+__probestub_sched_util_est_cfs_tp,3612,units/3612.bc.gz,True,True,True,retained,38d22974825546e7a6baf814bffea886c7bba7b479d2aa068d31cbadc1fe8665,9497,admitted
+__probestub_sched_util_est_se_tp,3610,units/3610.bc.gz,True,True,True,retained,043e42cddfe64743e3d16cb57455e76dec8ae5e1bca90b3c5ef70e6e8897f29d,8021,admitted
+__probestub_sched_wait_task,3608,units/3608.bc.gz,True,True,True,retained,1253d858e2750cec710149df32d8af160d2664a9e4f19b2e658c59d3c671a2a8,244773,admitted
+__probestub_sched_wake_idle_without_ipi,3606,units/3606.bc.gz,True,True,True,retained,766173a6911eb1ec63264590a80f57e2b8bf3eb6392d601e0e1e4a1d2a63a60b,6067,admitted
+__probestub_sched_wakeup,3604,units/3604.bc.gz,True,True,True,retained,522f30491711a7fbf57bcfdcf1d52a08604b0ae7083ecb9b84ee84ac1e5e3f4c,244765,admitted
+__probestub_sched_wakeup_new,3602,units/3602.bc.gz,True,True,True,retained,dbe472f4c55104387f2775f40d8b0434aab8cca68066372a5ed94c94710119ff,244776,admitted
+__probestub_sched_waking,3600,units/3600.bc.gz,True,True,True,retained,d28afb6dad4ca633ebcdeca7a7479f2f32b0339902c14f2667dff5d2369a7165,244767,admitted
+__resched_curr,3743,units/3743.bc.gz,True,False,False,retained,c22e5607f5f82199900c5363c7c19ece903ac673040a57e1089a22e4c8eed7a3,511254,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)"
+__sched_balance_update_blocked_averages,3930,units/3930.bc.gz,True,False,False,retained,cce11d14d7360891439254fc0eb00ecf33a75670801ce12db7aaa1d535557aee,492124,btf_prototype: arg## fixed memory cannot erase typed write authority
+__sched_clock_gtod_offset,4293,units/4293.bc.gz,True,True,False,retained,50b1eb53fbd760527e7ac73cedbf547e869edae4f96df70df64c23b4600a6049,8806,admitted
+__sched_clock_work,4291,units/4291.bc.gz,True,False,False,retained,4fa88de8e0c74096e9bd8cb5df6815ab78f91ba6b0b4aa1b7624c9c666c50000,18090,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+__sched_fork,3820,units/3820.bc.gz,True,False,False,retained,6c3172d5220040700167fb0099a404d49f301905183ec0e5f6dcd6266e7a70ff,517797,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+__sched_setaffinity,4163,units/4163.bc.gz,True,False,False,retained,9e34bd29f7e40f75be51e24690978439f9bd78fa0d6ca161e08b2f85aa96d175,504074,dependency not compiled
+__sched_setscheduler,3967,units/3967.bc.gz,True,False,False,retained,01c79be82fc136c45fce4ef013a2885468650c43fdec680c0f5ac647ebbf2506,954887,ownership: # must be referenced or trusted
+__schedule,3757,units/3757.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__schedule_bug,3759,units/3759.bc.gz,True,False,False,retained,cee859606b7d426dfeb3b5303b91ac1dccb137be6902953f00f8b42e9c5d16d8,312213,btf_prototype: arg## fixed memory cannot erase typed write authority
+__set_cpus_allowed_ptr,3749,units/3749.bc.gz,True,False,False,retained,a161ae5d669ebe468687faab0d7843b15fa1cba747eaab41fe1132c829c00347,248374,dependency not compiled
+__set_cpus_allowed_ptr_locked,3751,units/3751.bc.gz,True,False,False,retained,b20e878d4b5a8f660abdb05c6551ad7ca41e22f9b5d47b1a88fa77b98e26b031,608225,dependency not compiled
+__setparam_dl,3972,units/3972.bc.gz,True,True,False,retained,e86e4a43e3a79c17d0a2c36afa6c280d1786bd444af4a48768dedd13951aba05,221181,admitted
+__setparam_fair,3946,units/3946.bc.gz,True,True,False,retained,589a4a032769e5a67ef7f0927ef1a55bc1ef2498c2a8d9b7cc78fd5bbe1046ee,216614,admitted
+__setscheduler_class,3846,units/3846.bc.gz,True,False,False,retained,e0e43e4009876195afe596db42509e7afd7bda30cfca105e5ebcaf2c41f33003,412037,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+__trace_set_current_state,3778,units/3778.bc.gz,True,True,False,retained,8497e36804e82ba774313ade9a4991d3833a21a4c2afdba57592d44388cc67d0,479006,admitted
+__trace_set_need_resched,3777,units/3777.bc.gz,True,True,False,retained,8ec794daa2b10202140cf919bddf822e48eef7b597e9749bad744865b655797e,426113,admitted
+__traceiter_ipi_send_cpu,3683,units/3683.bc.gz,True,False,False,retained,b4418184a80f6cd21d111cff2efac090acf60e26d48f0928c4dab00659c06344,152251,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_ipi_send_cpumask,3681,units/3681.bc.gz,True,False,False,retained,55d1751fdf9089351bba7560caa0460c5d4fe3d0dd4690c412f49e546028fcd6,152557,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_pelt_cfs_tp,3679,units/3679.bc.gz,True,False,False,retained,677446c79d6934960e4b78ee11c139ba43507f93814ce080025a5702db09e653,154661,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_dl_tp,3677,units/3677.bc.gz,True,False,False,retained,f7cf3ade7e938ef1197a5d803285e8013c9ecba4bb7b6a3b66085e7d6f683da1,252049,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_hw_tp,3675,units/3675.bc.gz,True,False,False,retained,017a39ed48140dab0730ae29ee9fed3fff7540defab32a634e080cbc61567aa6,252059,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_irq_tp,3673,units/3673.bc.gz,True,False,False,retained,59484ec8176f30ed1459d9bfbe5864a5f01626ed5afd74af84bfe429db17f975,252011,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_rt_tp,3671,units/3671.bc.gz,True,False,False,retained,80d24673c6153f0ed7f8649422f041a9aca993a97abb822d0f3bd4a812f60d21,252048,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_pelt_se_tp,3669,units/3669.bc.gz,True,False,False,retained,46d6b18787cb7b5fa02ee1d6f2c5e6f47c5ae335ec3ed7142cb870dde1a765a6,153667,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_compute_energy_tp,3667,units/3667.bc.gz,True,False,False,retained,6ded24fb606ec52de1305934b521a09206151542634b0f2b513108769a76be3a,257033,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_cpu_capacity_tp,3665,units/3665.bc.gz,True,False,False,retained,b267fa40cf9d3f54c33b0b24d8de5ca39bc6943714a37a81cac7f0154a9a39c4,252018,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_replenish_tp,3663,units/3663.bc.gz,True,False,False,retained,0561720fa9503c678aaa0611935b3b32b3d6f48ed57af8373a6c7fa67928da37,249694,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_server_start_tp,3661,units/3661.bc.gz,True,False,False,retained,3f1208f4fccd925e8ee87c4fc305263ef5bb8f3e38795c225e183d5bcc147597,249692,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_server_stop_tp,3659,units/3659.bc.gz,True,False,False,retained,a6382429a4f067a0d4148de3c6d478cf71fdc6de51c9d9e6304f0b19f133b421,249653,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_throttle_tp,3657,units/3657.bc.gz,True,False,False,retained,7497799d29a3e89812556652d339e86891bb5d98303d3ddb052d47015f2298f4,249694,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_dl_update_tp,3655,units/3655.bc.gz,True,False,False,retained,84b4ae75d0f52bd9d0306dfb68d82e532d18c03e1b92b9b62f14b031ecebf132,249689,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_entry_tp,3653,units/3653.bc.gz,True,False,False,retained,7eb4d365a4abbaacf9cea044a2757af3595b40847c8bfc668144a608d5288389,152086,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_exit_tp,3651,units/3651.bc.gz,True,False,False,retained,2905e75f844db10607745f6a22a4c8c48efd870311aa52b22b84e09b56441f31,152081,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_stop,3649,units/3649.bc.gz,True,False,False,retained,6a194ed143c9aa51d44f73cdbf1fe86b875c44f59d0e97ecc1cf94253604f0d2,255753,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_stop_ret,3647,units/3647.bc.gz,True,False,False,retained,d81a6170c581924e4614f9d503dd3ea3b9fabf2410643976876c41b6f55c4f02,152030,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_work_execute_end,3645,units/3645.bc.gz,True,False,False,retained,3260b0485581eafb5e04ec9e1f20935745723c29f5af3640942f01393753b8fd,249609,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_sched_kthread_work_execute_start,3643,units/3643.bc.gz,True,False,False,retained,32e8dec3a09233948df3e7345cab851388f9ecb31c4aab41cd7729ac2ecd820d,249631,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_kthread_work_queue_work,3641,units/3641.bc.gz,True,False,False,retained,16afef72b23d4dfc48b0a22a905743dfbf0cacaa3978bc31e5cb5e68282ee430,250097,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_migrate_task,3639,units/3639.bc.gz,True,False,False,retained,3d763e1e6583abc09c58edb3f5463e709bc5d3e143ed0d07e85703c1c9b0cb91,256033,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_overutilized_tp,3637,units/3637.bc.gz,True,False,False,retained,cf4fd45008eef1855d099486e3f21348b2d71e10d8785f78e751c79cfc6da696,250441,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_pi_setprio,3635,units/3635.bc.gz,True,False,False,retained,73674000f3eb49ad6bbf22046eaf91d2cae7523b3972bd74a252ee4d75f6bab1,256102,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_prepare_exec,3633,units/3633.bc.gz,True,False,False,retained,a7b62e22c6860b9b17b3fc48c7df2b2be4d0e7f56fd674354d20daf24e351e35,256238,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_exec,3631,units/3631.bc.gz,True,False,False,retained,bb9626a02a5d6bfd47a3d7a4e4e66ad7a8a954aeaa56e72962ab067a843dd6f9,256339,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_exit,3629,units/3629.bc.gz,True,False,False,retained,c05d67e9ed726ed5d853716971cee0888aa69531387c44201101ba879b95bca9,256058,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_fork,3627,units/3627.bc.gz,True,False,False,retained,3b9d401269a0c3efb77440cbc3e30ac60ac22659e30a2c0d59651855a10f9322,256109,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_free,3625,units/3625.bc.gz,True,False,False,retained,47eba257e67dd34393ddbce04b1794e7707cf111615e3c7fcde1ee4c81dd7a13,256078,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_process_wait,3623,units/3623.bc.gz,True,False,False,retained,83d509ddd7201157506bbe122c8eff1da620c86b9df326d1bd4b6a10db655775,249753,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_set_need_resched_tp,3621,units/3621.bc.gz,True,False,False,retained,8916477b71913818c677c80d2726ff10dd3965c986062fb77469e87d31c952ce,256029,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_set_state_tp,3619,units/3619.bc.gz,True,False,False,retained,f0ad382a2c4b853e0da2efdcac165f54da63ec9bbc15eacfb22ddb3ea1eb5f13,255914,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_stat_runtime,3617,units/3617.bc.gz,True,False,False,retained,50e1361695ae018fea549c404f3a9b76e76ba364857e7ff4af0e2ae40ad3c596,255923,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_switch,3615,units/3615.bc.gz,True,False,False,retained,2cc524dd357b30009638e39e42350d3fd6492accc62d4fc07bbed43c226bfba5,256084,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_update_nr_running_tp,3613,units/3613.bc.gz,True,False,False,retained,f4037bda9af924839dfeece310deb3be7e04a737486d5dac7d01047daf7b5a77,252131,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_util_est_cfs_tp,3611,units/3611.bc.gz,True,False,False,retained,d8bd304224c583bc35f312174d9993f5fd3a9135cdb594e1142e2de9fda80eb1,154783,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_util_est_se_tp,3609,units/3609.bc.gz,True,False,False,retained,2e7683a97f2fb0a060bab65eb6f0d0415964a7bce5c816aa769f8c880f78d2ea,153687,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wait_task,3607,units/3607.bc.gz,True,False,False,retained,23a49090b06f4630fd6f1c722e774def7f4b1c3cd36fb6bdecafc8d60a13e5fe,255912,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wake_idle_without_ipi,3605,units/3605.bc.gz,True,False,False,retained,5dadb357e064e2a7750a8b2a5ec34b9a8e6e352abf36a90a9f2306f9c7612884,152047,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wakeup,3603,units/3603.bc.gz,True,False,False,retained,6b7085239b023ee5e312c4b24d3b5b5031313325b217a4407165227ad15f4421,255949,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_wakeup_new,3601,units/3601.bc.gz,True,False,False,retained,932d26fc46cac9758a9d2b963800ae42f4dd15f204b1907c73189d037780f47b,256074,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__traceiter_sched_waking,3599,units/3599.bc.gz,True,False,False,retained,90184f46724f5cb701c4c2a4abfb6efe399867e57bbe59b82507c0712e8dcb74,255954,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__update_idle_core,3947,units/3947.bc.gz,True,False,False,retained,22a5ed2c3ea23e3e7a900565176ef0cc1cbf8670ee357a6d7cf2bca17735d2aa,326961,other: pointer store: destination is not writable
+__update_load_avg_blocked_se,4053,units/4053.bc.gz,True,False,False,retained,5ac3f2f3263ddb56529287407436b682c761c092a2027cbcf24c0f8ae9812d8c,158874,"other: # is ptr___btf_global_storage_7553 invalid variable offset: off=#, var_off=(#; #)"
+__update_load_avg_cfs_rq,4056,units/4056.bc.gz,True,False,False,retained,184b8f241422896a2ef34505cef495f00667a289f87f78e7efb9d1be5384df45,161182,"other: # is ptr___btf_global_storage_7553 invalid variable offset: off=#, var_off=(#; #)"
+__update_load_avg_se,4055,units/4055.bc.gz,True,False,False,retained,fdf29dbc33cd26fe413a6d819ec4d329344a7c08c929543d6987b041c11c3111,162136,"other: # is ptr___btf_global_storage_7553 invalid variable offset: off=#, var_off=(#; #)"
+__var_waitqueue,4261,units/4261.bc.gz,True,False,False,retained,1c5dbeff3d0fe46de0b4c2697f0d71473c7be0077322e191427888f11c9e5f0b,9839,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+__wait_on_bit,4222,units/4222.bc.gz,True,False,False,retained,7ebecb09ad7e3febf7b5bca78592a102f73c20b8842be390ab5b31e878953e35,12896,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wait_on_bit_lock,4225,units/4225.bc.gz,True,False,False,retained,0421212042001e26acd723f0cf926555e17e1db947c8cdf0d89b571f3c16c1ca,13338,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up,4260,units/4260.bc.gz,True,False,False,retained,7695da8482b2c863eef65aed38f142c1dc9812dae16adabd6167e4aea42be0a9,7986,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_bit,4189,units/4189.bc.gz,True,False,False,retained,5b14d53cdb6ae8d5388e43420b37298d838007ff05b14b7f15c315a5fcd2984e,10653,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_common,4191,units/4191.bc.gz,True,False,False,retained,c4c930959eda9b1253e2e5c781fd478363eedd48b9a228641ed36fce2102781e,10876,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_common_lock,4190,units/4190.bc.gz,True,False,False,retained,0160f5d6d74d1becd7422d5611adb55612caffa18e9a3e22f745507687aa8c20,10340,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked,4259,units/4259.bc.gz,True,False,False,retained,e04321aabb3506ea0e723a2fc10e7b78487e2e7e1adf4b9f0d10d311aebb2184,7951,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked_key,4258,units/4258.bc.gz,True,False,False,retained,2d99b464e3c872eae8768db36d62d4c5f7a182b627473b9d1bc332f192ff5040,7977,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked_sync_key,4257,units/4257.bc.gz,True,False,False,retained,be821562879f0a84e500047e5adf1048151304849c6b357b007fb68ee6730b0e,7995,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_on_current_cpu,4317,units/4317.bc.gz,True,False,False,retained,ab51c11c1bc400f66f39168e56cf09098c93defaa690d680e6f38d9cf4f78f4d,7985,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_pollfree,4318,units/4318.bc.gz,True,False,False,retained,c9167b1080acc9bbe7d67783f6cbc391176e1658d20df5b778dc556a4d7a7a1a,9124,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_sync,4256,units/4256.bc.gz,True,False,False,retained,362444986534fef584d5a427976dfc97a8b48ef8c1facdd60d53741654b591f2,8134,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_sync_key,4255,units/4255.bc.gz,True,False,False,retained,cf0f43061519240ab9c8d48f3a08a86f27845c291de92f9c6b2a14dbfb67134a,8042,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__x64_sys_nice,4145,units/4145.bc.gz,True,False,False,retained,bda2da89620c4a8b41700aca0d3f460411d9f09142df652e5b0f7fb67293d440,665360,ownership: # must be referenced or trusted
+__x64_sys_sched_get_priority_max,4169,units/4169.bc.gz,True,True,False,retained,0ae12516a0b9c990c40ba66909cf36fe51c38f715ceef56350453757f2604525,8729,admitted
+__x64_sys_sched_get_priority_min,4170,units/4170.bc.gz,True,True,False,retained,a4b96600b6eb73de3f3c22608a7b7d437a8201d3ea741660b8a3cbae937bba2b,8698,admitted
+__x64_sys_sched_getaffinity,4167,units/4167.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getattr,4161,units/4161.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getparam,4160,units/4160.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getscheduler,4159,units/4159.bc.gz,True,True,False,retained,f20186528d5146868f98851265b367d8e736b4a48701c1fba72e11d24c2bac0c,210396,admitted
+__x64_sys_sched_rr_get_interval,4171,units/4171.bc.gz,True,False,False,retained,46647325d26a26cf417ad5454cb1ecb4a3e134d4977fce39f6a692f3fb09b902,313414,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+__x64_sys_sched_setaffinity,4165,units/4165.bc.gz,True,False,False,retained,73b0db8be5382a86e13652cb25b73159a2fec954dab86de6443b7d769069b91d,11061,dependency not compiled
+__x64_sys_sched_setattr,4157,units/4157.bc.gz,True,False,False,retained,353f6c9b6f70c3fb4d23491bccb92243768051d0c68d1184f43d2243ed5de5e6,228857,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+__x64_sys_sched_setparam,4156,units/4156.bc.gz,True,True,False,retained,8c58bce1095b76d021bd087adfcc05b0498ebca856c8eb64817807c9dbeba4c7,9245,admitted
+__x64_sys_sched_setscheduler,4153,units/4153.bc.gz,True,True,False,retained,faa0e51a74b97eb64b2ea0ce4bf03edeb69288b9a916534e91294df0f82db8d1,9543,admitted
+__x64_sys_sched_yield,4168,units/4168.bc.gz,True,False,False,retained,def5b5f441ef8b779fc0970acbb0a4788aaa8788520eb1e3b424600a881c1995,8039,dependency not compiled
+_raw_spin_rq_lock_irqsave,3832,units/3832.bc.gz,True,True,False,retained,599d3117fe38423d10b2775615f3d5d7f50536ef180388471caf99f21d31a518,251856,admitted
+_sched_setscheduler,3976,units/3976.bc.gz,True,False,False,retained,6c0115695eafe28dd6c8ebc660aaa52466b9a287def85b4c674fab0fe92671d0,218227,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+_task_rq_lock,3750,units/3750.bc.gz,True,False,False,retained,7e151baee9b14bd33baf31733f08801a355ad7e555946e0a08689308d8c2167a,253648,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+account_guest_time,4107,units/4107.bc.gz,True,True,False,retained,d30c3b6cdb145bf878140bf0da5b03cafda52be2dd4f35c2368d39693f612f89,221345,admitted
+account_idle_ticks,4114,units/4114.bc.gz,True,True,False,retained,9892e1b5bd7d879f49bbea5055921d6595c599171a7eff23fcb320ec6e513a66,136363,admitted
+account_idle_time,4111,units/4111.bc.gz,True,True,False,retained,c476a59dbb477be6e6364cc5aa1aa6a0153a572c0fbec0bf866a5042ed696fb8,136060,admitted
+account_process_tick,4113,units/4113.bc.gz,True,True,False,retained,72f9a99899669ecf257935354fc46c9e61b1b946a267fc3dddd94cb3beb88d00,406717,admitted
+account_steal_time,4110,units/4110.bc.gz,True,True,False,retained,f63e0d2bcaf01e51a748b522694f06d731151caa5328d41a5d6193c3c6d33ab2,7357,admitted
+account_system_index_time,4108,units/4108.bc.gz,True,True,False,retained,3d543b71831d1f7f299a4e0fb22311978afb3125f378ad7b87e79994d0a1718f,221771,admitted
+account_system_time,4109,units/4109.bc.gz,True,True,False,retained,fd9216b1433ff0f782cba45e7d28c95a71077dcf8b14881b8d018000634d64c1,405647,admitted
+account_user_time,4106,units/4106.bc.gz,True,True,False,retained,d17a185941ced36f25a634cee61a8013e3022e50a89cf8ca6896744f1afca3b3,220992,admitted
+activate_task,3737,units/3737.bc.gz,True,False,False,retained,76416e16c9b3ddcb4be19b56524ef98bf4c7b7cf3a54379056a467e175648d00,439507,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+active_load_balance_cpu_stop,3937,units/3937.bc.gz,True,False,False,retained,d06dad8833159b54fb87a69593584c747a923d17b2f583980bba93d85760790b,616122,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+add_wait_queue,4254,units/4254.bc.gz,True,False,False,retained,1689255f2496f4646b5a964a059c0f0be05052c25a51f0c6a949cf9128cae5e2,12464,other: pointer store: destination is not writable
+add_wait_queue_exclusive,4253,units/4253.bc.gz,True,False,False,retained,6a1956ff4ff3906ba2342a116c0dd0cd6ba3926200c4b68765f343a5956e7dfb,11083,other: pointer store: stored value is untrusted or expired
+add_wait_queue_priority,4252,units/4252.bc.gz,True,False,False,retained,5256fb7ad479fc682acb8bc5a6b5e36a0d58158b9324de1539b946216b068419,12526,other: pointer store: destination is not writable
+add_wait_queue_priority_exclusive,4251,units/4251.bc.gz,True,False,False,retained,91c67ed993a2586825f83c7e3feb3a18cd2c0604f4e7f289941242b78a28620b,12496,other: pointer store: destination is not writable
+alloc_rt_sched_group,4005,units/4005.bc.gz,True,True,True,retained,e773eed46b6c6a879cbacca851d1f03a3399e9763082a8abec798a8ff7eea740,6066,admitted
+alloc_sched_domains,4342,units/4342.bc.gz,True,False,False,retained,521db25105297453c20ac86e0288adc75be8d5b3bd65bd69257831d77278b965,8479,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null)
+arch_cpu_idle_exit,3984,units/3984.bc.gz,True,True,True,retained,d4f2e9c8b1c1f3b368b0f8791e6f22ac6ff9295c62d6d434f1a76ff6df439ead,5778,admitted
+arch_cpu_idle_prepare,3998,units/3998.bc.gz,True,True,True,retained,5d6cece9f6b758150ebc5b8d852905d985193f8bf2d5564a56208fb3691cdcc4,5791,admitted
+asym_cpu_capacity_scan,4345,units/4345.bc.gz,True,False,False,retained,ab6ae07857001519c263d1ab70ba358b2ff87104b3cb13e994b8a26c0c9fccb9,96401,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+attach_entity_load_avg,3918,units/3918.bc.gz,True,False,False,retained,30016af8787c9affd70811fae9fbdfddae5a75b3e0bfb1e5c0fe4fc3057d1428,243445,memory_bounds: access beyond BTF type bounds
+autoremove_wake_function,4232,units/4232.bc.gz,True,False,False,retained,dd7c4ebe6c3b500e98be79119f3dab6b5e3b4e2c8e188a74dc36aa7421bee794,330736,"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+avg_vruntime,3876,units/3876.bc.gz,True,True,False,retained,021317c58701736604a42d5a635ecfb7299110513a598576f994a0bd79ec96c1,12589,admitted
+balance_callbacks,3831,units/3831.bc.gz,True,False,False,retained,2917c4bc56f4eb73f9c6b55859ebcee18e09ca94db5f30ea72bcc0237aa4d66d,251927,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+balance_dl,4065,units/4065.bc.gz,True,True,False,retained,038b1197707b42b24ee6b6a6ff5d357a02f19f9c681fa67ccc63eb1120662d34,406464,admitted
+balance_idle,4174,units/4174.bc.gz,True,True,True,retained,c1a582be9f4153362795ba8054bfa0edb13491dc6269a453cb17d4b4b741cfa8,217705,admitted
+balance_push,3828,units/3828.bc.gz,True,False,False,retained,9558dcd04240f7b21dfcf6e9cb32a61f12e78a630e3aaaca6109f0b08281454f,399121,other: pointer store: destination is not writable
+balance_push_set,3862,units/3862.bc.gz,True,True,False,retained,e7badd7200f18ce9fab6397cd51bc51cb705a0c1d6b8dfc464fee8925fac7014,159750,admitted
+balance_rt,4018,units/4018.bc.gz,True,True,False,retained,d3fca07782c88e7b7ed5312e84f15c8906a3724e2e08375e47d186832c94aac3,404356,admitted
+balance_stop,4360,units/4360.bc.gz,True,True,False,retained,e281208200019b78236b7a95c4b870e218f0db41d155a961769f460e7d2cdbab,216585,admitted
+bit_wait,4250,units/4250.bc.gz,True,False,False,retained,64f8f92537baf4430191a36f4fd66c68bf1232b57d1ba9c123d9f3376e0a646a,193749,dependency not compiled
+bit_wait_io,4249,units/4249.bc.gz,True,False,False,retained,85905da18d1db6fc098915cba83bdbd8824dad93d04d6529d9041c4d17037658,291504,dependency not compiled
+bit_wait_timeout,4248,units/4248.bc.gz,True,True,False,retained,f2fbc7b7824e82dbc04a46c3a78f49fdc3cf65368b9eff257fb02128ab1a2aee,194463,admitted
+bit_waitqueue,4247,units/4247.bc.gz,True,False,False,retained,1549ca6861488697c78f55eb8d9bd862852b66ec798aa0e78e0451f63a282579,9954,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+build_sched_domains,4346,units/4346.bc.gz,True,False,False,retained,292713db3304ed1b101bb7ec2087fbb2bd3e068671f886dd0e88af499d6d0c35,634523,dependency not compiled
+calc_global_load,4311,units/4311.bc.gz,True,True,True,retained,aed5a4071c063d75999eac5540be06f63daf5a8e8e4440de2372bec0403286b4,8633,admitted
+calc_global_load_tick,4312,units/4312.bc.gz,True,True,False,retained,a12c054ee73d421a30248ac8eb3abb7441861174b1b033025ea371e5b7e14ff6,218081,admitted
+calc_load_fold_active,4309,units/4309.bc.gz,True,True,False,retained,653806c29c96f17d5a6b541dcbe60239d41eaaf72c280063c08834c92a0883e3,216736,admitted
+calc_load_n,4310,units/4310.bc.gz,True,True,True,retained,0815b3d23badd6badeab60a071d27f336d4d2a2de1c24e4584635747795cf092,7263,admitted
+call_cpuidle,3982,units/3982.bc.gz,True,True,False,retained,14237c5f82dfa5a852f2d950e51949b20052f914555b221b9e4909c6c03f3d44,359143,admitted
+call_function_single_prep_ipi,3811,units/3811.bc.gz,True,False,False,retained,1217d009f02c966b72f81ff8e9a9fb15e50e0800cfa8b072e2c958ec52d1eebc,157400,other: pointer store: destination is not writable
+call_trace_sched_update_nr_running,3871,units/3871.bc.gz,True,True,False,retained,f730cb2b665a36895d7e07ed7dd7b8326472a89999c901f995a6b126a21fce0b,424592,admitted
+can_migrate_task,3934,units/3934.bc.gz,True,False,False,retained,3b8acb2da603980c786e65a41afea9271087f9f4ad2580379729a5c6763f8a26,379108,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+can_nice,4144,units/4144.bc.gz,True,False,False,retained,288935801e9ac05bf59734e3ba96b16e535caa970ca13e3373bf1c71f05c1966,390312,ownership: # must be referenced or trusted
+check_same_owner,3969,units/3969.bc.gz,True,True,False,retained,44097bcbf51a01b42f47fb8eccf305dbd942f32f117217f0cd29016371679d25,281264,admitted
+choose_idle_cpu,3927,units/3927.bc.gz,True,True,False,retained,470dd5f3a38a7857ff44fa6892b9e609ec7a8deca8044fd02ca766144df74a8c,323379,admitted
+clear_sched_clock_stable,4290,units/4290.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+complete,4245,units/4245.bc.gz,True,False,False,retained,5fd69d6110e75319a83230082287d28191d63716570aca08520c76648a673403,7765,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+complete_all,4244,units/4244.bc.gz,True,True,False,retained,0860d911ec010ee4d52fcecfd1d98000eadce879508c521a3f6a5212890942ad,10737,admitted
+complete_on_current_cpu,4313,units/4313.bc.gz,True,False,False,retained,28853d188c7bf2e336660a0cad3105ca19766d0ee37b87205230d80972e4de68,7810,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+complete_with_flags,4246,units/4246.bc.gz,True,True,False,retained,c3c4c6e1a7a1637ac15e56c6c2133a5fe08be322c573fbf791280a58f7287ef6,10150,admitted
+completion_done,4243,units/4243.bc.gz,True,True,False,retained,f3252b72933e9240a359e78c0591048c844363a07c163096169bfac32a167976,9705,admitted
+cond_tick_broadcast_enter,3987,units/3987.bc.gz,True,True,True,retained,ed8441fc284620a6f2596b36e9c9f95bf9f7f681d496500465735682a0853134,128583,admitted
+cond_tick_broadcast_exit,3988,units/3988.bc.gz,True,True,True,retained,52a5fbff6a8f04b146b50547a6eb0342dbe20ac08e1e87ca67f98c68448ab7bd,128574,admitted
+cpu_attach_domain,4347,units/4347.bc.gz,True,False,False,retained,9d79e2c2ec4b37b02a44ce57f8c82e5023d63192f99f6e9963d1140e9e2177a6,546695,dependency not compiled
+cpu_cluster_flags,4336,units/4336.bc.gz,True,True,True,retained,f70b7251dfe1c730b9d34ea317de72937e5e096dac1ab978e036f183f0686d8e,5822,admitted
+cpu_core_flags,4338,units/4338.bc.gz,True,True,True,retained,092c70bdb7c47c641c537231c8c60ec7f2d136cb403421a8d0fe7b137186fb77,5810,admitted
+cpu_curr_snapshot,3817,units/3817.bc.gz,True,False,False,retained,e81c3eea42a8338a70bcc45c672fd00d23fa23c075173fc34934bf64e5f67b30,256127,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+cpu_idle_poll,3983,units/3983.bc.gz,True,True,False,retained,e991de3b12fa5a0f6e070cf978462b532de52f01364fbdfd7d657dea4bcb30a4,89519,admitted
+cpu_idle_poll_ctrl,3997,units/3997.bc.gz,True,True,True,retained,96627f210859c3caca21e8df314cb1d4e200d74d5793db3975ba5649e6b4a0c3,6482,admitted
+cpu_in_idle,3999,units/3999.bc.gz,True,True,True,retained,765ed4ff9daf0921fbb17476648ee2e67abdd32f3736c1b855b375fdb74dd105,6307,admitted
+cpu_smt_flags,4334,units/4334.bc.gz,True,True,True,retained,23241d841005b53301ad88313c0d8ea2b0b2636f4d5c1d75618e768a7ade37b4,5809,admitted
+cpu_startup_entry,4000,units/4000.bc.gz,True,False,False,retained,98a59750caa13e7311443ad649264bcc435063a6cd51c39b42e40ed94c276174,198374,dependency not compiled
+cpu_util,3929,units/3929.bc.gz,True,False,False,retained,86d61ced701fbe5bb17ab1ded8a8074f5d763e9a62695b4c141ae02bb014cc3e,383682,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed
+cpu_util_cfs,3948,units/3948.bc.gz,True,True,False,retained,d5967a9c4d54935a243b085b6fd18b27497fc614dbc77809f0f4fd35d5f76a17,131878,admitted
+cpu_util_cfs_boost,3949,units/3949.bc.gz,True,True,False,retained,051e1c83625ab823bcc727cfa93c248a719c64b16ac3920600d8657f007d6551,131896,admitted
+cpudl_cleanup,4052,units/4052.bc.gz,True,False,False,retained,d2c0a53125975f66e5a1459706efa2afbda4ec40757b177c111030ab551e06b6,8646,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+cpudl_clear,4047,units/4047.bc.gz,True,False,False,retained,50b97087a36fb8dd05c763edd2dbc7d3f87cd03a1aba79e9af44ddf41257e0ad,13632,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpudl_find,4046,units/4046.bc.gz,True,False,False,retained,8c321651560c88ab11a520fe34f51ded21323a8ae1d3bfc3a6ed027b50f92569,230001,"memory_bounds: invalid access to memory, mem_size=# off=# size=#"
+cpudl_heapify,4048,units/4048.bc.gz,True,False,False,retained,fc795356ac0cde2d9fe8acd367efbbcfa0b2c86b4cd2a0f8473bf4b9e7454e69,11431,"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)"
+cpudl_heapify_up,4049,units/4049.bc.gz,True,False,False,retained,04d5089e06bdd21152860fe3932147f12ede938f4700aaa3d5a9b9934cc107e9,9826,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpudl_init,4051,units/4051.bc.gz,True,False,False,retained,a9427c53dc653e023e356571250119d234628aa561dcf79a21ad38c98ae63bd1,13111,btf_metadata: pointer store: stored value is not a BTF pointer
+cpudl_set,4050,units/4050.bc.gz,True,False,False,retained,98d61067522dcf79359e636c303eb727e92ae948b43b9516adfd82f92203bee7,13420,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpufreq_add_update_util_hook,4242,units/4242.bc.gz,True,False,False,retained,149b9b25b265a2321790210d0a459c8c34c1dc69de723a500a0f4a3012878037,8952,btf_metadata: pointer store: stored value is not a BTF pointer
+cpufreq_default_governor,4298,units/4298.bc.gz,True,False,False,retained,de792656e34ce324a4873c0a18461db722f1c9ffd33011a0e81fb750eb049007,216391,global_linkage: load succeeded without independent global-root prototype verification
+cpufreq_remove_update_util_hook,4241,units/4241.bc.gz,True,True,False,retained,9154a546dc05c3b398d25528f31df90d361b722acfbb72e226d09d9f6694141b,7473,admitted
+cpufreq_this_cpu_can_update,4296,units/4296.bc.gz,True,True,False,retained,2aaa6ec61d76ca77fef78ec85b38f554d0e2622da0285281467819856b80516b,223047,admitted
+cpupri_cleanup,4323,units/4323.bc.gz,True,False,False,retained,ee36eea69c06718435b32fda9180f80c3629c64987e295728d09cc660c405882,7934,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+cpupri_find,4319,units/4319.bc.gz,True,True,False,retained,a2ba1fbf9ba5593429dbcebda7efd0bcbedb87a89188c2ced2316cff139bb435,219723,admitted
+cpupri_find_fitness,4320,units/4320.bc.gz,True,False,False,retained,e31bfa86e0ea8d4e4c821e8caae793dc863373c823309896e4f789c0bb056ca3,232087,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+cpupri_init,4322,units/4322.bc.gz,True,False,False,retained,ffa710ba649a9b781d3e4d5a184bd0c82af48f469e812dd9e549528d9d9af84c,13155,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+cpupri_set,4321,units/4321.bc.gz,True,False,False,retained,a0718d9bbcbf7d05d47cb6ea7d776c483aa21625271e3c546d7a34a851aee255,11108,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)"
+cpus_equal_capacity,3813,units/3813.bc.gz,True,True,False,retained,53ec330b5e4f3a50244788a5cc7d8d88d47b90b38c16225425876d9617f9619d,9463,admitted
+cpus_share_cache,3814,units/3814.bc.gz,True,True,False,retained,7e0ccb59fe7ae1b0f8024b8383c0f288a48e55820b2fdd444d941e3cf5fab411,7611,admitted
+cpus_share_resources,3815,units/3815.bc.gz,True,True,False,retained,b58de42b1ca4a6338ee87f01367336fc9d95feff7a8083667ad3ba2631d9fe01,7620,admitted
+cpuset_cpumask_can_shrink,3857,units/3857.bc.gz,True,True,False,retained,efad9215099b39d6c03799151f7c415ec39ffb5dcbb193e8af5da49016cec03d,7922,admitted
+cputime_adjust,3964,units/3964.bc.gz,True,True,False,retained,f294fd49031954a55fc6c9f8e956e65d86803b3f23018406a7b7475bf22f3e79,12020,admitted
+dattrs_equal,4353,units/4353.bc.gz,True,False,False,retained,6593623a47ea8acc12c4612e9685e31bf3b65daa0aefb06de404748795db9c60,9305,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+deactivate_task,3799,units/3799.bc.gz,True,False,False,retained,0691b8e7ccafe6e66f65a2a4953a45b972cd499213d3b8ac920d6ee7381f73ac,439246,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+default_idle_call,3981,units/3981.bc.gz,True,True,False,retained,1a8745e714d5dac0fd13320cab6e77a55a18df5b112c09be9c6eff971745c768,196671,admitted
+default_wake_function,3776,units/3776.bc.gz,True,False,False,retained,85b6f6c4a32729a33d48d6e1151c9f3c8b070c1f339a527b1c46db2a0f970872,329088,"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+dequeue_dl_entity,4088,units/4088.bc.gz,True,False,False,retained,f140fbb297a54f052b3d43823ff6784b1dde93900bfff47411422b983de01443,612856,other: # is ptr_sched_dl_entity invalid negative access: off=-#
+dequeue_entities,3924,units/3924.bc.gz,True,False,False,retained,604ad2e529acb3a09ac04434030b717c6b1e7069a9fd6890bd85e8233d073ea3,626765,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+dequeue_pushable_dl_task,4089,units/4089.bc.gz,True,False,False,retained,9ab0b41ca47235bd60f2f0d10a725e3dd38678832df2905110ed21a5d270ff54,224911,other: pointer store: destination is not writable
+dequeue_pushable_task,4040,units/4040.bc.gz,True,False,False,retained,83cca0ba95b735683943d983891a810dc5127a5404223c1e41b7e007452d18d1,223161,other: # is ptr_list_head invalid negative access: off=-#
+dequeue_rt_stack,4042,units/4042.bc.gz,True,False,False,retained,75b09be0dbbc907bad6fe05a0412239381252d307b28b1f21a5c469e014d2125,528348,pointer_provenance: # invalid mem access 'scalar'
+dequeue_task,3798,units/3798.bc.gz,True,False,False,retained,78973ba993b44cecbf0674f682d7d754fbce57708a2c4f7ec6f5c739a1121bce,438828,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+dequeue_task_dl,4062,units/4062.bc.gz,True,False,False,retained,ea821ab53384a2ac93205b6cc017ea7df5eded817242758664dc5ea6115aee93,402665,btf_prototype: arg## fixed memory cannot erase typed write authority
+dequeue_task_fair,3886,units/3886.bc.gz,True,False,False,retained,0c52a011c0527cf252727fc9b3c21eefd80773f2b81446a9a6d8f1ee233191e2,502254,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+dequeue_task_idle,4172,units/4172.bc.gz,True,False,False,retained,ec5ca914d3bc79215e6f0e77020e52c5119faed3fcccbc93c305b3ac2d6f03ac,332537,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+dequeue_task_rt,4015,units/4015.bc.gz,True,False,False,retained,8c18cc03eebc616a2fba38ff0f47ad28c8c665178c791da811f8a7d525b6f04c,675978,pointer_provenance: # invalid mem access 'scalar'
+dequeue_task_stop,4357,units/4357.bc.gz,True,True,False,retained,daf2e0e8ce66aac20b328d6ea8c3924c1aa7f4842befdd722c3312946fb9f0ef,600563,admitted
+destroy_sched_domain,4349,units/4349.bc.gz,True,False,False,retained,586cf1ca8896c2c7e8d1423489d71e27a6f90c3b86de4966e16af2a998fe0b97,12284,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+destroy_sched_domains_rcu,4350,units/4350.bc.gz,True,False,False,retained,ae31aa8e5d0c6342cec6cc20358771d6e423148aedf2d24e5f80db187ea27ff5,10992,other: # is ptr_callback_head invalid negative access: off=-#
+detach_entity_load_avg,3922,units/3922.bc.gz,True,False,False,retained,2fd26edeeb6ab613c0d5c20b045581a3aba33bf30bdbfa70125c3ed76c84262a,243811,memory_bounds: access beyond BTF type bounds
+detach_task,3935,units/3935.bc.gz,True,False,False,retained,ef4fe436e516d13cf2ac18087d3edace29ea06e574e6f4ab4476c1c63f9ce455,613998,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+dirty_sched_domain_sysctl,4300,units/4300.bc.gz,True,False,False,retained,60ca4978ce724ba929a4330b7cba72cf4843cff690c9ac5bffd9931269a569f9,7699,"other: # is ptr___btf_global_storage_1651 invalid variable offset: off=#, var_off=(#; #)"
+dl_add_task_root_domain,4129,units/4129.bc.gz,True,False,False,retained,abac12c5698618c8ac90fe51cfc408ab1c618e6eb5b27b8b379bf9f75e4d9621,336637,ownership: # must be referenced or trusted
+dl_bw_alloc,4141,units/4141.bc.gz,True,True,False,retained,5d543df9ab1b009232ef355a8e4be1d73491864d45a76734a98db4d456ce2186,6531,admitted
+dl_bw_deactivate,4139,units/4139.bc.gz,True,True,False,retained,413dfefb4c0994d7c3526983cb38e887edd171f2ee3aa0fcb3886190a587d60b,6513,admitted
+dl_bw_free,4142,units/4142.bc.gz,True,True,False,retained,79e13ccab4e0195dbbf39b26960537887ab3fc1448deb78617efe11ddf1882d7,6534,admitted
+dl_bw_manage,4140,units/4140.bc.gz,True,False,False,retained,5ade31b5628ff719a9f305c19cd9bacebb5424616f877c99daba95279239d8f4,256858,ownership: # must be referenced or trusted
+dl_bw_visited,4116,units/4116.bc.gz,True,False,False,retained,da53834418412d8a724e85d375bc2b05d6cb277ba7056982b534dbe350727b5a,240449,other: pointer store: destination is not writable
+dl_clear_root_domain,4130,units/4130.bc.gz,True,True,False,retained,6d69e0fb7f89d2486346b2a507bed86007b61558b6e76e7d57ef9da5308ae4af,332363,admitted
+dl_clear_root_domain_cpu,4131,units/4131.bc.gz,True,False,False,retained,44f649bbbecf38bca6fbd233b7ef000cbc7df34cf484ad0837d27fd81fd06d36,421784,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+dl_cpuset_cpumask_can_shrink,4138,units/4138.bc.gz,True,False,False,retained,0e1905d1f033f1e8b65fd9075636ff12936e820a0e0d64ce61c15979558ca87f,16681,memory_bounds: access beyond BTF type bounds
+dl_param_changed,4137,units/4137.bc.gz,True,True,False,retained,73be42a10ccf89e22552fc0f7a886814f825645c4ed98609a30d81cc18ae9fa9,220216,admitted
+dl_rq_change_utilization,3973,units/3973.bc.gz,True,False,False,retained,493da98887e6e31343ac426aba4191dc96908e3c6ae4a1e1b3f39dd4ae3f74e5,227247,ownership: # must be referenced or trusted
+dl_scaled_delta_exec,4084,units/4084.bc.gz,True,True,False,retained,2cf7801cecd0c6b75df6eae1e151a495fdeb8db659dc7faf626c7c03b2858866,222303,admitted
+dl_server_apply_params,4125,units/4125.bc.gz,True,False,False,retained,559e1fb6b4d6d56d7db8eaa71f0f3e20d51ecd23a06638a6ed9dfc1914e7a7e8,523614,ownership: # must be referenced or trusted
+dl_server_init,4123,units/4123.bc.gz,True,False,False,retained,846b4449869e385e4a80c54ee34d73e3b424d7296fd2d963681de544e469a9a3,218573,btf_metadata: pointer store: stored value is not a BTF pointer
+dl_server_start,4121,units/4121.bc.gz,True,False,False,retained,d5b269587e994aaab5ff172ecad737db6c29988b32808c4bb687a6a65e5dd363,606964,ownership: # must be referenced or trusted
+dl_server_stop,4100,units/4100.bc.gz,True,True,False,retained,eec29ee3940873602dfff13bdcd8c6a9e7f9211f65cfdb9e64dbe4774ce9043b,506036,admitted
+dl_server_update,4120,units/4120.bc.gz,True,False,False,retained,3f86f917c113128a5b7059c65e1a8af434650f4a69492e552518bc6cccabb893,401353,other: # type=scalar expected=fp
+dl_server_update_idle,4119,units/4119.bc.gz,True,False,False,retained,49a227563132a1e4d3159d949ad9fc1b0926ee691d41ad94669cbb6a8a2a58f5,401380,other: # type=scalar expected=fp
+dl_task_check_affinity,4162,units/4162.bc.gz,True,True,False,retained,79503eff136a35942df84b0cb8583054083462b9e139e80a25ca3ae335e8841f,327947,admitted
+dl_task_needs_bw_move,4127,units/4127.bc.gz,True,True,False,retained,ef0ed2c6624057e86e97103fd4a1c72b962e3ad7ae774f6653a9454da9ede4fb,325539,admitted
+dl_task_offline_migration,4136,units/4136.bc.gz,True,False,False,retained,ab72392232a620eec34176e3069a118fe42710d0724568ef7bc0183497896f19,620399,memory_bounds: access beyond BTF type bounds
+dl_task_timer,4134,units/4134.bc.gz,True,False,False,retained,e0e18fb753bb8cc8230b1b178cf70680895afa37fa7f2148362d7c33b50e0225,624918,other: # is ptr_hrtimer invalid negative access: off=-#
+do_idle,3980,units/3980.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+do_sched_setscheduler,4154,units/4154.bc.gz,True,False,False,retained,61a3191abba55c9cd9539f29a6b0369e3347ab37856c03d738f5c80d51b5f919,223037,memory_alignment: misaligned access off (#; #)+# size #
+do_sched_yield,3962,units/3962.bc.gz,True,False,False,retained,275a4a8529e98845ca5450868bad821939b997ee89f9ee606f9c9380c4e0e362,245844,dependency not compiled
+do_set_cpus_allowed,3760,units/3760.bc.gz,True,False,False,retained,f4264136c1af3378daf86fb3ff964102f1260aa82bf78a6905720277b3043293,438678,pointer_provenance: # invalid mem access 'scalar'
+do_task_dead,3842,units/3842.bc.gz,True,False,False,retained,ce211351fc96ed830023ada6c67ee65f1c926222d214b6af1d7e7a0429a5937a,232397,dependency not compiled
+do_wait_intr,4240,units/4240.bc.gz,True,False,False,retained,2029c3e02a8b5d8ce9582cc3a90ccc4eb708f3f9e1d15d7ec0ac3623d406302f,572030,dependency not compiled
+do_wait_intr_irq,4239,units/4239.bc.gz,True,False,False,retained,6fcfaa01949cee3bfd0fd78da4e9903251ea3e934e3158cb871c9367be77a048,572053,dependency not compiled
+double_rq_lock,3787,units/3787.bc.gz,True,True,False,retained,567951eb03a8669dfd43165a59d9b1a1c60c54386fc32b8c7efc148836492b43,252302,admitted
+dump_cpu_task,3870,units/3870.bc.gz,True,False,False,retained,5ab8a6618a08bf0d02e9649950a3538028c006adcd1467013ae391fffe598714,12345,ownership: # must be referenced or trusted
+dup_user_cpus_ptr,3804,units/3804.bc.gz,True,False,False,retained,433695f6b68ec3c2f392517b5dfd52f37d3f92a8d349786866f152f0c0cdf8da,306667,ownership: # must be referenced or trusted
+effective_cpu_util,3950,units/3950.bc.gz,True,True,False,retained,2852053537ee470e516bc754e44e33a9ca12a7610a399e9cfc51442312a90001,243124,admitted
+enqueue_dl_entity,4102,units/4102.bc.gz,True,False,False,retained,195912033f6b7c07f4b836d5edddffa95e3837d21052a7aaf941f57611c9d4ae,623209,other: # is ptr_sched_dl_entity invalid negative access: off=-#
+enqueue_pushable_dl_task,4099,units/4099.bc.gz,True,False,False,retained,9bd63228ef3479c8168ce2182902c9e9af3a5a061d7bda9317cdec47aea4f0e9,225649,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)"
+enqueue_pushable_task,4041,units/4041.bc.gz,True,False,False,retained,2358ada421a222aced430762fa8b84faf0cbb84ea81d3907c2382792a88a1ae7,223350,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)"
+enqueue_task,3797,units/3797.bc.gz,True,False,False,retained,57e216eb6dd6beb90116a8ffc9b74aeaead06f74d7498c0ff290221f2d4921a0,438962,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+enqueue_task_dl,4061,units/4061.bc.gz,True,False,False,retained,e5852dc64d26234c05e64fac1faff40618ec73b0bb8c75b8ccb74666a91b1535,414326,btf_prototype: arg## fixed memory cannot erase typed write authority
+enqueue_task_fair,3885,units/3885.bc.gz,True,False,False,retained,b5a37f5eb5e0be010bb440423697e9f65718ccc038ef16568c937872048560e8,702038,ownership: # must be referenced or trusted
+enqueue_task_rt,4014,units/4014.bc.gz,True,False,False,retained,fde76863159601d386f68e5f1daaab041b48ae08a50d04bba156ae2819ec91fb,515854,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+enqueue_task_stop,4356,units/4356.bc.gz,True,False,False,retained,c5f1938473d722730a37796921cfef4989125b6264f1f86e76d321317b94a2a3,601464,other: pointer store: destination is not writable
+enqueue_top_rt_rq,4043,units/4043.bc.gz,True,False,False,retained,d5aba99fb27642820b0af410225e7c593169bed70a023054583d0dea08711e03,607029,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+entity_eligible,3877,units/3877.bc.gz,True,True,False,retained,976d097c161f15c114953ec663898eef08c3656e0eef2bde7cabf1f510006df9,11183,admitted
+entity_lag,3913,units/3913.bc.gz,True,True,False,retained,e012c18ed7e95175e63400a0d63b0aaa266b67a27ebf5d1320ad93777e1376a4,13202,admitted
+fair_server_init,3952,units/3952.bc.gz,True,False,False,retained,e8cb9cc2ebedb06af66108bcc714c067a548ced0b0089c08257fe1cfe9b13549,571966,global_linkage: callback function not static
+fair_server_pick_task,3953,units/3953.bc.gz,True,True,False,retained,f125bd251840b60370e332ded4e69454376e887c5120315088b57c774cabffb7,214223,admitted
+find_get_task,4155,units/4155.bc.gz,True,False,False,retained,fa212997af8e8a427176a8ea0241c2adb0692d4d9f61fedea96e78fe861afd2b,294640,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+find_later_rq,4098,units/4098.bc.gz,True,False,False,retained,47fabb8f1ab4636e928dfc4a2bb2904939e2a9092fa2d9e97a3a60f685a2ceed,331835,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+find_lock_later_rq,4075,units/4075.bc.gz,True,False,False,retained,6cbe8605d5a00b966f24d6a53d35563c090dc6ef9aad459ea80b430d47dd8279,610903,btf_prototype: arg## fixed memory cannot erase typed write authority
+find_lock_lowest_rq,4012,units/4012.bc.gz,True,False,False,retained,6f87367d7717dcaa5d10d1994333fdb4ae1920ddc49e9ee015212c8d54d40be8,609925,btf_prototype: arg## fixed memory cannot erase typed write authority
+find_lowest_rq,4010,units/4010.bc.gz,True,False,False,retained,e03a7634fff4306015f9686ccc9020f157f31e0316574a31879ac821cf25d658,691502,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+finish_swait,4238,units/4238.bc.gz,True,False,False,retained,10692c246a83f0d33a837c2a782cb2036e7a7b321660cfe9a6453a621201a8a3,655935,other: pointer store: destination is not writable
+finish_task_switch,3763,units/3763.bc.gz,True,False,False,retained,7470573af06f84916228c61751ae811bd8eed2d043630f491d67cf1c596b079c,421632,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+finish_wait,4223,units/4223.bc.gz,True,False,False,retained,cbd2c2de0b9d4fb48165590bbae3b3d8886d116346b73f3077f4e1b841bcfb5a,570737,other: pointer store: destination is not writable
+force_compatible_cpus_allowed_ptr,3806,units/3806.bc.gz,True,False,False,retained,762dfc988d4991ccf7911b76488fea0f6abf8dca79173c77a8d8183f980b5e63,441580,dependency not compiled
+free_asym_cap_entry,4351,units/4351.bc.gz,True,False,False,retained,d5db3e74c8ffba79a6bcc18fcc9a0d45b907971146f6707f34b840530a918a97,7777,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+free_rootdomain,4327,units/4327.bc.gz,True,False,False,retained,af4dad7ec2218eca7ed4680c9bc982e8b1293b900dc8588bb99c0b02f675ff83,217306,memory_bounds: access beyond BTF type bounds
+free_rt_sched_group,4004,units/4004.bc.gz,True,True,True,retained,044c32500f29b73ea7138c57e0c9ace9342a75f1312d9e14f700bc746f60129a,5971,admitted
+free_sched_domains,4343,units/4343.bc.gz,True,False,False,retained,56f4539885add03902c565734f647205a3b36b019f99c9f3e139749a1145bcd6,7257,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+get_avenrun,4308,units/4308.bc.gz,True,True,True,retained,1c56addc42398d1d8388d8bb3129583352661c820508f16257c4d3811676eca7,6795,admitted
+get_next_freq,4278,units/4278.bc.gz,True,False,False,retained,55ddaf44838767f795e756e716575db12488ebe94d678fa70a97aad3471c6124,305107,ownership: # must be referenced or trusted
+get_params,4158,units/4158.bc.gz,True,True,False,retained,1a79c8b1152568461f2448775837c844d2ee294a8cb17abdd49ae2c5a3edaeb1,218393,admitted
+get_prio_dl,4080,units/4080.bc.gz,True,True,False,retained,5b184069732915ba3fe215ab79f52c45a14739aba2b811fe5a38072122bd461c,402732,admitted
+get_push_task,4011,units/4011.bc.gz,True,False,False,retained,38098e5e6c0471b74559bd446e75f8c053a8bbb51b62dfc5af6a04f00b187d73,222385,other: pointer store: destination is not writable
+get_rr_interval_fair,3907,units/3907.bc.gz,True,True,False,retained,14085581f1cf0001266869b1473d36fe10e41c3c23fc44ee78816b47595f6d65,218836,admitted
+get_rr_interval_rt,4030,units/4030.bc.gz,True,True,False,retained,a8e9068c56c4e6eb41af20d27bb63947a785fc57c38c6df5a6609bde5af5386c,219320,admitted
+get_wchan,3796,units/3796.bc.gz,True,True,True,retained,34e5060407d939005b2416552702115a1d196593971dbebb2e08982d26e0ceb3,310959,admitted
+group_balance_cpu,4332,units/4332.bc.gz,True,True,False,retained,7f643b686c0f91fddc0e35ffa9e0312f17c9c08eca856173907dbe9172bfd05e,9778,admitted
+housekeeping_affine,4237,units/4237.bc.gz,True,False,False,retained,6c5e40970a8e0ec5401de03fdc8e1ac22e5362d4ef3a95cc74ae00f41413a822,601882,dependency not compiled
+housekeeping_any_cpu,4236,units/4236.bc.gz,True,False,False,retained,24e91f3f2c8f32f3e44323b82994b767a81db5ecfec64250a253e38afd7deaaf,11098,"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)"
+housekeeping_cpumask,4235,units/4235.bc.gz,True,False,False,retained,a04e4beba17dfd541ad6af355f677b7cfc2a2b163f549c91324eaa19aa06d997,8346,"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)"
+housekeeping_enabled,4234,units/4234.bc.gz,True,True,True,retained,8a83cebcd28d539013a46501736f77be25afd9928d857986599d2db7ef69c9f3,6810,admitted
+housekeeping_init,4355,units/4355.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+housekeeping_isolcpus_setup,4186,units/4186.bc.gz,True,False,False,retained,a24d7bd6a9a2b9e73e3d22046e9b393a5032280a6796d555c5272a55c02bde33,14890,dependency not compiled
+housekeeping_nohz_full_setup,4184,units/4184.bc.gz,True,False,False,retained,dac9c48466f75b72e0e4e214fa1b731ccfdfb6b6546eb07f3eef1f25b43800f2,6337,dependency not compiled
+housekeeping_setup,4185,units/4185.bc.gz,False,False,False,not_compiled,,0,native-boundary: outside module function lacks a checked native binding
+housekeeping_test_cpu,4233,units/4233.bc.gz,True,False,False,retained,3b4aa947f36f3a3633568db50783a38fd95719113d166ca2d37d45b7a3697308,9615,"other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #)"
+housekeeping_update,4354,units/4354.bc.gz,True,False,False,retained,e736a0a6cc74c167eb387ec78c560ee29ec3ae3d152d72af0148fe7f0cb732f4,184990,ownership: # must be referenced or trusted
+idle_cpu,4147,units/4147.bc.gz,True,True,False,retained,672acfa842d4b6c5eedcf6acbe943cb8397862d26125e8a2122d206efb35b9e3,240737,admitted
+idle_inject_timer_fn,3979,units/3979.bc.gz,True,True,False,retained,39f9d3b4f9182449fc1d46c03a31cb9dd29e67c898c24c2fe2cc6e4168e16f0c,572618,admitted
+idle_task,4148,units/4148.bc.gz,True,False,False,retained,f27fa7b6ebdcafce75a7e21d4ea5547925faab09ece232486d0dfbc057f4ab37,323085,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+in_sched_functions,3868,units/3868.bc.gz,True,True,True,retained,6f8438af5635334e85dc454e29287bf95e1d44378a9817f14706c750aae15ebc,6515,admitted
+inactive_task_timer,4135,units/4135.bc.gz,True,False,False,retained,f8e031af84fc98c1b9851bf6d28a311a6fd4680547734dcbe10a9969f774168c,541992,other: # is ptr_hrtimer invalid negative access: off=-#
+init_cfs_rq,3956,units/3956.bc.gz,True,True,False,retained,aee94887aff1c697d00770e389122904faf53596d01273d2d4a64ee67f993fe5,10449,admitted
+init_defrootdomain,4330,units/4330.bc.gz,True,True,False,retained,33e4c827934ce81408ea036af99d6811e65620b5c40ac0aa2a89465c0c395ad9,397522,admitted
+init_dl_bw,4117,units/4117.bc.gz,True,True,True,retained,52dcb38ecba4d6299c970e97e221aeecf6adf256486b7b60aa12e5a29ed0cc08,8836,admitted
+init_dl_entity,4133,units/4133.bc.gz,True,False,False,retained,28defe8bb10fd6dc7708b30e8833291abdaee5b4e2180b56df01f2be6674d13a,221744,other: arg1 expected pointer to func
+init_dl_rq,4118,units/4118.bc.gz,True,True,False,retained,1551bd7cc85550b3a74c4df1501a624666d4b9c5bb8617031b90d1d58243a061,8269,admitted
+init_dl_rq_bw_ratio,3995,units/3995.bc.gz,True,True,False,retained,72fab2044314e7dbec1a1f94539e624d64328c00723cc02c28b8c5d345661baf,9861,admitted
+init_entity_runnable_average,3883,units/3883.bc.gz,True,False,False,retained,72745e3581a23fe3dce586248e407f844242a5b17f3d961355fd712d14042651,9092,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #
+init_idle,3856,units/3856.bc.gz,True,False,False,retained,394c827ba47bb3f6a665dc18b40bfb7f4dfbff80a7514f1f3f252c4f241a963e,580112,other: # cannot write into rdonly_untrusted_mem
+init_rootdomain,4331,units/4331.bc.gz,True,False,False,retained,6cacccb779c11fa2774ec3b25b53ae9bac70474187411a0c481c54f9bf294a25,492159,global_linkage: callback function not static
+init_rt_rq,4002,units/4002.bc.gz,True,True,False,retained,dc9393048ba3d5ae5e0966cb4395fd6bc12c964b2fa0f160140b7fc002f57b16,9865,admitted
+init_sched_dl_class,4128,units/4128.bc.gz,True,True,False,retained,3e534e91a84158ce4e32c58478b3f43e58344756486cad0356dcd601089693f3,9593,admitted
+init_sched_fair_class,3958,units/3958.bc.gz,True,False,False,retained,c3c32ad7b0022b13937f23851e11be08efdb760229bb3c4410bfb4af667ff66a,10928,btf_metadata: pointer store: stored value is not a BTF pointer
+init_sched_rt_class,4044,units/4044.bc.gz,True,True,False,retained,19309ea2e1c27c6854b5b235fa8d0c8697a3878c4083e47f967781dddb2363c5,9589,admitted
+init_wait_entry,4231,units/4231.bc.gz,True,False,False,retained,0e0182f22dd4626df5097701ccbc21f7757411483ca6aa2214fb7ac124c5ad31,192475,btf_metadata: pointer store: incompatible BTF pointee
+init_wait_var_entry,4229,units/4229.bc.gz,True,False,False,retained,f367a74c49ee0e43dc64dae260ce15934ff4bf5b19f0f55efd81aa303f90f9c2,192803,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+io_schedule,3775,units/3775.bc.gz,True,False,False,retained,28172e13f9c3af02d5a9ea295f2aadcf2c95220220b952742fed9f6adeb7a088,207296,dependency not compiled
+io_schedule_finish,3854,units/3854.bc.gz,True,True,False,retained,899da72f7ee1b591cf6a61a4dfe27968f2ac133f0c04845852254efc715352b9,206431,admitted
+io_schedule_prepare,3853,units/3853.bc.gz,True,True,False,retained,b0704c570a2784ef7d6e43c00808d8286b62e512d91073eacbd764dd86f24fd2,206634,admitted
+io_schedule_timeout,3774,units/3774.bc.gz,True,True,False,retained,73d5453d49c996ccea5dd180992b56014ab28e0890c5e05b392d21538980643b,207597,admitted
+kick_process,3773,units/3773.bc.gz,True,True,False,retained,b2a0352884eb9408fc678503d373f244c9269d423c679b54c847071726db99e9,329754,admitted
+local_clock,4227,units/4227.bc.gz,True,True,False,retained,47abefebe793e6b2cd0cc18aceba67012aa64ccef5faf3a196e5f4aca04a60db,8723,admitted
+local_clock_noinstr,4228,units/4228.bc.gz,True,True,False,retained,412ca8f1cac4c18a164493d38a45f9df27c7be441606e1d28375643e34b8aa9a,11183,admitted
+migrate_disable,3772,units/3772.bc.gz,True,True,False,retained,963cc0039801b40484dad42e7eb10f89702d4f969a283e71771a88573d28fc76,209660,admitted
+migrate_enable,3770,units/3770.bc.gz,True,False,False,retained,565425eb08944d18a2d075b702ef8852afe30670c3ea1a0e156828866123f158,210059,dependency not compiled
+migrate_task_rq_dl,4070,units/4070.bc.gz,True,False,False,retained,f8b69897f48289ad7f5c6be64e173f29bd0ed6cb7cf87218ed305677162cb51e,618756,ownership: # must be referenced or trusted
+migrate_task_rq_fair,3895,units/3895.bc.gz,True,False,False,retained,1a8d477ae5a68672e23c6a9ade519548e1876f2093c91d6a6dc963a4597ebcbd,218045,btf_prototype: arg## fixed memory cannot erase typed write authority
+migration_cpu_stop,3753,units/3753.bc.gz,True,False,False,retained,8eb09274d00f2da135e8586257f490d5468df1b2d32ddb5f756b7ee802cc2de6,450033,other: # type=scalar expected=fp
+min_vruntime_cb_rotate,3916,units/3916.bc.gz,True,True,False,retained,bc39f3bde8e8d629364e2ce441b6b45fa6a61b660eb1ba659658a8faac6691b5,10912,admitted
+move_queued_task,3754,units/3754.bc.gz,True,False,False,retained,e30aeaad9f7c13010dbeeab3d799b991c6e65e9d82bcc3592699b857be7626c0,444758,btf_prototype: arg## fixed memory cannot erase typed write authority
+move_queued_task_locked,4034,units/4034.bc.gz,True,False,False,retained,58c027c69b447178ad9b31c6b8f3f5c1d03a71dd00d6eb4fbc3aa79629920fcc,614101,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+need_active_balance,3936,units/3936.bc.gz,True,True,False,retained,6fcdf97255a4f0b13ea393f37166e1d98d7b74572e35dff87dfb06c588bbd987,328911,admitted
+nr_context_switches,3836,units/3836.bc.gz,True,True,False,retained,1dfcb506a4329eb2f29f449de1bbd90af3ede07a589ad71b931dac45e0ba10bc,157750,admitted
+nr_context_switches_cpu,3835,units/3835.bc.gz,True,True,False,retained,332ab6e0ccd6ce5cc20ec772bc9aa867978c3208c17c633e87543a739c9cc71d,156304,admitted
+nr_iowait,3838,units/3838.bc.gz,True,True,False,retained,681dab97d8f411ae1f2f8bbd008a92c8e0ead0c5534608cfc1019112b1d95683,158224,admitted
+nr_iowait_cpu,3837,units/3837.bc.gz,True,True,False,retained,f686a74f8a408f702118745663f2c602d26d77e89d2100ac84004c321ca4f8ae,156698,admitted
+nr_running,3834,units/3834.bc.gz,True,True,False,retained,b5291f7786391b0b553e12657fc5a9105b932efcfc1972523b66365cad417301,157452,admitted
+out_of_line_wait_on_bit,4226,units/4226.bc.gz,True,False,False,retained,1738ebb8136ac165d5dec51d78dfca9cb5b38c58da831622a55c7b22c5c55883,195770,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+out_of_line_wait_on_bit_lock,4224,units/4224.bc.gz,True,False,False,retained,4988c3173a8e9ec9c5dfb42744f9dfab218b29ecdbf45c240500d4ca25510eb9,195779,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+out_of_line_wait_on_bit_timeout,4221,units/4221.bc.gz,True,False,False,retained,a30fc01d00dd6d18dafe84cd725275e2d51bfdff830f4a4623e4be7df54a14bd,196126,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+partition_sched_domains,4352,units/4352.bc.gz,True,False,False,retained,b00e4808c84440f99741d2ced994c4ab4cb41c90287113f367063a3421c564b4,600804,dependency not compiled
+perf_trace_ipi_send_cpu,3598,units/3598.bc.gz,True,False,False,retained,3b66630543d601493a4dece34738c3a516930f25daa39be791d6dae5e7bef8a0,161847,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_ipi_send_cpumask,3596,units/3596.bc.gz,True,False,False,retained,89623d10c8629e7475df0ec1d638211270238b6c3b6cb953f8b1dbe787f047af,162641,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_kthread_stop,3594,units/3594.bc.gz,True,False,False,retained,642810fc2a19e0416cc28cc60834a3b5887e3fcb64754e4377446c8afbbdde7f,259374,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_kthread_stop_ret,3592,units/3592.bc.gz,True,False,False,retained,d8ca28dc6a2b86b8fd5b5440f00280f20959da790c1b95f90e6e285e7e8600c7,161613,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_kthread_work_execute_end,3590,units/3590.bc.gz,True,False,False,retained,db0dad3995c6cbb2a498b85cbaf7a0befd3456b82cc736b8be7130b7d7b721bb,258308,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_kthread_work_execute_start,3588,units/3588.bc.gz,True,False,False,retained,62133e595ab474923577062b411fc716bbd4724263b78e10c99af147c8c5d9a5,258143,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_kthread_work_queue_work,3586,units/3586.bc.gz,True,False,False,retained,83e5836f173766a6cdd0bf2f09a3d33f51af3740b37b9f1c21c9a00f8d8116a9,258321,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_migrate_task,3584,units/3584.bc.gz,True,False,False,retained,016cf3cc0ff80d6a833226a7238d9e0f2797582d11d9019a411074ddaeb0687d,256766,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_pi_setprio,3582,units/3582.bc.gz,True,False,False,retained,bb31c2be637c7374f587018ef5aa458522d63b70cb01f3b5f091c7544c03ba99,260219,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_prepare_exec,3580,units/3580.bc.gz,True,False,False,retained,91bc92f749c1236b4b58bf115222b4f031975e7bf22949326f332fea48239f9b,263123,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_process_exec,3578,units/3578.bc.gz,True,False,False,retained,31ffc131adec47c737e3792954251c599d4f1d262855c918ed2b31eb8f47ee0c,261203,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_process_exit,3576,units/3576.bc.gz,True,False,False,retained,9a15ff82d4ab37fcd321cfa8eaf73cae0faa2fb0c495b2f90e6883ff7f9f4fdf,257581,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_process_fork,3574,units/3574.bc.gz,True,False,False,retained,d5f51b28a8cab7e6aab37fd13caec068bcefa87f2428d7697ddf4ba43443c7bc,257091,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_process_template,3572,units/3572.bc.gz,True,False,False,retained,843823aa875c58f55edb3cd6d559a6d39b0ab62fba6ad5e90cda51b42e7ca5c6,256181,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_process_wait,3570,units/3570.bc.gz,True,False,False,retained,fcaf49734840b8c51931af443f95ba2baec8fe44b810716478dd604adc1ca56f,315579,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_stat_runtime,3568,units/3568.bc.gz,True,False,False,retained,e11a5167b0bd6aa1012f3486f4a99fce97fd8bee9e5073ec3e3f19442c7c359d,256314,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_switch,3566,units/3566.bc.gz,True,False,False,retained,df591e6d133989acca3588549df174e2e25ecac1504c5788ac79c7a99856c00a,318951,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_wake_idle_without_ipi,3564,units/3564.bc.gz,True,False,False,retained,1b0edab36d8846e8b7911e164a6589026011a76e260572fe2ce1705de1549e81,161669,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+perf_trace_sched_wakeup_template,3562,units/3562.bc.gz,True,False,False,retained,4e424ee5801004159950cd170442cfdb29aa4e3d43533a3ade3dffcfcd1a7d13,437685,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+pick_earliest_pushable_dl_task,4094,units/4094.bc.gz,True,True,False,retained,1a75a709577ac8c557cac68bc88a38e60685300adeceb81da78cda932501f183,223353,admitted
+pick_next_entity,3939,units/3939.bc.gz,True,False,False,retained,88c0db85c135bdb9f3ba0bbf73e29a20d07f1df3f842823a55da590da59046c7,407555,pointer_provenance: # invalid mem access 'scalar'
+pick_next_pushable_dl_task,4097,units/4097.bc.gz,True,True,False,retained,59be9b87c0c858e455b27b5ca165e185273510ec1b71deccc0b5ddd9a7bd3e70,222737,admitted
+pick_next_pushable_task,4009,units/4009.bc.gz,True,True,False,retained,6184c27a3564a87e777ca0e8177cf8c84b48161814d474ae95786b1960e47a46,222785,admitted
+pick_next_task_fair,3891,units/3891.bc.gz,True,False,False,retained,04ab3eb8332a023ea6955b151e4f29e91d51f154614f99f311e5eaa09d8fb816,532360,dependency not compiled
+pick_task_dl,4066,units/4066.bc.gz,True,False,False,retained,b6a5981441d3f785679ec759a0b0cd086eff8cb5326847e633077031628d77d4,419605,memory_bounds: access beyond BTF type bounds
+pick_task_fair,3890,units/3890.bc.gz,True,False,False,retained,6328d5fdef039590e0bbfa3dce54ea19c102bd125dd4031d406fd7c63ffaa306,403846,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+pick_task_idle,4001,units/4001.bc.gz,True,False,False,retained,32951f7d199c1f0b1449ca8dffeb1e3854bebc1195f66b33bbcaf722a191a970,219001,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+pick_task_rt,4019,units/4019.bc.gz,True,True,False,retained,afe5bbb0881df51c1cce79e8044158d1d9acc1ee778cd51ccb9fd0dd128be968,222220,admitted
+pick_task_stop,4361,units/4361.bc.gz,True,True,False,retained,b79648c84d255b63f5140deffebb5296bc3c4288cb59b13d634b758254b57cb4,218331,admitted
+place_entity,3944,units/3944.bc.gz,True,True,False,retained,2c9fbe5a34f6be1472d52cec7c833914c0c8868a4dba95566e650b64629b7eb4,15033,admitted
+play_idle_precise,3978,units/3978.bc.gz,True,False,False,retained,f43bd345246967f4bd95443d52fba4e21923ad457fecbaf6774b6906ad2a9760,201190,dependency not compiled
+post_init_entity_util_avg,3884,units/3884.bc.gz,True,True,False,retained,d5204e3880b8dc55d2ecca5502b3dbb0686a0dbd652611cafc601df1d2825199,327480,admitted
+preempt_model_str,3852,units/3852.bc.gz,True,False,False,retained,bf7b96a4e01a5a7d75aa7b946fc7d9e95c11518f22fcc4b162d4688290faf73b,16059,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+preempt_schedule,3768,units/3768.bc.gz,True,False,False,retained,44ec278fcd1cedcc75dc652a73ccc54f69beba1bee44f69be193eef61bf65da0,8099,dependency not compiled
+preempt_schedule_common,3769,units/3769.bc.gz,True,False,False,retained,69e0966b8f102764866b07c68cd90178df19c27c2d6c2937a3579265ab020a9a,209117,dependency not compiled
+preempt_schedule_irq,3845,units/3845.bc.gz,True,False,False,retained,5fef402d4fb573c798f398981b083c725c40cc65d6386daf08d536b70a3a36f7,211165,dependency not compiled
+preempt_schedule_notrace,3767,units/3767.bc.gz,True,False,False,retained,3b8ebbfb23c05ce64242b7265df168abce9c719d5d2249080aa1e8bf2d855650,210396,dependency not compiled
+prepare_to_swait_event,4220,units/4220.bc.gz,True,False,False,retained,bb70ffaa8f654e10c2be4bcc05b320a81cd061706d85616eacbd495c46ceb2fc,658523,other: pointer store: destination is not writable
+prepare_to_swait_exclusive,4219,units/4219.bc.gz,True,False,False,retained,c0cef708b7112c4eea00a6027c58e8db3dfe10392de2b85857ead6b982b949fd,655784,other: pointer store: stored value is untrusted or expired
+prepare_to_wait,4218,units/4218.bc.gz,True,False,False,retained,8d4e47dffbbf7d438abf969eaad0e61a80625ee3fee92fe1a70be39c3cf41c90,572767,other: pointer store: destination is not writable
+prepare_to_wait_event,4217,units/4217.bc.gz,True,False,False,retained,67cb955fa5338c7778f36e720abc3ddb5a01824abbffc27ca71972a61992250a,575732,other: pointer store: destination is not writable
+prepare_to_wait_exclusive,4216,units/4216.bc.gz,True,False,False,retained,1a2feba160ef41439db967342050ed1d70f74a4d14c957fe06b1686af555d2fe,570972,other: pointer store: stored value is untrusted or expired
+print_cfs_rq,4301,units/4301.bc.gz,True,False,False,retained,b50a91d93436d6941b479a80886d1901a54da1f7ba27f340975bf77cfc60d907,433520,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+print_cfs_stats,3957,units/3957.bc.gz,True,False,False,retained,eb9aac011afeb162b98519bca12ad848b2fb41eae665c15767f551c39ea9d73c,594363,btf_prototype: arg## fixed memory cannot erase typed write authority
+print_dl_rq,4303,units/4303.bc.gz,True,False,False,retained,2fc61732dbb337a0721420e0d6668540020c86e538b83fed8e1213438144d732,401207,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+print_dl_stats,4143,units/4143.bc.gz,True,False,False,retained,d3bf4af4014a873afbf3fbe33ddb1aca1670b72e51e345eb0bc368f95f1a9fb2,405798,btf_prototype: arg## fixed memory cannot erase typed write authority
+print_rt_rq,4302,units/4302.bc.gz,True,False,False,retained,14444fa6a957cdeadf46fed31226d215db7cef2ac3e1ff6989deb8ba188db4dd,292579,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+print_rt_stats,4045,units/4045.bc.gz,True,False,False,retained,000b7307dccff0609b66b005ccf51a65518281992cac90c85c75c4369310dd5b,408154,btf_prototype: arg## fixed memory cannot erase typed write authority
+prio_changed_dl,4081,units/4081.bc.gz,True,False,False,retained,6304af0d3508a0f3e8f306613583220d88c7d70eb21626cdb69678cf981a3ae6,601013,global_linkage: callback function not static
+prio_changed_fair,3905,units/3905.bc.gz,True,False,False,retained,5208cf06a77dcdaebf2c34f579cf5b2bf735d4170f9fd47bb04be915c2647994,602864,btf_prototype: arg## fixed memory cannot erase typed write authority
+prio_changed_idle,4180,units/4180.bc.gz,True,True,False,retained,aa9b392c67309c0712431d91393fffbec49e2a7b9f5f58efe307d212ed7207a5,219316,admitted
+prio_changed_rt,4029,units/4029.bc.gz,True,False,False,retained,e1700e2d8618fa2e333da925c5a4e61e55f7cd523d6f8c5fafe1ae57bc324d62,600393,global_linkage: callback function not static
+prio_changed_stop,4367,units/4367.bc.gz,True,True,False,retained,48f995581a302c94fcc7bc778800fbf34dd7b82983c507eb93db1dd74f8d5d41,214031,admitted
+proc_sched_set_task,4306,units/4306.bc.gz,True,True,True,retained,036934b5cfbabfc877618f3b192772fdabfb874a3e980d0d1c39f9eba433ef98,215127,admitted
+proc_sched_show_task,4305,units/4305.bc.gz,True,False,False,retained,ab045763b6e94c7545ed8afca36b674abe163cefc58976ef813ed48652e1ce7a,439635,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+pull_dl_task,4093,units/4093.bc.gz,True,False,False,retained,7676e1f71c77738ec5de8f05757d7ce8fc9b60184c52dffb2451dd1c41e7a62b,614778,pointer_provenance: # invalid mem access 'scalar'
+pull_rt_task,4032,units/4032.bc.gz,True,False,False,retained,58d368c8802950afa98a757e3d4533cc48981bfecdf26c78a3ca929b9f671203,619837,other: # is ptr_list_head invalid negative access: off=-#
+push_cpu_stop,3752,units/3752.bc.gz,True,False,False,retained,685b591e5ad768bfbe45ce25b29185a5a438a6392a3952506e99f8c85c4c3547,452883,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+push_dl_task,4096,units/4096.bc.gz,True,False,False,retained,72d46fd6bdf8d31b280e2e04e6567157c0e37561c054a6107e6df85f0eef3faf,620930,btf_prototype: arg## fixed memory cannot erase typed write authority
+push_dl_tasks,4095,units/4095.bc.gz,True,False,False,retained,ec4b63128c68c63dd1fadd9b41947f5ef95e921d9adefddaac245717b2d33e7f,401865,btf_prototype: arg## fixed memory cannot erase typed write authority
+push_rt_task,4007,units/4007.bc.gz,True,False,False,retained,26b02b502641cd45aacc36d0c9881afb3a85fb1080df2c446c4499a2adf64d18,623752,pointer_provenance: # invalid mem access 'scalar'
+push_rt_tasks,4036,units/4036.bc.gz,True,False,False,retained,773be7665e01b5525206bfdc33a795bae966b8fa18e4d68dd36a48f5472ab285,401919,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+put_prev_set_next_task,3761,units/3761.bc.gz,True,False,False,retained,1ef08b956544d3d3c5785c79505a049773b695e3ef02c97d3bc21705a3379688,261251,other: pointer store: stored value is untrusted or expired
+put_prev_task_dl,4067,units/4067.bc.gz,True,False,False,retained,cabef7d18a81b1bfe44f3ea1f4234e7f6b8321aa88a263b1d3d6af930cd5e966,404359,btf_prototype: arg## fixed memory cannot erase typed write authority
+put_prev_task_fair,3892,units/3892.bc.gz,True,False,False,retained,ec0957c5f5c2d32b128c6e66999a282be0708174bb760e96b03e836d2b46d89f,329689,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+put_prev_task_idle,4175,units/4175.bc.gz,True,False,False,retained,39a5615be232a0725bbc60a6c31077bc6d28e4f89b6366e8f7b2a755da80fe41,507488,other: pointer store: destination is not writable
+put_prev_task_rt,4020,units/4020.bc.gz,True,False,False,retained,3b9a04cc5d1c7f0f20b763e6175674cdd66c7d937c8c4f79c5c8d79756e8f8c9,569210,pointer_provenance: # invalid mem access 'scalar'
+put_prev_task_stop,4362,units/4362.bc.gz,True,False,False,retained,a22bc887ef5ca0d0de53b8b0cf790aeab53a0ac2733dc117c14f93def492138f,574529,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+rate_limit_us_show,4283,units/4283.bc.gz,True,False,False,retained,5343c51f12622cf8689d816cae503ec97b594f5be4138161690d1d4a40f46e52,220458,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+rate_limit_us_store,4284,units/4284.bc.gz,True,False,False,retained,0afa3f7faf8f0cbd6879afdb747690a17dd85c562e9b701ea8263764878640be,220780,other: # type=scalar expected=fp
+raw_spin_rq_lock_nested,3785,units/3785.bc.gz,True,True,False,retained,42526a8d045cd6626f0e26907bc7f20be6f274eaaa9f75ef7a93e30c21e825cf,250862,admitted
+raw_spin_rq_trylock,3786,units/3786.bc.gz,True,True,False,retained,91d58eb543ae9777156122085108f3c363bc6f228a0a8146e17f93450aefcab6,251433,admitted
+relax_compatible_cpus_allowed_ptr,3807,units/3807.bc.gz,True,False,False,retained,e3c0a9609691658d4d4f9ec9d3c325f14a3a8029b4c2cf104bff04da0763c200,517322,dependency not compiled
+release_user_cpus_ptr,3805,units/3805.bc.gz,True,False,False,retained,169d7a97a754819dcd3ac5d4790d839ffd9dee823e09345e0d8155b1b8d97528,250126,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+remove_entity_load_avg,3925,units/3925.bc.gz,True,False,False,retained,6169ae329ed7e7fa85a9d9c9df067c81159853704c8a9217f67836eee33931ea,243914,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#"
+remove_wait_queue,4215,units/4215.bc.gz,True,False,False,retained,6efc37ccee6f3b41773a54458806a670d43b5caf2fea1fa233a38f46647039de,11028,other: pointer store: destination is not writable
+replenish_dl_entity,4104,units/4104.bc.gz,True,False,False,retained,1c0acfaaf164575880ac2ead64ebb2e702464c68dd34aa52a54282dcd61a041f,517203,other: # is ptr_sched_dl_entity invalid negative access: off=-#
+replenish_dl_new_period,4090,units/4090.bc.gz,True,False,False,retained,391dce2f7caa46f28f651ddd95379e17a997e19d6c1c8d6d9feef778cbea6145,503651,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+requeue_delayed_entity,3943,units/3943.bc.gz,True,False,False,retained,e09a8fdb02e0331bf4ad1ca988e10d45f66880820e9e5dd2fd7a3ab3e9e1364d,251839,other: # is ptr_sched_entity invalid negative access: off=-#
+requeue_task_rt,4039,units/4039.bc.gz,True,False,False,retained,1b428646d05db5198af91ad620152a9ff9f6504541f13b4c0adb99e00c8f4f7f,325733,pointer_provenance: # invalid mem access 'scalar'
+resched_cpu,3793,units/3793.bc.gz,True,True,False,retained,aaa844d9d3a54943a71e45924e8042c3585842f55ad2c4a2803b6d9b23dc1f40,439141,admitted
+resched_curr,3791,units/3791.bc.gz,True,False,False,retained,82d55f47c6f59d132473e89b652e27519f04d58746c8f72f81282d1e88806529,427388,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+resched_curr_lazy,3792,units/3792.bc.gz,True,False,False,retained,f27e74ea7ffe69df394f99136b12e9a60626722c9e30f3daa27a5ea2a94696a8,427399,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+resched_latency_warn,4307,units/4307.bc.gz,True,False,False,retained,fd75db24d09d7360981d4ae5d1411122c0a6b1033a86f7d8f1b83bbbd9d36f2a,163930,ownership: # must be referenced or trusted
+reweight_task_fair,3906,units/3906.bc.gz,True,True,False,retained,12445d74159ecb99e1b2e8cc0683344bb8944213f6a8983d1f7ee00ed611c918,332352,admitted
+rq_attach_root,4326,units/4326.bc.gz,True,False,False,retained,a946e73661fd5ef6eb45ef42faa903d0b2cda943b1984ac610c3f6b66a98d007,694052,dependency not compiled
+rq_offline_dl,4074,units/4074.bc.gz,True,False,False,retained,6773eee5a8e4cf788952035f73deb1cffd6b23107d2acef232013e87550b0bf1,221055,memory_alignment: misaligned access off (#; #)+# size #
+rq_offline_fair,3898,units/3898.bc.gz,True,True,True,retained,d2d60a3ced06f3d7ada88fbb80be797f7c78730b04b6ef34c59854033e81a9b8,218615,admitted
+rq_offline_rt,4025,units/4025.bc.gz,True,False,False,retained,01e7ba139b213078f150c37c0a96aea0b3838b9262e2b9a70577127b344e2417,223250,other: pointer store: destination is not writable
+rq_online_dl,4073,units/4073.bc.gz,True,False,False,retained,ee71aa1c60f7b27d974814514a6a2aac36a3d143e2cbcd1d8fee9354c73b0126,221404,memory_alignment: misaligned access off (#; #)+# size #
+rq_online_fair,3897,units/3897.bc.gz,True,True,True,retained,d06215a54ea46bcd746b1d56229313be4c6bad87c8f88e39bbef617d72fd30ae,218608,admitted
+rq_online_rt,4024,units/4024.bc.gz,True,False,False,retained,969ee411a0959546a9619f7a7579a0eb6909c43345d7688a0dbe5ee8638c6f0d,222094,memory_alignment: misaligned access off (#; #)+# size #
+rt_mutex_post_schedule,3849,units/3849.bc.gz,True,True,False,retained,a02df9aacdc8e419c85e5189a2d9578a4eac406075089954565e6100c1126815,214166,admitted
+rt_mutex_pre_schedule,3847,units/3847.bc.gz,True,True,False,retained,716ff5d1613d1739eac58e923cff52ab5ba5ef6e1ee0f5334b4c6740cb09eec2,214276,admitted
+rt_mutex_schedule,3848,units/3848.bc.gz,True,False,False,retained,8581804b4f52747e7f961830e853d924ac2ce441172b7556a16fb9e30e9246ee,209161,dependency not compiled
+rt_mutex_setprio,3850,units/3850.bc.gz,True,False,False,retained,467d0ec23bc845400345cd0f32543aa333022e235036c9043c3acd47a7ea9548,605973,btf_prototype: arg## fixed memory cannot erase typed write authority
+rt_task_fits_capacity,4013,units/4013.bc.gz,True,True,True,retained,44d61944fdd3c8d44c4247484e578348ff3f1f295f9ec80a6ba55f7a5f16b4b9,217660,admitted
+rto_next_cpu,4008,units/4008.bc.gz,True,True,False,retained,ce2fc89998c63fdbeb4d1dbbb46b6a9f7ae6bff76d149b55ae28083a814dfa61,221960,admitted
+rto_push_irq_work_func,4006,units/4006.bc.gz,True,False,False,retained,cf12ebc20c2b90074518f6403e3ad8572e75c9a13fd420c40c22367582994500,596416,"memory_bounds: invalid access to memory, mem_size=# off=# size=#"
+running_clock,4295,units/4295.bc.gz,True,True,False,retained,e6348bd5b89e1068e44da418c2e22a0d10df114d8d569fe9385bbf427f9d834b,6162,admitted
+sched_balance_find_dst_cpu,3926,units/3926.bc.gz,True,False,False,retained,117786af53e895b0260dd0b30b1420466c14d0f3e986fa26cc8d984931f966eb,348279,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+sched_balance_rq,3931,units/3931.bc.gz,False,False,False,not_compiled,,0,codegen: BPF stack limit exceeded
+sched_balance_softirq,3959,units/3959.bc.gz,True,False,False,retained,987d45556aa1cb0e78b70c07793bd761861e92a2122d1cd2a57d57a103437d7e,700878,dependency not compiled
+sched_balance_trigger,3955,units/3955.bc.gz,True,True,False,retained,6e4e29b2a8fcc7c54ff6d452acc931dc108c9867e0508bfa85493562d557fd41,217191,admitted
+sched_cancel_fork,3822,units/3822.bc.gz,True,True,True,retained,cabdbd68d96fe32fdf01d2dce6a383851cc351d4dcdf0b733f85d8b9e6d336a6,248345,admitted
+sched_cgroup_fork,3821,units/3821.bc.gz,True,True,False,retained,29e67ca6c389fc5753285091880ccfa9366a5e61acdb1df7cee6acd901609458,260605,admitted
+sched_change_begin,3741,units/3741.bc.gz,True,False,False,retained,f9da7a1b82e5cd329b0e533175bc0530024fd63828c99e2c4cfcf3e27844c504,444473,pointer_provenance: # invalid mem access 'scalar'
+sched_change_end,3742,units/3742.bc.gz,True,False,False,retained,f0a2e39877a3661e7dcd55b59d305972c82f672c19cf0faefdcc46072c3c4c1d,444242,pointer_provenance: # invalid mem access 'scalar'
+sched_clock_cpu,4214,units/4214.bc.gz,True,True,False,retained,5dabc803f74612a61b7c97934acd0f08e5b03b4fedf81e56958113a1d6dee0e7,16269,admitted
+sched_clock_idle_sleep_event,4213,units/4213.bc.gz,True,True,False,retained,f172b81ac7b6a2894b6d850beb597f709ce078fdb098718359262461f0a53579,7255,admitted
+sched_clock_idle_wakeup_event,4211,units/4211.bc.gz,True,True,False,retained,7f4dffbd21e2763fa37d54bfd5e9b5ea01d0bca167def0c3d347d48174e849c1,9043,admitted
+sched_clock_init,4292,units/4292.bc.gz,True,True,False,retained,0fc20f209ec9775dee9e955e45be31297e172cc2f60a00ced6e0c918ef30b0fa,9838,admitted
+sched_clock_init_late,4286,units/4286.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_clock_stable,4289,units/4289.bc.gz,True,True,True,retained,8413aab6d04290e9badbfe6f662be9ba34b5a4fdf5033c4de77dd0049f34842c,6802,admitted
+sched_clock_tick,4212,units/4212.bc.gz,True,True,False,retained,fdf6be10b81b0aec476207f98bf70df5233fd43ccaddf49cbf864175920a6cf5,11665,admitted
+sched_clock_tick_stable,4294,units/4294.bc.gz,True,True,False,retained,8ca29ffb2027d85f3d04a3fb1d0af3355108e01a45940a887874ae8cc8da3afc,7651,admitted
+sched_cpu_activate,3861,units/3861.bc.gz,True,False,False,retained,241436fced0d51e90fa0828cf77f6b609b0d197d504d2da1c3469b3d847e1cda,445212,dependency not compiled
+sched_cpu_deactivate,3863,units/3863.bc.gz,True,False,False,retained,bd03ecafb513b5f402bf20e4800a6670efa73bf1c239835f04d37144a13dca48,444795,dependency not compiled
+sched_cpu_dying,3866,units/3866.bc.gz,True,False,False,retained,d7a35f12228178343c7c11fcb47ced8f568bfbc8a301261a1025e576b90c127e,670691,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+sched_cpu_starting,3864,units/3864.bc.gz,True,True,False,retained,864d6e05a643c35320132ae92673e7dada0e8dcc9f1911e7b8637f3328b8323a,157451,admitted
+sched_cpu_util,3951,units/3951.bc.gz,True,True,False,retained,de5f65c0d242e43a8bb47faba6bc89f7297987b9bd8e7198828b6c530489c008,325082,admitted
+sched_cpu_wait_empty,3865,units/3865.bc.gz,True,False,False,retained,96efb0e21478660364c075821f9306bee19c44ab1c5eb6296420b2ef240d648d,705255,dependency not compiled
+sched_debug_setup,4183,units/4183.bc.gz,True,True,True,retained,e06c0cca7f8c9d4d1bf9137d33122a8f79f3d42d16b9146b7385ca762499a0d7,6405,admitted
+sched_dl_do_global,3994,units/3994.bc.gz,True,False,False,retained,3c101b8d357f6b398c4e0c6365009d3bd0b136c07623614863d435400a99e38f,248520,other: pointer store: destination is not writable
+sched_dl_global_validate,3993,units/3993.bc.gz,True,False,False,retained,c02e41e7463a5b95eab7965a80e400632858bab1b96cd0844c0109981eae781d,248085,other: pointer store: destination is not writable
+sched_dl_overflow,3971,units/3971.bc.gz,True,False,False,retained,2a75b3e0d7d622f228dc1cbe83f4e939dfe51e48e5ef92871d049ce7a3bbd195,528539,ownership: # must be referenced or trusted
+sched_domains_mutex_lock,4324,units/4324.bc.gz,True,True,False,retained,032ea89757a53aa817f8e44ab6015ab63e8031a0fc24832bb58af2f032b2fe6d,184078,admitted
+sched_domains_mutex_unlock,4325,units/4325.bc.gz,True,True,False,retained,24b94f8c1fb6877d8b7dca8f2c06b72f2a0eaa10564e2d8a536c0750664a3ef0,184161,admitted
+sched_exec,3839,units/3839.bc.gz,True,False,False,retained,406dc256bb33bd28448f9fe2654333172ae77ed0847e084bfe2347b7f6d58ab0,220102,other: arg1 expected pointer to func
+sched_fork,3819,units/3819.bc.gz,True,False,False,retained,4c3f663d497d88930b1e7a9f11015c775f3eb99231c6a144d525b405dbb9ffc1,652831,btf_prototype: arg## fixed memory cannot erase typed write authority
+sched_get_rd,4328,units/4328.bc.gz,True,True,True,retained,c4c6668965cab063c9b0cb73860d96660893602b1a2a424d831818842dde729a,216265,admitted
+sched_getaffinity,4166,units/4166.bc.gz,True,False,False,retained,2ef58079f67da777374ea52f8770a4a51e7a62fabef65466c8dd6d1318bb282d,211181,btf_prototype: arg## fixed memory cannot erase typed write authority
+sched_idle_set_state,3996,units/3996.bc.gz,True,False,False,retained,36382109e275d76ca9f8a20a55e3ec2619a25fed8fa29658f6f6a0f5d3003434,219406,btf_prototype: arg## fixed memory cannot erase typed write authority
+sched_init,3869,units/3869.bc.gz,True,False,False,retained,19b9cc2412fbeba0e357535c547e665aea4eb9442c2f3eab25d768076838ea1b,1036111,dependency not compiled
+sched_init_debug,4263,units/4263.bc.gz,True,False,False,retained,683a9a8056d36e143e8376e00cf3db480630b1cf8efd77652e80f276c213f3fd,274901,other: pointer store: immediate is not a nullable null pointer
+sched_init_dl_servers,4124,units/4124.bc.gz,True,False,False,retained,e41d158c425d2ae758b175b63a10625ff9b68dbbeddde0ca80fa83de0a9c28c3,610187,no_diagnostic
+sched_init_domains,4344,units/4344.bc.gz,True,False,False,retained,368bc7df5806010346c746afb0e6b03cb777132c14d977d2e8a04db6f54ed214,89900,dependency not compiled
+sched_init_granularity,3875,units/3875.bc.gz,True,True,True,retained,52a653b8e7f23c70fa5265714bb43ebc9dee88793fca61776262d7ec798e39a3,8204,admitted
+sched_init_smp,3867,units/3867.bc.gz,True,False,False,retained,cd66111bf700d3450a8d95301c37151380bda91a79125aceefea9adbcc25cf2d,513537,dependency not compiled
+sched_post_fork,3823,units/3823.bc.gz,True,True,True,retained,bff66b48356965ad3a4322c1ee287f244090e334bc7b672cce9e27688574cbc6,248338,admitted
+sched_put_rd,4329,units/4329.bc.gz,True,False,False,retained,17a7cbfd18c87d5a46b0c55bc17394d5d8b5311f2e38a5e6659a12e37b362b24,217736,pointer_provenance: # invalid mem access '<symbol>'
+sched_rr_handler,3992,units/3992.bc.gz,True,False,False,retained,4e9aace44de4e7cac6e5ffe8a9ecaba1283b241402e2afd99974745e1b460b29,190215,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+sched_rt_handler,3991,units/3991.bc.gz,True,False,False,retained,091d461236f2db8abd917ccb7c3c6a743a1c1e8c7017b12285a2a05d8a7585a1,191944,dependency not compiled
+sched_set_fifo,3977,units/3977.bc.gz,True,True,False,retained,c59a21a0e2b670075d76b35bcac771c613e97270353c5b7a50dd1e9e1e47308b,215390,admitted
+sched_set_fifo_low,3975,units/3975.bc.gz,True,True,False,retained,f5808c7dd90fa67274194c00323410c4a1c3e8e222b6041a632c99d47373d45a,215476,admitted
+sched_set_fifo_secondary,4152,units/4152.bc.gz,True,True,False,retained,de795aa1c81899c7e2af4375857d5ed2634096c5d4f2f0f06edbea7e650dea1d,215411,admitted
+sched_set_normal,3974,units/3974.bc.gz,True,False,False,retained,012187d73f1c5741cf9986d0ea401d8497447a63765479a30bc7ac06a667994f,216655,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+sched_set_stop_task,3808,units/3808.bc.gz,True,False,False,retained,9606b068e8d3b15a6e304e3b380d4a4284825571cf246611ef625b602fe839d2,501131,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #
+sched_setaffinity,4164,units/4164.bc.gz,True,False,False,retained,5c2684bfec1fe7fbe23310ae6c3473b885b2d8eb199ec21806abdf9df8c24bd5,686895,dependency not compiled
+sched_setattr,4150,units/4150.bc.gz,True,False,False,retained,4e5cbde53762c044c522e90369561fcefa547ce15da6c4a61e386662b52ea528,216183,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+sched_setattr_nocheck,3966,units/3966.bc.gz,True,False,False,retained,71eadb1a2fcf1472ecdb4b5c9702582676e46e2b1db223e3c566b6bb8f2e70fc,216208,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+sched_setscheduler,4149,units/4149.bc.gz,True,True,False,retained,7549d67950621c2dc06b9db9420320a6cba922ff10a1cf25d8f62d013def9af6,215583,admitted
+sched_setscheduler_nocheck,4151,units/4151.bc.gz,True,True,False,retained,9e70e1a0cc761ba0c3bfd6590634713e102ebd62fc9642b46c1ccc309c533748,215599,admitted
+sched_show_task,3766,units/3766.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_task_on_rq,3795,units/3795.bc.gz,True,True,False,retained,c058e1baa643e151ddfeead90a3f11ba8856dad4e1e6ebec36ae7d0159924209,249817,admitted
+sched_tick,3841,units/3841.bc.gz,True,False,False,retained,fb4a7c3f9308378c9c1759664cd7812e8368f407745ec139b00628eae200f476,754465,ownership: # must be referenced or trusted
+sched_ttwu_pending,3810,units/3810.bc.gz,True,False,False,retained,acc7cd28e01fc16ffac159be6c95fadc1d133db001ea8dfba878094472a86be3,437701,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+sched_update_asym_prefer_cpu,4333,units/4333.bc.gz,True,False,False,retained,645b2b9ad6acb0f8f81bfc1cda4990f3cccb964237bae82562426836dc9b7066,163442,other: pointer store: destination is not writable
+sched_update_scaling,3882,units/3882.bc.gz,True,True,True,retained,cf9836a971b7dcb278580c9ea84a92763970c3d1a6fb37a3ce3ce54afc9e6394,8165,admitted
+sched_use_asym_prio,3933,units/3933.bc.gz,True,True,False,retained,08b7eb221d44939598ef15ce37382075e1efa137b2d8859af10fe638b14031a9,244902,admitted
+schedule,3756,units/3756.bc.gz,True,False,False,retained,7d03a2dd863827ca8f9ea767d71a0897211cf4d73aab217e587f11df027b86c6,217357,dependency not compiled
+schedule_idle,3843,units/3843.bc.gz,True,False,False,retained,f74aa772e449f6ef1333660a91b60bd4ba21a38694d29ff8af74590ad562e6b6,207904,dependency not compiled
+schedule_preempt_disabled,3844,units/3844.bc.gz,True,False,False,retained,c69b76e267c43c084511ae4ed4ff17184452847aead2343df04c5b17e8421cd5,7890,dependency not compiled
+schedule_tail,3833,units/3833.bc.gz,True,False,False,retained,da2579485c8cdb9e3bc939508f0c58cfd3ac0cd1bb32bfc422d07238ad22f22c,420922,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+sd_degenerate,4348,units/4348.bc.gz,True,True,False,retained,0652ced1bd30950145729c46794cee1ef65693fe271d23bad93d093e8171ed4d,11177,admitted
+select_fallback_rq,3739,units/3739.bc.gz,True,False,False,retained,58c893211e2303ca19af8718f8510c06dea066a610266fca20d727de5709953a,307925,ownership: # must be referenced or trusted
+select_idle_core,3928,units/3928.bc.gz,True,True,False,retained,17e52889be0cf17627d82520f7e0e637446270b0b4ae09820fd8427ba606c6d1,327819,admitted
+select_task_rq,3734,units/3734.bc.gz,True,False,False,retained,b6fd913ae527f666641f9c8c1583bcd21c6bc964a982eb916f5ee06618a4ff78,491098,pointer_provenance: # invalid mem access 'scalar'
+select_task_rq_dl,4069,units/4069.bc.gz,True,True,False,retained,fa940e7f73fba0344980ecd5518b998978c81de77ad7daf6e20a4c3a173610a3,515329,admitted
+select_task_rq_fair,3894,units/3894.bc.gz,True,False,False,retained,0d4ae120024bd41aa5788e646754dd6fb062f887c0cac1a635c58be8d48e4be9,607903,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)"
+select_task_rq_idle,4177,units/4177.bc.gz,True,True,False,retained,3fe5fff9a9371b00ae69a37a5e46e9745a3538690f3ac3492af12c159503ad2f,218617,admitted
+select_task_rq_rt,4022,units/4022.bc.gz,True,True,False,retained,1367a9b4fc3ca21a28f98d2c2bf0ba17629f1a16b483c496e536eef0b92b816b,512138,admitted
+select_task_rq_stop,4364,units/4364.bc.gz,True,True,False,retained,3b120478c5f14d8a08b555ba4ca43d728ca2d8074966dedfdf2eb4a6f0c9cb10,215935,admitted
+set_cpus_allowed_common,3803,units/3803.bc.gz,True,False,False,retained,87bd44eebf565402baf73573a23ae5dcc92c3e55ea28d96c2990c9a5c583f265,251753,other: pointer store: nullable value for nonnull field
+set_cpus_allowed_dl,4072,units/4072.bc.gz,True,False,False,retained,347a630cacaa981c7c35ffbc207cc1da9ce0f216718ecdf31ff81a3f42d8de13,614658,ownership: # must be referenced or trusted
+set_cpus_allowed_fair,3896,units/3896.bc.gz,True,False,False,retained,470cc3b55558427cf3bf8e059b8d529d5b3ae8f69041c3066ac30af41252b3b0,498282,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+set_cpus_allowed_force,3740,units/3740.bc.gz,True,False,False,retained,319272c73f4db36bfd738297d4707bd4bb9b494df564357ed2ab520c0efe3518,444441,pointer_provenance: # invalid mem access 'scalar'
+set_cpus_allowed_ptr,3748,units/3748.bc.gz,True,False,False,retained,2833272a9bab72f96b5d54f17f017f7a412bcd6b109a7b1ce4b0ec5b48df62dc,429736,dependency not compiled
+set_load_weight,3794,units/3794.bc.gz,True,False,False,retained,f900401fbb0af5c60a57b700f5a5f239ab17431b459dd55ee6d6e473444b1665,262310,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed
+set_next_task_dl,4068,units/4068.bc.gz,True,False,False,retained,d913d3af5380b69a33b050095f3cb94790387ca8e4456dff6f44aa1b4f50c47a,501850,global_linkage: callback function not static
+set_next_task_fair,3893,units/3893.bc.gz,True,False,False,retained,b1d94287a56bdb7d644aedc139ec2fd5b785e3678f424c00acd8bf14a49b9115,341256,ownership: # must be referenced or trusted
+set_next_task_idle,4176,units/4176.bc.gz,True,True,False,retained,c9c0a771f1f95bc19b7fb083699b6e7773d10a8ac4d9b0211ac5e7ed87fd8eae,302615,admitted
+set_next_task_rt,4021,units/4021.bc.gz,True,False,False,retained,995a18ae2b6c1d57537c9ade59162ac187c11afdbb304bd51e598f2f710c9f36,502167,global_linkage: callback function not static
+set_next_task_stop,4363,units/4363.bc.gz,True,True,False,retained,a711f684ef65f03352ab9f08df5daa62996a385645fe25609a44a5e02266a42f,217318,admitted
+set_preempt_buddy,3940,units/3940.bc.gz,True,False,False,retained,ddf70f244324c1842a1fcee8a925b50e336f1777d547557e709691ebadffb509,242492,"memory_bounds: invalid access to memory, mem_size=# off=# size=#"
+set_rq_offline,3860,units/3860.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_rq_online,3859,units/3859.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+set_sched_topology,4341,units/4341.bc.gz,True,True,True,retained,00752cf770150ca4e297b8e9d7cdc4611b6e7a569a71922729cbe452ae4d514a,10065,admitted
+set_task_cpu,3735,units/3735.bc.gz,True,True,False,retained,4c448f17a2c94ca0115d4ee5237ce6b0516ed1ad1333b07b9090107eb554bbed,522561,admitted
+set_task_max_allowed_capacity,3919,units/3919.bc.gz,True,False,False,retained,a352ec3240fccc82260175ceba959e642430021b32a0933d63e31c4efb5d93ff,222242,memory_bounds: access beyond BTF type bounds
+set_user_nice,3965,units/3965.bc.gz,True,False,False,retained,ac114d2e83ccf0d0c2971c1cdf57fa2a80a4de416d4681b87218c1656d3e8ff1,511266,btf_prototype: arg## fixed memory cannot erase typed write authority
+setup_new_dl_entity,4105,units/4105.bc.gz,True,False,False,retained,307d18f61487af25460bfbad20592d231e512b6069cd0d3cbaebeed3df75759d,508459,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#"
+setup_proxy_exec,3686,units/3686.bc.gz,True,False,False,retained,72c4b53937d8a39bd0bb8b8b131e702f1678c4630dda0decf9d08770e7679e76,9127,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+setup_relax_domain_level,4182,units/4182.bc.gz,True,False,False,retained,827b0957203a24327d0734766eeeae87c8b493dcefb702a16b3301c7d7a261f4,10400,other: # type=scalar expected=fp
+setup_resched_latency_warn_ms,3685,units/3685.bc.gz,True,False,False,retained,966a43b8ecc37dd32116f8580397fa18ee3f750f822bb6b178f043be4cee1352,10838,other: # type=scalar expected=fp
+setup_sched_thermal_decay_shift,3873,units/3873.bc.gz,True,False,False,retained,17b8b24b13921ed7dd330df356f5fbd624b01cd448283f6edb8b3457683ea3a7,9127,pointer_provenance: Possibly NULL pointer passed to trusted arg2
+show_state_filter,3855,units/3855.bc.gz,True,False,False,retained,06c64b0c97062c5bbac31d0ce48d0d073c4ca715a8b6422dea6b34d43167702f,487428,dependency not compiled
+single_task_running,3747,units/3747.bc.gz,True,True,False,retained,0deac5c508e622cf4bbcb2501126553dbd229c8cf97a5261dbf4c86aaf8e88aa,7340,admitted
+splice_balance_callbacks,3827,units/3827.bc.gz,True,False,False,retained,51200eb6a8b603e67c897fc65343c4dbae723556b272a80bc58e498e460320f1,247562,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_)
+start_dl_timer,4086,units/4086.bc.gz,True,False,False,retained,5ef03d72960f84a6eeef4d2771839933ec3048bd4a4a4d2a12dbf4e3270bc3c7,331986,other: # is ptr_sched_dl_entity invalid negative access: off=-#
+sugov_effective_cpu_perf,4297,units/4297.bc.gz,True,True,True,retained,55f77f9ff18d7403b2407b02c6d50199a15240c3f3073fa36ece64cc938f5e99,6582,admitted
+sugov_exit,4267,units/4267.bc.gz,True,False,False,retained,99810e04a233617df25fd40264bcc3e4d5238e44a8d74a1fdcf49f5e1fd3dd7f,647348,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+sugov_get_util,4277,units/4277.bc.gz,True,True,False,retained,84fc0b6c5bfb657a3eb0a10059533e4e2bf6046938cf99796122f2012d11e59b,303688,admitted
+sugov_init,4266,units/4266.bc.gz,True,False,False,retained,2b92cc511d2b83b1bd3e2d4122e39268b2ff750a8959163c0daaa87fd92f69fc,1313510,dependency not compiled
+sugov_iowait_apply,4276,units/4276.bc.gz,True,True,False,retained,5b5902e3e488110d875b8635f7e1d13566508245588aa57da5e89e3eb36fb3ba,221801,admitted
+sugov_iowait_boost,4274,units/4274.bc.gz,True,True,False,retained,f54906fa271af169ab0a8f007068e7f9993d8d21813388a6f257b3eff4d7c411,218392,admitted
+sugov_irq_work,4281,units/4281.bc.gz,True,False,False,retained,23df42ea06dbe7187f223463fc6478c63d0e977d65eb8d3a81be6868368e4c7d,260802,ownership: # must be referenced or trusted
+sugov_is_governor,4299,units/4299.bc.gz,True,True,False,retained,c6da1f0b91a81c3527af8ba1c2b7cc9511a8f70292f5b3f6634ae543ae97344a,217457,admitted
+sugov_kthread_stop,4279,units/4279.bc.gz,True,False,False,retained,7f8af814fb2eeeea289563e073f2485fb111bb331a4879434d5e3531d56d38ae,272398,ownership: # must be referenced or trusted
+sugov_limits,4270,units/4270.bc.gz,True,False,False,retained,dc0ebeecaf5589f68fe211c43800eda9097bc1fd72c6a1a5dbd208b002af7a80,438201,other: # cannot write into rdonly_untrusted_mem
+sugov_should_update_freq,4275,units/4275.bc.gz,True,False,False,retained,b5df082f40d3ec46bcd33b282255703d663bd5a9e053182efa4eb78735369901,224281,"other: # is ptr_cpufreq_policy invalid variable offset: off=#, var_off=(#; #)"
+sugov_start,4268,units/4268.bc.gz,True,False,False,retained,7480b7e5b92bcf4061f9f057c47f3834bab0bc4bc6b1133d283693d5fbe11896,229085,other: # cannot write into rdonly_untrusted_mem
+sugov_stop,4269,units/4269.bc.gz,True,False,False,retained,9703c464df7ac1d858aac9c122ea446a0dcdcac05a3189eaf0a55d979570aa6a,284194,btf_prototype: native argument pointee must be scalar or a scalar-only struct
+sugov_tunables_free,4282,units/4282.bc.gz,True,False,False,retained,21492cfe18451cdbdcfcd4911c3af2be9d7f3e48610cb702a23dbd2d191f0fac,216156,other: kernel function kfree args## pointer type UNKNOWN  is not supported
+sugov_update_shared,4272,units/4272.bc.gz,True,False,False,retained,da38a62745411ce22d1e7335bfcd6d9ba4288749afe1ba827bb5d66601bf8807,619546,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+sugov_update_single_freq,4271,units/4271.bc.gz,True,False,False,retained,7fbe008f1a546b01aa2fc8ede1c4631b0828d3a1397db7ed666104952da34709,616763,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+sugov_update_single_perf,4273,units/4273.bc.gz,True,False,False,retained,cb0ba5817ad7b9a8300cc608c6d73eab8f0bb61b4cc2787159c08ec14ffd40b5,602552,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+sugov_work,4280,units/4280.bc.gz,True,False,False,retained,2fcb89d60a75d934d4cc377dd9a6926412b6533b1a28bcb0c3cea46056cd5f56,435914,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+swake_up_all,4210,units/4210.bc.gz,True,False,False,retained,db34da9a4963b645423dc6e9ce84390674e2ac5e0d09b252a98e49a1bed918f0,518605,other: pointer store: destination is not writable
+swake_up_all_locked,4314,units/4314.bc.gz,True,False,False,retained,00239149d00d8ce28165b0330add9d7792add404f884787c62adff2b4cdf81b2,8749,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+swake_up_locked,4209,units/4209.bc.gz,True,False,False,retained,677c8dce154fff9414e271b0dcbb05cbb213e31014a61e968da59f9c2fb0fe3a,416751,other: # is ptr_list_head invalid negative access: off=-#
+swake_up_one,4208,units/4208.bc.gz,True,True,False,retained,643561ad2a0b73776562032078b97543b451228ea5867365c66bb16a1f8bb7d9,9631,admitted
+switched_from_dl,4078,units/4078.bc.gz,True,False,False,retained,db80e94162908db2f4b0088f1ac0e88219b94b6a08f55c6a79da6c32fed8fbb9,507471,ownership: # must be referenced or trusted
+switched_from_fair,3903,units/3903.bc.gz,True,False,False,retained,6d8eadb1dd1a9bf4ccf96436e90940a9fb442cfb8b5dfbf56becef10be22189c,330381,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+switched_from_rt,4027,units/4027.bc.gz,True,False,False,retained,1c3f0805f9ce6a78302510165053850c101f05a87f48aaa1f329ad26a0fc2380,503175,global_linkage: callback function not static
+switched_to_dl,4079,units/4079.bc.gz,True,False,False,retained,0c3b23f9ae7af71d3ffe4f627ba075709571b8c68a8960dee88fe3aacdac43fd,607284,global_linkage: callback function not static
+switched_to_fair,3904,units/3904.bc.gz,True,False,False,retained,71984a805e8b4db73e2cc8c0a98ff37aab51ae2d86537b9ed68ab52f6f21bdf3,605303,btf_prototype: arg## fixed memory cannot erase typed write authority
+switched_to_rt,4028,units/4028.bc.gz,True,False,False,retained,45b42535f77004c61bb0c2666ad27485e02073bc035857ca98f1018fa8eadead,603226,global_linkage: callback function not static
+switching_from_fair,3902,units/3902.bc.gz,True,False,False,retained,317e66a8876f226803063ff44352cf347cb070f7432847937d0579e5d4f44170,330881,pointer_provenance: # invalid mem access 'scalar'
+switching_to_idle,4179,units/4179.bc.gz,True,True,False,retained,fd9e18ad94b3a9be8c04c0fde55e36332fe8e8c61ce8611e81e7e6dfafc5302e,218180,admitted
+switching_to_stop,4366,units/4366.bc.gz,True,True,False,retained,8f1ade73ec425906fa047b350f5270fd38b2eff0bfbbbb5dacdee6312007af1c,212823,admitted
+sysrq_sched_debug_show,4304,units/4304.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+task_call_func,3816,units/3816.bc.gz,True,False,False,retained,58580355f2979702752cda636e1127869616fda49a737c79ceda8f9fcf79681b,258354,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+task_can_attach,3858,units/3858.bc.gz,True,True,False,retained,ba9976395b443040854bfbac455ff3428ea3f2e13aae152ec8189a2e4eb75bab,249742,admitted
+task_contending,4103,units/4103.bc.gz,True,False,False,retained,2a839a901cb079f55bbf9a9c540bdb08e2f5751ac471aa2702b1bf77cdc4233c,334067,other: # is ptr_sched_dl_entity invalid negative access: off=-#
+task_cputime_adjusted,3963,units/3963.bc.gz,True,False,False,retained,8a32351d3c9b6213bf262cbc0f62ab983eb537812f45e7e2e3aa23f2e63fdbd7,220338,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+task_curr,3800,units/3800.bc.gz,True,True,False,retained,9bc70e5accf37d072fe0328c279b8fe355badf46d20eb97d026a99c6957a7a48,252123,admitted
+task_dead_fair,3901,units/3901.bc.gz,True,False,False,retained,65ee01e7d36cfa213cf2b33b6c770c52ee665d7320a056f5b38e1047ba1d9009,502135,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+task_fork_dl,4077,units/4077.bc.gz,True,True,True,retained,b80dec4679329aa8894773d6662cb0033fb7ef46623dd99366186f9599bf66f6,217587,admitted
+task_fork_fair,3900,units/3900.bc.gz,True,False,False,retained,5b852814b6253ff5caae40e5a6b97abd58b3fe96da0a2473ba2cb97f0f573b5e,400088,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+task_non_contending,4092,units/4092.bc.gz,True,False,False,retained,17f6817d77ea827b8c30f613579620fd306f842ff8c6f3f6412e5702ed3d616d,342265,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+task_prio,4146,units/4146.bc.gz,True,True,False,retained,a202fb945921d1d1d2f0599d83892e2a58bc4b5483e19ef8fed8ec30e72d5aaf,219107,admitted
+task_rq_unlock,3755,units/3755.bc.gz,True,True,False,retained,5648ba68e67c25228e9e71a640c8c2bea0fd00bd473ee38a5ba6adbba13f3628,251217,admitted
+task_rq_unlock.4934,3970,units/3970.bc.gz,True,True,False,retained,760328d5112c1ff5b70f6da4b78ce58f25ac8dd2fd007c2396bcceb3d8362e16,221222,admitted
+task_sched_runtime,3840,units/3840.bc.gz,True,False,False,retained,ce414e3f761603207cdd2e1874373177083c9d4dacd1aa49b4876303e9f9ba0e,438431,pointer_provenance: # invalid mem access 'scalar'
+task_tick_dl,4076,units/4076.bc.gz,True,False,False,retained,3bd2341dbfd97d4212b2e4abe3d1f9a9b0de24c21c4b7a02ab4c29a216d40cdf,403298,btf_prototype: arg## fixed memory cannot erase typed write authority
+task_tick_fair,3899,units/3899.bc.gz,True,False,False,retained,3c5c45d6718fbf4e73afb3daa705b5153c0fa29576886bf052f65ffa2b018253,332772,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+task_tick_idle,4178,units/4178.bc.gz,True,False,False,retained,f94adc7219b2fc0baa6c56b04a3d1a2ba5c08f2683fa53c5836f2025985725ce,404381,other: pointer store: destination is not writable
+task_tick_rt,4026,units/4026.bc.gz,True,False,False,retained,e4826d89267a813b8c6fc3c281a549f00f313f19ea9969fb52005b1b31a9e206,766193,pointer_provenance: # invalid mem access 'scalar'
+task_tick_stop,4365,units/4365.bc.gz,True,True,True,retained,d938e4b7ab145456a605d1c2f6f6cb638bcf095227b218e95745aac53872bc8c,212420,admitted
+task_woken_dl,4071,units/4071.bc.gz,True,False,False,retained,81e83d0dea00a2115cbc4ce655189c984e9e313a0af5fbbe5724a0d030396a93,405635,btf_prototype: arg## fixed memory cannot erase typed write authority
+task_woken_rt,4023,units/4023.bc.gz,True,False,False,retained,8ea29931b171059fd86ce608f5b6e83d752c017dbf790d627c7fe879ed5a9029,405033,btf_prototype: arg## fixed memory cannot erase typed write authority
+tell_cpu_to_push,4033,units/4033.bc.gz,True,False,False,retained,904b6d4267223254a8b28547adc77d587ede8a83876b60a1b5598feb7758f0bc,493684,other: pointer store: destination is not writable
+thread_group_cputime,4112,units/4112.bc.gz,True,False,False,retained,b44cc02888ad86d1dffc15dac708f65428cd09652ea2c435211428fa60388663,568424,pointer_provenance: # invalid mem access 'scalar'
+thread_group_cputime_adjusted,4115,units/4115.bc.gz,True,False,False,retained,7f48c20d9f2262c5a5b073adeba4caa186fb34cad8ea840bcf52df748b10a41b,404229,btf_prototype: arg## fixed memory cannot erase typed write authority
+tl_cls_mask,4337,units/4337.bc.gz,True,False,False,retained,fd45b996e5edd0269e604fcd22b8850329c5112e4556c70e276b50c13498f3b7,10893,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+tl_mc_mask,4339,units/4339.bc.gz,True,False,False,retained,9c197033332860ae4078d12d296bdc5dce7c4d15d9813ffa1a48a0f2257a4e07,10887,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+tl_pkg_mask,4340,units/4340.bc.gz,True,False,False,retained,049c6682832d69a20273bed54b9ea25058e090d3023554ad4cde72696b3bc8dc,9518,global_linkage: load succeeded without independent global-root prototype verification
+tl_smt_mask,4335,units/4335.bc.gz,True,False,False,retained,0092002c15959440301267e44cc14844120ffb4eda6d99d791d5b09d0c84aa79,10706,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+to_ratio,3824,units/3824.bc.gz,True,True,True,retained,e009ef0e514ce510c18d7b33970d415ced8a5174c7ba5282abaeabf1f5078f89,6350,admitted
+trace_cpu_idle,3985,units/3985.bc.gz,True,True,False,retained,d771f0677a573a9505d5bde01b54e6a8fcd5847df265701f183b23eb9af31026,124548,admitted
+trace_event_raw_event_ipi_send_cpu,3597,units/3597.bc.gz,True,False,False,retained,9477efdf2f2bea840e1e8add48a939398b2d041b225060ffd742cef65b698a52,389929,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_ipi_send_cpumask,3595,units/3595.bc.gz,True,False,False,retained,e996debdfaf685e66ac5bf7aa3541ac5414f8e96608ec9741bae5bf0277b220e,395720,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_stop,3593,units/3593.bc.gz,True,False,False,retained,182dd684abf88b869e98be8adb71351e18545961aad5676801b0c01cf900c7d8,494336,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_stop_ret,3591,units/3591.bc.gz,True,False,False,retained,8a891e500dedbf5e0f7ea1f2e4b4c94ed2b057fe41a6750e9077677f48a2c754,389699,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_work_execute_end,3589,units/3589.bc.gz,True,False,False,retained,c696912d6191fef5abf37a9f38ea4ba1638f13cfb9272073de15e1a19d610ee8,492528,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_work_execute_start,3587,units/3587.bc.gz,True,False,False,retained,1e0be4816d182605beaad9799f23b14c150e75cd95ec1178feefaa72162132f7,487648,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_work_queue_work,3585,units/3585.bc.gz,True,False,False,retained,98e03f0a162a422601999da77cdaf9923a01d5f8e77f4134831e5f901065470f,488617,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_migrate_task,3583,units/3583.bc.gz,True,False,False,retained,e487f43e969d2d1bddb92e14f072d178eb4ac43edf57d66e853efac5e7769850,494219,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_pi_setprio,3581,units/3581.bc.gz,True,False,False,retained,1c089fdd0ec600f69d83baaa355e3719594aff9188c2bb56cb31b233882585c3,495886,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_prepare_exec,3579,units/3579.bc.gz,True,False,False,retained,f4bb7455d4513e828d0e31bb29196ff9744acaaf691c39d2509a037d3270407d,497876,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_exec,3577,units/3577.bc.gz,True,False,False,retained,10c6457aabbae53896f3912855bfb1cb0efb61234b93382a66da6c49ed7275ca,496227,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_exit,3575,units/3575.bc.gz,True,False,False,retained,f83313da9f14d9a8c1f6b62a6f930c65695e6872cec707dc66ee6c91ae2a0b79,493635,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_fork,3573,units/3573.bc.gz,True,False,False,retained,ec87e5eff43a77ffd097cdb83499ba2b3af08022f9355e08092212d8301e1395,494700,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_template,3571,units/3571.bc.gz,True,False,False,retained,3e1b7a8d9fa78d522f482ac1512fabd04aa31b39fa6fe51007404a1b4b9962f8,493609,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_wait,3569,units/3569.bc.gz,True,False,False,retained,5e7bd93c85ff4c9c8a0c91881cb523ed61a56971ec0337183e7d59c5e99c7ca3,544041,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_stat_runtime,3567,units/3567.bc.gz,True,False,False,retained,69530c457314055f12344d6f59240498013e27fe41de2246f52b0ba861aab3e7,493779,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_switch,3565,units/3565.bc.gz,True,False,False,retained,a768a8627cd25999dbab5636551e8ff9562e4666dab86524683cd6b24ea6f12a,550567,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_wake_idle_without_ipi,3563,units/3563.bc.gz,True,False,False,retained,eb7fb2f0435d107be62b7ecb66bcf2ff3a0396730946133b3e32f3d15a725bed,389557,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_wakeup_template,3561,units/3561.bc.gz,True,False,False,retained,c922db6cbec7dc3971aeb2ddb51cc1e78a2775b9aaea762a2fe2e99b3b2bb0b4,493735,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_raw_output_ipi_send_cpu,3560,units/3560.bc.gz,True,False,False,retained,a8d60ac0e560a20e18f695b68625581b618e49cb47e5a074bd7faa93a7fb4d83,413793,memory_bounds: access beyond BTF type bounds
+trace_raw_output_ipi_send_cpumask,3559,units/3559.bc.gz,True,False,False,retained,15aeba3ed9b820e712bbdeea95f8ef405a2cf57c83bb3077694867a8bcc5a671,414569,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported
+trace_raw_output_sched_kthread_stop,3558,units/3558.bc.gz,True,False,False,retained,d30c28d3309e369f23b7df018691118c14cf0fb72980609ecd426a25b0d78bad,413775,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_kthread_stop_ret,3557,units/3557.bc.gz,True,False,False,retained,28e5eabc099dcf947f68fe5e8506c54e805f63ba89ebd3c7fe1e5f572e6b45a6,413500,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_kthread_work_execute_end,3556,units/3556.bc.gz,True,False,False,retained,8dfa9a2524edd1142a8b13deba065e4043c5b54929c370162da9b8635ebb147d,412934,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_kthread_work_execute_start,3555,units/3555.bc.gz,True,False,False,retained,5435e25677661086eb5f1f585261d1035f99def4419ba0ca4918ddd10115db98,412943,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_kthread_work_queue_work,3554,units/3554.bc.gz,True,False,False,retained,6e7bdf2800acea8f75e7dd08e6e0b134d1e6efadfb41bd1568ef391a33948ef8,412956,memory_bounds: access beyond BTF type bounds
+trace_raw_output_sched_migrate_task,3553,units/3553.bc.gz,True,False,False,retained,2c749604545d0d52d2da11336ba1e8d3a61a94d80767e405ddd43feae347fbcb,414154,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_pi_setprio,3552,units/3552.bc.gz,True,False,False,retained,c62d238befa8b47259dc1e59fcaa043f0b87d8f96bdf6e2cf779a096ba7b96b3,413983,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_prepare_exec,3551,units/3551.bc.gz,True,False,False,retained,c2eca377c7d368e9e3565a9105a54a5eeef3c1ae6fe5acc42b43b41361e68843,413965,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_exec,3550,units/3550.bc.gz,True,False,False,retained,a87b99e4f61927835f4ecaba03bbda16841b5070926e6515ea1d2fa6f3254bf9,413687,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_exit,3549,units/3549.bc.gz,True,False,False,retained,03f40d77f7363f8568e80f9d2d92683a6b2072e5261f6fc363b3d4fc5998fe5f,414840,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_fork,3548,units/3548.bc.gz,True,False,False,retained,251e000524561a46332156e999ac50a357a1683b7c16408c787a3daf569ac932,414042,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_template,3544,units/3544.bc.gz,True,False,False,retained,0cc1779878d7ef4774ec2e5dc474572c0b6d355dc4bec1492448092a7f48f69f,413903,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_process_wait,3547,units/3547.bc.gz,True,False,False,retained,06c209d0dc6642a297e13df74ba1f08b1066eca454abe4e440004495777ae3ad,413887,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_stat_runtime,3546,units/3546.bc.gz,True,False,False,retained,42078c83bdd20ec2032afe22503ebe246656d22968c0f8ff2d63664725fa057b,413857,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_switch,3545,units/3545.bc.gz,True,False,False,retained,3bfd5fb7b37b3afe1dd651778c0a155c7f00d2f99699ed4d2d147c82f28ca37b,428280,"memory_bounds: invalid access to memory, mem_size=# off=# size=#"
+trace_raw_output_sched_wake_idle_without_ipi,3543,units/3543.bc.gz,True,False,False,retained,ecd699f918ea48eb2c8cbc5981a6bad71a1cc5daf8a26f852ffb9d12e070383f,413641,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+trace_raw_output_sched_wakeup_template,3542,units/3542.bc.gz,True,False,False,retained,117f7ab2039b5bde53b50f26752ed5c318145a7cb37f1a12bb750810d33725bd,413950,"memory_write_authority: write into map forbidden, value_size=# off=# size=#"
+try_to_wake_up,3727,units/3727.bc.gz,True,False,False,retained,09b1276781895b011bc29a53b7ecb2e67c469b59f9332b0fd74aac381647758c,503704,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+try_wait_for_completion,4207,units/4207.bc.gz,True,True,False,retained,7fc47e8b08f72145a4bbbb5d552bd684b492c9cf7505dd340794791ffbf532bb,9941,admitted
+ttwu_do_activate,3736,units/3736.bc.gz,True,False,False,retained,ca51bb3e66f3b1a9ed9ac882baa924746ad1756d15ffbc4f78fc02afb437bafd,439428,btf_prototype: arg## fixed memory cannot erase typed write authority
+ttwu_queue_wakelist,3733,units/3733.bc.gz,True,True,False,retained,f097bdabac6e6a86d1216a40e7d0c0a52e36daa635a183b7a2eb05a0309702b0,337459,admitted
+unregister_rt_sched_group,4003,units/4003.bc.gz,True,True,True,retained,edcf05d83937762204b1cb18c74097c898ea3f10a376cc371f6d996df5a2ff7d,5988,admitted
+update_cfs_rq_load_avg,3921,units/3921.bc.gz,True,True,False,retained,dd7c34dba9956a06f7712581ca04cacda28d698b5b993f361e8fc120866c85dd,17428,admitted
+update_curr,3909,units/3909.bc.gz,True,False,False,retained,54076e61501e2969577ad17448c43b87ff9c65e9debb3052a690ffa073f4c088,775093,other: negative offset trusted_ptr_ ptr # off=-# disallowed
+update_curr_common,3945,units/3945.bc.gz,True,False,False,retained,609a5629dcae5c03d43058aec3d02b7a8c577286282b431a6b05ba2687096896,401742,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+update_curr_dl,4082,units/4082.bc.gz,True,False,False,retained,4cebddbc3185e133a56ceca8e3105543ecc0e8a4fc492ca1a6fd332893afb4e5,573371,pointer_provenance: # invalid mem access 'scalar'
+update_curr_dl_se,4083,units/4083.bc.gz,True,False,False,retained,0f04bd934e83ab87d4cdf57bd0f8fc93665c47c7baeefe1e573e2c7b3d0495c7,609653,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+update_curr_fair,3908,units/3908.bc.gz,True,True,False,retained,e4b1335de970e572ff46aa3dd3047e940f7974da1d9277b8dc919e1197adea19,326373,admitted
+update_curr_idle,4181,units/4181.bc.gz,True,False,False,retained,2f55596cd08eb3fafa9eb28b2b23c8afb3a43dd270435a9283aa7548708437f7,403760,other: pointer store: destination is not writable
+update_curr_rt,4031,units/4031.bc.gz,True,False,False,retained,3addcc1618e838c7718e9db08ff2bfda162caf361a5a0f18fb4c2aab80ded576,574738,pointer_provenance: # invalid mem access 'scalar'
+update_curr_stop,4368,units/4368.bc.gz,True,True,True,retained,c61a2056d14d4081f79cd7e33552a283fa1e45cb9f0ca0055d278d5e2a678515,215036,admitted
+update_deadline,3911,units/3911.bc.gz,True,False,False,retained,192b9659ca39414aebd2159a883501f9c0ca4c53b251de95d798dc7e5a578934,12199,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+update_dl_rq_load_avg,4058,units/4058.bc.gz,True,False,False,retained,b2d28ccc38d07c8954a670f3140eec5e62a66b2edaf83eba6e2abd5404285f08,508118,"other: # is ptr___btf_global_storage_7553 invalid variable offset: off=#, var_off=(#; #)"
+update_group_capacity,3932,units/3932.bc.gz,True,False,False,retained,76cd1ba73de9192c52f07a12dbde7af3c0f30cbe4227e6b918513fb41791c05c,516219,other: pointer store: destination is not writable
+update_load_avg,3917,units/3917.bc.gz,True,False,False,retained,d15586c9f8bb82a3cc77577d71c64e4879ba04a65e513d97d4ad9b7ef1bac3cd,244837,memory_bounds: access beyond BTF type bounds
+update_max_interval,3954,units/3954.bc.gz,True,True,True,retained,6cbe704369a9c6a02b1e501dedb1e0375e1c73680b72a7bdd56d013bccc988c4,6893,admitted
+update_other_load_avgs,4060,units/4060.bc.gz,True,False,False,retained,fe410d6ecaa4b7dba2c673f8f0efd429ff0f212b2b82bb82803bcb1ef4646a34,399955,pointer_provenance: # invalid mem access 'scalar'
+update_protect_slice,3941,units/3941.bc.gz,True,True,False,retained,1dda432510af9f8cd67eb6b99dde5a48cf893dcd927cfd47abf5ddd37053ae84,13075,admitted
+update_rq_avg_idle,3809,units/3809.bc.gz,True,True,False,retained,6fb1b4ec0251b57ae85502f89aa6e91575244034ae86fe3a1c81340134979b1d,246494,admitted
+update_rq_clock,3731,units/3731.bc.gz,True,False,False,retained,b698b9f887f8b403f0f4bb1ed8aeb8af5799e2385ab7acad2b6fab0980d5c827,253341,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed
+update_rt_rq_load_avg,4035,units/4035.bc.gz,True,False,False,retained,3645861f8bce2ef171905de0fc760b3af6875cf98021116185b27d52728e3c64,508123,"other: # is ptr___btf_global_storage_7553 invalid variable offset: off=#, var_off=(#; #)"
+update_sched_domain_debugfs,4264,units/4264.bc.gz,True,False,False,retained,685a690b94471a8a5b0d33aa6e0b0bf5da7a7f649433323dd389a69f861dffaa,245753,other: pointer store: immediate is not a nullable null pointer
+update_se,3910,units/3910.bc.gz,True,False,False,retained,ef777bc349b57bb93bc815266f98082547bb20f4cd16c9755ba8d9642778bc08,502840,other: pointer store: destination is not writable
+var_wake_function,4230,units/4230.bc.gz,True,False,False,retained,7973f84990a8b7b1e83d6879a0d926346ed7b3d8b86f08c9954a483e7b46497b,332490,other: # is ptr_wait_queue_entry invalid negative access: off=-#
+vruntime_eligible,3878,units/3878.bc.gz,True,True,False,retained,690890beb27f6333f2de3785c11b80a929a3d28cd3756a63df028657fad53546,12031,admitted
+wait_bit_init,4316,units/4316.bc.gz,True,True,False,retained,316ddcb3bdd2fb50480cba6a5da3b159f2a5375882bb7279e6a3c43cf74bc352,9268,admitted
+wait_for_common,4196,units/4196.bc.gz,True,False,False,retained,127cb7988e71a74537d637651e50ce1bdb0920fa996ed60c19b6c5ee250f4686,653890,btf_metadata: pointer store: stored value is not a BTF pointer
+wait_for_common_io,4202,units/4202.bc.gz,True,False,False,retained,4fb040101b189c159e17bf438fcd276edd6225d0b831de0bb5015366175dd0f1,652138,btf_metadata: pointer store: stored value is not a BTF pointer
+wait_for_completion,4206,units/4206.bc.gz,True,False,False,retained,1e2195c4957ca49ce34f0aba95116c3f1abd1aa7aaf47b1aa447357e6e3976a1,7817,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_interruptible,4205,units/4205.bc.gz,True,False,False,retained,5cf8e0b62447f3ca8d89e4152ab287c668515fdb487897a99ee310960dc2c340,7959,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_interruptible_timeout,4204,units/4204.bc.gz,True,False,False,retained,a909e354ff21d5347f3474ad71b967258af23de8be2ae8ddd5ff3e82c9281c6f,7913,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_io,4203,units/4203.bc.gz,True,False,False,retained,a3b0da400ea2603732d5f6174896e5f8af25a9098765c8ea3b07e862ec4c0fef,7946,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_io_timeout,4201,units/4201.bc.gz,True,False,False,retained,5a6388a55573b88d598f77c95abbeb0154bb6524838e22fcaaaa5141c5335359,8019,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_killable,4200,units/4200.bc.gz,True,False,False,retained,000a59d2e20120d0b38e5cfd185faa1c263dc40add6074043c555137d3a19a1d,7942,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_killable_timeout,4199,units/4199.bc.gz,True,False,False,retained,ee3e6acde04a64fe6097df914d2c031c74401438e615d12027b7d93e8d350da5,7914,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_state,4198,units/4198.bc.gz,True,False,False,retained,a24bb0751ee0f980d04b3f8bb222ed5b8769108888d2e1d3e88f2a35b5f141a3,7974,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_for_completion_timeout,4195,units/4195.bc.gz,True,False,False,retained,542e7df5174a18bb238663f284aedd7df95c4794dd4befdd79d6113d8a289ed3,7892,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wait_task_inactive,3801,units/3801.bc.gz,True,False,False,retained,aaadcc35ebf04b435fb00cd62b2298837ce6d4831a7af241a8d9a14649aa56e3,497636,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+wait_woken,4194,units/4194.bc.gz,True,True,False,retained,a6a2d1f7814ad112ec6508d24c02cdf2b26428e4b0798b3b8744fcc7a5d7fbfa,615942,admitted
+wake_bit_function,4193,units/4193.bc.gz,True,False,False,retained,e94baf9542822b34986e634fbdc1ab628b6bae0e0249481521d73cbbdf74f348,333245,other: # is ptr_wait_queue_entry invalid negative access: off=-#
+wake_q_add,3788,units/3788.bc.gz,False,False,False,not_compiled,,0,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_q_add_safe,3789,units/3789.bc.gz,False,False,False,not_compiled,,0,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_up_bit,4192,units/4192.bc.gz,True,False,False,retained,c8877f17063ab0b75d78a7ecfad0465be794a5c912e15a4a20a9e69eb96c664d,10131,pointer_provenance: # pointer arithmetic with <<= operator prohibited
+wake_up_if_idle,3812,units/3812.bc.gz,True,False,False,retained,b2df7d27d4d45777d255b3515a10bc8d3c5d1f994fce7256f4f3477adb3f5794,440903,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed
+wake_up_new_task,3825,units/3825.bc.gz,True,False,False,retained,d265b0dfc435bd0c450ec8a30e3de2999c026eca04512dbd1e747a7299ecd610,525347,btf_prototype: arg## fixed memory cannot erase typed write authority
+wake_up_process,3726,units/3726.bc.gz,True,False,False,retained,0469d1465516c5f259798bd999ac7f75ae486244c25836f64ff1312ecc21fc76,427438,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wake_up_q,3790,units/3790.bc.gz,True,False,False,retained,74b022b4ad2cd42c212a5dd6b53f1e4bc5ea30066feea129b128e512101470f1,432627,other: pointer store: destination is not writable
+wake_up_state,3818,units/3818.bc.gz,True,False,False,retained,0cf7897d44583264a8e53779b16521e53b52d682605d56394eef5fd7039d0cc7,427478,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wake_up_var,4188,units/4188.bc.gz,True,False,False,retained,55e8a6c8b2abe9a49fddb59169f300ee3fcab7f43bd85d2fff6e07355added50,10124,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+wakeup_preempt,3732,units/3732.bc.gz,True,False,False,retained,323d3567497dcfc26ccadfe2b6b49679f2d4b082b35e6d71c02d37cb9d72ffd6,441715,pointer_provenance: # invalid mem access 'scalar'
+wakeup_preempt_dl,4064,units/4064.bc.gz,True,False,False,retained,5443f34e180fafdbff695caef33abb1e1b322da538d0f583062bd05ab08ef7ba,609279,btf_prototype: arg## fixed memory cannot erase typed write authority
+wakeup_preempt_fair,3889,units/3889.bc.gz,True,False,False,retained,347f566deb822bfdbdc47ced5b207b4123704b465f2fa4bff2dd86537dfe1b05,610198,other: pointer store: destination is not writable
+wakeup_preempt_idle,4173,units/4173.bc.gz,True,False,False,retained,728f7fb6ad3d510f90b7ef57ed783b9e8449a34f8e3b30108f40e8a4e6386a7d,602854,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+wakeup_preempt_rt,4017,units/4017.bc.gz,True,False,False,retained,e85dcb4bda107130fb4027f609dfddcfbd85c7f8ad63dba120fba45fbec3702c,500477,pointer_provenance: # invalid mem access 'scalar'
+wakeup_preempt_stop,4359,units/4359.bc.gz,True,True,True,retained,d2bbe44169525e58c9d7d8a130dbff055bbaae18545e83f83347994aa8da1c7c,215452,admitted
+woken_wake_function,4187,units/4187.bc.gz,True,False,False,retained,9e9513afce98685834d02ee5c01808b785b4b38b44e1bfa8c756dcdd6aad4694,329785,"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+yield,3961,units/3961.bc.gz,True,False,False,retained,e239e361db744a306e8a8d18dc53938b5033cc73c2b152271e88fe342c4fe3ca,568862,dependency not compiled
+yield_task_dl,4063,units/4063.bc.gz,True,False,False,retained,fe1abd9711d3dd613c50b63e94643d14a86679376b228d85e8d70f8b927dc523,500677,other: pointer store: destination is not writable
+yield_task_fair,3887,units/3887.bc.gz,True,False,False,retained,30d9b07e5a65ae8d08d8450b35f1fc401506670c8782ed713d038234a9d4cdef,606212,other: pointer store: destination is not writable
+yield_task_rt,4016,units/4016.bc.gz,True,False,False,retained,98a045d8e973a20696086f937a921d2df76ea7bf9c116b18bb5df9c0c9c23a7e,215550,other: # type=scalar expected=fp
+yield_task_stop,4358,units/4358.bc.gz,True,True,False,retained,b214e6cc9c8dc1d075d01a2873efcc7e8824cf79137f0d90239a9a41cd37674c,215634,admitted
+yield_to,3960,units/3960.bc.gz,True,False,False,retained,525576ca40089ddf4f19ede2c55d531c5420063db46dc34af6d1a8c1c7035e71,618925,dependency not compiled
+yield_to_task_fair,3888,units/3888.bc.gz,True,False,False,retained,e416876e9a4ff5a315a15bbe8a7645569b03705358394247579dab61d36c5ffb,508839,btf_metadata: pointer store: stored value is not a BTF pointer

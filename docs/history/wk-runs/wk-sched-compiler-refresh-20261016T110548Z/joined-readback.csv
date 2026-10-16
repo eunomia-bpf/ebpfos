@@ -1,0 +1,17 @@
+metric,value
+roots,827
+compiled,807
+own_body_admitted,291
+closure_complete,81
+own_gains,8
+own_losses,0
+ready_objects,805
+verdicts_reused,0
+fresh_KVM_programs,805
+image_BTF_changed,True
+loader_unchanged,True
+independent_closure_flags_match,827
+closure_elimination_rounds,4
+operational_name_to_result_seconds,4014.8491876125336
+additional_compiler_calls,0
+additional_KVM_calls,0
