@@ -510,3 +510,14 @@ The [U inert-declaration comparison](../../experiments/u-imports/inert-declarati
 The [October16 per-CPU image handoff/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/cpu-instance-handoff.md) boots and registers7,321 IDs successfully, then its copied host reader fails because P already retired the derived image's .config symlink. Preserve that post-boot failure separately; do not rerun a successful guest to manufacture the absent file or label the shared-base checksum as an observed new-image config hash. The actual guest/BTF/registration and executable2,048-cap observations remain valid, while configuration inheritance is reported with its exact evidence limit.
 
 The [same-run image-view repair/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T013806Z/image-view-repair.md) also finds a retired image-adjacent loader library before compilation. Keep an owned input view borrowing the unchanged boot/ELF, matching loader library and native-inline object. Report the base configuration as inherited, preserve the failed setup, and resume the frozen run; unchanged boot hashes alone do not establish complete host inputs.
+
+EV’s [224-entry cleanup](../../experiments/eval/union-cleanup.csv) initially
+reuses `followup-cleanup.csv`, overwriting the earlier 185-entry deletion
+extract in422f305d9. The build deletion itself followed pushed analysis43dc44657.
+Commit9e56abcde restores the older CSV byte-for-byte from43dc44657 and names
+the new extract `union-cleanup.csv`; both historical deletion records remain.
+The [evaluation README](../../experiments/eval/README.md) records the correction,
+and raw `results/ev-eval-20261016-06/cleanup-{collision,correction}.diff.gz`
+retains both actual diffs. A generic follow-up filename can collide across
+cohorts even when every staged path is owned; scope new extracts to the cohort
+and preserve earlier records. The correction performs no additional deletion.

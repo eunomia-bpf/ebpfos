@@ -151,5 +151,5 @@ logs, sources, all 2,726 actually packaged component/manifest members and
 executed tools remain compressed and were byte-checked before deletion.
 No borrowed image, SDK, runtime input or other lane’s build was removed.
 The initial cleanup publication reused the earlier follow-up CSV filename;
-the next commit restores that older extract byte-for-byte and names this
+repair commit `9e56abcde` restores that older extract byte-for-byte and names this
 cohort’s extract `union-cleanup.csv`. Both deletion records remain available.
