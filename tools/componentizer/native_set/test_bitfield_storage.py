@@ -22,6 +22,7 @@ int main(void){return plain_cell()+signed_cell()+bool_cell()+packed_cell()+union
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ['before','after','globals','out']:p.add_argument('--'+n,type=Path,required=True)
+ p.add_argument('--baseline-matches',action='store_true',help='the baseline already supports exact bitfield spans')
  a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);commands=[];rows=[]
  def run(label,cmd):
   cmd=list(map(str,cmd));q=subprocess.run(cmd,capture_output=True);commands.append(dict(label=label,argv=cmd,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));q.check_returncode();return q
@@ -31,7 +32,7 @@ def main():
   if mode=='source-width':s=s.replace('unsigned int a:3,b:5','unsigned int a:4,b:4')
   (d/'source.c').write_text(s);run(mode+'-native',['clang-18','-O0',*(['-g','-gdwarf-2'if mode=='legacy-offset'else'-gdwarf-5']if mode!='no-debug'else[]),'-no-pie',d/'source.c','-o',d/'native']);run(mode+'-source',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',d/'source.c','-o',d/'source.bc']);run(mode+'-types',[gen,d/'native',mode,d/'old.btf'])
   for arm,encoder in [('before',a.before),('after',a.after)]:
-   q=run(mode+'-'+arm,[encoder,d/'native',d/'old.btf',d/(arm+'.btf'),'--retained-storage']);added={x.split(b'\t')[0].decode()for x in q.stdout.splitlines()};expected=allcells if arm=='after'else set()
+   q=run(mode+'-'+arm,[encoder,d/'native',d/'old.btf',d/(arm+'.btf'),'--retained-storage']);added={x.split(b'\t')[0].decode()for x in q.stdout.splitlines()};expected=allcells if arm=='after'or a.baseline_matches else set()
    if mode in ['width','offset','outside','zero','name','sign','size','contract','field-contract','source-width']:expected=expected-{'plain_cell.cell','nested_cell.cell','array_cell.cell'}
    if mode in ['no-debug','legacy-offset']:expected=set()
    assert added==expected,(mode,arm,added,expected)

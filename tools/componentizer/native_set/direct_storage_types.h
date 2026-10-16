@@ -113,6 +113,31 @@ class DirectStorageTypes {
       // the C name, sign, boolean encoding and complete bit extent exact.
       return (btf_int_encoding(type)&~BTF_INT_CHAR)==(flags&~BTF_INT_CHAR);
     }
+    if(tag==DW_TAG_subroutine_type) {
+      // A stored C function pointer retains its complete prototype. Matching
+      // its description supplies no permission to call it indirectly.
+      Dwarf_Attribute attr;bool prototyped=false;Dwarf_Word convention=0;
+      if(!btf_is_func_proto(type) || !dwarf_attr(&die,DW_AT_prototyped,&attr) ||
+          dwarf_formflag(&attr,&prototyped) || !prototyped ||
+          (dwarf_attr(&die,DW_AT_calling_convention,&attr) &&
+           (!number(die,DW_AT_calling_convention,convention) || convention!=DW_CC_normal)))return false;
+      auto result=referenced(die);
+      if(dwarf_attr(&die,DW_AT_type,&attr) && !result)return false;
+      if(result ? !matches(*result,type->type,depth+1,anchored) : bool(type->type))return false;
+      unsigned index=0;bool variadic=false;Dwarf_Die parameter;
+      if(!dwarf_child(&die,&parameter))do {
+        if(variadic || dwarf_haschildren(&parameter) || index>=btf_vlen(type))return false;
+        auto native=btf_params(type)[index++];
+        if(dwarf_tag(&parameter)==DW_TAG_unspecified_parameters) {
+          if(native.type || native.name_off || dwarf_attr(&parameter,DW_AT_type,&attr))return false;
+          variadic=true;continue;
+        }
+        auto argument=referenced(parameter);
+        if(dwarf_tag(&parameter)!=DW_TAG_formal_parameter || !argument || !native.type ||
+            !matches(*argument,native.type,depth+1,anchored))return false;
+      } while(!dwarf_siblingof(&parameter,&parameter));
+      return index==btf_vlen(type);
+    }
     if(tag==DW_TAG_typedef || tag==DW_TAG_const_type ||
         tag==DW_TAG_volatile_type || tag==DW_TAG_restrict_type || tag==DW_TAG_pointer_type) {
       unsigned expected=tag==DW_TAG_typedef?BTF_KIND_TYPEDEF:
