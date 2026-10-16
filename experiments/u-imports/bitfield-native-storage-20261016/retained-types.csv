@@ -1,0 +1,3 @@
+arm,retained_non_datasec_types_equal,retained_functions_equal,original_type_count,output_type_count
+before,73155,24617,73165,74474
+after,73155,24617,73165,74476

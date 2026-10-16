@@ -194,9 +194,7 @@ class DirectStorageTypes {
       if(memberTag==DW_TAG_structure_type || memberTag==DW_TAG_union_type ||
           memberTag==DW_TAG_enumeration_type)continue;
       if(memberTag!=DW_TAG_member || dwarf_haschildren(&member) ||
-          index>=btf_vlen(type) || btf_member_bitfield_size(type,index) ||
-          dwarf_attr(&member,DW_AT_bit_size,&annotation) ||
-          dwarf_attr(&member,DW_AT_data_bit_offset,&annotation) ||
+          index>=btf_vlen(type) ||
           dwarf_attr(&member,DW_AT_bit_offset,&annotation))return false;
       const char *field=dwarf_diename(&member);auto native=btf_members(type)[index];
       // Anonymous members are real graph edges, not flattened fields. The
@@ -204,9 +202,27 @@ class DirectStorageTypes {
       if(llvm::StringRef(field?field:"")!=btf__name_by_offset(image.data,native.name_off))return false;
       Dwarf_Word offset=0;
       bool location=number(member,DW_AT_data_member_location,offset);
-      if((tag==DW_TAG_structure_type && !location) ||
-          (!location && dwarf_attr(&member,DW_AT_data_member_location,&annotation)))return false;
-      if(offset>UINT64_MAX/8 || offset*8!=btf_member_bit_offset(type,index))return false;
+      unsigned width=btf_member_bitfield_size(type,index);
+      if(width) {
+        // A bitfield occupies its declared bit span, not its integer's full
+        // storage word. DWARF's data bit offset and BTF's member bit offset
+        // both describe that span relative to the enclosing record.
+        Dwarf_Word bits=0;
+        if(dwarf_attr(&member,DW_AT_data_member_location,&annotation) ||
+            !number(member,DW_AT_bit_size,bits) || bits!=width ||
+            !number(member,DW_AT_data_bit_offset,offset) ||
+            offset!=btf_member_bit_offset(type,index) ||
+            offset>bytes*8 || bits>bytes*8-offset)return false;
+        unsigned scalar=image.strip(native.type);auto *storage=image.type(scalar);
+        if(!storage || (!btf_is_int(storage) && !btf_is_enum(storage) &&
+            !btf_is_enum64(storage)) || width>uint64_t(storage->size)*8)return false;
+      } else {
+        if(dwarf_attr(&member,DW_AT_bit_size,&annotation) ||
+            dwarf_attr(&member,DW_AT_data_bit_offset,&annotation) ||
+            (tag==DW_TAG_structure_type && !location) ||
+            (!location && dwarf_attr(&member,DW_AT_data_member_location,&annotation)))return false;
+        if(offset>UINT64_MAX/8 || offset*8!=btf_member_bit_offset(type,index))return false;
+      }
       auto child=referenced(member);
       if(!child || !matches(*child,native.type,depth+1,true))return false;
       ++index;

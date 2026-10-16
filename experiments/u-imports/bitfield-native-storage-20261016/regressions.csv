@@ -1,0 +1,8 @@
+function,before_recorded_storage_rc,after_recorded_storage_rc,before_errors,after_errors,new_admission_measured
+pte_alloc_one,-6,-6,2,2,False
+flush_tlb_one_user,-6,-6,1,1,False
+dup_mm_exe_file,0,0,0,0,False
+note_interrupt,0,0,0,0,False
+alloc_empty_file,0,0,0,0,False
+d_splice_alias_ops,0,0,0,0,False
+i8042_handle_data,0,0,0,0,False
