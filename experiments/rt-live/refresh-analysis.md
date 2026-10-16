@@ -116,3 +116,11 @@ with `ondemand_prepare.py` on the retained123-source manifest and the recorded
 source/target BTF images, declaration list and field authority. Feed its atomic
 ready snapshots into the unchanged streaming controller with
 `--complete=PATH`; no function-specific setup is required.
+
+After this analysis/extracts were pushed as868f853a7, retire436,123,990 logical
+bytes of completed growth guests, failed preparation/intermediates, duplicate
+source/authority controls and the two older on-demand/stream raw roots
+([retirement](refresh-data/retirement.csv)). Their analyses/CSVs were pushed
+before deletion. Keep the current139-entry KVM/JIT/refusal evidence for the
+active code/contract audit, all emitted object/IR/field inputs, native images,
+shared SDK/source pool and borrowed provider IR. Two owned build roots remain.
