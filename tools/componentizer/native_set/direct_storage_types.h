@@ -5,6 +5,7 @@
 #include <dwarf.h>
 #include <cstdint>
 #include <optional>
+#include <tuple>
 
 namespace ebpfos::native_set {
 // Recover omitted direct-location descriptions through the existing native
@@ -12,7 +13,7 @@ namespace ebpfos::native_set {
 // annotations and ambiguous nominal records retain their refusal.
 class DirectStorageTypes {
   BTF &image;
-  std::map<std::pair<uintptr_t,unsigned>,bool> matched;
+  std::map<std::tuple<uintptr_t,unsigned,bool>,bool> matched;
   std::vector<std::pair<Dwarf_Die,unsigned>> records;
   static bool number(Dwarf_Die die,unsigned attr,Dwarf_Word &value) {
     Dwarf_Attribute record;
@@ -24,15 +25,15 @@ class DirectStorageTypes {
     return target;
   }
   bool array(Dwarf_Die element,const std::vector<uint64_t> &dimensions,
-      unsigned dimension,unsigned id,unsigned depth) {
+      unsigned dimension,unsigned id,unsigned depth,bool anchored) {
     if(depth>64)return false;
-    if(dimension==dimensions.size())return matches(element,id,depth+1);
+    if(dimension==dimensions.size())return matches(element,id,depth+1,anchored);
     auto *type=image.type(id);
     return type && btf_is_array(type) && !image.storageDeclTags.count(id) &&
         dimensions[dimension]==btf_array(type)->nelems &&
-        array(element,dimensions,dimension+1,btf_array(type)->type,depth+1);
+        array(element,dimensions,dimension+1,btf_array(type)->type,depth+1,anchored);
   }
-  bool compare(Dwarf_Die die,unsigned id,unsigned depth) {
+  bool compare(Dwarf_Die die,unsigned id,unsigned depth,bool anchored) {
     if(depth>64)return false;
     auto *type=image.type(id);
     if(!type || image.storageDeclTags.count(id))return false;
@@ -71,7 +72,7 @@ class DirectStorageTypes {
             (number(die,DW_AT_byte_size,bytes) && bytes!=8))return false;
       }
       auto child=referenced(die);
-      return child ? matches(*child,type->type,depth+1) : tag==DW_TAG_pointer_type && !type->type;
+      return child ? matches(*child,type->type,depth+1,anchored) : tag==DW_TAG_pointer_type && !type->type;
     }
     if(tag==DW_TAG_array_type) {
       if(!btf_is_array(type))return false;
@@ -91,41 +92,48 @@ class DirectStorageTypes {
         if(!count || count>UINT32_MAX)return false;
         dimensions.push_back(count);
       } while(!dwarf_siblingof(&child,&child));
-      return array(*element,dimensions,0,id,depth+1);
+      return array(*element,dimensions,0,id,depth+1,anchored);
     }
     if(tag!=DW_TAG_structure_type && tag!=DW_TAG_union_type)return false;
     if(kind!=(tag==DW_TAG_structure_type?BTF_KIND_STRUCT:BTF_KIND_UNION) ||
-        name.empty() || name!=image.name(id) || !number(die,DW_AT_byte_size,bytes) ||
+        (name.empty() && !anchored) || name!=image.name(id) || !number(die,DW_AT_byte_size,bytes) ||
         bytes!=type->size)return false;
     Dwarf_Attribute annotation;
     if(dwarf_attr(&die,DW_AT_declaration,&annotation))return false;
     unsigned index=0;Dwarf_Die member;
     if(!dwarf_child(&die,&member))do {
-      if(dwarf_tag(&member)!=DW_TAG_member || dwarf_haschildren(&member) ||
+      // C places nested type definitions beside members in DWARF. They
+      // occupy no field slot; every actual member still follows DW_AT_type
+      // into the complete comparison, including these anonymous records.
+      unsigned memberTag=dwarf_tag(&member);
+      if(memberTag==DW_TAG_structure_type || memberTag==DW_TAG_union_type)continue;
+      if(memberTag!=DW_TAG_member || dwarf_haschildren(&member) ||
           index>=btf_vlen(type) || btf_member_bitfield_size(type,index) ||
           dwarf_attr(&member,DW_AT_bit_size,&annotation) ||
           dwarf_attr(&member,DW_AT_data_bit_offset,&annotation) ||
           dwarf_attr(&member,DW_AT_bit_offset,&annotation))return false;
       const char *field=dwarf_diename(&member);auto native=btf_members(type)[index];
-      if(!field || llvm::StringRef(field)!=btf__name_by_offset(image.data,native.name_off))return false;
+      // Anonymous members are real graph edges, not flattened fields. The
+      // enclosing matched record fixes the exact native child identity.
+      if(llvm::StringRef(field?field:"")!=btf__name_by_offset(image.data,native.name_off))return false;
       Dwarf_Word offset=0;
       bool location=number(member,DW_AT_data_member_location,offset);
       if((tag==DW_TAG_structure_type && !location) ||
           (!location && dwarf_attr(&member,DW_AT_data_member_location,&annotation)))return false;
       if(offset>UINT64_MAX/8 || offset*8!=btf_member_bit_offset(type,index))return false;
       auto child=referenced(member);
-      if(!child || !matches(*child,native.type,depth+1))return false;
+      if(!child || !matches(*child,native.type,depth+1,true))return false;
       ++index;
     } while(!dwarf_siblingof(&member,&member));
     if(index!=btf_vlen(type))return false;
     records.push_back({die,id});return true;
   }
-  bool matches(Dwarf_Die die,unsigned id,unsigned depth) {
-    auto key=std::make_pair(reinterpret_cast<uintptr_t>(die.addr),id);
+  bool matches(Dwarf_Die die,unsigned id,unsigned depth,bool anchored=false) {
+    auto key=std::make_tuple(reinterpret_cast<uintptr_t>(die.addr),id,anchored);
     if(auto old=matched.find(key);old!=matched.end())return old->second;
     // Native recursive C records close at the same DIE/type pair. Every
     // enclosing kind, field, qualifier and contract still has to match.
-    matched[key]=true;bool result=compare(die,id,depth);matched[key]=result;return result;
+    matched[key]=true;bool result=compare(die,id,depth,anchored);matched[key]=result;return result;
   }
 public:
   explicit DirectStorageTypes(BTF &types):image(types) {}
@@ -153,6 +161,9 @@ public:
       if(kind!=BTF_KIND_STRUCT && kind!=BTF_KIND_UNION) {
         auto reached=records;
         for(auto [record,native]:reached) {
+          // Anonymous records have no independent nominal identity. Their
+          // complete fields were compared through the enclosing graph edge.
+          if(image.name(native).empty())continue;
           for(unsigned other:image.find(btf_kind(image.type(native)),image.name(native))) {
             if(other==native)continue;
             matched.clear();records.clear();

@@ -1,0 +1,10 @@
+scope,metric,before,after
+scheduler,typed bindings,405,407
+scheduler,live storage refusals,328,326
+scheduler,lost typed bindings,0,0
+scheduler,equal source bodies,827,827
+busybox,typed bindings,555,557
+busybox,live storage refusals,361,359
+busybox,lost typed bindings,0,0
+busybox,equal source bodies,917,917
+actual native ELF,VAR descriptions,10806,10875

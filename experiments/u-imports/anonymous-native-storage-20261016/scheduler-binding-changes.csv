@@ -1,0 +1,3 @@
+source_symbol,native_symbol,before,after
+sched_init_smp.___once_key,sched_init_smp.___once_key,missing or ambiguous image VAR,typed kernel symbol
+resched_latency_warn.latency_check_ratelimit,resched_latency_warn.latency_check_ratelimit,missing or ambiguous image VAR,typed kernel symbol

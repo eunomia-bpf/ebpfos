@@ -1,0 +1,8 @@
+path,bytes,sha256
+.build/u-record-storage-20261016/native-image,70999000,c9e1f5304fd968b393392fd69b07696c27c70b7cca389cba66d87aa08128d5fa
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+.build/u-record-storage-20261016/source.bc,71389764,d9cc20badf8644d6c6f696e9056da427cf2ef8c21e3c318c27bac41605b666d0
+.build/u-record-storage-20261016/busybox-source.bc,72533504,0d3066a91371c008e2e81791c97fc298e8d1cc60a2cbe267d34e05a6106e87ff
+.build/u-record-storage-20261016/prepared.btf,2750377,038c6d6d4b2ae65ba6740f3ccb6010421998a3d19d119609ea7126cf72eb87ef
+.build/u-record-storage-20261016/before.btf,2815456,e54cf69c8ffce7d93e7e814fcb6f8c5de9fe5835c19dcdabfd4a8329cbeaf6cc
+.build/u-record-storage-20261016/after.btf,2819264,aad6b9ddd5d370441699bf4112836e562ea5ef2d8a069d9777040fb042135fbd

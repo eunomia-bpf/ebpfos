@@ -1,0 +1,11 @@
+arm,function,btf_id,offset,size
+before,first,5,0,4
+before,second,8,0,4
+before,fourth,14,4,4
+before,fifth,17,8,4
+before,sixth,18,0,4
+after,first,5,0,4
+after,second,8,0,4
+after,fourth,14,4,4
+after,fifth,17,8,4
+after,sixth,18,0,4

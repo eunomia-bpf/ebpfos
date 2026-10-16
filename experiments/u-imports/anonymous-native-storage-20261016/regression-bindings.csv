@@ -1,0 +1,12 @@
+function,symbol,before,after
+sched_tick,cpu_resched_latency.warned_once,typed kernel symbol,typed kernel symbol
+preempt_model_str,preempt_model_str.buf,typed kernel symbol,typed kernel symbol
+set_rq_online,__sched_class_highest,linker boundary; separate obligation,linker boundary; separate obligation
+set_rq_online,__sched_class_lowest,linker boundary; separate obligation,linker boundary; separate obligation
+set_rq_offline,__sched_class_highest,linker boundary; separate obligation,linker boundary; separate obligation
+set_rq_offline,__sched_class_lowest,linker boundary; separate obligation,linker boundary; separate obligation
+sched_init_smp,sched_init_smp.___once_key,missing or ambiguous image VAR,typed kernel symbol
+sched_init_smp,sched_init_smp.___done,typed kernel symbol,typed kernel symbol
+enqueue_task_dl,enqueue_task_dl.__already_done,typed kernel symbol,typed kernel symbol
+replenish_dl_entity,replenish_dl_entity.__already_done,typed kernel symbol,typed kernel symbol
+resched_latency_warn,resched_latency_warn.latency_check_ratelimit,missing or ambiguous image VAR,typed kernel symbol

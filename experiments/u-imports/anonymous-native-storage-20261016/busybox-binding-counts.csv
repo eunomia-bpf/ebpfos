@@ -1,0 +1,13 @@
+arm,status,count
+before,missing or ambiguous image VAR,592
+before,no persistent allocation,36
+before,physical layout mismatch,5
+before,source layout mismatch,3
+before,typed kernel symbol,555
+before,uncomposed variable contract,5
+after,missing or ambiguous image VAR,590
+after,no persistent allocation,36
+after,physical layout mismatch,5
+after,source layout mismatch,3
+after,typed kernel symbol,557
+after,uncomposed variable contract,5
