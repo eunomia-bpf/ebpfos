@@ -1,0 +1,6 @@
+function,shape,new_KVM_runs,compiler_changes
+account_idle_time,one current-CPU lookup;volatile I/O-wait read;index select6/5;one counter read/add/write,0,0
+account_idle_ticks,zero-product exit;source idle update already inline;no wrapper call,0,0
+account_steal_time,one current-CPU lookup;one fixed counter read/add/write,0,0
+sched_task_on_rq,NULL failure;volatile on_rq read;equal1 result,0,0
+task_can_attach,NULL failure;flags read;PF_NO_SETAFFINITY test;select0/-EINVAL,0,0
