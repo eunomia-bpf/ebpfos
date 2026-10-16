@@ -16,7 +16,7 @@ import subprocess
 
 
 def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None,
-                            storage_completer=None):
+                            storage_completer=None, storage_source=None):
     """Reuse linked BTF directly; only fresh DWARF encoding needs pahole."""
     prefix = "#!/usr/bin/env python3\nimport subprocess, sys\nargs = sys.argv[1:]\n"
     if btf_source is None:
@@ -31,6 +31,8 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
     else:
         command = (repr([str(encoder)]) + " + [args[-1], target] + " +
                    repr(["--typed-storage"] if typed_globals else []))
+    if storage_source is not None and storage_completer is None:
+        raise ValueError("storage declarations require storage completion")
     if storage_completer is not None:
         if not typed_globals:
             raise ValueError("storage completion requires typed globals")
@@ -41,7 +43,8 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
             "    from pathlib import Path\n"
             "    temporary = target + '.complete'\n"
             "    result = subprocess.run(" + repr([str(storage_completer)]) +
-            " + [args[-1], target, temporary, " + repr(mode) + "])\n"
+            " + [args[-1], target, temporary, " + repr(mode) + "] + " +
+            repr(["--source-storage=" + str(storage_source.resolve())] if storage_source else []) + ")\n"
             "    if result.returncode: raise SystemExit(result.returncode)\n"
             "    Path(temporary).replace(target)\n")
     return prefix + "if target: raise SystemExit(subprocess.call(" + command + "))\n"
@@ -79,9 +82,13 @@ def main():
                         help="Its linked image BTF; append storage views without renumbering existing IDs")
     parser.add_argument("--storage-btf", type=Path,
                         help="Fresh native storage descriptions to append to retained BTF using exact ELF/type matches")
+    parser.add_argument("--storage-source", type=Path,
+                        help="Original LLVM declarations for sized global scalar objects omitted from native DWARF")
     args = parser.parse_args()
     if args.storage_btf and not args.btf_source:
         parser.error("storage-btf requires retained btf-source")
+    if args.storage_source and not args.typed_globals:
+        parser.error("storage-source requires typed-globals")
     if args.btf_source and not args.machine_object:
         parser.error("btf-source requires machine-object")
     if args.btf_source is None and args.pahole is None:
@@ -291,7 +298,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     pahole = output / "configured-pahole.py"
     pahole.write_text(storage_encoder_wrapper(global_vars, btf_source=args.btf_source,
         pahole=args.pahole, typed_globals=args.typed_globals, storage_btf=args.storage_btf,
-        storage_completer=storage_completer))
+        storage_completer=storage_completer, storage_source=args.storage_source))
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",

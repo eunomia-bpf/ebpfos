@@ -4,6 +4,7 @@
 #include "static_data_identity.h"
 #include "global_storage_views.h"
 #include "computed_scalar_vars.h"
+#include "source_scalar_vars.h"
 #include "flexible_storage_extent.h"
 #include "finalize_btf.h"
 #include <algorithm>
@@ -11,9 +12,11 @@
 using namespace ebpfos;
 struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false; };
 int main(int argc,char **argv) {
-  bool freshStorage=argc==5 && llvm::StringRef(argv[4])=="--fresh-storage";
-  bool retainedStorage=argc==5 && llvm::StringRef(argv[4])=="--retained-storage";
-  if(argc!=4 && !freshStorage && !retainedStorage)return 2;
+  bool freshStorage=argc>=5 && llvm::StringRef(argv[4])=="--fresh-storage";
+  bool retainedStorage=argc>=5 && llvm::StringRef(argv[4])=="--retained-storage";
+  llvm::StringRef sourceStorage=argc==6?argv[5]:"";
+  if(argc<4 || argc>6 || (argc>=5 && !freshStorage && !retainedStorage) ||
+      (argc==6 && (!sourceStorage.consume_front("--source-storage=") || sourceStorage.empty())))return 2;
   // Fresh detached BTF has not yet been attached to the ELF. Complete it
   // against that actual ELF, then finalize before any numeric ID is resolved.
   // The legacy attached-image invocation remains unchanged.
@@ -147,7 +150,10 @@ int main(int argc,char **argv) {
       printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
     }
   }
-  for(auto scalar:native_set::computedScalarVariables(argv[1],old,locals)) {
+  auto computed=native_set::computedScalarVariables(argv[1],old,locals);
+  if(!sourceStorage.empty())for(auto scalar:native_set::sourceScalarVariables(
+      sourceStorage.str().c_str(),freshStorage || retainedStorage?argv[2]:argv[1],locals))computed.push_back(scalar);
+  for(auto scalar:computed) {
     auto a=scalar.allocation;
     if(!old.find(BTF_KIND_VAR,a.name).empty() || selected.count(a.name))continue;
     // Fresh explicit descriptions retain their own layout/contract refusals.
@@ -161,7 +167,7 @@ int main(int argc,char **argv) {
     if(std::any_of(retained[sec].begin(),retained[sec].end(),overlaps) ||
         std::any_of(additions[sec].begin(),additions[sec].end(),overlaps))continue;
     unsigned id=total+cells.size();
-    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,BTF_VAR_STATIC,scalar.encoded});
+    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,scalar.linkage,scalar.encoded});
     additions[sec].push_back({id,unsigned(a.offset),unsigned(a.bytes)});selected.insert(a.name);
     printf("%s\t%u\t%s\t%llu\t%llu\t%u\n",a.name.c_str(),id,a.section.c_str(),
         (unsigned long long)a.offset,(unsigned long long)a.bytes,scalar.type);

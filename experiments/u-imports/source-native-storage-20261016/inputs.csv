@@ -1,0 +1,104 @@
+kind,path,sha256,function
+latest WK recorded compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/loop-counts.so,8595a398276cc8189c875e28e3f52443542d4a7f439c17a6f8547694eccef2f8,
+latest WK recorded compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,
+latest WK recorded compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,
+latest WK recorded compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/fences.so,29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd,
+latest WK recorded compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/kop-bindings.so,3d1c097a6facf2d309bfbf7bdabf8f006925ca714bd8093486e0d0c362fd0fdd,
+latest WK recorded compiler plugin,.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/assembly.so,a66b5b600bf357b208dd6c3c4e6b4b26244ae756dabf00eb09476382461fa74e,
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/129/input.bc,6bbeda16448def81a6984d09f7a3862daaf6b7428579530abc9632d17b9182f1,vdso_fault
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/730/input.bc,e8b84a6a08ceae89a9bed693c52ec9fa6f00a47b0f91a1cd4fc38e4fb3f0188f,start_thread
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/744/input.bc,ff672ec7af74890709e55bcb4aa454b09b1aeed2f900300799baaa6f659fc656,do_arch_prctl_64
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/753/input.bc,f97da1acbd5bc9a5320b6730f0301eff7a65e0b9749581c0ada943a0f100bea2,x64_setup_rt_frame
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/754/input.bc,9f40cf497477c336528f9248775e9eb2c8edb37e30429ce4a5e620279298929b,__x64_sys_rt_sigreturn
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1341/input.bc,abf57a7387ffe5a4fcbdc2b0c057c6dae6929b9e60327f11f6c5b1869c8390bb,kernel_fpu_begin_mask
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1342/input.bc,c5ae549cfa71d2c82d4bb5c314a7098c42920a4fd20bfd3b31fee84b24365f42,save_fpregs_to_fpstate
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1344/input.bc,3d7d1e9a60a48913799fc8d5e5cee9d5a0a261e3ef1969722d3400325e79eaff,restore_fpregs_from_fpstate
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1355/input.bc,932b3c41ee425246582d43ab94c02e28f72a5c681a5630170486d0bc4902d0d2,fpu__drop
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1358/input.bc,17f0acf9de4985816dec94cecf508f96e1a120da4b7d2cea9cee30ead2a79f47,fpu__clear_user_states
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1371/input.bc,8bdb4a18cc34ffd6665b867d60120e377f4cb6d72e098dbee51b22836798bea7,copy_fpstate_to_sigframe
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1373/input.bc,d04b54cad32f74fc400ea816b7697ab4559ce990497b4247b5d5c8dd4ebdedaf,fpu__restore_sig
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/1944/input.bc,736da8d76b8153542ef97133c9e2b75504dc095d4e2b2fe9854d7c3a16d14bab,tsc_verify_tsc_adjust
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2472/input.bc,107c3f304ed13ffdc37c6af6eac7fb2fa6a365d621cdedaacd6b64d29e2fd909,pte_alloc_one
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2478/input.bc,e8da6661cf6e3f3471d558b8f3c9ff7979308440c97a7f50dfc58fc0bcb854d2,pgd_alloc
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2479/input.bc,e3b8b1d10754a1e83482b256f4cd5fe86a84f4592526892eeb55b1f89f9b12ad,pgd_free
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2503/input.bc,adb2517456d6c1582ef84870a5a6b363bca57fc918efd18a063ce940308f16ef,choose_new_asid
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2515/input.bc,e7bc8cda16aa8f5765b2d203ea9731d708a106621713e6449b3907ef05984708,flush_tlb_func
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2517/input.bc,b80978595dc43faf8d0682198c95db3f945490bfa839441fe32cccda5159e064,flush_tlb_one_user
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2518/input.bc,cc9233df912280fd78033dd2769a8923608f57699649c85bebc90d2d1cf997b3,flush_tlb_mm_range
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2706/input.bc,9351d36a1e9562d5bb82395b56b19cea937c8933a76ff4db879c88c6f95863a2,__mmdrop
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2720/input.bc,e2a3dd1c1ec30846b3ec239efd71bdec57a23da0abedb793e35e2368179ad79a,dup_mm_exe_file
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2733/input.bc,2c151a384583160f833d8b2c0bd71107577a6b02ae455d9823a4e334637c6f7a,mm_release
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2738/input.bc,618254ac471d9d6e15ff6a87609dd5d90b62f95e2baa53b24c0cb53b8dccdda2,copy_process
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2752/input.bc,e0de813c2efb87e43189cb5c7a5a98d6f6c0a0a6f94f4b946bede9c76f476051,kernel_clone
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2912/input.bc,4a5dd8cf9cce7f9aee6ee051c06abfd3d7fe76721e6c07d3b7eed56da7948a43,do_exit
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/2943/input.bc,66f316c652c1dd54ce1412ef31470b4f6044e5cded3a894b62c87e140b60fbca,__x64_sys_wait4
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/3260/input.bc,72372eca959663815d8b4316cd539e3cb4441f7cc32c1a85fdf76505af59fd4c,__x64_sys_rt_sigaction
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/3305/input.bc,b28b4cd58d9f11c88163dd21f33bed5822306b8854e34379e996c338d9cb5d0b,__x64_sys_newuname
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/3306/input.bc,6119a739dcde2851381d8843746ecb258a6ec4d6a688a20dd4e5efbc9604f677,override_release
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/3315/input.bc,5a049999d4064c75932294a479e6824ec142047f6523f1b80ecf47f9b8fdeaf6,__x64_sys_prlimit64
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/3326/input.bc,a36e6d6781a45214d4c4664ff76128055c0b89c8dc08aa7a6090ee11e29380f3,__x64_sys_prctl
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/4407/input.bc,23277f065ed00bae8fd1026fb87e869a18429ceffa526a9fdbcda08179c84eff,sched_tick
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/4546/input.bc,f9fd198fe236d9369e7028b35e1ac5539dd5ee1447eec7583cd4522935749ef1,do_idle
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/5422/input.bc,936badce9b9fa20bc479bd0579a12ba4f39de5271222e42b049c03fe4c502bbd,note_interrupt
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/5825/input.bc,4097ee32cb48833b122c0558ba4b0ea915a070ea92ad073fe1403222107628ba,rcu_note_context_switch
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/5866/input.bc,c455f676b8cec33a90e4d2474be553c7b60f26ce802af104123cce9a8a40fa0d,rcu_core
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/5878/input.bc,018e58293c3bfcfa79730bbc9f87dce32d28df48e647d6385c52561b14084263,rcu_sched_clock_irq
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/5879/input.bc,bbd0b3e93f06f4597f8dc48829ff8806a2178f49414a66a835d380f8d5bc7c18,rcu_stall_kick_kthreads
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/6714/input.bc,d39ac42384b9169d613dfe3e40727210f9282e24eeb39ace5cc1c9a0130aa674,__flush_smp_call_function_queue
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11474/input.bc,78a73cb8a0a35e799652bd589c84699195157f11f807b2f5a392058ef67f5060,__vm_enough_memory
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11651/input.bc,ec599f5a6a7f64eeca5eeffaae98d165e45f86e93d8a361705a254fb099e8f0b,pcpu_alloc_noprof
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11678/input.bc,c8987c13f59c47874dcee3663baa597e7543873ce2ab0e69d67f7dbd0cb08163,free_percpu
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11854/input.bc,378781ed5d046009ee6bd6634023113c0de5a270080cd6bf6dd62c340c755edf,gup_vma_lookup
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11925/input.bc,10004dcdb18e3f02e651b43444684f68d5f157fac80084ab47cf3e2936521cb8,__zap_vma_range
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11933/input.bc,6512e58dd2d88163e2015402b2442013119d8672eda4e9feb15e4a90f3b39e95,pmd_install
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11935/input.bc,e163ac4643f2bfb0c9d48adb5da218a8629121d0dec056cfe8357594ecaf6e86,__pud_alloc
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11936/input.bc,fc061888fe4379807c1f4b880733ff5c3ef8e38320fdddd76fde35c0e1163f8a,__pmd_alloc
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11986/input.bc,6fc8bfe147a57245a4d776cb4ae0dde6a7996897027049a6e409a4cfb1b37c1b,free_pgd_range
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/11991/input.bc,cc998c9f81fb3ffdf3465b4eaac34ff194b845449272cbb5cbe370db7ecc5295,unmap_vmas
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12076/input.bc,a61d887abe9a6db5f230d0f0e1ba5a4f72765bea113851b4836ca036fb484f22,may_expand_vm
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12109/input.bc,621bac5055845cfa6b439e752120bc12870b5431f4a0f73216b2ffe461163f44,mprotect_fixup
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12251/input.bc,9a579b8b5ca4a58e8a599b19a784dd4453e2551e989696d722f91bd18c404ec9,__vmalloc_node_range_noprof
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12254/input.bc,9adb0a9c8237c1e4bc5eb5143f3c8386020785b26c66307bd02e8dc46a52e5ef,__vmap_pages_range_noflush
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12280/input.bc,d8baba1cbf241add388a8359de50fe47e2807cdc228699dbde8e0655489ac34a,alloc_vmap_area
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12290/input.bc,82a4b793f9ab1c66ff83f4dd4d23165060fccb593e896d312c194ba0c5cba09b,find_vmap_area
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12405/input.bc,acb991475529ae8a2f19d514c30a77bbb814b27076424361542fab40cbbe82e0,__alloc_frozen_pages_noprof
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12446/input.bc,9f286738ca11f7b43e3e917efcaf93173ffe59cd01e56857a15c75f4bc6511d4,free_pages
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12599/input.bc,329177da531289baa81cb10e76560b285160919d6781cebc7d06f276c93f758f,kfree
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12621/input.bc,c4a735689bd0c66723825df5f4089bb54b03393ab598f6a3413a457367570b78,kmem_cache_free
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12748/input.bc,82eda703c1612c9ae8ade6944ea61f5275032dbc503f73387b7b1405e2b1e5ad,do_dentry_open
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12830/input.bc,aaafd8ee956037f56084b6e459a56f0dee6902288d4e9465de60ae54d4a4e8c1,vfs_read
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12831/input.bc,0e11cb2ebd8b42b6af263a2a79c4768983b3c315b6a8f3af1ec21c89c2899a52,vfs_write
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12872/input.bc,32c61016b140724ba1eaf0c0e2d7c89848ef83f240906f6fea82b8aaf8140d87,alloc_file_pseudo
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12874/input.bc,dc54db19be14d7b4660aea11fa4c7d5907f39ed4d5949f831a0b71f7cb5558a9,alloc_empty_file
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/12989/input.bc,9e14ec98f99a4b4d84d057ef25349ffa7c44634e019ed20dbd416747784ab25c,cp_new_stat
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13003/input.bc,bd5d9b2dc6989cc10c1133cd66dc957d7118905b6e802a745122aa56d77c4482,setup_arg_pages
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13010/input.bc,96fb1c2e687e5a19bd179314222e546d9225e59cf37fa406a06afc40076ad9e5,do_open_execat
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13035/input.bc,25ac28e5306c309d3498d86c507505e7b71ea845d903c067cf7fa5661734f378,do_execveat_common
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13073/input.bc,329abea8d047351edf6ee4d7f9558184e4924061f27b68ffaf448aa27e5270f0,do_pipe2
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13093/input.bc,b84ccb674c61079b9a95ef0733ec07d6bf4f093e43834ca28e11354e28f96e0a,vfs_readlink
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13252/input.bc,161577d5ba2e427a08945d1d5498289cd5cc081667436bc23bd4a62fb964f85a,__x64_sys_fcntl
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13297/input.bc,74ba234415750d2788388071148e0f19c411b68032afccdcae3ac98f72eca5f2,___d_drop
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13326/input.bc,d72951ebff9c838a503659f29e69073acb750139f915c78010c09a8a4adf76d9,d_splice_alias_ops
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13331/input.bc,bc24b9f66f24a0e38e7573e770167611575e6f3e1c218c8a88c2058b262d0d8c,__d_rehash
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13349/input.bc,9e1073221fc4530b17b2ed465271bdab95d46b34999f223978822e193b533708,__d_lookup
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13358/input.bc,80cd1c8dc12f454cfb880e2e136dd93cb4fec1c8a3e8b777ca4c8b8b7d909e1a,__d_lookup_rcu
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13423/input.bc,f2896953422c7a3e79a3bd8c64551ed44b2e46dbb8da16e983cb3c697b2bdb80,inode_init_always_gfp
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13471/input.bc,89d44350efd68f66f681509cc2eb551cfcd539146937b6a8ea521f161c0cad7c,get_next_ino
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13595/input.bc,29c57fcafc94264e7fc5cbb2c7daa15e0f4c347ce0afb46d715ba5f649ce1c6c,alloc_vfsmnt
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/13858/input.bc,0a859cfaf258edb955fd2c611eba51dcf8f2d8eb97b7bd08748121ce766f5f5c,simple_read_from_buffer
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/14410/input.bc,7835e550f2cf033f2bde2dbf46979e9af3d990619208348feebe6d20ea60ed8a,load_elf_binary
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/14414/input.bc,bebd28ac46ad0647b2721fbe8dc6954868f71121efbde6b32c8b40965e6086b6,elf_load
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/14416/input.bc,9938413a52d4b50991d7503caaa1726a42c0d0476043154c1c3899d056acc032,create_elf_tables
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/14537/input.bc,d543fabfbb3b603df854fca5a35c8497adbf318b8670dbfd7d9c10a90c3a9bb0,proc_pid_readlink
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/14578/input.bc,2ae16989c566fe4e3c822bf8fc3d0eec3a61854757ed6e503560efcc4d5a87f3,proc_pid_instantiate
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/14695/input.bc,8d633ba532488ef758906ecc6e01f53d24e8b992038569d5e0fa7dc7324268a9,proc_self_get_link
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/15044/input.bc,4266face0cafbd84501c9d8af6c551e259ba8163d24ec1145a0c602e45f31b9a,cap_bprm_creds_from_file
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/18395/input.bc,208d48d1d8cd369f0709bcdb6d7d01dbcff2283fe2cd7c89a99fb46c7cb71324,__x64_sys_getrandom
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/19192/input.bc,30260a035a9827d878b794619d61f4e0692ca43be715d68df2b2953b19c164e9,i8042_handle_data
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/19246/input.bc,b0d2c14144784ea8e231c8348233e20ba3244a24f92b1ab2c4fe5b482de3fd56,input_set_capability
+latest WK post-native input,.build/u-source-storage-20261016/latest-replay/19569/input.bc,d35a23922dbded4abbc06724029002808df81d2d604d49673cc172cfbe4a0d5b,ps2pp_detect
+original native ELF,.build/u-source-storage-20261016/image,30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb,
+canonical source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,
+scheduler cut,.build/u-source-storage-20261016/source.bc,d9cc20badf8644d6c6f696e9056da427cf2ef8c21e3c318c27bac41605b666d0,
+configured header type capture,.build/u-source-storage-20261016/original-header.bc,c0aa735b02eb4ab60da1c05bf7d7cf9fb35bbef45b68989c4d09b1edf3140b35,
+original header,kernel/arch/x86/include/asm/page_64.h,0d0d8b7e1c8701be6e3492dbd9e9df8ad9e6b064c8dc45353f29142d29b9df20,

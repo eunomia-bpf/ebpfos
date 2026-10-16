@@ -12,6 +12,7 @@
 #include "kernel_linker_arrays.h"
 #include "flexible_storage_extent.h"
 #include "kernel_storage_assembly.h"
+#include "data_descriptions.h"
 #include "../program_storage.h"
 #include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
@@ -215,6 +216,10 @@ template<class StorageMatches>
 llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &types,
     const char *imagePath,StorageMatches storageMatches) {
   using namespace llvm;
+  // Recover a genuine matching-image scalar description for line-zero LLVM
+  // storage placeholders before the ordinary source/layout comparison. This
+  // consumes an allocated VAR; it cannot create one from physical bits.
+  materializeImageDataDescriptions<DebugTypes>(module,types,storageMatches);
   bool cpuSources=llvm::any_of(module.globals(),[](auto &global) {
     return global.getSection().starts_with(".data..percpu");
   });

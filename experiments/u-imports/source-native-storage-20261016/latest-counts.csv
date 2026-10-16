@@ -1,0 +1,13 @@
+metric,before,after
+current WK storage roots,92,92
+live allocation errors,63,52
+missing VAR instances,15,4
+storage-stage complete,32,42
+compiler storage-stage complete,32,42
+advanced roots,0,11
+advanced instances,0,11
+body appearances equal,189,189
+writer declarations,772,772
+comparison cache reuse,0,0
+new admissions observed,0,0
+lost bindings,0,0

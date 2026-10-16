@@ -1,0 +1,7 @@
+metric,before,after
+native variable descriptions,11004,11005
+earlier native variable graphs preserved,11004,11004
+scheduler typed global bindings,412,412
+scheduler allocation errors,276,276
+scheduler bodies equal,827,827
+scheduler writer facts,3778,3778

@@ -72,3 +72,16 @@ python3 -P tools/componentizer/native_set/test_append_static_vars.py \
   --projector "$RETAINED_IMAGE/native-resolver/prepare-global-vars" \
   --out "$STATIC_VAR_TEST_OUTPUT"
 ```
+
+For scalar objects defined in assembly, `relink_registered_image.py` also
+accepts `--storage-source FILE.bc`. Supply original configured-header LLVM
+declarations or the existing `__ebpfos_data_type_NAME` pointer captures made
+with `__typeof__(NAME)`. The C++ completion step checks the complete scalar
+type against existing native BTF and the strong ELF object's exact extent.
+It permits an exact local linker alias to the same bytes, but rejects partial
+overlap, other exported identities, weak symbols, pointer/aggregate roots,
+unknown contracts and nonpersistent/per-CPU storage. Physical LLVM scalar
+placeholders supply no C type. The compiler recovers their description from
+the allocated native VAR before the ordinary layout checks, including the
+existing scalar storage view. No capture object is linked into the kernel.
+[Source scalar comparison and scoped results](../../../experiments/u-imports/source-native-storage-20261016/analysis.md).

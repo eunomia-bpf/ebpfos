@@ -1,0 +1,116 @@
+arm,function,binding_status,status,symbol
+before,vdso_fault,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,start_thread,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,start_thread,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,x64_setup_rt_frame,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,x64_setup_rt_frame,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,__x64_sys_rt_sigreturn,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_rt_sigreturn,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,save_fpregs_to_fpstate,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,save_fpregs_to_fpstate,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,restore_fpregs_from_fpstate,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,restore_fpregs_from_fpstate,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,fpu__clear_user_states,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,fpu__clear_user_states,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,copy_fpstate_to_sigframe,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,copy_fpstate_to_sigframe,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,copy_fpstate_to_sigframe,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,copy_fpstate_to_sigframe,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,fpu__restore_sig,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,fpu__restore_sig,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,fpu__restore_sig,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,fpu__restore_sig,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,tsc_verify_tsc_adjust,uncomposed variable contract,live allocation is not bound to kernel storage,tsc_unstable
+after,tsc_verify_tsc_adjust,uncomposed variable contract,live allocation is not bound to kernel storage,tsc_unstable
+before,pgd_alloc,missing or ambiguous image VAR,live allocation is not bound to kernel storage,init_top_pgt
+before,pgd_alloc,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+after,pgd_alloc,missing or ambiguous image VAR,live allocation is not bound to kernel storage,init_top_pgt
+before,pgd_free,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,choose_new_asid,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,choose_new_asid,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,flush_tlb_func,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,flush_tlb_func,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,flush_tlb_mm_range,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,flush_tlb_mm_range,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,mm_release,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+after,mm_release,no binding row,live allocation is not bound to kernel storage,boot_cpu_data
+before,copy_process,unproved flexible allocation access,live allocation is not bound to kernel storage,init_struct_pid
+after,copy_process,unproved flexible allocation access,live allocation is not bound to kernel storage,init_struct_pid
+before,__x64_sys_wait4,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_wait4,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,__x64_sys_rt_sigaction,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_rt_sigaction,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,__x64_sys_newuname,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_newuname,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,override_release,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,override_release,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,__x64_sys_prlimit64,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_prlimit64,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,__x64_sys_prctl,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_prctl,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,do_idle,uncomposed variable contract,live allocation is not bound to kernel storage,initialized
+after,do_idle,uncomposed variable contract,live allocation is not bound to kernel storage,initialized
+before,pcpu_alloc_noprof,missing or ambiguous image VAR,live allocation is not bound to kernel storage,__per_cpu_start
+after,pcpu_alloc_noprof,missing or ambiguous image VAR,live allocation is not bound to kernel storage,__per_cpu_start
+before,free_percpu,missing or ambiguous image VAR,live allocation is not bound to kernel storage,__per_cpu_start
+after,free_percpu,missing or ambiguous image VAR,live allocation is not bound to kernel storage,__per_cpu_start
+before,__zap_vma_range,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,pmd_install,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,__pud_alloc,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,__pmd_alloc,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,free_pgd_range,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,unmap_vmas,no binding row,live allocation is not bound to kernel storage,__const.unmap_vmas.details
+after,unmap_vmas,no binding row,live allocation is not bound to kernel storage,__const.unmap_vmas.details
+before,mprotect_fixup,no binding row,live allocation is not bound to kernel storage,constinit
+after,mprotect_fixup,no binding row,live allocation is not bound to kernel storage,constinit
+before,__vmalloc_node_range_noprof,source layout mismatch,live allocation is not bound to kernel storage,vmap_allow_huge
+after,__vmalloc_node_range_noprof,source layout mismatch,live allocation is not bound to kernel storage,vmap_allow_huge
+before,alloc_vmap_area,uncomposed variable contract,live allocation is not bound to kernel storage,vmap_zone_size
+after,alloc_vmap_area,uncomposed variable contract,live allocation is not bound to kernel storage,vmap_zone_size
+before,find_vmap_area,uncomposed variable contract,live allocation is not bound to kernel storage,vmap_zone_size
+after,find_vmap_area,uncomposed variable contract,live allocation is not bound to kernel storage,vmap_zone_size
+before,free_pages,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,kfree,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,kmem_cache_free,missing or ambiguous image VAR,live allocation is not bound to kernel storage,phys_base
+before,vfs_read,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,vfs_read,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,vfs_write,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,vfs_write,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,cp_new_stat,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,cp_new_stat,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,do_open_execat,no binding row,live allocation is not bound to kernel storage,__const.do_open_execat.open_exec_flags
+after,do_open_execat,no binding row,live allocation is not bound to kernel storage,__const.do_open_execat.open_exec_flags
+before,do_pipe2,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,do_pipe2,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,vfs_readlink,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,vfs_readlink,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,__x64_sys_fcntl,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_fcntl,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,___d_drop,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+after,___d_drop,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+before,__d_rehash,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+after,__d_rehash,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+before,__d_lookup,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+after,__d_lookup,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+before,__d_lookup_rcu,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+after,__d_lookup_rcu,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_shift_d_hash_shift
+before,alloc_vfsmnt,missing or ambiguous image VAR,live allocation is not bound to kernel storage,__end_rodata
+after,alloc_vfsmnt,missing or ambiguous image VAR,live allocation is not bound to kernel storage,__end_rodata
+before,simple_read_from_buffer,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,simple_read_from_buffer,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,elf_load,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,elf_load,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,create_elf_tables,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,create_elf_tables,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,proc_pid_readlink,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,proc_pid_readlink,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,proc_pid_instantiate,physical layout mismatch,live allocation is not bound to kernel storage,nlink_tgid
+after,proc_pid_instantiate,physical layout mismatch,live allocation is not bound to kernel storage,nlink_tgid
+before,proc_self_get_link,source layout mismatch,live allocation is not bound to kernel storage,print_type_format_u8
+after,proc_self_get_link,source layout mismatch,live allocation is not bound to kernel storage,print_type_format_u8
+before,cap_bprm_creds_from_file,uncomposed variable contract,live allocation is not bound to kernel storage,warn_setuid_and_fcaps_mixed.warned
+after,cap_bprm_creds_from_file,uncomposed variable contract,live allocation is not bound to kernel storage,warn_setuid_and_fcaps_mixed.warned
+before,__x64_sys_getrandom,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+after,__x64_sys_getrandom,unproved runtime capture,live allocation is not bound to kernel storage,__ebpfos_captured_runtime_ptr_USER_PTR_MAX
+before,input_set_capability,physical layout mismatch,live allocation is not bound to kernel storage,input_max_code
+after,input_set_capability,physical layout mismatch,live allocation is not bound to kernel storage,input_max_code

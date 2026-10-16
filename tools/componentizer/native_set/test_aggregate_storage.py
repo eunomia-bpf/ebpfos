@@ -33,6 +33,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['before','after','before-globals','globals','out']:p.add_argument('--'+name,type=Path,required=True)
  for name in ['before-prepare','prepare']:p.add_argument('--'+name,type=Path)
+ p.add_argument('--baseline-matches',action='store_true',help='the baseline already supports structured flexible tails')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[];rows=[]
  def run(label,args):
   args=list(map(str,args));q=subprocess.run(args,capture_output=True);commands.append(dict(label=label,argv=args,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));q.check_returncode();return q
@@ -43,7 +44,7 @@ def main():
   if mode=='source-prefix':source=source.replace('unsigned long count;','long count;')
   (d/'source.c').write_text(source);run(mode+'-native',['clang-18','-O0',*(['-g','-gdwarf-5']if mode!='no-debug'else[]),'-no-pie',d/'source.c','-o',d/'native']);run(mode+'-source',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',d/'source.c','-o',d/'source.bc']);run(mode+'-types',[gen,d/'native',mode,d/'old.btf'])
   for arm,encoder,inspector in [('before',a.before,a.before_globals),('after',a.after,a.globals)]:
-   q=run(mode+'-'+arm,[encoder,d/'native',d/'old.btf',d/(arm+'.btf'),'--retained-storage']);added={x.split(b'\t')[0].decode()for x in q.stdout.splitlines()};expected=set(cells)if arm=='after'else set()
+   q=run(mode+'-'+arm,[encoder,d/'native',d/'old.btf',d/(arm+'.btf'),'--retained-storage']);added={x.split(b'\t')[0].decode()for x in q.stdout.splitlines()};expected=set(cells)if arm=='after'or a.baseline_matches else set()
    if mode in ['fixed-tail','source-prefix','no-debug']:expected=set()
    if mode in ['field-type','field-offset','element-contract']:expected-={'pid_cell','alias_cell','qualified_cell'}
    if mode=='element-bound':expected-={'array_cell'}
@@ -74,7 +75,7 @@ def main():
    for i in range(1,lib.btf__type_cnt(b)):
     v=c.cast(lib.btf__type_by_id(b,i),c.POINTER(c.c_uint))
     if(v[1]>>24)&31==15:allocated+=v[1]&65535
-   lib.btf__free(b);assert allocated==(8 if arm=='after'else 1),(arm,allocated)
+   lib.btf__free(b);assert allocated==(8 if arm=='after'or a.baseline_matches else 1),(arm,allocated)
    rows.append(dict(case='prepare',arm=arm,added=allocated,executed=False))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
 if __name__=='__main__':main()

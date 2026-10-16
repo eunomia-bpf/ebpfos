@@ -1,0 +1,3 @@
+arm,symbol,allocated,section,offset,bytes,linkage
+before,phys_base,False,,,,
+after,phys_base,True,.data,69648,8,1

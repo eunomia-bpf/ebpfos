@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image_types.h"
 #include "read_globals.h"
+#include "global_storage_views.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/Support/SourceMgr.h"
@@ -96,17 +97,19 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
     auto *variable=types.image.type(ids[0]);
     if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
         types.declarationTags.count(ids[0]))continue;
+    unsigned valueType=globalStorageValue(types.image.data,variable->type);
+    if(!valueType)valueType=variable->type;
     DebugTypes descriptions(types,debug,file,true);
-    auto *type=dyn_cast_or_null<DIType>(descriptions.get(variable->type));
+    auto *type=dyn_cast_or_null<DIType>(descriptions.get(valueType));
     if(!descriptions.supported || !scalarDataDescription(type))continue;
     Type *storage=global->getValueType();
     if(auto *array=dyn_cast<ArrayType>(storage);array && !array->getNumElements()) {
-      auto *actual=types.image.type(types.image.strip(variable->type));
+      auto *actual=types.image.type(types.image.strip(valueType));
       if(!actual || !btf_is_array(actual) || !btf_array(actual)->nelems)continue;
       storage=ArrayType::get(array->getElementType(),btf_array(actual)->nelems);
     }
     if(!sameScalarDataStorage(global->getValueType(),storage,module.getDataLayout(),true) ||
-        !storageMatches(storage,variable->type) || !type || scalarDataBits(type)!=
+        !storageMatches(storage,valueType) || !type || scalarDataBits(type)!=
           module.getDataLayout().getTypeAllocSize(storage)*8)continue;
     // Complete only an extern declaration; do not create source storage.
     if(storage!=global->getValueType()) {

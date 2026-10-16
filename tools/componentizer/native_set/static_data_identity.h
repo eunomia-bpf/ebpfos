@@ -11,7 +11,7 @@ struct StaticAllocation { std::string name,section; uint64_t offset,bytes; };
 // visibility changes no lifetime, but duplicate ELF names cannot be bound
 // through a name-based typed ksym. Keep the existing extent/section checks.
 class StaticDataIdentities {
-  struct Entry { unsigned count=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
+  struct Entry { unsigned count=0,binding=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
   std::map<std::string,Entry> symbols;
   struct Area { unsigned count=0; uint64_t bytes=0; bool allocated=false; };
   std::map<std::string,Area> areas;
@@ -38,6 +38,7 @@ public:
       if(!name){consumeError(name.takeError());return;}
       auto &entry=symbols[name->str()];++entry.count;
       object::ELFSymbolRef native(symbol);
+      entry.binding=native.getBinding();
       auto address=symbol.getAddress();
       if(!address){consumeError(address.takeError());return;}
       entry.address=*address;
@@ -91,6 +92,23 @@ public:
     for(auto &other:intervals)
       if(other.name!=name && entry.address<other.address+other.bytes &&
           other.address<entry.address+bytes)return {};
+    return StaticAllocation{name.str(),entry.section,entry.offset,bytes};
+  }
+  std::optional<StaticAllocation> externalAllocation(llvm::StringRef name,uint64_t bytes)const {
+    auto found=symbols.find(name.str());
+    if(!valid || !bytes || found==symbols.end() || found->second.count!=1 ||
+        found->second.binding!=llvm::ELF::STB_GLOBAL || !found->second.allocated ||
+        found->second.bytes!=bytes)return {};
+    auto &entry=found->second;
+    // A local linker alias with identical bounds names these same bytes.
+    // Publish only the strong external object; partial overlaps and other
+    // exported or weak identities cannot establish one allocation.
+    for(auto &other:intervals)if(other.name!=name && entry.address<other.address+other.bytes &&
+        other.address<entry.address+bytes) {
+      auto alias=symbols.find(other.name);
+      if(other.address!=entry.address || other.bytes!=bytes || alias==symbols.end() ||
+          alias->second.count!=1 || alias->second.binding!=llvm::ELF::STB_LOCAL)return {};
+    }
     return StaticAllocation{name.str(),entry.section,entry.offset,bytes};
   }
   std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {

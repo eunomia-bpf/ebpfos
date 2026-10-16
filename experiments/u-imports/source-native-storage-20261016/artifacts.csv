@@ -1,0 +1,12 @@
+path,bytes,sha256
+.build/u-source-storage-20261016/before-encoder,129576,edaeb95d9ce3a9fc82ffec79895f272238a13bffde4b0363ae7120c50fbb3505
+.build/u-source-storage-20261016/encoder,184352,e4cd9fa43c5691aa1e2d3471d7d0403609e7f2c7f5c775aa59acfd7961fc8878
+.build/u-source-storage-20261016/before-globals,624848,32ae584a7fdca8b3b1cfa37470b14589a5e15a172bb24a4ee5e3cf202ad4235e
+.build/u-source-storage-20261016/globals,633840,4775df19b7ffcdb236613ad0866a2aca0dcfda363f09207b9286c0d122624145
+.build/u-source-storage-20261016/before-globals.so,734072,d20f22045fbe67ea427da135ab9d0fb7b32b5b13c3fbe081f51dd38ef9cd294e
+.build/u-source-storage-20261016/globals.so,747224,f08cc3657af574d04960f76f5f55b614330bc049eb1bae34bbc2d929488e1f1c
+.build/u-source-storage-20261016/fields,756816,ad5095083fd432de44276553345feede507336084b2b5bbf3f085a635d6534fe
+.build/u-source-storage-20261016/scope,83192,1af93f42f1e62a6afa3e24fb477302b53d22ef4e635b687674298e24c30e6eaa
+.build/u-source-storage-20261016/before.btf,3056378,54e46e8f8edc39c8973a9c3d00ae79fab21816346c3ca03dde084a27b457253a
+.build/u-source-storage-20261016/after.btf,3056440,f0683adba6bc71a84beb8afbf2688ec6be6a0f13056b91124aaf72d563487896
+.build/u-source-storage-20261016/original-header.bc,2628,c0aa735b02eb4ab60da1c05bf7d7cf9fb35bbef45b68989c4d09b1edf3140b35

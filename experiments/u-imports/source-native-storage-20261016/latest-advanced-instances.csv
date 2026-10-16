@@ -1,0 +1,12 @@
+function,symbol,before_cause,after_cause
+vdso_fault,phys_base,missing or ambiguous image VAR,typed kernel symbol
+pgd_alloc,phys_base,missing or ambiguous image VAR,typed kernel symbol
+pgd_free,phys_base,missing or ambiguous image VAR,typed kernel symbol
+__zap_vma_range,phys_base,missing or ambiguous image VAR,typed kernel symbol
+pmd_install,phys_base,missing or ambiguous image VAR,typed kernel symbol
+__pud_alloc,phys_base,missing or ambiguous image VAR,typed kernel symbol
+__pmd_alloc,phys_base,missing or ambiguous image VAR,typed kernel symbol
+free_pgd_range,phys_base,missing or ambiguous image VAR,typed kernel symbol
+free_pages,phys_base,missing or ambiguous image VAR,typed kernel symbol
+kfree,phys_base,missing or ambiguous image VAR,typed kernel symbol
+kmem_cache_free,phys_base,missing or ambiguous image VAR,typed kernel symbol
