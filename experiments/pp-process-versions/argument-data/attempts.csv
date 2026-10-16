@@ -1,0 +1,10 @@
+raw,stage,result
+results/pp-arguments-20261016-01,host metadata checks,23 cases pass;269 of272 argument requirements match;3 compiler-inferred CPU limits absent from native BTF; no admission count
+results/pp-argument-image-20261016-01,native compile,missing declaration-kind helper; stops before image or KVM; use BTF kind encoding
+results/pp-argument-image-20261016-02,intermediate native image,cold matcher uses native type-count API; complete image and later integration pair pass
+results/pp-argument-controls-20261016-01,initial KVM fixture,valid policy loads/publishes; constant control loses unused operands and verifier refuses R1 context as scalar; no refusal-control credit
+results/pp-argument-controls-20261016-02,intermediate KVM controls,live fixture operands restore valid loader calls;3 verified constant controls/6 single-mixed publication refusals pass;6144 old calls preserved
+results/pp-argument-integration-20261016-01,intermediate native/compiled KVM,both field-policy arms pass with272 selected shared bindings active/restored
+results/pp-argument-image-20261016-03,final native image,use existing type getter only; no new unexported module dependency; frozen RT entry service excludes concurrent edits
+results/pp-argument-controls-20261016-03,final KVM controls,3 controls verify at8 instructions then6 publications refuse EPROTOTYPE;6144 old calls correct; controls never invoked natively
+results/pp-argument-integration-20261016-02,final native/compiled KVM,both field-policy arms pass;272 shared functions restore;36 compiled workload blocks match native;2062 entry checks pass

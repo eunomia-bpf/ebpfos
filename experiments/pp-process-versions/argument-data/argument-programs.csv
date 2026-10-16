@@ -1,0 +1,5 @@
+program,processed_instructions,functions,natively_called
+field,18,2,1
+maximum-zero,8,2,0
+maximum-small,8,2,0
+buffer-count,8,2,0

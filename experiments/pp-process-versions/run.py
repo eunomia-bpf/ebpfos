@@ -21,6 +21,7 @@ def main():
   for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp','process_control.cpp','process_worker.c','ownership_control.cpp','shared_control.cpp','shared_worker.c','shared_transport.h','channels.h']:
    packed(out/(name+'.gz'),(HERE/name).read_bytes())
   contract=ROOT/'kernel/kernel/ebpfos/function_contract.h';packed(out/'function_contract.h.gz',contract.read_bytes());shutil.copyfile(contract,work/'function_contract.h')
+  arguments=ROOT/'kernel/kernel/ebpfos/function_arguments.h';packed(out/'function_arguments.h.gz',arguments.read_bytes());shutil.copyfile(arguments,work/'function_arguments.h')
   binding=ROOT/'kernel/kernel/ebpfos/function_binding.h';packed(out/'function_binding.h.gz',binding.read_bytes());shutil.copyfile(binding,work/'function_binding.h')
   if a.process_views:
    views=ROOT/'kernel/kernel/ebpfos/function_views.h';packed(out/'function_views.h.gz',views.read_bytes());shutil.copyfile(views,work/'function_views.h')

@@ -17,7 +17,7 @@ def main():
   return r.stdout
  try:
   native=w/'native';native.mkdir(exist_ok=True)
-  for name in ['function_entries.c','function_contract.h','function_views.c','function_views.h','function_binding.h','syscall_kfuncs.h']:
+  for name in ['function_entries.c','function_contract.h','function_arguments.h','function_views.c','function_views.h','function_binding.h','syscall_kfuncs.h']:
    data=(ROOT/'kernel/kernel/ebpfos'/name).read_bytes();(native/name).write_bytes(data);pack(name,data)
   for name in ['probe.c','abi.h']:
    data=(HERE/name).read_bytes();(native/name).write_bytes(data);pack(name,data)

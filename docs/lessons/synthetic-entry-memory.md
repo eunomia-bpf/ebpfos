@@ -606,3 +606,16 @@ The [October15 scheduler formal-contract handoff/CSV](../history/wk-runs/wk-sche
 The [118-entry runtime readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/timed-group-readback.md) observes retained `sd_degenerate` executing in RT’s real-entry object while the newer WK cut refuses its generated caller. Preserve both actual contracts and source cohorts; the runtime object does not repair or replace the other caller’s proof. Seven additional observed scheduler functions come from the broader CPU-hotplug/RR workload, while both newly activated timed-loop entries have zero observed calls. Activation, observation and own-body admission remain separate measurements.
 
 The [cross-branch bitfield replay/CSVs](../../experiments/u-imports/bitfield-flow-authority-20261016/analysis.md) initially omits the recorded driver environment hook. Without EBPFOS_TYPE_BTF, the same driver supplies map arguments and three roots reject before body checking; restoring the exact old binary alone gives identical IR and repairs nothing. Retain those eight failed diagnostic loads, then repeat both arms with the actual image BTF. The corrected baseline reproduces all four original field failures; the candidate advances two and admits one own body while every complete object still rejects. Preserve the environment alongside the binary and distinguish body admission from complete-object load and real-entry execution.
+
+## Unused fixture operands disappeared before verification, 2026-10-16
+
+The [PP argument-contract controls/CSVs](../../experiments/pp-process-versions/argument-analysis.md)
+first load a valid typed policy, then stop on the constant-return test's root:
+Clang drops its unused argument setup, leaving R1 as context where its BTF
+prototype requires a scalar. This does not test publication rejection. The
+fixture keeps both operands live with an empty compiler-only assembly use;
+its constant-return body remains harmless and is never invoked natively.
+The three corrected controls verify at8 instructions, then all six intended
+publication refusals pass. This changes only test entry construction, not a
+product lowering, verifier rule or budget. Raw first and final guests remain
+under `results/pp-argument-controls-20261016-01/` and `-03/`.

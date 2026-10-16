@@ -21,6 +21,7 @@ def main():
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--field-policy', action='store_true', help='build the VMA-field policy native oracle')
     p.add_argument('--native-prototypes', type=Path, help='append missing original prototypes for the selected native aggregate')
+    p.add_argument('--service-source', type=Path, default=ROOT/'kernel/kernel/ebpfos', help='native linker/view service source directory')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -42,8 +43,8 @@ def main():
         pack('integrated_image.py', Path(__file__).read_bytes())
         native = work/'native'
         native.mkdir()
-        for name in ['function_entries.c', 'function_contract.h', 'function_binding.h', 'syscall_kfuncs.h', 'function_views.c', 'function_views.h']:
-            data = (ROOT/'kernel/kernel/ebpfos'/name).read_bytes()
+        for name in ['function_entries.c', 'function_contract.h', 'function_arguments.h', 'function_binding.h', 'syscall_kfuncs.h', 'function_views.c', 'function_views.h']:
+            data = (a.service_source/name).read_bytes()
             (native/name).write_bytes(data)
             pack(name, data)
         for name in ['probe.c', 'abi.h', 'append_function_types.cpp', 'field_policy.h']:

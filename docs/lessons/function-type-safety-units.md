@@ -185,3 +185,20 @@ coordinates removes that refusal with identical object bytes; both final KVM
 arms link/restore276. Equal-sized nominal overlays, unknown addresses and
 unrelated caller fields remain excluded. The memory-model document records
 the compiler rule; no field permission is treated as pointer or lifetime proof.
+
+## Pure-view entry contracts include argument requirements, 2026-10-16
+
+The [PP publication check/CSVs](../../experiments/pp-process-versions/argument-analysis.md)
+adds a cold argument-requirement comparison beside existing register/layout
+checks. A global's verified domain can include a scalar maximum, byte-count
+pairing or interior offset not established by an equal native prototype.
+Three harmless constant-return controls verify, then six single/mixed table
+publications refuse;6,144 old-policy calls remain correct. No mismatched
+control is invoked natively. The check belongs at publication, with no extra
+per-call selection. Native lifetime obligations still follow Linux's discipline.
+The272-object metadata census also finds three compiler-inferred CPU bounds
+absent from native BTF; argument compatibility is not admission, and the new
+restriction is applied to pure views rather than silently regressing RT's
+existing compiler-audited entry path. Exact contract matching is conservative;
+carrying caller-derived facts is separate future work. Raw final controls:
+`results/pp-argument-controls-20261016-03/`.

@@ -1,0 +1,24 @@
+host_case,accepted,expected
+unrestricted,1,1
+typed nullable,1,1
+untrusted,1,1
+readonly,1,1
+unmatched scalar maximum,0,0
+matched scalar maximum,1,1
+different scalar maximum,0,0
+different argument,0,0
+unmatched byte count,0,0
+matched byte count,1,1
+unmatched interior offset,0,0
+matched interior offset,1,1
+context unavailable,0,0
+arena unavailable,0,0
+native nullable trusted narrowing,0,0
+native nullable nonnull narrowing,0,0
+native nullable preserved,1,1
+native nullable suffix,0,0
+native nullable suffix preserved,1,1
+untrusted cannot become trusted,0,0
+unknown requirement,0,0
+unrelated annotation,1,1
+function tag is not argument tag,1,1

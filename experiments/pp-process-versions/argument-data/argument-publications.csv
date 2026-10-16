@@ -1,0 +1,7 @@
+program,table_members,publication_result,publication_errno,unchanged_policy_calls,old_sum,passed
+maximum-zero,1,-1,91,1024,-22528,1
+maximum-zero,2,-1,91,1024,-22528,1
+maximum-small,1,-1,91,1024,-22528,1
+maximum-small,2,-1,91,1024,-22528,1
+buffer-count,1,-1,91,1024,-22528,1
+buffer-count,2,-1,91,1024,-22528,1
