@@ -1,0 +1,9 @@
+arm,wave,new_functions,total_functions,active_waves
+trial-compiled,0,1,1,1
+trial-compiled,1,1,2,2
+processed-compiled,0,64,64,1
+processed-compiled,1,61,125,2
+processed-compiled,2,10,135,3
+processed-failure,0,64,64,1
+processed-failure,1,61,125,2
+processed-failure,2,10,135,3

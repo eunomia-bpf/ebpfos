@@ -12,6 +12,10 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include <signal.h>
+#include <set>
+#include <map>
+#include <memory>
+#include <cerrno>
 #include "function_entries.h"
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct Fields {const btf *types;ebpfos_field_authority *authority;};
@@ -46,67 +50,141 @@ static int request(Loaded &manager,rt_entry_request &r,std::ofstream &journal,co
 }
 static unsigned long long target(Loaded &p,unsigned id,const std::string &prefix){
  bpf_prog_info counts{};unsigned size=sizeof(counts);if(bpf_obj_get_info_by_fd(p.fd,&counts,&size))return 0;
- std::vector<bpf_func_info> functions(counts.nr_func_info);std::vector<__u64> addresses(counts.nr_jited_ksyms);std::vector<char> jit(counts.jited_prog_len);
- bpf_prog_info info{};info.nr_func_info=functions.size();info.func_info_rec_size=sizeof(bpf_func_info);info.func_info=(__u64)functions.data();info.nr_jited_ksyms=addresses.size();info.jited_ksyms=(__u64)addresses.data();info.jited_prog_len=jit.size();info.jited_prog_insns=(__u64)jit.data();size=sizeof(info);
+ std::vector<bpf_func_info> functions(counts.nr_func_info);std::vector<__u64> addresses(counts.nr_jited_ksyms);std::vector<__u32> lengths(counts.nr_jited_func_lens);std::vector<char> jit(counts.jited_prog_len);
+ bpf_prog_info info{};info.nr_func_info=functions.size();info.func_info_rec_size=sizeof(bpf_func_info);info.func_info=(__u64)functions.data();info.nr_jited_ksyms=addresses.size();info.jited_ksyms=(__u64)addresses.data();info.nr_jited_func_lens=lengths.size();info.jited_func_lens=(__u64)lengths.data();info.jited_prog_len=jit.size();info.jited_prog_insns=(__u64)jit.data();size=sizeof(info);
  if(bpf_obj_get_info_by_fd(p.fd,&info,&size))return 0;
  std::ofstream(prefix+".jit",std::ios::binary).write(jit.data(),jit.size());
- for(unsigned i=0;i<functions.size()&&i<addresses.size();++i)if(functions[i].type_id==id)return addresses[i];return 0;
+ std::ofstream symbols(prefix+".exports.csv");symbols<<"function,btf_id,address,jit_offset,jit_bytes\n";unsigned offset=0;unsigned long long selected=0;
+ for(unsigned i=0;i<functions.size()&&i<addresses.size()&&i<lengths.size();++i){
+  auto *type=btf__type_by_id(bpf_object__btf(p.object),functions[i].type_id);
+  if(type)symbols<<btf__name_by_offset(bpf_object__btf(p.object),type->name_off)<<','<<functions[i].type_id<<','<<addresses[i]<<','<<offset<<','<<lengths[i]<<'\n';
+  if(functions[i].type_id==id)selected=addresses[i];offset+=lengths[i];
+ }return selected;
 }
 struct Candidate {std::string name,module;Loaded first,second;ebpfos_function_entry entry;unsigned long long ip,first_target,second_target,before[2];bool linked=false;};
-static bool code(Loaded &manager,rt_entry_request &r,std::ofstream &journal,Candidate &c,int version){
- r.operation=5;r.probe_address=c.ip;if(request(manager,r,journal,"code-"+c.name)||r.probe_result)return false;
- unsigned long long words[]={r.probe_first,r.probe_second};
- if(!version)return !memcmp(words,c.before,sizeof(words));
+static bool code(Loaded &manager,rt_entry_request &r,std::ofstream &journal,
+ std::ofstream &patches,Candidate &c,int version,const std::string &phase){
+ r.operation=5;r.probe_address=c.ip;int rc=request(manager,r,journal,phase+"-"+c.name);
+ if(rc||r.probe_result)return false;
+ unsigned long long words[]={r.probe_first,r.probe_second};bool match;
  auto *bytes=reinterpret_cast<unsigned char*>(words);int displacement;memcpy(&displacement,bytes+1,4);
- return bytes[0]==0xe9 && c.ip+5+(long long)displacement==(version==1?c.first_target:c.second_target);
+ auto expected=version==1?c.first_target:version==2?c.second_target:0;
+ if(!version)match=!memcmp(words,c.before,sizeof(words));
+ else match=bytes[0]==0xe9 && c.ip+5+(long long)displacement==expected;
+ patches<<phase<<','<<c.module<<','<<c.name<<','<<version<<','<<c.ip<<','<<words[0]<<','<<words[1]<<','<<expected<<','<<match<<'\n';patches.flush();return match;
+}
+struct Wave {Loaded manager;rt_entry_request request{};std::vector<size_t> members;unsigned version=0;};
+static bool exists(const std::string &path){return !path.empty()&&!access(path.c_str(),F_OK);}
+static void marker(const char *path,unsigned value){
+ std::string temporary=std::string(path)+".tmp";{std::ofstream out(temporary);out<<value<<'\n';}rename(temporary.c_str(),path);
 }
 int main(int argc,char **argv){
- if(argc!=4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure");
- auto input=llvm::MemoryBuffer::getFile(argv[1]);if(!input)return 2;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return 2;
+ if(argc<4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure");
+ unsigned batch=RT_ENTRY_CAPACITY;std::string complete;
+ for(int i=4;i<argc;++i){std::string arg=argv[i];
+  if(arg.rfind("--batch-size=",0)==0){char *end;auto value=strtoul(arg.c_str()+13,&end,10);if(*end||!value||value>RT_ENTRY_CAPACITY)return 2;batch=value;}
+  else if(arg.rfind("--complete=",0)==0)complete=arg.substr(11);else return 2;
+ }
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns\n";
- Loaded manager;rt_entry_request r{};std::vector<Candidate> ready;int errors=0;
- if(!native){manager=load(argv[2],nullptr,nullptr,"/output/manager");if(manager.fd<0)return 3;
-  for(auto &item:*parsed->getAsArray()){
-   auto *row=item.getAsObject();if(!row||row->getString("status")!="emitted")continue;
-   Candidate c{};c.name=row->getString("function")->str();c.module=row->getString("module")->str();auto object=row->getString("object")->str(),table=row->getString("fields")->str();std::string prefix="/output/"+c.name;
-   c.first=load(object.c_str(),c.name.c_str(),table.c_str(),prefix+"-first");c.second=load(object.c_str(),c.name.c_str(),table.c_str(),prefix+"-second");
-   int rc=c.first.rc?c.first.rc:c.second.rc;
-   if(!rc){int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC);
-    if(nid<=0||id<=0)rc=-2;else{c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(c.second.fd)};r={};r.count=1;r.entries[0]=c.entry;
-     rc=request(manager,r,journal,"resolve-"+c.name);
-     if(!rc){c.first_target=target(c.first,id,prefix+"-first");c.second_target=target(c.second,id,prefix+"-second");r.operation=3;rc=request(manager,r,journal,"release-cold-"+c.name);if(!c.first_target||!c.second_target)rc=-2;}
-    }
-   }
-   outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,\n";outcomes.flush();
-   if(rc){close(c.first);close(c.second);continue;}
-   auto *site=row->getObject("site");if(!site||!site->getInteger("trace_address"))return 3;c.ip=*site->getInteger("trace_address");ready.push_back(c);
-  }
-  if(ready.empty()||ready.size()>RT_ENTRY_CAPACITY)return 4;
-  r={};r.count=ready.size();for(unsigned i=0;i<ready.size();++i)r.entries[i]=ready[i].entry;
-  // A malformed last export must publish nothing, including earlier exports.
+ std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched\n";
+ std::ofstream progress("/output/progress.csv");progress<<"wave,new_functions,total_functions,active_waves\n";
+ Loaded resolver;rt_entry_request probe{};std::vector<Candidate> ready;std::vector<std::unique_ptr<Wave>> waves;
+ std::set<std::string> resident;std::set<std::pair<std::string,std::string>> attempted;std::vector<size_t> pending;
+ unsigned admitted=0,load_failures=0,cold_failures=0,duplicates=0;int errors=0;bool child_reaped=false;int status=0;
+ unlink("/tmp/rt-stop");unlink("/tmp/rt-final-block");marker("/tmp/rt-active",0);
+ pid_t child=fork();if(child<0)return 2;
+ if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sh","-c",
+  "i=0; while [ ! -e /tmp/rt-stop ]; do phase=$(cat /tmp/rt-active); echo RT_WORK_BLOCK_BEGIN $i $phase; /bin/busybox sh /workload; rc=$?; echo RT_WORK_BLOCK_END $i $phase $rc; [ $rc = 0 ] || exit $rc; [ $phase != 0 ] && echo $phase > /tmp/rt-final-block; i=$((i+1)); done > /output/workload.log 2>&1",(char*)nullptr);_exit(127);}
+ setpgid(child,child);
+ auto alive=[&](){if(child_reaped)return false;pid_t rc=waitpid(child,&status,WNOHANG);if(rc==child){child_reaped=true;return false;}if(rc<0&&errno!=EINTR){child_reaped=true;return false;}return true;};
+ auto active_count=[&](){unsigned total=0;for(auto &w:waves)if(w->version)total+=w->members.size();return total;};
+ auto inspect=[&](Wave &wave,const std::string &phase){for(auto index:wave.members)errors+=!code(wave.manager,wave.request,journal,patches,ready[index],wave.version,phase);};
+ auto inspect_old=[&](const std::string &phase){for(auto &wave:waves)inspect(*wave,phase);};
+ auto publish=[&](){
+  if(pending.empty())return;
+  unsigned ordinal=waves.size();std::string label="wave"+std::to_string(ordinal);auto wave=std::make_unique<Wave>();wave->members.swap(pending);
+  wave->manager=load(argv[2],nullptr,nullptr,"/output/"+label+"-manager");if(wave->manager.fd<0){++errors;return;}
+  auto &r=wave->request;r.count=wave->members.size();
+  for(unsigned i=0;i<r.count;++i)r.entries[i]=ready[wave->members[i]].entry;
   unsigned saved=r.entries[r.count-1].compiled_function;r.entries[r.count-1].compiled_function=0;
-  if(request(manager,r,journal,"invalid-wave")>=0||r.state!=-1||r.descriptor>=0)return 5;r.entries[r.count-1].compiled_function=saved;
-  if(request(manager,r,journal,"open-wave"))return 5;
-  for(auto &c:ready){r.operation=5;r.probe_address=c.ip;if(request(manager,r,journal,"before-"+c.name)||r.probe_result)return 5;c.before[0]=r.probe_first;c.before[1]=r.probe_second;}
+  int bad=request(wave->manager,r,journal,label+"-invalid");if(bad>=0||r.state!=-1||r.descriptor>=0)++errors;
+  // An invalid later wave must leave all earlier bindings unchanged.
+  inspect_old(label+"-refusal-preserves-old");r.entries[r.count-1].compiled_function=saved;
+  if(errors||request(wave->manager,r,journal,label+"-open")){++errors;close(wave->manager);return;}
+  for(auto index:wave->members){auto &c=ready[index];r.operation=5;r.probe_address=c.ip;
+   if(request(wave->manager,r,journal,label+"-native-"+c.name)||r.probe_result){++errors;continue;}
+   c.before[0]=r.probe_first;c.before[1]=r.probe_second;
+  }
+  r.operation=1;r.from=0;r.to=1;
+  int rc=errors?-1:request(wave->manager,r,journal,label+"-publish");
+  if(rc){++errors;r.operation=4;request(wave->manager,r,journal,label+"-activation-rollback");}
+  else{wave->version=1;inspect(*wave,label+"-first");for(auto index:wave->members)ready[index].linked=true;}
+  waves.push_back(std::move(wave));inspect_old(label+"-all-active");
+  progress<<ordinal<<','<<waves.back()->members.size()<<','<<active_count()<<','<<waves.size()<<'\n';progress.flush();
+  marker("/output/rt-linked",active_count());
+ };
+ if(!native){resolver=load(argv[2],nullptr,nullptr,"/output/resolver");if(resolver.fd<0)++errors;
+  bool done=false;
+  while(!errors&&!done&&alive()){
+   auto input=llvm::MemoryBuffer::getFile(argv[1]);if(!input){++errors;break;}auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray()){++errors;break;}
+   // Read completion before the snapshot. Producers publish the final snapshot
+   // before completion, so observing completion must include that final file.
+   bool finished=complete.empty()||exists(complete);
+   if(finished&&!complete.empty()){input=llvm::MemoryBuffer::getFile(argv[1]);if(!input){++errors;break;}parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray()){++errors;break;}}
+   for(auto &item:*parsed->getAsArray()){
+    auto *row=item.getAsObject();if(!row||row->getString("status")!="emitted")continue;
+    auto name=row->getString("function"),module=row->getString("module"),object=row->getString("object"),table=row->getString("fields");
+    if(!name||!module||!object||!table){++errors;break;}
+    if(resident.count(name->str())){++duplicates;continue;}
+    if(!attempted.insert({name->str(),object->str()}).second)continue;
+    Candidate c{};c.name=name->str();c.module=module->str();std::string prefix="/output/"+c.name;
+    c.first=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-first");c.second=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-second");int rc=c.first.rc?c.first.rc:c.second.rc;
+    if(rc)++load_failures;
+    else{++admitted;int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC);
+     if(nid<=0||id<=0)rc=-2;else{c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(c.second.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;rc=request(resolver,probe,journal,"resolve-"+c.name);
+      if(!rc){c.first_target=target(c.first,id,prefix+"-first");c.second_target=target(c.second,id,prefix+"-second");probe.operation=3;rc=request(resolver,probe,journal,"release-cold-"+c.name);if(!c.first_target||!c.second_target)rc=-2;}}
+     if(rc)++cold_failures;
+    }
+    outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,\n";outcomes.flush();
+    if(rc){close(c.first);close(c.second);continue;}
+    auto *site=row->getObject("site");if(!site||!site->getInteger("trace_address")){close(c.first);close(c.second);++errors;break;}c.ip=*site->getInteger("trace_address");
+    resident.insert(c.name);pending.push_back(ready.size());ready.push_back(c);
+    if(pending.size()>=batch)publish();
+    if(errors||!alive())break;
+   }
+   // This switch point publishes every newly verified completion currently
+   // available; it does not wait for the rest of a module or a later snapshot.
+   if(!errors&&alive())publish();marker("/output/rt-processed",attempted.size());done=finished;
+   if(!done&&!errors)usleep(10000);
+  }
+  if(!alive())++errors;if(ready.empty())++errors;
  }
  btf__free(types);
- pid_t child=fork();if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sh","-c","/bin/busybox sh /workload > /output/workload.log 2>&1",(char*)nullptr);_exit(127);}
- auto switch_to=[&](unsigned from,unsigned to,const char *step){r.operation=1;r.from=from;r.to=to;int rc=request(manager,r,journal,step);errors+=rc!=0;return rc;};
- if(!native){if(switch_to(0,1,"link-new-symbols")){r.operation=4;request(manager,r,journal,"activation-failure-rollback");kill(-child,SIGTERM);}else for(auto &c:ready){c.linked=code(manager,r,journal,c,1);errors+=!c.linked;}}
- // Existing Linux callers run the workload; no diagnostic function root runs.
- // The second version and rollback use the same cold direct-binding protocol.
- if(!native&&!errors){if(!switch_to(1,2,"update-wave"))for(auto &c:ready)errors+=!code(manager,r,journal,c,2);}
- if(failure)kill(-child,SIGTERM);
- int status=0;waitpid(child,&status,0);bool workload_ok=WIFEXITED(status)&&!WEXITSTATUS(status);
- if(!native){r.operation=4;errors+=request(manager,r,journal,workload_ok?"restore-native":"workload-failure-rollback")!=0;
-  for(auto &c:ready)errors+=!code(manager,r,journal,c,0);
-  r.operation=3;errors+=request(manager,r,journal,"close-wave")!=0;
+ if(!native&&!errors){for(unsigned i=0;i<waves.size();++i){auto &w=*waves[i];w.request.operation=1;w.request.from=w.version;w.request.to=2;
+   if(request(w.manager,w.request,journal,"wave"+std::to_string(i)+"-update")){++errors;break;}w.version=2;inspect(w,"wave"+std::to_string(i)+"-second");}
+  inspect_old("all-updated");
+ }
+ unsigned peak=active_count();
+ if(!errors&&!failure){marker("/tmp/rt-active",native?1:peak);
+  while(!exists("/tmp/rt-final-block")&&alive())usleep(10000);
+  if(!exists("/tmp/rt-final-block"))++errors;
+ }
+ if(failure||errors)kill(-child,SIGTERM);else marker("/tmp/rt-stop",1);
+ if(!child_reaped){pid_t rc;do{rc=waitpid(child,&status,0);}while(rc<0&&errno==EINTR);child_reaped=rc==child;if(!child_reaped)++errors;}
+ bool workload_ok=child_reaped&&WIFEXITED(status)&&!WEXITSTATUS(status);
+ unsigned rollback_count=0;
+ for(size_t i=waves.size();i-->0;){auto &w=*waves[i];w.request.operation=4;
+  int rc=request(w.manager,w.request,journal,"wave"+std::to_string(i)+(workload_ok?"-restore-native":"-workload-failure-rollback"));if(rc)++errors;else w.version=0;
+  inspect(w,"wave"+std::to_string(i)+"-restored");rollback_count+=w.members.size();
+  w.request.operation=3;errors+=request(w.manager,w.request,journal,"wave"+std::to_string(i)+"-close")!=0;
+  for(size_t j=0;j<i;++j)inspect(*waves[j],"wave"+std::to_string(i)+"-rollback-preserves-earlier");
  }
  std::ofstream linked("/output/linked.csv");linked<<"module,function,linked,first_target,second_target,trace_address\n";
- unsigned linked_count=0;for(auto &c:ready)linked_count+=c.linked;
- for(auto &c:ready)linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';
- std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<linked_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"new_timing_samples\":0}\n";
- for(auto &c:ready){close(c.first);close(c.second);}close(manager);return errors||(!failure&&!workload_ok)?1:0;
+ std::map<std::string,unsigned> modules;unsigned linked_count=0;
+ for(auto &c:ready){linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';if(c.linked){++linked_count;++modules[c.module];}}
+ std::ofstream module_counts("/output/modules.csv");module_counts<<"module,linked_in_place\n";for(auto &item:modules)module_counts<<item.first<<','<<item.second<<'\n';
+ std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"cold_failures\":"<<cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"new_timing_samples\":0}\n";
+ for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}close(resolver);return errors||(!failure&&!workload_ok)?1:0;
 }

@@ -10,6 +10,8 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--module',default='kernel/sched');p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int)
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ (w/'functions.complete').unlink(missing_ok=True)
+ initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
  source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
  def run(d,label,args,env=env):
@@ -59,5 +61,5 @@ def main():
    # Publish an atomic snapshot as each independent unit finishes. A switch
    # can consume the ready prefix while other units continue compiling.
    temporary=w/'functions.json.tmp';temporary.write_text(json.dumps(results));temporary.replace(w/'functions.json')
- (o/'functions.json.gz').write_bytes(gzip.compress(json.dumps(results).encode()));(w/'functions.json').write_text(json.dumps(results));print(json.dumps(dict(requested=len(rows),emitted=sum(x['status']=='emitted'for x in results),native=sum(x['status']=='native'for x in results))),flush=True)
+ (o/'functions.json.gz').write_bytes(gzip.compress(json.dumps(results).encode()));final=w/'functions.json.tmp';final.write_text(json.dumps(results));final.replace(w/'functions.json');(w/'functions.complete').write_text(str(len(results))+'\n');print(json.dumps(dict(requested=len(rows),emitted=sum(x['status']=='emitted'for x in results),native=sum(x['status']=='native'for x in results))),flush=True)
 if __name__=='__main__':main()

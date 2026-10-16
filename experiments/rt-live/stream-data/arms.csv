@@ -1,0 +1,5 @@
+arm,linked_in_place,kernel_sched,peak_active,waves,admitted,load_failures,cold_failures,duplicate_observations,rolled_back,errors,workload_ok,injected_failure,new_timing_samples
+trial-compiled,2,2,2,2,2,0,0,1,2,0,True,False,0
+full-native,0,0,0,0,0,0,0,0,0,0,True,False,0
+processed-compiled,135,135,135,3,135,3,0,189,135,0,True,False,0
+processed-failure,135,135,135,3,135,3,0,189,135,0,False,True,0

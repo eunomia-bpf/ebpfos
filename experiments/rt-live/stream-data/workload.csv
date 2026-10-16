@@ -1,0 +1,5 @@
+arm,complete_blocks,final_cohort_blocks,all_complete_bodies_equal_native,partial_tail_bytes
+trial-compiled,7,0,True,0
+full-native,2,0,True,0
+processed-compiled,20,2,True,0
+processed-failure,15,0,True,139
