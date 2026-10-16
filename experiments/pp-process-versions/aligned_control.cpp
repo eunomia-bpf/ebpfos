@@ -53,6 +53,9 @@ static bpf_object *load(unsigned version)
 }
 static bool alive(unsigned id)
 {int fd=bpf_prog_get_fd_by_id(id);if(fd<0)return false;close(fd);return true;}
+#ifdef PP_EXPORT_VIEWS
+#include "export_views.h"
+#endif
 static int receive(pp_channel channel,char expected)
 {char actual;return read(channel.read,&actual,1)==1&&actual==expected?0:-1;}
 static int send(pp_channel channel,char value)
@@ -74,6 +77,9 @@ int pp_aligned_control_main(int argc,char **argv)
  int device=open("/dev/pp-versions",O_RDWR);auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
  if(device<0||libbpf_get_error(types))return 4;
  unsigned native=btf__find_by_name_kind(types,"special_mapping_split",BTF_KIND_FUNC);if(!native)return 5;
+#ifdef PP_EXPORT_VIEWS
+ if(compiled&&pp_export_initialize(types))return 42;
+#endif
  int views[3]={-1,-1,-1};unsigned ids[3]={};bpf_object *objects[3]={};
 #ifdef PP_LATE_VIEWS
  int progress_file=open("/file-store/late-progress",O_CREAT|O_TRUNC|O_RDWR,0600);
@@ -94,7 +100,14 @@ int pp_aligned_control_main(int argc,char **argv)
    request.source.program=bpf_program__fd(bpf_object__next_program(objects[version],nullptr));
    request.source.compiled_function=btf__find_by_name_kind(bpf_object__btf(objects[version]),"special_mapping_split",BTF_KIND_FUNC);
    bpf_prog_info info{};unsigned length=sizeof(info);if(bpf_obj_get_info_by_fd(request.source.program,&info,&length))return 7;
-   ids[version]=info.id;views[version]=pp_manager_publish(&request.source,1);if(views[version]<0)return 8;
+   ids[version]=info.id;
+#ifdef PP_EXPORT_VIEWS
+   views[version]=pp_export_publish(&request.source);
+   if(version==2)pp_export_close();
+#else
+   views[version]=pp_manager_publish(&request.source,1);
+#endif
+   if(views[version]<0)return 8;
   }else{if(ioctl(device,PP_VIEW_CREATE,&request))return 8;views[version]=request.descriptor;}
   if(fcntl(views[version],F_SETFD,0))return 9;
   return 0;
@@ -108,6 +121,9 @@ int pp_aligned_control_main(int argc,char **argv)
    if(setpgid(0,0)||dup2(views[pp_aligned_versions[group][0]],PP_PROCESS_VIEW_FD)<0)_exit(12);
    for(unsigned j=0;j<2;j++){pp_channel_close(channels[j][0]);if(j!=group)pp_channel_close(channels[j][1]);}
    for(auto *object:objects)if(object)bpf_object__close(object);
+#ifdef PP_EXPORT_VIEWS
+   pp_export_close();
+#endif
    char command[220];snprintf(command,sizeof(command),"exec /aligned-worker %u %d %d %d %d %d %d",group,device,views[0],views[1],views[2],channels[group][1].read,channels[group][1].write);
    execl("/bin/busybox","busybox","sh","-c",command,(char*)nullptr);_exit(127);
   }
@@ -179,6 +195,9 @@ int pp_aligned_control_main(int argc,char **argv)
    if(attempt>2000||(!expected&&errno!=ENOENT))return 16;
    printf("aligned-lifetime,%u,%u,%c,%u,1\n",version,ids[version],stage,expected);
   }
+#ifdef PP_EXPORT_VIEWS
+  if(compiled&&pp_export_lifetime(stage))return 43;
+#endif
   for(unsigned group=0;group<2;group++)if(send(channels[group][0],stage))return 17;
  }
  for(unsigned group=0;group<2;group++){

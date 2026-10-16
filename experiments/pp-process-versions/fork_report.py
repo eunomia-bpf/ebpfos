@@ -16,6 +16,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--rebased', action='store_true', help='report measured identity counts for a new execution image')
     a = p.parse_args()
     subprocess.run([sys.executable, str(Path(__file__).with_name('field_report.py')),
                     '--run', str(a.run), '--out', str(a.out)], check=True)
@@ -30,19 +31,27 @@ def main():
         for name, left, right in [('objects', Path(old['object']), Path(r['object'])),
                                   ('bitcode', Path(old['object']).with_name('component-final.bc'), Path(r['object']).with_name('component-final.bc')),
                                   ('write_tables', Path(old['fields']), Path(r['fields']))]:
-            assert left.read_bytes() == right.read_bytes()
-            equal[name] += 1
-        assert old['site'] == r['site']
-        equal['native_sites'] += 1
+            matched = left.read_bytes() == right.read_bytes()
+            if not a.rebased:
+                assert matched
+            equal[name] += int(matched)
+        if not a.rebased:
+            assert old['site'] == r['site']
+        else:
+            assert old['site']['native_btf_id'] == r['site']['native_btf_id']
+        equal['native_sites'] += int(old['site'] == r['site'])
     inputs = json.loads(read(a.run, 'fork-inputs.json'))
     image_equal = []
     for arm in ['native', 'compiled']:
         old = json.loads(read(Path(inputs['baseline_run']), arm+'-command.json'))
         new = json.loads(read(a.run, arm+'-command.json'))
         image_equal.append(old['image_sha256'] == new['image_sha256'])
-    assert all(image_equal)
+    if not a.rebased:
+        assert all(image_equal)
     reuse = [dict(shared_functions=272, **equal, native_image_unchanged=int(image_equal[0]),
                   compiled_image_unchanged=int(image_equal[1]), recompiled_shared_functions=0)]
+    if a.rebased:
+        reuse[0]['reemitted_shared_functions'] = len(current)
     checks, updates, data, identities, samples, costs, outcomes = [], [], [], [], [], [], []
     for arm in ['native', 'compiled']:
         records = rows(a.run/arm, 'aligned.csv')

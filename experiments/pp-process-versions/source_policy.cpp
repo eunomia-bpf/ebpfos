@@ -21,7 +21,8 @@ int main(int argc,char **argv)
  if(!module){diagnostic.print(argv[0],errs());return 3;}
  Function *source=module->getFunction(argv[2]);
  if(!source || source->isDeclaration() || source->isVarArg() ||
-    !source->doesNotAccessMemory() || !source->getReturnType()->isIntegerTy(32))return 4;
+    !source->doesNotAccessMemory() || !source->getReturnType()->isIntegerTy() ||
+    source->getReturnType()->getIntegerBitWidth()>64)return 4;
  // Use the existing compiler's all-use and source-type checks for an unused
  // pointer. It discards no executable operation and creates no pointer from
  // an integer. All other unsupported arguments remain refused below.
@@ -29,7 +30,8 @@ int main(int argc,char **argv)
  unsigned lowered=ebpfos::lowerAddressValueArguments(*module);
  source=module->getFunction(argv[2]);
  errs()<<"SOURCE_AFTER_UNUSED_POINTER_LOWERING\n";source->print(errs());
- for(auto &argument:source->args())if(!argument.getType()->isIntegerTy(64))return 5;
+ for(auto &argument:source->args())if(!argument.getType()->isIntegerTy() ||
+    argument.getType()->getIntegerBitWidth()>64)return 5;
  for(auto &function:*module)if(!function.isDeclaration() && &function!=source)return 6;
  source->setLinkage(GlobalValue::ExternalLinkage);source->setVisibility(GlobalValue::DefaultVisibility);
  source->setSection(".text");source->addFnAttr(Attribute::NoInline);
@@ -51,7 +53,8 @@ int main(int argc,char **argv)
  auto *variable=debug.createParameterVariable(scope,"context",1,file,1,pointer,true);
  debug.insertDbgValueIntrinsic(root->getArg(0),variable,debug.createExpression(),DILocation::get(context,1,1,scope),block);
  SmallVector<Value *,8> args;for(auto &argument:source->args())args.push_back(ConstantInt::get(argument.getType(),0));
- builder.CreateRet(builder.CreateCall(source,args));
+ auto *value=builder.CreateCall(source,args);
+ builder.CreateRet(builder.CreateIntCast(value,Type::getInt32Ty(context),false));
  auto *license=ConstantDataArray::getString(context,"GPL");auto *global=new GlobalVariable(*module,license->getType(),true,GlobalValue::ExternalLinkage,license,"LICENSE");global->setSection("license");
  debug.finalize();scope->replaceRetainedNodes(MDTuple::get(context,{variable}));
  // Match WK's normal extracted-unit debug trimming. The retained native

@@ -103,3 +103,21 @@ The [MOV CFG recovery](../history/data/p-mov-cfg-20261009.tar.gz.md) preserves a
 ## Compilation-checkpoint denominator, 2026-10-13
 
 SC's [current ranking/CSV](../../experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md) initially joins all 21,626 prepared compilation rows against the original denominator of 20,965; the assertion stops the report. Reading WK's original named inventory excludes 661 generated/native entries and reproduces its 18,435 compiled originals. Ten reverse traversals agree; the completed-run reader remains byte-identical. Prepared inventory IDs and rows do not define the original cohort, and compilation supplies no admission verdict. Raw: `results/sc-target-checkpoint-20261013/`.
+
+## Component export positions are not function identities, 2026-10-16
+
+The [PP export-order run](../../experiments/pp-process-versions/exports-analysis.md)
+finds the same positional assumption in a runtime consumer. A valid two-export
+view publishes, but all five object/measurement consumers refuse its memory
+policy when an unchanged scheduler export precedes it. Conflicting duplicate
+policy exports are instead accepted by taking the first. The before-image
+KVM retains all20 cases at `results/pp-export-before-20261016-01/`.
+
+Resolve the already checked native function identity once during object
+preparation. A missing or non-unique export cannot supply its operation slot;
+both refuse before any old VMA binding changes. This is a cold function-table
+lookup, with the existing file lease keeping the entire immutable table live.
+It adds no policy-call lookup, native type identity or verifier assumption.
+The corresponding after-image controls and two-process/fork KVM are retained
+by the linked analysis and CSVs. Numeric native IDs remain local to their
+actual native image; compiled export ordinals remain local to their graph.

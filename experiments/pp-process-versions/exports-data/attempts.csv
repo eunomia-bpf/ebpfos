@@ -1,0 +1,7 @@
+run,operation,kvm_guests,result
+results/pp-export-prepare-20261016-01,source packaging and first image orchestration,0,source32/64 packaging pass; image compilation failure propagated
+results/pp-export-image-20261016-01,first diagnostic image,0,probe compile fails: stale local view identifier
+results/pp-export-before-20261016-01,old-image export controls,1,20 expected legacy controls pass; policy-last rejected and duplicate accepted
+results/pp-export-image-20261016-02,corrected diagnostic image,0,image links; seed preserves every old type record
+results/pp-export-after-20261016-01,new-image export controls,1,20 controls pass; both orders accepted; missing/duplicate refuse
+results/pp-export-integration-20261016-01,separate native/compiled BusyBox and fork pair,2,both pass;272 shared compiled bindings restore; private-view exports reordered

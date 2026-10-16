@@ -22,6 +22,7 @@ def main():
     p.add_argument('--field-policy', action='store_true', help='build the VMA-field policy native oracle')
     p.add_argument('--native-prototypes', type=Path, help='append missing original prototypes for the selected native aggregate')
     p.add_argument('--service-source', type=Path, default=ROOT/'kernel/kernel/ebpfos', help='native linker/view service source directory')
+    p.add_argument('--type-appender', type=Path, default=HERE/'append_function_types.cpp', help='C++ type appender source, including retained snapshots')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -48,7 +49,7 @@ def main():
             (native/name).write_bytes(data)
             pack(name, data)
         for name in ['probe.c', 'abi.h', 'append_function_types.cpp', 'field_policy.h']:
-            data = (HERE/name).read_bytes()
+            data = (a.type_appender if name == 'append_function_types.cpp' else HERE/name).read_bytes()
             (native/name).write_bytes(data)
             pack(name, data)
         pahole = work/'pahole'

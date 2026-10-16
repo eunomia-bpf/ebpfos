@@ -90,16 +90,18 @@ static u32 split_native_id;
 #ifdef PP_SEPARATE_CONSUMER
 extern struct file *pp_view_peer_get(u32 descriptor);
 #endif
-static struct file *current_view(const struct ebpfos_function_view **view)
+static struct file *current_view(const struct ebpfos_function_binding **binding)
 {
+ const struct ebpfos_function_view_member *member;
 #ifdef PP_SEPARATE_CONSUMER
  struct file *file=pp_view_peer_get(PP_PROCESS_VIEW_FD);
 #else
  struct file *file=ebpfos_function_view_get(PP_PROCESS_VIEW_FD);
 #endif
  if(IS_ERR(file))return file;
- *view=ebpfos_function_view_data(file);
- if((*view)->count<1 || (*view)->members[0].native_function!=split_native_id){fput(file);return ERR_PTR(-EPROTOTYPE);}
+ member=ebpfos_function_view_find(ebpfos_function_view_data(file),split_native_id);
+ if(IS_ERR(member)){fput(file);return ERR_CAST(member);}
+ *binding=&member->binding;
  return file;
 }
 static int create_view(const struct pp_select *request)
@@ -159,13 +161,13 @@ static const struct file_operations shared_object_operations={
 };
 static int create_shared_object(void)
 {
- const struct ebpfos_function_view *view;struct shared_object *object;int fd;
+ const struct ebpfos_function_binding *binding;struct shared_object *object;int fd;
  object=kzalloc(sizeof(*object),GFP_KERNEL);if(!object)return -ENOMEM;
- object->view=current_view(&view);
+ object->view=current_view(&binding);
  if(IS_ERR(object->view)){fd=PTR_ERR(object->view);kfree(object);return fd;}
  object->pages=vmalloc_user(3*PAGE_SIZE);
  if(!object->pages){fput(object->view);kfree(object);return -ENOMEM;}
- object->operations.may_split=(void *)view->members[0].binding.address;
+ object->operations.may_split=(void *)binding->address;
  fd=anon_inode_getfd("pp-memory-object",&shared_object_operations,object,O_CLOEXEC|O_RDWR);
  if(fd<0){fput(object->view);vfree(object->pages);kfree(object);}
  return fd;
@@ -194,14 +196,14 @@ static void file_mapping_close(struct vm_area_struct *vma)
 {file_mapping_put(container_of(vma->vm_ops,struct file_mapping,operations));}
 static int bind_file_mapping(const struct pp_file_bind *request)
 {
- const struct ebpfos_function_view *view;
+ const struct ebpfos_function_binding *binding;
  struct vm_area_struct *vma;
  struct file_mapping *mapping;
  unsigned long address=request->address,length=request->length;
  int error;
  if(!length || address>ULONG_MAX-length)return -EINVAL;
  mapping=kzalloc(sizeof(*mapping),GFP_KERNEL);if(!mapping)return -ENOMEM;
- mapping->view=current_view(&view);
+ mapping->view=current_view(&binding);
  if(IS_ERR(mapping->view)){error=PTR_ERR(mapping->view);kfree(mapping);return error;}
  error=mmap_write_lock_killable(current->mm);if(error)goto fail;
  vma=find_vma(current->mm,address);
@@ -210,7 +212,7 @@ static int bind_file_mapping(const struct pp_file_bind *request)
  mapping->operations=*vma->vm_ops;
  mapping->operations.open=file_mapping_open;
  mapping->operations.close=file_mapping_close;
- mapping->operations.may_split=(void *)view->members[0].binding.address;
+ mapping->operations.may_split=(void *)binding->address;
  refcount_set(&mapping->references,1);
  vma_start_write(vma);
  vma->vm_ops=&mapping->operations;
@@ -227,15 +229,15 @@ fail:
  */
 static long rebind_file_mappings(void)
 {
- const struct ebpfos_function_view *view;struct vm_area_struct *vma;
+ const struct ebpfos_function_binding *binding;struct vm_area_struct *vma;
  struct file_mapping *next;unsigned count=0;int error;
  VMA_ITERATOR(iterator,current->mm,0);
  next=kzalloc(sizeof(*next),GFP_KERNEL);if(!next)return -ENOMEM;
- next->view=current_view(&view);
+ next->view=current_view(&binding);
  if(IS_ERR(next->view)){error=PTR_ERR(next->view);kfree(next);return error;}
  next->operations=generic_file_vm_ops;
  next->operations.open=file_mapping_open;next->operations.close=file_mapping_close;
- next->operations.may_split=(void *)view->members[0].binding.address;
+ next->operations.may_split=(void *)binding->address;
  error=mmap_write_lock_killable(current->mm);if(error)goto fail;
  for_each_vma(iterator,vma)if(vma->vm_ops && vma->vm_ops->close==file_mapping_close){
   struct file_mapping *old=container_of(vma->vm_ops,struct file_mapping,operations);
@@ -327,11 +329,11 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
   return 0;
  }
  if(command==PP_MEASURE){
-  const struct ebpfos_function_view *view;struct file *lease=current_view(&view);
+  const struct ebpfos_function_binding *binding;struct file *lease=current_view(&binding);
   struct pp_measure result={.calls=1024,.tsc_khz=tsc_khz};unsigned i;u64 begin;
   int (*split)(struct vm_area_struct *,unsigned long);
   if(IS_ERR(lease))return PTR_ERR(lease);
-  split=(void *)view->members[0].binding.address;
+  split=(void *)binding->address;
   preempt_disable();begin=rdtsc_ordered();
   for(i=0;i<result.calls;i++)result.sum+=split(NULL,0);
   result.cycles=rdtsc_ordered()-begin;preempt_enable();fput(lease);
@@ -363,11 +365,11 @@ static int pp_mmap(struct file *file,struct vm_area_struct *vma)
  m->pages=vmalloc_user(3*PAGE_SIZE);if(!m->pages){kfree(m);return -ENOMEM;}
 #ifdef PP_PROCESS_VIEWS
  {
- const struct ebpfos_function_view *view;
- m->view=current_view(&view);
+ const struct ebpfos_function_binding *binding;
+ m->view=current_view(&binding);
  if(IS_ERR(m->view)){error=PTR_ERR(m->view);m->view=NULL;vfree(m->pages);kfree(m);return error;}
- m->bound.split=(void *)view->members[0].binding.address;
- m->bound.version=view->generation;
+ m->bound.split=(void *)binding->address;
+ m->bound.version=ebpfos_function_view_data(m->view)->generation;
  }
 #else
  mutex_lock(&s->lock);m->bound=s->bound;if(m->bound.program)bpf_prog_inc(m->bound.program);mutex_unlock(&s->lock);

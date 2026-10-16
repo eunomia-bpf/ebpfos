@@ -1,0 +1,3 @@
+function,original_bytes,packaged_bytes,executable_body_identical,supplied_source_body
+to_ratio,64,64,1,0
+special_mapping_split,16,16,1,0
