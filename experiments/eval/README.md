@@ -24,6 +24,13 @@ rollback remain. One selected memory entry/earlier policy image, other code
 native; no new source policy, kernel/product-runtime/verifier/JIT/authority/
 budget change or whole-image batch. [Runner](balanced_run.py),
 [reader](balanced_report.py). The five RQs stay unchanged.
+
+After result commit `f7ac21d8b` reached origin/main, cleanup archived and
+byte-checked 436 exact input files from all 16 guest trees, then removed only
+`.build/ev-eval-20261016-29` (468 regular files, 352,366,154 logical bytes).
+Raw output, build sources, component/tool archives and borrowed images/SDKs
+remain. All 23 CSVs and the JSON summary reproduce after cleanup.
+[Cleanup extract](balanced-cleanup.csv).
 <!-- balanced-end -->
 
 <!-- inode-begin -->
