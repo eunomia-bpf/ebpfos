@@ -7,6 +7,7 @@
 #include "unreachable_exits.h"
 #include "object_arguments.h"
 #include "atomic_rcu_regions.h"
+#include "pointer_write_paths.h"
 #include "../native_set/cpu_storage_calls.h"
 #include "../idioms/pointer_predicates.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -39,6 +40,9 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
       unsigned regions=component_link::retainAtomicRcuRegions(module,image);
       if(regions)llvm::errs()<<"ATOMIC_RCU_REGIONS "<<regions<<'\n';
     }
+    unsigned paths=component_link::retainPointerWritePaths(module);
+    if(paths)llvm::errs()<<"POINTER_WRITE_PATHS "<<paths<<'\n';
+    changed |= paths!=0;
     unsigned exits=component_link::materializeUnreachableExits(module);
     if(exits)llvm::errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
     changed |= exits!=0;

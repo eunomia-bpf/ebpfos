@@ -1,0 +1,27 @@
+function,source_regions,scope
+__dl_server_attach_root,0,source IR diagnostic; no new KVM claim
+__sched_setscheduler,0,source IR diagnostic; no new KVM claim
+__x64_sys_nice,0,source IR diagnostic; no new KVM claim
+can_nice,0,source IR diagnostic; no new KVM claim
+detach_task,0,source IR diagnostic; no new KVM claim
+dl_add_task_root_domain,0,source IR diagnostic; no new KVM claim
+dl_bw_manage,0,source IR diagnostic; no new KVM claim
+dl_rq_change_utilization,0,source IR diagnostic; no new KVM claim
+dl_server_apply_params,0,source IR diagnostic; no new KVM claim
+dl_server_start,0,source IR diagnostic; no new KVM claim
+dump_cpu_task,0,source IR diagnostic; no new KVM claim
+dup_user_cpus_ptr,0,source IR diagnostic; no new KVM claim
+enqueue_task_fair,0,source IR diagnostic; no new KVM claim
+get_next_freq,0,source IR diagnostic; no new KVM claim
+get_params,0,source IR diagnostic; no new KVM claim
+housekeeping_update,0,source IR diagnostic; no new KVM claim
+migrate_task_rq_dl,0,source IR diagnostic; no new KVM claim
+put_prev_task_fair,0,source IR diagnostic; no new KVM claim
+sched_dl_overflow,0,source IR diagnostic; no new KVM claim
+sched_tick,0,source IR diagnostic; no new KVM claim
+set_cpus_allowed_dl,0,source IR diagnostic; no new KVM claim
+set_next_task_fair,0,source IR diagnostic; no new KVM claim
+sugov_irq_work,0,source IR diagnostic; no new KVM claim
+sugov_kthread_stop,0,source IR diagnostic; no new KVM claim
+switched_from_dl,0,source IR diagnostic; no new KVM claim
+task_tick_fair,0,source IR diagnostic; no new KVM claim

@@ -1,0 +1,15 @@
+control,changed,passed
+write,1,1
+volatile,1,1
+atomic,1,1
+branch,1,1
+no-write,0,1
+no-call,0,1
+noduplicate,0,1
+convergent,0,1
+cycle,0,1
+shared-entry,0,1
+address-taken,0,1
+same-source,0,1
+scalar,0,1
+address-space,0,1

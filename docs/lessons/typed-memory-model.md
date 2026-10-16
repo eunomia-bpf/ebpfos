@@ -682,3 +682,13 @@ the original writes and the helper restriction. The source section-root IR
 type is an empty placeholder; its existing byte-extent description selects
 the real BTF global, while the helper checks the actual template capability.
 No layout name or extent check supplies trust, lifetime or write authority.
+
+The [October16 original-pointer-path comparison/CSVs](../../experiments/u-imports/pointer-write-paths-20261016/analysis.md)
+withdraws an address-equality substitution: equal bits do not prove LLVM
+allocation provenance. Retain actual source operands on separate paths instead.
+Two of21 scheduler writers advance to a later store, with0 admissions/losses;
+source field authority stays exact and nullable writer reports stay conservative.
+A stale prototype table caused six false earlier stops; compare the actual
+per-load table bytes, exclude those receipts and rerun the corrected pairs.
+Kernel same-instruction pointer refusals compare register state/modifier kinds,
+so differing record names alone do not identify that cause.
