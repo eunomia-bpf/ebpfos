@@ -1,0 +1,6 @@
+form,machine_cfg_instruction_upper_bound,native_calls_in_body,scope
+native,60,2,returning division-path syntactic bound; not timing; native callee bodies excluded
+baseline,1936,2,returning division-path syntactic bound; not timing; native callee bodies excluded
+carry,1798,2,returning division-path syntactic bound; not timing; native callee bodies excluded
+inline,320,2,returning division-path syntactic bound; not timing; native callee bodies excluded
+composed,310,2,returning division-path syntactic bound; not timing; native callee bodies excluded

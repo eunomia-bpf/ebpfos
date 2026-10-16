@@ -1,0 +1,47 @@
+form,origin,instructions
+baseline,ABI frame/save/return,10
+baseline,Linux source/control or register allocation,39
+baseline,NULL check,6
+baseline,divider loop,28
+baseline,divider setup,3
+baseline,native boundary call,1
+baseline,partial product,38
+baseline,protected read,26
+baseline,reload,7
+baseline,saved source argument,4
+baseline,source native call,1
+baseline,spill,7
+baseline,stock JIT entry/frame,7
+carry,JIT entry and patch slots,4
+carry,NULL check,6
+carry,frame or callee-saved register,12
+carry,full product carry arithmetic or operand copy,27
+carry,protected read,26
+carry,source integer arithmetic or full-product/divide lowering,51
+carry,"source, NULL or arithmetic condition",11
+carry,"source, arithmetic or JIT branch",11
+carry,spill or reload,14
+carry,unchanged source addition of accounting inputs,1
+carry,unchanged source native call,2
+inline,JIT entry and patch slots,4
+inline,NULL check,6
+inline,frame or callee-saved register,28
+inline,ordinary word divide,5
+inline,protected read,26
+inline,source integer arithmetic or full-product/divide lowering,228
+inline,"source, NULL or arithmetic condition",40
+inline,"source, arithmetic or JIT branch",48
+inline,spill or reload,27
+inline,unchanged source native call,2
+composed,JIT entry and patch slots,4
+composed,NULL check,6
+composed,frame or callee-saved register,28
+composed,full product carry arithmetic or operand copy,27
+composed,ordinary word divide,5
+composed,protected read,26
+composed,source integer arithmetic or full-product/divide lowering,189
+composed,"source, NULL or arithmetic condition",39
+composed,"source, arithmetic or JIT branch",47
+composed,spill or reload,28
+composed,unchanged source addition of accounting inputs,1
+composed,unchanged source native call,2

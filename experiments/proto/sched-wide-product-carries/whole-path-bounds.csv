@@ -1,0 +1,6 @@
+form,source_CALL_or_tail_JMP,native_entry_prefix,body_bound,from_source_call_bound,scope
+native,1,0,60,61,returning division-path syntactic bound; not timing; native callee bodies excluded
+baseline,1,2,1936,1939,returning division-path syntactic bound; not timing; native callee bodies excluded
+carry,1,2,1798,1801,returning division-path syntactic bound; not timing; native callee bodies excluded
+inline,1,2,320,323,returning division-path syntactic bound; not timing; native callee bodies excluded
+composed,1,2,310,313,returning division-path syntactic bound; not timing; native callee bodies excluded

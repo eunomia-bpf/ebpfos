@@ -1,0 +1,1159 @@
+form,address,bytes,instruction,callee,offset,origin,native_equivalent,compiler_action
+baseline,18446744072098954892,f30f1efa,endbr64,,0,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954896,0f1f440000,"nopl   0x0(%rax,%rax,1)",,4,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954901,0f1f00,nopl   (%rax),,9,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954904,55,push   %rbp,,12,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954905,4889e5,"mov    %rsp,%rbp",,13,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954908,f30f1efa,endbr64,,16,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954912,4881ec38000000,"sub    $0x38,%rsp",,20,stock JIT entry/frame,native ENDBR and five-byte ftrace NOP; JIT adds NOP3/frame/second ENDBR,stock JIT layout; no private replacement JIT
+baseline,18446744072098954919,53,push   %rbx,,27,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098954920,4155,push   %r13,,28,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098954922,4156,push   %r14,,30,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098954924,4157,push   %r15,,32,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098954926,4989cd,"mov    %rcx,%r13",,34,saved source argument,four native argument copies before source lock,preserve arguments across shared native calls
+baseline,18446744072098954929,4989d7,"mov    %rdx,%r15",,37,saved source argument,four native argument copies before source lock,preserve arguments across shared native calls
+baseline,18446744072098954932,4989f6,"mov    %rsi,%r14",,40,saved source argument,four native argument copies before source lock,preserve arguments across shared native calls
+baseline,18446744072098954935,4889fb,"mov    %rdi,%rbx",,43,saved source argument,four native argument copies before source lock,preserve arguments across shared native calls
+baseline,18446744072098954938,4d85f6,"test   %r14,%r14",,46,NULL check,native has no NULL guard,requires real nonnull producer proof
+baseline,18446744072098954941,7502,jne    0xffffffffa0003ec1,,49,NULL check,native has no NULL guard,requires real nonnull producer proof
+baseline,18446744072098954943,0f0b,ud2,,51,NULL check,native has no NULL guard,requires real nonnull producer proof
+baseline,18446744072098954945,4c89f7,"mov    %r14,%rdi",,53,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098954948,4883c710,"add    $0x10,%rdi",,56,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098954952,48897df8,"mov    %rdi,-0x8(%rbp)",,60,spill,native keeps lock address in callee-saved r14,register allocation; not a framework lookup
+baseline,18446744072098954956,e81f695de1,call   0xffffffff815da7f0,_raw_spin_lock_irqsave,64,source native call,source locking API also called by native body,retain source effect and checked native prototype
+baseline,18446744072098954961,4885db,"test   %rbx,%rbx",,69,NULL check,native has no NULL guard,requires real nonnull producer proof
+baseline,18446744072098954964,7502,jne    0xffffffffa0003ed8,,72,NULL check,native has no NULL guard,requires real nonnull producer proof
+baseline,18446744072098954966,0f0b,ud2,,74,NULL check,native has no NULL guard,requires real nonnull producer proof
+baseline,18446744072098954968,4d8b4600,"mov    0x0(%r14),%r8",,76,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098954972,498b5608,"mov    0x8(%r14),%rdx",,80,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098954976,4c89c6,"mov    %r8,%rsi",,84,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098954979,4801d6,"add    %rdx,%rsi",,87,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098954982,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,90,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098954989,4989db,"mov    %rbx,%r11",,97,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098954992,4981c310000000,"add    $0x10,%r11",,100,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098954999,4d29d3,"sub    %r10,%r11",,107,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955002,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,110,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955012,4d39d3,"cmp    %r10,%r11",,120,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955015,7704,ja     0xffffffffa0003f0d,,123,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955017,31ff,"xor    %edi,%edi",,125,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955019,eb04,jmp    0xffffffffa0003f11,,127,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955021,488b7b10,"mov    0x10(%rbx),%rdi",,129,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955025,4839fe,"cmp    %rdi,%rsi",,133,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955028,0f83b7010000,jae    0xffffffffa00040d1,,136,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955034,488955f0,"mov    %rdx,-0x10(%rbp)",,142,spill,native keeps previous stime in r9,register pressure
+baseline,18446744072098955038,31f6,"xor    %esi,%esi",,146,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955040,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,148,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955047,4989db,"mov    %rbx,%r11",,155,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955050,4d29d3,"sub    %r10,%r11",,158,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955053,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,161,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955063,4d39d3,"cmp    %r10,%r11",,171,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955066,7704,ja     0xffffffffa0003f40,,174,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955068,31d2,"xor    %edx,%edx",,176,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955070,eb04,jmp    0xffffffffa0003f44,,178,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955072,488b5300,"mov    0x0(%rbx),%rdx",,180,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955076,4885d2,"test   %rdx,%rdx",,184,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955079,0f8454010000,je     0xffffffffa00040a1,,187,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955085,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,193,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955092,4989db,"mov    %rbx,%r11",,200,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955095,4981c308000000,"add    $0x8,%r11",,203,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955102,4d29d3,"sub    %r10,%r11",,210,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955105,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,213,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955115,4d39d3,"cmp    %r10,%r11",,223,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955118,7704,ja     0xffffffffa0003f74,,226,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955120,31c9,"xor    %ecx,%ecx",,228,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955122,eb04,jmp    0xffffffffa0003f78,,230,protected read,one direct source field load after each guard,retain until actual input type/lifetime is proved
+baseline,18446744072098955124,488b4b08,"mov    0x8(%rbx),%rcx",,232,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955128,4889fe,"mov    %rdi,%rsi",,236,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955131,4885c9,"test   %rcx,%rcx",,239,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955134,0f841d010000,je     0xffffffffa00040a1,,242,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955140,4c8945c8,"mov    %r8,-0x38(%rbp)",,248,spill,native keeps live values across MUL/DIV in registers,wide arithmetic pressure
+baseline,18446744072098955144,488945d0,"mov    %rax,-0x30(%rbp)",,252,spill,native keeps live values across MUL/DIV in registers,wide arithmetic pressure
+baseline,18446744072098955148,4c897dd8,"mov    %r15,-0x28(%rbp)",,256,spill,native keeps live values across MUL/DIV in registers,wide arithmetic pressure
+baseline,18446744072098955152,4c8975e0,"mov    %r14,-0x20(%rbp)",,260,spill,native keeps live values across MUL/DIV in registers,wide arithmetic pressure
+baseline,18446744072098955156,4c896de8,"mov    %r13,-0x18(%rbp)",,264,spill,native keeps live values across MUL/DIV in registers,wide arithmetic pressure
+baseline,18446744072098955160,4889f8,"mov    %rdi,%rax",,268,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955163,48c1e020,"shl    $0x20,%rax",,271,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955167,48c1e820,"shr    $0x20,%rax",,275,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955171,4989fe,"mov    %rdi,%r14",,279,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955174,49c1ee20,"shr    $0x20,%r14",,282,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955178,4989d7,"mov    %rdx,%r15",,286,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955181,49c1ef20,"shr    $0x20,%r15",,289,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955185,4c89fe,"mov    %r15,%rsi",,293,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955188,490faff6,"imul   %r14,%rsi",,296,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955192,4c0faff8,"imul   %rax,%r15",,300,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955196,4d89f8,"mov    %r15,%r8",,304,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955199,49c1e820,"shr    $0x20,%r8",,307,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955203,4901f0,"add    %rsi,%r8",,311,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955206,4889d6,"mov    %rdx,%rsi",,314,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955209,48c1e620,"shl    $0x20,%rsi",,317,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955213,48c1ee20,"shr    $0x20,%rsi",,321,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955217,4989f5,"mov    %rsi,%r13",,325,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955220,4d0fafee,"imul   %r14,%r13",,328,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955224,4d89ee,"mov    %r13,%r14",,332,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955227,49c1ee20,"shr    $0x20,%r14",,335,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955231,4d01f0,"add    %r14,%r8",,339,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955234,49c1e720,"shl    $0x20,%r15",,342,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955238,49c1ef20,"shr    $0x20,%r15",,346,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955242,49c1e520,"shl    $0x20,%r13",,350,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955246,49c1ed20,"shr    $0x20,%r13",,354,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955250,4d01fd,"add    %r15,%r13",,358,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955253,480faff0,"imul   %rax,%rsi",,361,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955257,4889f0,"mov    %rsi,%rax",,365,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955260,48c1e820,"shr    $0x20,%rax",,368,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955264,4901c5,"add    %rax,%r13",,372,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955267,4801d1,"add    %rdx,%rcx",,375,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955270,4c89ea,"mov    %r13,%rdx",,378,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955273,48c1ea20,"shr    $0x20,%rdx",,381,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955277,4901d0,"add    %rdx,%r8",,385,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955280,49c1e520,"shl    $0x20,%r13",,388,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955284,48c1e620,"shl    $0x20,%rsi",,392,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955288,48c1ee20,"shr    $0x20,%rsi",,396,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955292,4909f5,"or     %rsi,%r13",,400,partial product,native 812d2ca5 MULQ plus operand setup,new generic u32-pair fast path; wide fallback remains
+baseline,18446744072098955295,ba3f000000,"mov    $0x3f,%edx",,403,divider setup,native 812d2cae DIVQ plus divisor setup,concurrent zero-high divide fix outside RT files
+baseline,18446744072098955300,4531f6,"xor    %r14d,%r14d",,408,divider setup,native 812d2cae DIVQ plus divisor setup,concurrent zero-high divide fix outside RT files
+baseline,18446744072098955303,4531ff,"xor    %r15d,%r15d",,411,divider setup,native 812d2cae DIVQ plus divisor setup,concurrent zero-high divide fix outside RT files
+baseline,18446744072098955306,4c89f0,"mov    %r14,%rax",,414,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955309,41be01000000,"mov    $0x1,%r14d",,417,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955315,be01000000,"mov    $0x1,%esi",,423,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955320,4d85c0,"test   %r8,%r8",,428,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955323,7c02,jl     0xffffffffa000403f,,431,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955325,31f6,"xor    %esi,%esi",,433,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955327,4c89eb,"mov    %r13,%rbx",,435,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955330,c4e2ebf7db,"shrx   %rdx,%rbx,%rbx",,438,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955335,4883e301,"and    $0x1,%rbx",,443,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955339,49d1e0,"shl    $1,%r8",,447,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955342,4909d8,"or     %rbx,%r8",,450,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955345,4939c8,"cmp    %rcx,%r8",,453,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955348,7303,jae    0xffffffffa0004059,,456,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955350,4531f6,"xor    %r14d,%r14d",,458,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955353,4409f6,"or     %r14d,%esi",,461,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955356,4989ce,"mov    %rcx,%r14",,464,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955359,85f6,"test   %esi,%esi",,467,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955361,7503,jne    0xffffffffa0004066,,469,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955363,4531f6,"xor    %r14d,%r14d",,471,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955366,4d29f0,"sub    %r14,%r8",,474,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955369,c4e2e9f7f6,"shlx   %rdx,%rsi,%rsi",,477,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955374,4c09fe,"or     %r15,%rsi",,482,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955377,4989c6,"mov    %rax,%r14",,485,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955380,4983c601,"add    $0x1,%r14",,488,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955384,4883c2ff,"add    $0xffffffffffffffff,%rdx",,492,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955388,4989f7,"mov    %rsi,%r15",,496,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955391,4883f83f,"cmp    $0x3f,%rax",,499,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955395,72a5,jb     0xffffffffa000402a,,503,divider loop,native 812d2cae DIVQ,28 static instructions repeated 64 rounds; wide fallback remains
+baseline,18446744072098955397,4c8b6de8,"mov    -0x18(%rbp),%r13",,505,reload,native values stay in registers,wide arithmetic pressure
+baseline,18446744072098955401,4c8b75e0,"mov    -0x20(%rbp),%r14",,509,reload,native values stay in registers,wide arithmetic pressure
+baseline,18446744072098955405,4c8b7dd8,"mov    -0x28(%rbp),%r15",,513,reload,native values stay in registers,wide arithmetic pressure
+baseline,18446744072098955409,488b45d0,"mov    -0x30(%rbp),%rax",,517,reload,native values stay in registers,wide arithmetic pressure
+baseline,18446744072098955413,4c8b45c8,"mov    -0x38(%rbp),%r8",,521,reload,native values stay in registers,wide arithmetic pressure
+baseline,18446744072098955417,4839fe,"cmp    %rdi,%rsi",,525,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955420,7603,jbe    0xffffffffa00040a1,,528,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955422,4889fe,"mov    %rdi,%rsi",,530,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955425,488b55f0,"mov    -0x10(%rbp),%rdx",,533,reload,native previous stime stays in r9,wide arithmetic pressure
+baseline,18446744072098955429,4839d6,"cmp    %rdx,%rsi",,537,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955432,7703,ja     0xffffffffa00040ad,,540,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955434,4889d6,"mov    %rdx,%rsi",,542,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955437,4889fa,"mov    %rdi,%rdx",,545,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955440,4c29c2,"sub    %r8,%rdx",,548,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955443,4829f7,"sub    %rsi,%rdi",,551,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955446,4c39c7,"cmp    %r8,%rdi",,554,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955449,7203,jb     0xffffffffa00040be,,557,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955451,4889f2,"mov    %rsi,%rdx",,559,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955454,49895608,"mov    %rdx,0x8(%r14)",,562,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955458,4c39c7,"cmp    %r8,%rdi",,566,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955461,7703,ja     0xffffffffa00040ca,,569,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955463,4c89c7,"mov    %r8,%rdi",,571,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955466,49897e00,"mov    %rdi,0x0(%r14)",,574,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955470,4989f8,"mov    %rdi,%r8",,578,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955473,4d894700,"mov    %r8,0x0(%r15)",,581,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955477,498b7e08,"mov    0x8(%r14),%rdi",,585,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955481,49897d00,"mov    %rdi,0x0(%r13)",,589,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955485,488b7df8,"mov    -0x8(%rbp),%rdi",,593,reload,native lock address stays in r14,register allocation
+baseline,18446744072098955489,4889c6,"mov    %rax,%rsi",,597,Linux source/control or register allocation,see matching native body and source; register names/scheduling differ,source computation retained
+baseline,18446744072098955492,e837675de1,call   0xffffffff815da820,_raw_spin_unlock_irqrestore,600,native boundary call,native restores frame then tail-JMP unlock,standard BPF call plus return; no source lock removed
+baseline,18446744072098955497,415f,pop    %r15,,605,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098955499,415e,pop    %r14,,607,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098955501,415d,pop    %r13,,609,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098955503,5b,pop    %rbx,,611,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098955504,c9,leave,,612,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+baseline,18446744072098955505,c3,ret,,613,ABI frame/save/return,compare original callee-save frame; not all saves are additional,LLVM/stock JIT allocation; no per-call runtime bookkeeping
+carry,18446744072098954888,f30f1efa,endbr64,,0,JIT entry and patch slots,,
+carry,18446744072098954892,0f1f440000,"nopl   0x0(%rax,%rax,1)",,4,JIT entry and patch slots,,
+carry,18446744072098954897,0f1f00,nopl   (%rax),,9,JIT entry and patch slots,,
+carry,18446744072098954900,55,push   %rbp,,12,frame or callee-saved register,,
+carry,18446744072098954901,4889e5,"mov    %rsp,%rbp",,13,frame or callee-saved register,,
+carry,18446744072098954904,f30f1efa,endbr64,,16,JIT entry and patch slots,,
+carry,18446744072098954908,4881ec38000000,"sub    $0x38,%rsp",,20,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954915,53,push   %rbx,,27,frame or callee-saved register,,
+carry,18446744072098954916,4155,push   %r13,,28,frame or callee-saved register,,
+carry,18446744072098954918,4156,push   %r14,,30,frame or callee-saved register,,
+carry,18446744072098954920,4157,push   %r15,,32,frame or callee-saved register,,
+carry,18446744072098954922,4989ce,"mov    %rcx,%r14",,34,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954925,4989d5,"mov    %rdx,%r13",,37,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954928,4989f7,"mov    %rsi,%r15",,40,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954931,4889fb,"mov    %rdi,%rbx",,43,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954934,4d85ff,"test   %r15,%r15",,46,NULL check,native has no NULL guard,requires real nonnull producer proof
+carry,18446744072098954937,7502,jne    0xffffffffa0003ebd,,49,NULL check,native has no NULL guard,requires real nonnull producer proof
+carry,18446744072098954939,0f0b,ud2,,51,NULL check,native has no NULL guard,requires real nonnull producer proof
+carry,18446744072098954941,4c89ff,"mov    %r15,%rdi",,53,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954944,4883c710,"add    $0x10,%rdi",,56,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954948,48897df8,"mov    %rdi,-0x8(%rbp)",,60,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098954952,e823695de1,call   0xffffffff815da7f0,_raw_spin_lock_irqsave,64,unchanged source native call,same native lock/unlock call,preserve source context and effects
+carry,18446744072098954957,4885db,"test   %rbx,%rbx",,69,NULL check,native has no NULL guard,requires real nonnull producer proof
+carry,18446744072098954960,7502,jne    0xffffffffa0003ed4,,72,NULL check,native has no NULL guard,requires real nonnull producer proof
+carry,18446744072098954962,0f0b,ud2,,74,NULL check,native has no NULL guard,requires real nonnull producer proof
+carry,18446744072098954964,498b5700,"mov    0x0(%r15),%rdx",,76,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954968,498b4f08,"mov    0x8(%r15),%rcx",,80,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954972,4889d6,"mov    %rdx,%rsi",,84,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954975,4801ce,"add    %rcx,%rsi",,87,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098954978,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,90,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098954985,4989db,"mov    %rbx,%r11",,97,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098954988,4981c310000000,"add    $0x10,%r11",,100,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098954995,4d29d3,"sub    %r10,%r11",,107,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098954998,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,110,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955008,4d39d3,"cmp    %r10,%r11",,120,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955011,7704,ja     0xffffffffa0003f09,,123,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955013,31ff,"xor    %edi,%edi",,125,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955015,eb04,jmp    0xffffffffa0003f0d,,127,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955017,488b7b10,"mov    0x10(%rbx),%rdi",,129,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955021,4839fe,"cmp    %rdi,%rsi",,133,"source, NULL or arithmetic condition",,
+carry,18446744072098955024,0f8394010000,jae    0xffffffffa00040aa,,136,"source, arithmetic or JIT branch",,
+carry,18446744072098955030,48894de0,"mov    %rcx,-0x20(%rbp)",,142,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955034,488955e8,"mov    %rdx,-0x18(%rbp)",,146,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955038,4c896df0,"mov    %r13,-0x10(%rbp)",,150,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955042,31f6,"xor    %esi,%esi",,154,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955044,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,156,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955051,4989db,"mov    %rbx,%r11",,163,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955054,4d29d3,"sub    %r10,%r11",,166,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955057,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,169,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955067,4d39d3,"cmp    %r10,%r11",,179,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955070,7705,ja     0xffffffffa0003f45,,182,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955072,4531ed,"xor    %r13d,%r13d",,184,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955075,eb04,jmp    0xffffffffa0003f49,,187,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955077,4c8b6b00,"mov    0x0(%rbx),%r13",,189,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955081,4d85ed,"test   %r13,%r13",,193,"source, NULL or arithmetic condition",,
+carry,18446744072098955084,0f8420010000,je     0xffffffffa0004072,,196,"source, arithmetic or JIT branch",,
+carry,18446744072098955090,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,202,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955097,4989db,"mov    %rbx,%r11",,209,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955100,4981c308000000,"add    $0x8,%r11",,212,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955107,4d29d3,"sub    %r10,%r11",,219,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955110,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,222,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955120,4d39d3,"cmp    %r10,%r11",,232,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955123,7705,ja     0xffffffffa0003f7a,,235,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955125,4531c0,"xor    %r8d,%r8d",,237,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955128,eb04,jmp    0xffffffffa0003f7e,,240,protected read,one direct source field load,retain until actual typed input/lifetime proof
+carry,18446744072098955130,4c8b4308,"mov    0x8(%rbx),%r8",,242,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955134,4889fe,"mov    %rdi,%rsi",,246,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955137,4d85c0,"test   %r8,%r8",,249,"source, NULL or arithmetic condition",,
+carry,18446744072098955140,0f84e8000000,je     0xffffffffa0004072,,252,"source, arithmetic or JIT branch",,
+carry,18446744072098955146,488945c8,"mov    %rax,-0x38(%rbp)",,258,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955150,4c897dd0,"mov    %r15,-0x30(%rbp)",,262,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955154,4c8975d8,"mov    %r14,-0x28(%rbp)",,266,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955158,4c89ee,"mov    %r13,%rsi",,270,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955161,48c1e620,"shl    $0x20,%rsi",,273,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955165,48c1ee20,"shr    $0x20,%rsi",,277,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955169,4889f8,"mov    %rdi,%rax",,281,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955172,48c1e020,"shl    $0x20,%rax",,284,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955176,48c1e820,"shr    $0x20,%rax",,288,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955180,4c89eb,"mov    %r13,%rbx",,292,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955183,48c1eb20,"shr    $0x20,%rbx",,295,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955187,4889da,"mov    %rbx,%rdx",,299,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955190,480fafd0,"imul   %rax,%rdx",,302,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955194,4989f6,"mov    %rsi,%r14",,306,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955197,4c0faff0,"imul   %rax,%r14",,309,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955201,49c1ee20,"shr    $0x20,%r14",,313,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955205,4c01f2,"add    %r14,%rdx",,317,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955208,4889f8,"mov    %rdi,%rax",,320,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955211,48c1e820,"shr    $0x20,%rax",,323,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955215,480fafd8,"imul   %rax,%rbx",,327,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955219,480faff0,"imul   %rax,%rsi",,331,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955223,4d01e8,"add    %r13,%r8",,335,unchanged source addition of accounting inputs,same source addition,preserve source arithmetic
+carry,18446744072098955226,4c0fafef,"imul   %rdi,%r13",,338,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955230,4889d0,"mov    %rdx,%rax",,342,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955233,48c1e020,"shl    $0x20,%rax",,345,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955237,48c1e820,"shr    $0x20,%rax",,349,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955241,4801f0,"add    %rsi,%rax",,353,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955244,48c1ea20,"shr    $0x20,%rdx",,356,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955248,48c1e820,"shr    $0x20,%rax",,360,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955252,4801c2,"add    %rax,%rdx",,364,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955255,4801d3,"add    %rdx,%rbx",,367,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+carry,18446744072098955258,4531ff,"xor    %r15d,%r15d",,370,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955261,ba3f000000,"mov    $0x3f,%edx",,373,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955266,48c7c0ffffffff,"mov    $0xffffffffffffffff,%rax",,378,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955273,41be01000000,"mov    $0x1,%r14d",,385,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955279,be01000000,"mov    $0x1,%esi",,391,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955284,4885db,"test   %rbx,%rbx",,396,"source, NULL or arithmetic condition",,
+carry,18446744072098955287,7c02,jl     0xffffffffa000401b,,399,"source, arithmetic or JIT branch",,
+carry,18446744072098955289,31f6,"xor    %esi,%esi",,401,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955291,4c89e9,"mov    %r13,%rcx",,403,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955294,c4e2ebf7c9,"shrx   %rdx,%rcx,%rcx",,406,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955299,4883e101,"and    $0x1,%rcx",,411,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955303,48d1e3,"shl    $1,%rbx",,415,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955306,4809cb,"or     %rcx,%rbx",,418,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955309,4c39c3,"cmp    %r8,%rbx",,421,"source, NULL or arithmetic condition",,
+carry,18446744072098955312,7303,jae    0xffffffffa0004035,,424,"source, arithmetic or JIT branch",,
+carry,18446744072098955314,4531f6,"xor    %r14d,%r14d",,426,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955317,4409f6,"or     %r14d,%esi",,429,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955320,4d89c6,"mov    %r8,%r14",,432,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955323,85f6,"test   %esi,%esi",,435,"source, NULL or arithmetic condition",,
+carry,18446744072098955325,7503,jne    0xffffffffa0004042,,437,"source, arithmetic or JIT branch",,
+carry,18446744072098955327,4531f6,"xor    %r14d,%r14d",,439,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955330,4c29f3,"sub    %r14,%rbx",,442,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955333,c4e2e9f7f6,"shlx   %rdx,%rsi,%rsi",,445,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955338,4c09fe,"or     %r15,%rsi",,450,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955341,4883c2ff,"add    $0xffffffffffffffff,%rdx",,453,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955345,4883c001,"add    $0x1,%rax",,457,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955349,4989f7,"mov    %rsi,%r15",,461,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955352,4883f83f,"cmp    $0x3f,%rax",,464,"source, NULL or arithmetic condition",,
+carry,18446744072098955356,72ab,jb     0xffffffffa0004009,,468,"source, arithmetic or JIT branch",,
+carry,18446744072098955358,4c8b75d8,"mov    -0x28(%rbp),%r14",,470,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955362,4c8b7dd0,"mov    -0x30(%rbp),%r15",,474,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955366,488b45c8,"mov    -0x38(%rbp),%rax",,478,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955370,4839fe,"cmp    %rdi,%rsi",,482,"source, NULL or arithmetic condition",,
+carry,18446744072098955373,7603,jbe    0xffffffffa0004072,,485,"source, arithmetic or JIT branch",,
+carry,18446744072098955375,4889fe,"mov    %rdi,%rsi",,487,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955378,488b55e0,"mov    -0x20(%rbp),%rdx",,490,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955382,4839d6,"cmp    %rdx,%rsi",,494,"source, NULL or arithmetic condition",,
+carry,18446744072098955385,7703,ja     0xffffffffa000407e,,497,"source, arithmetic or JIT branch",,
+carry,18446744072098955387,4889d6,"mov    %rdx,%rsi",,499,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955390,4889fa,"mov    %rdi,%rdx",,502,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955393,488b4de8,"mov    -0x18(%rbp),%rcx",,505,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955397,4829ca,"sub    %rcx,%rdx",,509,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955400,4829f7,"sub    %rsi,%rdi",,512,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955403,4c8b6df0,"mov    -0x10(%rbp),%r13",,515,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955407,4839cf,"cmp    %rcx,%rdi",,519,"source, NULL or arithmetic condition",,
+carry,18446744072098955410,7203,jb     0xffffffffa0004097,,522,"source, arithmetic or JIT branch",,
+carry,18446744072098955412,4889f2,"mov    %rsi,%rdx",,524,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955415,49895708,"mov    %rdx,0x8(%r15)",,527,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955419,4839cf,"cmp    %rcx,%rdi",,531,"source, NULL or arithmetic condition",,
+carry,18446744072098955422,7703,ja     0xffffffffa00040a3,,534,"source, arithmetic or JIT branch",,
+carry,18446744072098955424,4889cf,"mov    %rcx,%rdi",,536,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955427,49897f00,"mov    %rdi,0x0(%r15)",,539,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955431,4889fa,"mov    %rdi,%rdx",,543,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955434,49895500,"mov    %rdx,0x0(%r13)",,546,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955438,498b7f08,"mov    0x8(%r15),%rdi",,550,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955442,49897e00,"mov    %rdi,0x0(%r14)",,554,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955446,488b7df8,"mov    -0x8(%rbp),%rdi",,558,spill or reload,,register pressure remains; no spill-slot gain
+carry,18446744072098955450,4889c6,"mov    %rax,%rsi",,562,source integer arithmetic or full-product/divide lowering,,
+carry,18446744072098955453,e85e675de1,call   0xffffffff815da820,_raw_spin_unlock_irqrestore,565,unchanged source native call,same native lock/unlock call,preserve source context and effects
+carry,18446744072098955458,415f,pop    %r15,,570,frame or callee-saved register,,
+carry,18446744072098955460,415e,pop    %r14,,572,frame or callee-saved register,,
+carry,18446744072098955462,415d,pop    %r13,,574,frame or callee-saved register,,
+carry,18446744072098955464,5b,pop    %rbx,,576,frame or callee-saved register,,
+carry,18446744072098955465,c9,leave,,577,frame or callee-saved register,,
+carry,18446744072098955466,c3,ret,,578,frame or callee-saved register,,
+inline,18446744072098954900,f30f1efa,endbr64,,0,JIT entry and patch slots,,
+inline,18446744072098954904,0f1f440000,"nopl   0x0(%rax,%rax,1)",,4,JIT entry and patch slots,,
+inline,18446744072098954909,0f1f00,nopl   (%rax),,9,JIT entry and patch slots,,
+inline,18446744072098954912,55,push   %rbp,,12,frame or callee-saved register,,
+inline,18446744072098954913,4889e5,"mov    %rsp,%rbp",,13,frame or callee-saved register,,
+inline,18446744072098954916,f30f1efa,endbr64,,16,JIT entry and patch slots,,
+inline,18446744072098954920,4881ec50000000,"sub    $0x50,%rsp",,20,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954927,53,push   %rbx,,27,frame or callee-saved register,,
+inline,18446744072098954928,4155,push   %r13,,28,frame or callee-saved register,,
+inline,18446744072098954930,4156,push   %r14,,30,frame or callee-saved register,,
+inline,18446744072098954932,4157,push   %r15,,32,frame or callee-saved register,,
+inline,18446744072098954934,4989cd,"mov    %rcx,%r13",,34,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954937,4989d7,"mov    %rdx,%r15",,37,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954940,4989f6,"mov    %rsi,%r14",,40,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954943,4889fb,"mov    %rdi,%rbx",,43,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954946,4d85f6,"test   %r14,%r14",,46,NULL check,native has no NULL guard,requires real nonnull producer proof
+inline,18446744072098954949,7502,jne    0xffffffffa0003ec9,,49,NULL check,native has no NULL guard,requires real nonnull producer proof
+inline,18446744072098954951,0f0b,ud2,,51,NULL check,native has no NULL guard,requires real nonnull producer proof
+inline,18446744072098954953,4c89f7,"mov    %r14,%rdi",,53,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954956,4883c710,"add    $0x10,%rdi",,56,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954960,48897df8,"mov    %rdi,-0x8(%rbp)",,60,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098954964,e817695de1,call   0xffffffff815da7f0,_raw_spin_lock_irqsave,64,unchanged source native call,same native lock/unlock call,preserve source context and effects
+inline,18446744072098954969,4885db,"test   %rbx,%rbx",,69,NULL check,native has no NULL guard,requires real nonnull producer proof
+inline,18446744072098954972,7502,jne    0xffffffffa0003ee0,,72,NULL check,native has no NULL guard,requires real nonnull producer proof
+inline,18446744072098954974,0f0b,ud2,,74,NULL check,native has no NULL guard,requires real nonnull producer proof
+inline,18446744072098954976,498b4e00,"mov    0x0(%r14),%rcx",,76,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954980,4d8b4608,"mov    0x8(%r14),%r8",,80,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954984,4889ce,"mov    %rcx,%rsi",,84,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954987,4c01c6,"add    %r8,%rsi",,87,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098954990,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,90,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098954997,4989db,"mov    %rbx,%r11",,97,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955000,4981c310000000,"add    $0x10,%r11",,100,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955007,4d29d3,"sub    %r10,%r11",,107,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955010,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,110,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955020,4d39d3,"cmp    %r10,%r11",,120,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955023,7704,ja     0xffffffffa0003f15,,123,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955025,31ff,"xor    %edi,%edi",,125,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955027,eb04,jmp    0xffffffffa0003f19,,127,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955029,488b7b10,"mov    0x10(%rbx),%rdi",,129,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955033,4839fe,"cmp    %rdi,%rsi",,133,"source, NULL or arithmetic condition",,
+inline,18446744072098955036,0f8390040000,jae    0xffffffffa00043b2,,136,"source, arithmetic or JIT branch",,
+inline,18446744072098955042,31f6,"xor    %esi,%esi",,142,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955044,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,144,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955051,4989db,"mov    %rbx,%r11",,151,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955054,4d29d3,"sub    %r10,%r11",,154,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955057,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,157,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955067,4d39d3,"cmp    %r10,%r11",,167,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955070,7704,ja     0xffffffffa0003f44,,170,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955072,31d2,"xor    %edx,%edx",,172,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955074,eb04,jmp    0xffffffffa0003f48,,174,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955076,488b5300,"mov    0x0(%rbx),%rdx",,176,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955080,4885d2,"test   %rdx,%rdx",,180,"source, NULL or arithmetic condition",,
+inline,18446744072098955083,0f8435040000,je     0xffffffffa0004386,,183,"source, arithmetic or JIT branch",,
+inline,18446744072098955089,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,189,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955096,4989db,"mov    %rbx,%r11",,196,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955099,4981c308000000,"add    $0x8,%r11",,199,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955106,4d29d3,"sub    %r10,%r11",,206,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955109,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,209,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955119,4d39d3,"cmp    %r10,%r11",,219,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955122,7704,ja     0xffffffffa0003f78,,222,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955124,31db,"xor    %ebx,%ebx",,224,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955126,eb04,jmp    0xffffffffa0003f7c,,226,protected read,one direct source field load,retain until actual typed input/lifetime proof
+inline,18446744072098955128,488b5b08,"mov    0x8(%rbx),%rbx",,228,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955132,4889fe,"mov    %rdi,%rsi",,232,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955135,4885db,"test   %rbx,%rbx",,235,"source, NULL or arithmetic condition",,
+inline,18446744072098955138,0f84fe030000,je     0xffffffffa0004386,,238,"source, arithmetic or JIT branch",,
+inline,18446744072098955144,4c8945c8,"mov    %r8,-0x38(%rbp)",,244,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955148,48894dd0,"mov    %rcx,-0x30(%rbp)",,248,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955152,488945d8,"mov    %rax,-0x28(%rbp)",,252,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955156,4c897de0,"mov    %r15,-0x20(%rbp)",,256,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955160,4c8975e8,"mov    %r14,-0x18(%rbp)",,260,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955164,4c896df0,"mov    %r13,-0x10(%rbp)",,264,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955168,4889f8,"mov    %rdi,%rax",,268,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955171,48c1e020,"shl    $0x20,%rax",,271,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955175,48c1e820,"shr    $0x20,%rax",,275,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955179,4989fe,"mov    %rdi,%r14",,279,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955182,49c1ee20,"shr    $0x20,%r14",,282,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955186,4989d7,"mov    %rdx,%r15",,286,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955189,49c1ef20,"shr    $0x20,%r15",,289,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955193,4c89fe,"mov    %r15,%rsi",,293,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955196,490faff6,"imul   %r14,%rsi",,296,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955200,4c0faff8,"imul   %rax,%r15",,300,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955204,4d89f8,"mov    %r15,%r8",,304,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955207,49c1e820,"shr    $0x20,%r8",,307,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955211,4901f0,"add    %rsi,%r8",,311,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955214,4889d6,"mov    %rdx,%rsi",,314,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955217,48c1e620,"shl    $0x20,%rsi",,317,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955221,48c1ee20,"shr    $0x20,%rsi",,321,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955225,4989f5,"mov    %rsi,%r13",,325,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955228,4d0fafee,"imul   %r14,%r13",,328,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955232,4d89ee,"mov    %r13,%r14",,332,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955235,49c1ee20,"shr    $0x20,%r14",,335,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955239,4d01f0,"add    %r14,%r8",,339,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955242,49c1e720,"shl    $0x20,%r15",,342,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955246,49c1ef20,"shr    $0x20,%r15",,346,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955250,49c1e520,"shl    $0x20,%r13",,350,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955254,49c1ed20,"shr    $0x20,%r13",,354,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955258,4d01fd,"add    %r15,%r13",,358,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955261,480faff0,"imul   %rax,%rsi",,361,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955265,4889f0,"mov    %rsi,%rax",,365,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955268,48c1e820,"shr    $0x20,%rax",,368,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955272,4901c5,"add    %rax,%r13",,372,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955275,4801d3,"add    %rdx,%rbx",,375,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955278,4c89ea,"mov    %r13,%rdx",,378,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955281,48c1ea20,"shr    $0x20,%rdx",,381,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955285,4901d0,"add    %rdx,%r8",,385,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955288,49c1e520,"shl    $0x20,%r13",,388,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955292,48c1e620,"shl    $0x20,%rsi",,392,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955296,48c1ee20,"shr    $0x20,%rsi",,396,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955300,4909f5,"or     %rsi,%r13",,400,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955303,4885db,"test   %rbx,%rbx",,403,"source, NULL or arithmetic condition",,
+inline,18446744072098955306,7405,je     0xffffffffa0004031,,406,"source, arithmetic or JIT branch",,
+inline,18446744072098955308,4939d8,"cmp    %rbx,%r8",,408,"source, NULL or arithmetic condition",,
+inline,18446744072098955311,726c,jb     0xffffffffa000409d,,411,"source, arithmetic or JIT branch",,
+inline,18446744072098955313,ba3f000000,"mov    $0x3f,%edx",,413,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955318,4531f6,"xor    %r14d,%r14d",,418,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955321,4531ff,"xor    %r15d,%r15d",,421,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955324,4c89f0,"mov    %r14,%rax",,424,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955327,41be01000000,"mov    $0x1,%r14d",,427,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955333,be01000000,"mov    $0x1,%esi",,433,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955338,4d85c0,"test   %r8,%r8",,438,"source, NULL or arithmetic condition",,
+inline,18446744072098955341,7c02,jl     0xffffffffa0004051,,441,"source, arithmetic or JIT branch",,
+inline,18446744072098955343,31f6,"xor    %esi,%esi",,443,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955345,4c89e9,"mov    %r13,%rcx",,445,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955348,c4e2ebf7c9,"shrx   %rdx,%rcx,%rcx",,448,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955353,4883e101,"and    $0x1,%rcx",,453,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955357,49d1e0,"shl    $1,%r8",,457,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955360,4909c8,"or     %rcx,%r8",,460,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955363,4939d8,"cmp    %rbx,%r8",,463,"source, NULL or arithmetic condition",,
+inline,18446744072098955366,7303,jae    0xffffffffa000406b,,466,"source, arithmetic or JIT branch",,
+inline,18446744072098955368,4531f6,"xor    %r14d,%r14d",,468,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955371,4409f6,"or     %r14d,%esi",,471,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955374,4989de,"mov    %rbx,%r14",,474,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955377,85f6,"test   %esi,%esi",,477,"source, NULL or arithmetic condition",,
+inline,18446744072098955379,7503,jne    0xffffffffa0004078,,479,"source, arithmetic or JIT branch",,
+inline,18446744072098955381,4531f6,"xor    %r14d,%r14d",,481,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955384,4d29f0,"sub    %r14,%r8",,484,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955387,c4e2e9f7f6,"shlx   %rdx,%rsi,%rsi",,487,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955392,4c09fe,"or     %r15,%rsi",,492,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955395,4989c6,"mov    %rax,%r14",,495,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955398,4983c601,"add    $0x1,%r14",,498,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955402,4883c2ff,"add    $0xffffffffffffffff,%rdx",,502,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955406,4989f7,"mov    %rsi,%r15",,506,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955409,4883f83e,"cmp    $0x3e,%rax",,509,"source, NULL or arithmetic condition",,
+inline,18446744072098955413,0f87cb020000,ja     0xffffffffa0004366,,513,"source, arithmetic or JIT branch",,
+inline,18446744072098955419,eb9f,jmp    0xffffffffa000403c,,519,"source, arithmetic or JIT branch",,
+inline,18446744072098955421,4d85c0,"test   %r8,%r8",,521,"source, NULL or arithmetic condition",,
+inline,18446744072098955424,7521,jne    0xffffffffa00040c3,,524,"source, arithmetic or JIT branch",,
+inline,18446744072098955426,4885db,"test   %rbx,%rbx",,526,"source, NULL or arithmetic condition",,
+inline,18446744072098955429,7505,jne    0xffffffffa00040ac,,529,"source, arithmetic or JIT branch",,
+inline,18446744072098955431,4531ed,"xor    %r13d,%r13d",,531,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955434,eb0f,jmp    0xffffffffa00040bb,,534,"source, arithmetic or JIT branch",,
+inline,18446744072098955436,50,push   %rax,,536,frame or callee-saved register,,
+inline,18446744072098955437,52,push   %rdx,,537,frame or callee-saved register,,
+inline,18446744072098955438,4c89e8,"mov    %r13,%rax",,538,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955441,31d2,"xor    %edx,%edx",,541,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955443,48f7f3,div    %rbx,,543,ordinary word divide,,
+inline,18446744072098955446,4989c5,"mov    %rax,%r13",,546,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955449,5a,pop    %rdx,,549,frame or callee-saved register,,
+inline,18446744072098955450,58,pop    %rax,,550,frame or callee-saved register,,
+inline,18446744072098955451,4c89ee,"mov    %r13,%rsi",,551,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955454,e9a3020000,jmp    0xffffffffa0004366,,554,"source, arithmetic or JIT branch",,
+inline,18446744072098955459,beffffffff,"mov    $0xffffffff,%esi",,559,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955464,4839f3,"cmp    %rsi,%rbx",,564,"source, NULL or arithmetic condition",,
+inline,18446744072098955467,7765,ja     0xffffffffa0004132,,567,"source, arithmetic or JIT branch",,
+inline,18446744072098955469,49c1e020,"shl    $0x20,%r8",,569,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955473,4c89ee,"mov    %r13,%rsi",,573,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955476,48c1ee20,"shr    $0x20,%rsi",,576,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955480,4909f0,"or     %rsi,%r8",,580,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955483,4885db,"test   %rbx,%rbx",,583,"source, NULL or arithmetic condition",,
+inline,18446744072098955486,7505,jne    0xffffffffa00040e5,,586,"source, arithmetic or JIT branch",,
+inline,18446744072098955488,4531c0,"xor    %r8d,%r8d",,588,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955491,eb0f,jmp    0xffffffffa00040f4,,591,"source, arithmetic or JIT branch",,
+inline,18446744072098955493,50,push   %rax,,593,frame or callee-saved register,,
+inline,18446744072098955494,52,push   %rdx,,594,frame or callee-saved register,,
+inline,18446744072098955495,4c89c0,"mov    %r8,%rax",,595,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955498,31d2,"xor    %edx,%edx",,598,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955500,48f7f3,div    %rbx,,600,ordinary word divide,,
+inline,18446744072098955503,4989c0,"mov    %rax,%r8",,603,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955506,5a,pop    %rdx,,606,frame or callee-saved register,,
+inline,18446744072098955507,58,pop    %rax,,607,frame or callee-saved register,,
+inline,18446744072098955508,4489c2,"mov    %r8d,%edx",,608,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955511,0fafd3,"imul   %ebx,%edx",,611,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955514,29d6,"sub    %edx,%esi",,614,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955516,49c1e520,"shl    $0x20,%r13",,616,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955520,48c1e620,"shl    $0x20,%rsi",,620,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955524,49c1ed20,"shr    $0x20,%r13",,624,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955528,4c09ee,"or     %r13,%rsi",,628,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955531,4885db,"test   %rbx,%rbx",,631,"source, NULL or arithmetic condition",,
+inline,18446744072098955534,7504,jne    0xffffffffa0004114,,634,"source, arithmetic or JIT branch",,
+inline,18446744072098955536,31f6,"xor    %esi,%esi",,636,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955538,eb0f,jmp    0xffffffffa0004123,,638,"source, arithmetic or JIT branch",,
+inline,18446744072098955540,50,push   %rax,,640,frame or callee-saved register,,
+inline,18446744072098955541,52,push   %rdx,,641,frame or callee-saved register,,
+inline,18446744072098955542,4889f0,"mov    %rsi,%rax",,642,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955545,31d2,"xor    %edx,%edx",,645,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955547,48f7f3,div    %rbx,,647,ordinary word divide,,
+inline,18446744072098955550,4889c6,"mov    %rax,%rsi",,650,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955553,5a,pop    %rdx,,653,frame or callee-saved register,,
+inline,18446744072098955554,58,pop    %rax,,654,frame or callee-saved register,,
+inline,18446744072098955555,49c1e020,"shl    $0x20,%r8",,655,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955559,4909f0,"or     %rsi,%r8",,659,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955562,4c89c6,"mov    %r8,%rsi",,662,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955565,e934020000,jmp    0xffffffffa0004366,,665,"source, arithmetic or JIT branch",,
+inline,18446744072098955570,4889de,"mov    %rbx,%rsi",,670,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955573,48c1e610,"shl    $0x10,%rsi",,673,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955577,48ba0000000000000100,"movabs $0x1000000000000,%rdx",,677,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955587,4839d3,"cmp    %rdx,%rbx",,687,"source, NULL or arithmetic condition",,
+inline,18446744072098955590,7203,jb     0xffffffffa000414b,,690,"source, arithmetic or JIT branch",,
+inline,18446744072098955592,4889de,"mov    %rbx,%rsi",,692,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955595,41bf01000000,"mov    $0x1,%r15d",,695,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955601,b801000000,"mov    $0x1,%eax",,701,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955606,4839d3,"cmp    %rdx,%rbx",,706,"source, NULL or arithmetic condition",,
+inline,18446744072098955609,7202,jb     0xffffffffa000415d,,709,"source, arithmetic or JIT branch",,
+inline,18446744072098955611,31c0,"xor    %eax,%eax",,711,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955613,c1e004,"shl    $0x4,%eax",,713,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955616,89c2,"mov    %eax,%edx",,716,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955618,83ca08,"or     $0x8,%edx",,718,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955621,48bb0000000000000001,"movabs $0x100000000000000,%rbx",,721,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955631,4839de,"cmp    %rbx,%rsi",,731,"source, NULL or arithmetic condition",,
+inline,18446744072098955634,7202,jb     0xffffffffa0004176,,734,"source, arithmetic or JIT branch",,
+inline,18446744072098955636,89c2,"mov    %eax,%edx",,736,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955638,4889f0,"mov    %rsi,%rax",,738,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955641,48c1e008,"shl    $0x8,%rax",,741,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955645,4839de,"cmp    %rbx,%rsi",,745,"source, NULL or arithmetic condition",,
+inline,18446744072098955648,7203,jb     0xffffffffa0004185,,748,"source, arithmetic or JIT branch",,
+inline,18446744072098955650,4889f0,"mov    %rsi,%rax",,750,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955653,89d6,"mov    %edx,%esi",,753,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955655,83ce04,"or     $0x4,%esi",,755,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955658,49be0000000000000010,"movabs $0x1000000000000000,%r14",,758,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955668,4c39f0,"cmp    %r14,%rax",,768,"source, NULL or arithmetic condition",,
+inline,18446744072098955671,7202,jb     0xffffffffa000419b,,771,"source, arithmetic or JIT branch",,
+inline,18446744072098955673,89d6,"mov    %edx,%esi",,773,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955675,4889c3,"mov    %rax,%rbx",,775,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955678,48c1e304,"shl    $0x4,%rbx",,778,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955682,4c39f0,"cmp    %r14,%rax",,782,"source, NULL or arithmetic condition",,
+inline,18446744072098955685,7203,jb     0xffffffffa00041aa,,785,"source, arithmetic or JIT branch",,
+inline,18446744072098955687,4889c3,"mov    %rax,%rbx",,787,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955690,48b80000000000000040,"movabs $0x4000000000000000,%rax",,790,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955700,89f2,"mov    %esi,%edx",,800,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955702,83ca02,"or     $0x2,%edx",,802,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955705,4839c3,"cmp    %rax,%rbx",,805,"source, NULL or arithmetic condition",,
+inline,18446744072098955708,7202,jb     0xffffffffa00041c0,,808,"source, arithmetic or JIT branch",,
+inline,18446744072098955710,89f2,"mov    %esi,%edx",,810,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955712,4889de,"mov    %rbx,%rsi",,812,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955715,48c1e602,"shl    $0x2,%rsi",,815,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955719,4839c3,"cmp    %rax,%rbx",,819,"source, NULL or arithmetic condition",,
+inline,18446744072098955722,7203,jb     0xffffffffa00041cf,,822,"source, arithmetic or JIT branch",,
+inline,18446744072098955724,4889de,"mov    %rbx,%rsi",,824,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955727,4883feff,"cmp    $0xffffffffffffffff,%rsi",,827,"source, NULL or arithmetic condition",,
+inline,18446744072098955731,7f03,jg     0xffffffffa00041d8,,831,"source, arithmetic or JIT branch",,
+inline,18446744072098955733,4531ff,"xor    %r15d,%r15d",,833,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955736,4401fa,"add    %r15d,%edx",,836,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955739,31db,"xor    %ebx,%ebx",,839,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955741,85d2,"test   %edx,%edx",,841,"source, NULL or arithmetic condition",,
+inline,18446744072098955743,740d,je     0xffffffffa00041ee,,843,"source, arithmetic or JIT branch",,
+inline,18446744072098955745,89d1,"mov    %edx,%ecx",,845,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955747,f7d9,neg    %ecx,,847,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955749,83e13f,"and    $0x3f,%ecx",,849,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955752,4c89eb,"mov    %r13,%rbx",,852,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955755,48d3eb,"shr    %cl,%rbx",,855,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955758,c4e281f7f6,"shlx   %r15,%rsi,%rsi",,858,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955763,c442e9f7ed,"shlx   %rdx,%r13,%r13",,863,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955768,c442e9f7c0,"shlx   %rdx,%r8,%r8",,868,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955773,4c09c3,"or     %r8,%rbx",,873,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955776,4c89ea,"mov    %r13,%rdx",,876,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955779,48c1ea20,"shr    $0x20,%rdx",,879,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955783,488955b8,"mov    %rdx,-0x48(%rbp)",,883,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955787,4889f2,"mov    %rsi,%rdx",,887,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955790,48c1e220,"shl    $0x20,%rdx",,890,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955794,48c1ea20,"shr    $0x20,%rdx",,894,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955798,488955b0,"mov    %rdx,-0x50(%rbp)",,898,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955802,49c1e520,"shl    $0x20,%r13",,902,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955806,4989f0,"mov    %rsi,%r8",,906,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955809,49c1e820,"shr    $0x20,%r8",,909,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955813,4889da,"mov    %rbx,%rdx",,913,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955816,4d85c0,"test   %r8,%r8",,916,"source, NULL or arithmetic condition",,
+inline,18446744072098955819,7504,jne    0xffffffffa0004231,,919,"source, arithmetic or JIT branch",,
+inline,18446744072098955821,31d2,"xor    %edx,%edx",,921,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955823,eb0d,jmp    0xffffffffa000423e,,923,"source, arithmetic or JIT branch",,
+inline,18446744072098955825,50,push   %rax,,925,frame or callee-saved register,,
+inline,18446744072098955826,4889d0,"mov    %rdx,%rax",,926,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955829,31d2,"xor    %edx,%edx",,929,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955831,49f7f0,div    %r8,,931,ordinary word divide,,
+inline,18446744072098955834,4889c2,"mov    %rax,%rdx",,934,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955837,58,pop    %rax,,937,frame or callee-saved register,,
+inline,18446744072098955838,4889d1,"mov    %rdx,%rcx",,938,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955841,4c8945c0,"mov    %r8,-0x40(%rbp)",,941,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955845,490fafc8,"imul   %r8,%rcx",,945,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955849,4889d8,"mov    %rbx,%rax",,949,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955852,4829c8,"sub    %rcx,%rax",,952,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955855,41beffffffff,"mov    $0xffffffff,%r14d",,955,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955861,4c39f2,"cmp    %r14,%rdx",,961,"source, NULL or arithmetic condition",,
+inline,18446744072098955864,7721,ja     0xffffffffa000427b,,964,"source, arithmetic or JIT branch",,
+inline,18446744072098955866,4889d1,"mov    %rdx,%rcx",,966,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955869,4c8b7db0,"mov    -0x50(%rbp),%r15",,969,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955873,490fafcf,"imul   %r15,%rcx",,973,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955877,4989c7,"mov    %rax,%r15",,977,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955880,49c1e720,"shl    $0x20,%r15",,980,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955884,4c8b45b8,"mov    -0x48(%rbp),%r8",,984,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955888,4d09c7,"or     %r8,%r15",,988,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955891,4989d0,"mov    %rdx,%r8",,991,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955894,4c39f9,"cmp    %r15,%rcx",,994,"source, NULL or arithmetic condition",,
+inline,18446744072098955897,763f,jbe    0xffffffffa00042ba,,997,"source, arithmetic or JIT branch",,
+inline,18446744072098955899,488b4dc0,"mov    -0x40(%rbp),%rcx",,999,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955903,4801c8,"add    %rcx,%rax",,1003,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955906,4989d0,"mov    %rdx,%r8",,1006,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955909,4983c0ff,"add    $0xffffffffffffffff,%r8",,1009,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955913,4c39f0,"cmp    %r14,%rax",,1013,"source, NULL or arithmetic condition",,
+inline,18446744072098955916,772c,ja     0xffffffffa00042ba,,1016,"source, arithmetic or JIT branch",,
+inline,18446744072098955918,b9ffffffff,"mov    $0xffffffff,%ecx",,1018,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955923,4939c8,"cmp    %rcx,%r8",,1023,"source, NULL or arithmetic condition",,
+inline,18446744072098955926,771b,ja     0xffffffffa00042b3,,1026,"source, arithmetic or JIT branch",,
+inline,18446744072098955928,4c89c1,"mov    %r8,%rcx",,1028,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955931,4c8b75b0,"mov    -0x50(%rbp),%r14",,1031,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955935,490fafce,"imul   %r14,%rcx",,1035,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955939,48c1e020,"shl    $0x20,%rax",,1039,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955943,4c8b75b8,"mov    -0x48(%rbp),%r14",,1043,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955947,4c09f0,"or     %r14,%rax",,1047,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955950,4839c1,"cmp    %rax,%rcx",,1050,"source, NULL or arithmetic condition",,
+inline,18446744072098955953,7607,jbe    0xffffffffa00042ba,,1053,"source, arithmetic or JIT branch",,
+inline,18446744072098955955,4883c2fe,"add    $0xfffffffffffffffe,%rdx",,1055,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955959,4989d0,"mov    %rdx,%r8",,1059,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955962,49c1ed20,"shr    $0x20,%r13",,1062,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955966,4c89c2,"mov    %r8,%rdx",,1066,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955969,480fafd6,"imul   %rsi,%rdx",,1069,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955973,48c1e320,"shl    $0x20,%rbx",,1073,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955977,488b75b8,"mov    -0x48(%rbp),%rsi",,1077,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955981,4809f3,"or     %rsi,%rbx",,1081,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955984,4829d3,"sub    %rdx,%rbx",,1084,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955987,4889da,"mov    %rbx,%rdx",,1087,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098955990,488b4dc0,"mov    -0x40(%rbp),%rcx",,1090,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098955994,4885c9,"test   %rcx,%rcx",,1094,"source, NULL or arithmetic condition",,
+inline,18446744072098955997,7504,jne    0xffffffffa00042e3,,1097,"source, arithmetic or JIT branch",,
+inline,18446744072098955999,31d2,"xor    %edx,%edx",,1099,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956001,eb0d,jmp    0xffffffffa00042f0,,1101,"source, arithmetic or JIT branch",,
+inline,18446744072098956003,50,push   %rax,,1103,frame or callee-saved register,,
+inline,18446744072098956004,4889d0,"mov    %rdx,%rax",,1104,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956007,31d2,"xor    %edx,%edx",,1107,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956009,48f7f1,div    %rcx,,1109,ordinary word divide,,
+inline,18446744072098956012,4889c2,"mov    %rax,%rdx",,1112,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956015,58,pop    %rax,,1115,frame or callee-saved register,,
+inline,18446744072098956016,4889d6,"mov    %rdx,%rsi",,1116,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956019,480faff1,"imul   %rcx,%rsi",,1119,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956023,4829f3,"sub    %rsi,%rbx",,1123,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956026,b8ffffffff,"mov    $0xffffffff,%eax",,1126,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956031,4d89c7,"mov    %r8,%r15",,1131,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956034,4839c2,"cmp    %rax,%rdx",,1134,"source, NULL or arithmetic condition",,
+inline,18446744072098956037,771d,ja     0xffffffffa0004324,,1137,"source, arithmetic or JIT branch",,
+inline,18446744072098956039,4889d1,"mov    %rdx,%rcx",,1139,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956042,488b75b0,"mov    -0x50(%rbp),%rsi",,1142,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956046,480fafce,"imul   %rsi,%rcx",,1146,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956050,4989de,"mov    %rbx,%r14",,1150,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956053,49c1e620,"shl    $0x20,%r14",,1153,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956057,4d09ee,"or     %r13,%r14",,1157,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956060,4889d6,"mov    %rdx,%rsi",,1160,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956063,4c39f1,"cmp    %r14,%rcx",,1163,"source, NULL or arithmetic condition",,
+inline,18446744072098956066,763b,jbe    0xffffffffa000435f,,1166,"source, arithmetic or JIT branch",,
+inline,18446744072098956068,488b75c0,"mov    -0x40(%rbp),%rsi",,1168,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956072,4801f3,"add    %rsi,%rbx",,1172,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956075,4889d6,"mov    %rdx,%rsi",,1175,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956078,4883c6ff,"add    $0xffffffffffffffff,%rsi",,1178,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956082,4839c3,"cmp    %rax,%rbx",,1182,"source, NULL or arithmetic condition",,
+inline,18446744072098956085,7728,ja     0xffffffffa000435f,,1185,"source, arithmetic or JIT branch",,
+inline,18446744072098956087,b9ffffffff,"mov    $0xffffffff,%ecx",,1187,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956092,4839ce,"cmp    %rcx,%rsi",,1192,"source, NULL or arithmetic condition",,
+inline,18446744072098956095,7717,ja     0xffffffffa0004358,,1195,"source, arithmetic or JIT branch",,
+inline,18446744072098956097,4889f1,"mov    %rsi,%rcx",,1197,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956100,4c8b45b0,"mov    -0x50(%rbp),%r8",,1200,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956104,490fafc8,"imul   %r8,%rcx",,1204,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956108,48c1e320,"shl    $0x20,%rbx",,1208,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956112,4c09eb,"or     %r13,%rbx",,1212,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956115,4839d9,"cmp    %rbx,%rcx",,1215,"source, NULL or arithmetic condition",,
+inline,18446744072098956118,7607,jbe    0xffffffffa000435f,,1218,"source, arithmetic or JIT branch",,
+inline,18446744072098956120,4883c2fe,"add    $0xfffffffffffffffe,%rdx",,1220,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956124,4889d6,"mov    %rdx,%rsi",,1224,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956127,49c1e720,"shl    $0x20,%r15",,1227,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956131,4c09fe,"or     %r15,%rsi",,1231,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956134,4c8b6df0,"mov    -0x10(%rbp),%r13",,1234,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956138,4c8b75e8,"mov    -0x18(%rbp),%r14",,1238,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956142,4c8b7de0,"mov    -0x20(%rbp),%r15",,1242,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956146,488b45d8,"mov    -0x28(%rbp),%rax",,1246,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956150,488b4dd0,"mov    -0x30(%rbp),%rcx",,1250,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956154,4c8b45c8,"mov    -0x38(%rbp),%r8",,1254,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956158,4839fe,"cmp    %rdi,%rsi",,1258,"source, NULL or arithmetic condition",,
+inline,18446744072098956161,7603,jbe    0xffffffffa0004386,,1261,"source, arithmetic or JIT branch",,
+inline,18446744072098956163,4889fe,"mov    %rdi,%rsi",,1263,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956166,4c39c6,"cmp    %r8,%rsi",,1266,"source, NULL or arithmetic condition",,
+inline,18446744072098956169,7703,ja     0xffffffffa000438e,,1269,"source, arithmetic or JIT branch",,
+inline,18446744072098956171,4c89c6,"mov    %r8,%rsi",,1271,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956174,4889fa,"mov    %rdi,%rdx",,1274,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956177,4829ca,"sub    %rcx,%rdx",,1277,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956180,4829f7,"sub    %rsi,%rdi",,1280,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956183,4839cf,"cmp    %rcx,%rdi",,1283,"source, NULL or arithmetic condition",,
+inline,18446744072098956186,7203,jb     0xffffffffa000439f,,1286,"source, arithmetic or JIT branch",,
+inline,18446744072098956188,4889f2,"mov    %rsi,%rdx",,1288,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956191,49895608,"mov    %rdx,0x8(%r14)",,1291,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956195,4839cf,"cmp    %rcx,%rdi",,1295,"source, NULL or arithmetic condition",,
+inline,18446744072098956198,7703,ja     0xffffffffa00043ab,,1298,"source, arithmetic or JIT branch",,
+inline,18446744072098956200,4889cf,"mov    %rcx,%rdi",,1300,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956203,49897e00,"mov    %rdi,0x0(%r14)",,1303,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956207,4889f9,"mov    %rdi,%rcx",,1307,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956210,49894f00,"mov    %rcx,0x0(%r15)",,1310,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956214,498b7e08,"mov    0x8(%r14),%rdi",,1314,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956218,49897d00,"mov    %rdi,0x0(%r13)",,1318,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956222,488b7df8,"mov    -0x8(%rbp),%rdi",,1322,spill or reload,,register pressure remains; no spill-slot gain
+inline,18446744072098956226,4889c6,"mov    %rax,%rsi",,1326,source integer arithmetic or full-product/divide lowering,,
+inline,18446744072098956229,e856645de1,call   0xffffffff815da820,_raw_spin_unlock_irqrestore,1329,unchanged source native call,same native lock/unlock call,preserve source context and effects
+inline,18446744072098956234,415f,pop    %r15,,1334,frame or callee-saved register,,
+inline,18446744072098956236,415e,pop    %r14,,1336,frame or callee-saved register,,
+inline,18446744072098956238,415d,pop    %r13,,1338,frame or callee-saved register,,
+inline,18446744072098956240,5b,pop    %rbx,,1340,frame or callee-saved register,,
+inline,18446744072098956241,c9,leave,,1341,frame or callee-saved register,,
+inline,18446744072098956242,c3,ret,,1342,frame or callee-saved register,,
+composed,18446744072098954892,f30f1efa,endbr64,,0,JIT entry and patch slots,,
+composed,18446744072098954896,0f1f440000,"nopl   0x0(%rax,%rax,1)",,4,JIT entry and patch slots,,
+composed,18446744072098954901,0f1f00,nopl   (%rax),,9,JIT entry and patch slots,,
+composed,18446744072098954904,55,push   %rbp,,12,frame or callee-saved register,,
+composed,18446744072098954905,4889e5,"mov    %rsp,%rbp",,13,frame or callee-saved register,,
+composed,18446744072098954908,f30f1efa,endbr64,,16,JIT entry and patch slots,,
+composed,18446744072098954912,4881ec50000000,"sub    $0x50,%rsp",,20,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954919,53,push   %rbx,,27,frame or callee-saved register,,
+composed,18446744072098954920,4155,push   %r13,,28,frame or callee-saved register,,
+composed,18446744072098954922,4156,push   %r14,,30,frame or callee-saved register,,
+composed,18446744072098954924,4157,push   %r15,,32,frame or callee-saved register,,
+composed,18446744072098954926,4989ce,"mov    %rcx,%r14",,34,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954929,4989d7,"mov    %rdx,%r15",,37,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954932,4989f5,"mov    %rsi,%r13",,40,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954935,4889fb,"mov    %rdi,%rbx",,43,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954938,4d85ed,"test   %r13,%r13",,46,NULL check,native has no NULL guard,requires real nonnull producer proof
+composed,18446744072098954941,7502,jne    0xffffffffa0003ec1,,49,NULL check,native has no NULL guard,requires real nonnull producer proof
+composed,18446744072098954943,0f0b,ud2,,51,NULL check,native has no NULL guard,requires real nonnull producer proof
+composed,18446744072098954945,4c89ef,"mov    %r13,%rdi",,53,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954948,4883c710,"add    $0x10,%rdi",,56,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954952,48897df8,"mov    %rdi,-0x8(%rbp)",,60,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098954956,e81f695de1,call   0xffffffff815da7f0,_raw_spin_lock_irqsave,64,unchanged source native call,same native lock/unlock call,preserve source context and effects
+composed,18446744072098954961,4885db,"test   %rbx,%rbx",,69,NULL check,native has no NULL guard,requires real nonnull producer proof
+composed,18446744072098954964,7502,jne    0xffffffffa0003ed8,,72,NULL check,native has no NULL guard,requires real nonnull producer proof
+composed,18446744072098954966,0f0b,ud2,,74,NULL check,native has no NULL guard,requires real nonnull producer proof
+composed,18446744072098954968,498b4d00,"mov    0x0(%r13),%rcx",,76,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954972,498b5508,"mov    0x8(%r13),%rdx",,80,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954976,4889ce,"mov    %rcx,%rsi",,84,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954979,4801d6,"add    %rdx,%rsi",,87,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098954982,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,90,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098954989,4989db,"mov    %rbx,%r11",,97,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098954992,4981c310000000,"add    $0x10,%r11",,100,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098954999,4d29d3,"sub    %r10,%r11",,107,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955002,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,110,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955012,4d39d3,"cmp    %r10,%r11",,120,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955015,7704,ja     0xffffffffa0003f0d,,123,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955017,31ff,"xor    %edi,%edi",,125,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955019,eb04,jmp    0xffffffffa0003f11,,127,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955021,488b7b10,"mov    0x10(%rbx),%rdi",,129,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955025,4839fe,"cmp    %rdi,%rsi",,133,"source, NULL or arithmetic condition",,
+composed,18446744072098955028,0f836e040000,jae    0xffffffffa0004388,,136,"source, arithmetic or JIT branch",,
+composed,18446744072098955034,4c896df0,"mov    %r13,-0x10(%rbp)",,142,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955038,31f6,"xor    %esi,%esi",,146,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955040,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,148,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955047,4989db,"mov    %rbx,%r11",,155,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955050,4d29d3,"sub    %r10,%r11",,158,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955053,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,161,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955063,4d39d3,"cmp    %r10,%r11",,171,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955066,7705,ja     0xffffffffa0003f41,,174,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955068,4531c0,"xor    %r8d,%r8d",,176,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955071,eb04,jmp    0xffffffffa0003f45,,179,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955073,4c8b4300,"mov    0x0(%rbx),%r8",,181,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955077,4d89c5,"mov    %r8,%r13",,185,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955080,4d85c0,"test   %r8,%r8",,188,"source, NULL or arithmetic condition",,
+composed,18446744072098955083,0f8407040000,je     0xffffffffa0004358,,191,"source, arithmetic or JIT branch",,
+composed,18446744072098955089,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,197,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955096,4989db,"mov    %rbx,%r11",,204,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955099,4981c308000000,"add    $0x8,%r11",,207,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955106,4d29d3,"sub    %r10,%r11",,214,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955109,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,217,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955119,4d39d3,"cmp    %r10,%r11",,227,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955122,7704,ja     0xffffffffa0003f78,,230,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955124,31db,"xor    %ebx,%ebx",,232,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955126,eb04,jmp    0xffffffffa0003f7c,,234,protected read,one direct source field load,retain until actual typed input/lifetime proof
+composed,18446744072098955128,488b5b08,"mov    0x8(%rbx),%rbx",,236,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955132,4889fe,"mov    %rdi,%rsi",,240,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955135,4885db,"test   %rbx,%rbx",,243,"source, NULL or arithmetic condition",,
+composed,18446744072098955138,0f84d0030000,je     0xffffffffa0004358,,246,"source, arithmetic or JIT branch",,
+composed,18446744072098955144,488955c8,"mov    %rdx,-0x38(%rbp)",,252,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955148,48894dd0,"mov    %rcx,-0x30(%rbp)",,256,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955152,488945d8,"mov    %rax,-0x28(%rbp)",,260,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955156,4c8975e8,"mov    %r14,-0x18(%rbp)",,264,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955160,4c89ee,"mov    %r13,%rsi",,268,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955163,48c1e620,"shl    $0x20,%rsi",,271,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955167,48c1ee20,"shr    $0x20,%rsi",,275,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955171,4889f8,"mov    %rdi,%rax",,279,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955174,48c1e020,"shl    $0x20,%rax",,282,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955178,48c1e820,"shr    $0x20,%rax",,286,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955182,4d89e8,"mov    %r13,%r8",,290,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955185,49c1e820,"shr    $0x20,%r8",,293,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955189,4c89c2,"mov    %r8,%rdx",,297,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955192,480fafd0,"imul   %rax,%rdx",,300,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955196,4989f6,"mov    %rsi,%r14",,304,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955199,4c0faff0,"imul   %rax,%r14",,307,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955203,49c1ee20,"shr    $0x20,%r14",,311,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955207,4c01f2,"add    %r14,%rdx",,315,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955210,4889d0,"mov    %rdx,%rax",,318,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955213,48c1e020,"shl    $0x20,%rax",,321,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955217,48c1e820,"shr    $0x20,%rax",,325,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955221,4c01eb,"add    %r13,%rbx",,329,unchanged source addition of accounting inputs,same source addition,preserve source arithmetic
+composed,18446744072098955224,4c0fafef,"imul   %rdi,%r13",,332,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955228,4989fe,"mov    %rdi,%r14",,336,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955231,49c1ee20,"shr    $0x20,%r14",,339,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955235,490faff6,"imul   %r14,%rsi",,343,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955239,4801f0,"add    %rsi,%rax",,347,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955242,4d0fafc6,"imul   %r14,%r8",,350,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955246,48c1ea20,"shr    $0x20,%rdx",,354,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955250,48c1e820,"shr    $0x20,%rax",,358,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955254,4801c2,"add    %rax,%rdx",,362,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955257,4901d0,"add    %rdx,%r8",,365,full product carry arithmetic or operand copy,one native MUL for both product words,new wrapping word formula; ordinary BPF arithmetic
+composed,18446744072098955260,4c897de0,"mov    %r15,-0x20(%rbp)",,368,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955264,4939d8,"cmp    %rbx,%r8",,372,"source, NULL or arithmetic condition",,
+composed,18446744072098955267,726a,jb     0xffffffffa000406f,,375,"source, arithmetic or JIT branch",,
+composed,18446744072098955269,4531ff,"xor    %r15d,%r15d",,377,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955272,ba3f000000,"mov    $0x3f,%edx",,380,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955277,48c7c0ffffffff,"mov    $0xffffffffffffffff,%rax",,385,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955284,41be01000000,"mov    $0x1,%r14d",,392,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955290,be01000000,"mov    $0x1,%esi",,398,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955295,4d85c0,"test   %r8,%r8",,403,"source, NULL or arithmetic condition",,
+composed,18446744072098955298,7c02,jl     0xffffffffa0004026,,406,"source, arithmetic or JIT branch",,
+composed,18446744072098955300,31f6,"xor    %esi,%esi",,408,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955302,4c89e9,"mov    %r13,%rcx",,410,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955305,c4e2ebf7c9,"shrx   %rdx,%rcx,%rcx",,413,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955310,4883e101,"and    $0x1,%rcx",,418,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955314,49d1e0,"shl    $1,%r8",,422,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955317,4909c8,"or     %rcx,%r8",,425,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955320,4939d8,"cmp    %rbx,%r8",,428,"source, NULL or arithmetic condition",,
+composed,18446744072098955323,7303,jae    0xffffffffa0004040,,431,"source, arithmetic or JIT branch",,
+composed,18446744072098955325,4531f6,"xor    %r14d,%r14d",,433,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955328,4409f6,"or     %r14d,%esi",,436,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955331,4989de,"mov    %rbx,%r14",,439,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955334,85f6,"test   %esi,%esi",,442,"source, NULL or arithmetic condition",,
+composed,18446744072098955336,7503,jne    0xffffffffa000404d,,444,"source, arithmetic or JIT branch",,
+composed,18446744072098955338,4531f6,"xor    %r14d,%r14d",,446,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955341,4d29f0,"sub    %r14,%r8",,449,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955344,c4e2e9f7f6,"shlx   %rdx,%rsi,%rsi",,452,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955349,4c09fe,"or     %r15,%rsi",,457,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955352,4883c2ff,"add    $0xffffffffffffffff,%rdx",,460,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955356,4883c001,"add    $0x1,%rax",,464,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955360,4989f7,"mov    %rsi,%r15",,468,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955363,4883f83e,"cmp    $0x3e,%rax",,471,"source, NULL or arithmetic condition",,
+composed,18446744072098955367,0f87cf020000,ja     0xffffffffa000433c,,475,"source, arithmetic or JIT branch",,
+composed,18446744072098955373,eba5,jmp    0xffffffffa0004014,,481,"source, arithmetic or JIT branch",,
+composed,18446744072098955375,4d85c0,"test   %r8,%r8",,483,"source, NULL or arithmetic condition",,
+composed,18446744072098955378,7521,jne    0xffffffffa0004095,,486,"source, arithmetic or JIT branch",,
+composed,18446744072098955380,4885db,"test   %rbx,%rbx",,488,"source, NULL or arithmetic condition",,
+composed,18446744072098955383,7505,jne    0xffffffffa000407e,,491,"source, arithmetic or JIT branch",,
+composed,18446744072098955385,4531ed,"xor    %r13d,%r13d",,493,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955388,eb0f,jmp    0xffffffffa000408d,,496,"source, arithmetic or JIT branch",,
+composed,18446744072098955390,50,push   %rax,,498,frame or callee-saved register,,
+composed,18446744072098955391,52,push   %rdx,,499,frame or callee-saved register,,
+composed,18446744072098955392,4c89e8,"mov    %r13,%rax",,500,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955395,31d2,"xor    %edx,%edx",,503,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955397,48f7f3,div    %rbx,,505,ordinary word divide,,
+composed,18446744072098955400,4989c5,"mov    %rax,%r13",,508,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955403,5a,pop    %rdx,,511,frame or callee-saved register,,
+composed,18446744072098955404,58,pop    %rax,,512,frame or callee-saved register,,
+composed,18446744072098955405,4c89ee,"mov    %r13,%rsi",,513,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955408,e9a7020000,jmp    0xffffffffa000433c,,516,"source, arithmetic or JIT branch",,
+composed,18446744072098955413,beffffffff,"mov    $0xffffffff,%esi",,521,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955418,4839f3,"cmp    %rsi,%rbx",,526,"source, NULL or arithmetic condition",,
+composed,18446744072098955421,7765,ja     0xffffffffa0004104,,529,"source, arithmetic or JIT branch",,
+composed,18446744072098955423,49c1e020,"shl    $0x20,%r8",,531,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955427,4c89ee,"mov    %r13,%rsi",,535,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955430,48c1ee20,"shr    $0x20,%rsi",,538,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955434,4909f0,"or     %rsi,%r8",,542,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955437,4885db,"test   %rbx,%rbx",,545,"source, NULL or arithmetic condition",,
+composed,18446744072098955440,7505,jne    0xffffffffa00040b7,,548,"source, arithmetic or JIT branch",,
+composed,18446744072098955442,4531c0,"xor    %r8d,%r8d",,550,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955445,eb0f,jmp    0xffffffffa00040c6,,553,"source, arithmetic or JIT branch",,
+composed,18446744072098955447,50,push   %rax,,555,frame or callee-saved register,,
+composed,18446744072098955448,52,push   %rdx,,556,frame or callee-saved register,,
+composed,18446744072098955449,4c89c0,"mov    %r8,%rax",,557,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955452,31d2,"xor    %edx,%edx",,560,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955454,48f7f3,div    %rbx,,562,ordinary word divide,,
+composed,18446744072098955457,4989c0,"mov    %rax,%r8",,565,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955460,5a,pop    %rdx,,568,frame or callee-saved register,,
+composed,18446744072098955461,58,pop    %rax,,569,frame or callee-saved register,,
+composed,18446744072098955462,4489c2,"mov    %r8d,%edx",,570,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955465,0fafd3,"imul   %ebx,%edx",,573,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955468,29d6,"sub    %edx,%esi",,576,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955470,49c1e520,"shl    $0x20,%r13",,578,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955474,48c1e620,"shl    $0x20,%rsi",,582,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955478,49c1ed20,"shr    $0x20,%r13",,586,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955482,4c09ee,"or     %r13,%rsi",,590,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955485,4885db,"test   %rbx,%rbx",,593,"source, NULL or arithmetic condition",,
+composed,18446744072098955488,7504,jne    0xffffffffa00040e6,,596,"source, arithmetic or JIT branch",,
+composed,18446744072098955490,31f6,"xor    %esi,%esi",,598,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955492,eb0f,jmp    0xffffffffa00040f5,,600,"source, arithmetic or JIT branch",,
+composed,18446744072098955494,50,push   %rax,,602,frame or callee-saved register,,
+composed,18446744072098955495,52,push   %rdx,,603,frame or callee-saved register,,
+composed,18446744072098955496,4889f0,"mov    %rsi,%rax",,604,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955499,31d2,"xor    %edx,%edx",,607,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955501,48f7f3,div    %rbx,,609,ordinary word divide,,
+composed,18446744072098955504,4889c6,"mov    %rax,%rsi",,612,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955507,5a,pop    %rdx,,615,frame or callee-saved register,,
+composed,18446744072098955508,58,pop    %rax,,616,frame or callee-saved register,,
+composed,18446744072098955509,49c1e020,"shl    $0x20,%r8",,617,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955513,4909f0,"or     %rsi,%r8",,621,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955516,4c89c6,"mov    %r8,%rsi",,624,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955519,e938020000,jmp    0xffffffffa000433c,,627,"source, arithmetic or JIT branch",,
+composed,18446744072098955524,4889de,"mov    %rbx,%rsi",,632,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955527,48c1e610,"shl    $0x10,%rsi",,635,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955531,48ba0000000000000100,"movabs $0x1000000000000,%rdx",,639,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955541,4839d3,"cmp    %rdx,%rbx",,649,"source, NULL or arithmetic condition",,
+composed,18446744072098955544,7203,jb     0xffffffffa000411d,,652,"source, arithmetic or JIT branch",,
+composed,18446744072098955546,4889de,"mov    %rbx,%rsi",,654,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955549,41bf01000000,"mov    $0x1,%r15d",,657,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955555,b801000000,"mov    $0x1,%eax",,663,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955560,4839d3,"cmp    %rdx,%rbx",,668,"source, NULL or arithmetic condition",,
+composed,18446744072098955563,7202,jb     0xffffffffa000412f,,671,"source, arithmetic or JIT branch",,
+composed,18446744072098955565,31c0,"xor    %eax,%eax",,673,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955567,c1e004,"shl    $0x4,%eax",,675,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955570,89c2,"mov    %eax,%edx",,678,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955572,83ca08,"or     $0x8,%edx",,680,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955575,48bb0000000000000001,"movabs $0x100000000000000,%rbx",,683,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955585,4839de,"cmp    %rbx,%rsi",,693,"source, NULL or arithmetic condition",,
+composed,18446744072098955588,7202,jb     0xffffffffa0004148,,696,"source, arithmetic or JIT branch",,
+composed,18446744072098955590,89c2,"mov    %eax,%edx",,698,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955592,4889f0,"mov    %rsi,%rax",,700,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955595,48c1e008,"shl    $0x8,%rax",,703,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955599,4839de,"cmp    %rbx,%rsi",,707,"source, NULL or arithmetic condition",,
+composed,18446744072098955602,7203,jb     0xffffffffa0004157,,710,"source, arithmetic or JIT branch",,
+composed,18446744072098955604,4889f0,"mov    %rsi,%rax",,712,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955607,89d6,"mov    %edx,%esi",,715,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955609,83ce04,"or     $0x4,%esi",,717,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955612,49be0000000000000010,"movabs $0x1000000000000000,%r14",,720,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955622,4c39f0,"cmp    %r14,%rax",,730,"source, NULL or arithmetic condition",,
+composed,18446744072098955625,7202,jb     0xffffffffa000416d,,733,"source, arithmetic or JIT branch",,
+composed,18446744072098955627,89d6,"mov    %edx,%esi",,735,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955629,4889c3,"mov    %rax,%rbx",,737,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955632,48c1e304,"shl    $0x4,%rbx",,740,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955636,4c39f0,"cmp    %r14,%rax",,744,"source, NULL or arithmetic condition",,
+composed,18446744072098955639,7203,jb     0xffffffffa000417c,,747,"source, arithmetic or JIT branch",,
+composed,18446744072098955641,4889c3,"mov    %rax,%rbx",,749,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955644,48b80000000000000040,"movabs $0x4000000000000000,%rax",,752,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955654,89f2,"mov    %esi,%edx",,762,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955656,83ca02,"or     $0x2,%edx",,764,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955659,4839c3,"cmp    %rax,%rbx",,767,"source, NULL or arithmetic condition",,
+composed,18446744072098955662,7202,jb     0xffffffffa0004192,,770,"source, arithmetic or JIT branch",,
+composed,18446744072098955664,89f2,"mov    %esi,%edx",,772,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955666,4889de,"mov    %rbx,%rsi",,774,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955669,48c1e602,"shl    $0x2,%rsi",,777,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955673,4839c3,"cmp    %rax,%rbx",,781,"source, NULL or arithmetic condition",,
+composed,18446744072098955676,7203,jb     0xffffffffa00041a1,,784,"source, arithmetic or JIT branch",,
+composed,18446744072098955678,4889de,"mov    %rbx,%rsi",,786,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955681,4883feff,"cmp    $0xffffffffffffffff,%rsi",,789,"source, NULL or arithmetic condition",,
+composed,18446744072098955685,7f03,jg     0xffffffffa00041aa,,793,"source, arithmetic or JIT branch",,
+composed,18446744072098955687,4531ff,"xor    %r15d,%r15d",,795,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955690,4401fa,"add    %r15d,%edx",,798,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955693,31db,"xor    %ebx,%ebx",,801,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955695,85d2,"test   %edx,%edx",,803,"source, NULL or arithmetic condition",,
+composed,18446744072098955697,740d,je     0xffffffffa00041c0,,805,"source, arithmetic or JIT branch",,
+composed,18446744072098955699,89d1,"mov    %edx,%ecx",,807,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955701,f7d9,neg    %ecx,,809,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955703,83e13f,"and    $0x3f,%ecx",,811,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955706,4c89eb,"mov    %r13,%rbx",,814,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955709,48d3eb,"shr    %cl,%rbx",,817,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955712,c4e281f7f6,"shlx   %r15,%rsi,%rsi",,820,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955717,c442e9f7ed,"shlx   %rdx,%r13,%r13",,825,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955722,c442e9f7c0,"shlx   %rdx,%r8,%r8",,830,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955727,4c09c3,"or     %r8,%rbx",,835,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955730,4c89ea,"mov    %r13,%rdx",,838,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955733,48c1ea20,"shr    $0x20,%rdx",,841,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955737,488955b8,"mov    %rdx,-0x48(%rbp)",,845,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955741,4889f2,"mov    %rsi,%rdx",,849,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955744,48c1e220,"shl    $0x20,%rdx",,852,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955748,48c1ea20,"shr    $0x20,%rdx",,856,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955752,488955b0,"mov    %rdx,-0x50(%rbp)",,860,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955756,49c1e520,"shl    $0x20,%r13",,864,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955760,4c896dc0,"mov    %r13,-0x40(%rbp)",,868,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955764,4989f5,"mov    %rsi,%r13",,872,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955767,49c1ed20,"shr    $0x20,%r13",,875,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955771,4889da,"mov    %rbx,%rdx",,879,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955774,4d85ed,"test   %r13,%r13",,882,"source, NULL or arithmetic condition",,
+composed,18446744072098955777,7504,jne    0xffffffffa0004207,,885,"source, arithmetic or JIT branch",,
+composed,18446744072098955779,31d2,"xor    %edx,%edx",,887,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955781,eb0d,jmp    0xffffffffa0004214,,889,"source, arithmetic or JIT branch",,
+composed,18446744072098955783,50,push   %rax,,891,frame or callee-saved register,,
+composed,18446744072098955784,4889d0,"mov    %rdx,%rax",,892,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955787,31d2,"xor    %edx,%edx",,895,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955789,49f7f5,div    %r13,,897,ordinary word divide,,
+composed,18446744072098955792,4889c2,"mov    %rax,%rdx",,900,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955795,58,pop    %rax,,903,frame or callee-saved register,,
+composed,18446744072098955796,4889d1,"mov    %rdx,%rcx",,904,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955799,490fafcd,"imul   %r13,%rcx",,907,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955803,4889d8,"mov    %rbx,%rax",,911,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955806,4829c8,"sub    %rcx,%rax",,914,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955809,41beffffffff,"mov    $0xffffffff,%r14d",,917,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955815,4c39f2,"cmp    %r14,%rdx",,923,"source, NULL or arithmetic condition",,
+composed,18446744072098955818,7721,ja     0xffffffffa000424d,,926,"source, arithmetic or JIT branch",,
+composed,18446744072098955820,4889d1,"mov    %rdx,%rcx",,928,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955823,4c8b7db0,"mov    -0x50(%rbp),%r15",,931,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955827,490fafcf,"imul   %r15,%rcx",,935,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955831,4989c7,"mov    %rax,%r15",,939,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955834,49c1e720,"shl    $0x20,%r15",,942,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955838,4c8b45b8,"mov    -0x48(%rbp),%r8",,946,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955842,4d09c7,"or     %r8,%r15",,950,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955845,4989d0,"mov    %rdx,%r8",,953,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955848,4c39f9,"cmp    %r15,%rcx",,956,"source, NULL or arithmetic condition",,
+composed,18446744072098955851,763b,jbe    0xffffffffa0004288,,959,"source, arithmetic or JIT branch",,
+composed,18446744072098955853,4c01e8,"add    %r13,%rax",,961,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955856,4989d0,"mov    %rdx,%r8",,964,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955859,4983c0ff,"add    $0xffffffffffffffff,%r8",,967,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955863,4c39f0,"cmp    %r14,%rax",,971,"source, NULL or arithmetic condition",,
+composed,18446744072098955866,772c,ja     0xffffffffa0004288,,974,"source, arithmetic or JIT branch",,
+composed,18446744072098955868,b9ffffffff,"mov    $0xffffffff,%ecx",,976,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955873,4939c8,"cmp    %rcx,%r8",,981,"source, NULL or arithmetic condition",,
+composed,18446744072098955876,771b,ja     0xffffffffa0004281,,984,"source, arithmetic or JIT branch",,
+composed,18446744072098955878,4c89c1,"mov    %r8,%rcx",,986,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955881,4c8b75b0,"mov    -0x50(%rbp),%r14",,989,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955885,490fafce,"imul   %r14,%rcx",,993,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955889,48c1e020,"shl    $0x20,%rax",,997,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955893,4c8b75b8,"mov    -0x48(%rbp),%r14",,1001,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955897,4c09f0,"or     %r14,%rax",,1005,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955900,4839c1,"cmp    %rax,%rcx",,1008,"source, NULL or arithmetic condition",,
+composed,18446744072098955903,7607,jbe    0xffffffffa0004288,,1011,"source, arithmetic or JIT branch",,
+composed,18446744072098955905,4883c2fe,"add    $0xfffffffffffffffe,%rdx",,1013,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955909,4989d0,"mov    %rdx,%r8",,1017,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955912,488b55c0,"mov    -0x40(%rbp),%rdx",,1020,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955916,48c1ea20,"shr    $0x20,%rdx",,1024,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955920,488955c0,"mov    %rdx,-0x40(%rbp)",,1028,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955924,4c89c2,"mov    %r8,%rdx",,1032,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955927,480fafd6,"imul   %rsi,%rdx",,1035,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955931,48c1e320,"shl    $0x20,%rbx",,1039,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955935,488b75b8,"mov    -0x48(%rbp),%rsi",,1043,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098955939,4809f3,"or     %rsi,%rbx",,1047,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955942,4829d3,"sub    %rdx,%rbx",,1050,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955945,4889da,"mov    %rbx,%rdx",,1053,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955948,4d85ed,"test   %r13,%r13",,1056,"source, NULL or arithmetic condition",,
+composed,18446744072098955951,7504,jne    0xffffffffa00042b5,,1059,"source, arithmetic or JIT branch",,
+composed,18446744072098955953,31d2,"xor    %edx,%edx",,1061,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955955,eb0d,jmp    0xffffffffa00042c2,,1063,"source, arithmetic or JIT branch",,
+composed,18446744072098955957,50,push   %rax,,1065,frame or callee-saved register,,
+composed,18446744072098955958,4889d0,"mov    %rdx,%rax",,1066,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955961,31d2,"xor    %edx,%edx",,1069,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955963,49f7f5,div    %r13,,1071,ordinary word divide,,
+composed,18446744072098955966,4889c2,"mov    %rax,%rdx",,1074,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955969,58,pop    %rax,,1077,frame or callee-saved register,,
+composed,18446744072098955970,4889d6,"mov    %rdx,%rsi",,1078,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955973,490faff5,"imul   %r13,%rsi",,1081,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955977,4829f3,"sub    %rsi,%rbx",,1085,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955980,b8ffffffff,"mov    $0xffffffff,%eax",,1088,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955985,4d89c7,"mov    %r8,%r15",,1093,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955988,4839c2,"cmp    %rax,%rdx",,1096,"source, NULL or arithmetic condition",,
+composed,18446744072098955991,7721,ja     0xffffffffa00042fa,,1099,"source, arithmetic or JIT branch",,
+composed,18446744072098955993,4889d1,"mov    %rdx,%rcx",,1101,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098955996,488b75b0,"mov    -0x50(%rbp),%rsi",,1104,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956000,480fafce,"imul   %rsi,%rcx",,1108,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956004,4989de,"mov    %rbx,%r14",,1112,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956007,49c1e620,"shl    $0x20,%r14",,1115,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956011,488b75c0,"mov    -0x40(%rbp),%rsi",,1119,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956015,4909f6,"or     %rsi,%r14",,1123,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956018,4889d6,"mov    %rdx,%rsi",,1126,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956021,4c39f1,"cmp    %r14,%rcx",,1129,"source, NULL or arithmetic condition",,
+composed,18446744072098956024,763b,jbe    0xffffffffa0004335,,1132,"source, arithmetic or JIT branch",,
+composed,18446744072098956026,4c01eb,"add    %r13,%rbx",,1134,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956029,4889d6,"mov    %rdx,%rsi",,1137,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956032,4883c6ff,"add    $0xffffffffffffffff,%rsi",,1140,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956036,4839c3,"cmp    %rax,%rbx",,1144,"source, NULL or arithmetic condition",,
+composed,18446744072098956039,772c,ja     0xffffffffa0004335,,1147,"source, arithmetic or JIT branch",,
+composed,18446744072098956041,b9ffffffff,"mov    $0xffffffff,%ecx",,1149,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956046,4839ce,"cmp    %rcx,%rsi",,1154,"source, NULL or arithmetic condition",,
+composed,18446744072098956049,771b,ja     0xffffffffa000432e,,1157,"source, arithmetic or JIT branch",,
+composed,18446744072098956051,4889f1,"mov    %rsi,%rcx",,1159,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956054,4c8b45b0,"mov    -0x50(%rbp),%r8",,1162,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956058,490fafc8,"imul   %r8,%rcx",,1166,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956062,48c1e320,"shl    $0x20,%rbx",,1170,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956066,4c8b45c0,"mov    -0x40(%rbp),%r8",,1174,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956070,4c09c3,"or     %r8,%rbx",,1178,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956073,4839d9,"cmp    %rbx,%rcx",,1181,"source, NULL or arithmetic condition",,
+composed,18446744072098956076,7607,jbe    0xffffffffa0004335,,1184,"source, arithmetic or JIT branch",,
+composed,18446744072098956078,4883c2fe,"add    $0xfffffffffffffffe,%rdx",,1186,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956082,4889d6,"mov    %rdx,%rsi",,1190,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956085,49c1e720,"shl    $0x20,%r15",,1193,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956089,4c09fe,"or     %r15,%rsi",,1197,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956092,4c8b75e8,"mov    -0x18(%rbp),%r14",,1200,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956096,4c8b7de0,"mov    -0x20(%rbp),%r15",,1204,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956100,488b45d8,"mov    -0x28(%rbp),%rax",,1208,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956104,488b4dd0,"mov    -0x30(%rbp),%rcx",,1212,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956108,488b55c8,"mov    -0x38(%rbp),%rdx",,1216,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956112,4839fe,"cmp    %rdi,%rsi",,1220,"source, NULL or arithmetic condition",,
+composed,18446744072098956115,7603,jbe    0xffffffffa0004358,,1223,"source, arithmetic or JIT branch",,
+composed,18446744072098956117,4889fe,"mov    %rdi,%rsi",,1225,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956120,4839d6,"cmp    %rdx,%rsi",,1228,"source, NULL or arithmetic condition",,
+composed,18446744072098956123,7703,ja     0xffffffffa0004360,,1231,"source, arithmetic or JIT branch",,
+composed,18446744072098956125,4889d6,"mov    %rdx,%rsi",,1233,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956128,4889fa,"mov    %rdi,%rdx",,1236,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956131,4829ca,"sub    %rcx,%rdx",,1239,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956134,4829f7,"sub    %rsi,%rdi",,1242,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956137,4c8b6df0,"mov    -0x10(%rbp),%r13",,1245,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956141,4839cf,"cmp    %rcx,%rdi",,1249,"source, NULL or arithmetic condition",,
+composed,18446744072098956144,7203,jb     0xffffffffa0004375,,1252,"source, arithmetic or JIT branch",,
+composed,18446744072098956146,4889f2,"mov    %rsi,%rdx",,1254,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956149,49895508,"mov    %rdx,0x8(%r13)",,1257,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956153,4839cf,"cmp    %rcx,%rdi",,1261,"source, NULL or arithmetic condition",,
+composed,18446744072098956156,7703,ja     0xffffffffa0004381,,1264,"source, arithmetic or JIT branch",,
+composed,18446744072098956158,4889cf,"mov    %rcx,%rdi",,1266,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956161,49897d00,"mov    %rdi,0x0(%r13)",,1269,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956165,4889f9,"mov    %rdi,%rcx",,1273,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956168,49894f00,"mov    %rcx,0x0(%r15)",,1276,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956172,498b7d08,"mov    0x8(%r13),%rdi",,1280,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956176,49897e00,"mov    %rdi,0x0(%r14)",,1284,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956180,488b7df8,"mov    -0x8(%rbp),%rdi",,1288,spill or reload,,register pressure remains; no spill-slot gain
+composed,18446744072098956184,4889c6,"mov    %rax,%rsi",,1292,source integer arithmetic or full-product/divide lowering,,
+composed,18446744072098956187,e880645de1,call   0xffffffff815da820,_raw_spin_unlock_irqrestore,1295,unchanged source native call,same native lock/unlock call,preserve source context and effects
+composed,18446744072098956192,415f,pop    %r15,,1300,frame or callee-saved register,,
+composed,18446744072098956194,415e,pop    %r14,,1302,frame or callee-saved register,,
+composed,18446744072098956196,415d,pop    %r13,,1304,frame or callee-saved register,,
+composed,18446744072098956198,5b,pop    %rbx,,1306,frame or callee-saved register,,
+composed,18446744072098956199,c9,leave,,1307,frame or callee-saved register,,
+composed,18446744072098956200,c3,ret,,1308,frame or callee-saved register,,

@@ -1,0 +1,5 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes
+baseline,0,372,143,3562,43940,23339
+carry,0,372,143,3550,43880,23304
+inline,0,372,143,3748,43330,24068
+composed,0,372,143,3737,47873,24034

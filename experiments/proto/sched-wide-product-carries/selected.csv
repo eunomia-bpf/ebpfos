@@ -1,0 +1,5 @@
+form,function,jit_bytes,instructions,stack_operands,stack_slots,calls
+baseline,cputime_adjust,614,177,14,7,2
+carry,cputime_adjust,579,165,14,7,2
+inline,cputime_adjust,1343,414,27,10,2
+composed,cputime_adjust,1309,402,28,10,2
