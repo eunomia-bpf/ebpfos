@@ -1,0 +1,14 @@
+metric,value
+original_roots,827
+compiled,807
+prior_compiled,778
+compile_gains,29
+compile_losses,0
+logic_compile_gains,10
+instrumentation_compile_gains,19
+trace_forwarder_compile_gains,0
+init_wrapper_compile_gains,0
+own_body_admission,pending
+closure_complete,pending
+additional_compiler_calls,0
+additional_KVM_calls,0
