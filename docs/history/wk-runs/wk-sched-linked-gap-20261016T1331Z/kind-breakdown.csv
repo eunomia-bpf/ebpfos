@@ -1,0 +1,5 @@
+kind,compiled_not_linked,own_admitted_not_linked
+trace-forwarding wrappers,39,39
+tracepoint/perf instrumentation,131,2
+boot initstub wrappers,4,3
+scheduler logic and initialization,398,71

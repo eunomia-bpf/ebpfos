@@ -1,0 +1,17 @@
+metric,value
+scheduler_originals,827
+compiled,807
+linked_scheduler,235
+linked_all_modules,277
+compiled_not_linked,572
+uncompiled,20
+WK_own_admitted_not_linked,115
+WK_not_admitted_not_linked,457
+linked_without_baseline_WK_own_admission,59
+prior_linked,234
+new_linked,1
+new_linked_logic,1
+new_linked_trace_forwarders,0
+entry_checks,4174
+new_WK_KVM_calls,0
+production_refresh_121809,in progress; excluded from these verdicts
