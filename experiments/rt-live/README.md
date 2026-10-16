@@ -142,6 +142,22 @@ these three files. Link the userspace transport with matching static libbpf,
 zstd. Put the kernel's authoritative `include/uapi` before tools/system UAPI.
 No source-function-specific build options are used.
 
+`cohort_inputs.py --cohort MANIFEST_OR_ZIP SOURCE_BTF AUTHORITY_TSV` accepts
+multiple retained WK cohorts. It uses the existing image and field relocation
+tools to produce one manifest and authority table in the execution image's
+coordinates before `component.py` links them. The first cohort owns overlapping
+original names; duplicates and all tool failures remain in the output. Source
+IR is read from a manifest's directory or WK's admitted-source ZIP. No function
+names or argument lists are configured. Use the complete prepared/terminal
+source authority table, with `--btf`, `--image-link`, `--field-relocator`,
+`--work` and `--out` selecting the common execution image and tools.
+
+A missing native trace site is an entry-plan refusal. It does not invalidate
+direct calls to that function's compiled body. `--live-entries-only` keeps
+those bodies inside the library and reports their unbound native entries;
+register-ABI and compiled dependency refusals still propagate. The final
+emitted BTF and L1 checks remain necessary for every published entry.
+
 `entry_run.py` accepts the image, complete object, field table, entry-site JSON,
 controller, manager and observer binaries. Its native and compiled arms run
 separately; the failure arm requires whole-set rollback after terminating
@@ -214,3 +230,13 @@ locking functions whose ordinary preemption count changes across the call.
 It retains IRQ/softirq/NMI nesting, CPU/task-switch exclusions and separate
 native/compiled KVM runs on the same135-entry object. Measurements start at
 native/JIT body entries; they do not isolate the binding jump or a full call.
+
+The [scheduler/BusyBox composition step](union-preparation-analysis.md) retains
+all source inputs and overlapping-name decisions before linking. When a real
+whole-load verifier log rejects an instruction registration or a compiled
+fixed-memory typed-write call, `component.py --entry-load-refusal VERIFIER_LOG`
+passes that diagnostic to the read-only C++ library audit. With
+`--largest-closed`, it reports and removes the affected bodies and their
+compiled callers; it changes no surviving instruction or contract. Repeated
+logs describe repeated whole-set failures, not per-entry probes. Native entry
+site eligibility remains separate from compiled-call closure.

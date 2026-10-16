@@ -11,9 +11,24 @@
 #include <llvm/Support/SourceMgr.h>
 #include <map>
 #include <set>
+#include <fstream>
+#include <regex>
 using namespace llvm;
 int main(int argc,char **argv) {
- if(argc!=3){errs()<<"usage: library-audit COMPONENT.bc IMAGE_BTF\n";return 2;}
+ if(argc<3 || (argc-3)%2){errs()<<"usage: library-audit COMPONENT.bc IMAGE_BTF [--entry-load-refusal VERIFIER_LOG]...\n";return 2;}
+ std::set<unsigned> unavailable;std::set<std::string> typedCallRefusals;
+ for(int i=3;i<argc;i+=2){
+  if(std::string(argv[i])!="--entry-load-refusal")return 2;
+  std::ifstream input(argv[i+1]);if(!input)return 2;
+  std::string line;bool typedWrite=false;
+  std::regex refusal("kfunc btf_id ([0-9]+) is not registered as a KOperation");
+  std::regex callee("Caller passes invalid args into func#[0-9]+ \\('([^']+)'\\)");
+  while(std::getline(input,line)){
+   std::smatch match;if(std::regex_search(line,match,refusal))unavailable.insert(std::stoul(match[1]));
+   if(line.find("fixed memory cannot erase typed write authority")!=std::string::npos)typedWrite=true;
+   if(typedWrite && std::regex_search(line,match,callee))typedCallRefusals.insert(match[1]);
+  }
+ }
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module){error.print(argv[0],errs());return 3;}
  ebpfos::BTF image(argv[2]);if(!image.data)return 4;
@@ -27,6 +42,12 @@ int main(int argc,char **argv) {
  json::Array functions,failures,dependencies;unsigned descriptors=0;
  for(auto &function:*module) {
   if(function.isDeclaration())continue;
+  // A scoped own-body check with anonymous fixed memory does not establish
+  // this contract for real typed callers. Keep the actual stock rejection;
+  // the component selection propagates it through ordinary compiled calls.
+  if(typedCallRefusals.count(function.getName().str()))
+   dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",function.getName().str()},
+       {"reason","compiled_typed_call_contract"},{"status","fixed_memory_typed_write_authority"}});
   unsigned internal=0,native=0,unresolved=0,machine=0,helpers=0,loopBranches=0;
   std::set<std::string> callees;
   for(auto &instruction:instructions(function)) {
@@ -56,6 +77,9 @@ int main(int argc,char **argv) {
     if(!id||name.empty()||matches.size()!=1||matches[0]!=id)
      failures.push_back(json::Object{{"function",function.getName().str()},{"compiled_id",int64_t(id)},
          {"symbol",name},{"image_id",matches.size()==1?int64_t(matches[0]):0}});
+    if(unavailable.count(id))
+     dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",name},
+         {"reason","native_entry_instruction_context"},{"status","KOperation_unavailable"}});
     ++descriptors;continue;
    }
    auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());

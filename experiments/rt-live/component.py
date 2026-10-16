@@ -20,8 +20,9 @@ def main():
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
     p.add_argument('--largest-closed',action='store_true',help='report and omit roots reaching unavailable or incompatible compiled dependencies')
-    p.add_argument('--live-entries-only',action='store_true',help='also omit roots reaching a refused native entry ABI or text site')
+    p.add_argument('--live-entries-only',action='store_true',help='also omit roots reaching an incompatible native register ABI; report missing entry sites separately')
     p.add_argument('--without-timed-loops',action='store_true',help='report roots reaching timed-loop fixups unsupported by the current bare-entry interface')
+    p.add_argument('--entry-load-refusal',type=Path,action='append',default=[],help='retain actual stock component-load instruction refusals and close over their callers')
     for name in ['image-link','source-btf','field-relocator']:
         p.add_argument('--'+name,type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
@@ -82,7 +83,8 @@ def main():
             library=w/('component-contracts'+suffix+'.bc')
             command('publication-contracts'+suffix,['opt-18','-load-pass-plugin='+str(a.publication_pass.resolve()),
                 '-passes=ebpfos-btf-publication-arguments,verify',source,'-o',library])
-        audit=command('bindings'+suffix,[a.audit_tool.resolve(),library,a.btf.resolve()],accepted=(0,5)if a.largest_closed else(0,))
+        audit=command('bindings'+suffix,[a.audit_tool.resolve(),library,a.btf.resolve(),
+            *[word for path in a.entry_load_refusal for word in ['--entry-load-refusal',path.resolve()]]],accepted=(0,5)if a.largest_closed else(0,))
         if not a.largest_closed:break
         verdict=json.loads(audit);failures=verdict.get('dependency_failures',[])
         if verdict['binding_failures']:raise RuntimeError('instruction bindings refuse; no subset is emitted')
@@ -95,8 +97,11 @@ def main():
             command('abi-selection'+suffix,[a.entry_abi.resolve(),library,a.btf.resolve(),members,checked],accepted=(0,6))
             failures=[dict(function=row['function'],callee='',reason='native_entry_abi',status=row['status'])
                 for row in json.loads(checked.read_bytes())['functions']if row['status']!='compatible']
-            sites=json.loads(command('site-selection'+suffix,[a.entry_sites.resolve(),a.btf.resolve(),checked]))
-            failures.extend(dict(function=row['function'],callee='',reason='native_entry_site',status=row['status'])for row in sites['refused'])
+            command('site-selection'+suffix,[a.entry_sites.resolve(),a.btf.resolve(),checked])
+            # An absent native trace site prevents binding that entry, not
+            # direct calls to its compiled body. Keep the body in the static
+            # library and let the final entry plan report its unbound entry.
+            # Propagating this through the call graph drops valid callers.
         if not failures:break
         missing={row['function']for row in failures};graph={row['function']:set(row.get('internal_callees',[]))for row in verdict['functions']}
         bad=set(missing)

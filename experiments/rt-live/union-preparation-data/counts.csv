@@ -1,0 +1,17 @@
+metric,value
+retained_scheduler,234
+retained_BusyBox,118
+duplicate_names,11
+merged_originals,341
+rebound_source_authority_rows,1355
+initial_library,190
+initial_candidate_entries,180
+site_fixed_library,238
+site_fixed_candidate_entries,199
+previous_binding_candidates_recovered,7
+instruction_filtered_library,237
+instruction_filtered_candidate_entries,198
+source_load_attempts,6
+new_active_entries,0
+previous_verified_active_together,135
+host_controls,15

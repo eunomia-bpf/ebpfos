@@ -1,0 +1,12 @@
+artifact,path,sha256,bytes
+image,.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/arch/x86/boot/bzImage,da123ff079d62ae1bcf958236f855405aca7c4436113a0da02e3586805b0331f,3310592
+vmlinux,.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/vmlinux,d33310104045b143a8927c150c6c0550b5a8178c6c0de56ad44036111f0da524,70997552
+component,.build/rt-scheduler-frontier-20261015-07/union-component-sites/component.o,c9e463646e1a35b8ec9a138eaa44c925841549815dbf24ab44ad39e393be7997,14286248
+fields,.build/rt-scheduler-frontier-20261015-07/union-component-sites/fields.tsv,b61fd45baf7c2410c16affcee5e8bb0a6732f740aaeecfd5233dbefa67068d81,35994
+sites,.build/rt-scheduler-frontier-20261015-07/union-component-sites/entry-sites.json,101e82c425c0e5b90d452e5a9d19c9ae2f313def45f1182082452dafd0b1af4f,42816
+controller,.build/rt-scheduler-frontier-20261015-07/union-transport/controller,437462c2d9a9e829748c4a1bef4405ed9b02013b6fc24792b3add7c847b03150,6881088
+manager,.build/rt-scheduler-frontier-20261015-07/union-transport/function_entries.bpf.o,0151f26c676c59c33224639d72df361ea29f97ca565e802091115f245d912bca,14144
+observer,.build/rt-scheduler-frontier-20261015-07/union-transport/function_entries_observe.bpf.o,46e3c4137266c58cea5554479806413710c9e9984a4db42d65391d2b150b9a4a,27144
+libbpf,.build/rt-scheduler-frontier-20261015-07/libbpf/libbpf.a,4362853a27e9c9650fcbab373c25b26836f7d68d151d2fc7daf86ba50c81ebea,3746182
+entry_planner,.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted,0326055673cefdfb10f5cd403a998ced518aa82ba53f644cbc06c999b3b3c526,66568
+cohort_preparer,experiments/rt-live/cohort_inputs.py,f3e3603a23bb8f90d9873cf81688982673fe14f451d662db97ad74ddb89377d7,4875

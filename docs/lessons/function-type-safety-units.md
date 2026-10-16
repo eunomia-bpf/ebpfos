@@ -101,3 +101,16 @@ not prove that every valid source target is accepted. Preserve the guard and
 propagate the unestablished target-set refusal; do not whitelist the function,
 fall back to a native body, or silently reduce an opened group through per-entry
 probes. Binding rollback succeeds here but cannot undo earlier stores or locks.
+
+The [October15/16 scheduler/BusyBox library preparation](../../experiments/rt-live/union-preparation-analysis.md)
+separates compiled-call eligibility from patchable native entries. Propagating
+a missing ftrace site through the compiled call graph discarded seven valid
+previous entry candidates; retaining the internal bodies recovers all seven
+before execution. It does not make their own native entries patchable.
+BTF availability also does not establish context-specific registration: the
+199-entry candidate rejects an existing per-CPU store descriptor before body
+checking. A subsequent whole load reaches a typed spinlock call and refuses
+an anonymous fixed-memory writer contract. Preserve both real stock failures
+and their dependent roots; neither own-body admission nor equal physical
+register/layout shapes establishes every actual caller contract. U's real
+global storage cannot repair an incompatible compiled formal by itself.
