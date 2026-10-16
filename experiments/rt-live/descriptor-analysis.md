@@ -115,3 +115,5 @@ instruction. It does not fix these separate compiler/JIT costs. All prior
 compiled graphs retain their old imports until explicitly republished.
 
 After the feature/CSV push, retirement removed272001733 logical bytes across3987 files: the finished descriptor build leaf and published224-run verifier/transport bulk. All230 active triples, current KVM/code, exact refused inputs and the open P JIT/export handoff remain. Two RT build roots remain for active images/providers. [Removal inventory](descriptor-data/retirement.csv).
+
+After the [paired atomic-branch successor](atomic-branch-analysis.md) pushed, its [removal inventory](atomic-branch-data/retirement.csv) retires this run's superseded verifier/transport bulk. Failed call_cpuidle logs, actual JIT/export/code, exact compiler/refusal inputs and still-referenced source triples remain. Latest full KVM output resides with that successor.

@@ -116,3 +116,5 @@ three changed old/new triples. It supplies no blanket claim that the other
 image functions have been compiled, checked or activated. Independent loaded
 graphs keep their existing imports until explicitly relinked; no suspended
 frame or data layout is migrated by this code-only switch.
+
+After the feature/CSV push, retired251988012 logical bytes across2857 files: the finished atomic-branch build leaf and superseded descriptor-run verifier/transport bulk. All230 current triples, latest KVM/code, exact changed inputs/controls and open compiler handoffs remain; failed call_cpuidle logs and prior JIT/export dumps are preserved. The four earlier refused candidates were not retried by this optimization run and remain native. Two RT build roots remain for active shared inputs. [Removal inventory](atomic-branch-data/retirement.csv).
