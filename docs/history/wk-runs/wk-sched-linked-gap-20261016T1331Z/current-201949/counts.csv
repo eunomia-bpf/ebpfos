@@ -1,0 +1,15 @@
+metric,value
+compiled,809
+own_body_admitted,307
+closure_complete,81
+linked_all_modules,281
+linked_scheduler,237
+compiled_not_linked,572
+named_WK_rejections,333
+unchecked_WK_bodies,121
+own_admitted_unlinked,118
+linked_without_same_recipe_own_admission,48
+first_stop_changes,0
+reused_verdicts,806
+fresh_KVM_checks,0
+new_links,0
