@@ -1011,16 +1011,28 @@ def guest(build, run, indices, number, cpus):
     fields = run/'field-authority.tsv.gz'
     field_arg = ''
     if fields.is_file():
-        (fs/'field-authority.tsv').write_bytes(gzip.decompress(fields.read_bytes()))
-        field_arg = ' /field-authority.tsv'
+        shutil.copyfile(fields, fs/'field-authority.tsv.gz')
+        field_arg = '/field-authority.tsv.gz'
     from linked_authority import table as linked_authority_table
     for index in indices:
         if (run/'link'/str(index)/'field-authority.tsv.gz').is_file():
-            (fs/'objects'/f'{index}.fields').write_bytes(linked_authority_table(run, index))
+            (fs/'objects'/f'{index}.fields.gz').write_bytes(
+                gzip.compress(linked_authority_table(run, index), compresslevel=1, mtime=0))
     (fs/'one').write_text('#!/bin/busybox sh\n'
-        'fields="'+field_arg.strip()+'"\n'
-        'if [ -f /objects/$1.fields ]; then fields=/objects/$1.fields; fi\n'
-        '/loader /objects/$1.o /output/$1 $fields > /output/$1.libbpf 2>&1\n')
+        'source="'+field_arg+'"\n'
+        'if [ -f /objects/$1.fields.gz ]; then source=/objects/$1.fields.gz; fi\n'
+        'fields=""\n'
+        'if [ -n "$source" ]; then\n'
+        '  fields=/output/$1.fields\n'
+        '  if ! /bin/busybox gzip -dc "$source" > "$fields"; then\n'
+        '    /bin/busybox rm -f "$fields"\n'
+        '    exit 1\n'
+        '  fi\n'
+        'fi\n'
+        '/loader /objects/$1.o /output/$1 $fields > /output/$1.libbpf 2>&1\n'
+        'rc=$?\n'
+        'if [ -n "$fields" ]; then /bin/busybox rm -f "$fields"; fi\n'
+        'exit "$rc"\n')
     (fs/'one').chmod(0o755)
     (fs/'init').write_text(f'''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev

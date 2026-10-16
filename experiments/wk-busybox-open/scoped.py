@@ -91,6 +91,15 @@ def resume_preparation_runner(runner, path=None):
     return dict(path=str(path),sha256=runner.digest(path),scope='host load preparation only; frozen compiler tools unchanged')
 
 
+def resume_guest_runner(runner, path):
+    """Replace only archive transport; compiler, loader and load protocol stay frozen."""
+    path=Path(path)
+    tree=ast.parse(path.read_bytes(),filename=str(path))
+    node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='guest')
+    exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),runner.__dict__)
+    return dict(path=str(path),sha256=runner.digest(path),scope='guest archive transport only; exact loader inputs unchanged')
+
+
 def definition_line(row):
     def token(value):
         return value if all(c.isalnum() or c in '_| ' for c in value) else json.dumps(value)
@@ -302,6 +311,8 @@ def measure(args):
     # already-running controller. All compiler source paths belong to this pin.
     sys.path.insert(0,str(captured.runner.parent));runner=importlib.import_module('run')
     resumed_host=resume_preparation_runner(runner,getattr(args,'preparation_runner',None)) if resumed is not None else None
+    guest_source=getattr(args,'guest_runner',None)
+    resumed_guest=resume_guest_runner(runner,guest_source) if guest_source else None
     runner.ROOT=ROOT
     source_types = getattr(args, 'source_callsite_types', None)
     if source_types and not hasattr(runner, 'SOURCE_CALLSITE_TYPES'):
@@ -375,6 +386,7 @@ def measure(args):
     if source_types_input:
         identity['source_callsite_types']=str(runner.SOURCE_CALLSITE_TYPES.path)
     if resumed_host:identity['host_load_preparation']=resumed_host
+    if resumed_guest:identity['host_guest_transport']=resumed_guest
     load_jobs=args.load_jobs or args.jobs
     identity['load_preparation_workers']=load_jobs
     if args.admitted_baseline:
@@ -688,6 +700,7 @@ if __name__=='__main__':
     parser.add_argument('--source-callsite-types',type=Path,help='captured C call types before optimization; retained as a compiler input')
     parser.add_argument('--resume-preparation',action='store_true',help='reuse the stopped same-input compiled rows and real units; refresh host load preparation only')
     parser.add_argument('--preparation-runner',type=Path,help='retained host runner source for --resume-preparation; compiler tools stay frozen')
+    parser.add_argument('--guest-runner',type=Path,help='retained guest archive transport source; compiler and loader stay frozen')
     parser.add_argument('--module-members',type=Path,help='complete module/function CSV; use a strict native outside cut')
     parser.add_argument('--module-name',help='module name in --module-members')
     parser.add_argument('--module-source-reader',type=Path,help='read-only prepared-function source-unit census')
