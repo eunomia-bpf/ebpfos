@@ -77,3 +77,33 @@ it accidentally. There is no added policy-call work. This is a userspace
 update protocol with an experimental native mm owner, not general task-entry
 routing or an atomic transition of arbitrary shared objects. The callback
 must leave old bindings intact on failure; all selector writers use one owner.
+
+## Deriving outside the writer lock loses unrelated exports, 2026-10-16
+
+The [PP live-evolution run](../../experiments/pp-process-versions/evolve-analysis.md)
+repeats the writer-ownership trap one operation earlier. Both writers derive
+immutable replacements from the selected denial view. One imports a new
+memory policy; the other reloads an unchanged scheduler arithmetic export.
+Serializing only selection and object rebinding still lets the later whole
+view restore stale memory bindings. Native and compiled KVM controls each
+lose8 memory updates and produce20 wrong requested-policy decisions. The
+native control refreshes its single-export view rather than loading the
+compiled scheduler body.
+
+RT now includes derivation in the same writer critical section. Each
+composition reads the current selection, keeps its unaffected graph references,
+and then selects and applies the new view. All8 evolved selections per guest
+retain the requested memory version; the compiled table also keeps the new
+scheduler program ID. Both completion orders occur in the compiled first pair.
+Failed composition leaves the selector alone; a prepared view whose callback
+refuses without modifying objects restores the old selector and close-on-exec
+flag. The existing closed-source-number regression still passes.
+
+Raw `results/pp-evolve-20261016-01/` initially samples only the old policy in
+its reader thread. `results/pp-evolve-20261016-02/` requires a final new-policy
+window as well; no product code changes between these pairs. These bounded
+observations do not prove every interleaving. Object rebinding still uses the
+experimental native VMA owner. The manager's request map shares the writer
+owner, import descriptors stay stable, and ordinary policy calls take no new
+lock or lookup. Publication privilege and the callback's no-change-on-failure
+contract remain in force; general object rollback is not supplied.

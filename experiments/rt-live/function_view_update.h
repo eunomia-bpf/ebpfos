@@ -23,8 +23,14 @@ struct rt_function_view_process {
  int selected;
 };
 #define RT_FUNCTION_VIEW_PROCESS_INITIALIZER(fd) { PTHREAD_MUTEX_INITIALIZER, fd }
-static inline int rt_function_view_update(struct rt_function_view_process *process,
- int source, int (*apply)(void *), void *argument)
+/* prepare runs under the same writer lock as apply. It may inspect selected
+ * and must return a newly owned descriptor, or -1 with errno, without changing
+ * the selector or object bindings. The update closes its returned descriptor.
+ * Keeping derivation here prevents updates to separate exports from deriving
+ * two replacement views from the same stale base. */
+static inline int rt_function_view_update_prepared(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *), void *preparation,
+ int (*apply)(void *), void *argument)
 {
  int previous_cancel, error, saved=-1, incoming=-1, flags, result=-1;
  error=pthread_setcancelstate(PTHREAD_CANCEL_DISABLE,&previous_cancel);
@@ -35,7 +41,7 @@ static inline int rt_function_view_update(struct rt_function_view_process *proce
  if(flags<0)goto done;
  /* Pin the source before allocating the backup: a closed source number must
   * not become valid merely because the backup reused that descriptor. */
- incoming=fcntl(source,F_DUPFD_CLOEXEC,0);
+ incoming=prepare(process->selected,preparation);
  if(incoming<0)goto done;
  saved=fcntl(process->selected,F_DUPFD_CLOEXEC,0);
  if(saved<0)goto done;
@@ -55,4 +61,10 @@ done:
  errno=error;
  return result;
 }
+static inline int rt_function_view_duplicate_source(int selected,void *argument)
+{(void)selected;return fcntl(*(const int *)argument,F_DUPFD_CLOEXEC,0);}
+static inline int rt_function_view_update(struct rt_function_view_process *process,
+ int source, int (*apply)(void *), void *argument)
+{return rt_function_view_update_prepared(process,rt_function_view_duplicate_source,
+ &source,apply,argument);}
 #endif

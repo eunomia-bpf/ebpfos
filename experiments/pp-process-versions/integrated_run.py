@@ -27,6 +27,7 @@ def main():
     p.add_argument('--process-updates', action='store_true', help='exercise serialized threaded updates and selection rollback')
     p.add_argument('--compose-views', action='store_true', help='derive process views by importing checked exports')
     p.add_argument('--private-enter', action='store_true', help='check private-mm process entry, shared-mm refusal and exec')
+    p.add_argument('--evolve-views', action='store_true', help='derive from the selected view inside the process update lock')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -64,15 +65,19 @@ def main():
             names += ['compose_control.cpp', 'process_launch_worker.c']
         if a.private_enter:
             names += ['private_enter_control.cpp', 'private_enter_exec.c', 'process_launch_worker.c']
+        if a.evolve_views:
+            names += ['evolve_control.cpp', 'evolve_worker.cpp']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
             pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
-        if a.process_updates:
+        if a.process_updates or a.evolve_views:
             pack('rt-function_view_update.h', (ROOT/'experiments/rt-live/function_view_update.h').read_bytes())
-        if a.compose_views:
+        if a.compose_views or a.evolve_views:
             for name in ['function_view_compose.h', 'function_view_compose.bpf.c', 'function_view_compose_client.h']:
                 pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
+        if a.evolve_views:
+            pack('rt-function_view_evolve_client.h', (ROOT/'experiments/rt-live/function_view_evolve_client.h').read_bytes())
         tools = work/'tools'
         tools.mkdir()
         for name in ['image-link-allocated', 'field-relocate-allocated', 'entry-abi', 'entry-points-emitted']:
@@ -148,6 +153,9 @@ def main():
         if a.private_enter:
             flags.append('-DPP_PRIVATE_ENTER')
             extra_sources.append(HERE/'private_enter_control.cpp')
+        if a.evolve_views:
+            flags.append('-DPP_EVOLVE_VIEWS')
+            extra_sources.append(HERE/'evolve_control.cpp')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
@@ -163,10 +171,16 @@ def main():
         if a.process_launch or a.compose_views:
             run('launch-worker-build', ['gcc', '-O2', '-static', HERE/'process_launch_worker.c', '-o', work/'process-launch-worker'])
             files['process-launch-worker'] = work/'process-launch-worker'
-        if a.compose_views:
+        if a.compose_views or a.evolve_views:
             run('compose-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *includes,
                                          '-c', ROOT/'experiments/rt-live/function_view_compose.bpf.c', '-o', work/'compose-manager.o'])
             files['compose-manager.o'] = work/'compose-manager.o'
+        if a.evolve_views:
+            run('evolve-worker-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes,
+                                       HERE/'evolve_worker.cpp',
+                                       '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
+                                       '-lelf', '-lz', '-lzstd', '-pthread', '-o', work/'evolve-worker'])
+            files['evolve-worker'] = work/'evolve-worker'
         if a.private_enter:
             run('private-exec-build', ['gcc', '-O2', '-static', HERE/'private_enter_exec.c', '-o', work/'private-enter-exec'])
             run('private-worker-build', ['gcc', '-O2', '-static', '-DPP_LAUNCH_TAG="private-exec"', HERE/'process_launch_worker.c', '-o', work/'private-policy-worker'])

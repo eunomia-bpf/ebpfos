@@ -1,0 +1,5 @@
+arm,mode,busybox_groups,updates,lost_memory_updates,requested_result_mismatches,actual_split_requests,shared_alias_checks,private_cow_checks,timed_calls,refused_updates,retained_split_checks,fresh_split_checks,errors
+native,0,2,16,8,20,32,16,16,1048576,0,0,0,0
+native,1,2,16,0,0,32,16,16,1048576,8,32,32,0
+compiled,0,2,16,8,20,32,16,16,1048576,0,0,0,0
+compiled,1,2,16,0,0,32,16,16,1048576,8,32,32,0

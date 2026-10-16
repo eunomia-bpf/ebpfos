@@ -21,6 +21,9 @@ int pp_compose_main(bool);
 #ifdef PP_PRIVATE_ENTER
 int pp_private_enter_main(bool);
 #endif
+#ifdef PP_EVOLVE_VIEWS
+int pp_evolve_main(bool);
+#endif
 static unsigned marker(const char *path)
 {unsigned value=0;std::ifstream(path)>>value;return value;}
 int main(int argc,char **argv)
@@ -61,6 +64,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef PP_PRIVATE_ENTER
  if(!result)result=pp_private_enter_main(compiled);
+#endif
+#ifdef PP_EVOLVE_VIEWS
+ if(!result)result=pp_evolve_main(compiled);
 #endif
  if(pp_rt_manager)bpf_object__close(pp_rt_manager);pp_rt_manager=nullptr;
  unsigned after=marker("/tmp/rt-active"),resident=marker("/output/rt-linked");

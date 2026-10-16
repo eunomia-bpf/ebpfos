@@ -1,0 +1,4 @@
+scope,raw,verdict,note
+host-syntax,results/pp-evolve-20261016-01/host-diagnostic.json.gz,repaired-before-kvm,Missing aligned.h constant declaration; repeated syntax check passes
+kvm-pair,results/pp-evolve-20261016-01/,native-and-compiled-pass,35 reader windows all old denial; no new-policy window observed
+kvm-pair,results/pp-evolve-20261016-02/,native-and-compiled-pass,Require old and new reader windows; both arms pass; product code unchanged
