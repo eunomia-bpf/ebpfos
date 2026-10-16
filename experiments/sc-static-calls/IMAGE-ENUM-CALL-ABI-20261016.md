@@ -1,0 +1,7 @@
+| Rule / group | Advanced / newly admitted / lost | Differential test |
+|---|---|---|
+| Preserve enum identity in public checked-call types: 25 sites / 22 functions | **22 / WK pending / 0 scoped losses** | All 25 actual-image imports restored; 147 prior calls and 7 references unchanged; 97 controls; 1,542 native-host pairs / 0 differences |
+
+Regression from `704980577`: LLVM enums are composite debug types too. Restrict integer-record normalization to structs; retain enum names, values, aliases and qualifiers. The complete class includes five CORE and five executed BusyBox functions, zero scheduler functions. All 113 scoped functions remain LLVM-valid; generated native instructions and source requests are unchanged. Existing P7218 registrations suffice. No kernel/verifier change or new KVM, admission or closure claim.
+
+[Counts](IMAGE-ENUM-CALL-ABI-20261016-counts.csv), [functions](IMAGE-ENUM-CALL-ABI-20261016-functions.csv), [all sites](IMAGE-ENUM-CALL-ABI-20261016-sites.csv), [ranking](IMAGE-ENUM-CALL-ABI-20261016-ranking.csv), [controls](IMAGE-ENUM-CALL-ABI-20261016-controls.csv), [commands](IMAGE-ENUM-CALL-ABI-20261016-commands.csv), [identities](IMAGE-ENUM-CALL-ABI-20261016-identities.csv). Raw: `results/sc-dispatch-residual-20261016/evidence.tar.gz`. The prior compiler fails the new enum control; six C ABI cases still pass. Three actual-image sites remain refused for a real file-layout mismatch, unsupported wide-pointer ABI or missing source view. WK owns admission/closure measurement.

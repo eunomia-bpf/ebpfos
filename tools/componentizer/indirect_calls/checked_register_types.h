@@ -60,7 +60,8 @@ inline llvm::DIType *checkedRegisterDescription(llvm::DIType *source,llvm::Type 
       !field->isStaticMember() && !field->isBitField() && !field->getOffsetInBits() &&
       field->getSizeInBits()==physical->getIntegerBitWidth() && self(self,field->getBaseType(),depth+1);
   };
-  if(record && (physical->isIntegerTy(32) || physical->isIntegerTy(64)) && valid(valid,source,0))
+  if(record && record->getTag()==llvm::dwarf::DW_TAG_structure_type &&
+     (physical->isIntegerTy(32) || physical->isIntegerTy(64)) && valid(valid,source,0))
     return debug.createBasicType(physical->isIntegerTy(32)?"unsigned int":"unsigned long long",
                                  physical->getIntegerBitWidth(),llvm::dwarf::DW_ATE_unsigned);
   return source;

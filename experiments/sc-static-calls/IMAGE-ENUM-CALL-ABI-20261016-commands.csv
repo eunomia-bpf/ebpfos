@@ -1,0 +1,36 @@
+receipt,rc,seconds,scope
+baseline-controls-build.json.gz,0,7.58801531791687,host/LLVM diagnostic; baseline enum assertion intentionally fails
+baseline-enum-control.json.gz,-6,0.1406717300415039,host/LLVM diagnostic; baseline enum assertion intentionally fails
+busybox-image.json.gz,0,36.458916902542114,host/LLVM diagnostic; baseline enum assertion intentionally fails
+busybox-import-diagnostic.json.gz,0,36.98615646362305,host/LLVM diagnostic; baseline enum assertion intentionally fails
+busybox-source.json.gz,0,36.821266412734985,host/LLVM diagnostic; baseline enum assertion intentionally fails
+candidate-build.json.gz,0,28.37131953239441,host/LLVM diagnostic; baseline enum assertion intentionally fails
+candidate-controls.json.gz,0,9.00068998336792,host/LLVM diagnostic; baseline enum assertion intentionally fails
+graph-diagnostic-build.json.gz,0,27.67101216316223,host/LLVM diagnostic; baseline enum assertion intentionally fails
+graph-diagnostic.json.gz,0,31.429017543792725,host/LLVM diagnostic; baseline enum assertion intentionally fails
+group-after.json.gz,0,37.308022022247314,host/LLVM diagnostic; baseline enum assertion intentionally fails
+group-before.json.gz,0,37.93876838684082,host/LLVM diagnostic; baseline enum assertion intentionally fails
+image-metadata.json.gz,0,0.009757757186889648,host/LLVM diagnostic; baseline enum assertion intentionally fails
+import-diagnostic-build.json.gz,0,27.514374494552612,host/LLVM diagnostic; baseline enum assertion intentionally fails
+native-instruction-diff.json.gz,0,0.03869462013244629,host/LLVM diagnostic; baseline enum assertion intentionally fails
+reader-build.json.gz,0,27.98878574371338,host/LLVM diagnostic; baseline enum assertion intentionally fails
+source-group-after.json.gz,0,37.051109790802,host/LLVM diagnostic; baseline enum assertion intentionally fails
+source-group-before.json.gz,0,38.220372438430786,host/LLVM diagnostic; baseline enum assertion intentionally fails
+source-metadata.json.gz,0,0.009079456329345703,host/LLVM diagnostic; baseline enum assertion intentionally fails
+record-controls/fixture-IR,0,0.0428462028503418,native-host diagnostic / BPF codegen
+record-controls/fixture-object,0,0.04847073554992676,native-host diagnostic / BPF codegen
+record-controls/fixture-BTF,0,0.026990413665771484,native-host diagnostic / BPF codegen
+record-controls/extract-source-BTF,0,0.0036187171936035156,native-host diagnostic / BPF codegen
+record-controls/build-controls,0,7.804038047790527,native-host diagnostic / BPF codegen
+record-controls/record-controls,0,0.020984888076782227,native-host diagnostic / BPF codegen
+record-controls/BPF-codegen,0,0.029636144638061523,native-host diagnostic / BPF codegen
+record-controls/body-record_s32_case,0,0.021209716796875,native-host diagnostic / BPF codegen
+record-controls/body-record_u32_case,0,0.01896071434020996,native-host diagnostic / BPF codegen
+record-controls/body-record_u64_case,0,0.02280139923095703,native-host diagnostic / BPF codegen
+record-controls/body-record_return_case,0,0.020972490310668945,native-host diagnostic / BPF codegen
+record-controls/body-record_nested_case,0,0.023192167282104492,native-host diagnostic / BPF codegen
+record-controls/body-record_device_case,0,0.021030426025390625,native-host diagnostic / BPF codegen
+record-controls/native-IR-object,0,0.04979562759399414,native-host diagnostic / BPF codegen
+record-controls/host-link,0,0.729111909866333,native-host diagnostic / BPF codegen
+record-controls/host-BTF,0,0.04221987724304199,native-host diagnostic / BPF codegen
+record-controls/host-differential,0,0.005998134613037109,native-host diagnostic / BPF codegen

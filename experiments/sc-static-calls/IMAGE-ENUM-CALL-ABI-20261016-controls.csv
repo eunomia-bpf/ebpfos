@@ -1,0 +1,15 @@
+suite,metric,value
+controls,KVM,False
+controls,cases,6
+controls,controls,97
+controls,original_bodies_changed,0
+controls,registered_host_targets,6
+host,host_pairs,1542
+host,invalid_targets_or_spans_refused,4
+host,differences,0
+host,KVM,False
+BPF_codegen,direct_calls,12
+BPF_codegen,callx,0
+BPF_codegen,deepest_direct_r10_offset,24
+regression,prior_compiler_fails_new_enum_control,True
+native,generated_instruction_diff_rc,0

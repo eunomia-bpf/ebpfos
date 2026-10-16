@@ -15,6 +15,21 @@ int main(int argc,char **argv) {
   ebpfos::ImageTypes source(argv[2],module->getDataLayout());
   unsigned controls=0;
   auto require=[&](bool ok){++controls;if(!ok)errs()<<"record ABI control "<<controls<<" failed\n";assert(ok);};
+  // An enum is a DICompositeType too, but it already has the correct C ABI.
+  // Its identity/values and typedefs must survive the public prototype.
+  {
+    DIBuilder debug(*module);auto *file=debug.createFile("enum-controls","compiler");
+    for(unsigned bits:{32,64}) {
+      auto *integer=debug.createBasicType("unsigned",bits,dwarf::DW_ATE_unsigned);
+      auto *enumeration=debug.createEnumerationType(file,"enum_control",file,1,bits,0,
+        debug.getOrCreateArray({debug.createEnumerator("ZERO",0,true)}),integer);
+      auto *alias=debug.createTypedef(enumeration,"enum_alias",file,1,file);
+      auto *qualified=debug.createQualifiedType(dwarf::DW_TAG_const_type,alias);
+      for(DIType *type:{static_cast<DIType *>(enumeration),static_cast<DIType *>(alias),static_cast<DIType *>(qualified)})
+        require(ebpfos::checkedRegisterDescription(type,IntegerType::get(c,bits),debug)==type);
+    }
+    debug.finalize();
+  }
   auto *b=btf__new_empty();require(b);
   int u32=btf__add_int(b,"u32",4,0),u64=btf__add_int(b,"u64",8,0),u16=btf__add_int(b,"u16",2,0);
   int ptr=btf__add_ptr(b,u32),floating=btf__add_float(b,"double",8);

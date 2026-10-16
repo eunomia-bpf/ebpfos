@@ -749,3 +749,16 @@ Six real C fixtures retain their bodies and match 1,542 host result/state pairs;
 91 new/358 prior controls pass, with 12 BPF direct calls/0 callx. The two new
 L1 requests require P registration; this is no KVM or WK admission claim.
 Raw: `results/sc-call-registers-20261016/evidence.tar.gz` (October 15 commands).
+
+
+The [enum public-ABI regression/CSVs](../../experiments/sc-static-calls/IMAGE-ENUM-CALL-ABI-20261016.md)
+finds that LLVM enums also satisfy `isa<DICompositeType>`. The integer-record
+rule in `704980577` therefore replaced enum results with integer debug types,
+while source-call counts and generated instructions stayed unchanged. Require
+the outer composite to be a struct; retain enum identity, values and aliases.
+The complete 25-site/22-function class restores every actual-image import;
+147 prior calls and seven references survive across 113 scoped functions.
+Six new identity controls fail on the prior compiler; 97 controls and 1,542
+native-host pairs pass after correction. Full emitted import types must be
+checked alongside source counts. Raw: `results/sc-dispatch-residual-20261016/`;
+no KVM or admission result follows from these checks.

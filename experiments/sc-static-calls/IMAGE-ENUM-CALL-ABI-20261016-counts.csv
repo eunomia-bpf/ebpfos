@@ -1,0 +1,23 @@
+metric,before,after,scope
+affected_enum_sites,25,0,complete public enum-result class in recorded 2291-function inventory
+affected_functions,22,0,all 25 sites import after correction
+affected_CORE_functions,5,0,six sites; inventory membership
+affected_BusyBox_functions,5,0,seven sites; executed-path membership
+affected_scheduler_functions,0,0,no affected enum-return sites in current inventory
+scoped_functions,113,113,whole enum group plus 96 BusyBox first stops
+matching_image_checked_calls,147,172,"same P7218 ELF/catalog, source bodies, source BTF and headers"
+matching_image_typed_references,7,7,all reference rows identical
+remaining_matching_image_calls,28,3,"file layout mismatch, wide-pointer ABI, missing source view"
+source_lowerings,173,173,all call rows/prototype IDs/reference rows unchanged
+source_refusals,2,2,wide-pointer ABI and missing source view
+native_instruction_differences,0,0,generated checked-entry module; llvm-diff
+control_count,91,97,six enum identity controls added to existing record ABI suite
+host_pairs,1542,1542,six native C record cases against generated checked wrappers
+host_differences,0,0,"returns, global effects, object mutation"
+invalid_target_or_span_refusals,4,4,unchanged strict full-prototype/target/span guard
+BPF_direct_calls,12,12,generic record callers; codegen only
+BPF_callx,0,0,generic record callers
+lost_scoped_results,0,0,147 previous call rows plus seven reference rows preserved
+new_L1_requests,0,0,existing registered typed entries
+newly_admitted,unmeasured,unmeasured,WK only
+KVM_runs,0,0,all current checks are host/LLVM diagnostics

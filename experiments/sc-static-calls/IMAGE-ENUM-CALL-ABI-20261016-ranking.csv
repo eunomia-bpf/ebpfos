@@ -1,0 +1,4 @@
+group,sites,functions,CORE_functions,BusyBox_functions,source
+public enum return metadata regression,25,22,5,5,full recorded class metadata census; corrected here
+wide-pointer checked-call ABI,13,11,0,1,preceding complete ABI census; refusal preserved
+missing source callback view,11,7,0,1,preceding complete missing-view census; refusal preserved
