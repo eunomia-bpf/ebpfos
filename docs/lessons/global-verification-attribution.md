@@ -253,3 +253,7 @@ for admission; saved JSON and the typed-pointer caller rejection correct the
 readback without another guest. Raw `results/p-native-strict-frontier-20261014/`
 keeps both recipes/results. Read the loader’s reported load result and named
 verifier diagnostic; process completion establishes only transport completion.
+
+## Compiled-but-unlinked worklist scope, October16
+
+The [current572-function gap table and scope counts](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/analysis.md) originally labels all454 nonadmitted names as a WK own-body stop. Actual retained verdicts split333 named-body rejections and121 unchecked loads;118 other names are own-admitted but unlinked. Of66 reference-extent stops,62 are unchecked and4 are named-body rejections. Correcting only the report label adds explicit own verdict, load PC and failed-subprogram fields, preserving all572 memberships and cause/admission/closure counts. The earlier110548 worklist receives the same scope correction against its own source table. Prior extracts and executed reader remain in the cited raw readback; no new KVM/compiler call or verifier change.
