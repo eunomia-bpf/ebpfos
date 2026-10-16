@@ -1,0 +1,4 @@
+path,files,allocated_bytes,active_readers,analysis_commit
+/workspaces/repository/results/p-native-call-transport-20261016,41,294912,0,406540abf
+/workspaces/repository/.build/p-native-binding-bulk-20261014/call-transport,1298,15134720,0,406540abf
+/tmp/p-native-call-transport-20261016,25,323584,0,406540abf

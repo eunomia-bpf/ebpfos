@@ -24,3 +24,5 @@ failed/corrected host builds, tests, units and objects. The first host build
 omitted the linker's existing `-fexceptions` override; corrected builds pass.
 Canonical IR/BTF/images remain borrowed. No separate module/whole-image batch,
 new kfunc, verifier change or original-function execution is claimed.
+
+After `406540abf` was pushed, retired this step's raw output, temporary compiler tree and scratch directory: 1364 files / 15753216 allocated bytes; zero active readers. [Removal record](retirement.csv).
