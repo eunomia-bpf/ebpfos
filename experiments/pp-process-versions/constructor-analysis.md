@@ -83,3 +83,10 @@ open. The owner must establish the table/view lifetime and the actual source/hea
 ABI; this pass does not infer those facts. The private shared scheduler export is
 retained, not invoked through these views. Earlier [typed-table evidence](table-analysis.md)
 retains the complete object-transfer, permission and cost scope.
+
+After evidence commit `bfefa79c1` was pushed, all four owned build trees
+were removed with no live process references: 1,596,981,248 allocated regular-file
+bytes (1523.0 MiB), counted by unique inode rather than net filesystem
+reclamation. All 24 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](constructor-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.

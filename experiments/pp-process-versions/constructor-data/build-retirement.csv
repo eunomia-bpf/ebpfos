@@ -1,0 +1,5 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-constructor-20261016-01,40,58777600,58661602,bfefa79c1238427536aad9571bb955fa6fe58ba0,0,1
+.build/pp-constructor-image-20261016-01,829,138514432,136502945,bfefa79c1238427536aad9571bb955fa6fe58ba0,0,1
+.build/pp-constructor-image-20261016-02,2319,910934016,933588007,bfefa79c1238427536aad9571bb955fa6fe58ba0,0,1
+.build/pp-constructor-kvm-20261016-01,2786,488755200,479764407,bfefa79c1238427536aad9571bb955fa6fe58ba0,0,1
