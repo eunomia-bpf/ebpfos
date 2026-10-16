@@ -13,6 +13,16 @@ and compressed `publication-stat-cache.json.gz` retain the diagnostic, including
 the initial incorrect literal-size assertion. No timed before/after comparison
 or additional execution is claimed.
 
+P's [bit-input publication](../../experiments/p-asm-files/bit-argument-preservation-20261016/analysis.md)
+repeats this on October16: a fresh `read-tree HEAD` private index makes the
+owned commit read at least8,818,765,824 bytes before completing. The
+[host extract](../../experiments/p-asm-files/bit-argument-preservation-20261016/git-index-refresh.csv)
+retains the sampled process counters and successful publication; foreign
+staged entries stay identical. Copy the cached shared index, then remove
+foreign staged changes only in that private copy. The cleanup uses explicit
+owned paths in the cached shared index. No additional execution or timing
+claim follows from this Git diagnostic.
+
 The [October 12 fixed-memory repair/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
 first pushed the kernel using the parent's `main` ref; that ref does not exist
 in this submodule. Checking its existing upstream and pushing

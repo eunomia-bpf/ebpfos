@@ -1,0 +1,2 @@
+scope,commit,private_index,sampled_process,observed_read_bytes,observed_rchar,observed_wchar,foreign_stage_preserved,outcome
+host git diagnostic; not KVM or a timing study,f94848d2c31097801deb39f5364b3137178c41a5,read-tree HEAD,188234,8818765824,47970102,0,True,committed and pushed; no stop signal was applied
