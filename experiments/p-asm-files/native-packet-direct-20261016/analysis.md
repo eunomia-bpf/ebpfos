@@ -13,3 +13,5 @@ WK comparison handoff: `.build/p-native-binding-bulk-20261014/packet-direct/imag
 Raw: `results/p-native-packet-direct-20261016/` contains compressed builds, complete selected and linked native disassembly, LLVM comparisons, the initial SIMD diagnostic and KVM receipts. [Input identities](identities.csv). No separate whole-image batch. A first scratch-to-build rename hit EXDEV before linking; the generated derivative was moved across filesystems and its hash retained. Canonical inputs/images were borrowed in place.
 
 Cleanup after push: removed the cited raw, completed scratch and build intermediates (1783 paths,463753216 allocated bytes,0 active readers); active image/native IR and the unchanged linked metadata objects remain. [Retirement](retirement.csv).
+
+The superseded packet-direct image/native IR is retired with the pushed [NULL-ABI successor and extracts](../native-null-formals-20261016/analysis.md);its complete prototype/contracts compare unchanged. Current derivative inputs are under `.build/p-native-binding-bulk-20261014/null-formals/`.

@@ -11,3 +11,5 @@ WK: use [compiler.def](compiler.def) for source imports and [registration.def](r
 Comparison image:`.build/p-native-binding-bulk-20261014/null-formals/image-04`;native IR:`null-formals/native.bc` under the same build root. This inherits P's old L1 substrate. WK/RT must replay the exporters on their current coherent native IR and relink their current substrate before adoption;do not downgrade RT's interface. The bounded class check imports18 scheduler sources;WK alone re-measures the full scheduler cut. Canonical IR/BTF/images are borrowed,not copied;no new KOperation,verifier rule,budget or full admission batch.
 
 Rebuilding the importer from committed `8f680216a` reproduces all214 imports and unchanged instructions across all243 retained definitions;two unused declarations disappear,so enclosing bitcode identity is not claimed. [Committed-source replay](reproducibility.csv).
+
+After the analysis/CSV push,removed own cited raw,completed scratch and obsolete image/link intermediates (5286 paths,2698600448 allocated bytes,0 active readers). The active image/native IR and actual registration metadata remain. [Retirement](retirement.csv).

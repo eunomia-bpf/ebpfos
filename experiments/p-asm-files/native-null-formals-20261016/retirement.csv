@@ -1,0 +1,5 @@
+scope,paths,allocated_bytes,active_readers,after_pushed_commit
+completed scratch,4702,801542144,0,01043a89dd42378b4ddc6bc842dfb9d9aeb7793c
+obsolete NULL-ABI native image/link intermediates,205,1542082560,0,01043a89dd42378b4ddc6bc842dfb9d9aeb7793c
+pushed raw,372,18776064,0,01043a89dd42378b4ddc6bc842dfb9d9aeb7793c
+superseded packet-direct build,7,336199680,0,01043a89dd42378b4ddc6bc842dfb9d9aeb7793c
