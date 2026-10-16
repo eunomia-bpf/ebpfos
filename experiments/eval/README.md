@@ -24,6 +24,14 @@ thread negatives, larger-pool regressions and ENOMEM after code rollback remain.
 No new source policy, kernel/product-runtime/verifier/JIT/authority/budget
 change or whole-image batch. [Runner](exec_call_run.py), [reader](exec_call_report.py).
 The five RQs stay unchanged.
+
+After result commit `e966507a0` reached origin/main, cleanup archived and
+byte-checked 388 exact input files from all 12 guest trees, including both
+observer versions, then removed only `.build/ev-eval-20261016-32`
+(412 regular files, 272,108,770 logical bytes). Raw output, initial/corrected
+build sources, component/tool archives and borrowed images/SDKs remain.
+All 22 CSVs and the JSON summary reproduce after cleanup.
+[Cleanup extract](exec-call-cleanup.csv).
 <!-- exec-call-end -->
 
 <!-- exec-begin -->
