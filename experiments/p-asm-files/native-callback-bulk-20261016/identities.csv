@@ -1,0 +1,11 @@
+role,path,sha256
+native_IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/native.bc,75eb16c37cf2b6afbfb84685cb9c98306ac0fee7216eb60069c0b970281993ce
+kernel_ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/image/vmlinux,f77211cd322b0faf78c630f13f717b28a232e44e99a33d039110df9df3a3860b
+kernel_image,/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/image/arch/x86/boot/bzImage,5cc4590b07303a1807f424bd2d506eeb4078fd500694d168e4eb14caf13d7226
+registration_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/registration.def,78ef7b8cdff5a47831337e5d2802283115b96086bf79b48d41e2997b3a1a54e7
+compiler_catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/compiler.def,194d8f6c36eca64b3efba4efc7c56562d5f0edead4d23ee9204cc985b5d5e225
+scheduler_source,/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T084732Z/sched/native.bc,982932afba3ee5489fddbdf84ce78d2ae89906133de81b05296c19078b9a885c
+busybox_source,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T084744Z/native.bc,51c49d0bfd5906a3d5c50eee6fddaba3939cb37b4ffddb8bce5f37a41939e3c9
+family,/tmp/p-callback-bulk-20261016/family-all-arities/family,909360a2f4649f4984ab53dc183257256307c41b471bc7a22c10e6d9bda94d21
+frozen_importer,/tmp/p-callback-bulk-20261016/types.so,78d7b1b012948a73ea3c9561301b8408391065a487870c106a9bc9103e6326a2
+inventory,/tmp/p-callback-bulk-20261016/tools/inventory-callback-formals,42b55098fe34fa8c84ed5d4f72964a07b587bc06cecc4bc76189464c4c80a2af

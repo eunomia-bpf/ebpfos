@@ -1,0 +1,11 @@
+function,structural_match,reduced_llvm_diff_match,final_instruction_match
+__put_task_struct_rcu_cb,1,,1
+__rb_erase_color,1,,1
+__rb_insert_augmented,1,,1
+call_rcu,1,,1
+kvfree_rcu_cb,1,,1
+migration_cpu_stop,0,1,1
+min_vruntime_cb_rotate,1,,1
+nmi_raise_cpu_backtrace,1,,1
+nmi_trigger_cpumask_backtrace,1,,1
+stop_one_cpu,1,,1

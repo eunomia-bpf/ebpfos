@@ -1,0 +1,8 @@
+check,result
+plain LLVM extraction,0 rewrites before/after; callback declaration debug scopes absent; no credit
+preserved source descriptions,"include actual API/callback definitions from the same prepared inputs; scheduler 1->21, BusyBox 0->3"
+broad selected llvm-diff,SIGSEGV -11; no original-body credit
+LLVM structural comparator,9/10 match; conservative migration_cpu_stop nonmatch remains diagnostic
+reduced migration_cpu_stop comparison,llvm-diff status 0; empty output
+comparator initial build,ValueMap iteration auto& rejects ValueTypeProxy temporary; value iteration compiles
+readelf initial parser,header Value and hexadecimal sizes rejected; corrected numeric rows and hex-aware sizes

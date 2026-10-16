@@ -1,0 +1,21 @@
+function,origin,change,instruction,instances
+__rb_erase_color,callback register save,removed,push %r13,1
+__rb_erase_color,callback argument copy,removed,"mov %rdx,%r13",1
+__rb_erase_color,callback register restore,removed,pop %r13,2
+__rb_erase_color,tail callback argument copy,removed,"mov %r13,%rax",1
+__rb_erase_color,callback dispatch,replaced,call *%r13 -> call min_vruntime_cb_rotate,4
+__rb_erase_color,tail callback dispatch,replaced,jmp *%rax -> jmp min_vruntime_cb_rotate,1
+__rb_insert_augmented,callback register save,removed,push %r12,1
+__rb_insert_augmented,callback argument copy,removed,"mov %rdx,%r12",2
+__rb_insert_augmented,tail callback argument copy,removed,"mov %r12,%rdx",1
+__rb_insert_augmented,callback register restore,removed,pop %r12,2
+__rb_insert_augmented,callback dispatch,replaced,call *%r12 -> call min_vruntime_cb_rotate,2
+__rb_insert_augmented,tail callback dispatch,replaced,jmp *%rdx -> jmp min_vruntime_cb_rotate,1
+call_rcu (__put_task_struct_rcu_cb),known fixed native callback check,removed,"test %rsi,%rsi; je NULL-handler",2
+call_rcu (kvfree_rcu_cb),known fixed native callback check,removed,"test %rsi,%rsi; je NULL-handler",2
+call_rcu (both entries),callback store,replaced,register store -> immediate fixed callback address store,2
+nmi_trigger_cpumask_backtrace,callback register save/restore,removed,push %rbp; pop %rbp,2
+nmi_trigger_cpumask_backtrace,callback argument copy,removed,"mov %rdx,%rbx",1
+nmi_trigger_cpumask_backtrace,inlined original callback argument,added,"mov $0x2,%esi",1
+nmi_trigger_cpumask_backtrace,callback dispatch,replaced,call *%rbx -> call __SCT__apic_call_send_IPI_mask,1
+stop_one_cpu,callback store,replaced,register store -> immediate migration_cpu_stop address store,1

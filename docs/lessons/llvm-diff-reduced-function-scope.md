@@ -52,3 +52,6 @@ repeats the LLVM18 broad-comparison crash(rc139) after reporting the expected
 changed entries. Comparing the three original functions explicitly succeeds;
 matched scoped machine code agrees too. The partial broad diagnostic stays
 in compressed raw and supports no enclosing-module equality claim.
+
+
+The October16 [fixed-callback bulk audit](../../experiments/p-asm-files/native-callback-bulk-20261016/analysis.md) repeats the LLVM18 SIGSEGV while comparing ten selected originals in their native modules. An analysis-only clone maps every original global to its same-named retained identity before LLVM FunctionComparator: nine match; its conservative migration_cpu_stop nonmatch supplies no equality claim. Reducing that one original with llvm-extract lets llvm-diff return0 with empty output. These scoped checks establish instruction/attribute agreement, not enclosing bitcode identity. The initial helper build also shows LLVM ValueMap iteration returns a ValueTypeProxy temporary: iterate by value rather than auto&. Failed comparison/build receipts remain in the cited raw run and [diagnostics CSV](../../experiments/p-asm-files/native-callback-bulk-20261016/diagnostics.csv).

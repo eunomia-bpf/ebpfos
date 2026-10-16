@@ -35,8 +35,26 @@ __attribute__((noinline,used)) word first(callback_t cb, struct state *p, word a
 __attribute__((noinline,used)) word last(struct state *p, word a, word b, word c, word d, callback_t cb) {
   p->words[1]^=a; word x=cb(p,c); p->words[0]+=b; return cb(p,d)^x;
 }
+__attribute__((noinline,used)) word short_call(struct state *p, callback_t cb) {
+  return cb(p,p->words[0])^p->words[1];
+}
+__attribute__((noinline,used)) word middle(struct state *p, callback_t cb, word x) {
+  p->words[3]+=x; return cb(p,x)^p->words[0];
+}
+__attribute__((noinline,used)) word solo(callback_t cb) {
+  struct state local={{7,11,13,17}}; word v=cb(&local,counter);
+  return v^local.words[0]^local.words[1]^local.words[2]^local.words[3];
+}
+__attribute__((noinline,used)) word four(struct state *p, word x, callback_t cb, word y) {
+  p->words[0]^=y; return cb(p,x);
+}
+__attribute__((noinline,used)) word five(struct state *p, word x, callback_t cb, word y, word z) {
+  p->words[1]^=y; return cb(p,x)+cb(p,z);
+}
 word entry(struct state *p, word x) {
-  return first(cb_a,p,x,~x,x>>3,x*3)+last(p,x^7,x*5,x>>7,x+11,cb_b);
+  word v=first(cb_a,p,x,~x,x>>3,x*3)+last(p,x^7,x*5,x>>7,x+11,cb_b);
+  v+=short_call(p,cb_a); v^=middle(p,cb_b,x); v+=solo(cb_a);
+  v^=four(p,x,cb_b,~x); return v+five(p,x,cb_b,~x,x>>3);
 }
 word other(struct state *p, word x) { return first(cb_b,p,x,x,x,x); }
 word dynamic(struct state *p, word x, int choice) { return first(choice?cb_a:cb_b,p,x,x,x,x); }
@@ -49,20 +67,37 @@ run('native', ['clang-18', '-O1', '-g', '-fno-pie', '-fno-discard-value-names',
                '-emit-llvm', '-c', w / 'native.c', '-o', w / 'native.bc'])
 run('native-object', ['llc-18', '-filetype=obj', w / 'native.bc', '-o', w / 'native.o'])
 run('native-btf', [a.pahole, '-J', '-j1', w / 'native.o'])
-(w / 'native.def').write_text('NATIVE_FUNCTION(first, first, 0)\nNATIVE_FUNCTION(last, last, 0)\n')
-(w / 'requests').write_text('first 0 cb_a\nlast 5 cb_b\n')
+(w / 'native.def').write_text(''.join('NATIVE_FUNCTION('+n+', '+n+', 0)\n'
+                                    for n in ('first','last','short_call','middle','solo','four','five')))
+(w / 'members').write_text('entry\ndynamic\nnull_callback\nwrong_callback\n')
+inventory = a.binder.parent / 'inventory-callback-formals'
+discovered = json.loads(run('inventory', [inventory, w / 'native.bc', w / 'native.o',
+                                          w / 'native.def', w / 'members', w / 'requests']))
+assert discovered['requests'] == 7 and discovered['available'] == 0, discovered
+assert {r['arity'] for r in discovered['calls']} == {1,2,3,4,5,6}, discovered
+# Inside-module APIs and callbacks must not become native exports.
+(w / 'inside.members').write_text('entry\nfirst\ncb_a\n')
+inside = json.loads(run('inventory-inside', [inventory, w / 'native.bc', w / 'native.o',
+                                             w / 'native.def', w / 'inside.members', w / 'inside.requests']))
+assert inside['requests'] == 4, inside
 report = json.loads(run('export', [a.exporter, w / 'native.bc', w / 'native.o', w / 'native.def',
                                  w / 'requests', w / 'exported.bc', w / 'fragment.def']))
-assert report['exported'] == 2, report
+assert report['exported'] == 7, report
 run('exported-object', ['llc-18', '-filetype=obj', w / 'exported.bc', '-o', w / 'exported.o'])
 run('exported-btf', [a.pahole, '-J', '-j1', w / 'exported.o'])
 (w / 'complete.def').write_bytes((w / 'native.def').read_bytes() + (w / 'fragment.def').read_bytes())
+unlinked = json.loads(run('inventory-unlinked', [inventory, w / 'native.bc', w / 'native.o',
+                                                w / 'complete.def', w / 'members', w / 'unlinked.requests']))
+assert unlinked['requests'] == 7 and unlinked['available'] == 0, unlinked
 assert run('bind', [a.binder, w / 'exported.bc', w / 'exported.o', w / 'complete.def',
-                    w / 'bound.bc']).strip() == '2'
+                    w / 'bound.bc']).strip() == '7'
+repeated = json.loads(run('inventory-existing', [inventory, w / 'native.bc', w / 'exported.o',
+                                                w / 'complete.def', w / 'members', w / 'repeat.requests']))
+assert repeated['requests'] == 0 and repeated['available'] == 7, repeated
 assert run('repeat', [a.binder, w / 'bound.bc', w / 'exported.o', w / 'complete.def',
                       w / 'repeat.bc']).strip() == '0'
 run('unchanged-originals', ['llvm-diff-18', w / 'native.bc', w / 'bound.bc',
-                           'first', 'last', 'cb_a', 'cb_b', 'other', 'dynamic',
+                           'first', 'last', 'short_call', 'middle', 'solo', 'four', 'five', 'cb_a', 'cb_b', 'other', 'dynamic',
                            'null_callback', 'wrong_callback'])
 text = run('bound-ir', ['llvm-dis-18', w / 'bound.bc', '-o', '-'])
 assert 'call i64 @__ebpfos_native_callback_0_5_first_cb_a(' in text
@@ -74,12 +109,12 @@ assert special != native_original
 result = json.loads(run('special-export', [a.exporter, w / 'special-callback.ll', w / 'native.o',
                                          w / 'native.def', w / 'requests',
                                          w / 'special-export.bc', w / 'special-export.def']))
-assert result['exported'] == 1, result
+assert result['exported'] == 4, result
 # Test the source-side refusal before the matching calls have been rewritten.
 original = run('original-ir', ['llvm-dis-18', w / 'exported.bc', '-o', '-'])
 (w / 'special-source.ll').write_text(original.replace('@cb_a(ptr ', '@cb_a(ptr inreg ', 1))
 assert run('special-bind', [a.binder, w / 'special-source.ll', w / 'exported.o',
-                            w / 'complete.def', w / 'special-bound.bc']).strip() == '1'
+                            w / 'complete.def', w / 'special-bound.bc']).strip() == '4'
 for name, request in [('wrong-prototype', 'first 0 wrong\n'), ('non-callback', 'first 1 cb_a\n')]:
     (w / (name + '.requests')).write_text(request)
     result = json.loads(run(name, [a.exporter, w / 'native.bc', w / 'native.o', w / 'native.def',
@@ -88,10 +123,10 @@ for name, request in [('wrong-prototype', 'first 0 wrong\n'), ('non-callback', '
 (w / 'contracted.def').write_text((w / 'native.def').read_text() + 'NATIVE_ARG(first, 1, "nonnull")\n')
 result = json.loads(run('contracted', [a.exporter, w / 'native.bc', w / 'native.o', w / 'contracted.def',
                                      w / 'requests', w / 'contracted.bc', w / 'contracted-exports.def']))
-assert result['exported'] == 1, result
+assert result['exported'] == 6, result
 (w / 'contracted-bind.def').write_text((w / 'complete.def').read_text() + 'NATIVE_ARG(first, 1, "nonnull")\n')
 assert run('contracted-bind', [a.binder, w / 'exported.bc', w / 'exported.o', w / 'contracted-bind.def',
-                               w / 'contracted-bound.bc']).strip() == '1'
+                               w / 'contracted-bound.bc']).strip() == '6'
 run('candidate-object', ['llc-18', '-filetype=obj', w / 'bound.bc', '-o', w / 'candidate.o'])
 symbols = run('symbols', ['llvm-nm-18', '--extern-only', '--defined-only', '--format=posix', w / 'native.o'])
 (w / 'renames').write_text(''.join(x.split()[0] + ' before_' + x.split()[0] + '\n' for x in symbols.splitlines()))
@@ -118,6 +153,6 @@ int main(void) {
 ''')
 run('link', ['clang-18', '-O2', '-static', w / 'driver.c', w / 'oracle.o', w / 'candidate.o', '-o', w / 'family'])
 assert run('host', [w / 'family']) == 'result_store_pairs,16384\ndifferences,0\n'
-result = dict(exports=2, rewritten=2, host_pairs=16384, differences=0,
-              controls=11, repeat_changes=0, KVM=False)
+result = dict(exports=7, rewritten=7, host_pairs=16384, differences=0,
+              controls=15, repeat_changes=0, KVM=False)
 (w / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result))

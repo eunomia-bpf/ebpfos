@@ -1,0 +1,2 @@
+exports,rewritten,host_pairs,KVM_userspace_pairs,differences,cases,arities,scope
+7,7,16384,16384,0,15,1;2;3;4;5;6,one native/native userspace ABI family; no scheduler eBPF execution
