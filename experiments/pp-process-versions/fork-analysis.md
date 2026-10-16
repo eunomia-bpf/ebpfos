@@ -92,3 +92,9 @@ memory-policy component. Its native VMA attachment/rebinding owner remains
 experimental. Automatic attachment for ordinary mappings, general task-entry
 and direct-call routing, larger private component graphs, layout migration
 and general suspended-stack retirement remain open.
+
+After evidence commit `df650a550` was pushed, the two owned build trees
+were removed: 469,274,624 allocated bytes (447.5MiB), with no
+live process references. [Retirement](fork-data/build-retirement.csv) records
+the deletion. Raw images, both attempts and source inputs remain; borrowed
+builds and concurrent source edits were untouched.
