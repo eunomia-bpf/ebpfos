@@ -19,3 +19,5 @@ Both arms use the same recorded WK055349Z post-native inputs and prefix plugins,
 Raw `results/u-bitfield-storage-20261016/` contains the commands, return codes, control results, native comparison trace, scoped body comparisons and complete write/type graph checks. Its build is `.build/u-bitfield-storage-20261016/`. Borrowed WK and canonical inputs are retained. No whole-image function batch, new KVM run, verifier limit change, closure, real-entry switch or per-call cost measurement is claimed.
 
 `pcpu_next_md_free_region` and `pcpu_chunk_refresh_hint` retain their last scoped admissions and were not rerun. `__mod_zone_page_state` retains its prior replacement memory-boundary stop; `_prb_read_valid` remains native and was not rerun. Loop rules are unchanged: proven bounds and register state remain preferred; splitting and budgets require separate progress and cost evidence.
+
+Removed 1456537600 allocated bytes of pushed U bitfield raw outputs and its completed build; zero U build trees remain, with no active reader or borrowed input removed. [Receipt](retirement.csv).
