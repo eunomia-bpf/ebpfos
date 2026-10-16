@@ -1,0 +1,492 @@
+arm,function,actual_entry,scope
+old,__schedule_bug,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call fastcc void @__schedule_bug(ptr %native.member) #13
+  ret i32 0",load-only; not executed
+old,__migrate_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_3, align 4
+  %2 = call fastcc ptr @__migrate_task(ptr %native.cpu.storage, ptr @__wk_arg_1, ptr @__wk_arg_2, i32 %1) #40
+  %3 = ptrtoint ptr %2 to i32
+  ret i32 %3",load-only; not executed
+old,rt_mutex_setprio,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.member1 = getelementptr i8, ptr %native.task, i64 0
+  call void @rt_mutex_setprio(ptr %native.member, ptr %native.member1) #49
+  ret i32 0",load-only; not executed
+old,switched_to_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @switched_to_fair(ptr %native.cpu.storage, ptr %native.member) #40
+  ret i32 0",load-only; not executed
+old,prio_changed_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = load volatile i64, ptr @__wk_scalar_2, align 8
+  call void @prio_changed_fair(ptr %native.cpu.storage, ptr %native.member, i64 %1) #20
+  ret i32 0",load-only; not executed
+old,can_migrate_task,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = call fastcc i32 @can_migrate_task(ptr %native.member, ptr @__wk_arg_1) #10
+  ret i32 %1",load-only; not executed
+old,sched_idle_set_state,"entry:
+  call void @sched_idle_set_state(ptr getelementptr (i8, ptr @acpi_idle_driver, i64 24)) #5
+  ret i32 0",load-only; not executed
+old,find_lock_lowest_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_lowest_rq(ptr %native.member, ptr %native.cpu.storage) #19
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+old,task_woken_rt,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_rt(ptr %native.cpu.storage, ptr %native.member) #34
+  ret i32 0",load-only; not executed
+old,enqueue_top_rt_rq,"entry:
+  call fastcc void @enqueue_top_rt_rq(ptr @__wk_arg_0) #13
+  ret i32 0",load-only; not executed
+old,wakeup_preempt_dl,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_1, align 4
+  call void @wakeup_preempt_dl(ptr %native.cpu.storage, i32 %1, ptr @__wk_arg_2) #7
+  ret i32 0",load-only; not executed
+old,task_woken_dl,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_dl(ptr %native.cpu.storage, ptr %native.member) #31
+  ret i32 0",load-only; not executed
+old,find_lock_later_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_later_rq(ptr %native.member, ptr %native.cpu.storage) #18
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+old,task_non_contending,"entry:
+  %1 = load volatile i1, ptr @__wk_scalar_1, align 1
+  call fastcc void @task_non_contending(ptr @__wk_arg_0, i1 %1) #15
+  ret i32 0",load-only; not executed
+old,push_dl_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call fastcc i32 @push_dl_task(ptr %native.cpu.storage) #36
+  ret i32 %1",load-only; not executed
+old,sugov_update_single_freq,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_freq(ptr @__wk_arg_0, i64 %1, i32 %2) #18
+  ret i32 0",load-only; not executed
+old,sugov_update_shared,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_shared(ptr @__wk_arg_0, i64 %1, i32 %2) #20
+  ret i32 0",load-only; not executed
+old,sugov_update_single_perf,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_perf(ptr @__wk_arg_0, i64 %1, i32 %2) #16
+  ret i32 0",load-only; not executed
+old,sugov_work,"entry:
+  call void @sugov_work(ptr @__wk_arg_0) #11
+  ret i32 0",load-only; not executed
+old,destroy_sched_domain,"entry:
+  call fastcc void @destroy_sched_domain(ptr @__wk_arg_0) #7
+  ret i32 0",load-only; not executed
+producer,__schedule_bug,"entry:
+  call fastcc void @__schedule_bug(ptr @__wk_arg_0) #13
+  ret i32 0",load-only; not executed
+producer,__migrate_task,"entry:
+  %1 = load volatile i32, ptr @__wk_scalar_3, align 4
+  %2 = call fastcc ptr @__migrate_task(ptr @__wk_arg_0, ptr @__wk_arg_1, ptr @__wk_arg_2, i32 %1) #40
+  %3 = ptrtoint ptr %2 to i32
+  ret i32 %3",load-only; not executed
+producer,rt_mutex_setprio,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @rt_mutex_setprio(ptr %native.member, ptr @__wk_arg_1) #49
+  ret i32 0",load-only; not executed
+producer,switched_to_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @switched_to_fair(ptr @__wk_arg_0, ptr %native.member) #40
+  ret i32 0",load-only; not executed
+producer,prio_changed_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = load volatile i64, ptr @__wk_scalar_2, align 8
+  call void @prio_changed_fair(ptr @__wk_arg_0, ptr %native.member, i64 %1) #20
+  ret i32 0",load-only; not executed
+producer,can_migrate_task,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = call fastcc i32 @can_migrate_task(ptr %native.member, ptr @__wk_arg_1) #10
+  ret i32 %1",load-only; not executed
+producer,sched_idle_set_state,"entry:
+  call void @sched_idle_set_state(ptr @__wk_arg_0) #5
+  ret i32 0",load-only; not executed
+producer,find_lock_lowest_rq,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_lowest_rq(ptr @__wk_arg_0, ptr %native.cpu.storage) #19
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+producer,task_woken_rt,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_rt(ptr @__wk_arg_0, ptr %native.member) #34
+  ret i32 0",load-only; not executed
+producer,enqueue_top_rt_rq,"entry:
+  call fastcc void @enqueue_top_rt_rq(ptr @__wk_arg_0) #13
+  ret i32 0",load-only; not executed
+producer,wakeup_preempt_dl,"entry:
+  %1 = load volatile i32, ptr @__wk_scalar_1, align 4
+  call void @wakeup_preempt_dl(ptr @__wk_arg_0, i32 %1, ptr @__wk_arg_2) #7
+  ret i32 0",load-only; not executed
+producer,task_woken_dl,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_dl(ptr @__wk_arg_0, ptr %native.member) #31
+  ret i32 0",load-only; not executed
+producer,find_lock_later_rq,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_later_rq(ptr @__wk_arg_0, ptr %native.cpu.storage) #18
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+producer,task_non_contending,"entry:
+  %1 = load volatile i1, ptr @__wk_scalar_1, align 1
+  call fastcc void @task_non_contending(ptr @__wk_arg_0, i1 %1) #15
+  ret i32 0",load-only; not executed
+producer,push_dl_task,"entry:
+  %1 = call fastcc i32 @push_dl_task(ptr @__wk_arg_0) #36
+  ret i32 %1",load-only; not executed
+producer,sugov_update_single_freq,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_freq(ptr @__wk_arg_0, i64 %1, i32 %2) #18
+  ret i32 0",load-only; not executed
+producer,sugov_update_shared,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_shared(ptr @__wk_arg_0, i64 %1, i32 %2) #20
+  ret i32 0",load-only; not executed
+producer,sugov_update_single_perf,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_perf(ptr @__wk_arg_0, i64 %1, i32 %2) #16
+  ret i32 0",load-only; not executed
+producer,sugov_work,"entry:
+  call void @sugov_work(ptr @__wk_arg_0) #11
+  ret i32 0",load-only; not executed
+producer,destroy_sched_domain,"entry:
+  call fastcc void @destroy_sched_domain(ptr @__wk_arg_0) #7
+  ret i32 0",load-only; not executed
+contract,__schedule_bug,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call fastcc void @__schedule_bug(ptr %native.member) #13
+  ret i32 0",load-only; not executed
+contract,__migrate_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_3, align 4
+  %2 = call fastcc ptr @__migrate_task(ptr %native.cpu.storage, ptr @__wk_arg_1, ptr @__wk_arg_2, i32 %1) #40
+  %3 = ptrtoint ptr %2 to i32
+  ret i32 %3",load-only; not executed
+contract,rt_mutex_setprio,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.member1 = getelementptr i8, ptr %native.task, i64 0
+  call void @rt_mutex_setprio(ptr %native.member, ptr %native.member1) #49
+  ret i32 0",load-only; not executed
+contract,switched_to_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @switched_to_fair(ptr %native.cpu.storage, ptr %native.member) #40
+  ret i32 0",load-only; not executed
+contract,prio_changed_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = load volatile i64, ptr @__wk_scalar_2, align 8
+  call void @prio_changed_fair(ptr %native.cpu.storage, ptr %native.member, i64 %1) #20
+  ret i32 0",load-only; not executed
+contract,can_migrate_task,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = call fastcc i32 @can_migrate_task(ptr %native.member, ptr @__wk_arg_1) #10
+  ret i32 %1",load-only; not executed
+contract,sched_idle_set_state,"entry:
+  call void @sched_idle_set_state(ptr getelementptr (i8, ptr @acpi_idle_driver, i64 24)) #5
+  ret i32 0",load-only; not executed
+contract,find_lock_lowest_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_lowest_rq(ptr %native.member, ptr %native.cpu.storage) #19
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+contract,task_woken_rt,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_rt(ptr %native.cpu.storage, ptr %native.member) #34
+  ret i32 0",load-only; not executed
+contract,enqueue_top_rt_rq,"entry:
+  call fastcc void @enqueue_top_rt_rq(ptr @__wk_arg_0) #13
+  ret i32 0",load-only; not executed
+contract,wakeup_preempt_dl,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_1, align 4
+  call void @wakeup_preempt_dl(ptr %native.cpu.storage, i32 %1, ptr @__wk_arg_2) #7
+  ret i32 0",load-only; not executed
+contract,task_woken_dl,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_dl(ptr %native.cpu.storage, ptr %native.member) #31
+  ret i32 0",load-only; not executed
+contract,find_lock_later_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_later_rq(ptr %native.member, ptr %native.cpu.storage) #18
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+contract,task_non_contending,"entry:
+  %1 = load volatile i1, ptr @__wk_scalar_1, align 1
+  call fastcc void @task_non_contending(ptr @__wk_arg_0, i1 %1) #15
+  ret i32 0",load-only; not executed
+contract,push_dl_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call fastcc i32 @push_dl_task(ptr %native.cpu.storage) #36
+  ret i32 %1",load-only; not executed
+contract,sugov_update_single_freq,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_freq(ptr @__wk_arg_0, i64 %1, i32 %2) #18
+  ret i32 0",load-only; not executed
+contract,sugov_update_shared,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_shared(ptr @__wk_arg_0, i64 %1, i32 %2) #20
+  ret i32 0",load-only; not executed
+contract,sugov_update_single_perf,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_perf(ptr @__wk_arg_0, i64 %1, i32 %2) #16
+  ret i32 0",load-only; not executed
+contract,sugov_work,"entry:
+  call void @sugov_work(ptr @__wk_arg_0) #11
+  ret i32 0",load-only; not executed
+contract,destroy_sched_domain,"entry:
+  call fastcc void @destroy_sched_domain(ptr @__wk_arg_0) #7
+  ret i32 0",load-only; not executed
+both,__schedule_bug,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call fastcc void @__schedule_bug(ptr %native.member) #13
+  ret i32 0",load-only; not executed
+both,__migrate_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_3, align 4
+  %2 = call fastcc ptr @__migrate_task(ptr %native.cpu.storage, ptr @__wk_arg_1, ptr @__wk_arg_2, i32 %1) #40
+  %3 = ptrtoint ptr %2 to i32
+  ret i32 %3",load-only; not executed
+both,rt_mutex_setprio,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.member1 = getelementptr i8, ptr %native.task, i64 0
+  call void @rt_mutex_setprio(ptr %native.member, ptr %native.member1) #49
+  ret i32 0",load-only; not executed
+both,switched_to_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @switched_to_fair(ptr %native.cpu.storage, ptr %native.member) #40
+  ret i32 0",load-only; not executed
+both,prio_changed_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = load volatile i64, ptr @__wk_scalar_2, align 8
+  call void @prio_changed_fair(ptr %native.cpu.storage, ptr %native.member, i64 %1) #20
+  ret i32 0",load-only; not executed
+both,can_migrate_task,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = call fastcc i32 @can_migrate_task(ptr %native.member, ptr @__wk_arg_1) #10
+  ret i32 %1",load-only; not executed
+both,sched_idle_set_state,"entry:
+  call void @sched_idle_set_state(ptr getelementptr (i8, ptr @acpi_idle_driver, i64 24)) #5
+  ret i32 0",load-only; not executed
+both,find_lock_lowest_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_lowest_rq(ptr %native.member, ptr %native.cpu.storage) #19
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+both,task_woken_rt,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_rt(ptr %native.cpu.storage, ptr %native.member) #34
+  ret i32 0",load-only; not executed
+both,enqueue_top_rt_rq,"entry:
+  call fastcc void @enqueue_top_rt_rq(ptr @__wk_arg_0) #13
+  ret i32 0",load-only; not executed
+both,wakeup_preempt_dl,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_1, align 4
+  call void @wakeup_preempt_dl(ptr %native.cpu.storage, i32 %1, ptr @__wk_arg_2) #7
+  ret i32 0",load-only; not executed
+both,task_woken_dl,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_dl(ptr %native.cpu.storage, ptr %native.member) #31
+  ret i32 0",load-only; not executed
+both,find_lock_later_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_later_rq(ptr %native.member, ptr %native.cpu.storage) #18
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+both,task_non_contending,"entry:
+  %1 = load volatile i1, ptr @__wk_scalar_1, align 1
+  call fastcc void @task_non_contending(ptr @__wk_arg_0, i1 %1) #15
+  ret i32 0",load-only; not executed
+both,push_dl_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call fastcc i32 @push_dl_task(ptr %native.cpu.storage) #36
+  ret i32 %1",load-only; not executed
+both,sugov_update_single_freq,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_freq(ptr @__wk_arg_0, i64 %1, i32 %2) #18
+  ret i32 0",load-only; not executed
+both,sugov_update_shared,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_shared(ptr @__wk_arg_0, i64 %1, i32 %2) #20
+  ret i32 0",load-only; not executed
+both,sugov_update_single_perf,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_perf(ptr @__wk_arg_0, i64 %1, i32 %2) #16
+  ret i32 0",load-only; not executed
+both,sugov_work,"entry:
+  call void @sugov_work(ptr @__wk_arg_0) #11
+  ret i32 0",load-only; not executed
+both,destroy_sched_domain,"entry:
+  call fastcc void @destroy_sched_domain(ptr @__wk_arg_0) #7
+  ret i32 0",load-only; not executed
+proof,__schedule_bug,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call fastcc void @__schedule_bug(ptr %native.member) #12
+  ret i32 0",load-only; not executed
+proof,__migrate_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_3, align 4
+  %2 = call fastcc ptr @__migrate_task(ptr %native.cpu.storage, ptr @__wk_arg_1, ptr @__wk_arg_2, i32 %1) #40
+  %3 = ptrtoint ptr %2 to i32
+  ret i32 %3",load-only; not executed
+proof,rt_mutex_setprio,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.member1 = getelementptr i8, ptr %native.task, i64 0
+  call void @rt_mutex_setprio(ptr %native.member, ptr %native.member1) #47
+  ret i32 0",load-only; not executed
+proof,switched_to_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @switched_to_fair(ptr %native.cpu.storage, ptr %native.member) #41
+  ret i32 0",load-only; not executed
+proof,prio_changed_fair,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = load volatile i64, ptr @__wk_scalar_2, align 8
+  call void @prio_changed_fair(ptr %native.cpu.storage, ptr %native.member, i64 %1) #19
+  ret i32 0",load-only; not executed
+proof,can_migrate_task,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %1 = call fastcc i32 @can_migrate_task(ptr %native.member, ptr @__wk_arg_1) #9
+  ret i32 %1",load-only; not executed
+proof,sched_idle_set_state,"entry:
+  call void @sched_idle_set_state(ptr getelementptr (i8, ptr @acpi_idle_driver, i64 24)) #4
+  ret i32 0",load-only; not executed
+proof,find_lock_lowest_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_lowest_rq(ptr %native.member, ptr %native.cpu.storage) #18
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+proof,task_woken_rt,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_rt(ptr %native.cpu.storage, ptr %native.member) #32
+  ret i32 0",load-only; not executed
+proof,enqueue_top_rt_rq,"entry:
+  call fastcc void @enqueue_top_rt_rq(ptr @__wk_arg_0) #12
+  ret i32 0",load-only; not executed
+proof,wakeup_preempt_dl,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = load volatile i32, ptr @__wk_scalar_1, align 4
+  call void @wakeup_preempt_dl(ptr %native.cpu.storage, i32 %1, ptr @__wk_arg_2) #6
+  ret i32 0",load-only; not executed
+proof,task_woken_dl,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  call void @task_woken_dl(ptr %native.cpu.storage, ptr %native.member) #30
+  ret i32 0",load-only; not executed
+proof,find_lock_later_rq,"entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)()
+  %native.member = getelementptr i8, ptr %native.task, i64 0
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call ptr @find_lock_later_rq(ptr %native.member, ptr %native.cpu.storage) #17
+  %2 = ptrtoint ptr %1 to i32
+  ret i32 %2",load-only; not executed
+proof,task_non_contending,"entry:
+  %1 = load volatile i1, ptr @__wk_scalar_1, align 1
+  call fastcc void @task_non_contending(ptr @__wk_arg_0, i1 %1) #14
+  ret i32 0",load-only; not executed
+proof,push_dl_task,"entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues)
+  %1 = call fastcc i32 @push_dl_task(ptr %native.cpu.storage) #36
+  ret i32 %1",load-only; not executed
+proof,sugov_update_single_freq,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_freq(ptr @__wk_arg_0, i64 %1, i32 %2) #18
+  ret i32 0",load-only; not executed
+proof,sugov_update_shared,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_shared(ptr @__wk_arg_0, i64 %1, i32 %2) #20
+  ret i32 0",load-only; not executed
+proof,sugov_update_single_perf,"entry:
+  %1 = load volatile i64, ptr @__wk_scalar_1, align 8
+  %2 = load volatile i32, ptr @__wk_scalar_2, align 4
+  call void @sugov_update_single_perf(ptr @__wk_arg_0, i64 %1, i32 %2) #16
+  ret i32 0",load-only; not executed
+proof,sugov_work,"entry:
+  call void @sugov_work(ptr @__wk_arg_0) #10
+  ret i32 0",load-only; not executed
+proof,destroy_sched_domain,"entry:
+  call fastcc void @destroy_sched_domain(ptr @__wk_arg_0) #6
+  ret i32 0",load-only; not executed

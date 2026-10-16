@@ -1,0 +1,2 @@
+stage,failure,fix,execution
+host C++ build,instructions() iterator lacked its declaring header,include llvm/IR/InstIterator.h,none; compilation stopped

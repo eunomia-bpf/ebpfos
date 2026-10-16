@@ -1,0 +1,5 @@
+kind,originals,old_proof,old_checked,proof,checked
+boot initstub wrappers,8,2,3,2,3
+scheduler logic and initialization,604,101,197,102,199
+trace-forwarding wrappers,42,3,42,3,42
+tracepoint/perf instrumentation,173,44,44,44,44

@@ -1,0 +1,14 @@
+arm,reference,function,argument,before_tags,after_tags,before_pointee,after_pointee
+both,old,__schedule_bug,0,,arg:trusted;arg:nullable,task_struct,task_struct
+both,old,__migrate_task,0,,arg:trusted;arg:nullable,rq,rq
+both,old,rt_mutex_setprio,1,,arg:trusted;arg:nullable,task_struct,task_struct
+both,old,switched_to_fair,0,,arg:trusted;arg:nullable,rq,rq
+both,old,prio_changed_fair,0,,arg:trusted;arg:nullable,rq,rq
+both,old,sched_idle_set_state,0,,arg:trusted;arg:nullable,cpuidle_state,cpuidle_state
+both,old,find_lock_lowest_rq,0,,arg:trusted;arg:nullable,task_struct,task_struct
+both,old,task_woken_rt,0,,arg:trusted;arg:nullable,rq,rq
+both,old,wakeup_preempt_dl,0,,arg:trusted;arg:nullable,rq,rq
+both,old,task_woken_dl,0,,arg:trusted;arg:nullable,rq,rq
+both,old,find_lock_later_rq,0,,arg:trusted;arg:nullable,task_struct,task_struct
+both,old,push_dl_task,0,,arg:trusted;arg:nullable,rq,rq
+proof,both,switched_to_fair,1,arg:untrusted,arg:trusted;arg:nullable,task_struct,task_struct

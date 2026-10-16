@@ -1,0 +1,51 @@
+arm,load_id,function,raw_function,subprogram,verdict,message,instruction
+producer,4098,push_dl_task,__wk_btf_707573685f646c5f7461736b,1,rejected,R1 invalid mem access 'scalar',19
+producer,4077,find_lock_later_rq,__wk_btf_66696e645f6c6f636b5f6c617465725f7271,1,rejected,R1 must be referenced or trusted,40
+producer,4073,task_woken_dl,__wk_btf_7461736b5f776f6b656e5f646c,1,rejected,R1 invalid mem access 'scalar',17
+producer,4025,task_woken_rt,__wk_btf_7461736b5f776f6b656e5f7274,1,rejected,R1 invalid mem access 'scalar',17
+producer,4066,wakeup_preempt_dl,__wk_btf_77616b6575705f707265656d70745f646c,1,rejected,R9 invalid mem access 'scalar',54
+producer,4014,find_lock_lowest_rq,__wk_btf_66696e645f6c6f636b5f6c6f776573745f7271,1,rejected,R1 must be referenced or trusted,37
+producer,3998,sched_idle_set_state,__wk_btf_73636865645f69646c655f7365745f7374617465,1,rejected,pointer store: stored value is not a BTF pointer,12
+producer,3907,prio_changed_fair,__wk_btf_7072696f5f6368616e6765645f66616972,1,rejected,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",24
+producer,3906,switched_to_fair,__wk_btf_73776974636865645f746f5f66616972,1,rejected,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",27
+producer,3767,__migrate_task,__wk_btf_5f5f6d6967726174655f7461736b,1,rejected,R1 invalid mem access 'scalar',94
+producer,3852,rt_mutex_setprio,__wk_btf_72745f6d757465785f7365747072696f,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),31
+producer,3761,__schedule_bug,__wk_btf_5f5f7363686564756c655f627567,1,rejected,Possibly NULL pointer passed to trusted arg2,43
+contract,4098,push_dl_task,__wk_btf_707573685f646c5f7461736b,1,rejected,R6 invalid mem access 'scalar',24
+contract,4073,task_woken_dl,__wk_btf_7461736b5f776f6b656e5f646c,1,rejected,arg#0 fixed memory cannot erase typed write authority,37
+contract,4077,find_lock_later_rq,__wk_btf_66696e645f6c6f636b5f6c617465725f7271,1,rejected,R1 must be referenced or trusted,41
+contract,4066,wakeup_preempt_dl,__wk_btf_77616b6575705f707265656d70745f646c,1,rejected,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)",101
+contract,4025,task_woken_rt,__wk_btf_7461736b5f776f6b656e5f7274,1,admitted,,
+contract,4025,push_rt_task,__wk_btf_707573685f72745f7461736b,2,rejected,R6 invalid mem access 'scalar',58
+contract,4014,find_lock_lowest_rq,__wk_btf_66696e645f6c6f636b5f6c6f776573745f7271,1,rejected,R1 must be referenced or trusted,38
+contract,3998,sched_idle_set_state,__wk_btf_73636865645f69646c655f7365745f7374617465,1,admitted,,
+contract,3907,prio_changed_fair,__wk_btf_7072696f5f6368616e6765645f66616972,1,rejected,arg#1 fixed memory cannot erase typed write authority,30
+contract,3906,switched_to_fair,__wk_btf_73776974636865645f746f5f66616972,1,rejected,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",30
+contract,3852,rt_mutex_setprio,__wk_btf_72745f6d757465785f7365747072696f,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),30
+contract,3767,__migrate_task,__wk_btf_5f5f6d6967726174655f7461736b,1,rejected,R1 invalid mem access 'scalar',96
+contract,3761,__schedule_bug,__wk_btf_5f5f7363686564756c655f627567,1,rejected,Possibly NULL pointer passed to trusted arg2,43
+both,4098,push_dl_task,__wk_btf_707573685f646c5f7461736b,1,rejected,R6 invalid mem access 'scalar',24
+both,4073,task_woken_dl,__wk_btf_7461736b5f776f6b656e5f646c,1,rejected,arg#0 fixed memory cannot erase typed write authority,37
+both,4077,find_lock_later_rq,__wk_btf_66696e645f6c6f636b5f6c617465725f7271,1,rejected,R1 must be referenced or trusted,41
+both,4025,task_woken_rt,__wk_btf_7461736b5f776f6b656e5f7274,1,admitted,,
+both,4025,push_rt_task,__wk_btf_707573685f72745f7461736b,2,rejected,R6 invalid mem access 'scalar',58
+both,4066,wakeup_preempt_dl,__wk_btf_77616b6575705f707265656d70745f646c,1,rejected,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)",101
+both,4014,find_lock_lowest_rq,__wk_btf_66696e645f6c6f636b5f6c6f776573745f7271,1,rejected,R1 must be referenced or trusted,38
+both,3998,sched_idle_set_state,__wk_btf_73636865645f69646c655f7365745f7374617465,1,admitted,,
+both,3907,prio_changed_fair,__wk_btf_7072696f5f6368616e6765645f66616972,1,rejected,arg#1 fixed memory cannot erase typed write authority,30
+both,3906,switched_to_fair,__wk_btf_73776974636865645f746f5f66616972,1,rejected,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",30
+both,3852,rt_mutex_setprio,__wk_btf_72745f6d757465785f7365747072696f,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),30
+both,3767,__migrate_task,__wk_btf_5f5f6d6967726174655f7461736b,1,rejected,R1 invalid mem access 'scalar',96
+both,3761,__schedule_bug,__wk_btf_5f5f7363686564756c655f627567,1,rejected,Possibly NULL pointer passed to trusted arg2,43
+proof,4098,push_dl_task,__wk_btf_707573685f646c5f7461736b,1,rejected,R8 invalid mem access 'trusted_ptr_or_null_',15
+proof,4073,task_woken_dl,__wk_btf_7461736b5f776f6b656e5f646c,1,rejected,R6 invalid mem access 'trusted_ptr_or_null_',13
+proof,4077,find_lock_later_rq,__wk_btf_66696e645f6c6f636b5f6c617465725f7271,1,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",12
+proof,4025,task_woken_rt,__wk_btf_7461736b5f776f6b656e5f7274,1,rejected,R6 invalid mem access 'trusted_ptr_or_null_',13
+proof,4066,wakeup_preempt_dl,__wk_btf_77616b6575705f707265656d70745f646c,1,rejected,R6 invalid mem access 'trusted_ptr_or_null_',32
+proof,4014,find_lock_lowest_rq,__wk_btf_66696e645f6c6f636b5f6c6f776573745f7271,1,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",12
+proof,3998,sched_idle_set_state,__wk_btf_73636865645f69646c655f7365745f7374617465,1,admitted,,
+proof,3852,rt_mutex_setprio,__wk_btf_72745f6d757465785f7365747072696f,1,rejected,R7 invalid mem access 'trusted_ptr_or_null_',8
+proof,3907,prio_changed_fair,__wk_btf_7072696f5f6368616e6765645f66616972,1,rejected,R1 invalid mem access 'trusted_ptr_or_null_',17
+proof,3906,switched_to_fair,__wk_btf_73776974636865645f746f5f66616972,1,rejected,R7 invalid mem access 'trusted_ptr_or_null_',12
+proof,3767,__migrate_task,__wk_btf_5f5f6d6967726174655f7461736b,1,rejected,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",42
+proof,3761,__schedule_bug,__wk_btf_5f5f7363686564756c655f627567,1,rejected,R6 invalid mem access 'trusted_ptr_or_null_',11

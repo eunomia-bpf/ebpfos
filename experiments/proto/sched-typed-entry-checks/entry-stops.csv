@@ -1,0 +1,23 @@
+cause,functions
+load stopped before this body: libbpf: failed to find BTF for extern '__schedule' section: -2,29
+load stopped before this body: libbpf: failed to find BTF for extern 'enqueue_task_dl' section: -2,29
+load stopped before this body: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,25
+component unit ABI mismatch: __sched_setscheduler,15
+load stopped before this body: arg#0 fixed memory cannot erase typed write authority,11
+"load stopped before this body: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",7
+load stopped before this body: libbpf: failed to find BTF for extern 'set_rq_offline' section: -2,6
+load stopped before this body: arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,4
+load stopped before this body: arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,4
+load stopped before this body: libbpf: failed to find BTF for extern 'replenish_dl_entity' section: -2,4
+load stopped before this body: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,4
+load stopped before this body: arg#3 reference type('UNKNOWN ') size cannot be determined: -22,3
+load stopped before this body: libbpf: failed to find BTF for extern 'sched_balance_rq' section: -2,2
+load stopped before this body: libbpf: failed to find BTF for extern 'do_idle' section: -2,2
+load stopped before this body: libbpf: failed to find BTF for extern 'housekeeping_setup' section: -2,2
+load stopped before this body: arg#4 reference type('UNKNOWN ') size cannot be determined: -22,2
+load stopped before this body: arg#1 fixed memory cannot erase typed write authority,1
+load stopped before this body: libbpf: failed to find BTF for extern 'sched_show_task' section: -2,1
+load stopped before this body: libbpf: failed to find BTF for extern 'set_rq_online' section: -2,1
+"load stopped before this body: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1
+load stopped before this body: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+load stopped before this body: libbpf: failed to find BTF for extern 'sched_clock_init_late' section: -2,1

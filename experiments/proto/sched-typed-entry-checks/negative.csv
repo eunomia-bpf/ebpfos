@@ -1,0 +1,3 @@
+id,function,rc,caller_refused_before_body,cause,scope,raw
+3998,sched_idle_set_state,-13,True,R1 map_value cannot satisfy checked typed kernel-object argument,same nominal record size and BTF layout; no origin or lifetime,results/proto-sched-typed-entry-checks-20261016-01/negative/kvm/0.tar.gz
+4025,task_woken_rt,-13,True,R1 map_value cannot satisfy checked typed kernel-object argument,same nominal record size and BTF layout; no origin or lifetime,results/proto-sched-typed-entry-checks-20261016-01/negative/kvm/0.tar.gz

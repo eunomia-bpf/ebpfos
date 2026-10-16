@@ -1,0 +1,5 @@
+form,originals,compiled,admitted,rejected,not_checked,not_compiled,new_real_entries,scope
+recorded proof control,827,778,150,473,155,49,0,independent named body checks; typed root preconditions and caller changes kept separate
+recorded explicit checks,827,778,286,337,155,49,0,independent named body checks; typed root preconditions and caller changes kept separate
+proof plus checked typed entries,827,778,151,484,143,49,0,independent named body checks; typed root preconditions and caller changes kept separate
+explicit checks plus checked typed entries,827,778,288,347,143,49,0,independent named body checks; typed root preconditions and caller changes kept separate

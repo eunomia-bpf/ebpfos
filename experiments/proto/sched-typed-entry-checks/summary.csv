@@ -1,0 +1,6 @@
+arm,selected,preparation_failures,fresh_loads,complete_programs,admitted,rejected,not_checked
+old,20,0,20,0,0,0,20
+producer,20,0,20,0,0,12,8
+contract,20,0,20,1,2,10,8
+both,20,0,20,1,2,10,8
+proof,20,0,20,1,1,11,8
