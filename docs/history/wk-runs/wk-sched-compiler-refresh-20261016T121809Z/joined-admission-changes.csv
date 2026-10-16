@@ -1,0 +1,16 @@
+function,change,kind
+complete,gain,scheduler logic and initialization
+complete_on_current_cpu,gain,scheduler logic and initialization
+dequeue_task_fair,gain,scheduler logic and initialization
+swake_up_all_locked,gain,scheduler logic and initialization
+task_cputime_adjusted,gain,scheduler logic and initialization
+update_deadline,gain,scheduler logic and initialization
+wait_for_completion,gain,scheduler logic and initialization
+wait_for_completion_interruptible,gain,scheduler logic and initialization
+wait_for_completion_interruptible_timeout,gain,scheduler logic and initialization
+wait_for_completion_io,gain,scheduler logic and initialization
+wait_for_completion_io_timeout,gain,scheduler logic and initialization
+wait_for_completion_killable,gain,scheduler logic and initialization
+wait_for_completion_killable_timeout,gain,scheduler logic and initialization
+wait_for_completion_state,gain,scheduler logic and initialization
+wait_for_completion_timeout,gain,scheduler logic and initialization
