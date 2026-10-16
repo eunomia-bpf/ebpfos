@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_debug_types.h"
+#include "../compiler_functions.h"
 #include "../idioms/percpu_area_types.h"
 #include "declarations.h"
 #include "call_witness.h"
@@ -226,6 +227,7 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
       forward=Function::Create(FunctionType::get(call->getType(),parameters,false),GlobalValue::ExternalLinkage,name,module);
       forward->setCallingConv(native->getCallingConv());forward->setSection(".text");
       forward->addFnAttr(Attribute::NoInline);
+      forward->addFnAttr(ebpfos::UnitLocalFunction);
       auto *scope=debug.createFunction(file,name,name,file,1,signature,1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
       scope->replaceUnit(unit);forward->setSubprogram(scope);
       auto tags=debug.getOrCreateArray({MDTuple::get(module.getContext(),{

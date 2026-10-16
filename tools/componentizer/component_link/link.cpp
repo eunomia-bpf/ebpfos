@@ -29,6 +29,7 @@
 #include "import_abi.h"
 #include "code_dependencies.h"
 #include "../linker_data_aliases.h"
+#include "../compiler_functions.h"
 #include "../../ownership/btf_model.h"
 #include <bpf/libbpf.h>
 #include <fstream>
@@ -653,6 +654,10 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     // no generated intermediate source, IR text parser or ELF patching.
     pipeline.run(*unit, modules);
     modules.clear();
+    if(CompiledUnits) {
+      unsigned scoped=ebpfos::scopeCompilerFunctions(*unit,symbol,members);
+      if(scoped)outs()<<"unit_functions "<<symbol<<' '<<scoped<<'\n';
+    }
     return unit;
   };
   // Keep streaming ordinary units. Only an actual declaration conflict reads

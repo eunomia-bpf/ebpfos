@@ -1,0 +1,5 @@
+variant,function,btf_linkage,tag
+b,forwarder.unit.726F6F745F61,1,arg:trusted
+b,forwarder.unit.726F6F745F62,1,arg:trusted
+untrusted,forwarder.unit.726F6F745F61,1,arg:trusted
+untrusted,forwarder.unit.726F6F745F62,1,arg:untrusted
