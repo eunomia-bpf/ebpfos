@@ -53,3 +53,5 @@ Two host setup refusals are retained: an orchestration pass-name typo and an
 incorrect initial runner import location. Neither is an admission result.
 Per-source hits, return/state differentials, failed individual differentials
 and per-call costs remain unmeasured; zero timing samples were collected.
+
+After the [resident-preserving successor](resident-refusal-analysis.md) pushed, its [inventory](resident-refusal-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.

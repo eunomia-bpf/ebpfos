@@ -92,3 +92,5 @@ loaded compiled graphs retain their existing imports until explicitly relinked;
 this step does not rewrite their local copies or claim a complete scheduler.
 
 After the254-entry result/CSV push, removed228015335 logical bytes across2492 files: finished ready254 scratch and superseded230 stability-run verifier/transport bulk. All254 current triples, latest complete KVM/code, exact incoming/compiler controls, prior JIT/export dumps and open failure handoffs remain. Two RT build roots remain for active shared inputs. [Removal inventory](ready254-data/retirement.csv).
+
+After the [resident-preserving successor](resident-refusal-analysis.md) pushed, its [inventory](resident-refusal-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.

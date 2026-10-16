@@ -90,3 +90,5 @@ output are retained. The operational controller is
 An initial host extraction used WK's expanded1,057-member source list and
 reported66 members; it was discarded and rerun with the frozen canonical1,012
 path cohort, restoring65. This was extraction drift, not new execution coverage.
+
+After this result/CSV push, removed532737565 logical bytes across5670 files: both finished RT scratch leaves and pushed prior ready254/rejected-inline verifier/transport bulk. All254 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](resident-refusal-data/retirement.csv).
