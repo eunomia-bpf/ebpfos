@@ -1,0 +1,6 @@
+run,error_returns,fixed_offsets,function,instructions,ordinary_stores,original_operation_operands_preserved,range_branches,switch_cases
+initial,0,10,counter_before,10,0,True,0,9
+initial,1,10,counter_after,10,0,True,0,10
+comparison,0,10,counter_before,10,0,True,0,9
+comparison,1,10,counter_after,10,0,True,0,10
+comparison,1,10,counter_guard,10,0,True,1,9

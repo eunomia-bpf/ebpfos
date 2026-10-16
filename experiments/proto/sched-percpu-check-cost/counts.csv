@@ -1,0 +1,2 @@
+originals,compiled,admitted,rejected,not_reached,uncompiled,new_body_admissions,source,scope
+827,778,283,337,158,49,0,sched-percpu-array-checks/counts.csv,retained complete cut; this step only measures fixtures
