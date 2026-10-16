@@ -1,0 +1,4 @@
+path,paths,allocated_regular_bytes,active_readers,published_analysis_commit
+/workspaces/repository/results/p-callback-bulk-20261016,109,8781824,0,069b6c663bf0e2e15b8e1bc472c03e93e213e2d6
+/tmp/p-callback-bulk-20261016,1665,245985280,0,069b6c663bf0e2e15b8e1bc472c03e93e213e2d6
+/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/image/vmlinux.unstripped,1,69869568,0,069b6c663bf0e2e15b8e1bc472c03e93e213e2d6
