@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def main():
-    source = (ROOT / 'kernel/kernel/ebpfos/function_entries.c').read_text()
+    source = (ROOT / 'kernel/kernel/ebpfos/function_contract.h').read_text()
     comparator = source[source.index('static bool cell_layout('):
                         source.index('static bool cell_callable(')]
     native = r'''

@@ -1,0 +1,3 @@
+form,function,function_btf_id,proto_btf_id,result_btf_id,result_kind,result_name,result_bytes,pointee_btf_id,pointee_kind,pointee_name,pointee_bytes
+native,pick_next_entity,63741,21489,4978,2,,8,67135,4,sched_entity,256
+compiled,pick_next_entity,395,393,394,1,__ebpfos_address_result,8,0,0,void,0

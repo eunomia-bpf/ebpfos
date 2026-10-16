@@ -43,3 +43,15 @@ selected roots before cleanup retains them, while actual reader callees remain
 available. The corrected check avoids a duplicate early type stage. All failed
 and final artifacts remain compressed; these are diagnostic repairs, not
 additional production rules or whole-image admission gains.
+
+The October16 [RT276 readback](../../experiments/rt-live/ready276-analysis.md)
+first stops the existing emitted-entry ABI fixture with ValueError before any
+case: the comparator moved from function_entries.c to function_contract.h.
+Changing only the fixture source path restores all19 controls, including
+erased and unknown pointer-result refusals. The actual loaded image's type
+comparator equals the tested slice; this still does not establish pointer-result
+activation, which has separate emitted-representation, replace-interface and
+global-verifier restrictions. [Controls](../../experiments/rt-live/ready276-data/abi-controls.csv),
+[boundary](../../experiments/rt-live/ready276-data/pointer-boundary.csv). Original
+host failure and repaired output remain in results/rt-ready276-20261016-01/;
+no verifier relaxation or extra KVM claim follows from this fixture repair.

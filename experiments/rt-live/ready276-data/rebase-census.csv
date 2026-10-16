@@ -1,0 +1,3 @@
+function,module,handoff_text_bytes,rebased_text_bytes,text_identical,authority_identical
+entity_eligible,kernel/sched,744,744,True,True
+task_cputime_adjusted,kernel/sched,1136,1136,True,True
