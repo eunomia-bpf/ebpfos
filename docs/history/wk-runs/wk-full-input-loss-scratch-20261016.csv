@@ -1,7 +1,16 @@
 metric,value,status
-allocated_bytes,17601368064,planned; not removed
-directories,9327,planned; not removed
-logical_bytes,17439914199,planned; not removed
-regular_files,57101,planned; not removed
-symlinks,0,planned; not removed
+allocated_bytes,17601368064,removed after pushed plan
+directories,9327,removed after pushed plan
+logical_bytes,17439914199,removed after pushed plan
+regular_files,57101,removed after pushed plan
+symlinks,0,removed after pushed plan
 active_open_readers,0,checked
+compile_zip_full_CRC,passed,actual readback
+elapsed_seconds,9.210213582031429,actual readback
+filesystem_free_bytes_before,16062615552,actual readback
+filesystem_free_bytes_after,33685118976,actual readback
+retained_compiler_rows,22812,actual readback
+retained_terminal_objects,18166,actual readback
+retained_ready_load_objects,6031,actual readback
+source_path_absent,True,actual readback
+quarantine_absent,True,actual readback
