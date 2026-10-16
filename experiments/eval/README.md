@@ -21,6 +21,13 @@ estimate. Fork/COW is outside loop timing here; the earlier one-allocation
 result is not a directly comparable pool-size control. No new policy, kernel,
 product-runtime, verifier/JIT, authority or budget change; no whole-image batch.
 [Runner](pool_run.py), [reader](pool_report.py). The five RQs stay unchanged.
+
+After result commit `eb81801eb` reached origin/main, cleanup archived and
+byte-checked 239 exact input files from all six guest trees, then removed only
+`.build/ev-eval-20261016-27` (251 regular files, 135,044,333 logical bytes).
+Raw outputs, build sources, component/tool archives and borrowed images/SDKs
+remain. The reader reproduces all 21 CSVs and its JSON summary after cleanup.
+[Cleanup extract](pool-cleanup.csv).
 <!-- pool-end -->
 
 <!-- proc-begin -->
