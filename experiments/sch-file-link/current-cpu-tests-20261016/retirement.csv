@@ -1,0 +1,2 @@
+path,files,logical_bytes,allocated_file_bytes,evidence_commit,remote_contains_commit,full_crc_readbacks,all_file_contents_compared,actual_image_archive_hashes_match,raw_results_retained,remaining_SCH_build_trees
+.build/sch-current-cpu-20261016-11,1938,346229142,350478336,350ffa2a392a2564e61a51778197acc593ac9995,1,2,1,1,1,0
