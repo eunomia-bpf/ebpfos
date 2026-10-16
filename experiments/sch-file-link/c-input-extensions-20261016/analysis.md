@@ -89,5 +89,8 @@ published SC/P images are not adopted or summed here.
 
 [Archive readback](archives.csv) retains the complete compiler, preparation and
 runtime/recipes. Stable279 verified-entry triples and the separate50 unverified
-provider triples remain unchanged. One owned build awaits post-push retirement.
+provider triples remain unchanged. After `042d04310` was pushed, all three archives passed a second full readback
+and the owned build was removed. All987 stable artifact paths remain
+(837 for279 verified entries;150 for50 unverified providers). Zero SCH build
+trees remain. [Retirement](retirement.csv).
 Raw and borrowed evidence remain. [Initial diagnostic attempts](diagnostics.csv).
