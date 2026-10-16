@@ -12,11 +12,14 @@ using namespace ebpfos;
 struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false; };
 int main(int argc,char **argv) {
   bool freshStorage=argc==5 && llvm::StringRef(argv[4])=="--fresh-storage";
-  if(argc!=4 && !freshStorage)return 2;
+  bool retainedStorage=argc==5 && llvm::StringRef(argv[4])=="--retained-storage";
+  if(argc!=4 && !freshStorage && !retainedStorage)return 2;
   // Fresh detached BTF has not yet been attached to the ELF. Complete it
   // against that actual ELF, then finalize before any numeric ID is resolved.
-  // Retained-image mode keeps its existing IDs and invocation unchanged.
-  BTF old(freshStorage?argv[2]:argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
+  // The legacy attached-image invocation remains unchanged.
+  // Both link paths consume the new machine ELF for allocation identity.
+  // Retained metadata keeps its original numeric IDs, including prototypes.
+  BTF old(freshStorage || retainedStorage?argv[2]:argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
   unsigned total=btf__type_cnt(old.data),size;
   const void *raw=btf__raw_data(old.data,&size);
   btf *combined=btf__new(raw,size);if(libbpf_get_error(combined))return 4;
@@ -37,10 +40,21 @@ int main(int argc,char **argv) {
     if(section.rfind(".init",0)==0 || section.rfind(".exit",0)==0 ||
         section.rfind(".tdata",0)==0 || section.rfind(".tbss",0)==0 ||
         section.find("percpu")!=std::string::npos)continue;
-    auto sections=old.find(BTF_KIND_DATASEC,section);if(sections.size()!=1)continue;
+    auto sections=old.find(BTF_KIND_DATASEC,section);
+    if(sections.size()!=1) {
+      if(retainedStorage) {
+        fprintf(stderr,"ambiguous retained section %s\n",section.c_str());return 7;
+      }
+      continue;
+    }
     unsigned sec=sections.front();auto *oldArea=old.type(sec);
     uint64_t extent;
-    if(!locals.sectionExtent(section,extent) || extent>UINT32_MAX)continue;
+    if(!locals.sectionExtent(section,extent) || extent>UINT32_MAX) {
+      if(retainedStorage && btf_vlen(oldArea)) {
+        fprintf(stderr,"unresolved retained section %s\n",section.c_str());return 7;
+      }
+      continue;
+    }
     // Section coordinates are link output, not part of a nominal type ABI.
     // Rebase every retained allocation by exact symbol and extent before
     // admitting new descriptions; never guess a displacement or resize one.
@@ -55,7 +69,14 @@ int main(int argc,char **argv) {
     std::sort(live.begin(),live.end(),[](auto a,auto b){return a.offset<b.offset;});
     for(unsigned k=1;k<live.size();++k)
       if(uint64_t(live[k-1].offset)+live[k-1].size>live[k].offset)valid=false;
-    if(!valid)continue;
+    if(!valid) {
+      // A retained link must never publish old coordinates when an existing
+      // persistent allocation cannot be identified in the new machine ELF.
+      if(retainedStorage) {
+        fprintf(stderr,"unresolved retained allocation in section %s\n",section.c_str());return 7;
+      }
+      continue;
+    }
     retained[sec]=std::move(live);extents[sec]=extent;
     for(unsigned j=0;j<btf_vlen(area);++j) {
       auto c=btf_var_secinfos(area)[j];auto *var=fresh.type(c.type);

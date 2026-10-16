@@ -1,0 +1,17 @@
+case,arm,typed_bindings,bodies_equal,executed
+poc,before,0,7,False
+poc,after,6,7,False
+no-debug,before,0,7,False
+no-debug,after,0,7,False
+alias,before,0,7,False
+alias,after,5,7,False
+init,before,0,7,False
+init,after,5,7,False
+sign,before,0,7,False
+sign,after,2,7,False
+type-contract,before,0,7,False
+type-contract,after,2,7,False
+field-contract,before,0,7,False
+field-contract,after,5,7,False
+duplicate-records,before,0,7,False
+duplicate-records,after,6,7,False

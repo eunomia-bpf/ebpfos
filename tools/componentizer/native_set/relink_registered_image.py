@@ -32,15 +32,16 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
         command = (repr([str(encoder)]) + " + [args[-1], target] + " +
                    repr(["--typed-storage"] if typed_globals else []))
     if storage_completer is not None:
-        if btf_source is not None or not typed_globals:
-            raise ValueError("fresh storage completion requires fresh typed globals")
+        if not typed_globals:
+            raise ValueError("storage completion requires typed globals")
+        mode = '--retained-storage' if btf_source is not None else '--fresh-storage'
         return prefix + ("if target:\n"
             "    result = subprocess.run(" + command + ")\n"
             "    if result.returncode: raise SystemExit(result.returncode)\n"
             "    from pathlib import Path\n"
             "    temporary = target + '.complete'\n"
             "    result = subprocess.run(" + repr([str(storage_completer)]) +
-            " + [args[-1], target, temporary, '--fresh-storage'])\n"
+            " + [args[-1], target, temporary, " + repr(mode) + "])\n"
             "    if result.returncode: raise SystemExit(result.returncode)\n"
             "    Path(temporary).replace(target)\n")
     return prefix + "if target: raise SystemExit(subprocess.call(" + command + "))\n"
@@ -279,7 +280,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         Path(__file__).resolve().with_name(encoder_source),
         "-l:libbpf.so.1", "-lelf", "-lz", *(["-ldw"] if args.storage_btf else []), "-o", global_vars])
     storage_completer = None
-    if args.btf_source is None and args.typed_globals:
+    if args.typed_globals:
         storage_completer = output / "native-resolver/complete-global-vars"
         storage_flags = shlex.split(subprocess.check_output(
             ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object", "--link-shared"],

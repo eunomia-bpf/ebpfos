@@ -1,0 +1,3 @@
+scope,source_symbol,status,storage,storage_view,symbol,value,var
+scheduler,off.24409,typed kernel symbol,74501,True,off.24588,56991,74207
+do_idle,off.24409,typed kernel symbol,74501,True,off.24588,56991,74207
