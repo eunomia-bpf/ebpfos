@@ -122,5 +122,8 @@ The stable `current-functions.json.gz` preserves278 prior artifact triples and
 adds `update_deadline`, for279 verified linked/restored bindings. Separately,
 `compiled-providers.json.gz` contains40 stable **unverified** body triples,
 without native entry sites. RT can consume the verified binding immediately;
-the latter manifest only supplies ordinary checked compiled imports. One owned
-build awaits post-push retirement; borrowed and raw evidence remain.
+the latter manifest only supplies ordinary checked compiled imports. After feature commit `581e444ce` was pushed, all three archives passed a
+second full readback and the owned build was removed. All957 stable artifact
+paths remain:837 for279 verified entries and120 for40 unverified providers.
+Zero SCH build trees remain. Borrowed and raw evidence remain.
+[Retirement](retirement.csv).
