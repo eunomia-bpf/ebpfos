@@ -66,5 +66,8 @@ per-call cost is claimed. No whole-image batch runs.
 
 [Archives](archives.csv) retain frozen sources/headers/tools, inputs/intermediates
 and recipes after full readback. Stable279 verified-entry triples and40 separate
-unverified providers remain unchanged outside the build. One owned build awaits
-post-push retirement; raw and borrowed evidence remain.
+unverified providers remain unchanged outside the build. After `348254d3a` was pushed, all three archives passed a second full
+readback and the owned build was removed. All957 stable artifact paths remain
+(837 for279 previously verified entries;120 for40 unverified providers).
+Zero SCH build trees remain. Raw and borrowed evidence remain.
+[Retirement](retirement.csv).
