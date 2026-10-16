@@ -15,6 +15,7 @@
 #include <signal.h>
 #include <set>
 #include <map>
+#include <tuple>
 #include <memory>
 #include <cerrno>
 #include "function_entries.h"
@@ -95,10 +96,11 @@ int main(int argc,char **argv){
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns\n";
+ std::ofstream versions("/output/versions.csv");versions<<"module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects\n";
  std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched\n";
  std::ofstream progress("/output/progress.csv");progress<<"wave,new_functions,total_functions,active_waves\n";
  Loaded resolver;rt_entry_request probe{};std::vector<Candidate> ready;std::vector<std::unique_ptr<Wave>> waves;
- std::set<std::string> resident;std::set<std::pair<std::string,std::string>> attempted;std::vector<size_t> pending;
+ std::set<std::string> resident;std::set<std::tuple<std::string,std::string,std::string,std::string,std::string>> attempted;std::vector<size_t> pending;
  unsigned admitted=0,load_failures=0,cold_failures=0,duplicates=0;int errors=0;bool child_reaped=false;int status=0;
  unlink("/tmp/rt-stop");unlink("/tmp/rt-final-block");marker("/tmp/rt-active",0);
  pid_t child=fork();if(child<0)return 2;
@@ -144,13 +146,21 @@ int main(int argc,char **argv){
     auto *row=item.getAsObject();if(!row||row->getString("status")!="emitted")continue;
     auto name=row->getString("function"),module=row->getString("module"),object=row->getString("object"),table=row->getString("fields");
     if(!name||!module||!object||!table){++errors;break;}
+    auto nextObject=row->getString("next_object"),nextTable=row->getString("next_fields");
+    if((row->get("next_object")||row->get("next_fields"))&&(!nextObject||!nextTable)){++errors;break;}
+    std::string secondObject=nextObject?nextObject->str():object->str(),secondTable=nextTable?nextTable->str():table->str();
     if(resident.count(name->str())){++duplicates;continue;}
-    if(!attempted.insert({name->str(),object->str()}).second)continue;
+    if(!attempted.insert({name->str(),object->str(),table->str(),secondObject,secondTable}).second)continue;
     Candidate c{};c.name=name->str();c.module=module->str();std::string prefix="/output/"+c.name;
-    c.first=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-first");c.second=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-second");int rc=c.first.rc?c.first.rc:c.second.rc;
+    c.first=load(object->str().c_str(),c.name.c_str(),table->str().c_str(),prefix+"-first");c.second=load(secondObject.c_str(),c.name.c_str(),secondTable.c_str(),prefix+"-second");int rc=c.first.rc?c.first.rc:c.second.rc;
     if(rc)++load_failures;
     else{++admitted;int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC);
-     if(nid<=0||id<=0)rc=-2;else{c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(c.second.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;rc=request(resolver,probe,journal,"resolve-"+c.name);
+     int nextId=btf__find_by_name_kind(bpf_object__btf(c.second.object),c.name.c_str(),BTF_KIND_FUNC);
+     versions<<c.module<<','<<c.name<<','<<object->str()<<','<<secondObject<<','<<table->str()<<','<<secondTable<<','<<id<<','<<nextId<<','<<(object->str()!=secondObject)<<'\n';versions.flush();
+     // The existing cold L1 pair interface has one compiled BTF ID. Never
+     // treat a different second-object ordinal as the intended export.
+     if(nid<=0||id<=0||nextId<=0)rc=-2;
+     else if(id!=nextId)rc=-EOPNOTSUPP;else{c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(c.second.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;rc=request(resolver,probe,journal,"resolve-"+c.name);
       if(!rc){c.first_target=target(c.first,id,prefix+"-first");c.second_target=target(c.second,id,prefix+"-second");probe.operation=3;rc=request(resolver,probe,journal,"release-cold-"+c.name);if(!c.first_target||!c.second_target)rc=-2;}}
      if(rc)++cold_failures;
     }

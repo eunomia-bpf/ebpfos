@@ -1,0 +1,5 @@
+arm,complete_blocks,full182_cohort_blocks,all_complete_bodies_equal_native,partial_tail_bytes
+native,2,0,True,0
+compiled,20,2,True,0
+failure,20,0,True,199
+invalid-pair/compiled,19,0,True,293

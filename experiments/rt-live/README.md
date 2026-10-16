@@ -1,5 +1,15 @@
 # Generic live function updates
 
+The current [on-demand scheduler arrival and distinct-version step](arrivals-analysis.md)
+links182 entries together (scheduler141 plus41 others). Manifest rows may carry
+`next_object` and `next_fields` together to prepare a distinct second version;
+the first and second objects each use their own authority table. The current
+L1 pair interface requires the named root's BTF ordinal to match in both
+objects. Existing same-object rows remain supported. Ten actual optimized
+versions switch in one KVM guest; unresolved arrivals retain native entries.
+Per-call costs and individual execution hits remain unmeasured. The following
+sections retain earlier experiments and their limits.
+
 The current target is [the complete scheduler module](module-analysis.md):
 all827 originals enter one source unit with its owned data/tables. The real
 compiler passes boundary and assembly lowering, then refuses328 unbound live

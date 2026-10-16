@@ -17,9 +17,10 @@ def main():
   data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
   for row in rows:
    if row['status']!='emitted':continue
-   for key,suffix in [('object','.o'),('fields','.tsv')]:
-    host=Path(row[key]).resolve();name=seen.setdefault((key,str(host)),str(len(seen))+suffix);files[name]=host;row[key]='/'+name
-  snapshots.append(rows);counts.append(len({(r['function'],r['object'])for r in rows if r['status']=='emitted'}))
+   for key,suffix in [('object','.o'),('fields','.tsv'),('next_object','.o'),('next_fields','.tsv')]:
+    if key not in row:continue
+    host=Path(row[key]).resolve();name=seen.setdefault(('object'if key.endswith('object')else'fields',str(host)),str(len(seen))+suffix);files[name]=host;row[key]='/'+name
+  snapshots.append(rows);counts.append(len({(r['function'],r['object'],r['fields'],r.get('next_object',r['object']),r.get('next_fields',r['fields']))for r in rows if r['status']=='emitted'}))
  for i,rows in enumerate(snapshots):
   target=w/f'snapshot{i}.json';target.write_text(json.dumps(rows));files[target.name]=target
  # Publish each complete snapshot atomically, after verdicts for its predecessor.

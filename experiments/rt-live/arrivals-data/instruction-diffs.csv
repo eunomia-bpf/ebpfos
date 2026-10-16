@@ -1,0 +1,90 @@
+root,function,change,first,second
+apic_ack_irq,apic_ack_irq,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+apic_ack_irq,apic_ack_irq,replace,je local+68,je local+59
+count_mounts,count_mounts,replace,jbe local+426,jbe local+399
+count_mounts,count_mounts,replace,jbe local+426,jbe local+399
+count_mounts,count_mounts,replace,je local+414,je local+387
+count_mounts,count_mounts,insert,,"mov    -0x8(%rbp),%edi; add    $0x1,%edi; mov    %edi,-0x8(%rbp)"
+count_mounts,count_mounts,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+count_mounts,count_mounts,delete,"mov    -0x8(%rbp),%edi; add    $0x1,%edi; mov    %edi,-0x8(%rbp)",
+count_mounts,count_mounts,replace,jne local+326,jne local+299
+count_mounts,count_mounts,replace,je local+390,je local+363
+count_mounts,count_mounts,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+count_mounts,count_mounts,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+count_mounts,count_mounts,replace,jne local+274,jne local+247
+count_mounts,count_mounts,replace,jne local+326,jne local+299
+count_mounts,count_mounts,replace,je local+322,je local+295
+count_mounts,count_mounts,replace,jne local+316,jne local+289
+count_mounts,count_mounts,replace,jmp local+324; jmp local+388; jmp local+210,jmp local+297; jmp local+361; jmp local+201
+count_mounts,count_mounts,replace,jne local+333,jne local+306
+count_mounts,count_mounts,replace,je local+390,je local+363
+count_mounts,count_mounts,replace,je local+378,je local+351
+count_mounts,count_mounts,replace,jne local+372,jne local+345
+count_mounts,count_mounts,replace,jmp local+380; jmp local+388,jmp local+353; jmp local+361
+count_mounts,count_mounts,replace,ja local+426,ja local+399
+group_balance_cpu,group_balance_cpu,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+group_balance_cpu,group_balance_cpu,replace,jne local+55,jne local+46
+group_balance_cpu,group_balance_cpu,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+group_balance_cpu,group_balance_cpu,replace,je local+101,je local+83
+i8042_aux_write,i8042_aux_write,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+i8042_aux_write,i8042_aux_write,replace,jne local+54,jne local+45
+i8042_aux_write,i8042_aux_write,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+i8042_aux_write,i8042_aux_write,replace,je local+106,je local+88
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+84,jne local+75
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+398,jne local+295
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+398,je local+295
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"mov    %rax,%r15","mov    %rax,%r14"
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"test   %r15,%r15; je local+294; mov    %r15,%rdi","test   %r14,%r14; je local+222; mov    %r14,%rdi"
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"je local+294; mov    %r15,%r14; add    $0x30,%r14; mov    %r14,%rdi; xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d","je local+222; mov    %r14,%r15; add    $0x30,%r15; mov    %r15,%rdi"
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,"cmp    %rax,%r14; je local+487; add    $0x38,%r15; mov    %r15,%rdi; xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d","cmp    %rax,%r15; je local+366; add    $0x38,%r14; mov    %r14,%rdi"
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+487,jne local+366
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+487,je local+366
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+487,je local+366
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+396,je local+293
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+487; jmp local+485,je local+366; jmp local+364
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+475,je local+354
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,jne local+475,jne local+354
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+487,je local+366
+is_mergeable_anon_vma,is_mergeable_anon_vma,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+487; jmp local+485,je local+366; jmp local+364
+is_mergeable_anon_vma,is_mergeable_anon_vma,replace,je local+487,je local+366
+pid_delete_dentry,pid_delete_dentry,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+pid_delete_dentry,pid_delete_dentry,replace,jne local+54,jne local+45
+pid_delete_dentry,pid_delete_dentry,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+pid_delete_dentry,pid_delete_dentry,replace,jne local+82,jne local+64
+pid_delete_dentry,pid_delete_dentry,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+pid_delete_dentry,pid_delete_dentry,replace,je local+118,je local+91
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,jne local+136,jne local+118
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,jne local+136,jne local+118
+recalc_sigpending_tsk,recalc_sigpending_tsk,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,jne local+102,jne local+93
+recalc_sigpending_tsk,recalc_sigpending_tsk,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+recalc_sigpending_tsk,recalc_sigpending_tsk,replace,je local+163,"je local+145; mov    $0x2,%esi"
+recalc_sigpending_tsk,recalc_sigpending_tsk,delete,"mov    $0x2,%esi",
+sd_degenerate,sd_degenerate,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+sd_degenerate,sd_degenerate,replace,ja local+180,ja local+144
+sd_degenerate,sd_degenerate,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+sd_degenerate,sd_degenerate,replace,je local+165,je local+129
+sd_degenerate,sd_degenerate,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+sd_degenerate,sd_degenerate,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+sd_degenerate,sd_degenerate,replace,jne local+180,jne local+144
+tracefs_d_revalidate,tracefs_d_revalidate,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+tracefs_d_revalidate,tracefs_d_revalidate,replace,je local+87,je local+69
+tracefs_d_revalidate,tracefs_d_revalidate,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,replace,jne local+237,jne local+210
+vfs_statx_path,vfs_statx_path,replace,jne local+136,jne local+127
+vfs_statx_path,vfs_statx_path,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,replace,jmp local+165,jmp local+147
+vfs_statx_path,vfs_statx_path,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,delete,"xor    %esi,%esi; xor    %edx,%edx; xor    %ecx,%ecx; xor    %r8d,%r8d",
+vfs_statx_path,vfs_statx_path,replace,jne local+222,jne local+195
