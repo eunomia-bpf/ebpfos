@@ -16,8 +16,17 @@ int main(int argc,char **argv) {
   // published debug signatures. An explicit boundary list also requests a
   // monotonic callable-catalog refresh using the same source/ABI/effect proof.
   // Without that list callable permissions stay intact; collisions refuse.
-  bool extend=(argc==7 || argc==8) && StringRef(argv[1])=="--extend";
+  bool extend=argc>=2 && StringRef(argv[1])=="--extend";
   if(extend){--argc;++argv;}
+  const char *nativeBtf=nullptr;
+  if(argc>=3 && StringRef(argv[1])=="--native-btf") {
+    nativeBtf=argv[2];argc-=2;argv+=2;
+  }
+  if((extend && argc!=6 && argc!=7) ||
+     (nativeBtf && argc>=2 && (StringRef(argv[1])=="--prototype-only" ||
+                              StringRef(argv[1])=="--retain-boundary"))) {
+    errs()<<"native BTF/extension options require the ordinary catalog interface\n";return 2;
+  }
   if(argc==4 && StringRef(argv[1])=="--prototype-only") {
     LLVMContext context;SMDiagnostic diagnostic;
     auto module=parseIRFile(argv[2],diagnostic,context);
@@ -68,11 +77,15 @@ int main(int argc,char **argv) {
     errs()<<"       native-function-catalog --retain-boundary PREOPT_IR BOUNDARY_DEF OUTPUT_BC\n";
     errs()<<"       native-function-catalog --prototype-only SOURCE_UNIT_IR OUTPUT_BC\n";
     errs()<<"       native-function-catalog --extend NATIVE_IR SOURCE_BTF OUTPUT_BC NEW_REQUESTS_JSON OUTPUT_DEF [BOUNDARY_DEF]\n";
+    errs()<<"       Prefix ordinary/--extend arguments with --native-btf NATIVE_BTF to prove callable membership against the native image; exports still use SOURCE_BTF.\n";
     return 2;
   }
   LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
   if(!module){diagnostic.print(argv[0],errs());return 1;}
   ebpfos::ImageTypes source(argv[2],module->getDataLayout());
+  std::unique_ptr<ebpfos::ImageTypes> nativeTypes;
+  if(nativeBtf)nativeTypes=std::make_unique<ebpfos::ImageTypes>(nativeBtf,module->getDataLayout());
+  auto &catalogTypes=nativeTypes ? *nativeTypes : source;
   std::set<std::string> restricted;
   json::Array privateSymbols;
   unsigned retained=0;
@@ -103,12 +116,12 @@ int main(int argc,char **argv) {
       auto *count=dyn_cast<ConstantInt>(module->getNamedGlobal("ebpfos_checked_native_function_count")->getInitializer());
       if(!count || count->getBitWidth()!=32)report_fatal_error("native catalog count ABI differs");
       auto before=count->getZExtValue();
-      auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,source,restricted,true);
+      auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,catalogTypes,restricted,true);
       report["previous_callable"]=before;report["callable"]=accepted;
       report["added_callable"]=accepted-before;report["refused"]=refused;
     }
   } else {
-    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,source,restricted);
+    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,catalogTypes,restricted);
     report["callable"]=accepted;report["refused"]=refused;
   }
   if(argc==7 && !extend)report["retained_native_entries"]=retained;

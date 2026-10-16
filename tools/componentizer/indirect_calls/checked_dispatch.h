@@ -203,6 +203,26 @@ struct CheckedDispatch {
     }
     return okay;
   }
+  // Callable membership describes the actual native definition. The BTF
+  // supplied here must describe that native unit; call-site witnesses and
+  // reference exports keep their separate original source descriptors.
+  static bool nativeCatalogCompatible(Function &f,ImageTypes &nativeTypes,
+      const std::set<std::string> &restricted={}) {
+    auto ids=nativeTypes.image.find(BTF_KIND_FUNC,f.getName());
+    auto *scope=f.getSubprogram();std::set<std::pair<unsigned,DIType *>> matched;
+    if(f.isDeclaration() || f.isIntrinsic() || restricted.count(f.getName().str()) || !scope || !scope->getType() ||
+       !scope->getAnnotations().empty() || f.getCallingConv()!=CallingConv::C ||
+       f.isVarArg() || f.getAddressSpace() || f.hasFnAttribute(Attribute::Naked) ||
+       f.hasAvailableExternallyLinkage() || f.isWeakForLinker() || ids.size()!=1 ||
+       !nativeABI(f,nativeTypes,nativeTypes.image.type(ids[0])->type) ||
+       !nativeTypes.describes(nativeTypes.image.type(ids[0])->type,scope->getType(),matched,true,true))return false;
+    auto tags=nativeTypes.image.storageDeclTags.find(ids[0]);
+    if(tags!=nativeTypes.image.storageDeclTags.end())for(auto &tag:tags->second)
+      // Registration alone adds no argument/effect contract. Boundary flags
+      // above and the L1 plain-call guard still reject acquire/release/etc.
+      if(std::get<0>(tag) || std::get<1>(tag)!=-1 || std::get<2>(tag)!="bpf_kfunc")return false;
+    return true;
+  }
   // This operates on P's actual native module, before its final link. A BTF
   // FUNC alone cannot prove the machine calling convention or live formals.
   // Taking only these checked C addresses also keeps their ABI live through
@@ -236,24 +256,8 @@ struct CheckedDispatch {
     SmallVector<Constant *> addresses;unsigned refused=0;
     for(auto &f:module) {
       if(f.isDeclaration() || f.isIntrinsic())continue;
-      auto ids=source.image.find(BTF_KIND_FUNC,f.getName());
-      auto *p=ids.size()==1 ? source.image.type(source.image.type(ids[0])->type) : nullptr;
-      auto *scope=f.getSubprogram();
-      std::set<std::pair<unsigned,DIType *>> matched;
-      bool okay=!restricted.count(f.getName().str()) && scope && scope->getType() &&
-        scope->getAnnotations().empty() &&
-        f.getCallingConv()==CallingConv::C && !f.isVarArg() && !f.getAddressSpace() &&
-        !f.hasFnAttribute(Attribute::Naked) && !f.hasAvailableExternallyLinkage() && !f.isWeakForLinker() &&
-        p && nativeABI(f,source,source.image.type(ids[0])->type) &&
-        source.describes(source.image.type(ids[0])->type,scope->getType(),matched,true,true);
-      if(okay) {
-        auto tags=source.image.storageDeclTags.find(ids[0]);
-        // A prototype cannot stand in for acquire/release or special kfunc
-        // effects. Those entries need their original checked interface.
-        // Function/argument declaration tags are not part of FUNC_PROTO.
-        // A plain callback interface cannot discharge those extra contracts.
-        if(tags!=source.image.storageDeclTags.end() && !tags->second.empty())okay=false;
-      }
+      // Registration/effect tags remain obligations, not plain callable ABI.
+      bool okay=nativeCatalogCompatible(f,source,restricted);
       if(okay) {
         addresses.push_back(ConstantExpr::getPtrToInt(&f,word));previous.erase(&f);
       } else ++refused;

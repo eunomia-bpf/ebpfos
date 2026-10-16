@@ -963,3 +963,18 @@ A withdrawn duplicate-binding proposal additionally included the guarded
 btf_storage_types.h through an x86 namespace first, hiding the analysis's
 anonymous-namespace helpers and failing compilation. Its original failed
 build/source are retained; the actual product pass remains unchanged.
+
+The [native catalog descriptor repair/CSVs](../../experiments/sc-static-calls/NATIVE-CATALOG-DESCRIPTORS-20261016.md)
+checks the complete90-target scheduler ops class against WK's current image:
+all90 actual runtime prototypes match their published witnesses, but none of
+the90 addresses is in its6,588-member callable catalog. The retained P native
+definitions all fail the canonical source descriptor and all90 pass their
+actual native descriptor after treating only the function-level `bpf_kfunc`
+marker as registration. That marker adds no argument/effect contract; other
+declaration/type/argument tags, supplied boundary flags and L1's plain-call
+guard remain checks. The CLI separates native membership descriptors from
+source export descriptors; source reference mismatches still refuse. Seventeen
+CLI controls and381 existing controls pass, with90 original native bodies
+unchanged. This is a source proof and input repair, not a new loaded catalog:
+P must replay coherently and preserve every previous member; runtime guards
+and unresolved publication checks remain until WK/RT establish coverage.

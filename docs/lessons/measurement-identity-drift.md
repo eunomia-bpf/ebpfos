@@ -728,3 +728,12 @@ control through the same final linking and caller preparation before assigning
 a check-pass delta. Source-unit byte identity alone did not hold the whole
 loading recipe constant; generated contracts still establish no all-caller
 runtime substitution claim. No verifier or limit change follows.
+
+The [current native catalog readback](../../experiments/sc-static-calls/NATIVE-CATALOG-DESCRIPTORS-20261016.md)
+finds90 runtime prototype matches on WK's30e391a06231 native ELF, whereas
+the older89bcf8846eac image had90 refusals. Do not carry the older result into
+a current catalog diagnosis: actual address membership is independently0/90.
+The first reader also compared a raw `.BTF` digest with WK's whole-ELF `btf`
+input digest and stopped before accepting results. The corrected reader checks
+the whole ELF and records the raw-section digest separately; compressed failed
+and corrected receipts remain in `results/sc-callback-blocker-20261016/`.

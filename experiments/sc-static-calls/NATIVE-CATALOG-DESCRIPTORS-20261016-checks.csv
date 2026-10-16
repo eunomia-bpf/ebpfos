@@ -1,0 +1,8 @@
+check,count,result
+all configured scheduler operation targets,90,canonical descriptors refuse; actual native descriptors pass; original native bodies unchanged
+current WK runtime witness comparison,90,90 matching native prototypes but0 current catalog members
+CLI family and refusal controls,17,pass; source exports still refuse; no prior member may be lost
+existing checked-call/source/reference controls,381,pass
+existing WK callback-address failures,8,retained KVM refusals mapped to five missing getters; not newly executed
+registration-only tag exclusions,11,bpf_kfunc has no extra argument/effect contract; other tags and boundary flags still refuse
+new KVM and original admissions,0,not run; P image replay and WK measurement pending

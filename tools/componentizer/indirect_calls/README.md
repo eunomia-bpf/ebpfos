@@ -533,3 +533,14 @@ preserve interfaces in `EBPFOS_NATIVE_SET`, including aliases, while native
 imports are deferred. The original direct call remains for the ordinary image
 prototype/argument checks. This creates no native entry or permission; a missing
 ABI adapter still refuses. [Complete19 scheduler-helper group](../../../experiments/sc-static-calls/NATIVE-CALL-BOUNDARIES-20261016.md).
+
+`native_function_catalog.cpp` accepts `--native-btf NATIVE_BTF` after optional
+`--extend`, before its ordinary arguments. Callable membership then checks the
+actual native definitions against that descriptor; requested dispatch/reference
+exports still use `SOURCE_BTF`. The boundary definition's restrictions, full
+ABI/type/effect checks and monotonic extension checks remain mandatory. Omitting
+the option preserves the prior single-descriptor behavior. P must replay using
+the current image's coherent native IR/BTF, then publish/boot that image before
+WK/RT can use its added members. The function-level `bpf_kfunc` declaration tag
+only advertises registration; argument/type/context tags still refuse, and
+boundary flags plus L1's plain-call guard retain acquire/release constraints.

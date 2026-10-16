@@ -1,0 +1,11 @@
+metric,count
+scheduler_targets,90
+native_target_proofs_before,0
+native_target_proofs_after,90
+native_bodies_changed,0
+current_image_catalog_targets,0
+current_image_catalog_total,6588
+original_admissions_measured,0
+scoped_proofs_lost,0
+host_controls,398
+new_KVM_runs,0
