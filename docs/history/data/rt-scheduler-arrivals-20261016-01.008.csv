@@ -1,0 +1,635 @@
+member,line_in_preview,record,key,value
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[6].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[7].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[7].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/commands.json.gz,0,json,[7].rc,5
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/storage-4484.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/4484.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/bound-units/4484.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/storage-4484.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/storage-4484.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/storage-4484.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,requested,1
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,linked,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused[0].function,update_cfs_rq_load_avg
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused[0].status,missing_compiled_dependency
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused[0].dependencies.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].callee,__update_load_avg_cfs_rq
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].function,update_cfs_rq_load_avg
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].reason,missing_compiled_body
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/c-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/private-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/private-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/private-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/bound-units/4484.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/component-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/link-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/members-0""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/c-exports-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/c-library-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/c-library-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux""], ""rc"": 5}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/bindings-0.log.gz,1,json_log_field,rc,5
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[{""callee"":""__update_load_avg_cfs_rq"",""function"":""update_cfs_rq_load_avg"",""reason"":""missing_compiled_body""}],""descriptor_calls"":1,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""update_cfs_rq_load_avg"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":1,""native_direct_calls"":2,""unresolved_calls"":1}],""source_modified"":false}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,1
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/component-contracts-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/component-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/register-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4484/component/register-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4484/component/register-entries-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/undefined.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434"", ""--storage-pass"", "".build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""--publication-pass"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/publication-current.so"", ""--audit-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/source-fields.tsv"", ""--btf"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""--driver"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/component-driver-current"", ""--elf-plugin"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/prepare.so"", ""--field-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-tool-published"", ""--c-export"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/export-abi"", ""--entry-abi"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-abi"", ""--entry-sites"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component"", ""--out"", ""/workspaces/repository/results/rt-scheduler-arrivals-20261016-01/prepare/4434/component""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,2,observation,text,"{""selected"": 1, ""linked"": 1, ""active_together"": 0, ""admitted"": false}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,2,json_log_field,selected,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,2,json_log_field,linked,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,2,json_log_field,active_together,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/emit.log.gz,2,json_log_field,admitted,false
+rt-scheduler-arrivals-20261016-01/prepare/4434/image-link.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/image-link-allocated"", "".build/rt-whole-scheduler-20261016-01/arrivals/inputs/4434.bc"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/image-link.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/source-fields.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-relocate-allocated"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/original-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/source-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/source-fields.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=.build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/image.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/unit.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/native-boundary.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/native-boundary.log.gz,1,field,load-pass-plugin,".build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,.length,17
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/4434.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/bound-units/4434.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[0].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[1].argv.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/bound-units/4434.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[1].argv[2],-o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[1].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[2].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/members-0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[3].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].argv[3],-o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[4].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[5].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[6].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[7].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[7].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[7].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/entry-abi
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/abi-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/abi-selection-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[8].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[9].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[9].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[9].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[9].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/abi-selection-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[9].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[10].argv.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[10].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[10].argv[1],-passes=verify
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[10].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[10].argv[3],-disable-output
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[10].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv.length,10
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/component-driver-current
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[1],--input
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[3],--entry-list
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/entries
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[5],--btf
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[6],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[7],--out
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[8],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/load-component.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].argv[9],--published-contracts
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[11].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv.length,7
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[1],-mtriple=bpf
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[2],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/prepare.so
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[3],"-passes=ebpfos-component-elf,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/load-component.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[5],-o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].argv[6],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-final.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[12].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv.length,7
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[0],llc-18
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[1],-mtriple=bpf
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[2],-mcpu=v4
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[3],-filetype=obj
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-final.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[5],-o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].argv[6],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component.o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[13].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv.length,11
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/field-tool-published
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[1],--input
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-final.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[3],--btf
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[5],--table
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[6],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/scalar.tsv
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[7],--report
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[8],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/writes.tsv
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[9],--load-table
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].argv[10],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/fields.tsv
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[14].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/entry-abi
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/entries
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/native-abi.json
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[15].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[16].argv.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[16].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[16].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[16].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/native-abi.json
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[16].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component.o
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/commands.json.gz,0,json,[16].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,rows,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,columns.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,columns[0],function
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,columns[1],btf_id
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,columns[2],offset
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,columns[3],size
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,malformed_rows,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,header_recognized,true
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,preface.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,schema_known,true
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,schema_source,named header
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,outcomes.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.tsv.gz,0,json,small_rows.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/field-tool-published"", ""--input"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-final.bc"", ""--btf"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/scalar.tsv"", ""--report"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/writes.tsv"", ""--load-table"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/fields.tsv""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/fields.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/elf-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/load-component.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-final.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/elf-prepare.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/elf-prepare.log.gz,1,field,mtriple,"bpf"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/elf-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/prepare.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/elf-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/site-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/abi-selection-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/site-selection-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/bound-units/4434.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/link-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/members-0""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/c-exports-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/storage-4434.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/4434.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/bound-units/4434.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/storage-4434.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/storage-4434.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/storage-4434.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,compatible,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].compiled_arguments,2
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].erased_address_formals,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].erased_trailing_formals,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].function,call_trace_sched_update_nr_running
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].native_arguments,2
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].native_btf_id,42752
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].pure,false
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,functions[0].status,compatible
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,members,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-abi.json.gz,0,json,written,false
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/abi-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/abi-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/abi-selection-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/abi-selection-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc"", ""-disable-output""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/verify.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/verify.log.gz,1,field,passes,"verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,rows,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,columns.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,columns[0],function
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,columns[1],btf_id
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,columns[2],offset
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,columns[3],size
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,malformed_rows,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,header_recognized,true
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,preface.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,schema_known,true
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,schema_source,named header
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,outcomes.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/rediscovered-fields.tsv.gz,0,json,small_rows.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/c-library-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/c-library-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-entry-sites.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/native-abi.json"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component.o""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-entry-sites.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v4"", ""-filetype=obj"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-final.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component.o""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/codegen.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/codegen.log.gz,1,field,mtriple,"bpf"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/codegen.log.gz,1,field,mcpu,"v4"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/codegen.log.gz,1,field,filetype,"obj"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/component-driver-current"", ""--input"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc"", ""--entry-list"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/entries"", ""--btf"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/load-component.bc"", ""--published-contracts""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/driver.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].compiled_run,wk-sched-compiler-refresh-20261016T032528Z/sched
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].compressed_bytes,424746
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].function,call_trace_sched_update_nr_running
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].id,4434
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].ir_sha256,f414ef9cebb0fc9da373f0480d157a167ef981bf9fa5f8dc8693591b24a8fb7c
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].member,units/4434.bc.gz
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].status,retained
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/selection.json.gz,0,json,[0].module,kernel/sched
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/bindings-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[],""descriptor_calls"":0,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""call_trace_sched_update_nr_running"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":0,""native_direct_calls"":1,""unresolved_calls"":0}],""source_modified"":false}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-entry-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/entries"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/native-abi.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/native-entry-abi.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].argument_bits.length,2
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].argument_bits[0],0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].argument_bits[1],32
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].entry_address,-2128217744
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].function,call_trace_sched_update_nr_running
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].native_btf_id,42752
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].result_bits,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].scalar_differential,false
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].status,prepared
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,entries[0].trace_address,-2128217740
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,refused.length,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/entry-sites.json.gz,0,json,selected,1
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-contracts-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/component-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4434/component/register-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4434/component/register-entries-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/undefined.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548"", ""--storage-pass"", "".build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""--publication-pass"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/publication-current.so"", ""--audit-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/source-fields.tsv"", ""--btf"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""--driver"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/component-driver-current"", ""--elf-plugin"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/prepare.so"", ""--field-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-tool-published"", ""--c-export"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/export-abi"", ""--entry-abi"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-abi"", ""--entry-sites"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component"", ""--out"", ""/workspaces/repository/results/rt-scheduler-arrivals-20261016-01/prepare/4548/component""], ""rc"": 1}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/emit.log.gz,1,json_log_field,rc,1
+rt-scheduler-arrivals-20261016-01/prepare/4548/emit.log.gz,9,observation,text,RuntimeError: no closed roots remain
+rt-scheduler-arrivals-20261016-01/prepare/4548/image-link.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/image-link-allocated"", "".build/rt-whole-scheduler-20261016-01/arrivals/inputs/4548.bc"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/image-link.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/source-fields.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-relocate-allocated"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/original-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/source-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/source-fields.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=.build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/image.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/unit.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/native-boundary.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/native-boundary.log.gz,1,field,load-pass-plugin,".build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,.length,10
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/4548.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/bound-units/4548.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[0].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[1].argv.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/bound-units/4548.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[1].argv[2],-o
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[1].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[2].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/members-0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[3].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].argv[3],-o
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[4].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[5].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[6].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[7].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[7].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[7].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/entry-abi
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/abi-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/abi-selection-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[8].rc,6
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[9].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[9].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[9].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[9].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/abi-selection-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/commands.json.gz,0,json,[9].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,requested,1
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,linked,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].function,trace_cpu_idle
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].status,native_entry_dependency
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].dependencies.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].function,trace_cpu_idle
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].callee,
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].reason,native_entry_abi
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].status,missing_source_or_native_entry
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/site-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/entry-points-emitted"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/abi-selection-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/site-selection-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/bound-units/4548.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/link-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/storage-4548.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/4548.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/bound-units/4548.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/storage-4548.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/storage-4548.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/storage-4548.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/members-0""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/c-exports-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/abi-selection-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/entry-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/abi-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/abi-selection-0.json""], ""rc"": 6}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/abi-selection-0.log.gz,1,json_log_field,rc,6
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/c-library-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/c-library-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/bindings-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[],""descriptor_calls"":0,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""trace_cpu_idle"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":0,""native_direct_calls"":1,""unresolved_calls"":0}],""source_modified"":false}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-contracts-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/component-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4548/component/register-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4548/component/register-entries-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/undefined.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384"", ""--storage-pass"", "".build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""--publication-pass"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/publication-current.so"", ""--audit-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/source-fields.tsv"", ""--btf"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""--driver"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/component-driver-current"", ""--elf-plugin"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/prepare.so"", ""--field-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-tool-published"", ""--c-export"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/export-abi"", ""--entry-abi"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-abi"", ""--entry-sites"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component"", ""--out"", ""/workspaces/repository/results/rt-scheduler-arrivals-20261016-01/prepare/4384/component""], ""rc"": 1}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/emit.log.gz,1,json_log_field,rc,1
+rt-scheduler-arrivals-20261016-01/prepare/4384/emit.log.gz,9,observation,text,RuntimeError: no closed roots remain
+rt-scheduler-arrivals-20261016-01/prepare/4384/image-link.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/image-link-allocated"", "".build/rt-whole-scheduler-20261016-01/arrivals/inputs/4384.bc"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/image-link.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/source-fields.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-relocate-allocated"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/original-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/source-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/source-fields.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=.build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/image.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/unit.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/native-boundary.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/native-boundary.log.gz,1,field,load-pass-plugin,".build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,.length,8
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/4384.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/bound-units/4384.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[0].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[1].argv.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/bound-units/4384.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[1].argv[2],-o
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[1].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[2].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/members-0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[3].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].argv[3],-o
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[4].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[5].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[6].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[7].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[7].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/commands.json.gz,0,json,[7].rc,5
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/storage-4384.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/4384.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/bound-units/4384.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/storage-4384.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/storage-4384.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/storage-4384.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,requested,1
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,linked,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].function,sched_cgroup_fork
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].status,missing_compiled_dependency
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].dependencies.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].callee,__ebpfos_checked_status_p4990
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].function,sched_cgroup_fork
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].reason,native_dispatch_target_set
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].status,runtime_targets_unestablished
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/bound-units/4384.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/link-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/members-0""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/c-exports-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/c-library-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/c-library-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux""], ""rc"": 5}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/bindings-0.log.gz,1,json_log_field,rc,5
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[{""callee"":""__ebpfos_checked_status_p4990"",""function"":""sched_cgroup_fork"",""reason"":""native_dispatch_target_set"",""status"":""runtime_targets_unestablished""}],""descriptor_calls"":4,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""sched_cgroup_fork"",""helper_calls"":0,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":4,""native_direct_calls"":3,""unresolved_calls"":1}],""source_modified"":false}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,4
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-contracts-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/component-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4384/component/register-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4384/component/register-entries-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/undefined.log.gz,1,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/undefined.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/emit.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/experiments/rt-live/component.py"", ""--manifest"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/manifest.json.gz"", ""--units"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676"", ""--storage-pass"", "".build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""--publication-pass"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/publication-current.so"", ""--audit-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/library-audit-dispatch"", ""--source-authority"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/source-fields.tsv"", ""--btf"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""--driver"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/component-driver-current"", ""--elf-plugin"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/prepare.so"", ""--field-tool"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-tool-published"", ""--c-export"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/export-abi"", ""--entry-abi"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-abi"", ""--entry-sites"", "".build/rt-whole-scheduler-20261016-01/arrivals/tools/entry-points-emitted"", ""--largest-closed"", ""--live-entries-only"", ""--work"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component"", ""--out"", ""/workspaces/repository/results/rt-scheduler-arrivals-20261016-01/prepare/4676/component""], ""rc"": 1}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/emit.log.gz,1,json_log_field,rc,1
+rt-scheduler-arrivals-20261016-01/prepare/4676/emit.log.gz,9,observation,text,RuntimeError: no closed roots remain
+rt-scheduler-arrivals-20261016-01/prepare/4676/image-link.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/image-link-allocated"", "".build/rt-whole-scheduler-20261016-01/arrivals/inputs/4676.bc"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/image.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/image-link.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/source-fields.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-relocate-allocated"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/original-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/source-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/source-fields.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/native-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=.build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"", ""-passes=ebpfos-native-set,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/image.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/unit.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/native-boundary.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/native-boundary.log.gz,1,field,load-pass-plugin,".build/rt-scheduler-frontier-20261015-07/tools/wk-types.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/native-boundary.log.gz,1,field,passes,"ebpfos-native-set,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,.length,8
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-kernel-globals,globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/4676.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/bound-units/4676.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[0].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[1].argv.length,4
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[1].argv[0],llvm-link-18
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/bound-units/4676.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[1].argv[2],-o
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[1].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[2].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].argv[3],--inline-entry
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/members-0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[3].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].argv[1],"-passes=globaldce,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-exports-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].argv[3],-o
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[4].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].argv.length,5
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-members-0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-report-0.json
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[5].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv.length,6
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv[0],opt-18
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-publication-arguments,verify"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-library-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv[4],-o
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[6].rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[7].argv.length,3
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[7].argv[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-contracts-0.bc
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/commands.json.gz,0,json,[7].rc,5
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/storage-4676.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"", ""-passes=ebpfos-native-kernel-globals,globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/4676.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/bound-units/4676.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/storage-4676.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/storage-4676.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/wk-storage.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/storage-4676.log.gz,1,field,passes,"ebpfos-native-kernel-globals,globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,requested,1
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,linked,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused[0].function,account_process_tick
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused[0].status,missing_compiled_dependency
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused[0].dependencies.length,1
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].callee,account_system_time
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].function,account_process_tick
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/closure-selection.json.gz,0,json,refused[0].dependencies[0].reason,missing_compiled_body
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/private-arguments-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/compact/private-arguments"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/private-arguments-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/bound-units/4676.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/link-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/c-exports-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/export-abi"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-exports-0.bc"", ""--inline-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/members-0""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/c-exports-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/c-library-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-exports-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/c-library-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/c-library-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/c-library-0.log.gz,1,field,passes,"globaldce,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/bindings-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/busybox/library-audit"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-contracts-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux""], ""rc"": 5}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/bindings-0.log.gz,1,json_log_field,rc,5
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/bindings-0.log.gz,2,observation,text,"{""binding_failures"":[],""dependency_failures"":[{""callee"":""account_system_time"",""function"":""account_process_tick"",""reason"":""missing_compiled_body""}],""descriptor_calls"":5,""functions"":[{""arguments"":2,""checked_loop_branches"":0,""function"":""account_process_tick"",""helper_calls"":1,""internal_callees"":[],""internal_direct_calls"":0,""machine_calls"":5,""native_direct_calls"":0,""unresolved_calls"":1}],""source_modified"":false}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/bindings-0.log.gz,2,json_log_field,descriptor_calls,5
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/bindings-0.log.gz,2,json_log_field,source_modified,false
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/publication-contracts-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"", ""-passes=ebpfos-btf-publication-arguments,verify"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/private-library-0.bc"", ""-o"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-contracts-0.bc""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/publication-contracts-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/publication-contracts-0.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/publication-current.so"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/publication-contracts-0.log.gz,1,field,passes,"ebpfos-btf-publication-arguments,verify"","
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/register-entries-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/register/built-tools/register-entry"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/component-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-members-0"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-library-0.bc"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4676/component/register-report-0.json""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4676/component/register-entries-0.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01/prepare/4546/image-link.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/image-link-allocated"", "".build/rt-whole-scheduler-20261016-01/arrivals/inputs/4546.bc"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4546/image.bc""], ""rc"": 7}"
+rt-scheduler-arrivals-20261016-01/prepare/4546/image-link.log.gz,1,json_log_field,rc,7
+rt-scheduler-arrivals-20261016-01/prepare/4546/source-fields.log.gz,1,observation,text,"{""argv"": ["".build/rt-whole-scheduler-20261016-01/arrivals/tools/field-relocate-allocated"", "".build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux"", "".build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4546/original-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4546/source-fields.tsv"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/arrivals/units/4546/source-types.csv"", ""--percpu-symbols""], ""rc"": 0}"
+rt-scheduler-arrivals-20261016-01/prepare/4546/source-fields.log.gz,1,json_log_field,rc,0
+rt-scheduler-arrivals-20261016-01:artifact-counts,0,json,regular_files,3736
+rt-scheduler-arrivals-20261016-01:artifact-counts,0,json,member_bytes,9678136
+rt-scheduler-arrivals-20261016-01:artifact-counts,0,json,extensions..gz,3674
+rt-scheduler-arrivals-20261016-01:artifact-counts,0,json,extensions..stdout,4
+rt-scheduler-arrivals-20261016-01:artifact-counts,0,json,extensions..zip,2
+rt-scheduler-arrivals-20261016-01:artifact-counts,0,json,extensions..bin,56
