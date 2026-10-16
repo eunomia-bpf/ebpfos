@@ -1,0 +1,5 @@
+form,source_CALL_or_tail_JMP,native_entry_prefix,body_bound,from_source_call_bound,scope
+native,1,0,60,61,syntactic returning division-path bound;scalar branch correlations ignored;not timed
+baseline,1,2,1936,1939,syntactic returning division-path bound;scalar branch correlations ignored;not timed
+digits,1,2,332,335,syntactic returning division-path bound;scalar branch correlations ignored;not timed
+inline,1,2,320,323,syntactic returning division-path bound;scalar branch correlations ignored;not timed

@@ -1,0 +1,8 @@
+control,returncode,refused_before_emission,diagnostic
+trip-count,-6,True,LLVM ERROR: missing exact 64-round bound
+subtraction,-6,True,LLVM ERROR: wrong division comparisons
+carry,-6,True,LLVM ERROR: wrong division comparisons
+bit-initial,-6,True,LLVM ERROR: not the 64-bit quotient recurrence
+bit-order,-6,True,LLVM ERROR: not the restoring remainder recurrence
+effect,-6,True,LLVM ERROR: division loop has effects
+live-out,-6,True,LLVM ERROR: other division live-out

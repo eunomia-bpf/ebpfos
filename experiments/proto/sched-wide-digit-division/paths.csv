@@ -1,0 +1,5 @@
+form,machine_cfg_instruction_upper_bound,helper_bound_included,division_rounds,word_divides_on_wide_path,scope
+native,60,0,0,1,syntactic returning division-path bound;scalar branch correlations ignored;not timed
+baseline,1936,0,64,0,syntactic returning division-path bound;scalar branch correlations ignored;not timed
+digits,332,186,0,2,syntactic returning division-path bound;scalar branch correlations ignored;not timed
+inline,320,0,0,2,syntactic returning division-path bound;scalar branch correlations ignored;not timed

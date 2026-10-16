@@ -1,0 +1,42 @@
+form,function,origin,instructions
+baseline,cputime_adjust,ABI frame/save/return,10
+baseline,cputime_adjust,Linux source/control or register allocation,39
+baseline,cputime_adjust,NULL check,6
+baseline,cputime_adjust,divider loop,28
+baseline,cputime_adjust,divider setup,3
+baseline,cputime_adjust,native boundary call,1
+baseline,cputime_adjust,partial product,38
+baseline,cputime_adjust,protected read,26
+baseline,cputime_adjust,reload,7
+baseline,cputime_adjust,saved source argument,4
+baseline,cputime_adjust,source native call,1
+baseline,cputime_adjust,spill,7
+baseline,cputime_adjust,stock JIT entry/frame,7
+digits,cputime_adjust,JIT entry and patch slots,4
+digits,cputime_adjust,frame or register save/restore,12
+digits,cputime_adjust,outlined arithmetic call,1
+digits,cputime_adjust,retained NULL failure path,2
+digits,cputime_adjust,source or word-arithmetic lowering,126
+digits,cputime_adjust,source/arithmetic/normal JIT branch,22
+digits,cputime_adjust,stack argument or spill,14
+digits,cputime_adjust,unchanged Linux source native call,2
+digits,digit_quotient,JIT entry and patch slots,4
+digits,digit_quotient,digit correction/reconstruction arithmetic,12
+digits,digit_quotient,"digit extraction, normalization or reconstruction",27
+digits,digit_quotient,digit masking/assembly or register zeroing,27
+digits,digit_quotient,frame or register save/restore,28
+digits,digit_quotient,normalization/correction or word-divide condition,27
+digits,digit_quotient,ordinary BPF word divide,5
+digits,digit_quotient,quotient estimate/reconstruction product,8
+digits,digit_quotient,source or word-arithmetic lowering,1
+digits,digit_quotient,source/arithmetic/normal JIT branch,34
+digits,digit_quotient,stack argument or spill,5
+digits,digit_quotient,word operand/result transfer or constant,63
+inline,cputime_adjust,JIT entry and patch slots,4
+inline,cputime_adjust,frame or register save/restore,28
+inline,cputime_adjust,ordinary BPF word divide,5
+inline,cputime_adjust,retained NULL failure path,2
+inline,cputime_adjust,source or word-arithmetic lowering,290
+inline,cputime_adjust,source/arithmetic/normal JIT branch,56
+inline,cputime_adjust,stack argument or spill,27
+inline,cputime_adjust,unchanged Linux source native call,2

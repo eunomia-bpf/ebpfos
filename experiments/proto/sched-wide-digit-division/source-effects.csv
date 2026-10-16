@@ -1,0 +1,4 @@
+form,loads,stores,volatile_loads,atomic,inline_assembly,native_calls,arithmetic_calls,blocks
+results/proto-sched-wide-digit-division-20261016-01/work/baseline.bc,6,4,0,0,2,2,0,13
+results/proto-sched-wide-digit-division-20261016-01/work/digits.bc,6,4,0,0,2,2,1,14
+results/proto-sched-wide-digit-division-20261016-01/work/inline.bc,6,4,0,0,2,2,0,31

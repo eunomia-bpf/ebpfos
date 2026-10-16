@@ -1,0 +1,9 @@
+stage,kind,rc,admitted,executed_cases,reason
+math-build C-only helper header,host preparation,1,False,0,C helper declarations cannot initialize C++ function pointers
+math-build aggregate,host preparation,1,False,0,non-inlined aggregate return unsupported by BPF backend
+helper source link,host preparation,1,False,0,wchar_size mismatch; compile helper with same short-wchar ABI
+arithmetic-compiled,KVM,3,False,0,anonymous map type has static linkage
+arithmetic-compiled-final,KVM,3,False,0,unnamed parameter invalidates BTF; optional fallback supplies no accepted BTF
+arithmetic-compiled-03,KVM,3,False,0,socket program type unavailable because CONFIG_NET is disabled
+arithmetic-compiled-04,KVM,6,True,0,second program-info query reused nonzero record counts without matching buffers
+arithmetic-compiled-05,KVM,0,True,65536,complete arithmetic execution

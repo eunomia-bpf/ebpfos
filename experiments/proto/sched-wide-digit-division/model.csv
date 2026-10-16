@@ -1,0 +1,4 @@
+digit_bits,cases,mismatches,one_correction_counterexamples,zero_corrections,one_correction,two_corrections,overflow_estimates,carry_stops
+2,1824,0,31,2536,1072,40,448,192
+3,127232,0,2156,174928,76960,2576,17920,22304
+4,8325120,0,128476,11350720,5149568,149952,634880,1807296

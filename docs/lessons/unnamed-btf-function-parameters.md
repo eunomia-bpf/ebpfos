@@ -155,3 +155,5 @@ entire `.text` and root BPF instruction bytes remain identical. Two final
 KVM loads retain65 function records and64 explicit global validations each;
 all238896 compiled-arm timing windows use that corrected mode. The adjacent metadata CSV
 and compressed failed objects keep the256→0 missing-name count explicit.
+
+The October16 [wide-division prototype/attempts](../../experiments/proto/sched-wide-digit-division/analysis.md) repeats this prerequisite in a C++ fixture: an unnamed context parameter emits `Invalid arg#1` and optional BTF fallback. Naming the parameter repairs BTF; an anonymous namespace-scope map type separately has static linkage, so the corrected fixture uses a named map type with external C linkage. These preparation failures execute no arithmetic. The later configured syscall fixture uses a named parameter and matches65,536 separate-native quotient/remainder records; initial receipts remain under results/proto-sched-wide-digit-division-20261016-01/.

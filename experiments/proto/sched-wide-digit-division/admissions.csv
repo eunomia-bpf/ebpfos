@@ -1,0 +1,11 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes
+baseline,0,372,143,3562,43940,23339
+digits,0,372,144,3741,43304,24082
+inline,0,372,143,3748,43330,24068
+context-baseline,0,372,143,3562,43940,23339
+context-digits,0,372,144,3741,43304,24082
+context-all-baseline,0,372,143,3562,43940,23339
+context-all-digits,0,372,144,3741,43304,24082
+context-all-inline,0,372,143,3748,43330,24068
+switch-first,0,372,143,3748,43330,24068
+switch-second,0,372,143,3748,43330,24068

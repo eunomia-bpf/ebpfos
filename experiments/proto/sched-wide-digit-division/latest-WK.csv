@@ -1,0 +1,2 @@
+report,module,function,compiled,own_body_admitted,closure_complete,own_body_verdict,cause,instruction,load_instruction,failed_subprogram,observed_load_class,mechanism,owner,remaining_obligation
+docs/history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/functions-01.csv,kernel/sched,cputime_adjust,True,True,False,admitted,admitted,,,,,,,
