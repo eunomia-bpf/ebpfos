@@ -544,7 +544,8 @@ def stages(build, source, work):
         # to the original allocation and retires the source witness. Retry
         # the ordinary image/ABI/contract checks after that obligation clears;
         # a still-live initializer remains refused by the same importer.
-        ('native-reconcile', ['types'], 'ebpfos-native-set,verify'),
+        # Source inline-frame reconstruction belongs to the earlier x86 pass.
+        ('native-reconcile', ['types'], 'ebpfos-native-reconcile,verify'),
     ] if NATIVE_SET or NATIVE_UNITS else [])
 
 
@@ -594,7 +595,7 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
 
 
 def lowering_environment(build, passes):
-    """Give each native importer its real retained inline bodies, including late imports."""
+    """Give source-frame import passes their real retained inline bodies."""
     env = environment()
     if 'ebpfos-native-set' in passes.split(',') and 'EBPFOS_NATIVE_INLINE_IR' not in env:
         inline = native_inline_ir(build)

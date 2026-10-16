@@ -1,0 +1,6 @@
+role,path,sha256
+candidate importer,/tmp/p-native-reconcile-20261016/reconcile.so,1b04b02ae5c0cccd411b43f600c3effef0f0c7a6afd426572b8833b7b3a1c70d
+focused replay BTF,/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux,30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb
+focused replay native definition,/workspaces/repository/experiments/p-asm-files/native-cpu-instances-20261016.def,b7955035d84ea335f8b24a6298adce4795af3178925b613824bddad6465c86e5
+KVM probe image,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/image/arch/x86/boot/bzImage,6332cbb5a27a5e46f669c5eedd43719549388595fd2e1c3d1d4e1966f2c63c70
+frozen boundary reader,/tmp/p-native-reconcile-20261016/unit-reader,7ecfe5b391183b999a231bf4d5c2cb98a7ce0581a3599787e01791fbd7aa1020

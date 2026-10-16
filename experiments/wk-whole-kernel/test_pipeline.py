@@ -16,7 +16,7 @@ class PipelineRecovery(unittest.TestCase):
         # NativeUnits. The registered native set still needs the late retry.
         with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/set.def')),patch.object(run,'NATIVE_UNITS',None):
             stages=run.stages(None,None,None)
-        self.assertEqual(stages[-1],('native-reconcile',['types'],'ebpfos-native-set,verify'))
+        self.assertEqual(stages[-1],('native-reconcile',['types'],'ebpfos-native-reconcile,verify'))
         self.assertLess([s[0] for s in stages].index('kernel-globals'),len(stages)-1)
         with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',None),patch.object(run,'NATIVE_UNITS',None):
             self.assertNotIn('native-reconcile',[s[0] for s in run.stages(None,None,None)])

@@ -1,0 +1,12 @@
+metric,value
+affected_originals,234
+advanced_past_source_frame_stop,234
+BPF_objects_emitted,233
+passes_existing_module_boundary,231
+prior_compiled_in_class,209
+prior_compiled_passing_boundary,209
+prior_own_admitted_in_class,35
+prior_own_admitted_passing_boundary,35
+new_scoped_compilations,22
+scoped_prior_compilation_losses,0
+new_admissions_measured,0

@@ -1,0 +1,9 @@
+check,result
+"late import phase, strict ABI and unchanged body/bytecode controls",pass
+16 source-frame identity/graph/refusal control groups,pass
+7 WK pipeline controls,pass
+16 boundary-controller controls,pass
+233 emitted roots retained and existing boundary guard applied,231 pass;2 init dependencies remain
+pre/post KVM ABI probe,both load/run0;both return4
+pre/post probe BPF syscall instructions,identical 104 bytes
+scheduler verifier admission and closure,WK pending

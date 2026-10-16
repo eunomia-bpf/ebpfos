@@ -235,6 +235,61 @@ long early_bound_caller(long n) { return __ebpfos_bound_sample(n); }
     print('unmarked_static_call_lower_default PASS')
 
 
+def reconciliation_controls(work, plugin):
+    """Late imports keep lowered frames; source reconstruction stays strict."""
+    source = r'''
+extern unsigned long native_direct(unsigned long) __attribute__((section(".ksyms")));
+static __attribute__((always_inline)) inline unsigned long native_frame(unsigned long n) {
+    return n * 17 + 3;
+}
+#ifdef RETAIN_ORIGINAL
+static __typeof__(&native_frame) const __attribute__((used)) retained = &native_frame;
+#endif
+unsigned long caller(unsigned long n) { return native_direct(n) ^ native_frame(n); }
+'''
+    (work/'reconcile.c').write_text(source)
+    (work/'reconcile-image.c').write_text('''
+__attribute__((btf_decl_tag("bpf_kfunc"))) unsigned long native_direct(unsigned long n) { return n; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) unsigned long native_frame(unsigned long n) { return n; }
+''')
+    (work/'reconcile.def').write_text('NATIVE_FUNCTION(native_direct, native_direct, 0)\n'
+                                    'NATIVE_INLINE_FUNCTION(native_frame, native_frame, 0)\n')
+    run('clang','-O1','-g','-target','bpf','-emit-llvm','-c',work/'reconcile.c','-o',work/'reconcile.bc')
+    run('clang','-O1','-g','-DRETAIN_ORIGINAL','-emit-llvm','-c',work/'reconcile.c','-o',work/'reconcile-template.bc')
+    run('clang','-O1','-g','-target','bpf','-c',work/'reconcile-image.c','-o',work/'reconcile-image.o')
+    env={**os.environ,'EBPFOS_NATIVE_SET':str(work/'reconcile.def'),
+         'EBPFOS_TYPE_BTF':str(work/'reconcile-image.o'),
+         'EBPFOS_NATIVE_INLINE_IR':str(work/'reconcile-template.bc')}
+    before=run('llvm-dis',work/'reconcile.bc','-o','-').stdout
+    assert 'inlinedAt:' in before
+    original=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile.bc',
+                 '-disable-output',env=env,good=False)
+    assert 'native inline template target differs from source module' in original.stderr
+    without={k:v for k,v in env.items() if k!='EBPFOS_NATIVE_INLINE_IR'}
+    missing=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile.bc',
+                '-disable-output',env=without,good=False)
+    assert 'native inline frames require EBPFOS_NATIVE_INLINE_IR' in missing.stderr
+    for label,settings in [('retained',env),('absent',without)]:
+        result=run('opt',plugin,'-passes=ebpfos-native-reconcile,verify',work/'reconcile.bc',
+                   '-o',work/('reconciled-'+label+'.bc'),env=settings)
+        assert '"native_inline_frames":0' in result.stdout and '"native_entries":1' in result.stdout
+        run('llvm-diff',work/'reconcile.bc',work/('reconciled-'+label+'.bc'),'caller')
+    run('opt',plugin,'-passes=ebpfos-native-reconcile,verify',work/'reconciled-absent.bc',
+        '-o',work/'reconciled-twice.bc',env=without)
+    run('llvm-diff',work/'reconciled-absent.bc',work/'reconciled-twice.bc')
+    for name in ['reconcile','reconciled-absent']:
+        run('llc','-mtriple=bpf','-mcpu=v4','-filetype=obj',work/(name+'.bc'),'-o',work/(name+'.o'))
+        run('llvm-objcopy','--dump-section','.text='+str(work/(name+'.text')),work/(name+'.o'))
+    assert (work/'reconcile.text').read_bytes()==(work/'reconciled-absent.text').read_bytes()
+    (work/'reconcile-bad.c').write_text(source.replace('native_direct(unsigned long)',
+                                                     'native_direct(unsigned int)'))
+    run('clang','-O1','-g','-target','bpf','-emit-llvm','-c',work/'reconcile-bad.c','-o',work/'reconcile-bad.bc')
+    refused=run('opt',plugin,'-passes=ebpfos-native-reconcile,verify',work/'reconcile-bad.bc',
+                '-disable-output',env=without,good=False)
+    assert 'source ABI differs' in refused.stderr
+    print('native_reconcile_source_target_missing_template_strict_ABI_unchanged_body_bytecode_idempotence PASS')
+
+
 def inline_frame_controls(work, plugin):
     """Original retained graph, source identity and all frame uses are required."""
     source = work / 'inline-source.c'
@@ -747,6 +802,7 @@ def main():
     plugin = '-load-pass-plugin=' + str(args.plugin.resolve())
     with tempfile.TemporaryDirectory(prefix='native-set-controls-') as directory:
         work = Path(directory)
+        reconciliation_controls(work, plugin)
         inline_frame_controls(work, plugin)
         void_inline_frame_controls(work, plugin)
         unsupported_inline_frame_controls(work, plugin)

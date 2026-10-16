@@ -4,6 +4,14 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [late-import phase repair/CSV](../../experiments/p-asm-files/native-reconcile-20261016/analysis.md)
+finds234 scheduler inputs replaying x86 inline-frame reconstruction after
+source assembly already changed the target to BPF. Debug frames survive that
+lowering, so their presence cannot request another source transformation.
+The explicit reconciliation pass retries the same native ABI/contract checks
+while retaining the lowered instructions. Early source-frame target/layout
+checks and exact-graph refusals remain; no x86 template is retargeted.
+
 The [October16 scalar-tail refresh/CSVs](../../experiments/p-asm-files/native-packet-direct-20261016/analysis.md)
 finds165 generated entries forwarding to the original body. Inlining those
 bodies removes the extra boundary, but the first native disassembly introduces

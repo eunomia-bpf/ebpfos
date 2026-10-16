@@ -673,7 +673,9 @@ struct ClosedImageNonnull : PassInfoMixin<ClosedImageNonnull> {
 // the list is never a source for a manufactured function signature.
 struct NativeSet : PassInfoMixin<NativeSet> {
   bool preparation;
-  explicit NativeSet(bool preparation=false):preparation(preparation) {}
+  bool sourceFrames;
+  explicit NativeSet(bool preparation=false,bool sourceFrames=true)
+      :preparation(preparation),sourceFrames(sourceFrames) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *listPath=std::getenv("EBPFOS_NATIVE_SET");
     if (!listPath)return PreservedAnalyses::all();
@@ -715,7 +717,12 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned userWrites=ebpfos::native_set::bindUserWriteResults(module,list);
     unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
     unsigned inlineRefusals=0;
-    unsigned inlineFrames=restoreNativeInlineFrames(module,types,list,inlineRefusals);
+    // Reconciliation runs after source-x86 lowering. Its remaining debug
+    // frames describe already compiled instructions, not source graphs to
+    // reconstruct from an x86 template. Retry the same strict direct imports
+    // without running the earlier source-frame transformation a second time.
+    unsigned inlineFrames=sourceFrames ?
+        restoreNativeInlineFrames(module,types,list,inlineRefusals) : 0;
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes declarations(types,debug,file,true);
@@ -2732,6 +2739,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         if (name=="ebpfos-closed-image-nonnull")passes.addPass(ClosedImageNonnull());
         else if (name=="ebpfos-native-set")passes.addPass(NativeSet());
         else if (name=="ebpfos-native-preparation")passes.addPass(NativeSet(true));
+        else if (name=="ebpfos-native-reconcile")passes.addPass(NativeSet(false,false));
         else if (name=="ebpfos-native-global-declarations")passes.addPass(NativeGlobalDeclarations());
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
