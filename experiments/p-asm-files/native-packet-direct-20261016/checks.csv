@@ -7,3 +7,8 @@ KVM pairs aliasing global inputs,5461,0 differences
 new selected native SIMD operands,0,pass
 scheduler verifier admissions,unmeasured,WK pending
 new timings,0,not run
+linked native entries without forwarding call/jump,165,pass
+registered native prototype graphs and tags,7321,unchanged
+per-CPU symbol offsets/sizes,241,unchanged
+matching and packed native JIT boundary calls,2,plain E8 targets
+BPF/native bitmap result,4,pass

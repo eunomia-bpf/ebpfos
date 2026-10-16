@@ -2,5 +2,8 @@ role,path,sha256
 native input,/tmp/p-cpu-instances-20261016/native.bc,7ee1a98044650eeb603b9c6e608e330ad8d56faf9fd2dc81f83d09baf07e5b9c
 native catalog,/workspaces/repository/experiments/p-asm-files/native-cpu-instances-20261016.def,b7955035d84ea335f8b24a6298adce4795af3178925b613824bddad6465c86e5
 borrowed KVM image,/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-04/arch/x86/boot/bzImage,7619d6a242d96d7714c7bff569360591f9687fe688aec89c3f639da0813d6c7e
-generated native IR,/tmp/p-native-deferred-20261016/native-direct.bc,0dccf2ad50f678523f7d1338b5af67bf326d45976c58ea78d7e10b191662e1e4
+generated native IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/native.bc,0dccf2ad50f678523f7d1338b5af67bf326d45976c58ea78d7e10b191662e1e4
 KVM family,/tmp/p-native-deferred-20261016/family/family,a038e8b96dfb3ea5cf7d82fd5b519a16a945da4abb1115f0c93a60c118929f82
+new native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/image/arch/x86/boot/bzImage,6332cbb5a27a5e46f669c5eedd43719549388595fd2e1c3d1d4e1966f2c63c70
+new native ELF/BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-direct/image/vmlinux,a4f192172501ffee52d7ec7a450c3564d9a7d3e43b538c5135b67a2919cc5760
+unchanged registration object,/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-02/kernel/ebpfos/native_set.o,6035f13b66c3ac3b7263f9cd7e046f2c5f2eff3300a19dd12844525c155e6d17
