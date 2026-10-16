@@ -1,0 +1,101 @@
+function,address,bytes,assembly
+bpf_per_cpu_ptr,18446744071582546624,f3 0f 1e fa,endbr64
+bpf_per_cpu_ptr,18446744071582546628,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+bpf_per_cpu_ptr,18446744071582546633,39 35 39 4c 96 00,"cmp    %esi,0x964c39(%rip)        # ffffffff81cec708 <nr_cpu_ids>"
+bpf_per_cpu_ptr,18446744071582546639,76 0e,jbe    ffffffff81387adf <bpf_per_cpu_ptr+0x1f>
+bpf_per_cpu_ptr,18446744071582546641,48 89 f8,"mov    %rdi,%rax"
+bpf_per_cpu_ptr,18446744071582546644,89 f1,"mov    %esi,%ecx"
+bpf_per_cpu_ptr,18446744071582546646,48 03 04 cd e0 7d 7b 81,"add    -0x7e848220(,%rcx,8),%rax"
+bpf_per_cpu_ptr,18446744071582546654,c3,ret
+bpf_per_cpu_ptr,18446744071582546655,31 c0,"xor    %eax,%eax"
+bpf_per_cpu_ptr,18446744071582546657,c3,ret
+bpf_per_cpu_ptr,18446744071582546658,cc,int3
+bpf_per_cpu_ptr,18446744071582546659,cc,int3
+bpf_per_cpu_ptr,18446744071582546660,cc,int3
+bpf_per_cpu_ptr,18446744071582546661,cc,int3
+bpf_per_cpu_ptr,18446744071582546662,cc,int3
+bpf_per_cpu_ptr,18446744071582546663,cc,int3
+bpf_per_cpu_ptr,18446744071582546664,cc,int3
+bpf_per_cpu_ptr,18446744071582546665,cc,int3
+bpf_per_cpu_ptr,18446744071582546666,cc,int3
+bpf_per_cpu_ptr,18446744071582546667,cc,int3
+bpf_per_cpu_ptr,18446744071582546668,cc,int3
+bpf_per_cpu_ptr,18446744071582546669,cc,int3
+bpf_per_cpu_ptr,18446744071582546670,cc,int3
+bpf_per_cpu_ptr,18446744071582546671,cc,int3
+native_irq_disable,18446744071584937344,f3 0f 1e fa,endbr64
+native_irq_disable,18446744071584937348,fa,cli
+native_irq_disable,18446744071584937349,c3,ret
+native_irq_disable,18446744071584937350,cc,int3
+native_irq_disable,18446744071584937351,cc,int3
+native_irq_disable,18446744071584937352,cc,int3
+native_irq_disable,18446744071584937353,cc,int3
+native_irq_disable,18446744071584937354,cc,int3
+native_irq_disable,18446744071584937355,cc,int3
+native_irq_disable,18446744071584937356,cc,int3
+native_irq_disable,18446744071584937357,cc,int3
+native_irq_disable,18446744071584937358,cc,int3
+native_irq_disable,18446744071584937359,cc,int3
+native_irq_enable,18446744071584937328,f3 0f 1e fa,endbr64
+native_irq_enable,18446744071584937332,fb,sti
+native_irq_enable,18446744071584937333,c3,ret
+native_irq_enable,18446744071584937334,cc,int3
+native_irq_enable,18446744071584937335,cc,int3
+native_irq_enable,18446744071584937336,cc,int3
+native_irq_enable,18446744071584937337,cc,int3
+native_irq_enable,18446744071584937338,cc,int3
+native_irq_enable,18446744071584937339,cc,int3
+native_irq_enable,18446744071584937340,cc,int3
+native_irq_enable,18446744071584937341,cc,int3
+native_irq_enable,18446744071584937342,cc,int3
+native_irq_enable,18446744071584937343,cc,int3
+_raw_spin_lock_irqsave,18446744071584983024,f3 0f 1e fa,endbr64
+_raw_spin_lock_irqsave,18446744071584983028,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+_raw_spin_lock_irqsave,18446744071584983033,53,push   %rbx
+_raw_spin_lock_irqsave,18446744071584983034,9c,pushf
+_raw_spin_lock_irqsave,18446744071584983035,5b,pop    %rbx
+_raw_spin_lock_irqsave,18446744071584983036,fa,cli
+_raw_spin_lock_irqsave,18446744071584983037,65 ff 05 28 18 80 00,incl   %gs:0x801828(%rip)        # ffffffff81ddc02c <__preempt_count>
+_raw_spin_lock_irqsave,18446744071584983044,b9 01 00 00 00,"mov    $0x1,%ecx"
+_raw_spin_lock_irqsave,18446744071584983049,31 c0,"xor    %eax,%eax"
+_raw_spin_lock_irqsave,18446744071584983051,f0 0f b1 0f,"lock cmpxchg %ecx,(%rdi)"
+_raw_spin_lock_irqsave,18446744071584983055,75 05,jne    ffffffff815da816 <_raw_spin_lock_irqsave+0x26>
+_raw_spin_lock_irqsave,18446744071584983057,48 89 d8,"mov    %rbx,%rax"
+_raw_spin_lock_irqsave,18446744071584983060,5b,pop    %rbx
+_raw_spin_lock_irqsave,18446744071584983061,c3,ret
+_raw_spin_lock_irqsave,18446744071584983062,89 c6,"mov    %eax,%esi"
+_raw_spin_lock_irqsave,18446744071584983064,e8 33 00 00 00,call   ffffffff815da850 <queued_spin_lock_slowpath>
+_raw_spin_lock_irqsave,18446744071584983069,eb f2,jmp    ffffffff815da811 <_raw_spin_lock_irqsave+0x21>
+_raw_spin_lock_irqsave,18446744071584983071,90,nop
+_raw_spin_lock,18446744071584983600,f3 0f 1e fa,endbr64
+_raw_spin_lock,18446744071584983604,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+_raw_spin_lock,18446744071584983609,65 ff 05 ec 15 80 00,incl   %gs:0x8015ec(%rip)        # ffffffff81ddc02c <__preempt_count>
+_raw_spin_lock,18446744071584983616,b9 01 00 00 00,"mov    $0x1,%ecx"
+_raw_spin_lock,18446744071584983621,31 c0,"xor    %eax,%eax"
+_raw_spin_lock,18446744071584983623,f0 0f b1 0f,"lock cmpxchg %ecx,(%rdi)"
+_raw_spin_lock,18446744071584983627,75 01,jne    ffffffff815daa4e <_raw_spin_lock+0x1e>
+_raw_spin_lock,18446744071584983629,c3,ret
+_raw_spin_lock,18446744071584983630,89 c6,"mov    %eax,%esi"
+_raw_spin_lock,18446744071584983632,e9 fb fd ff ff,jmp    ffffffff815da850 <queued_spin_lock_slowpath>
+_raw_spin_lock,18446744071584983637,66 66 2e 0f 1f 84 00 00 00 00 00,"data16 cs nopw 0x0(%rax,%rax,1)"
+_raw_spin_unlock,18446744071584983648,f3 0f 1e fa,endbr64
+_raw_spin_unlock,18446744071584983652,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+_raw_spin_unlock,18446744071584983657,c6 07 00,"movb   $0x0,(%rdi)"
+_raw_spin_unlock,18446744071584983660,65 ff 0d b9 15 80 00,decl   %gs:0x8015b9(%rip)        # ffffffff81ddc02c <__preempt_count>
+_raw_spin_unlock,18446744071584983667,74 01,je     ffffffff815daa76 <_raw_spin_unlock+0x16>
+_raw_spin_unlock,18446744071584983669,c3,ret
+_raw_spin_unlock,18446744071584983670,e8 a5 66 c2 ff,call   ffffffff81201120 <preempt_schedule_thunk>
+_raw_spin_unlock,18446744071584983675,c3,ret
+_raw_spin_unlock,18446744071584983676,0f 1f 40 00,nopl   0x0(%rax)
+_raw_spin_unlock_irqrestore,18446744071584983072,f3 0f 1e fa,endbr64
+_raw_spin_unlock_irqrestore,18446744071584983076,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+_raw_spin_unlock_irqrestore,18446744071584983081,c6 07 00,"movb   $0x0,(%rdi)"
+_raw_spin_unlock_irqrestore,18446744071584983084,0f ba e6 09,"bt     $0x9,%esi"
+_raw_spin_unlock_irqrestore,18446744071584983088,73 01,jae    ffffffff815da833 <_raw_spin_unlock_irqrestore+0x13>
+_raw_spin_unlock_irqrestore,18446744071584983090,fb,sti
+_raw_spin_unlock_irqrestore,18446744071584983091,65 ff 0d f2 17 80 00,decl   %gs:0x8017f2(%rip)        # ffffffff81ddc02c <__preempt_count>
+_raw_spin_unlock_irqrestore,18446744071584983098,74 01,je     ffffffff815da83d <_raw_spin_unlock_irqrestore+0x1d>
+_raw_spin_unlock_irqrestore,18446744071584983100,c3,ret
+_raw_spin_unlock_irqrestore,18446744071584983101,e8 de 68 c2 ff,call   ffffffff81201120 <preempt_schedule_thunk>
+_raw_spin_unlock_irqrestore,18446744071584983106,c3,ret
+_raw_spin_unlock_irqrestore,18446744071584983107,66 66 66 66 2e 0f 1f 84 00 00 00 00 00,"data16 data16 data16 cs nopw 0x0(%rax,%rax,1)"

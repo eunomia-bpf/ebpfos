@@ -1,0 +1,33 @@
+suite,case,mode,passed,detail
+narrow/binding,index,bound,1,"{""mode"":""bound"",""function"":""index"",""changed"":true,""expected"":true}"
+narrow/binding,next,bound,1,"{""mode"":""bound"",""function"":""next"",""changed"":true,""expected"":true}"
+narrow/binding,plus_two,bound,1,"{""mode"":""bound"",""function"":""plus_two"",""changed"":false,""expected"":false}"
+narrow/binding,upper_dependent,bound,1,"{""mode"":""bound"",""function"":""upper_dependent"",""changed"":false,""expected"":false}"
+narrow/binding,wrong_bit,bound,1,"{""mode"":""bound"",""function"":""wrong_bit"",""changed"":false,""expected"":false}"
+narrow/binding,index,missing,1,"{""mode"":""missing"",""function"":""index"",""changed"":false,""expected"":false}"
+narrow/binding,next,missing,1,"{""mode"":""missing"",""function"":""next"",""changed"":false,""expected"":false}"
+narrow/binding,plus_two,missing,1,"{""mode"":""missing"",""function"":""plus_two"",""changed"":false,""expected"":false}"
+narrow/binding,upper_dependent,missing,1,"{""mode"":""missing"",""function"":""upper_dependent"",""changed"":false,""expected"":false}"
+narrow/binding,wrong_bit,missing,1,"{""mode"":""missing"",""function"":""wrong_bit"",""changed"":false,""expected"":false}"
+cttz/binding/constant,bound-cttz64,,1,"{""case"":""bound-cttz64"",""instruction"":true}"
+cttz/binding/constant,bound-cttz32,,1,"{""case"":""bound-cttz32"",""instruction"":false}"
+cttz/binding/constant,bound-ctlz64,,1,"{""case"":""bound-ctlz64"",""instruction"":false}"
+cttz/binding/constant,missing-cttz64,,1,"{""case"":""missing-cttz64"",""instruction"":false}"
+cttz/binding/constant,missing-cttz32,,1,"{""case"":""missing-cttz32"",""instruction"":false}"
+cttz/binding/constant,missing-ctlz64,,1,"{""case"":""missing-ctlz64"",""instruction"":false}"
+cttz/binding/constant,constant-cttz64-0,,1,"{""case"":""constant-cttz64-0"",""constant_result"":64}"
+cttz/binding/constant,constant-cttz64-9223372036854775808,,1,"{""case"":""constant-cttz64-9223372036854775808"",""constant_result"":63}"
+cttz/binding/constant,constant-ctlz64-0,,1,"{""case"":""constant-ctlz64-0"",""constant_result"":64}"
+cttz/binding/constant,constant-ctlz64-1,,1,"{""case"":""constant-ctlz64-1"",""constant_result"":63}"
+cttz/binding/constant,constant-cttz32-0,,1,"{""case"":""constant-cttz32-0"",""constant_result"":32}"
+cttz/binding/constant,constant-ctlz32-0,,1,"{""case"":""constant-ctlz32-0"",""constant_result"":32}"
+narrow/binding,authoritative-missing-overrides-env,missing,1,no instruction emitted
+shared result,original_five_pairs,actual component IR,1,remaining pairs 5
+shared result,effectful_function_refuses,actual component IR,1,remaining pairs 4
+shared result,throwing_function_refuses,actual component IR,1,remaining pairs 4
+shared result,possibly_nonterminating_refuses,actual component IR,1,remaining pairs 4
+shared result,different_increment_refuses,actual component IR,1,remaining pairs 4
+shared result,different_expression_refuses,actual component IR,1,remaining pairs 4
+shared result,different_overflow_flags_refuse,actual component IR,1,remaining pairs 4
+shared result,wide_intermediate_refuses,actual component IR,1,remaining pairs 4
+shared result,different_arguments_refuse,actual component IR,1,remaining pairs 4

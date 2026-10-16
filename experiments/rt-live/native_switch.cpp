@@ -32,7 +32,7 @@ static int fields(bpf_program*,bpf_prog_load_opts *options,long cookie){
 struct Loaded{bpf_object *object=nullptr;int fd=-1;};
 static std::vector<char> verifier(16<<20);
 static Loaded open(const char *path,const char *target,Fields *f,const std::string &label){
- std::fill(verifier.begin(),verifier.end(),0);LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_buf=verifier.data(),.kernel_log_size=verifier.size(),.kernel_log_level=2);
+ std::fill(verifier.begin(),verifier.end(),0);LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_buf=verifier.data(),.kernel_log_size=verifier.size(),.kernel_log_level=4);
  Loaded out;out.object=bpf_object__open_file(path,&options);int rc=libbpf_get_error(out.object);
  if(!rc){if(f)f->types=bpf_object__btf(out.object);bpf_program *p;bpf_map *m;
   bpf_object__for_each_map(m,out.object)if(bpf_map__is_internal(m))bpf_map__set_map_flags(m,bpf_map__map_flags(m)&~BPF_F_MMAPABLE);
@@ -115,6 +115,9 @@ static int workload(unsigned rounds,std::ofstream &output){
   timespec value{};int rc=sched_rr_get_interval(0,&value);output<<i<<','<<rc<<','<<value.tv_sec<<','<<value.tv_nsec<<'\n';failures+=rc!=0;usleep(1000);}return failures;
 }
 int main(int argc,char **argv){
+ // Observation is optional instrumentation, outside the direct binding.
+ const char *observe_setting=std::getenv("RT_OBSERVE_CALLS");
+ const bool observe_calls=observe_setting && !std::strcmp(observe_setting,"1");
  if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure"),prepare_only=!strcmp(argv[6],"prepare"),dump_only=!strcmp(argv[6],"dump");
  auto input=llvm::MemoryBuffer::getFile(argv[3]);if(!input)return 3;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed)return 3;
  auto *root=parsed->getAsObject();auto *cells=root?root->getArray("entries"):nullptr;if(!cells||cells->empty()||cells->size()>RT_ENTRY_CAPACITY)return 3;
@@ -161,7 +164,7 @@ int main(int argc,char **argv){
   }
  }
  int samples=-1;unsigned observed=0;
- for(unsigned i=0;i<names.size();++i){bool differential=false;unsigned bits=0;
+ if(observe_calls)for(unsigned i=0;i<names.size();++i){bool differential=false;unsigned bits=0;
   for(auto &item:*cells){auto *row=item.getAsObject();if(row->getString("function")==names[i]){
    differential=row->getBoolean("scalar_differential").value_or(false);bits=row->getInteger("result_bits").value_or(0);break;}}
   if(!observe(argv[5],native?0:first.fd,names[i],i,samples,differential,bits))++observed;

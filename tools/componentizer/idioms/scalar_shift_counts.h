@@ -9,6 +9,8 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include <functional>
+#include "shared_scalar_calls.h"
+#include "narrow_bit_search.h"
 
 namespace ebpfos {
 template <bool general>
@@ -128,6 +130,7 @@ struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
         ++outlined;
       }
     }
+    if constexpr(general) { outlined+=shareScalarCalls(module); outlined+=lowerNarrowBitSearches(module); }
     return outlined?PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };

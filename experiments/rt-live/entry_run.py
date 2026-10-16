@@ -11,6 +11,7 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--arm',choices=['all','native','compiled','failure'],default='all')
  p.add_argument('--jobs',type=int,default=2)
+ p.add_argument('--observe',action='store_true',help='attach removable entry/exit timing observers; disabled for the direct call path')
  p.add_argument('--cpu-hotplug',action='store_true',help='exercise an offline/online CPU cycle in every BusyBox block')
  p.add_argument('--scheduler-load',type=Path,help='run ordinary RR workers as part of every BusyBox block')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
@@ -22,10 +23,12 @@ def main():
   output=o/arm
   try:
    guest(w/arm,output,a.image.resolve(),files,
-    'RT_CPU_HOTPLUG='+('1'if a.cpu_hotplug else'0')+' /bin/busybox taskset -c 0 /controller /component.o /fields.tsv /entries.json /manager.o /observer.o '+arm+
+    'RT_OBSERVE_CALLS='+('1'if a.observe else'0')+' RT_CPU_HOTPLUG='+('1'if a.cpu_hotplug else'0')+' /bin/busybox taskset -c 0 /controller /component.o /fields.tsv /entries.json /manager.o /observer.o '+arm+
     ' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n',arm)
-   summary=json.loads(gzip.decompress((output/arm/'summary.json.gz').read_bytes()))
    rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()))
+   summary_path=output/arm/'summary.json.gz'
+   if not summary_path.exists():raise RuntimeError(f'{arm}: controller exited {rc} before completing the group; inspect controller.log')
+   summary=json.loads(gzip.decompress(summary_path.read_bytes()))
    if arm=='failure':
     journal=list(csv.DictReader(io.StringIO(gzip.decompress((output/arm/'journal.csv.gz').read_bytes()).decode())))
     rollback=[row for row in journal if row['step']=='workload-failed-rollback']

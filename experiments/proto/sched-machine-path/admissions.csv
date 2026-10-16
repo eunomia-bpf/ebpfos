@@ -1,0 +1,5 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes
+base,0,372,156,3829,18001,24581
+scan,0,372,143,3531,44342,23263
+context-base,0,372,156,3829,18001,24581
+context-scan,0,372,143,3531,44342,23263

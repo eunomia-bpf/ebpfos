@@ -196,6 +196,7 @@ struct Bind : PassInfoMixin<Bind> {
     // Existing fixed-width memory effect ABIs. current_task is deliberately
     // absent: BTF existence cannot establish a per-CPU pointer's provenance.
     for (auto entry : {std::make_pair("fault_call", "void(u64)"),
+                       std::make_pair("tzcnt64", "u64(u64)"),
                        std::make_pair("xadd64", "u64(u64*,u64)"),
                        std::make_pair("atomic64", "u64(u64*,u64,u64)"),
                        std::make_pair("atomic32", "u32(u32*,u32,u32)"),

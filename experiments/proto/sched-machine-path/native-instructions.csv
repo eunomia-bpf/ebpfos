@@ -1,0 +1,230 @@
+function,index,address,bytes,mnemonic,assembly
+balance_push_set,0,18446744071581472160,f3 0f 1e fa,endbr64,endbr64
+balance_push_set,1,18446744071581472164,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+balance_push_set,2,18446744071581472169,55,push,push   %rbp
+balance_push_set,3,18446744071581472170,48 89 e5,mov,"mov    %rsp,%rbp"
+balance_push_set,4,18446744071581472173,41 57,push,push   %r15
+balance_push_set,5,18446744071581472175,41 56,push,push   %r14
+balance_push_set,6,18446744071581472177,41 54,push,push   %r12
+balance_push_set,7,18446744071581472179,53,push,push   %rbx
+balance_push_set,8,18446744071581472180,41 89 f6,mov,"mov    %esi,%r14d"
+balance_push_set,9,18446744071581472183,48 63 c7,movslq,"movslq %edi,%rax"
+balance_push_set,10,18446744071581472186,48 8b 04 c5 e0 7d 7b 81,mov,"mov    -0x7e848220(,%rax,8),%rax"
+balance_push_set,11,18446744071581472194,4c 8d a0 80 e0 de 81,lea,"lea    -0x7e211f80(%rax),%r12"
+balance_push_set,12,18446744071581472201,9c,pushf,pushf
+balance_push_set,13,18446744071581472202,41 5f,pop,pop    %r15
+balance_push_set,14,18446744071581472204,fa,cli,cli
+balance_push_set,15,18446744071581472205,65 ff 05 58 aa b5 00,incl,incl   %gs:0xb5aa58(%rip)        # ffffffff81ddc02c <__preempt_count>
+balance_push_set,16,18446744071581472212,48 8d 98 c8 e0 de 81,lea,"lea    -0x7e211f38(%rax),%rbx"
+balance_push_set,17,18446744071581472219,48 89 df,mov,"mov    %rbx,%rdi"
+balance_push_set,18,18446744071581472222,e8 4d 94 35 00,call,call   ffffffff815daa30 <_raw_spin_lock>
+balance_push_set,19,18446744071581472227,65 ff 0d 42 aa b5 00,decl,decl   %gs:0xb5aa42(%rip)        # ffffffff81ddc02c <__preempt_count>
+balance_push_set,20,18446744071581472234,83 a3 98 09 00 00 03,andl,"andl   $0x3,0x998(%rbx)"
+balance_push_set,21,18446744071581472241,48 c7 c0 18 96 c2 81,mov,"mov    $0xffffffff81c29618,%rax"
+balance_push_set,22,18446744071581472248,45 85 f6,test,"test   %r14d,%r14d"
+balance_push_set,23,18446744071581472251,75 10,jne,jne    ffffffff8128160d <balance_push_set+0x6d>
+balance_push_set,24,18446744071581472253,49 81 bc 24 18 0a 00 00 18 96 c2 81,cmpq,"cmpq   $0xffffffff81c29618,0xa18(%r12)"
+balance_push_set,25,18446744071581472265,75 0a,jne,jne    ffffffff81281615 <balance_push_set+0x75>
+balance_push_set,26,18446744071581472267,31 c0,xor,"xor    %eax,%eax"
+balance_push_set,27,18446744071581472269,49 89 84 24 18 0a 00 00,mov,"mov    %rax,0xa18(%r12)"
+balance_push_set,28,18446744071581472277,48 89 df,mov,"mov    %rbx,%rdi"
+balance_push_set,29,18446744071581472280,e8 43 94 35 00,call,call   ffffffff815daa60 <_raw_spin_unlock>
+balance_push_set,30,18446744071581472285,41 0f ba e7 09,bt,"bt     $0x9,%r15d"
+balance_push_set,31,18446744071581472290,73 01,jae,jae    ffffffff81281625 <balance_push_set+0x85>
+balance_push_set,32,18446744071581472292,fb,sti,sti
+balance_push_set,33,18446744071581472293,5b,pop,pop    %rbx
+balance_push_set,34,18446744071581472294,41 5c,pop,pop    %r12
+balance_push_set,35,18446744071581472296,41 5e,pop,pop    %r14
+balance_push_set,36,18446744071581472298,41 5f,pop,pop    %r15
+balance_push_set,37,18446744071581472300,5d,pop,pop    %rbp
+balance_push_set,38,18446744071581472301,c3,ret,ret
+sched_cpu_starting,0,18446744071581466544,f3 0f 1e fa,endbr64,endbr64
+sched_cpu_starting,1,18446744071581466548,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+sched_cpu_starting,2,18446744071581466553,55,push,push   %rbp
+sched_cpu_starting,3,18446744071581466554,48 89 e5,mov,"mov    %rsp,%rbp"
+sched_cpu_starting,4,18446744071581466557,89 f8,mov,"mov    %edi,%eax"
+sched_cpu_starting,5,18446744071581466559,48 8b 04 c5 e0 7d 7b 81,mov,"mov    -0x7e848220(,%rax,8),%rax"
+sched_cpu_starting,6,18446744071581466567,48 8b 0d 7a 21 b8 00,mov,"mov    0xb8217a(%rip),%rcx        # ffffffff81e02148 <calc_load_update>"
+sched_cpu_starting,7,18446744071581466574,48 89 88 a0 eb de 81,mov,"mov    %rcx,-0x7e211460(%rax)"
+sched_cpu_starting,8,18446744071581466581,69 05 15 c7 a6 00 fa 00 00 00,imul,"imul   $0xfa,0xa6c715(%rip),%eax        # ffffffff81cec6f4 <__num_online_cpus>"
+sched_cpu_starting,9,18446744071581466591,b9 cd cc cc cc,mov,"mov    $0xcccccccd,%ecx"
+sched_cpu_starting,10,18446744071581466596,48 0f af c8,imul,"imul   %rax,%rcx"
+sched_cpu_starting,11,18446744071581466600,48 c1 e9 23,shr,"shr    $0x23,%rcx"
+sched_cpu_starting,12,18446744071581466604,48 89 0d 9d c0 a6 00,mov,"mov    %rcx,0xa6c09d(%rip)        # ffffffff81cec090 <max_load_balance_interval>"
+sched_cpu_starting,13,18446744071581466611,31 c0,xor,"xor    %eax,%eax"
+sched_cpu_starting,14,18446744071581466613,5d,pop,pop    %rbp
+sched_cpu_starting,15,18446744071581466614,c3,ret,ret
+cputime_adjust,0,18446744071581805632,f3 0f 1e fa,endbr64,endbr64
+cputime_adjust,1,18446744071581805636,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+cputime_adjust,2,18446744071581805641,41 57,push,push   %r15
+cputime_adjust,3,18446744071581805643,41 56,push,push   %r14
+cputime_adjust,4,18446744071581805645,41 55,push,push   %r13
+cputime_adjust,5,18446744071581805647,41 54,push,push   %r12
+cputime_adjust,6,18446744071581805649,53,push,push   %rbx
+cputime_adjust,7,18446744071581805650,48 83 ec 10,sub,"sub    $0x10,%rsp"
+cputime_adjust,8,18446744071581805654,48 89 cb,mov,"mov    %rcx,%rbx"
+cputime_adjust,9,18446744071581805657,49 89 d4,mov,"mov    %rdx,%r12"
+cputime_adjust,10,18446744071581805660,49 89 f7,mov,"mov    %rsi,%r15"
+cputime_adjust,11,18446744071581805663,49 89 fd,mov,"mov    %rdi,%r13"
+cputime_adjust,12,18446744071581805666,4c 8d 76 10,lea,"lea    0x10(%rsi),%r14"
+cputime_adjust,13,18446744071581805670,4c 89 f7,mov,"mov    %r14,%rdi"
+cputime_adjust,14,18446744071581805673,e8 82 7b 30 00,call,call   ffffffff815da7f0 <_raw_spin_lock_irqsave>
+cputime_adjust,15,18446744071581805678,48 89 c6,mov,"mov    %rax,%rsi"
+cputime_adjust,16,18446744071581805681,4d 8b 45 10,mov,"mov    0x10(%r13),%r8"
+cputime_adjust,17,18446744071581805685,49 8b 3f,mov,"mov    (%r15),%rdi"
+cputime_adjust,18,18446744071581805688,4d 8b 4f 08,mov,"mov    0x8(%r15),%r9"
+cputime_adjust,19,18446744071581805692,4a 8d 04 0f,lea,"lea    (%rdi,%r9,1),%rax"
+cputime_adjust,20,18446744071581805696,4c 39 c0,cmp,"cmp    %r8,%rax"
+cputime_adjust,21,18446744071581805699,73 5b,jae,jae    ffffffff812d2ce0 <cputime_adjust+0xa0>
+cputime_adjust,22,18446744071581805701,49 8b 4d 00,mov,"mov    0x0(%r13),%rcx"
+cputime_adjust,23,18446744071581805705,48 85 c9,test,"test   %rcx,%rcx"
+cputime_adjust,24,18446744071581805708,74 2e,je,je     ffffffff812d2cbc <cputime_adjust+0x7c>
+cputime_adjust,25,18446744071581805710,4d 8b 55 08,mov,"mov    0x8(%r13),%r10"
+cputime_adjust,26,18446744071581805714,4c 89 c0,mov,"mov    %r8,%rax"
+cputime_adjust,27,18446744071581805717,4d 85 d2,test,"test   %r10,%r10"
+cputime_adjust,28,18446744071581805720,74 24,je,je     ffffffff812d2cbe <cputime_adjust+0x7e>
+cputime_adjust,29,18446744071581805722,49 01 ca,add,"add    %rcx,%r10"
+cputime_adjust,30,18446744071581805725,4c 89 44 24 08,mov,"mov    %r8,0x8(%rsp)"
+cputime_adjust,31,18446744071581805730,48 89 c8,mov,"mov    %rcx,%rax"
+cputime_adjust,32,18446744071581805733,48 f7 64 24 08,mulq,mulq   0x8(%rsp)
+cputime_adjust,33,18446744071581805738,4c 89 14 24,mov,"mov    %r10,(%rsp)"
+cputime_adjust,34,18446744071581805742,48 f7 34 24,divq,divq   (%rsp)
+cputime_adjust,35,18446744071581805746,4c 39 c0,cmp,"cmp    %r8,%rax"
+cputime_adjust,36,18446744071581805749,76 07,jbe,jbe    ffffffff812d2cbe <cputime_adjust+0x7e>
+cputime_adjust,37,18446744071581805751,4c 89 c0,mov,"mov    %r8,%rax"
+cputime_adjust,38,18446744071581805754,eb 02,jmp,jmp    ffffffff812d2cbe <cputime_adjust+0x7e>
+cputime_adjust,39,18446744071581805756,31 c0,xor,"xor    %eax,%eax"
+cputime_adjust,40,18446744071581805758,4c 39 c8,cmp,"cmp    %r9,%rax"
+cputime_adjust,41,18446744071581805761,4c 0f 47 c8,cmova,"cmova  %rax,%r9"
+cputime_adjust,42,18446744071581805765,4c 89 c0,mov,"mov    %r8,%rax"
+cputime_adjust,43,18446744071581805768,4c 29 c8,sub,"sub    %r9,%rax"
+cputime_adjust,44,18446744071581805771,49 29 f8,sub,"sub    %rdi,%r8"
+cputime_adjust,45,18446744071581805774,48 39 f8,cmp,"cmp    %rdi,%rax"
+cputime_adjust,46,18446744071581805777,48 0f 47 f8,cmova,"cmova  %rax,%rdi"
+cputime_adjust,47,18446744071581805781,4d 0f 43 c1,cmovae,"cmovae %r9,%r8"
+cputime_adjust,48,18446744071581805785,4d 89 47 08,mov,"mov    %r8,0x8(%r15)"
+cputime_adjust,49,18446744071581805789,49 89 3f,mov,"mov    %rdi,(%r15)"
+cputime_adjust,50,18446744071581805792,49 89 3c 24,mov,"mov    %rdi,(%r12)"
+cputime_adjust,51,18446744071581805796,49 8b 47 08,mov,"mov    0x8(%r15),%rax"
+cputime_adjust,52,18446744071581805800,48 89 03,mov,"mov    %rax,(%rbx)"
+cputime_adjust,53,18446744071581805803,4c 89 f7,mov,"mov    %r14,%rdi"
+cputime_adjust,54,18446744071581805806,48 83 c4 10,add,"add    $0x10,%rsp"
+cputime_adjust,55,18446744071581805810,5b,pop,pop    %rbx
+cputime_adjust,56,18446744071581805811,41 5c,pop,pop    %r12
+cputime_adjust,57,18446744071581805813,41 5d,pop,pop    %r13
+cputime_adjust,58,18446744071581805815,41 5e,pop,pop    %r14
+cputime_adjust,59,18446744071581805817,41 5f,pop,pop    %r15
+cputime_adjust,60,18446744071581805819,e9 20 7b 30 00,jmp,jmp    ffffffff815da820 <_raw_spin_unlock_irqrestore>
+arch_cpu_idle_prepare,0,18446744071581447456,f3 0f 1e fa,endbr64,endbr64
+arch_cpu_idle_prepare,1,18446744071581447460,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+arch_cpu_idle_prepare,2,18446744071581447465,c3,ret,ret
+nr_context_switches,0,18446744071582430048,f3 0f 1e fa,endbr64,endbr64
+nr_context_switches,1,18446744071582430052,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+nr_context_switches,2,18446744071582430057,55,push,push   %rbp
+nr_context_switches,3,18446744071582430058,48 89 e5,mov,"mov    %rsp,%rbp"
+nr_context_switches,4,18446744071582430061,0f b6 15 64 ca 44 00,movzbl,"movzbl 0x44ca64(%rip),%edx        # ffffffff817b7dd8 <__cpu_possible_mask>"
+nr_context_switches,5,18446744071582430068,31 c9,xor,"xor    %ecx,%ecx"
+nr_context_switches,6,18446744071582430070,31 c0,xor,"xor    %eax,%eax"
+nr_context_switches,7,18446744071582430072,48 89 d6,mov,"mov    %rdx,%rsi"
+nr_context_switches,8,18446744071582430075,48 d3 ee,shr,"shr    %cl,%rsi"
+nr_context_switches,9,18446744071582430078,48 d3 e6,shl,"shl    %cl,%rsi"
+nr_context_switches,10,18446744071582430081,48 85 f6,test,"test   %rsi,%rsi"
+nr_context_switches,11,18446744071582430084,74 2b,je,je     ffffffff8136b3b1 <nr_context_switches+0x51>
+nr_context_switches,12,18446744071582430086,f3 48 0f bc ce,tzcnt,"tzcnt  %rsi,%rcx"
+nr_context_switches,13,18446744071582430091,f7 c1 f8 ff ff ff,test,"test   $0xfffffff8,%ecx"
+nr_context_switches,14,18446744071582430097,75 1e,jne,jne    ffffffff8136b3b1 <nr_context_switches+0x51>
+nr_context_switches,15,18446744071582430099,89 ce,mov,"mov    %ecx,%esi"
+nr_context_switches,16,18446744071582430101,83 e6 07,and,"and    $0x7,%esi"
+nr_context_switches,17,18446744071582430104,48 8b 34 f5 e0 7d 7b 81,mov,"mov    -0x7e848220(,%rsi,8),%rsi"
+nr_context_switches,18,18446744071582430112,48 03 86 c0 e0 de 81,add,"add    -0x7e211f40(%rsi),%rax"
+nr_context_switches,19,18446744071582430119,ff c1,inc,inc    %ecx
+nr_context_switches,20,18446744071582430121,83 e1 0f,and,"and    $0xf,%ecx"
+nr_context_switches,21,18446744071582430124,83 f9 08,cmp,"cmp    $0x8,%ecx"
+nr_context_switches,22,18446744071582430127,72 c7,jb,jb     ffffffff8136b378 <nr_context_switches+0x18>
+nr_context_switches,23,18446744071582430129,5d,pop,pop    %rbp
+nr_context_switches,24,18446744071582430130,c3,ret,ret
+nr_running,0,18446744071582429952,f3 0f 1e fa,endbr64,endbr64
+nr_running,1,18446744071582429956,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+nr_running,2,18446744071582429961,55,push,push   %rbp
+nr_running,3,18446744071582429962,48 89 e5,mov,"mov    %rsp,%rbp"
+nr_running,4,18446744071582429965,0f b6 15 fc 13 98 00,movzbl,"movzbl 0x9813fc(%rip),%edx        # ffffffff81cec710 <__cpu_online_mask>"
+nr_running,5,18446744071582429972,31 c9,xor,"xor    %ecx,%ecx"
+nr_running,6,18446744071582429974,31 c0,xor,"xor    %eax,%eax"
+nr_running,7,18446744071582429976,48 89 d6,mov,"mov    %rdx,%rsi"
+nr_running,8,18446744071582429979,48 d3 ee,shr,"shr    %cl,%rsi"
+nr_running,9,18446744071582429982,48 d3 e6,shl,"shl    %cl,%rsi"
+nr_running,10,18446744071582429985,48 85 f6,test,"test   %rsi,%rsi"
+nr_running,11,18446744071582429988,74 2a,je,je     ffffffff8136b350 <nr_running+0x50>
+nr_running,12,18446744071582429990,f3 48 0f bc ce,tzcnt,"tzcnt  %rsi,%rcx"
+nr_running,13,18446744071582429995,f7 c1 f8 ff ff ff,test,"test   $0xfffffff8,%ecx"
+nr_running,14,18446744071582430001,75 1d,jne,jne    ffffffff8136b350 <nr_running+0x50>
+nr_running,15,18446744071582430003,89 ce,mov,"mov    %ecx,%esi"
+nr_running,16,18446744071582430005,83 e6 07,and,"and    $0x7,%esi"
+nr_running,17,18446744071582430008,48 8b 34 f5 e0 7d 7b 81,mov,"mov    -0x7e848220(,%rsi,8),%rsi"
+nr_running,18,18446744071582430016,03 86 80 e0 de 81,add,"add    -0x7e211f80(%rsi),%eax"
+nr_running,19,18446744071582430022,ff c1,inc,inc    %ecx
+nr_running,20,18446744071582430024,83 e1 0f,and,"and    $0xf,%ecx"
+nr_running,21,18446744071582430027,83 f9 08,cmp,"cmp    $0x8,%ecx"
+nr_running,22,18446744071582430030,72 c8,jb,jb     ffffffff8136b318 <nr_running+0x18>
+nr_running,23,18446744071582430032,5d,pop,pop    %rbp
+nr_running,24,18446744071582430033,c3,ret,ret
+prio_changed_stop,0,18446744071582246352,f3 0f 1e fa,endbr64,endbr64
+prio_changed_stop,1,18446744071582246356,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+prio_changed_stop,2,18446744071582246361,48 63 46 6c,movslq,"movslq 0x6c(%rsi),%rax"
+prio_changed_stop,3,18446744071582246365,48 39 d0,cmp,"cmp    %rdx,%rax"
+prio_changed_stop,4,18446744071582246368,75 01,jne,jne    ffffffff8133e5e3 <prio_changed_stop+0x13>
+prio_changed_stop,5,18446744071582246370,c3,ret,ret
+prio_changed_stop,6,18446744071582246371,0f 0b,ud2,ud2
+double_rq_lock,0,18446744071581483904,f3 0f 1e fa,endbr64,endbr64
+double_rq_lock,1,18446744071581483908,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+double_rq_lock,2,18446744071581483913,55,push,push   %rbp
+double_rq_lock,3,18446744071581483914,48 89 e5,mov,"mov    %rsp,%rbp"
+double_rq_lock,4,18446744071581483917,41 56,push,push   %r14
+double_rq_lock,5,18446744071581483919,53,push,push   %rbx
+double_rq_lock,6,18446744071581483920,48 89 fb,mov,"mov    %rdi,%rbx"
+double_rq_lock,7,18446744071581483923,8b 86 68 0a 00 00,mov,"mov    0xa68(%rsi),%eax"
+double_rq_lock,8,18446744071581483929,3b 87 68 0a 00 00,cmp,"cmp    0xa68(%rdi),%eax"
+double_rq_lock,9,18446744071581483935,49 89 f6,mov,"mov    %rsi,%r14"
+double_rq_lock,10,18446744071581483938,4c 0f 4c f7,cmovl,"cmovl  %rdi,%r14"
+double_rq_lock,11,18446744071581483942,48 0f 4c de,cmovl,"cmovl  %rsi,%rbx"
+double_rq_lock,12,18446744071581483946,65 ff 05 7b 7c b5 00,incl,incl   %gs:0xb57c7b(%rip)        # ffffffff81ddc02c <__preempt_count>
+double_rq_lock,13,18446744071581483953,48 8d 7b 48,lea,"lea    0x48(%rbx),%rdi"
+double_rq_lock,14,18446744071581483957,e8 76 66 35 00,call,call   ffffffff815daa30 <_raw_spin_lock>
+double_rq_lock,15,18446744071581483962,65 ff 0d 6b 7c b5 00,decl,decl   %gs:0xb57c6b(%rip)        # ffffffff81ddc02c <__preempt_count>
+double_rq_lock,16,18446744071581483969,4c 39 f3,cmp,"cmp    %r14,%rbx"
+double_rq_lock,17,18446744071581483972,74 17,je,je     ffffffff812843dd <double_rq_lock+0x5d>
+double_rq_lock,18,18446744071581483974,49 8d 7e 48,lea,"lea    0x48(%r14),%rdi"
+double_rq_lock,19,18446744071581483978,65 ff 05 5b 7c b5 00,incl,incl   %gs:0xb57c5b(%rip)        # ffffffff81ddc02c <__preempt_count>
+double_rq_lock,20,18446744071581483985,e8 5a 66 35 00,call,call   ffffffff815daa30 <_raw_spin_lock>
+double_rq_lock,21,18446744071581483990,65 ff 0d 4f 7c b5 00,decl,decl   %gs:0xb57c4f(%rip)        # ffffffff81ddc02c <__preempt_count>
+double_rq_lock,22,18446744071581483997,83 a3 e0 09 00 00 03,andl,"andl   $0x3,0x9e0(%rbx)"
+double_rq_lock,23,18446744071581484004,41 83 a6 e0 09 00 00 03,andl,"andl   $0x3,0x9e0(%r14)"
+double_rq_lock,24,18446744071581484012,5b,pop,pop    %rbx
+double_rq_lock,25,18446744071581484013,41 5e,pop,pop    %r14
+double_rq_lock,26,18446744071581484015,5d,pop,pop    %rbp
+double_rq_lock,27,18446744071581484016,c3,ret,ret
+nr_iowait,0,18446744071582430176,f3 0f 1e fa,endbr64,endbr64
+nr_iowait,1,18446744071582430180,0f 1f 44 00 00,nopl,"nopl   0x0(%rax,%rax,1)"
+nr_iowait,2,18446744071582430185,55,push,push   %rbp
+nr_iowait,3,18446744071582430186,48 89 e5,mov,"mov    %rsp,%rbp"
+nr_iowait,4,18446744071582430189,0f b6 15 e4 c9 44 00,movzbl,"movzbl 0x44c9e4(%rip),%edx        # ffffffff817b7dd8 <__cpu_possible_mask>"
+nr_iowait,5,18446744071582430196,31 c9,xor,"xor    %ecx,%ecx"
+nr_iowait,6,18446744071582430198,31 c0,xor,"xor    %eax,%eax"
+nr_iowait,7,18446744071582430200,48 89 d6,mov,"mov    %rdx,%rsi"
+nr_iowait,8,18446744071582430203,48 d3 ee,shr,"shr    %cl,%rsi"
+nr_iowait,9,18446744071582430206,48 d3 e6,shl,"shl    %cl,%rsi"
+nr_iowait,10,18446744071582430209,48 85 f6,test,"test   %rsi,%rsi"
+nr_iowait,11,18446744071582430212,74 2a,je,je     ffffffff8136b430 <nr_iowait+0x50>
+nr_iowait,12,18446744071582430214,f3 48 0f bc ce,tzcnt,"tzcnt  %rsi,%rcx"
+nr_iowait,13,18446744071582430219,f7 c1 f8 ff ff ff,test,"test   $0xfffffff8,%ecx"
+nr_iowait,14,18446744071582430225,75 1d,jne,jne    ffffffff8136b430 <nr_iowait+0x50>
+nr_iowait,15,18446744071582430227,89 ce,mov,"mov    %ecx,%esi"
+nr_iowait,16,18446744071582430229,83 e6 07,and,"and    $0x7,%esi"
+nr_iowait,17,18446744071582430232,48 8b 34 f5 e0 7d 7b 81,mov,"mov    -0x7e848220(,%rsi,8),%rsi"
+nr_iowait,18,18446744071582430240,03 86 f8 eb de 81,add,"add    -0x7e211408(%rsi),%eax"
+nr_iowait,19,18446744071582430246,ff c1,inc,inc    %ecx
+nr_iowait,20,18446744071582430248,83 e1 0f,and,"and    $0xf,%ecx"
+nr_iowait,21,18446744071582430251,83 f9 08,cmp,"cmp    $0x8,%ecx"
+nr_iowait,22,18446744071582430254,72 c8,jb,jb     ffffffff8136b3f8 <nr_iowait+0x18>
+nr_iowait,23,18446744071582430256,5d,pop,pop    %rbp
+nr_iowait,24,18446744071582430257,c3,ret,ret

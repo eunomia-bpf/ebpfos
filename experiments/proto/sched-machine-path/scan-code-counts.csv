@@ -1,0 +1,12 @@
+function,jit_bytes,instructions,calls,native_instructions
+__ebpfos_native_member__raw_spin_lock,27,9,1,
+__ebpfos_native_member__raw_spin_unlock,27,9,1,
+arch_cpu_idle_prepare,22,8,0,3
+balance_push_set,330,86,5,39
+cputime_adjust,614,177,2,61
+double_rq_lock,301,76,2,28
+nr_context_switches,239,66,1,25
+nr_iowait,235,66,1,25
+nr_running,235,66,1,25
+prio_changed_stop,88,28,0,7
+sched_cpu_starting,179,51,1,16
