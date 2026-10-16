@@ -1,0 +1,7 @@
+check,paired_median_min_ns,paired_median_max_ns,source,scope
+NULL,0.3125,0.3125,sched-explicit-checks/cost-summary.csv,same-image fixture; not scheduler body timing
+ordinary word,0.625,0.625,sched-global-word-checks/cost-summary.csv,same-image fixture
+array selector,0.625,1.875,sched-explicit-checks/cost-summary.csv,same-image fixture
+atomic word,0,0.078125,sched-atomic-word-checks/cost-summary.csv,same-image fixture; net address work changes
+per-CPU checked selector,0.234375,1.171875,sched-percpu-check-cost/summary.csv,same-image fixture; two guests kept separate in source table
+iteration budget,13.4,24.5,sched-explicit-checks/prior-budget-cost.csv,different older image;16-128 iterations

@@ -1,0 +1,13 @@
+metric,value
+compiler,019a98d3dafed919c320e74481b2073523e90166
+image,4523b5a21be188f8e51102bd6ed6881672ccde8c428040a72018b97042efd21a
+baseline_compiled,778
+baseline_own_body,282
+baseline_closure,80
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0

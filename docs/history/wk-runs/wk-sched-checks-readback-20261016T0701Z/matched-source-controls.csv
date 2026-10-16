@@ -1,0 +1,16 @@
+metric,value
+originals,827
+compiled,778
+matched_control_own,150
+matched_checked_own,272
+gains,122
+losses,0
+logic_gains,82
+trace_forwarder_gains,39
+init_wrapper_gains,1
+identical_paired_ELFs,133
+fresh_loads_in_primary,1526
+primary_raw_available,False
+source_tables_validated,12
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0

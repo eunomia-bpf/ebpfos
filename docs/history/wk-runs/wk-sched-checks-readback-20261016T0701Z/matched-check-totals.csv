@@ -1,0 +1,2 @@
+source_units,control_byte_matches,changed_units,root_null_checks,compiled_root_null_checks,unit_null_checks_with_duplicate_support,root_budget_edges,compiled_root_budget_edges,unit_budget_edges_with_duplicate_support,fresh_loads,instruction_checks,complete_loads,max_elf_functions
+827,778,591,2201,1997,2536,223,215,223,1526,1372,373,58

@@ -1,0 +1,5 @@
+# Exact incremental verdict reuse
+
+The084732 scheduler run reuses every one of the **514 unchanged object/protocol pairs** from074400. Its **262 fresh KVM checks are247 changed ELFs and15 newly prepared roots**. Image, BTF and loader are identical; every shared object-specific protocol is unchanged. [All776 named pairs](verdict-input-delta.csv), [counts](verdict-input-counts.csv). There are0 unchanged-key fresh verifications in this pair. These are exact recorded ELF hashes/input keys, not semantic-normalized code comparisons or a causal compiler-rule attribution. The original physical-object audit checked all776 real ELF hashes before published-input retirement.
+
+Reader and compact counts remain compressed under `results/wk-sched-compiler-refresh-20261016T084732Z/verdict-input-delta/`; source input receipts remain under that run and the074400 predecessor. This host comparison adds0 compiler/KVM calls. Changed authority/input contexts would still require their own keys; this pair reports none.

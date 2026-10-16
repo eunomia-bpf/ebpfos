@@ -1,3 +1,5 @@
+Latest evaluator: **254 installed,212 scheduler; whole-cohort compiled hits unmeasured because counting stalls**. Two ordinary pairs show RR1.41–2.39× and accounting1.35–1.69× native; no per-call price is isolated. All12 report tables independently reproduce. [Costs, incomplete counting and persistent-state rollback](ev254-readback.md). Latest retained link set remainsSCH255 below.
+
 Latest retained activation: **255 together;213 scheduler/42 other modules,65 BusyBox and5 VFS**. Product per-CPU selection adds1 logic function/0 wrappers/0 losses versus254. EV230 observes72 entries/42 scheduler logic; current255-cohort hits/costs remain unmeasured. [Source-table/set validation and negative authority control](sch255-readback.md).
 
 Latest execution evidence: **72 observed entries/42 scheduler logic/47 BusyBox/4 VFS in230**. Installed SCH254 membership is unchanged. Scheduler task_woken_rt costs remain the older224-cohort spans; the new90→100/110ns spans are a separate one-entry memory-policy pair. [All17 independently reproduced tables and limits](ev230-readback.md).

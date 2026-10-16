@@ -1,0 +1,9 @@
+path,state,bytes
+/workspaces/repository/results/wk-sched-compiler-refresh-20261016T084732Z/sched/objects,retired by published-result follower,
+/workspaces/repository/results/wk-sched-compiler-refresh-20261016T084732Z/sched/units,retired by published-result follower,
+/workspaces/repository/results/wk-sched-compiler-refresh-20261016T084732Z/sched/load-objects,retired by published-result follower,
+/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T084732Z/sched,retired by published-result follower,
+/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T084732Z/controller.log,removed after019a98d3d push; compressed metadata retained,672
+/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T084732Z/image,removed after019a98d3d push; compressed metadata retained,75
+/workspaces/repository/.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T084732Z-scoped.py,removed after019a98d3d push; compressed source retained,43328
+/workspaces/repository/.build/wk-whole-kernel/wk-sched-compiler-refresh-20261016T084732Z-run.py,removed after019a98d3d push; compressed source retained,36427

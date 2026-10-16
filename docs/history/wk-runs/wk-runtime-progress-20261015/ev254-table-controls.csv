@@ -1,0 +1,13 @@
+table,rows,byte_identical
+coverage/ready254-progress.csv,2574,True
+coverage/ready254-entry-hits.csv,508,True
+coverage/ready254-modules.csv,24,True
+overhead/ready254-workloads.csv,352,True
+overhead/ready254-ratios.csv,32,True
+switching/ready254-requests.csv,134,True
+switching/ready254-loads.csv,1022,True
+switching/ready254-disruption.csv,16,True
+safety/lifecycle-checks.csv,638,True
+safety/lifecycle-completions.csv,14,True
+usefulness/lifecycle-states.csv,24,True
+usefulness/lifecycle-preparation.csv,1,True

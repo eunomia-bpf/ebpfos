@@ -1,0 +1,16 @@
+metric,value
+reproduced_tables,12
+consumed_input_files,509
+completed,11
+incomplete,3
+timings,352
+entry_checks,1024
+additional_WK_compiler_calls,0
+additional_WK_KVM_calls,0
+additional_WK_timings,0
+tested_installed,254
+scheduler_installed,212
+BusyBox_installed,65
+VFS_installed,5
+compiled_whole_cohort_hits_measured,False
+retained_in_latest255,254

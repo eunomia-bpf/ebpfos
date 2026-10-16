@@ -31,3 +31,5 @@ The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/un
 The labelled `*-terminal-authority-counts.csv` tables retain supplemental write declarations from real terminal units, derived by the existing field tool before loading. Prepared-source declarations remain; unit-local helper names contribute no merged permissions. No source value, lifetime, bounds or NULL proof follows from these destination declarations.
 
 The [receipt-audit recovery and controls](receipt-audit-recovery.md) replay retained KVM evidence after a mutable-cache comparison failure;0 additional compiler/KVM calls.
+
+Removed the published084732 scheduler objects/units/load-objects and build, plus its idle top-level logs/image symlink/frozen controllers; retained compressed KVM/per-function tables,282 admitted/778 compiled typed sources and active100321 inputs. [Retirement paths](payload-retirement.csv).

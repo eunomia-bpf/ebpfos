@@ -1,0 +1,123 @@
+id,function,kind,old_compiled,control_compiled,proof_compiled,proof,direct_checks,direct_cause,direct_load_id,direct_instruction,gain_direct,loss_direct,wk_checks,extra_checks,proof_cause,proof_load_id,proof_instruction
+3689,__bpf_trace_sched_wakeup_template,trace-forwarding wrappers,True,True,True,rejected,admitted,,3689,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3689,9
+3690,__bpf_trace_sched_wake_idle_without_ipi,trace-forwarding wrappers,True,True,True,rejected,admitted,,3690,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3690,8
+3691,__bpf_trace_sched_process_template,trace-forwarding wrappers,True,True,True,rejected,admitted,,3691,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3691,9
+3692,__bpf_trace_sched_util_est_se_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3692,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3692,9
+3693,__bpf_trace_sched_util_est_cfs_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3693,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3693,9
+3694,__bpf_trace_sched_update_nr_running_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3694,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3694,14
+3695,__bpf_trace_sched_switch,trace-forwarding wrappers,True,True,True,rejected,admitted,,3695,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3695,20
+3696,__bpf_trace_sched_stat_runtime,trace-forwarding wrappers,True,True,True,rejected,admitted,,3696,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3696,14
+3697,__bpf_trace_sched_set_need_resched_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3697,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3697,19
+3698,__bpf_trace_sched_process_wait,trace-forwarding wrappers,True,True,True,rejected,admitted,,3698,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3698,9
+3699,__bpf_trace_sched_process_fork,trace-forwarding wrappers,True,True,True,rejected,admitted,,3699,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3699,10
+3700,__bpf_trace_sched_process_exit,trace-forwarding wrappers,True,True,True,rejected,admitted,,3700,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3700,15
+3701,__bpf_trace_sched_process_exec,trace-forwarding wrappers,True,True,True,rejected,admitted,,3701,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3701,15
+3702,__bpf_trace_sched_prepare_exec,trace-forwarding wrappers,True,True,True,rejected,admitted,,3702,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3702,10
+3703,__bpf_trace_sched_pi_setprio,trace-forwarding wrappers,True,True,True,rejected,admitted,,3703,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3703,10
+3704,__bpf_trace_sched_overutilized_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3704,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3704,15
+3705,__bpf_trace_sched_migrate_task,trace-forwarding wrappers,True,True,True,rejected,admitted,,3705,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3705,14
+3706,__bpf_trace_sched_kthread_work_queue_work,trace-forwarding wrappers,True,True,True,rejected,admitted,,3706,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3706,10
+3707,__bpf_trace_sched_kthread_work_execute_start,trace-forwarding wrappers,True,True,True,rejected,admitted,,3707,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3707,9
+3708,__bpf_trace_sched_kthread_work_execute_end,trace-forwarding wrappers,True,True,True,rejected,admitted,,3708,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3708,10
+3709,__bpf_trace_sched_kthread_stop_ret,trace-forwarding wrappers,True,True,True,rejected,admitted,,3709,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3709,8
+3710,__bpf_trace_sched_kthread_stop,trace-forwarding wrappers,True,True,True,rejected,admitted,,3710,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3710,9
+3711,__bpf_trace_sched_exit_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3711,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3711,8
+3712,__bpf_trace_sched_entry_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3712,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3712,8
+3713,__bpf_trace_sched_dl_update_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3713,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3713,20
+3714,__bpf_trace_sched_dl_throttle_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3714,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3714,20
+3715,__bpf_trace_sched_dl_server_stop_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3715,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3715,20
+3716,__bpf_trace_sched_dl_server_start_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3716,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3716,20
+3717,__bpf_trace_sched_dl_replenish_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3717,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3717,20
+3718,__bpf_trace_sched_cpu_capacity_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3718,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3718,9
+3719,__bpf_trace_sched_compute_energy_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3719,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3719,27
+3720,__bpf_trace_pelt_se_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3720,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3720,9
+3721,__bpf_trace_pelt_rt_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3721,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3721,9
+3722,__bpf_trace_pelt_irq_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3722,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3722,9
+3723,__bpf_trace_pelt_hw_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3723,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3723,9
+3724,__bpf_trace_pelt_dl_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3724,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3724,9
+3725,__bpf_trace_pelt_cfs_tp,trace-forwarding wrappers,True,True,True,rejected,admitted,,3725,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3725,9
+3726,__bpf_trace_ipi_send_cpumask,trace-forwarding wrappers,True,True,True,rejected,admitted,,3726,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3726,15
+3727,__bpf_trace_ipi_send_cpu,trace-forwarding wrappers,True,True,True,rejected,admitted,,3727,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,3727,16
+3775,kick_process,scheduler logic and initialization,False,True,True,rejected,admitted,,3775,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3775,26
+3782,__initstub__kmod_core__1269_8858_migration_initearly,boot initstub wrappers,True,True,True,rejected,admitted,,3782,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3782,12
+3784,__cond_resched_rwlock_write,scheduler logic and initialization,True,True,True,rejected,admitted,,3784,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3784,11
+3785,__cond_resched_rwlock_read,scheduler logic and initialization,True,True,True,rejected,admitted,,3785,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3785,11
+3786,__cond_resched_lock,scheduler logic and initialization,True,True,True,rejected,admitted,,3786,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3786,12
+3787,raw_spin_rq_lock_nested,scheduler logic and initialization,False,True,True,rejected,admitted,,3787,,True,False,admitted,admitted,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3787,22
+3788,raw_spin_rq_trylock,scheduler logic and initialization,False,True,True,rejected,admitted,,3788,,True,False,admitted,admitted,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3788,18
+3789,double_rq_lock,scheduler logic and initialization,False,True,True,rejected,admitted,,3789,,True,False,admitted,admitted,R7 invalid mem access 'trusted_ptr_or_null_',3789,14
+3802,task_curr,scheduler logic and initialization,True,True,True,rejected,admitted,,3802,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3802,7
+3811,update_rq_avg_idle,scheduler logic and initialization,True,True,True,rejected,admitted,,3811,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3811,7
+3815,cpus_equal_capacity,scheduler logic and initialization,True,True,True,rejected,admitted,,3815,,True,False,admitted,admitted,"R1 type=percpu_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3815,25
+3816,cpus_share_cache,scheduler logic and initialization,True,True,True,rejected,admitted,,3816,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",3816,15
+3817,cpus_share_resources,scheduler logic and initialization,True,True,True,rejected,admitted,,3817,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",3817,15
+3823,sched_cgroup_fork,scheduler logic and initialization,True,True,True,rejected,admitted,,3823,,True,False,admitted,admitted,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3823,9
+3834,_raw_spin_rq_lock_irqsave,scheduler logic and initialization,False,True,True,rejected,admitted,,3834,,True,False,admitted,admitted,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3834,21
+3836,nr_running,scheduler logic and initialization,False,True,True,rejected,admitted,,3836,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3836,56
+3837,nr_context_switches_cpu,scheduler logic and initialization,True,True,True,rejected,admitted,,3837,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3837,6
+3838,nr_context_switches,scheduler logic and initialization,False,True,True,rejected,admitted,,3838,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3838,56
+3839,nr_iowait_cpu,scheduler logic and initialization,True,True,True,rejected,admitted,,3839,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3839,6
+3840,nr_iowait,scheduler logic and initialization,False,True,True,rejected,admitted,,3840,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3840,56
+3864,balance_push_set,scheduler logic and initialization,False,True,True,rejected,admitted,,3864,,True,False,admitted,admitted,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3864,27
+3866,sched_cpu_starting,scheduler logic and initialization,True,True,True,rejected,admitted,,3866,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',3866,9
+3878,avg_vruntime,scheduler logic and initialization,True,True,True,rejected,admitted,,3946,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3878,7
+3886,post_init_entity_util_avg,scheduler logic and initialization,True,True,True,rejected,admitted,,3886,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3886,6
+3923,update_cfs_rq_load_avg,scheduler logic and initialization,True,True,True,rejected,admitted,,3923,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3923,13
+3929,choose_idle_cpu,scheduler logic and initialization,True,True,True,rejected,admitted,,3929,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3929,10
+3930,select_idle_core,scheduler logic and initialization,False,True,True,rejected,admitted,,3930,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",3930,25
+3935,sched_use_asym_prio,scheduler logic and initialization,False,True,True,rejected,admitted,,3938,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",3935,26
+3938,need_active_balance,scheduler logic and initialization,True,True,True,rejected,admitted,,3938,,True,False,admitted,admitted,R9 invalid mem access 'untrusted_ptr_or_null_',3938,8
+3946,place_entity,scheduler logic and initialization,True,True,True,rejected,admitted,,3946,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3946,19
+3948,__setparam_fair,scheduler logic and initialization,True,True,True,rejected,admitted,,3948,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3948,9
+3952,effective_cpu_util,scheduler logic and initialization,True,True,True,rejected,admitted,,3952,,True,False,admitted,admitted,R9 invalid mem access 'trusted_ptr_or_null_',3952,39
+3953,sched_cpu_util,scheduler logic and initialization,True,True,True,rejected,admitted,,3953,,True,False,admitted,admitted,"R1 type=percpu_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3953,21
+3958,init_cfs_rq,scheduler logic and initialization,True,True,True,rejected,admitted,,3958,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3958,8
+3966,cputime_adjust,scheduler logic and initialization,True,True,True,rejected,admitted,,3966,,True,False,admitted,admitted,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3966,17
+3971,check_same_owner,scheduler logic and initialization,False,True,True,rejected,admitted,,3971,,True,False,admitted,admitted,R8 invalid mem access 'untrusted_ptr_or_null_',3971,34
+3974,__setparam_dl,scheduler logic and initialization,True,True,True,rejected,admitted,,3974,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3974,8
+3984,call_cpuidle,scheduler logic and initialization,False,True,True,rejected,admitted,,3984,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',3984,26
+3985,cpu_idle_poll,scheduler logic and initialization,True,True,True,rejected,admitted,,3985,,True,False,admitted,admitted,infinite loop detected at insn 23,3985,28
+3997,init_dl_rq_bw_ratio,scheduler logic and initialization,True,True,True,rejected,admitted,,4120,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',3997,12
+4004,init_rt_rq,scheduler logic and initialization,True,True,True,rejected,admitted,,4004,,True,False,admitted,admitted,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4004,11
+4010,rto_next_cpu,scheduler logic and initialization,False,True,True,rejected,admitted,,4010,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4010,14
+4011,pick_next_pushable_task,scheduler logic and initialization,True,True,True,rejected,admitted,,4011,,True,False,admitted,admitted,infinite loop detected at insn 30,4011,29
+4020,balance_rt,scheduler logic and initialization,True,True,True,rejected,admitted,,4020,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4020,15
+4024,select_task_rq_rt,scheduler logic and initialization,False,True,True,rejected,admitted,,4024,,True,False,admitted,admitted,R9 invalid mem access 'trusted_ptr_or_null_',4024,28
+4046,init_sched_rt_class,scheduler logic and initialization,False,True,True,rejected,admitted,,4046,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",4046,57
+4067,balance_dl,scheduler logic and initialization,True,True,True,rejected,admitted,,4067,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4067,31
+4071,select_task_rq_dl,scheduler logic and initialization,False,True,True,rejected,admitted,,4071,,True,False,admitted,admitted,R9 invalid mem access 'trusted_ptr_or_null_',4071,29
+4086,dl_scaled_delta_exec,scheduler logic and initialization,True,True,True,rejected,admitted,,4086,,True,False,admitted,admitted,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",4086,42
+4096,pick_earliest_pushable_dl_task,scheduler logic and initialization,True,True,True,rejected,admitted,,4096,,True,False,admitted,admitted,infinite loop detected at insn 78,4096,87
+4099,pick_next_pushable_dl_task,scheduler logic and initialization,True,True,True,rejected,admitted,,4099,,True,False,admitted,admitted,infinite loop detected at insn 54,4099,63
+4102,dl_server_stop,scheduler logic and initialization,True,True,True,rejected,admitted,,4102,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4102,7
+4108,account_user_time,scheduler logic and initialization,True,True,True,rejected,admitted,,4108,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4108,8
+4109,account_guest_time,scheduler logic and initialization,True,True,True,rejected,admitted,,4115,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4109,14
+4111,account_system_time,scheduler logic and initialization,True,True,True,rejected,admitted,,4115,,True,False,admitted,admitted,R8 invalid mem access 'trusted_ptr_or_null_',4111,14
+4115,account_process_tick,scheduler logic and initialization,True,True,True,rejected,admitted,,4115,,True,False,admitted,admitted,R7 invalid mem access 'trusted_ptr_or_null_',4115,10
+4120,init_dl_rq,scheduler logic and initialization,True,True,True,rejected,admitted,,4120,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4120,8
+4129,dl_task_needs_bw_move,scheduler logic and initialization,True,True,True,rejected,admitted,,4129,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',4129,12
+4130,init_sched_dl_class,scheduler logic and initialization,False,True,True,rejected,admitted,,4130,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",4130,57
+4132,dl_clear_root_domain,scheduler logic and initialization,False,True,True,rejected,admitted,,4132,,True,False,admitted,admitted,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4132,6
+4149,idle_cpu,scheduler logic and initialization,True,True,True,rejected,admitted,,4149,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4149,8
+4164,dl_task_check_affinity,scheduler logic and initialization,False,True,True,rejected,admitted,,4164,,True,False,admitted,admitted,R0 invalid mem access 'trusted_ptr_or_null_',4164,31
+4178,set_next_task_idle,scheduler logic and initialization,True,True,True,rejected,admitted,,4178,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4178,22
+4196,wait_woken,scheduler logic and initialization,False,True,True,rejected,admitted,,4196,,True,False,admitted,admitted,R7 invalid mem access 'trusted_ptr_or_null_',4196,31
+4209,try_wait_for_completion,scheduler logic and initialization,True,True,True,rejected,admitted,,4209,,True,False,admitted,admitted,R7 invalid mem access 'trusted_ptr_or_null_',4209,6
+4210,swake_up_one,scheduler logic and initialization,True,True,True,rejected,admitted,,4210,,True,False,admitted,admitted,Possibly NULL pointer passed to trusted arg0,4210,7
+4214,sched_clock_tick,scheduler logic and initialization,True,True,True,rejected,admitted,,4214,,True,False,admitted,admitted,infinite loop detected at insn 44,4213,43
+4216,sched_clock_cpu,scheduler logic and initialization,False,True,True,rejected,admitted,,4216,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4215,53
+4230,local_clock_noinstr,scheduler logic and initialization,True,True,True,rejected,admitted,,4297,,True,False,admitted,admitted,infinite loop detected at insn 63,4229,62
+4243,cpufreq_remove_update_util_hook,scheduler logic and initialization,True,True,True,rejected,admitted,,4243,,True,False,admitted,admitted,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",4243,10
+4245,completion_done,scheduler logic and initialization,True,True,True,rejected,admitted,,4245,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4245,5
+4246,complete_all,scheduler logic and initialization,True,True,True,rejected,admitted,,4246,,True,False,admitted,admitted,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4246,7
+4248,complete_with_flags,scheduler logic and initialization,True,True,True,rejected,admitted,,4248,,True,False,admitted,admitted,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4248,11
+4276,sugov_iowait_boost,scheduler logic and initialization,True,True,True,rejected,admitted,,4276,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4276,14
+4278,sugov_iowait_apply,scheduler logic and initialization,True,True,True,rejected,admitted,,4278,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4278,12
+4279,sugov_get_util,scheduler logic and initialization,True,True,True,rejected,admitted,,4279,,True,False,admitted,admitted,R6 invalid mem access 'trusted_ptr_or_null_',4279,14
+4289,__init_waitqueue_head,scheduler logic and initialization,True,True,True,rejected,admitted,,4289,,True,False,admitted,admitted,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4289,12
+4290,__init_swait_queue_head,scheduler logic and initialization,True,True,True,rejected,admitted,,4290,,True,False,admitted,admitted,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4290,13
+4294,sched_clock_init,scheduler logic and initialization,True,True,True,rejected,admitted,,4294,,True,False,admitted,admitted,infinite loop detected at insn 18,4294,17
+4311,calc_load_fold_active,scheduler logic and initialization,True,True,True,rejected,admitted,,4311,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4311,9
+4314,calc_global_load_tick,scheduler logic and initialization,True,True,True,rejected,admitted,,4314,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4314,10
+4359,dequeue_task_stop,scheduler logic and initialization,True,True,True,rejected,admitted,,4359,,True,False,admitted,admitted,R1 invalid mem access 'trusted_ptr_or_null_',4359,12
+4365,set_next_task_stop,scheduler logic and initialization,True,True,True,rejected,admitted,,4365,,True,False,admitted,admitted,R2 invalid mem access 'trusted_ptr_or_null_',4365,14

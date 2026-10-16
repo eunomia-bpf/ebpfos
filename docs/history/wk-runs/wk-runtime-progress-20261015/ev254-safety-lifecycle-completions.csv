@@ -1,0 +1,15 @@
+group,arm,guest_memory_mib,status,controller_rc,bindings,native,errors,entry_byte_checks,clock,image_sha256,last_progress
+coverage,compiled-counted,2048,incomplete,,,,,0,,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+coverage,native-counted,2048,complete,0,254,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+coverage4g,compiled-counted,4096,incomplete,,,,,0,,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,load second io_schedule mem_available_kib=3862616
+coverage4g,native-counted,4096,complete,0,254,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+isolated-observer,compiled-counted,2048,complete,0,1,0,0,2,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+lifecycle/repeat-00,compiled-plain,2048,complete,0,1,0,0,3,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+lifecycle/repeat-00,native-plain,2048,complete,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+lifecycle/repeat-01,compiled-plain,2048,complete,0,1,0,0,3,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+lifecycle/repeat-01,native-plain,2048,complete,0,1,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+plain254/repeat-00,compiled-plain,2048,complete,0,254,0,0,508,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+plain254/repeat-00,native-plain,2048,complete,0,254,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+plain254/repeat-01,compiled-plain,2048,complete,0,254,0,0,508,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+plain254/repeat-01,native-plain,2048,complete,0,254,1,0,0,tsc,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,
+progress254,compiled-counted,2048,incomplete,,,,,0,,426ca19061849c6920ab722efc7dc08193ee01c95f1d8460053667c3d5ddc05f,prepared io_schedule_timeout

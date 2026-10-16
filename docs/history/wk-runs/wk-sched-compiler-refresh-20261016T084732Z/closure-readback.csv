@@ -1,0 +1,8 @@
+metric,value
+roots,827
+admitted_candidates,282
+closure_complete,80
+elimination_rounds,4
+all_root_closure_flags_match,True
+additional_compiler_calls,0
+additional_KVM_calls,0
