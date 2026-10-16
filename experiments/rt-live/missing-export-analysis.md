@@ -115,3 +115,11 @@ All278 canonical triples, promoted corrected controller/manager, actual image,
 source/control archives and this run's complete before/after KVM outputs remain.
 The prior update_deadline negative verifier logs are explicitly excluded from
 pruning. Two RT build roots remain; no execution, count or cost result changes.
+
+After the successor [279-entry intake](admitted279-analysis.md) and extracts
+were pushed as `5cabd7e14`, removed this run's superseded main-arm positive
+verifier/transport bulk:1,114 files/7,682,574 logical bytes. Complete pre-deletion
+inventory and [extract](admitted279-data/retirement.csv) are retained with the
+successor. Before-bug KVM, missing-export and accepted-reload arrival controls,
+selected JIT/code, entry journals, canonical artifacts and exact source archives
+remain. No result changes.

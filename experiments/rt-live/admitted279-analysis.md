@@ -107,3 +107,14 @@ selected code/caller dumps and prior refusal controls remain. Finished owned
 scratch and cited prior superseded positive transport/verifier bulk retire only
 after this analysis and CSVs are pushed, with a complete inventory before removal.
 Two RT build roots remain.
+
+After feature `5cabd7e14` and its extracts were pushed, removed finished
+admitted279 scratch:1,754 files/263,935,272 logical bytes, plus cited prior
+missing-export main-arm superseded positive verifier/transport bulk:1,114 files/
+7,682,574 logical bytes. The [summary](admitted279-data/retirement.csv) totals
+2,868 files/271,617,846 logical bytes. The complete per-file inventory was saved
+before deletion. All279 stable artifact triples, promoted tools, actual image,
+exact source/old-fresh contract archive and current full KVM outputs remain.
+Missing-export before-bug evidence and both arrival controls, and the older
+update_deadline refusal logs, are excluded from pruning. Two RT roots remain;
+no count, execution or cost result changes.
