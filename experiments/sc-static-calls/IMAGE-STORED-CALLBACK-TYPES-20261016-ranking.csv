@@ -1,0 +1,6 @@
+group,remaining_sites,remaining_functions,core_functions,busybox_executed_functions,scope
+unsupported_native_dispatch_abi,13,11,0,1,recorded complete class residual;not a new whole-image run
+missing_declared_source_view,9,6,0,1,recorded complete class residual;not a new whole-image run
+declared_type_or_call_abi_conflict,6,5,0,0,recorded complete class residual;not a new whole-image run
+conflicting_whole_declarations,8,4,0,0,recorded complete class residual;not a new whole-image run
+variadic_call,34,1,0,0,recorded complete class residual;not a new whole-image run

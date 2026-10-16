@@ -776,3 +776,15 @@ result-transport bug. With a common frozen record-alias repair,37 of49 roots
 gain42 formal contracts; without that dependency none changes. All49 bodies
 and previous contracts survive;73 controls pass. Raw
 `results/sc-callcast-20261016/`; no admission/KVM recovery is inferred.
+
+
+The [consuming callback-cell rule/CSVs](../../experiments/sc-static-calls/IMAGE-STORED-CALLBACK-TYPES-20261016.md)
+finds `unlzma` stores its selected fill callback into a completely declared
+`rc.fill` before calling the SSA value directly. The removed reload otherwise
+loses the expected C signature. A dominating typed store can retain that
+signature without closing incoming targets or granting receiver/write rights.
+Use it only after previous complete proofs fail; all consuming graphs must
+agree. The entire recorded11-site class loses two missing prototypes;49 prior
+image imports and six references survive. The untyped fallback symbol still
+refuses, so this is no admission. Five generic witnesses and seven refusal
+shapes pass; raw `results/sc-callback-context-20261016/`.

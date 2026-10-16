@@ -1,0 +1,10 @@
+scope,metric,before,after,limit
+complete recorded missing-signature group,refused call sites,11,9,seven functions before;six after;no whole-image run
+39 residual/control functions,source calls lowered,56,58,67 sites;all56 prior source results preserved
+same7218 registered image,actual imports emitted,49,51,all49 prior calls and six references preserved
+all39 functions,typed references emitted,6,6,nofill.24791 remains refused;seven reference sites total
+generic consuming-cell class,LLVM controls,311,316,13 shapes;five new witnesses;seven refusals;one prior proof
+existing checked dispatch suite,controls passed,not rerun,361,64 complete host native/checked result vectors;13 refusal controls
+existing checked dispatch suite,host PHI pairs matched,not rerun,1542,zero differences;host-only
+original native helpers,LLVM body differences,0,0,whole emitted helper module llvm-diff;request sets equal
+new admissions,measured,0,0,no KVM run;WK pending;untyped function address still blocks original

@@ -866,3 +866,13 @@ forward declaration. Failed builds stay in `results/sc-callcast-20261016/`.
 The [October 16 per-CPU image build](../../experiments/p-asm-files/cpu-instances-20261016/analysis.md) finds two retired predecessor paths: the register image no longer has its temporary initcall-order script, and U's published raw image has been removed. The resumption uses the retained packet image's script (validated against current initcall symbols) and the published register image's storage BTF instead. All 7,218 prior prototypes/tags and 234 per-CPU symbol locations remain equal. The failed paths and corrected link receipts are in `results/p-cpu-instances-20261016/image-build-{01,03,04}/`; absent predecessor files are setup failures, not KVM or verifier verdicts.
 
 The [October16 scheduler BTF repair/CSVs](../../experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) catches two more mixed snapshots. Copying a live shared type pass imports an unfinished transport-header hook, so the frozen candidate cannot build; overlay only the owned duplicate-identity hunk on the old archive. Later, a current relocation test is compiled with an older relocation header and five unrelated controls fail. Rebuild that tool and its full relative header set from one committed archive, then apply only the owned changes. The final54 controls pass. The unsuccessful compiler-only candidate remains a separate withdrawn diagnostic; only the final producer/image-link comparison supplies the reported admissions.
+
+
+The [October16 consuming-cell check/CSVs](../../experiments/sc-static-calls/IMAGE-STORED-CALLBACK-TYPES-20261016.md)
+first imports a setup script merely to reuse its command runner, which also
+re-extracts HEAD over the candidate header. The apparent candidate and failed
+positive controls were therefore baseline diagnostics. Separate one-time
+snapshot preparation from the runner, compare the exact before/after header
+hashes, then rebuild both arms. No gain is attributed to those initial runs.
+The standalone context reader also needs llvm/IR/ModuleSlotTracker.h rather
+than its forward declaration; both failures and corrected recipes are retained.

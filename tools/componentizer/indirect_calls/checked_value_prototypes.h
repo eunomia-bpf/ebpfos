@@ -9,7 +9,7 @@ struct CheckedPrototypeValues {
   CheckedDebugPointers debugPointers;
   std::map<Value *,SmallVector<DbgValueInst *,2>> declarations;
   std::map<DIType *,std::set<unsigned>> described;
-  bool completeSignatures=false;
+  bool completeSignatures=false,storedSignatures=false;
   explicit CheckedPrototypeValues(Analysis &source):source(source),debugPointers(source) {
     for(auto &f:source.m)for(auto &i:instructions(f))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
       if(dbg->getNumVariableLocationOps()==1 && !dbg->isKillLocation() &&
@@ -153,6 +153,26 @@ struct CheckedPrototypeValues {
     std::set<unsigned> whole,fields;
     if(!collect(debugPointers.get(value,use,0,true,false),whole) ||
        !collect(debugPointers.get(value,use,0,false,true),fields))return false;
+    // An assignment into a declared callback cell retains its expected C
+    // signature even when optimization removes the later reload. This is a
+    // source type witness only: it grants neither receiver access nor target
+    // membership. The checked L1 call still validates the actual address.
+    if(storedSignatures)for(auto *user:value->users())if(auto *store=dyn_cast<StoreInst>(user)) {
+      if(store->getValueOperand()!=value || store->isAtomic() || store->isVolatile() ||
+         !source.viewApplies({value,0,0,{store}},use))continue;
+      int64_t offset=0;
+      auto *base=GetPointerBaseWithConstantOffset(store->getPointerOperand(),offset,
+                                                source.m.getDataLayout());
+      if(offset<0 || uint64_t(offset)>UINT64_MAX/8)continue;
+      std::set<DIType *> declared;
+      for(auto *address:debugPointers.get(base,store)) {
+        auto *pointer=debugPointers.pointer(address);
+        if(pointer)debugPointers.fields(pointer->getBaseType(),uint64_t(offset)*8,declared);
+      }
+      // All consuming declarations constrain this SSA value independently;
+      // an incompatible same-register graph must not be picked by ABI shape.
+      if(!collect(declared,whole))return false;
+    }
     // Overlapping fields describe alternative source signatures. The actual
     // call instruction constrains their argument/result ABI; it cannot choose
     // between different complete pointee graphs with the same register shape.
@@ -272,6 +292,11 @@ struct CheckedPrototypeValues {
     if(unsigned existing=resolve(call))return existing;
     completeSignatures=true;described.clear();
     unsigned result=resolve(call);
+    if(!result) {
+      // Preserve every previous complete proof before consulting additional
+      // consuming contexts, which may contain casts for unrelated uses.
+      storedSignatures=true;result=resolve(call);storedSignatures=false;
+    }
     completeSignatures=false;described.clear();return result;
   }
 };

@@ -1,0 +1,14 @@
+case,before_prototype,after_prototype,before_accepted,after_accepted,body_changes
+direct,0,5,False,True,0
+select,0,5,False,True,0
+phi,0,5,False,True,0
+global,0,5,False,True,0
+array,0,5,False,True,0
+late-store,0,0,False,False,0
+branch-store,0,0,False,False,0
+missing-declaration,0,0,False,False,0
+short-storage,0,0,False,False,0
+shifted-cell,0,0,False,False,0
+conflicting-stores,0,0,False,False,0
+volatile-store,0,0,False,False,0
+existing-proof,5,5,True,True,0
