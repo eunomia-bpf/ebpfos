@@ -490,3 +490,9 @@ Successful zero/error results exit immediately. Independent conflicting views,
 unknown members and retained CFI bundles refuse. See the [whole signature-conflict
 group check](../../../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md);
 provider requests grant neither registration nor verifier admission.
+
+The prototype-refusal diagnostic also lists missing/extra named record members
+and changed offsets; this changes no compatibility decision. `checked_type_census`
+uses the request's `checked_status` namespace (omitted/false retains legacy).
+`test_checked_type_census.py --help` checks both modes on a borrowed status-only
+image. [Complete scheduler table and124-reference check](../../../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md).

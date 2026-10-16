@@ -1,0 +1,7 @@
+table,configured,targets,witnesses_present,type_matches,type_refusals,note
+stop_sched_class,1,14,14,0,14,actual L1 C comparator; target catalog membership not inferred
+dl_sched_class,1,22,22,0,22,actual L1 C comparator; target catalog membership not inferred
+rt_sched_class,1,20,20,0,20,actual L1 C comparator; target catalog membership not inferred
+fair_sched_class,1,24,24,0,24,actual L1 C comparator; target catalog membership not inferred
+idle_sched_class,1,12,12,0,12,actual L1 C comparator; target catalog membership not inferred
+ext_sched_class,0,0,0,0,0,CONFIG_SCHED_CLASS_EXT disabled

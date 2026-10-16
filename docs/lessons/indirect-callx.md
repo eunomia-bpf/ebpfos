@@ -826,3 +826,16 @@ reapplying dispatch or repeating a cohort run; lowering, runtime target
 coverage and verifier admission remain distinct. Existing serial WK032528Z
 includes the complete dispatch/static rules. Raw
 `results/sc-scheduler-98-readback-20261016/`; no compiler/KVM invocation.
+
+The [complete record-drift/table check](../../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md)
+finds105 reference refusals name deliberately removed coexistence fields:
+99 `file.f_ebpfos_route`, six `net_device.ebpfos_route` (kernel29b9b93fd).
+Canonical2d3e88d9f predates that removal. Align canonical/native source layouts;
+restoring those routes or weakening full graph checks would undo the repair.
+The existing type census also ignored `checked_status`:90 witnesses were
+falsely missing. Correct namespace lookup finds all90 but the actual L1
+comparator refuses all90 callback types. Do not confuse ELF section names
+`__fair_sched_class` with C globals `fair_sched_class`: the initial zero-table
+readback is excluded; five tables are present and ext is configured off.
+All124 exporter decisions/115 body hashes stay unchanged;384 controls pass.
+Raw `results/sc-record-drift-20261016/`; no new KVM/admission.

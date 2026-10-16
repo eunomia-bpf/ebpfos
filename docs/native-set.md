@@ -1111,3 +1111,11 @@ performs the same typed returning kernel-call dispatch. Request registration
 through P; both are absent from the measured image. [Per-entry choices and
 checks](../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md),
 [two-entry request delta](../experiments/sc-static-calls/union-call-types-20261016.requests.json).
+
+Source-layout prerequisite (2026-10-16): canonical2d3e88d9f retains the route
+fields removed by29b9b93fd. The complete missing-reference group has105 such
+first refusals; the measured image's90 configured scheduler callback targets
+also fail the actual full-type comparator despite present witnesses. Align
+canonical IR/BTF and native image to post-removal layouts before registering
+providers; do not restore coexistence fields or replace typed checks with
+register shapes. [Exact fields, targets and inputs](../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md).

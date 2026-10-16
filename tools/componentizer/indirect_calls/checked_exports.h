@@ -3,6 +3,33 @@
 #include "checked_dispatch.h"
 
 namespace ebpfos {
+// Explain named field drift in an already refused record. Anonymous members
+// and all recursive types still use the unchanged full compatibility check.
+inline json::Object checkedRecordMismatch(ImageTypes &source,unsigned id,DIType *description) {
+  auto *type=source.image.type(id);auto *record=dyn_cast_or_null<DICompositeType>(description);
+  if(!type || (!btf_is_struct(type) && !btf_is_union(type)) || !record || record->isForwardDecl() ||
+     (record->getTag()!=dwarf::DW_TAG_structure_type && record->getTag()!=dwarf::DW_TAG_union_type))return {};
+  using Fields=std::map<std::string,SmallVector<uint64_t,2>>;
+  Fields expected,actual;
+  for(unsigned i=0;i<btf_vlen(type);++i) {
+    StringRef name=btf__name_by_offset(source.image.data,btf_members(type)[i].name_off);
+    if(!name.empty())expected[name.str()].push_back(btf_member_bit_offset(type,i));
+  }
+  for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element))
+    if(member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember() && !member->getName().empty())
+      actual[member->getName().str()].push_back(member->getOffsetInBits());
+  json::Array missing,extra,offsets;
+  for(auto &[name,positions]:expected) {
+    auto found=actual.find(name);
+    if(found==actual.end())missing.push_back(name);
+    else if(positions.size()==1 && found->second.size()==1 && positions[0]!=found->second[0])
+      offsets.push_back(json::Object{{"name",name},{"source_btf_bits",positions[0]},
+                                   {"native_debug_bits",found->second[0]}});
+  }
+  for(auto &[name,positions]:actual)if(!expected.count(name))extra.push_back(name);
+  return json::Object{{"missing_native_members",std::move(missing)},
+    {"extra_native_members",std::move(extra)},{"changed_member_offsets",std::move(offsets)}};
+}
 // Apply class requests in the ORIGINAL native module, before final native
 // optimization. A separate module cannot refer to an original private body.
 // Missing/mismatched symbols stay refused; never synthesize their bodies or
@@ -82,7 +109,8 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
             {"source_btf_bytes",type ? btf__resolve_size(source.image.data,mismatch->type):0},
             {"native_debug_name",description ? description->getName():"void"},
             {"native_debug_tag",description ? description->getTag():0},
-            {"native_debug_bits",description ? int64_t(description->getSizeInBits()):0}};
+            {"native_debug_bits",description ? int64_t(description->getSizeInBits()):0},
+            {"record_difference",checkedRecordMismatch(source,mismatch->type,description)}};
         }
       if(target) {
         result["native_calling_convention"]=unsigned(target->getCallingConv());

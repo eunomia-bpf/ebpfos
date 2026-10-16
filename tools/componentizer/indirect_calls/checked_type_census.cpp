@@ -34,6 +34,8 @@ int main(int argc,char **argv) {
   auto *request=parsed->getAsObject();if(!request)return 1;
   auto *calls=request->getArray("dispatch"),*references=request->getArray("references");
   if(!calls || !references)return 1;
+  StringRef prefix=request->getBoolean("checked_status").value_or(false) ?
+    "__ebpfos_checked_status_p" : "__ebpfos_checked_p";
   ebpfos_checked_types original{source.data,getType,getName},actual{image.data,getType,getName};
   outs()<<"call_prototype,symbol,reference_prototype,image_target_prototype,image_witness_prototype,getter_present,status";
   if(allPairs)outs()<<",source_compatible";outs()<<'\n';
@@ -47,7 +49,7 @@ int main(int argc,char **argv) {
       bool compatible=ebpfos_checked_type_equal(&original,unsigned(*id),unsigned(*prototype),0);
       if(!compatible && !allPairs)continue;
       auto target=functionPrototype(image,*symbol);
-      auto witness=functionPrototype(image,"__ebpfos_checked_p"+std::to_string(*id)+"_type");
+      auto witness=functionPrototype(image,(prefix+Twine(*id)+"_type").str());
       auto getter=functionPrototype(image,"__ebpfos_function_ref_"+symbol->str());
       const char *status=!target ? "target_missing_or_ambiguous" : !witness ? "witness_missing_or_ambiguous" :
         ebpfos_checked_type_equal(&actual,target,witness,0) ? "types_match" : "types_refuse";

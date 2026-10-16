@@ -1,0 +1,7 @@
+path,bytes,sha256
+/workspaces/canonical/20261006-2d3e88d9f/canonical.json,2375,a126f9a1ca80a79efdfc56b5d8990f40ac55bd57382d94322eb4d6a01f7c7837
+/workspaces/canonical/20261006-2d3e88d9f/kernel.config,51154,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+/tmp/p-native-register-class-20261015/native-final.bc,135082964,eb6217751cb1c59c3760b27b31751a46b8cc90c3ff18ac8ed1641e46a91fff7f
+/workspaces/repository/experiments/sc-static-calls/provider-gaps-20261016.requests.json,20854,9e161ac51367f8ba6ae823d72d1225544d18500c63225e61124f5a4f13231901
+/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-04/vmlinux,71886856,89bcf8846eac5a1489b03b50e4a7ceebc9a9f924464cb06f87a571ef5d98698f

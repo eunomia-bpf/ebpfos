@@ -104,6 +104,25 @@ int main(int argc,char **argv) {
     auto *wrongPointer=debug.createPointerType(wrong,64);
     auto mismatch=source.describeMismatch(recursivePointer,wrongPointer,true,true);
     require(mismatch && mismatch->type==unsigned(recursive) && mismatch->description==wrong);
+    auto fields=ebpfos::checkedRecordMismatch(source,mismatch->type,mismatch->description);
+    auto *missing=fields.getArray("missing_native_members");
+    require(missing && missing->size()==2 && (*missing)[0].getAsString()=="next" &&
+            (*missing)[1].getAsString()=="value");
+    require(fields.getArray("extra_native_members")->empty() &&
+            fields.getArray("changed_member_offsets")->empty());
+    auto *renamed=debug.createStructType(file,"recursive_node",file,1,128,64,DINode::FlagZero,
+      nullptr,debug.getOrCreateArray({debug.createMemberType(file,"extra",file,1,64,64,0,
+        DINode::FlagZero,wrongPointer),debug.createMemberType(file,"value",file,1,64,64,0,
+        DINode::FlagZero,debug.createBasicType("long",64,dwarf::DW_ATE_signed))}));
+    auto changed=ebpfos::checkedRecordMismatch(source,recursive,renamed);
+    require(changed.getArray("missing_native_members")->size()==1 &&
+      (*changed.getArray("missing_native_members"))[0].getAsString()=="next");
+    require(changed.getArray("extra_native_members")->size()==1 &&
+      (*changed.getArray("extra_native_members"))[0].getAsString()=="extra");
+    auto *offsets=changed.getArray("changed_member_offsets");
+    require(offsets && offsets->size()==1 && (*offsets)[0].getAsObject()->getInteger("source_btf_bits")==64 &&
+      (*offsets)[0].getAsObject()->getInteger("native_debug_bits")==0);
+    require(ebpfos::checkedRecordMismatch(source,recursivePointer,pointer).empty());
     // Explaining a refusal must neither alter later verdicts nor retain the
     // prior diagnostic sink after this call (including recursive graphs).
     require(!source.describeMismatch(recursivePointer,pointer,true,true));

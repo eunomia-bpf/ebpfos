@@ -1,0 +1,7 @@
+record,targets,source_functions,missing_native_members,extra_native_members,first_stop_or_admission_gain
+file,99,85,f_ebpfos_route,,0
+no original native symbol,9,2,,,0
+net_device,6,3,ebpfos_route,,0
+bpf_verifier_env,5,1,,,0
+bpf_attach_type,3,1,,,0
+btf_kfunc_kop_desc,2,11,,flags,0

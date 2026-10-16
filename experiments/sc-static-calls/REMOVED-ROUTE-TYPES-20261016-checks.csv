@@ -1,0 +1,9 @@
+check,count,result
+full requested reference cohort,124,all export decisions identical after removing added diagnostic keys
+native original body hashes,115,unchanged
+generic dispatch and record-difference controls,381,pass; host only
+runtime or KVM executions,0,not run
+new admissions or advances,0,none claimed
+removed route-field reference targets,105,99 file and6 net_device
+actual configured scheduler callback class,90,90 legacy false-missing reports become90 present status witnesses;90 prototype refusals
+witness namespace controls,3,status selects status witnesses; false/omitted select legacy; host metadata only
