@@ -156,3 +156,10 @@ retained. [Archives](catalog8459-data/archives.csv). Reusable capacity281 tools
 are promoted under `.build/rt-whole-scheduler-20261016-01/arrivals/catalog8459/`.
 Finished scratch retires after analysis/extract push and a complete inventory;
 two RT build roots remain. Existing SC/WK borrowed inputs are preserved.
+
+After feature `0f3596e0b` and extracts were pushed, removed the finished
+catalog8459 scratch:5,139 files/1,088,328,066 logical bytes.
+The complete per-file inventory preceded deletion. All281 canonical triples,
+actual image, promoted tools, complete input archives, native/normal/failure
+KVM, all20 refused loads and code readback remain. Two RT build roots remain.
+[Retirement](catalog8459-data/retirement.csv).
