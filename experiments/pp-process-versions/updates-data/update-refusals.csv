@@ -1,0 +1,13 @@
+arm,group,case,retained_version,error,callback_calls,retained_cloexec
+native,0,negative-fd,0,9,0,0
+native,0,closed-positive-fd,0,9,0,1
+native,0,unrelated-file,0,22,1,0
+native,1,negative-fd,0,9,0,0
+native,1,closed-positive-fd,0,9,0,1
+native,1,unrelated-file,0,22,1,0
+compiled,0,negative-fd,2,9,0,0
+compiled,0,closed-positive-fd,2,9,0,1
+compiled,0,unrelated-file,2,22,1,0
+compiled,1,negative-fd,0,9,0,0
+compiled,1,closed-positive-fd,0,9,0,1
+compiled,1,unrelated-file,0,22,1,0

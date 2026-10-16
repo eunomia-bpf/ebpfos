@@ -12,6 +12,9 @@ int pp_aligned_control_main(int,char **);
 #ifdef PP_PROCESS_LAUNCH
 int pp_process_launch_main(bool);
 #endif
+#ifdef PP_PROCESS_UPDATES
+int pp_process_updates_main(bool);
+#endif
 static unsigned marker(const char *path)
 {unsigned value=0;std::ifstream(path)>>value;return value;}
 int main(int argc,char **argv)
@@ -43,6 +46,9 @@ int main(int argc,char **argv)
  int result=pp_aligned_control_main(argc,argv);
 #ifdef PP_PROCESS_LAUNCH
  if(!result)result=pp_process_launch_main(compiled);
+#endif
+#ifdef PP_PROCESS_UPDATES
+ if(!result)result=pp_process_updates_main(compiled);
 #endif
  if(pp_rt_manager)bpf_object__close(pp_rt_manager);pp_rt_manager=nullptr;
  unsigned after=marker("/tmp/rt-active"),resident=marker("/output/rt-linked");

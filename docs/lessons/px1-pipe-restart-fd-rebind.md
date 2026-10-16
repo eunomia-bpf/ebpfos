@@ -56,3 +56,24 @@ Use different layouts and distinct queued bytes, inspect both wait queues, and r
 ## Related lessons
 
 [Interrupted pipe restart](px1-pipe-signal-restart.md), [in-flight descriptor replacement](px1-pipe-inflight-fd-rebind.md), [sleeping object views](px1-sleeping-pipe-views.md), [partial restart effects](px1-entry-restart-partial-effects.md).
+
+## Competing view writers need one update owner, 2026-10-16
+
+The [PP threaded update run](../../experiments/pp-process-versions/updates-analysis.md)
+repeats the numeric-descriptor distinction at process-view publication.
+Writer0 selects one view, writer1 selects and rebinds another, then writer0
+rebinds: its callback snapshots writer1's view. Native and compiled KVM each
+reproduce32 wrong requested-policy results at
+`results/pp-updates-20261016-02/`. The earlier same-CPU-per-group diagnostic is
+retained at `results/pp-updates-20261016-01/`.
+
+RT's C update client now serializes cooperating writers across selector
+replacement and the object's own all-or-old rebinding callback. All96 real
+split decisions pass per guest; separate-CPU readers report no mixed callback
+window. Six failed updates preserve the old selector, descriptor flags and
+48 subsequent existing/fresh mapping decisions. Source descriptors are pinned
+before allocating backups, so reusing a closed source number cannot validate
+it accidentally. There is no added policy-call work. This is a userspace
+update protocol with an experimental native mm owner, not general task-entry
+routing or an atomic transition of arbitrary shared objects. The callback
+must leave old bindings intact on failure; all selector writers use one owner.

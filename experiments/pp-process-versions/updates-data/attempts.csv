@@ -1,0 +1,5 @@
+run,arm,affinity,controller_rc,pp_rc,control_wrong_results,client_wrong_results,client_split_decisions,failed_update_cases,retained_split_checks
+pp-updates-20261016-01,native,one-cpu-per-group,0,0,32,0,96,6,48
+pp-updates-20261016-01,compiled,one-cpu-per-group,0,0,32,0,96,6,48
+pp-updates-20261016-02,native,separate-reader-writer-cpus,0,0,32,0,96,6,48
+pp-updates-20261016-02,compiled,separate-reader-writer-cpus,0,0,32,0,96,6,48

@@ -1,0 +1,9 @@
+arm,group,mode,windows,calls_per_window,allowed_windows,denied_windows,mixed_or_invalid_windows
+native,0,0,7,1024,4,3,0
+native,0,1,6,1024,2,4,0
+native,1,0,7,1024,5,2,0
+native,1,1,6,1024,5,1,0
+compiled,0,0,8,1024,5,3,0
+compiled,0,1,6,1024,2,4,0
+compiled,1,0,7,1024,5,2,0
+compiled,1,1,7,1024,4,3,0
