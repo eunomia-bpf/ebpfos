@@ -135,6 +135,11 @@ static std::optional<Address> koperationResult(ImageTypes &types, Instruction &v
 using ebpfos::DebugTypes;
 
 static const btf_type *prototype(ImageTypes &types, Function &function) {
+  // Packing can keep the same number of opaque pointer registers while
+  // changing their source positions and introducing the scalar packet.
+  // The original native prototype no longer describes this interface.
+  // Its revised source debug types and retained argument contracts do.
+  if(function.hasFnAttribute("ebpfos.scalar-tail"))return nullptr;
   auto *scope=function.getSubprogram();
   // The executable symbol identifies an existing image FUNC even when a
   // producer has renamed its debug scope. Source names remain useful for
@@ -1043,7 +1048,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
 // independently; an adapter's inherited debug scope does not identify its ABI.
 static const btf_type *nativeDefinitionParameters(ImageTypes &types,Function &function) {
   auto *scope=function.getSubprogram();
-  if (function.isDeclaration() || function.isVarArg() || !scope || !scope->getType() ||
+  if (function.isDeclaration() || function.isVarArg() ||
+      function.hasFnAttribute("ebpfos.scalar-tail") || !scope || !scope->getType() ||
       (scope->getName()!=function.getName() &&
        (scope->getName()!=wk::btfFunctionName(function.getName()) ||
         scope->getLinkageName()!=scope->getName())))return nullptr;
@@ -1326,9 +1332,6 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
         (!scalarResult && (!result->isPointerTy() || result->getPointerAddressSpace())) ||
         !scope->getType() || (proto && btf_vlen(proto)!=function.arg_size()))continue;
     bool nativeABI=!proto || matches(types,function,proto);
-    bool pointerCalls=any_of(instructions(function),[](Instruction &value) {
-          return isa<CallBase>(value) && value.getType()->isPointerTy();
-        });
     auto signature=scope->getType()->getTypeArray();
     if (signature.size()!=function.arg_size()+1)continue;
     SmallVector<Metadata *,8> retained;
@@ -1400,7 +1403,11 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       }
       bool nativeWriter=proto && ebpfos::native_set::nativeStorageHasPointer(types,target) &&
           objectParameterLayout(types,id,source) && ebpfos::writesThroughObject(*argument);
-      bool closed=scalarResult && !pointerCalls && objectParameterUses(types,*argument,id,source,publication,writer);
+      // An input's exact use graph is independent of other pointer producers
+      // and of the return ABI. Describe that input only when the complete
+      // source/layout walk closes; every caller, access and returned value
+      // still has to satisfy its own verifier contract.
+      bool closed=objectParameterUses(types,*argument,id,source,publication,writer);
       if((!closed && !nativeWriter) ||
           (writer && (!proto || !ebpfos::native_set::nativeStorageHasPointer(types,target)))) {
         retained.push_back(node);continue;

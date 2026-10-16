@@ -1,0 +1,3 @@
+phase,final_measurement,loads,registry_entries,registry_groups,guest_btf_equal,btf_payload_sha256,executed_originals
+paired,False,23,7218,1,True,614bc78f68ac55fb58468223d7b765b896f983611c022339d0e842299f822c7d,0
+final-paired,True,23,7218,1,True,614bc78f68ac55fb58468223d7b765b896f983611c022339d0e842299f822c7d,0

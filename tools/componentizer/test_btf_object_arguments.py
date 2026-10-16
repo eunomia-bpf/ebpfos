@@ -39,6 +39,10 @@ void write(struct node *p,word v) { if(p)p->value=v; }
 __attribute__((nonnull(1))) void required(struct node *p,word v) { p->value=v; }
 word caller(const struct node *p) { return chain(p); }
 const struct node *follow(const struct node *p) { return p->next; }
+extern struct node *produce(void);
+word produced(const struct node *p) { struct node *q=produce(); return p->value+(q!=0); }
+word produced_dynamic(const struct node *p,word n) { struct node *q=produce(); return p[n].value+(q!=0); }
+word produced_bits(const struct node *p) { struct node *q=produce(); return (word)p+(q!=0); }
 word stack_reload(const struct node *p) { const struct node *volatile saved=p; return saved->next->value; }
 word explicit(struct node *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p->value; }
 word user(struct node __attribute__((btf_type_tag("user"))) *p) { return p->value; }
@@ -107,7 +111,7 @@ def main():
     # its body cannot satisfy that role. Never erase it into writable bytes.
     record=parameter_record(a.out/'positive.o','context_parameter_write')
     assert record['kind']==4 and record['name']=='node',record
-    for n in ('chain','checked','caller','nested','leaf_read','read_output'):
+    for n in ('chain','checked','caller','nested','leaf_read','read_output','follow','produced'):
         assert (n,'arg:untrusted',0) in found,n
         assert 'ebpfos.typed.object' in next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line),n
     assert ('explicit','arg:untrusted',0) in found
@@ -117,17 +121,18 @@ def main():
         assert 'ebpfos.typed.object' in definition,n
     assert ('write','arg:nullable',0) in found
     assert ('required','arg:nullable',0) in found
-    for n in ('unused','user','union_read','explicit','follow','stack_reload','scalar_record_write'):
+    for n in ('unused','user','union_read','explicit','stack_reload','scalar_record_write','produced_dynamic','produced_bits'):
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
     assert any(t['kind']==18 and t['name']=='user' for t in btf_types(a.out/'positive.o').values())
     def body(text,name):
         start=text.index('@'+name+'(');start=text.index('{',start);end=text.index('\n}',start)
-        return [' '.join(line.split(', !dbg')[0].split()) for line in text[start:end].splitlines()[1:] if 'llvm.dbg.' not in line]
+        attributes=dict(re.findall(r'^attributes #(\d+) = \{(.*?)\}$',text,re.M))
+        return [' '.join(re.sub(r'#(\d+)',lambda m:'{'+attributes[m[1]]+'}',line.split(', !dbg')[0]).split()) for line in text[start:end].splitlines()[1:] if 'llvm.dbg.' not in line]
     for n in ('context_acquire_write','context_release_write','context_try_write',
               'context_unknown_write','context_parameter_write'):
         assert body(before,n)==body(after,n),n
-    for n in ('chain','checked','write','required','caller','nested','leaf_read','read_output'):assert body(before,n)==body(after,n),n
+    for n in ('chain','checked','write','required','caller','nested','leaf_read','read_output','follow','produced'):assert body(before,n)==body(after,n),n
     assert 'call i64 @__ebpfos_read_' not in '\n'.join(body(after,'chain'))
     # The early stage must retain these same checked nominal interfaces before
     # read outlining hides the original field loads. Native record writers
@@ -141,14 +146,14 @@ def main():
         '-passes=ebpfos-btf-read-chains,verify',a.out/'early.bc',
         '-o',a.out/'early-reads.bc'],env)
     early_ir=run('early-ir',['llvm-dis-18',a.out/'early-reads.bc','-o','-'])
-    for n in ('chain','checked','caller','nested','leaf_read','read_output'):
+    for n in ('chain','checked','caller','nested','leaf_read','read_output','follow','produced'):
         assert body(before,n)==body(early_ir,n),n
     for n in ('write','required'):
         definition=next(line for line in early_ir.splitlines()
             if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' in definition,n
         assert body(before,n)==body(early_ir,n),n
-    for n in ('follow','stack_reload','user','union_read'):
+    for n in ('stack_reload','user','union_read','produced_dynamic','produced_bits'):
         definition=next(line for line in early_ir.splitlines()
             if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
@@ -177,12 +182,10 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
     _,writer_tags,writer_before,writer_after=lower('writer-inputs',writers,a.out/'writer-native.o')
     for name in ('indexed_writer','loaded_indexed_writer','allocated_writer','returning_writer'):
         assert (name,'arg:trusted',0) in writer_tags,name
-        def expanded(text):
-            groups=dict(re.findall(r'^attributes #(\d+) = (.*)$',text,re.M))
-            return [re.sub(r'#(\d+)',lambda m:groups[m[1]],line)
-                    for line in body(text,name)]
-        assert expanded(writer_before)==expanded(writer_after),name
-    for name in ('allocated_reader','scalar_indexed_writer'):
+        assert body(writer_before,name)==body(writer_after,name),name
+    assert ('allocated_reader','arg:untrusted',0) in writer_tags
+    assert body(writer_before,'allocated_reader')==body(writer_after,'allocated_reader')
+    for name in ('scalar_indexed_writer',):
         definition=next(line for line in writer_after.splitlines()
             if line.startswith('define ') and '@'+name+'(' in line)
         assert 'ebpfos.typed.object' not in definition,name
@@ -200,7 +203,7 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
     wrong,_,_,_=lower('layout-mismatch',bad,a.out/'native.o');assert wrong['typed_object_parameters']==0,wrong
     nested=positive.replace('struct leaf { word value; };','struct leaf { unsigned value; unsigned padding; };')
     wrong_nested,_,_,_=lower('nested-layout-mismatch',nested,a.out/'native.o')
-    assert wrong_nested['typed_object_parameters']==9,wrong_nested
+    assert wrong_nested['typed_object_parameters']==11,wrong_nested
     (a.out/'flavour.c').write_text(SOURCE)
     run('flavour-native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'flavour.c','-o',a.out/'flavour-native.o'])
     ambiguous,_,_,_=lower('ambiguous',positive,a.out/'flavour-native.o');assert ambiguous['typed_object_parameters']==3,ambiguous
@@ -277,7 +280,7 @@ void caller(struct node *p) {if(p)proven(p);}
         checks={row['function']:row['inserted_checks']for row in check['functions']}
         assert checks['proven']==0 and checks['guarded']==0 and checks['unknown']==1,checks
         proof_controls=3
-    print(json.dumps(dict(controls=37+proof_controls,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
+    print(json.dumps(dict(controls=40+proof_controls,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=16,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()

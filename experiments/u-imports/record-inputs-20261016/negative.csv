@@ -1,0 +1,2 @@
+function,omitted,rc,message,processed
+calc_global_load_tick,calc_global_load_tick:65344:2856:8,-13,pointer store: field authority missing for func#1 type=65344 off=2856 size=8,23

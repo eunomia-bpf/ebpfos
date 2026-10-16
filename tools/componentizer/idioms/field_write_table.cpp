@@ -155,6 +155,9 @@ static bool storageLayout(Type *value,unsigned id,const ebpfos::BTF &image,const
   return true;
 }
 static const btf_type *prototype(Function &function,const ebpfos::BTF &image) {
+  // Register packing can retain the native arity while moving its pointer
+  // inputs. Write coordinates belong to the revised physical source formals.
+  if(function.hasFnAttribute("ebpfos.scalar-tail"))return nullptr;
   auto ids=image.find(BTF_KIND_FUNC,function.getName());
   if (ids.size()!=1 || function.isVarArg()) return nullptr;
   const auto *signature=image.type(image.type(ids.front())->type);

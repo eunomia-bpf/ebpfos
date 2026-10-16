@@ -1,0 +1,3 @@
+function,arm,discarded_row,reason
+select_task_rq_dl,after,cpudl_find	67979	0	8,native parameter position reused after packing; actual destination is cpumask
+find_lock_later_rq,after,cpudl_find	67979	0	8,native parameter position reused after packing; actual destination is cpumask
