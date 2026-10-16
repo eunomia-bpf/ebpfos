@@ -1,0 +1,3 @@
+arm,function,load_first,load_second,logical_loaded_bodies,cold_resolver_requests,cold_result,descriptor,linked,host_reason,controller_errors,owner
+compiled,replenish_dl_new_period,0,0,282,2,-2,-1,False,no_entry_trace_site,0,RT/SCH: link substrate or checked entry instrumentation
+failure,replenish_dl_new_period,0,0,282,2,-2,-1,False,no_entry_trace_site,0,RT/SCH: link substrate or checked entry instrumentation

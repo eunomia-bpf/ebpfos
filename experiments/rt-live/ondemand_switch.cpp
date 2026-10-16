@@ -259,7 +259,14 @@ int main(int argc,char **argv){
      c.bindings[0]={unsigned(c.first.fd),unsigned(id),c.first_target,object->str(),table->str(),c.name+"-first"};
      c.bindings[1]={unsigned(selected.fd),unsigned(nextId),c.second_target,c.retained_first?object->str():secondObject,c.retained_first?table->str():secondTable,c.name+"-second"};
      versions<<c.module<<','<<c.name<<','<<object->str()<<','<<(c.retained_first?object->str():secondObject)<<','<<table->str()<<','<<(c.retained_first?table->str():secondTable)<<','<<id<<','<<nextId<<','<<(!c.retained_first&&object->str()!=secondObject)<<'\n';versions.flush();
-     if(rc)++cold_failures;
+     if(rc){
+      ++cold_failures;
+      // Preserve stock JIT readback even when an admitted graph has no usable
+      // native entry. These addresses are observations, never bindings.
+      if(id>0)target(c.first,id,prefix+"-first");
+      if(!c.second.rc){int secondId=btf__find_by_name_kind(bpf_object__btf(c.second.object),c.name.c_str(),BTF_KIND_FUNC);
+       if(secondId>0)target(c.second,secondId,prefix+"-second");}
+     }
     }
     outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<(!rc&&c.retained_first)<<','<<offeredCold<<'\n';outcomes.flush();
     if(rc){close(c.first);close(c.second);continue;}

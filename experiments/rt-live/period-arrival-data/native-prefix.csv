@@ -1,0 +1,2 @@
+function,offset,bytes,length,instruction,host_ftrace_site,actual_cold_result
+replenish_dl_new_period,4,488b8708010000,7,"mov    0x108(%rdi),%rax",False,-2

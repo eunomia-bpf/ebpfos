@@ -1,0 +1,3 @@
+reader,result,guests_added,binding_credit_added
+before,assertion refused actual cold_failures=1,0,0
+corrected,counts match raw admission/refusal/link rows; refused name absent from bindings,0,0

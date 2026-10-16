@@ -91,16 +91,27 @@ def main():
         folder = kvm / arm
         summary = json.loads(read(folder / 'summary.json.gz'))
         assert int(read(folder / 'controller.rc.gz')) == 0
-        assert summary['errors'] == summary['cold_failures'] == 0
+        assert summary['errors'] == 0
         assert summary['new_timing_samples'] == 0
         assert summary['workload_ok'] == (arm != 'failure')
         loads = records(folder / 'functions.csv.gz')
+        # Admission and callable entry availability are separate outcomes.
+        # A clean cold refusal leaves that function native; it need not abort
+        # publication or rollback of the independently eligible residents.
+        assert summary['admitted'] == sum(r['load_first'] == '0' for r in loads)
+        assert summary['cold_failures'] == sum(
+            r['load_first'] == '0' and r['cold_link'] not in ['', '0']
+            for r in loads)
         assert summary['load_failures'] == sum(
             r['load_first'] != '0' or r['load_second'] != '0' for r in loads)
         assert summary.get('offered_cold_failures', 0) == sum(
             r.get('offered_cold_link', '') not in ['', '0'] for r in loads)
         own = {r['function']: r for r in records(folder / 'linked.csv.gz')
                if r['linked'] == '1'}
+        for load in loads:
+            if load['cold_link'] not in ['', '0']:
+                assert load['eligible'] == '0'
+                assert load['function'] not in own
         kept = {r['function'] for r in loads if r.get('retained_first') == '1'}
         assert summary.get('retained_residents', 0) == len(kept)
         journal = records(folder / 'journal.csv.gz')
@@ -232,7 +243,9 @@ def main():
                               if line.startswith(('image-link:', 'LLVM ERROR:'))]
                     reason = ' | '.join(errors or lines[-3:])
         if name in loads and (name not in links or name in retained):
-            if load.get('offered_cold_link', '') not in ['', '0']:
+            if load.get('cold_link', '') not in ['', '0'] and load.get('load_first') == '0':
+                reason = 'cold link refused: ' + load['cold_link']
+            elif load.get('offered_cold_link', '') not in ['', '0']:
                 reason = 'offered cold link refused: ' + load['offered_cold_link']
             else:
                 log = kvm / 'compiled' / (name + ('-second' if name in retained else '-first') + '.verifier.gz')
@@ -247,6 +260,7 @@ def main():
                 if 'next_object' in row else '',
             stage=row.get('stage', ''), load_first=load.get('load_first', ''),
             load_second=load.get('load_second', ''),
+            cold_link=load.get('cold_link', ''), eligible=load.get('eligible', ''),
             offered_cold_link=load.get('offered_cold_link', ''), reason=reason))
     write(args.out / 'candidates.csv', outcomes)
     current = {r['function']: r for r in baseline}

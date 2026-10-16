@@ -1,0 +1,8 @@
+root,function,form,symbol_present,instructions,bytes
+replenish_dl_new_period,replenish_dl_new_period,jit-unlinked,True,94,368
+replenish_dl_new_period,__do_trace_sched_dl_replenish_tp,native,True,20,73
+replenish_dl_new_period,__do_trace_sched_dl_replenish_tp,execution-native,True,20,73
+replenish_dl_new_period,replenish_dl_new_period,native,True,29,116
+replenish_dl_new_period,replenish_dl_new_period,execution-native,True,29,116
+replenish_dl_new_period,__SCT__tp_func_sched_dl_replenish_tp,native,True,2,8
+replenish_dl_new_period,__SCT__tp_func_sched_dl_replenish_tp,execution-native,True,2,8

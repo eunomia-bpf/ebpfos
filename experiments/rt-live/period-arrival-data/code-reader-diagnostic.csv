@@ -1,0 +1,2 @@
+stage,error,resolution,extra_guests
+host code readback,KeyError for cold-refused root absent from canonical binding manifest,read actual loaded first-object version/input receipt; keep unlinked root out of canonical manifest,0
