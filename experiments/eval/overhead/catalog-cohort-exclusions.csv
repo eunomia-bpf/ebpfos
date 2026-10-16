@@ -1,0 +1,7 @@
+group,arm,function,version,residual_entries,entries,total,omitted,unpaired,migrated,switched,entry_lost
+observed,compiled-observed,get_next_ino,1,0,992,992,0,0,0,0,0
+observed,compiled-observed,get_next_ino,2,0,992,992,0,0,0,0,0
+observed,compiled-observed,has_pid_permissions,1,0,960,960,0,0,0,0,0
+observed,compiled-observed,has_pid_permissions,2,0,960,960,0,0,0,0,0
+observed,native-observed,get_next_ino,0,0,1984,1984,0,0,0,0,0
+observed,native-observed,has_pid_permissions,0,0,1920,1920,0,0,0,0,0

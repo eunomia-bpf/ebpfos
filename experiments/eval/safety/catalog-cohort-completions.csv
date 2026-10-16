@@ -1,0 +1,9 @@
+group,arm,functions,installed,observation_enabled,selected_span_entries,controller_errors,entry_checks
+coverage,compiled-counted,282,282,0,0,0,564
+coverage,native-counted,282,0,0,0,0,0
+observed,compiled-observed,282,282,1,2,0,564
+observed,native-observed,282,0,1,2,0,0
+ordinary/repeat-00,compiled-plain,282,282,0,0,0,564
+ordinary/repeat-00,native-plain,282,0,0,0,0,0
+ordinary/repeat-01,compiled-plain,282,282,0,0,0,564
+ordinary/repeat-01,native-plain,282,0,0,0,0,0

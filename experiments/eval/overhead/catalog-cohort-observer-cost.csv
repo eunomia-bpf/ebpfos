@@ -1,0 +1,17 @@
+workload,mode,observation,ordinary_samples,instrumented_samples,ordinary_median_ns,instrumented_median_ns,instrumented_over_ordinary
+busybox,native,coverage,16,8,535684302.5,549362609.5,1.0255342688523152
+busybox,native,observed,16,8,535684302.5,585815117.0,1.093582758102194
+busybox,compiled,coverage,16,8,563656389.5,562920281.5,0.9986940483356306
+busybox,compiled,observed,16,8,563656389.5,536160884.0,0.9512193846957181
+cpu-accounting,native,coverage,16,8,22182284.0,26394917.5,1.1899098172217073
+cpu-accounting,native,observed,16,8,22182284.0,23075004.5,1.0402447511717008
+cpu-accounting,compiled,coverage,16,8,35040677.0,43712633.0,1.2474825472122013
+cpu-accounting,compiled,observed,16,8,35040677.0,38736898.0,1.105483721105046
+rr-workers,native,coverage,16,8,5351876.5,7723514.0,1.4431412981969969
+rr-workers,native,observed,16,8,5351876.5,9126279.5,1.705248523578599
+rr-workers,compiled,coverage,16,8,8023770.0,10973814.0,1.3676630810703696
+rr-workers,compiled,observed,16,8,8023770.0,7729731.0,0.9633540093995715
+syscalls-pipe,native,coverage,16,8,9184522.0,9489197.0,1.0331726572161295
+syscalls-pipe,native,observed,16,8,9184522.0,9436391.0,1.0274232017735925
+syscalls-pipe,compiled,coverage,16,8,9653617.0,10634376.5,1.101595029096348
+syscalls-pipe,compiled,observed,16,8,9653617.0,9578323.5,0.9922004881693566

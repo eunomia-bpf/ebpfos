@@ -1,0 +1,7 @@
+group,arm,function,version,calls,samples,minimum_ns,median_ns,p95_ns,p99_ns,maximum_ns
+observed,compiled-observed,get_next_ino,1,992,992,20,60.0,160,180,890
+observed,compiled-observed,get_next_ino,2,992,992,20,70.0,170,290,1210
+observed,compiled-observed,has_pid_permissions,1,960,960,30,100.0,120,150,790
+observed,compiled-observed,has_pid_permissions,2,960,960,30,100.0,110,230,540
+observed,native-observed,get_next_ino,0,1984,1984,20,80.0,130,610,3051
+observed,native-observed,has_pid_permissions,0,1920,1920,30,100.0,130,310,8680

@@ -1,0 +1,17 @@
+group,arm,scope,kind,requests,median_ns,p99_ns,maximum_ns
+coverage,compiled-counted,concurrent-BusyBox,initial-native-publication,1,16157324,16157324,16157324
+coverage,compiled-counted,concurrent-BusyBox,compiled-retarget,11,15091542,34127148,34127148
+coverage,compiled-counted,between-jobs-or-before-failure,compiled-retarget,5,3162547,9280958,9280958
+coverage,compiled-counted,between-jobs-or-before-failure,unchanged-selection,4,8445.0,10251,10251
+observed,compiled-observed,concurrent-BusyBox,initial-native-publication,1,30699429,30699429,30699429
+observed,compiled-observed,concurrent-BusyBox,compiled-retarget,11,13998559,31664782,31664782
+observed,compiled-observed,between-jobs-or-before-failure,compiled-retarget,5,3264044,3328376,3328376
+observed,compiled-observed,between-jobs-or-before-failure,unchanged-selection,4,8300.0,9950,9950
+ordinary/repeat-00,compiled-plain,concurrent-BusyBox,initial-native-publication,1,21879786,21879786,21879786
+ordinary/repeat-00,compiled-plain,concurrent-BusyBox,compiled-retarget,11,26158844,42372495,42372495
+ordinary/repeat-00,compiled-plain,between-jobs-or-before-failure,compiled-retarget,5,7013823,8410052,8410052
+ordinary/repeat-00,compiled-plain,between-jobs-or-before-failure,unchanged-selection,4,15310.5,40980,40980
+ordinary/repeat-01,compiled-plain,concurrent-BusyBox,initial-native-publication,1,26338401,26338401,26338401
+ordinary/repeat-01,compiled-plain,concurrent-BusyBox,compiled-retarget,11,16483062,31370927,31370927
+ordinary/repeat-01,compiled-plain,between-jobs-or-before-failure,compiled-retarget,5,3298436,6513611,6513611
+ordinary/repeat-01,compiled-plain,between-jobs-or-before-failure,unchanged-selection,4,14130.5,748548,748548

@@ -8,7 +8,20 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: four persistent callers span all 192 actual trial requests
+Latest current-image evidence: eight KVM boots pass 256 fixed jobs with 282
+installed entries; 93 execute in fixed windows, including 60 canonical BusyBox
+members and 32 non-scheduler entries. The new set_task_cpu binding executes;
+no scheduler policy is used for usefulness. BusyBox costs 0.979–1.098x native,
+accounting 1.392–1.674x, workers 0.871–2.115x. A separate pair retains 7,808
+filesystem spans: native/compiled medians 80/60–70 ns and 100/100 ns. Loaded
+ordinary retarget medians are 16.483–26.159 ms; all heartbeat tails remain.
+All 2,256 healthy admissions and 2,256 entry observations pass, with bounded
+scalar-probe refusal/stale preservation/restoration checks. Analyses/26 CSVs:
+`experiments/eval/*/catalog-cohort-*`; raw `results/ev-eval-20261016-34/`.
+The changed ordinary-memory policy is not remeasured on this image; its earlier
+benefit, negatives and code-versus-state recovery limits remain below.
+
+Prior continuous-stream evidence: four persistent callers span all 192 actual trial requests
 (96 retargets/96 unchanged selections), 12 faulty admissions and six native
 restorations. Nine KVM guests pass 72 jobs/13,122,688 stream updates; all 36
 allocations are freed. Both bodies execute on CPUs 0/1/2/3; locked control

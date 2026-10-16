@@ -1,5 +1,33 @@
 # Evaluation, 2026-10-16
 
+<!-- catalog-cohort-begin -->
+The current catalog image now has fresh execution counts and costs: eight KVM
+boots pass 256 fixed jobs with all 282 entries installed in each compiled boot.
+Fixed windows observe 93 compiled entries, including 60 canonical BusyBox
+members and 32 non-scheduler entries. Installed canonical membership is
+73/1,012. The new set_task_cpu entry executes 68/69 times in the two copies;
+it supplies coverage, not a scheduler policy for usefulness.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Installed versus observed entries, per-job calls and zeros on the matching image | [Scope](coverage/catalog-cohort-analysis.md), [all entries](coverage/catalog-cohort-entries.csv), [modules](coverage/catalog-cohort-modules.csv) |
+| Overhead | BusyBox 0.979–1.098x native; accounting 1.392–1.674x; 7,808 per-call spans retained | [Costs/limits](overhead/catalog-cohort-analysis.md), [job ratios](overhead/catalog-cohort-ratios.csv), [per-call comparisons](overhead/catalog-cohort-comparisons.csv) |
+| Switching | 44 retargets during concurrent BusyBox; ordinary medians 16.483–26.159 ms; all gaps/outliers retained | [Method](switching/catalog-cohort-analysis.md), [all request kinds](switching/catalog-cohort-request-kinds.csv), [heartbeat](switching/catalog-cohort-disruption.csv) |
+| Safety | 2,256 healthy graph admissions and 2,256 entry checks; scalar-probe refusal, stale-request preservation and code restoration pass | [Scope](safety/catalog-cohort-analysis.md), [checks](safety/catalog-cohort-checks.csv), [probe diagnostics](safety/catalog-cohort-probe-refusals.csv) |
+| Usefulness | Existing ordinary-memory target executes, but the changed policy is not measured on this image | [Current-image limit](usefulness/catalog-cohort-analysis.md), [non-scheduler candidates](usefulness/catalog-cohort-ordinary.csv), [earlier persistent-client benefit](usefulness/stream-analysis.md) |
+
+Raw: `results/ev-eval-20261016-34/`. All 26 CSVs are at most 218,850 bytes.
+The two filesystem roots have native/compiled medians 80/60–70 ns and
+100/100 ns in one instrumented pair. Probes, boot/history variation and
+unmatched source inputs prevent a universal compiler-cost claim. Worker-job
+ratios range 0.871–2.115x; slowdowns remain. The scalar probe is not a faulty
+Linux replacement; earlier real replacement refusals retain their own image.
+Earlier memory-policy benefits and negative/state-recovery cases stay
+separate. No new policy, kernel/product-runtime/verifier/JIT/authority/budget
+change or whole-image batch. [Runner](catalog_cohort_run.py),
+[reader](catalog_cohort_report.py). The five RQs remain unchanged.
+<!-- catalog-cohort-end -->
+
 <!-- stream-begin -->
 Four persistent callers now span every trial request, faulty admission and
 native restoration. Nine KVM guests pass 72 jobs, 13,122,688 stream updates,

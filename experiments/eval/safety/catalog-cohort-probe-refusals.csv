@@ -1,0 +1,5 @@
+group,arm,kind,load_errno,processed_instructions,instruction_limit,diagnostic
+coverage,compiled-counted,scalar_address_probe_not_Linux_replacement,EACCES,2,1000000,invalid mem access 'scalar'
+observed,compiled-observed,scalar_address_probe_not_Linux_replacement,EACCES,2,1000000,invalid mem access 'scalar'
+ordinary/repeat-00,compiled-plain,scalar_address_probe_not_Linux_replacement,EACCES,2,1000000,invalid mem access 'scalar'
+ordinary/repeat-01,compiled-plain,scalar_address_probe_not_Linux_replacement,EACCES,2,1000000,invalid mem access 'scalar'

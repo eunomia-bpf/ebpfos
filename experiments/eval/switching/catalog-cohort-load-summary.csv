@@ -1,0 +1,9 @@
+group,arm,version,loads,median_ns,p99_ns,maximum_ns
+coverage,compiled-counted,1,282,7925754.0,162037358,459630617
+coverage,compiled-counted,2,282,7345072.0,147362174,356177370
+observed,compiled-observed,1,282,7734216.0,370533161,739114927
+observed,compiled-observed,2,282,7336472.0,142084807,148197436
+ordinary/repeat-00,compiled-plain,1,282,9185537.5,263153143,398387265
+ordinary/repeat-00,compiled-plain,2,282,8504189.0,296496003,465181729
+ordinary/repeat-01,compiled-plain,1,282,8136858.5,165599778,336201120
+ordinary/repeat-01,compiled-plain,2,282,7588821.0,128801934,169708422
