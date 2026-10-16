@@ -1,0 +1,11 @@
+metric,value
+class_members,42
+context_and_no_trace_site,38
+trace_site_exists_type_extent_refused,4
+unchanged_accepted_entry_plans,2
+compared_objects,44
+paired_decision_and_site_comparisons,88
+new_KVM_calls,0
+new_admissions,0
+new_links,0
+canonical_scheduler_links,237
