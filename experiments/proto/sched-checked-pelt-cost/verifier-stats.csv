@@ -1,0 +1,13 @@
+log,processed,limit
+0-checked.verifier.gz,390,1000000
+0-cvp.verifier.gz,390,1000000
+0-local.verifier.gz,756,1000000
+0-proof.verifier.gz,9250,1000000
+1-checked.verifier.gz,390,1000000
+1-cvp.verifier.gz,390,1000000
+1-local.verifier.gz,756,1000000
+1-proof.verifier.gz,9250,1000000
+2-checked.verifier.gz,390,1000000
+2-cvp.verifier.gz,390,1000000
+2-local.verifier.gz,756,1000000
+2-proof.verifier.gz,9250,1000000

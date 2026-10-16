@@ -1,0 +1,7 @@
+arm,function,bpf_slots,jit_bytes,x86_instructions,bpf_calls,bpf_direct_calls,bpf_stack_stores,x86_calls,x86_kernel_address_guards,x86_conditional_branches,jit_sha256
+checked,time_0,29,132,46,4,2,0,4,0,3,2215b7baf559a3a958ea2cd8aaa80a578a68e3af115f300cbf69bf39f128e27f
+checked,__accumulate_pelt_segments,341,4162,922,0,0,0,0,64,128,12a5c3a627f09b9bdfce9529aeae349fc6300838eccf688d00f9be36bb77c651
+cvp,time_0,29,132,46,4,2,0,4,0,3,53c4cfc968a02f4cb2fbce0bbd96720f253f3a01e29d399ee2ab5f2a07c5b12e
+cvp,__accumulate_pelt_segments,341,4162,922,0,0,0,0,64,128,12a5c3a627f09b9bdfce9529aeae349fc6300838eccf688d00f9be36bb77c651
+local,time_0,29,132,46,4,2,0,4,0,3,eccb2bf536095d41c56fe30a4714f7020317070a67856e08d600b86fa12a381b
+local,__accumulate_pelt_segments,337,1753,363,0,0,0,0,2,67,b0319122b9b08c3babb37428c4a727ef5a97aa0a858047845b33a5d3c457e372

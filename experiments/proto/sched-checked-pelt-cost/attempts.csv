@@ -1,0 +1,5 @@
+attempt,result,resolution
+host preparation 1,wchar_size module-flag conflict,compile C roots with -fshort-wchar
+host preparation 2,u64 controller typedef collision,use local U64 alias
+KVM attempt 1,12 EBUSY map ownership refusals before any instruction; native glibc profiling contaminated timing,explicitly remove native fentry-call attribute; retain excluded results
+KVM attempt 2,4 EBUSY map ownership refusals; per-entry maps still supplied to all entries,return elapsed ns directly after checking the loop sum; no measurement maps

@@ -1,0 +1,5 @@
+arm,elf_slots,ir_switches,ir_loads,ir_pointer_phis,integer_error_value_occurrences
+proof,33,0,2,0,0
+checked,404,2,64,0,2
+cvp,404,2,64,0,2
+local,399,2,2,2,1

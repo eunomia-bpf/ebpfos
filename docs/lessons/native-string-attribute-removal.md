@@ -73,3 +73,8 @@ the failed command and both O0 writer rejections. Raw:
 [target triple before a specific pass](target-triple-before-specific-pass.md),
 [assembly backend residue](assembly-backend-residue.md),
 [live mutable table reads](mutable-table-loads-stay-live.md).
+
+
+## Native scalar timing recurrence, 2026-10-16
+
+The [checked PELT cost prototype](../../experiments/proto/sched-checked-pelt-cost/README.md) first linked the original extracted Linux scalar body with its surviving `fentry-call` string attribute. The final executable called glibc `__fentry__`, saved registers and called `__mcount_internal`; that native timing was contaminated even though the scalar arithmetic was unchanged. The excluded KVM pair and actual linked instruction dump are cited in its [analysis](../../experiments/proto/sched-checked-pelt-cost/analysis.md) and [attempts CSV](../../experiments/proto/sched-checked-pelt-cost/attempts.csv). The C++ measurement adapter explicitly removes `fentry-call` before native code generation, and extraction checks the final native function has no call. The corrected oracle remains an original-source body in a guest user process, not live kernel-entry timing or a claim about Linux tracing preservation.
