@@ -80,3 +80,8 @@ python3 experiments/proto/sched-checked-pelt-cost/run.py --out results/<fresh> -
 python3 experiments/proto/sched-checked-pelt-cost/run.py --out results/<fresh> --stage compiled
 python3 experiments/proto/sched-checked-pelt-cost/report.py --raw results/<fresh>
 ```
+
+
+After analysis and CSV push `a9578bc99`, the completed raw tree was retired
+(1,500 files; 112,484,352 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).

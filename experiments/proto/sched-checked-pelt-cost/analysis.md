@@ -78,3 +78,8 @@ write storage still dominate the remaining refusals. Numeric checks cannot
 manufacture these facts. Isolated NULL/word/array/per-CPU prices and the older,
 different-image loop-budget price stay separately scoped in the preceding
 prototype's [cost table](../sched-composed-checks/prior-check-costs.csv).
+
+
+After analysis and CSV push `a9578bc99`, the completed raw tree was retired
+(1,500 files; 112,484,352 allocated bytes). Source and extracts remain.
+[Removed paths and reader checks](retirement.md).
