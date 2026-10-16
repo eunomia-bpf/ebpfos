@@ -1,0 +1,17 @@
+metric,value
+compiler_entries,8194
+source_mappings,8418
+argument_contracts,69
+prior_declaration_preserved,True
+registered_IDs,8459
+registration_rc,0
+replacement_rc,0
+deterministic_native_outputs_exact,64
+native_guard_controls_passed,7
+canonical_config_delta,0
+KVM_cpus,4
+KVM_memory_MiB,4096
+new_WK_original_body_admissions,0
+new_links,0
+SC_host_compilation_recoveries,3
+SC_original_admissions_measured,0
