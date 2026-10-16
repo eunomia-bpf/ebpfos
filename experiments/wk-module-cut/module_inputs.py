@@ -1,4 +1,4 @@
-"""Retain every required module body for whole-module linking, without admission credit."""
+"""Retain full module coverage and final typed inputs, without admission credit."""
 from collections import Counter
 import csv
 import gzip
@@ -110,21 +110,22 @@ def publish(raw, output, member_file, module='kernel/sched'):
         f'{summary["not_compiled"]} bodies not compiled.** '
         '[Counts](whole-module-input-counts.csv), [every required original](whole-module-sources-01.csv), '
         '[cause-only uncompiled ranking](whole-module-uncompiled-classes.csv).\n\n'
-        'Every original remains required, including tracing/init wrappers. The archive includes compiled '
+        'Every original remains in the coverage inventory, including tracing/init wrappers. The archive includes compiled '
         'bodies whose isolated own-body check failed; these are compiler inputs, not new admissions. '
         'Missing/uncompiled bodies receive no placeholder, native substitution, source from another run '
         'or silent subset selection. Every available unit retains its real compiled helper definitions. '
-        'A complete input set is a linking prerequisite, not a whole-module verifier verdict.\n\n'
+        'The complete inventory records remaining coverage; available verified functions can link independently.\n\n'
         f'Raw `{raw.relative_to(Path(__file__).resolve().parents[2])}/module-sources.zip` '
         'and `module-sources-summary.json.gz` retain the actual compressed inputs and calculation. '
         'Same-run admitted/failed source archives can recover already-retired exact inputs; remaining '
         'absence stays explicit. Capture adds zero compiler/KVM calls or real entries. Source fields '
         'and full authority tables stay with the run. Canonical IR/BTF/images are not copied.\n\n'
-        'The operator target is all of kernel/sched linked as one module, verified under unchanged '
-        'limits, then switched as ordinary linked native code with no eBPF program runtime on the call '
-        'path. Per-function own/closure counts and the older partial RT binding group do not establish '
-        'that target. Whole-module link, verification and activation remain unmeasured in this input '
-        'handoff; RT consumes the complete set when the body and caller contracts are ready.\n')
+        'At each switch point, link all newly verified functions independently and bind native or '
+        'compiled callers directly. Entries awaiting verification keep their native versions; never '
+        'wait for the whole module. Switched-in code runs as ordinary linked native code with no eBPF '
+        'program runtime on the call path. The complete source inventory supports coverage and future '
+        'arrivals; it grants no admission, activation or per-call cost credit. RT supplies actual '
+        'linked-entry and cost measurements.\n')
     paths = sorted(output.glob('whole-module-*.csv')) + [output / 'whole-module-inputs.md']
     analysis = output / 'analysis.md'
     marker = '[Complete required module link inputs](whole-module-inputs.md)'

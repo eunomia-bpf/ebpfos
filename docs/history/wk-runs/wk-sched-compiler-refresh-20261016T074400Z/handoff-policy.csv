@@ -1,0 +1,5 @@
+check,passed
+generator_no_whole_module_wait,True
+generated_report_matches_policy,True
+coverage_originals_unchanged,True
+no_new_execution,True
