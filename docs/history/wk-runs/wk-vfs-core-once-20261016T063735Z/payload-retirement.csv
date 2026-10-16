@@ -1,0 +1,8 @@
+path,removed,receipt
+results/wk-vfs-core-once-20261016T063735Z/vfs/objects,True,vfs/intermediate-retirement.json.gz
+results/wk-vfs-core-once-20261016T063735Z/vfs/units,True,vfs/intermediate-retirement.json.gz
+results/wk-vfs-core-once-20261016T063735Z/vfs/load-objects,True,vfs/intermediate-retirement.json.gz
+.build/wk-whole-kernel/wk-vfs-core-once-20261016T063735Z/vfs,True,vfs/intermediate-retirement.json.gz
+.build/wk-whole-kernel/wk-vfs-core-once-20261016T063735Z,True,one-shot-retirement.json.gz
+.build/wk-whole-kernel/wk-vfs-core-once-20261016T063735Z-run.py,True,one-shot-retirement.json.gz
+.build/wk-whole-kernel/wk-vfs-core-once-20261016T063735Z-scoped.py,True,one-shot-retirement.json.gz

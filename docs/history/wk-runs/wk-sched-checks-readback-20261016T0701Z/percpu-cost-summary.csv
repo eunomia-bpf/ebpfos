@@ -1,0 +1,17 @@
+run,index,form,reference,pairs,reference_median_ns,median_ns,paired_added_median_ns,paired_added_p95_ns,copy_added_min_ns,copy_added_max_ns,scope
+initial,0,checked,proof,189,4.140625,4.453125,0.3125,0.9375,0.0,0.9296875,128-call window averages; not single-call tails
+initial,1,checked,proof,189,3.828125,5.0,1.171875,1.2578125,0.3125,1.25,128-call window averages; not single-call tails
+initial,4,checked,proof,189,4.53125,5.078125,0.546875,0.703125,0.3125,0.625,128-call window averages; not single-call tails
+initial,9,checked,proof,189,5.625,5.625,0.234375,1.25,0.0,0.78125,128-call window averages; not single-call tails
+comparison,0,checked,proof,189,4.0625,4.6875,0.625,0.9375,0.3125,0.9296875,128-call window averages; not single-call tails
+comparison,0,guard,proof,189,4.0625,5.0,0.859375,0.9375,0.625,0.9375,128-call window averages; not single-call tails
+comparison,0,guard,checked,189,4.6875,5.0,0.3046875,0.390625,0.0,0.3125,128-call window averages; not single-call tails
+comparison,1,checked,proof,189,4.0625,5.0,0.9375,1.25,0.9375,1.171875,128-call window averages; not single-call tails
+comparison,1,guard,proof,189,4.0625,5.0,0.9375,1.25,0.3125,1.171875,128-call window averages; not single-call tails
+comparison,1,guard,checked,189,5.0,5.0,0.0,0.078125,-0.625,0.0,128-call window averages; not single-call tails
+comparison,4,checked,proof,189,4.6875,5.0,0.3125,0.3125,0.3125,0.3125,128-call window averages; not single-call tails
+comparison,4,guard,proof,189,4.6875,5.0,0.3125,0.390625,0.3125,0.3125,128-call window averages; not single-call tails
+comparison,4,guard,checked,189,5.0,5.0,0.0,0.078125,0.0,0.0,128-call window averages; not single-call tails
+comparison,9,checked,proof,189,4.6875,5.0,0.3125,0.625,0.3125,0.546875,128-call window averages; not single-call tails
+comparison,9,guard,proof,189,4.6875,5.625,0.859375,0.9375,0.625,0.9375,128-call window averages; not single-call tails
+comparison,9,guard,checked,189,5.0,5.625,0.546875,0.625,0.0,0.625,128-call window averages; not single-call tails

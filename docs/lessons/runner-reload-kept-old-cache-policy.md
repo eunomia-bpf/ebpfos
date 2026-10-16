@@ -69,3 +69,7 @@ as transferred state. Keep code adoption and measured operation counts separate.
 [CLI module identity and state](python-main-module-state.md),
 [offline evidence cache validity](offline-cache-validity.md),
 [interrupted replay requests](interrupted-replay-request.md).
+
+## Reporting-helper adoption recurrence (October16)
+
+The [scheduler watcher adoption/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T084732Z/watcher-adoption.md) finds that the long-lived serial watcher imported module_inputs during its predecessor's publication, before the on-demand report wording landed. The retained old reader still emits whole-module waiting; the pushed current helper says to link newly verified functions independently. Updating the file does not replace an already imported callable. Only the idle watcher is restarted on the identical current state; compiler controller PID/start time and state bytes stay unchanged, and no active compiler/KVM run restarts. This prevents stale reporting text without claiming an observed verdict regression or new admission. Helper sources, process observations and the reader remain compressed under `results/wk-sched-compiler-refresh-20261016T084732Z/watcher-adoption/`. Adopt updated helpers at a completed boundary, or restart only an idle supervisor while explicitly retaining its active child; do not equate source-file replacement with live code adoption.

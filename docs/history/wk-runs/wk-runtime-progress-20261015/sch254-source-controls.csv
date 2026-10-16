@@ -1,0 +1,14 @@
+scope,table,rows,committed_bytes_equal
+files-descriptor-20261016,functions,827,True
+files-descriptor-20261016,files,23,True
+files-descriptor-20261016,preparations,22,True
+files-descriptor-20261016,preparation-causes,179,True
+files-descriptor-20261016,arms,3,True
+files-descriptor-20261016,entry-bytes,6,True
+files-descriptor-20261016,workload,3,True
+percpu-null-20261016,advanced,1,True
+percpu-null-20261016,controls,1,True
+percpu-null-20261016,owner-tables,17,True
+percpu-null-20261016,arms,3,True
+percpu-null-20261016,entry-bytes,6,True
+percpu-null-20261016,workload,3,True

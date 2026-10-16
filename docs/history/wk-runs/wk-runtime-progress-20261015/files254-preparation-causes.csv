@@ -1,0 +1,180 @@
+stage,reason,functions
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_72756e717565756573,66
+emit,native-entry: no_entry_trace_site,25
+,,14
+emit,native-entry: outside_live_core_text,13
+image-link,image-link: CPU root use needs symbolic source emission,13
+emit,native-entry: emitted_native_contract_result,11
+emit,:native_entry_abi:missing_source_or_native_entry,7
+emit,__ebpfos_checked_status_p5186:native_dispatch_target_set:runtime_targets_unestablished,6
+image-link,image-link: unmatched source storage type 49796 cpufreq_policy,6
+emit,__accumulate_pelt_segments:missing_compiled_body:,4
+emit,update_curr_dl:missing_compiled_body:,4
+emit,:native_entry_abi:logical_argument_layout,3
+emit,emit: 1,3
+emit,native-entry: emitted_native_contract_argument_0,3
+image-link,image-link: unmatched source storage type 4985,3
+,44: (7b) *(u64 *)(r1 +8) = r2 | pointer store: field authority missing for func#1 type=53093 off=8 size=8 | processed 57 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 7 mark_read 0,2
+,func#2 @18 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,2
+emit,:native_entry_abi:physical_result_register,2
+emit,__wait_on_bit:missing_compiled_body:,2
+emit,do_idle:missing_compiled_body:,2
+emit,do_sched_setscheduler:missing_compiled_body:,2
+emit,do_sched_yield:missing_compiled_body:,2
+emit,housekeeping_setup:missing_compiled_body:,2
+emit,requeue_task_rt:missing_compiled_body:,2
+emit,rto_next_cpu:compiled_call_abi:calling_convention,2
+emit,vruntime_eligible:compiled_call_abi:physical_prototype,2
+emit,wait_for_common_io:missing_compiled_body:,2
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_646c5f70756c6c5f68656164,2
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_646c5f707573685f68656164,2
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_72745f70756c6c5f68656164,2
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_72745f707573685f68656164,2
+image-link,image-link: missing native entry: __ebpfos_cpu_instance_73636865645f636c6f636b5f64617461,2
+image-link,image-link: unmatched source storage type 4987,2
+source-fields,no unique equal native storage layout for 49796 cpufreq_policy,2
+,104: (7b) *(u64 *)(r1 +0) = r2 | pointer store: field authority missing for func#1 type=66710 off=16 size=8 | processed 152 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 17 mark_read 0,1
+,10: (79) r6 = *(u64 *)(r1 +0) | R1 is ptr_callback_head invalid negative access: off=-136 | processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,"10: (85) call kfree#52474 | arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar | processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,"10: (85) call kfree#52474 | arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar | processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,10: (85) call kfree#52474 | kernel function kfree args#0 pointer type UNKNOWN  is not supported | processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,11: (85) call update_se#65797 | R2 must be referenced or trusted | processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,12: (7b) *(u64 *)(r0 +0) = r6 | pointer store: stored value is not a BTF pointer | processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,12: (7b) *(u64 *)(r6 +8) = r0 | pointer store: incompatible BTF pointee | processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,12: (85) call __wake_up_common_lock#29377 | Possibly NULL pointer passed to trusted arg4 | processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,14: (85) call __kmalloc_cache_noprof#27090 | R1 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,14: (85) call swake_up_locked#62128 | R1 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,15: (85) call __wake_up_common#29376 | Possibly NULL pointer passed to trusted arg4 | processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,15: (85) call update_se#65797 | R2 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,"16: (85) call __wake_up_common_lock#29377 | arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar | processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,17: (79) r1 = *(u64 *)(r6 -8) | R6 is ptr_list_head invalid negative access: off=-8 | processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,17: (7a) *(u64 *)(r1 +248) = 0 | access beyond the end of member util_est (mend:60) in struct sched_avg with off 56 size 8 | processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,17: (7b) *(u64 *)(r6 +16) = r0 | pointer store: stored value is not a BTF pointer | processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,17: (85) call update_se#65797 | R2 must be referenced or trusted | processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,18: (85) call hrtimer_setup#50307 | arg1 expected pointer to func | processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,191: (79) r3 = *(u64 *)(r9 +16) | R9 invalid mem access 'scalar' | processed 57 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 7 mark_read 0,1
+,"19: (85) call try_to_wake_up#65132 | arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar | processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,19: (85) call update_curr_dl_se#65758 | R1 must be referenced or trusted | processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,19: (85) call update_se#65797 | R2 must be referenced or trusted | processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,"22: (85) call __update_idle_core#29322 | arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar | processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,22: (85) call update_curr_dl_se#65758 | R1 must be referenced or trusted | processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,"23: (79) r4 = *(u64 *)(r3 +0) | R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8) | processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",1
+,24: (7b) *(u64 *)(r7 +32) = r1 | pointer store: stored value is not a BTF pointer | processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,"24: (85) call try_to_wake_up#65132 | arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar | processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,25: (61) r1 = *(u32 *)(r1 -836) | R1 is ptr_list_head invalid negative access: off=-836 | processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,25: (7b) *(u64 *)(r3 +8) = r5 | pointer store: stored value is not a BTF pointer | processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,29: (61) r3 = *(u32 *)(r7 +192) | R7 invalid mem access 'scalar' | processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,"30: (79) r1 = *(u64 *)(r1 +0) | R1 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8) | processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,30: (85) call cap_capable#42785 | R1 must be referenced or trusted | processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,30: (85) call wakeup_preempt#66748 | R2 must be referenced or trusted | processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0,1
+,"32: (79) r3 = *(u64 *)(r5 +0) | R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8) | processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,"34: (79) r3 = *(u64 *)(r5 +0) | R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8) | processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,"34: (85) call seq_vprintf#60439 | arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar | processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,353: (85) call __rb_insert_augmented#27973 | arg2 expected pointer to func | processed 141 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0,1
+,36: (79) r4 = *(u64 *)(r1 +40) | access beyond struct list_head at off 40 size 8 | processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0,1
+,"36: (85) call vsnprintf#66597 | write into map forbidden, value_size=4 off=0 size=1 | processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,39: (85) call vprintk_emit#66586 | Possibly NULL pointer passed to trusted arg2 | processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,1
+,42: (85) call cap_capable#42785 | R1 must be referenced or trusted | processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0,1
+,"43: (db) r0 = atomic64_fetch_and((u64 *)(r3 +0), r0) | R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,"51: (85) call seq_vprintf#60439 | arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar | processed 47 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",1
+,52: (85) call dequeue_entities#44729 | R2 must be referenced or trusted | processed 48 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0,1
+,54: (7b) *(u64 *)(r1 +8) = r2 | pointer store: field authority missing for func#1 type=53093 off=8 size=8 | processed 66 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 8 mark_read 0,1
+,"56: (61) r7 = *(u32 *)(r7 +0) | R7 is ptr___btf_global_storage_7547 invalid variable offset: off=0, var_off=(0x0; 0x7c) | processed 139 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0",1
+,590: (79) r2 = *(u64 *)(r1 +8) | invalid read from stack R1 off=0 size=8 | processed 47 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0,1
+,"64: (db) r0 = atomic64_fetch_or((u64 *)(r3 +0), r0) | R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 64 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",1
+,"71: (db) r0 = atomic64_fetch_or((u64 *)(r3 +0), r0) | R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 60 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",1
+,"77: (71) r3 = *(u8 *)(r2 +808) | R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8) | processed 71 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",1
+,7: (85) call kfree#52474 | kernel function kfree args#0 pointer type UNKNOWN  is not supported | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,8: (79) r1 = *(u64 *)(r6 +1792) | access beyond struct callback_head at off 1792 size 8 | processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,8: (85) call kfree#52474 | kernel function kfree args#0 pointer type UNKNOWN  is not supported | processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,90: (7b) *(u64 *)(r1 +32) = r2 | pointer store: destination is not writable | processed 78 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0,1
+,"92: (db) r0 = atomic64_fetch_or((u64 *)(r3 +0), r0) | R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",1
+,"98: (db) r0 = atomic64_fetch_and((u64 *)(r3 +0), r0) | R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8) | processed 63 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0",1
+,"9: (07) r2 += 8 | R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first | processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",1
+,9: (7a) *(u64 *)(r1 +40) = 0 | pointer store: field authority missing for func#1 type=53093 off=40 size=8 | processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | Caller passes invalid args into func#1 ('destroy_sched_domain') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",1
+,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | Caller passes invalid args into func#1 ('sugov_work') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",1
+,"R2 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_ | Caller passes invalid args into func#2 ('cputime_adjust') | processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+,"R2 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_ | Caller passes invalid args into func#2 ('cputime_adjust') | processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",1
+,arg#0 reference type('STRUCT cpuidle_driver') is ambiguous | Caller passes invalid args into func#1 ('call_cpuidle') | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#0 reference type('STRUCT irq_work') is ambiguous | Caller passes invalid args into func#1 ('sugov_irq_work') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#0 reference type('STRUCT root_domain') is ambiguous | Caller passes invalid args into func#1 ('init_rootdomain') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#0 reference type('STRUCT root_domain') is ambiguous | Caller passes invalid args into func#1 ('sched_put_rd') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('init_wait_var_entry') | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('cpufreq_add_update_util_hook') | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('dl_server_init') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#2 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__wake_up_locked_key') | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#2 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__wake_up_locked_sync_key') | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#2 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__wake_up_on_current_cpu') | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#2 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__wake_up_sync_key') | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#3 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__wake_up') | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#3 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('var_wake_function') | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#3 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('wake_bit_function') | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,arg#4 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__wake_up_common_lock') | processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#1 @5 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#1 @8 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#2 @100 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#3 @30 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#4 @62 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#5 @108 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#6 @103 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,func#9 @111 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,1
+,"invalid access to memory, mem_size=112 off=112 size=4 | R7 min value is outside of the allowed memory range | processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",1
+,"invalid access to memory, mem_size=8 off=536870904 size=8 | R2 min value is outside of the allowed memory range | processed 92 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",1
+,mark_precise: frame0: falling back to forcing all scalars precise | math between percpu_ptr_ pointer and register with unbounded min value is not allowed | processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,mark_precise: frame0: last_idx -1 first_idx 9 subseq_idx 9  | math between ptr_ pointer and register with unbounded min value is not allowed | processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,1
+,"max struct nesting depth exceeded | arg#0 pointer type STRUCT wait_queue_head must point to scalar, or struct with scalar | processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1
+emit,__ebpfos_checked_status_p1271:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p278:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p4963:native_dispatch_target_set:runtime_targets_unestablished; find_lock_later_rq:missing_compiled_body:; pick_next_pushable_dl_task:missing_compiled_body:,1
+emit,__ebpfos_checked_status_p4963:native_dispatch_target_set:runtime_targets_unestablished; find_lock_lowest_rq:missing_compiled_body:; find_lowest_rq:missing_compiled_body:; get_push_task:missing_compiled_body:; pick_next_pushable_task:missing_compiled_body:,1
+emit,__ebpfos_checked_status_p4965:native_dispatch_target_set:runtime_targets_unestablished; wakeup_preempt_dl:missing_compiled_body:,1
+emit,__ebpfos_checked_status_p5297:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__ebpfos_checked_status_p5297:native_dispatch_target_set:runtime_targets_unestablished; prepare_to_wait_exclusive:missing_compiled_body:,1
+emit,__ebpfos_checked_status_p5299:native_dispatch_target_set:runtime_targets_unestablished,1
+emit,__getparam_dl:missing_compiled_body:,1
+emit,__sched_setaffinity:missing_compiled_body:; find_get_task:missing_compiled_body:,1
+emit,__update_load_avg_cfs_rq:missing_compiled_body:,1
+emit,__wait_on_bit_lock:missing_compiled_body:,1
+emit,cond_tick_broadcast_enter:missing_compiled_body:; cond_tick_broadcast_exit:missing_compiled_body:,1
+emit,cpudl_clear:missing_compiled_body:,1
+emit,cpudl_clear:missing_compiled_body:; cpudl_set:missing_compiled_body:,1
+emit,cpudl_heapify:missing_compiled_body:,1
+emit,cpudl_heapify:missing_compiled_body:; cpudl_heapify_up:missing_compiled_body:,1
+emit,cpudl_heapify_up:missing_compiled_body:,1
+emit,cpupri_set:missing_compiled_body:,1
+emit,dattrs_equal:missing_compiled_body:,1
+emit,dl_task_check_affinity:missing_compiled_body:,1
+emit,enqueue_pushable_dl_task:missing_compiled_body:; update_curr_dl:missing_compiled_body:,1
+emit,enqueue_pushable_task:missing_compiled_body:,1
+emit,init_dl_rq_bw_ratio:compiled_call_abi:calling_convention,1
+emit,native-entry: emitted_native_contract_argument_1,1
+emit,pull_dl_task:missing_compiled_body:,1
+emit,pull_rt_task:missing_compiled_body:,1
+emit,sched_clock_init_late:missing_compiled_body:,1
+emit,sched_init_debug:missing_compiled_body:,1
+emit,sched_setaffinity:missing_compiled_body:,1
+emit,set_cpus_allowed_common:missing_compiled_body:,1
+image-link,image-link: unmatched source storage type 4997,1
+image-link,image-link: unmatched source storage type 5022,1
+native-boundary,#15 0x0000557cd0b91705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005859f1f6a705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x000058cb40d51705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x000059070d0bc705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005cedf1a4a705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005df69846b705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005e382841a705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005e9c0fa2e705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005f973fec8705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00005fe5811ff705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x0000609cf6cd3705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x000061fc4293b705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00006216d329c705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00006248bee4a705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x00006270c003c705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x000062dcf9863705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x000064049272a705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x0000641eb9edf705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x000064856977e705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x0000650cce037705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1
+native-boundary,#15 0x0000654323d31705 _start (/usr/lib/llvm-18/bin/opt+0x19705),1

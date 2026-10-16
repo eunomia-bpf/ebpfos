@@ -1,0 +1,11 @@
+run,program,function,bpf_slots,jit_bytes,native_instructions,native_comparisons,native_calls,static_gs_adds,bpf_static_calls,bpf_spill_stores
+initial,before_zero,before_zero,18,95,33,2,3,0,3,0
+initial,before_zero,counter_before,75,471,107,9,0,10,10,0
+initial,after_zero,after_zero,18,95,33,2,3,0,3,0
+initial,after_zero,counter_after,79,503,113,11,0,10,10,0
+comparison,before_zero,before_zero,18,95,33,2,3,0,3,0
+comparison,before_zero,counter_before,75,471,107,9,0,10,10,0
+comparison,after_zero,after_zero,18,95,33,2,3,0,3,0
+comparison,after_zero,counter_after,79,503,113,11,0,10,10,0
+comparison,guard_zero,guard_zero,18,95,33,2,3,0,3,0
+comparison,guard_zero,counter_guard,78,489,111,10,0,10,10,0

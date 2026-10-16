@@ -1,0 +1,14 @@
+metric,value
+old_waiter_pid,588949
+new_waiter_pid,774894
+compiler_controller_pid_before,691539
+compiler_controller_pid_after,691539
+compiler_controller_start_ticks_unchanged,True
+run_state_bytes_unchanged,True
+old_waiter_exited,True
+new_waiter_alive,True
+old_handoff_helper_has_whole_module_wait,True
+new_handoff_helper_is_pushed_on_demand,True
+new_compiler_calls,0
+new_KVM_calls,0
+active_run_restarts,0

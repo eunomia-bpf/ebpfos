@@ -1,3 +1,7 @@
+Latest retained switch: **254 together;212 scheduler/42 other modules,65 BusyBox and5 VFS**. The all-file replay adds12 logic/0 wrappers/0 losses versus242; the later NULL-template rule advances one first stop but adds0 admissions or links. [Source-table validation and scope](sch254-readback.md). EV observations remain confined to224; the242 predecessor has an independent raw replay below.
+
+Latest tested switch: **242 together;200 scheduler/42 other modules,62 BusyBox and5 VFS**. The actual231-name union restores one earlier SCH resident, then adds10 core logic functions and1 trace forwarder, with0 losses. [Six independently replayed tables/membership/JMP readback](core-readback.md). EV execution/cost observations below remain confined to224 entries.
+
 Latest execution evidence: **70 entries observed,40 scheduler logic/47 BusyBox/4 VFS, in the retained224-entry cohort**. Newer installed set remains230. A separate task_woken_rt observer records80ns native versus150/140ns compiled medians; other per-call costs remain unmeasured. [All13 tables independently replayed and scope limits](ev-readback.md).
 
 Latest retained RT switch: **230 together;188 scheduler/42 other modules,60 BusyBox and5 VFS members**. Six logic arrivals/0 wrapper gains/0 losses versus RT224. Hits/per-call costs unmeasured. [Latest source-table readback](descriptor-readback.md); [independently replayed224 union](union-readback.md). Earlier switches below retain their own cohorts.

@@ -1,0 +1,7 @@
+table,rows,byte_identical
+arms.csv,3,True
+workload.csv,3,True
+entry-bytes.csv,6,True
+functions.csv,827,True
+files.csv,23,True
+preparation-causes.csv,76,True

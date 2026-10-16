@@ -1,0 +1,8 @@
+table,rows,bytes,committed_source_equal
+summary,16,2027,True
+loads,78,2734,True
+checks,24,714,True
+code,10,696,True
+counts,1,211,True
+host-controls,5,354,True
+route-comparison,2,157,True

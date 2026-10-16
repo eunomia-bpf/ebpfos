@@ -1,0 +1,255 @@
+function,module,kind,new_vs242,canonical_BusyBox_member
+__checkparam_dl,kernel/sched,scheduler logic and initialization,False,False
+__cond_resched_lock,kernel/sched,scheduler logic and initialization,False,False
+__init_swait_queue_head,kernel/sched,scheduler logic and initialization,False,False
+__init_waitqueue_head,kernel/sched,scheduler logic and initialization,False,False
+__probestub_ipi_send_cpu,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_ipi_send_cpumask,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_pelt_cfs_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_pelt_dl_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_pelt_hw_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_pelt_irq_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_pelt_rt_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_pelt_se_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_cpu_capacity_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_dl_replenish_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_dl_server_start_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_dl_server_stop_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_dl_throttle_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_dl_update_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_entry_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_exit_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_kthread_stop,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_kthread_stop_ret,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_kthread_work_execute_end,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_kthread_work_execute_start,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_kthread_work_queue_work,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_migrate_task,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_overutilized_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_pi_setprio,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_prepare_exec,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_process_exec,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_process_exit,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_process_fork,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_process_free,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_process_wait,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_set_need_resched_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_set_state_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_stat_runtime,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_switch,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_update_nr_running_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_util_est_cfs_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_util_est_se_tp,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_wait_task,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_wake_idle_without_ipi,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_wakeup,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_wakeup_new,kernel/sched,tracepoint/perf instrumentation,False,False
+__probestub_sched_waking,kernel/sched,tracepoint/perf instrumentation,False,False
+__setparam_dl,kernel/sched,scheduler logic and initialization,False,False
+__setparam_fair,kernel/sched,scheduler logic and initialization,False,False
+__x64_sys_sched_get_priority_max,kernel/sched,scheduler logic and initialization,False,False
+__x64_sys_sched_get_priority_min,kernel/sched,scheduler logic and initialization,False,False
+account_guest_time,kernel/sched,scheduler logic and initialization,False,False
+account_idle_ticks,kernel/sched,scheduler logic and initialization,False,False
+account_idle_time,kernel/sched,scheduler logic and initialization,False,False
+account_steal_time,kernel/sched,scheduler logic and initialization,False,False
+account_user_time,kernel/sched,scheduler logic and initialization,False,False
+arch_cpu_idle_exit,kernel/sched,scheduler logic and initialization,False,True
+arch_cpu_idle_prepare,kernel/sched,scheduler logic and initialization,False,False
+avg_vruntime,kernel/sched,scheduler logic and initialization,False,True
+balance_idle,kernel/sched,scheduler logic and initialization,False,False
+balance_push_set,kernel/sched,scheduler logic and initialization,False,False
+balance_stop,kernel/sched,scheduler logic and initialization,False,False
+calc_global_load,kernel/sched,scheduler logic and initialization,False,True
+calc_global_load_tick,kernel/sched,scheduler logic and initialization,False,True
+calc_load_fold_active,kernel/sched,scheduler logic and initialization,False,False
+calc_load_n,kernel/sched,scheduler logic and initialization,False,False
+completion_done,kernel/sched,scheduler logic and initialization,False,False
+cpu_cluster_flags,kernel/sched,scheduler logic and initialization,False,False
+cpu_core_flags,kernel/sched,scheduler logic and initialization,False,False
+cpu_idle_poll_ctrl,kernel/sched,scheduler logic and initialization,False,False
+cpu_in_idle,kernel/sched,scheduler logic and initialization,False,False
+cpu_smt_flags,kernel/sched,scheduler logic and initialization,False,False
+cpufreq_remove_update_util_hook,kernel/sched,scheduler logic and initialization,False,False
+cpus_equal_capacity,kernel/sched,scheduler logic and initialization,False,False
+cpus_share_cache,kernel/sched,scheduler logic and initialization,False,False
+cpus_share_resources,kernel/sched,scheduler logic and initialization,False,False
+cputime_adjust,kernel/sched,scheduler logic and initialization,False,True
+dl_bw_alloc,kernel/sched,scheduler logic and initialization,False,False
+dl_bw_deactivate,kernel/sched,scheduler logic and initialization,False,False
+dl_bw_free,kernel/sched,scheduler logic and initialization,False,False
+dl_bw_visited,kernel/sched,scheduler logic and initialization,False,False
+dl_clear_root_domain,kernel/sched,scheduler logic and initialization,False,False
+dl_param_changed,kernel/sched,scheduler logic and initialization,False,False
+double_rq_lock,kernel/sched,scheduler logic and initialization,False,False
+effective_cpu_util,kernel/sched,scheduler logic and initialization,False,False
+get_rr_interval_fair,kernel/sched,scheduler logic and initialization,False,False
+get_rr_interval_rt,kernel/sched,scheduler logic and initialization,False,False
+housekeeping_enabled,kernel/sched,scheduler logic and initialization,False,False
+idle_cpu,kernel/sched,scheduler logic and initialization,False,False
+in_sched_functions,kernel/sched,scheduler logic and initialization,False,False
+init_cfs_rq,kernel/sched,scheduler logic and initialization,False,False
+init_dl_bw,kernel/sched,scheduler logic and initialization,False,False
+init_dl_rq_bw_ratio,kernel/sched,scheduler logic and initialization,False,False
+init_rt_rq,kernel/sched,scheduler logic and initialization,False,False
+local_clock,kernel/sched,scheduler logic and initialization,False,False
+nr_context_switches,kernel/sched,scheduler logic and initialization,False,False
+nr_context_switches_cpu,kernel/sched,scheduler logic and initialization,False,False
+nr_iowait,kernel/sched,scheduler logic and initialization,False,False
+nr_iowait_cpu,kernel/sched,scheduler logic and initialization,False,False
+nr_running,kernel/sched,scheduler logic and initialization,False,False
+post_init_entity_util_avg,kernel/sched,scheduler logic and initialization,False,True
+prio_changed_idle,kernel/sched,scheduler logic and initialization,False,False
+prio_changed_stop,kernel/sched,scheduler logic and initialization,False,False
+proc_sched_set_task,kernel/sched,scheduler logic and initialization,False,False
+raw_spin_rq_lock_nested,kernel/sched,scheduler logic and initialization,False,False
+raw_spin_rq_trylock,kernel/sched,scheduler logic and initialization,False,False
+rq_offline_fair,kernel/sched,scheduler logic and initialization,False,False
+rq_online_fair,kernel/sched,scheduler logic and initialization,False,False
+rto_next_cpu,kernel/sched,scheduler logic and initialization,False,False
+sched_cancel_fork,kernel/sched,scheduler logic and initialization,False,False
+sched_cpu_starting,kernel/sched,scheduler logic and initialization,False,False
+sched_get_rd,kernel/sched,scheduler logic and initialization,False,False
+sched_post_fork,kernel/sched,scheduler logic and initialization,False,False
+sched_task_on_rq,kernel/sched,scheduler logic and initialization,False,False
+sched_update_scaling,kernel/sched,scheduler logic and initialization,False,False
+select_task_rq_idle,kernel/sched,scheduler logic and initialization,False,False
+select_task_rq_stop,kernel/sched,scheduler logic and initialization,False,False
+set_next_task_stop,kernel/sched,scheduler logic and initialization,False,False
+single_task_running,kernel/sched,scheduler logic and initialization,False,False
+sugov_effective_cpu_perf,kernel/sched,scheduler logic and initialization,False,False
+sugov_iowait_apply,kernel/sched,scheduler logic and initialization,False,False
+sugov_iowait_boost,kernel/sched,scheduler logic and initialization,False,False
+switching_to_idle,kernel/sched,scheduler logic and initialization,False,False
+switching_to_stop,kernel/sched,scheduler logic and initialization,False,False
+task_can_attach,kernel/sched,scheduler logic and initialization,False,False
+task_fork_dl,kernel/sched,scheduler logic and initialization,False,False
+task_prio,kernel/sched,scheduler logic and initialization,False,False
+task_tick_stop,kernel/sched,scheduler logic and initialization,False,False
+to_ratio,kernel/sched,scheduler logic and initialization,False,False
+try_wait_for_completion,kernel/sched,scheduler logic and initialization,False,False
+update_curr_stop,kernel/sched,scheduler logic and initialization,False,False
+update_max_interval,kernel/sched,scheduler logic and initialization,False,False
+update_rq_avg_idle,kernel/sched,scheduler logic and initialization,False,False
+vruntime_eligible,kernel/sched,scheduler logic and initialization,False,True
+wakeup_preempt_stop,kernel/sched,scheduler logic and initialization,False,False
+yield_task_stop,kernel/sched,scheduler logic and initialization,False,False
+__cond_resched_rwlock_read,kernel/sched,scheduler logic and initialization,False,False
+__cond_resched_rwlock_write,kernel/sched,scheduler logic and initialization,False,False
+sd_degenerate,kernel/sched,scheduler logic and initialization,False,False
+task_fork_fair,kernel/sched,scheduler logic and initialization,False,True
+group_balance_cpu,kernel/sched,scheduler logic and initialization,False,False
+__x64_sys_mmap,arch/x86,outside scheduler,False,True
+__x64_sys_rseq,kernel,outside scheduler,False,True
+arch_scale_freq_tick,arch/x86,outside scheduler,False,True
+apic_ack_irq,arch/x86,outside scheduler,False,True
+calc_wheel_index,kernel/time,outside scheduler,False,True
+bprm_stack_limits,fs,outside scheduler,False,True
+count_mounts,fs,outside scheduler,False,True
+deactivate_super,fs,outside scheduler,False,True
+default_send_IPI_single_phys,arch/x86,outside scheduler,False,True
+devtmpfs_init_fs_context,drivers/base,outside scheduler,False,True
+fault_in_kernel_space,arch/x86,outside scheduler,False,True
+flush_smp_call_function_queue,kernel,outside scheduler,False,True
+hrtimer_active,kernel/time,outside scheduler,False,True
+i8042_aux_write,drivers/input,outside scheduler,False,True
+i8042_wait_write,drivers/input,outside scheduler,False,True
+inode_just_drop,fs,outside scheduler,False,True
+io_serial_in,drivers/tty,outside scheduler,False,True
+io_serial_out,drivers/tty,outside scheduler,False,True
+irq_fpu_usable,arch/x86,outside scheduler,False,True
+is_mergeable_anon_vma,mm,outside scheduler,False,True
+ktime_expiry_to_cycles,kernel/time,outside scheduler,False,True
+ktime_get_coarse_real_ts64_mg,kernel/time,outside scheduler,False,True
+native_send_call_func_single_ipi,arch/x86,outside scheduler,False,True
+lapic_next_deadline,arch/x86,outside scheduler,False,True
+native_smp_send_reschedule,arch/x86,outside scheduler,False,True
+pid_delete_dentry,fs/proc,outside scheduler,False,True
+randomize_page,mm,outside scheduler,False,True
+rcu_core_si,kernel/rcu,outside scheduler,False,True
+rcu_gp_slow,kernel/rcu,outside scheduler,False,True
+rcu_gpnum_ovf,kernel/rcu,outside scheduler,False,True
+rcu_is_cpu_rrupt_from_idle,kernel/rcu,outside scheduler,False,True
+recalc_sigpending_tsk,kernel,outside scheduler,False,True
+set_normalized_timespec64,kernel/time,outside scheduler,False,True
+sigaction_compat_abi,kernel,outside scheduler,False,True
+tick_handle_periodic,kernel/time,outside scheduler,False,True
+tracefs_d_revalidate,fs/tracefs,outside scheduler,False,True
+tty_port_default_wakeup,drivers/tty,outside scheduler,False,True
+uart_flush_chars,drivers/tty,outside scheduler,False,True
+update_vsyscall,kernel/time,outside scheduler,False,True
+vfs_statx_path,fs,outside scheduler,False,True
+vm_unmapped_area,mm,outside scheduler,False,True
+dequeue_task_stop,kernel/sched,scheduler logic and initialization,False,False
+account_system_time,kernel/sched,scheduler logic and initialization,False,True
+place_entity,kernel/sched,scheduler logic and initialization,False,True
+schedule_preempt_disabled,kernel/sched,scheduler logic and initialization,False,False
+wake_up_process,kernel/sched,scheduler logic and initialization,False,False
+__set_cpus_allowed_ptr,kernel/sched,scheduler logic and initialization,False,False
+__trace_set_need_resched,kernel/sched,trace-forwarding wrappers,False,False
+resched_curr,kernel/sched,scheduler logic and initialization,False,False
+resched_curr_lazy,kernel/sched,scheduler logic and initialization,False,False
+wake_up_state,kernel/sched,scheduler logic and initialization,False,False
+call_trace_sched_update_nr_running,kernel/sched,trace-forwarding wrappers,False,False
+migrate_task_rq_fair,kernel/sched,scheduler logic and initialization,False,True
+task_dead_fair,kernel/sched,scheduler logic and initialization,False,True
+task_woken_rt,kernel/sched,scheduler logic and initialization,False,False
+push_rt_tasks,kernel/sched,scheduler logic and initialization,False,False
+task_woken_dl,kernel/sched,scheduler logic and initialization,False,False
+dl_scaled_delta_exec,kernel/sched,scheduler logic and initialization,False,False
+push_dl_tasks,kernel/sched,scheduler logic and initialization,False,False
+dl_server_stop,kernel/sched,scheduler logic and initialization,False,False
+set_user_nice,kernel/sched,scheduler logic and initialization,False,False
+add_wait_queue_priority_exclusive,kernel/sched,scheduler logic and initialization,False,False
+add_wait_queue_exclusive,kernel/sched,scheduler logic and initialization,False,False
+wakeup_preempt_idle,kernel/sched,scheduler logic and initialization,False,True
+put_prev_task_idle,kernel/sched,scheduler logic and initialization,False,True
+task_tick_idle,kernel/sched,scheduler logic and initialization,False,True
+update_curr_idle,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion_timeout,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion_state,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion_killable_timeout,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion_killable,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion_interruptible_timeout,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion_interruptible,kernel/sched,scheduler logic and initialization,False,False
+wait_for_completion,kernel/sched,scheduler logic and initialization,False,False
+complete_all,kernel/sched,scheduler logic and initialization,False,False
+complete,kernel/sched,scheduler logic and initialization,False,False
+complete_with_flags,kernel/sched,scheduler logic and initialization,False,False
+complete_on_current_cpu,kernel/sched,scheduler logic and initialization,False,False
+enqueue_task_stop,kernel/sched,scheduler logic and initialization,False,False
+account_process_tick,kernel/sched,scheduler logic and initialization,False,True
+swake_up_one,kernel/sched,scheduler logic and initialization,False,True
+update_other_load_avgs,kernel/sched,scheduler logic and initialization,False,True
+cpufreq_this_cpu_can_update,kernel/sched,scheduler logic and initialization,False,False
+sched_balance_trigger,kernel/sched,scheduler logic and initialization,False,True
+internal_add_timer,kernel/time,outside scheduler,False,True
+bit_wait_timeout,kernel/sched,scheduler logic and initialization,False,False
+__x64_sys_sched_getscheduler,kernel/sched,scheduler logic and initialization,False,False
+check_same_owner,kernel/sched,scheduler logic and initialization,False,False
+sched_domains_mutex_lock,kernel/sched,scheduler logic and initialization,False,False
+sched_domains_mutex_unlock,kernel/sched,scheduler logic and initialization,False,False
+wait_woken,kernel/sched,scheduler logic and initialization,False,False
+schedule,kernel/sched,scheduler logic and initialization,False,True
+io_schedule_timeout,kernel/sched,scheduler logic and initialization,False,False
+io_schedule,kernel/sched,scheduler logic and initialization,False,False
+__trace_set_current_state,kernel/sched,trace-forwarding wrappers,False,False
+schedule_idle,kernel/sched,scheduler logic and initialization,False,False
+preempt_schedule_irq,kernel/sched,scheduler logic and initialization,False,False
+rt_mutex_schedule,kernel/sched,scheduler logic and initialization,False,False
+rt_mutex_pre_schedule,kernel/sched,scheduler logic and initialization,False,False
+rt_mutex_post_schedule,kernel/sched,scheduler logic and initialization,False,False
+io_schedule_prepare,kernel/sched,scheduler logic and initialization,False,False
+io_schedule_finish,kernel/sched,scheduler logic and initialization,False,False
+prepare_to_swait_exclusive,kernel/sched,scheduler logic and initialization,True,False
+__finish_swait,kernel/sched,scheduler logic and initialization,True,False
+prepare_to_swait_event,kernel/sched,scheduler logic and initialization,True,True
+__prepare_to_swait,kernel/sched,scheduler logic and initialization,True,False
+finish_swait,kernel/sched,scheduler logic and initialization,True,True
+sched_getaffinity,kernel/sched,scheduler logic and initialization,True,False
+prepare_to_wait_exclusive,kernel/sched,scheduler logic and initialization,True,False
+finish_wait,kernel/sched,scheduler logic and initialization,True,True
+do_wait_intr_irq,kernel/sched,scheduler logic and initialization,True,False
+do_wait_intr,kernel/sched,scheduler logic and initialization,True,False
+bit_wait_io,kernel/sched,scheduler logic and initialization,True,False
+bit_wait,kernel/sched,scheduler logic and initialization,True,False

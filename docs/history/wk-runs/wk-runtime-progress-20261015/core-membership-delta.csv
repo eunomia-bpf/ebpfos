@@ -1,0 +1,13 @@
+function,movement,kind,canonical_BusyBox_member
+__trace_set_current_state,new core arrival,trace-forwarding wrappers,False
+io_schedule,new core arrival,scheduler logic and initialization,False
+io_schedule_finish,new core arrival,scheduler logic and initialization,False
+io_schedule_prepare,new core arrival,scheduler logic and initialization,False
+io_schedule_timeout,new core arrival,scheduler logic and initialization,False
+preempt_schedule_irq,new core arrival,scheduler logic and initialization,False
+rt_mutex_post_schedule,new core arrival,scheduler logic and initialization,False
+rt_mutex_pre_schedule,new core arrival,scheduler logic and initialization,False
+rt_mutex_schedule,new core arrival,scheduler logic and initialization,False
+sched_balance_trigger,restored from prior SCH resident set,scheduler logic and initialization,True
+schedule,new core arrival,scheduler logic and initialization,True
+schedule_idle,new core arrival,scheduler logic and initialization,False
