@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """One format-interface family; host execution is diagnostic until run in KVM."""
-import argparse,json,subprocess
+import argparse,json,subprocess,struct
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('producer','consumer','plugin','pahole','out'):p.add_argument('--'+name,type=Path,required=True)
@@ -24,7 +24,11 @@ extern int operation(struct sink *,const char *,va_list);
 static const char named[]="%lu:%x";
 static char mutable[]="%lu:%x";
 static const char unterminated[2]={'a','b'};
-int candidate(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,named,a);va_end(a);return n;}
+int candidate(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,"%lu|%x",a);va_end(a);return n;}
+int literal_interior(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,"prefix%lu|%x"+6,a);va_end(a);return n;}
+int empty_literal(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,"",a);va_end(a);return n;}
+int embedded_nul(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,"%lu\\0tail",a);va_end(a);return n;}
+int native_named(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,named,a);va_end(a);return n;}
 int dynamic(struct sink *s,const char *f,...) {va_list a;va_start(a,f);int n=operation(s,f,a);va_end(a);return n;}
 int writable(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,mutable,a);va_end(a);return n;}
 int missing_nul(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,unterminated,a);va_end(a);return n;}
@@ -44,13 +48,23 @@ base='NATIVE_FUNCTION(operation, operation, KF_DESTRUCTIVE)\n';(w/'base.def').wr
 def export(label,annotations=None,definition=base,ir=n,types=btf):
     f=w/(label+'-formats.json');f.write_text(json.dumps(annotations if annotations is not None else json.loads(formats.read_text())))
     d=w/(label+'.def');d.write_text(definition);out=w/(label+'.bc');fragment=w/(label+'-fragment.def')
-    report=json.loads(run([a.producer,ir,types,d,f,out,fragment]));return report,out,fragment
+    report=json.loads(run([a.producer,ir,types,d,f,out,fragment,w/(label+'-appended.btf')]));return report,out,fragment
 report,out,fragment=export('positive');check('ordinary annotated C interface',report['exported']==1)
+def blocks(path):
+    data=path.read_bytes();_,_,_,header,types,length,strings,size=struct.unpack_from('<HBBIIIII',data)
+    return data[header+types:header+types+length],data[header+strings:header+strings+size]
+old_types,old_strings=blocks(btf);new_types,new_strings=blocks(w/'positive-appended.btf')
+check('prior BTF nodes and name offsets preserved',new_types.startswith(old_types) and new_strings.startswith(old_strings))
 full=base+fragment.read_text();(w/'full.def').write_text(full);encoded=encode('encoded',out)
 def bind(label,definition=full,types=encoded,ir=s,expected=0):
     d=w/(label+'.def');d.write_text(definition);target=w/(label+'.bc')
     result=run([a.consumer,ir,types,d,target]);check(label,'bound_calls='+str(expected) in result);return target
-rewritten=bind('immutable-whole-string-only',expected=1)
+rewritten=bind('known-terminated-program-strings-only',expected=4)
+bind('appended-real-prototype',types=w/'positive-appended.btf',expected=4)
+fixed='__ebpfos_native_object_0_9_operation_5_fixed_b104_a8_c0_i8x96_i64x1_'
+carried=compile('carried-object',native+'\nstruct sink fixed;\nint '+fixed+'(const char *arg1,va_list arg2) {return operation(&fixed,arg1,arg2);}\n')
+report,_,_=export('retained-object-interface',definition=base+'NATIVE_FUNCTION("'+fixed+'.source-object", '+fixed+', KF_DESTRUCTIVE)\n',ir=carried)
+check('existing fixed-object interface retains real source types',report['retained_object_interfaces']==1)
 for label,definition in [('missing-original',fragment.read_text()),('missing-new',base),('different-flags',full.replace(base,'NATIVE_FUNCTION(operation, operation, 0)\n')),('extra-contract',full+'NATIVE_ARG(operation, 0, "arg:untrusted")\n')]:bind(label,definition=definition)
 bind('original-prototype-only',types=btf)
 bind('idempotent',ir=rewritten)
@@ -60,14 +74,16 @@ report,_,_=export('registered-argument-contract',definition=base+'NATIVE_ARG(ope
 tagged=compile('native-context',native.replace('format(printf,2,0)','format(printf,2,0),btf_decl_tag("context_release:source_lock")'))
 report,_,_=export('native-context-contract',ir=tagged,types=encode('native-context',tagged));check('native-context-contract',report['exported']==0)
 report,_,_=export('native-format-name-contract',ir=compile('native-contract',native.replace('const char *format','const char *format__nullable').replace(',format,args',',format__nullable,args')),types=encode('native-contract',w/'native-contract.bc'));check('native-format-name-contract',report['exported']==0)
-# One family compares the complete output record and result, including truncation.
+realm=compile('native-user-format',native.replace('const char *format','const char __attribute__((btf_type_tag("user"))) *format'))
+report,_,_=export('native-user-format',ir=realm,types=encode('native-user-format',realm));check('string contract does not replace user pointer contract',report['exported']==0)
+# One family compares the complete output record and result.
 (w/'driver.c').write_text('''#include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
 struct sink {char buffer[96];unsigned long sum;};
 extern int operation(struct sink *,const char *,va_list);
 extern int candidate(struct sink *,unsigned long,...);
-static int reference(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,"%lu:%x",a);va_end(a);return n;}
+static int reference(struct sink *s,unsigned long value,...) {va_list a;va_start(a,value);int n=operation(s,"%lu|%x",a);va_end(a);return n;}
 int main(void){for(unsigned long i=0;i<16384;i++){struct sink x,y;memset(&x,0xa5,sizeof(x));x.sum=i*13;y=x;int a=reference(&x,i,i*7919,(unsigned)(i*17)),b=candidate(&y,i,i*7919,(unsigned)(i*17));if(a!=b||memcmp(&x,&y,sizeof(x)))return 1;}puts("string interfaces: 16384 complete return/state pairs, 0 differences");}
 ''')
 run(['clang-18','-O2','-flto','-fuse-ld=lld-18','-static','-no-pie',out,rewritten,w/'driver.c','-o',w/'family'])

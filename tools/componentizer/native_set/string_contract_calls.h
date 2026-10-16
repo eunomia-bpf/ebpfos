@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "string_contract_name.h"
+#include "string_contract_types.h"
 #include "declarations.h"
 #include "call_witness.h"
+#include "program_string_storage.h"
 #include "../btf_image_types.h"
 #include "llvm/Analysis/ValueTracking.h"
 namespace ebpfos::native_set {
@@ -23,10 +25,7 @@ inline unsigned bindStringContractCalls(llvm::Module &module,const List &list,Im
     auto *a=types.image.type(types.image.type(before[0])->type),*b=types.image.type(types.image.type(after[0])->type);
     if(!a || !b || !btf_is_func_proto(a) || !btf_is_func_proto(b) || btf_vlen(a)!=btf_vlen(b) ||
         index>=btf_vlen(a) || !types.equivalent(a->type,b->type))continue;
-    auto *pointer=types.image.type(types.image.strip(btf_params(a)[index].type));
-    auto leaf=pointer && btf_is_ptr(pointer)?types.image.strip(pointer->type):0;
-    auto *character=types.image.type(leaf);
-    if(!character || !btf_is_int(character) || character->size!=1 || types.image.name(leaf)!="char")continue;
+    if(!kernelStringParameter(types.image,btf_params(a)[index].type))continue;
     bool valid=true;
     for(unsigned i=0;i<btf_vlen(a);++i) {
       StringRef oldName=btf__name_by_offset(types.image.data,btf_params(a)[i].name_off);
@@ -50,7 +49,15 @@ inline unsigned bindStringContractCalls(llvm::Module &module,const List &list,Im
         int64_t offset=0;
         auto *global=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(call->getArgOperand(index),offset,module.getDataLayout()));
         auto *data=global && global->hasDefinitiveInitializer()?dyn_cast<ConstantDataArray>(global->getInitializer()):nullptr;
-        if(!offset && global && global->isConstant() && data && data->isCString())calls.push_back(call);
+        // Named Linux data keeps its native allocation. Stock __str requires
+        // program map storage, so share the existing storage-placement rule.
+        bool program=global && (anonymousKernelConstant(*global) || ebpfos::isProgramStorage(*global));
+        auto *array=global?dyn_cast<ArrayType>(global->getValueType()):nullptr;
+        bool terminated=offset>=0 && array && array->getElementType()->isIntegerTy(8) &&
+            uint64_t(offset)<array->getNumElements() && global->hasDefinitiveInitializer() &&
+            ((data && data->getRawDataValues().substr(offset).contains('\0')) ||
+             isa<ConstantAggregateZero>(global->getInitializer()));
+        if(program && global->isConstant() && terminated)calls.push_back(call);
       }
       if(calls.empty())continue;
       auto *entry=module.getFunction(marker->first);

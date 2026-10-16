@@ -1,0 +1,9 @@
+function,entry,source_instructions,entry_instructions,source_bytes,entry_bytes,instruction_sequence_equal
+kvasprintf,__ebpfos_native_string_1_kvasprintf,50,50,149,149,True
+seq_buf_bprintf,__ebpfos_native_string_1_seq_buf_bprintf,24,24,72,72,True
+seq_buf_vprintf,__ebpfos_native_string_1_seq_buf_vprintf,24,24,73,73,True
+seq_vprintf,__ebpfos_native_string_1_seq_vprintf,21,21,66,66,True
+trace_seq_bprintf,__ebpfos_native_string_1_trace_seq_bprintf,30,30,97,97,True
+trace_seq_vprintf,__ebpfos_native_string_1_trace_seq_vprintf,30,30,97,97,True
+vprintk_emit,__ebpfos_native_string_3_vprintk_emit,133,133,519,519,True
+vsnprintf,__ebpfos_native_string_2_vsnprintf,266,266,920,920,True

@@ -1,0 +1,9 @@
+attempt,observation,credit
+fresh BTF encoding,renumbered embedded numeric KOperation descriptors,none; retained actual WK/SC BTF for final loads
+retained P baseline BTF,not the BTF used to compile WK final units,none; corrected to actual SC source seed
+fresh compiler source attempts,raw source lacks prepared varargs; early prepared source retains prior numeric descriptors; missing native-inline input refused,none; final unit stage replay retained
+raw BTF string block audit,libbpf can intern equivalent names at different offsets,semantic name/type/tag/layout comparison passed all8459 prior bindings
+initial final ELF disassembly parser,full 64-bit addresses lack leading whitespace; zero parsed counts were invalid,corrected nonempty instruction parsing bounded by ELF symbol size;578 real instructions each arm
+final ELF relocation comparison,GS RIP-relative displacement changes with function placement,effective per-CPU target addresses equal
+common header include,including typed_kernel_globals.h early changed namespace-sensitive BTF layout helpers,factored existing storage predicate into small shared header
+preempt extra source scope,python types.so shadow without -P; borrowed WK tools retired before next read,used python -P; froze current small tools; completed paired scoped load

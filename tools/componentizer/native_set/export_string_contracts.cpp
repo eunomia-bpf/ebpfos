@@ -3,6 +3,8 @@
 // stay callable; each new C entry contains the original body, without a bridge.
 #include "declarations.h"
 #include "string_contract_name.h"
+#include "string_contract_types.h"
+#include "append_object_interfaces.h"
 #include "inline_packet_body.h"
 #include "../btf_image_types.h"
 #include "../btf_object_layout.h"
@@ -20,10 +22,11 @@
 #include <fstream>
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc!=7){errs()<<"usage: export-string-contracts NATIVE BTF DEF CLANG_FORMATS OUTPUT FRAGMENT\n";return 2;}
+  if(argc!=7 && argc!=8){errs()<<"usage: export-string-contracts NATIVE BTF DEF CLANG_FORMATS OUTPUT FRAGMENT [OUTPUT_BTF]\n";return 2;}
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print("string contracts",errs());return 1;}
   ebpfos::ImageTypes types(argv[2],module->getDataLayout());auto list=ebpfos::native_set::read(argv[3]);
+  unsigned retained=argc==8?ebpfos::native_set::appendObjectInterfaces(*module,types,list):0;
   auto input=MemoryBuffer::getFile(argv[4]);if(!input)return 1;
   auto value=json::parse((*input)->getBuffer());if(!value || !value->getAsArray())return 2;
   std::map<std::string,std::set<std::pair<int64_t,int64_t>>> contracts;
@@ -55,7 +58,8 @@ int main(int argc,char **argv) {
             signature.size()!=body->arg_size()+1)reason="missing ordinary complete native C body";
     else if(registered==list.entries.end() || !proto || !btf_is_func_proto(proto) ||
             btf_vlen(proto)!=body->arg_size() || types.functionSignatureTags.count(ids[0]))reason="missing or annotated original image prototype";
-    else if(!ebpfos::native_set::variadicStringType(signature,index+1))reason="printf formal is not an ordinary char string";
+    else if(!ebpfos::native_set::variadicStringType(signature,index+1) ||
+        !ebpfos::native_set::kernelStringParameter(types.image,btf_params(proto)[index].type))reason="printf formal is not an ordinary kernel char string";
     else if(StringRef(btf__name_by_offset(types.image.data,btf_params(proto)[index].name_off)).contains("__"))
       reason="format formal already carries a name contract";
     bool valid=reason.empty();
@@ -77,6 +81,7 @@ int main(int argc,char **argv) {
     if(!reason.empty()){row["status"]="refused";row["reason"]=reason;rows.push_back(std::move(row));continue;}
     std::string symbol=ebpfos::native_set::stringContractName(name,index);
     if(module->getNamedValue(symbol)){row["status"]="existing";rows.push_back(std::move(row));continue;}
+    if(!types.image.find(BTF_KIND_FUNC,symbol).empty())report_fatal_error("string interface exists only in image BTF");
     auto *entry=Function::Create(body->getFunctionType(),GlobalValue::ExternalLinkage,symbol,*module);
     entry->setAlignment(body->getAlign());entry->setVisibility(body->getVisibility());
     entry->setCallingConv(CallingConv::C);entry->setAttributes(body->getAttributes());entry->removeFnAttr(Attribute::AlwaysInline);entry->addFnAttr(Attribute::NoInline);
@@ -99,9 +104,31 @@ int main(int argc,char **argv) {
     // This ABI adds no tail memory. Keep the body's exact effects summary.
     entry->setMemoryEffects(body->getMemoryEffects());appendToCompilerUsed(*module,{entry});
     fragment<<"NATIVE_FUNCTION(\""<<symbol<<".source-string\", "<<symbol<<", "<<registered->second.arguments.back()<<")\n";
+    if(argc==8) {
+      // This entry has the original physical ABI and complete C type graph.
+      // Append its stronger formal instead of re-encoding unrelated types and
+      // renumbering descriptor IDs already present in prepared source units.
+      unsigned result=proto->type;SmallVector<std::pair<std::string,unsigned>,5> parameters;
+      for(unsigned i=0;i<btf_vlen(proto);++i) {
+        std::string parameter=btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off);
+        if(i==index)parameter+="__str";
+        parameters.push_back({parameter,btf_params(proto)[i].type});
+      }
+      int prototype=btf__add_func_proto(types.image.data,result);
+      if(prototype<0)report_fatal_error("cannot append native string prototype");
+      for(auto &[parameter,type]:parameters)
+        if(btf__add_func_param(types.image.data,parameter.c_str(),type)<0)report_fatal_error("cannot append native string formal");
+      int function=btf__add_func(types.image.data,symbol.c_str(),BTF_FUNC_GLOBAL,prototype);
+      if(function<0 || btf__add_decl_tag(types.image.data,"bpf_kfunc",function,-1)<0)
+        report_fatal_error("cannot append native string function");
+    }
     row["status"]="exported";row["native"]=symbol;row["index"]=index;rows.push_back(std::move(row));++count;
   }
   debug.finalize();if(verifyModule(*module,&errs()))return 1;
   std::error_code io;raw_fd_ostream output(argv[5],io);if(io)return 1;WriteBitcodeToFile(*module,output);
-  outs()<<json::Value(json::Object{{"exported",count},{"functions",std::move(rows)}})<<'\n';return 0;
+  if(argc==8) {
+    unsigned bytes=0;auto *data=btf__raw_data(types.image.data,&bytes);
+    raw_fd_ostream output(argv[7],io);if(io || !data)return 1;output.write(static_cast<const char *>(data),bytes);
+  }
+  outs()<<json::Value(json::Object{{"exported",count},{"retained_object_interfaces",retained},{"functions",std::move(rows)}})<<'\n';return 0;
 }

@@ -15,6 +15,7 @@
 #include "kernel_storage_assembly.h"
 #include "data_descriptions.h"
 #include "../program_storage.h"
+#include "program_string_storage.h"
 #include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -23,26 +24,6 @@
 #include "llvm/Support/JSON.h"
 
 namespace ebpfos::native_set {
-// Anonymous immutable byte strings have no C variable identity. LLVM's
-// global unnamed-address promise permits their private constant storage.
-// Named variables, mutable data and instruction-capture cells do not qualify.
-inline bool anonymousKernelConstant(llvm::GlobalVariable &global) {
-  using namespace llvm;
-  if(!global.isConstant() || global.isExternallyInitialized() ||
-      !global.hasGlobalUnnamedAddr() ||
-      !global.hasInitializer())return false;
-  auto *array=dyn_cast<ArrayType>(global.getValueType());
-  if(!array || !array->getElementType()->isIntegerTy(8) ||
-      (!isa<ConstantDataArray>(global.getInitializer()) &&
-       !isa<ConstantAggregateZero>(global.getInitializer())))return false;
-  SmallVector<DIGlobalVariableExpression *,2> source;
-  ebpfos::sourceGlobalDebug(global,source);
-  return llvm::all_of(source,[](auto *description) {
-    return description->getVariable()->getName().empty() &&
-        description->getExpression()->getNumElements()==0;
-  });
-}
-
 // Publication cannot turn a Linux allocation into private program state.
 // Follow executable operands and every live initializer, excluding debug
 // witnesses. Unknown source assembly prevents proving that an allocation is

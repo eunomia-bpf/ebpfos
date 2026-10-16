@@ -1,7 +1,10 @@
 control,passed
 semantic printf index,True
 ordinary annotated C interface,True
-immutable-whole-string-only,True
+prior BTF nodes and name offsets preserved,True
+known-terminated-program-strings-only,True
+appended-real-prototype,True
+existing fixed-object interface retains real source types,True
 missing-original,True
 missing-new,True
 different-flags,True
@@ -15,4 +18,5 @@ bad-char-index,True
 registered-argument-contract,True
 native-context-contract,True
 native-format-name-contract,True
+string contract does not replace user pointer contract,True
 host-family-diagnostic,True

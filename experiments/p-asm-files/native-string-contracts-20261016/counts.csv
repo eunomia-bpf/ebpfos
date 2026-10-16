@@ -1,2 +1,2 @@
-rule,annotations,exports,host_controls,native_pairs,differences,extra_native_instructions,forwarders,scheduler_advanced,scheduler_admitted,linked_in_place_before,linked_in_place_after,scope
-Clang printf annotation to additional stock __str interface,34,8,17,16384,0,0,0,pending,pending,237,237,adapter-family step; actual scheduler verifier and RT switch pending
+rule,annotations,exports,screened,affected,changed_calls,unchanged,host_controls,native_pairs,differences,extra_native_instructions,forwarders,scheduler_advanced,scheduler_admitted,scheduler_lost,linked_in_place_before,linked_in_place_after,scope
+Clang printf annotation to additional stock __str interface,34,8,80,5,111,75,21,16384,0,0,0,4,0,0,237,237,five affected scheduler bodies only; coherent RT activation and WK module remeasurement pending

@@ -1,2 +1,2 @@
 family,pairs,differences,scope,raw,boot_sha256,binary_sha256
-native fixed printf string interfaces,16384,0,KVM userspace C return and entire output record; no BPF/scheduler execution,results/p-native-strings-20261016/final-family/execution.log.gz,56dee84a9d8147e31129335ea659d3472e8e0a6143559146fe6a426eab214237,0894ff4b2d46caff0bc66c8d7f3cdaeb625e76dfda24e35142c67b0f229479d2
+native fixed printf string interfaces,16384,0,KVM userspace C return and entire 104-byte output record; no BPF/scheduler execution,results/p-native-strings-20261016/sc-scoped/family.txt.gz,caa3083e15431fb9650656034822a30446c3e09b6570642d78e7675971e33338,2016000229b9aedd6fa7528f5e1c76af0eed55a9bb2144af7dca2f3040998a17
