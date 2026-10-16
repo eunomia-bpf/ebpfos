@@ -1,0 +1,4 @@
+scope,paths,allocated_bytes,active_readers,after_pushed_commit
+completed build intermediates,49,231710720,0,0a1816075beee5e809c8cb6033efec6ca3cdaba5
+completed scratch,1627,220659712,0,0a1816075beee5e809c8cb6033efec6ca3cdaba5
+pushed raw,107,11382784,0,0a1816075beee5e809c8cb6033efec6ca3cdaba5
