@@ -17,6 +17,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include <cassert>
+#include <fstream>
 using namespace llvm;
 static void checkLiteralHelperControls() {
   for(StringRef mode:{"select","phi","unknown","poison","freeze","default","null-call","assembly-write","assembly-read"}) {
@@ -1029,6 +1030,39 @@ static void checkCpuInitializerControls(const char *path,const char *btf) {
     {"address_taken",retained},{"survives_dce",retained},{"pass",true}})<<'\n';
   }
 }
+static void checkNativeCallbackBoundaries(const char *input,const char *btf) {
+  LLVMContext context;SMDiagnostic diagnostic;
+  auto module=parseIRFile(input,diagnostic,context);assert(module);
+  std::string path=std::string(input)+".native.def";
+  {
+    std::ofstream output(path);
+    output<<"NATIVE_FUNCTION(native_callback, native_callback, 0)\n"
+          <<"NATIVE_ALIAS(store_and_invoke, native_callback)\n"
+          <<"NATIVE_FUNCTION(private_saved_and_invoke, private_saved_and_invoke, 0)\n";
+  }
+  auto *saved=std::getenv("EBPFOS_NATIVE_SET");
+  std::string previous=saved?saved:"";
+  setenv("EBPFOS_NATIVE_SET",path.c_str(),1);
+  auto restore=make_scope_exit([&]{
+    if(saved)setenv("EBPFOS_NATIVE_SET",previous.c_str(),1);else unsetenv("EBPFOS_NATIVE_SET");
+    std::remove(path.c_str());
+  });
+  auto count=[&](StringRef name){unsigned n=0;
+    for(auto &f:*module)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallBase>(&i))
+      if(auto *callee=function(call->getCalledOperand());callee && callee->getName()==name)++n;
+    return n;
+  };
+  auto first=count("store_and_invoke"),second=count("private_saved_and_invoke");
+  assert(first && second);
+  CallbackSpecialize specialization;specialization.run(*module,btf);
+  assert(count("store_and_invoke")==first && count("private_saved_and_invoke")==second);
+  for(auto &[key,clone]:specialization.clones) {
+    auto name=std::get<0>(key)->getName();
+    assert(name!="store_and_invoke" && name!="private_saved_and_invoke");
+  }
+  assert(!verifyModule(*module,&errs()));
+  outs()<<"Declared native callback interfaces: alias and exact source calls retained before checked imports: pass\n";
+}
 int main(int argc,char **argv) {
   if(argc!=8)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -1036,6 +1070,7 @@ int main(int argc,char **argv) {
   auto *target=module->getFunction("target");auto *saved=module->getNamedGlobal("saved");
   if(!target || !saved)return 2;
   auto source=parseIRFile(argv[2],diagnostic,context);if(!source)return 2;
+  checkNativeCallbackBoundaries(argv[2],argv[3]);
   checkLocalRecordControls(argv[2],argv[3]);
   checkPrivateCallbackControls(argv[2],argv[3]);
   checkPrivateSelectorControls(argv[3]);

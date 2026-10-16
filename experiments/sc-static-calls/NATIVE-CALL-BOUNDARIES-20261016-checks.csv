@@ -1,0 +1,6 @@
+check,returncode,expected,result,KVM,receipt
+callback-controls,0,pass,pass,0,results/sc-native-call-boundaries-20261016/callback-controls.json.gz
+constant-record-controls,0,pass,pass,0,results/sc-native-call-boundaries-20261016/constant-record-controls.json.gz
+include-order-refusal-reproduction,1,refuse ambiguous diagnostic include order,pass,0,results/sc-native-call-boundaries-20261016/include-order-refusal-reproduction.json.gz
+19 source call interfaces,0,retain original complete native calls,pass,0,results/sc-native-call-boundaries-20261016/after-native.json.gz
+omitted native set differential,0,same complete source call lists as baseline,pass,0,results/sc-native-call-boundaries-20261016/after-none.json.gz

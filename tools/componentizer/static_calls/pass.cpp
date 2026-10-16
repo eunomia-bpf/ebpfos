@@ -6,6 +6,7 @@
 #include "function_references.h"
 #include "../indirect_calls/checked_dispatch.h"
 #include "../native_set/declarations.h"
+#include "../native_set/source_call_boundaries.h"
 #include "registered_objects.h"
 #include "../indirect_calls/asm_memory_effects.h"
 #include "../indirect_calls/asm_body_calls.h"

@@ -526,3 +526,10 @@ ABIs refuse. `test_checked_source_abi.cpp` checks layouts and refusals;
 `test_checked_register_records.py` extends the existing class PoC through real
 Clang record ABIs and complete host result/store comparisons. These diagnostics
 provide no kernel admission credit. [Whole residual group and P/WK handoff](../../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md).
+
+
+Source callback cloning/helper inlining and constant-argument specialization
+preserve interfaces in `EBPFOS_NATIVE_SET`, including aliases, while native
+imports are deferred. The original direct call remains for the ordinary image
+prototype/argument checks. This creates no native entry or permission; a missing
+ABI adapter still refuses. [Complete19 scheduler-helper group](../../../experiments/sc-static-calls/NATIVE-CALL-BOUNDARIES-20261016.md).

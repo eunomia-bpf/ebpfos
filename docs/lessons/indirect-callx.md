@@ -879,3 +879,20 @@ selected target bodies before comparing their full C types; absence in the
 unmaterialized reader was not a type incompatibility. The corrected four-target
 ABI/source match is0→4. [Scoped rule, controls and retained preparations](../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md):
 one source function advances, no actual-image import gain or KVM claim.
+
+
+### Deferred native calls must retain their original interface, 2026-10-16
+
+The [complete19 scheduler-helper group/CSVs](../../experiments/sc-static-calls/NATIVE-CALL-BOUNDARIES-20261016.md)
+reproduces18 perf callers and sched_exec calling unregistered reduced outside
+helpers after the original native import was deferred. Callback specialization,
+helper inlining and constant-input specialization now preserve interfaces from
+the existing native definition, including aliases. This inhibits optimization
+only; full original prototype/contract checks and actual adapters remain
+mandatory. All19 original source calls and both native source bodies survive;
+no-native-set call lists match baseline, and existing callback/record controls
+pass. WK admission/closure is pending. The combined diagnostic again hit the
+namespace trap above: include the scalar specialization header before the source
+pass, whose anonymous component_link namespace would otherwise make lookup
+ambiguous. Its initial receipt was overwritten by retry; the raw explicitly
+labels the preserved refusal as a reproduction rather than the original failure.

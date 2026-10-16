@@ -1,0 +1,17 @@
+metric,value
+scoped_scheduler_roots,19
+materialized_originals,22
+generated_interface_calls_before,19
+generated_interface_calls_after,0
+shared_callback_bodies_before,1
+shared_callback_bodies_after,0
+shared_constant_bodies_before,6
+shared_constant_bodies_after,0
+original_native_bodies_identical_after,2
+unchanged_no_native_set_replay,1
+admissions_measured,0
+newly_admitted_proven,0
+source_calls_lost,0
+new_whole_image_runs,0
+new_module_runs,0
+new_kvm_runs,0

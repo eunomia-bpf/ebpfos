@@ -1,0 +1,3 @@
+source_interface,current_scheduler_group,saved_direct_users,saved_CORE_reverse_reach,saved_image_reverse_reach,reach_is_admission_gain
+perf_trace_run_bpf_submit,18,206,206,206,0
+stop_one_cpu,1,1,0,12,0

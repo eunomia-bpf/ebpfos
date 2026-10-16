@@ -1,0 +1,7 @@
+path,bytes,sha256,copied_canonical
+/workspaces/repository/experiments/p-asm-files/native-reconcile-20261016/remaining.csv,2944,04d28a6843f68c18c9f73813d54323447256e9fc0513d21593cad88fb0c197bd,0
+/workspaces/repository/experiments/p-asm-files/native-cpu-instances-20261016.def,614155,b7955035d84ea335f8b24a6298adce4795af3178925b613824bddad6465c86e5,0
+/workspaces/repository/experiments/m2-busybox-set/CORE-132432.csv,125947,863a7a0a81003c7205d0783b5450721a21db9cece58c809630aea2d1468651e2,0
+/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv,1968102,8d4814d34b01ea7639bc52f9ee79b8be09060aa9fc984b1dd1c3586770a9d05b,0
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,0
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,0

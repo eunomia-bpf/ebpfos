@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Keep closed actual callback inputs separate from an open entry interface.
+// source_call_boundaries.h is included before the enclosing pass namespace.
 struct CallbackSpecialize {
   using Arguments=std::map<unsigned,Constant *>;
   using Finite=std::map<unsigned,std::set<Function *>>;
@@ -239,6 +240,7 @@ struct CallbackSpecialize {
     return true;
   }
   void inlineLocalRecords(Module &module,const char *btf) {
+    ebpfos::native_set::SourceCallBoundaries native;
     PassBuilder builder;LoopAnalysisManager loops;FunctionAnalysisManager functions;
     CGSCCAnalysisManager scc;ModuleAnalysisManager modules;
     builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(scc);
@@ -254,7 +256,7 @@ struct CallbackSpecialize {
           auto *callee=call ? function(call->getCalledOperand()) : nullptr;
           if(!callee || callee==&caller || caller.hasFnAttribute(Attribute::OptimizeNone) ||
              // A lazy definition is not a declaration, but has no body to inline.
-             callee->isDeclaration() || callee->empty() ||
+             callee->isDeclaration() || callee->empty() || native.contains(*callee) ||
              callee->isVarArg() || callee->hasFnAttribute(Attribute::OptimizeNone) ||
              callee->getMetadata("ebpfos.source.write.fields") ||
              call->isMustTailCall() || call->hasOperandBundles() ||
@@ -577,6 +579,7 @@ struct CallbackSpecialize {
     return true;
   }
   void run(Module &module,const char *btf) {
+    ebpfos::native_set::SourceCallBoundaries native;
     inlineLocalRecords(module,btf);
     ebpfos::BTF recordBtf(btf);
     bool changed=true;
@@ -598,7 +601,7 @@ struct CallbackSpecialize {
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
           auto *call=dyn_cast<CallInst>(&instruction);
           auto *callee=call ? function(call->getCalledOperand()) : nullptr;
-          if(!callee || callee->isDeclaration() || callee->empty() || callee->isIntrinsic() || callee->isVarArg() ||
+          if(!callee || callee->isDeclaration() || callee->empty() || native.contains(*callee) || callee->isIntrinsic() || callee->isVarArg() ||
              callee->hasFnAttribute("ebpfos.generated") || call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
              callee->hasFnAttribute(Attribute::AllocSize)) {

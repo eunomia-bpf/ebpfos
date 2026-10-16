@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "../native_set/source_call_boundaries.h"
 #include "../component_link/parameter_debug.h"
 #include "numeric_address_uses.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -144,6 +145,7 @@ inline bool fixedIndexTableArgument(llvm::Argument &argument, llvm::Constant *va
 // dynamic calls, interposable storage, pointer fields and ordinary callees alone.
 inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool indexTablesOnly=false, bool recordTablesOnly=false) {
   using namespace llvm;
+  native_set::SourceCallBoundaries native;
   SmallVector<CallInst *, 64> pending;
   for (Function &function : module) for (Instruction &instruction : instructions(function))
     if (auto *call = dyn_cast<CallInst>(&instruction)) pending.push_back(call);
@@ -157,7 +159,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
           auto *site=dyn_cast<CallBase>(&instruction);
           return site && !site->isInlineAsm() && !isa<IntrinsicInst>(site);
         }))continue;
-    if (!original || original->isDeclaration() || original->isIntrinsic() ||
+    if (!original || original->isDeclaration() || native.contains(*original) || original->isIntrinsic() ||
         original->isInterposable() || original->isVarArg() ||
         (indexTablesOnly ? (original->arg_size()>5 || !original->hasLocalLinkage() ||
                             original->getCallingConv()!=CallingConv::Fast) :

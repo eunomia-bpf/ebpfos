@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Literal record inputs expose real initializer values without a new ABI."""
-import argparse, json, subprocess
+import argparse, json, subprocess, os
 from pathlib import Path
 SOURCE = r'''
 typedef unsigned long word;
@@ -38,6 +38,7 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;auto m=parseIRFile(argv[1],error,context);if(!m)return 1;
  unsigned bound=ebpfos::specializeConstantPointerArguments(*m,false,true);
  unsigned inlined=ebpfos::inlineConstantRecordArguments(*m);
+ if(StringRef(argv[3])=="native" && (bound || inlined))return 9;
  if(StringRef(argv[3])=="controls") {
   if(bound!=2 || inlined!=3)return 2;
   unsigned dynamic=0;for(Instruction &i:instructions(m->getFunction("controls")))
@@ -54,8 +55,8 @@ int main(int argc,char **argv) {
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
- def run(label,argv):
-  argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+ def run(label,argv,env=None):
+  argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True,env=env)
   (a.out/(label+'.log')).write_text(r.stdout+r.stderr);commands.append(dict(label=label,argv=argv,rc=r.returncode))
   (a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode()
  (a.out/'source.c').write_text(SOURCE);(a.out/'check.cpp').write_text(CHECK)
@@ -65,6 +66,13 @@ def main():
  run('frontend',['clang-18','-O2','-g','-Xclang','-disable-llvm-passes','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'frontend.bc'])
  run('source',['opt-18','-passes=function(mem2reg,instcombine,simplifycfg),cgscc(function-attrs),verify',a.out/'frontend.bc','-o',a.out/'source.bc'])
  run('controls',[a.out.resolve()/'check',a.out/'source.bc',a.out/'after.bc','controls'])
+ # The same real record-input family must retain a deferred native call's
+ # original interface. An alias names the source; it grants no import.
+ (a.out/'native.def').write_text('NATIVE_FUNCTION(native_leaf, native_leaf, 0)\nNATIVE_ALIAS(leaf, native_leaf)\n')
+ run('native-boundary',[a.out.resolve()/'check',a.out/'source.bc',a.out/'native.bc','native'],
+     env=dict(os.environ,EBPFOS_NATIVE_SET=str((a.out/'native.def').resolve())))
+ run('native-unchanged',['llvm-diff-18',a.out/'source.bc',a.out/'native.bc'])
+
  (a.out/'summary.json').write_text(json.dumps(dict(bound_tables=2,inlined_calls=3,dynamic_leaf_calls_retained=6,excluded_calls=10,idempotent=True,kvm_claim=False),indent=2)+'\n')
  print((a.out/'summary.json').read_text())
 if __name__=='__main__':main()
