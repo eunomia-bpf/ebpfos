@@ -1,0 +1,7 @@
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -119,0 +120,4 @@
++	/* Defer populated anonymous merges; callers retain separate VMAs. */
++	if (src_anon && src_anon == tgt_anon)
++		return false;
++

@@ -63,7 +63,7 @@ after a newer image is verified. They are rebuildable from the committed kernel 
 
 ## Lanes
 
-EV (2026-10-16): Five paper questions and executed coverage/overhead/switching/safety cohorts are in `experiments/eval/`. Usefulness now targets already linked `is_mergeable_anon_vma` in ordinary memory management: propose an equality fast path and measure normal mmap/mprotect callers after live replacement. Scheduler policies are excluded by coordinator instruction; six completed scheduler diagnostic arms are preserved separately in `usefulness/superseded-scheduler.md`, with no benefit claim for the revised question. Prior getrusage arithmetic result remains historical. No whole-image batch; inherited 2,048-subprogram cap remains.
+EV (2026-10-16): Five paper questions and executed coverage/overhead/switching/safety cohorts are in `experiments/eval/`. Usefulness now evolves already linked `is_mergeable_anon_vma`, ordinary memory code with no extension hook: first native/compiled KVM pair shows 63.77% lower protection-change time with three VMAs instead of one; all checks, faulty real replacement rejection and rollback pass. Independent repetitions, identical-code control and source observation continue. Equality-only candidate had no benefit and is retained. Scheduler policies excluded; prior runs remain historical. Analysis/CSVs: `experiments/eval/usefulness/memory-analysis.md`. No whole-image batch; inherited 2,048-subprogram cap remains.
 
 | Lane | Model | Work | Oracle |
 |---|---|---|---|

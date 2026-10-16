@@ -4,6 +4,7 @@
 #include "../rt-live/ondemand_switch.cpp"
 #undef main
 #include "../rt-live/function_entries_observe.h"
+#include "usefulness/merge_observe.h"
 #include <time.h>
 #include <algorithm>
 #include <cstdio>
@@ -20,6 +21,18 @@ static int measured_request(Loaded &m,rt_entry_request &r,std::ofstream &out,con
 }
 struct Watch { bpf_object *object;std::vector<bpf_link*> links; };
 static std::vector<Watch> watches;static int samples=-1,starts=-1;
+static int merge_map=-1;
+static int attach_merge(int fd,const std::string &name,unsigned version) {
+ auto *obj=bpf_object__open_file("/merge-observer.o",nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
+ auto *data=bpf_object__find_map_by_name(obj,"merge_stats");if(merge_map>=0)rc=bpf_map__reuse_fd(data,merge_map);
+ bpf_map *map;bpf_object__for_each_map(map,obj){size_t size=0;auto *initial=bpf_map__initial_value(map,&size);
+  if(initial&&bpf_map__is_internal(map)&&size==sizeof(version))rc=bpf_map__set_initial_value(map,&version,size);}
+ bpf_program *p;bpf_object__for_each_program(p,obj)if(!rc)rc=bpf_program__set_attach_target(p,fd,name.c_str());
+ if(!rc)rc=bpf_object__load(obj);Watch w{obj,{}};
+ if(!rc)bpf_object__for_each_program(p,obj){auto *link=bpf_program__attach(p);rc=libbpf_get_error(link);if(rc)break;w.links.push_back(link);}
+ if(rc){for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(obj);return rc;}
+ if(merge_map<0)merge_map=dup(bpf_map__fd(data));watches.push_back(w);return 0;
+}
 static int hit_map=-1,phase_map=-1;static unsigned current_phase=0;
 static void count_phase(unsigned value) {
  current_phase=value;if(phase_map>=0){unsigned key=0;bpf_map_update_elem(phase_map,&key,&value,BPF_ANY);}
@@ -73,6 +86,7 @@ int main(int argc,char **argv) {
  journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  auto check=[&](const char *name,int actual,int expected){bool ok=actual==expected;checks<<name<<','<<actual<<','<<expected<<','<<ok<<'\n';checks.flush();errors+=!ok;};
  std::set<std::string> selected={"account_system_time","arch_cpu_idle_exit","arch_cpu_idle_prepare","avg_vruntime","balance_push_set","calc_global_load","cputime_adjust","place_entity","post_init_entity_util_avg","rq_offline_fair","rq_online_fair","sched_cpu_starting","sd_degenerate","task_tick_stop","vruntime_eligible","group_balance_cpu"};
+ if(const char *name=getenv("EV_OBSERVE_FUNCTION")){selected.clear();selected.insert(name);}
  std::vector<Candidate> ready;std::vector<std::pair<unsigned,std::string>> slots;
  std::ofstream attachments("/output/count-attachments.csv");attachments<<"function,version,slot,rc\n";
  std::vector<std::pair<unsigned,std::string>> counted_slots;
@@ -97,6 +111,8 @@ int main(int argc,char **argv) {
   if(counted)for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
    int rc=attach_count("/hits.o",native?0:v?c.second.fd:c.first.fd,c.name,slot);
    attachments<<c.name<<','<<(native?0:v+1)<<','<<slot<<','<<rc<<'\n';attachments.flush();if(!rc)counted_slots.push_back({slot,c.name});}
+  if(getenv("EV_MERGE_OBSERVE")&&c.name=="is_mergeable_anon_vma")for(unsigned v=0;v<(native?1u:2u);++v)
+   check("merge-observer",attach_merge(native?0:v?c.second.fd:c.first.fd,c.name,native?0:v+1),0);
   coverage<<c.module<<','<<c.name<<','<<!native<<','<<(observed&&selected.count(c.name))<<'\n';ready.push_back(c);
  }
  btf__free(types);if(ready.empty()||ready.size()>RT_ENTRY_CAPACITY)return 4;
@@ -120,7 +136,7 @@ int main(int argc,char **argv) {
  // A periodic userspace observer and a real BusyBox workload run during updates.
  count_phase(1);
  pid_t heartbeat=fork();if(!heartbeat){execl("/bench","bench","heartbeat",(char*)nullptr);_exit(127);}
- pid_t busy=fork();if(!busy){setpgid(0,0);freopen("/output/concurrent-workload.log","w",stdout);dup2(1,2);execl("/bin/busybox","busybox","sh","-c","i=0; while [ ! -e /tmp/concurrent-stop ]; do /bin/busybox sh /workload || exit $?; echo EV_BLOCK_OK $i; i=$((i+1)); done",(char*)nullptr);_exit(127);}setpgid(busy,busy);
+ pid_t busy=fork();if(!busy){setpgid(0,0);freopen("/output/concurrent-workload.log","w",stdout);dup2(1,2);execl("/bin/busybox","busybox","sh","-c","i=0; while [ ! -e /tmp/concurrent-stop ]; do if [ -x /extra-bench ]; then /extra-bench /output/concurrent-extra-$i || exit $?; fi; /bin/busybox sh /workload || exit $?; echo EV_BLOCK_OK $i; i=$((i+1)); done",(char*)nullptr);_exit(127);}setpgid(busy,busy);
  usleep(100000);
  for(unsigned i=0;i<12;++i){switch_to(i%2+1,"loaded-switch-"+std::to_string(i));usleep(20000);}
  inspect(2,"after-loaded-switches");
@@ -130,7 +146,9 @@ int main(int argc,char **argv) {
  std::ofstream workloads("/output/workloads.csv");workloads<<"sequence,version,workload,begin_ns,end_ns,duration_ns,rc\n";
  unsigned sequence=0;
  for(unsigned round=0;round<4;++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
-  for(const auto &job:std::vector<std::pair<std::string,std::string>>{{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}}){
+  std::vector<std::pair<std::string,std::string>> jobs={{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}};
+  if(exists("/extra-bench"))jobs.push_back({"memory-mappings","/extra-bench /output/extra-"+std::to_string(sequence)});
+  for(const auto &job:jobs){
    count_phase(2);auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();count_phase(0);
    workloads<<sequence<<','<<(native?0:v)<<','<<job.first<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<'\n';workloads.flush();check(job.first.c_str(),rc,0);
   }++sequence;
@@ -142,6 +160,11 @@ int main(int argc,char **argv) {
  }
  marker("/tmp/heartbeat-stop",1);waitpid(heartbeat,&status,0);check("heartbeat",status,0);
  detach_watches();std::ofstream spans("/output/spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
+ if(merge_map>=0){std::ofstream stats("/output/merge-stats.csv");stats<<"version,cpu,calls,read_failed,shared,unequal,shared_false,returned_true,populated_shared,populated_false\n";
+  std::vector<ev_merge_stats> values(libbpf_num_possible_cpus());for(unsigned v=0;v<3;++v){if(bpf_map_lookup_elem(merge_map,&v,values.data())){++errors;continue;}
+   for(unsigned cpu=0;cpu<values.size();++cpu){auto &s=values[cpu];stats<<v<<','<<cpu<<','<<s.calls<<','<<s.read_failed<<','<<s.shared<<','<<s.unequal<<','<<s.shared_false<<','<<s.returned_true<<','<<s.populated_shared<<','<<s.populated_false<<'\n';}}
+  ::close(merge_map);
+ }
  if(hit_map>=0){std::ofstream counts("/output/hits.csv");counts<<"function,version,phase,cpu,entries\n";std::vector<__u64> values(libbpf_num_possible_cpus());
   for(auto &slot:counted_slots)for(unsigned phase=0;phase<4;++phase){unsigned key=phase*(RT_ENTRY_CAPACITY*2)+slot.first;
    if(bpf_map_lookup_elem(hit_map,&key,values.data())){++errors;continue;}

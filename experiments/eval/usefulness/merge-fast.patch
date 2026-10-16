@@ -1,0 +1,7 @@
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -119,0 +120,4 @@
++	/* Already shared, including two unfaulted anonymous mappings. */
++	if (src_anon == tgt_anon)
++		return true;
++

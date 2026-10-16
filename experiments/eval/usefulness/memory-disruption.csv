@@ -1,0 +1,7 @@
+experiment,group,arm,window,samples,median_ns,p99_ns,maximum_ns
+early-equality,probe,compiled-plain,outside-switch,2556,4001334.0,8867278,36050641
+early-equality,probe,compiled-plain,overlaps-switch,33,4121662,8375286,8375286
+early-equality,probe,native-plain,outside-switch,2642,4003300.0,10572530,83858628
+defer-populated,repeated/repeat-00,compiled-plain,outside-switch,2334,4001739.0,12830899,64134233
+defer-populated,repeated/repeat-00,compiled-plain,overlaps-switch,43,4059715,20016739,20016739
+defer-populated,repeated/repeat-00,native-plain,outside-switch,2463,4002129,8223643,132426817

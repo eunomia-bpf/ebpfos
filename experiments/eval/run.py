@@ -14,6 +14,9 @@ def main():
  p.add_argument('--next-manifest',type=Path,help='normal emitted manifest rows for different candidate versions')
  p.add_argument('--faulty-manifest',type=Path,help='one normal emitted manifest row whose replacement must refuse admission')
  p.add_argument('--reservoir-observer',action='store_true',help='sample completed call spans across the full run instead of the first window')
+ p.add_argument('--memory-workload',action='store_true',help='measure ordinary mmap/mprotect split and merge with fork/COW checks')
+ p.add_argument('--merge-observer',action='store_true',help='observe shared anon_vma cases separately from ordinary timing')
+ p.add_argument('--observe-function',help='select one original entry for removable span observation')
  p.add_argument('--repeat',type=int,default=1,help='independent serial guest repetitions; reverse arm order on alternate repetitions')
  p.add_argument('--arm',choices=['native-plain','compiled-plain','native-observed','compiled-observed','native-counted','compiled-counted'],action='append')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
@@ -46,14 +49,18 @@ def main():
   if proc.returncode:raise RuntimeError(proc.stderr.decode(errors='replace')[-2500:])
  libs=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
  with tarfile.open(o/'executed-source.tar.gz','w:gz')as archive:
-  sources=[*HERE.rglob('*.cpp'),*HERE.rglob('*.c'),HERE/'run.py']+[ROOT/'experiments/rt-live'/name for name in ['ondemand_switch.cpp','function_entries.h','function_entries.bpf.c','function_entries_observe.h','function_entries_observe.bpf.c','component_run.py','workload.sh','scheduler_load.c']]
+  sources=[*HERE.rglob('*.cpp'),*HERE.rglob('*.c'),*HERE.rglob('*.h'),*HERE.rglob('*.patch'),HERE/'run.py']+[ROOT/'experiments/rt-live'/name for name in ['ondemand_switch.cpp','function_entries.h','function_entries.bpf.c','function_entries_observe.h','function_entries_observe.bpf.c','component_run.py','workload.sh','scheduler_load.c']]
   for path in sources:archive.add(path,arcname=str(path.relative_to(ROOT)),recursive=False)
  build('controller',['clang++-18','-static','-O2','-std=c++17',*defines,*inc,'-I/usr/lib/llvm-18/include',HERE/'controller.cpp',a.authority.resolve(),a.authority_load.resolve(),a.libbpf.resolve(),*libs,'-lelf','-lz','-lzstd','-o',w/'controller'])
  build('bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'bench.c','-o',w/'bench'])
+ if a.memory_workload:
+  build('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_mappings.c','-o',w/'extra-bench']);files['extra-bench']=w/'extra-bench'
  observer=HERE/'overhead/reservoir.bpf.c'if a.reservoir_observer else ROOT/'experiments/rt-live/function_entries_observe.bpf.c'
  for label,source in [('manager',ROOT/'experiments/rt-live/function_entries.bpf.c'),('observer',observer),('invalid',HERE/'invalid.bpf.c'),('hits',HERE/'coverage/hits.bpf.c')]:
   build(label,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*defines,*inc,'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',w/(label+'.o')])
  files.update({name:w/name for name in ['controller','bench','manager.o','observer.o','invalid.o','hits.o']})
+ if a.merge_observer:
+  build('merge-observer',['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*inc,'-I/usr/include/x86_64-linux-gnu','-c',HERE/'usefulness/merge_observe.bpf.c','-o',w/'merge-observer.o']);files['merge-observer.o']=w/'merge-observer.o'
  packed(o/'input-files.json.gz',json.dumps({k:str(v)for k,v in files.items()}).encode())
  packed(o/'source-identity.txt.gz',subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT)+subprocess.check_output(['clang++-18','--version'])+subprocess.check_output(['git','-C','kernel','rev-parse','HEAD'],cwd=ROOT))
  for repetition in range(a.repeat):
@@ -61,7 +68,7 @@ def main():
   if repetition%2:arms=list(reversed(arms))
   output=o if a.repeat==1 else o/('repeat-%02d'%repetition);work=w if a.repeat==1 else w/('repeat-%02d'%repetition)
   for arm in arms:
-   mode,observation=arm.split('-');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\nRT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
+   mode,observation=arm.split('-');environment='RT_CPU_HOTPLUG=1 '+('EV_MERGE_OBSERVE=1 'if a.merge_observer else'')+('EV_OBSERVE_FUNCTION='+shlex.quote(a.observe_function)+' 'if a.observe_function else'');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+environment+'/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
    packed(output/(arm+'-launch.sh.gz'),launch.encode());guest(work/arm,output,a.image.resolve(),files,launch,arm)
    rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()));summary=json.loads(gzip.decompress((output/arm/'summary.json.gz').read_bytes()))
    print(json.dumps({'repetition':repetition,'arm':arm,'controller_rc':rc,**summary}),flush=True)
