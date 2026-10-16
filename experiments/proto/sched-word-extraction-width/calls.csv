@@ -1,0 +1,13 @@
+function,form,offset,callee,instruction
+cputime_adjust,base,64,_raw_spin_lock_irqsave,call   0xffffffff815da9b0
+cputime_adjust,base,600,_raw_spin_unlock_irqrestore,call   0xffffffff815da9e0
+cputime_adjust,move,64,_raw_spin_lock_irqsave,call   0xffffffff815da9b0
+cputime_adjust,move,566,_raw_spin_unlock_irqrestore,call   0xffffffff815da9e0
+post_init_entity_util_avg,base,43,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+post_init_entity_util_avg,base,205,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+post_init_entity_util_avg,move,43,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+post_init_entity_util_avg,move,205,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+effective_cpu_util,base,57,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+effective_cpu_util,base,183,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+effective_cpu_util,move,57,bpf_per_cpu_ptr,call   0xffffffff81387ac0
+effective_cpu_util,move,183,bpf_per_cpu_ptr,call   0xffffffff81387ac0

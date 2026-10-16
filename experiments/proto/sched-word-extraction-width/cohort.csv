@@ -1,0 +1,5 @@
+function,latest_compiled,latest_own_admitted,latest_closure_complete,latest_table,rt_source_cohort
+cputime_adjust,True,True,False,wk-sched-compiler-refresh-20261016T032528Z,retained205136Z independently prepared by RT
+vruntime_eligible,True,True,False,wk-sched-compiler-refresh-20261016T032528Z,retained205136Z independently prepared by RT
+post_init_entity_util_avg,True,True,False,wk-sched-compiler-refresh-20261016T032528Z,retained205136Z independently prepared by RT
+effective_cpu_util,True,True,False,wk-sched-compiler-refresh-20261016T032528Z,retained205136Z independently prepared by RT

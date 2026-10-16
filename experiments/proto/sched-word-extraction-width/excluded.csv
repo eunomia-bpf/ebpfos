@@ -1,0 +1,2 @@
+function,reason,diagnostic,replacement,policy
+dl_clear_root_domain,unmodified MIR roundtrip cannot resolve inline may_goto LBB0_22 label; baseline failure precedes MOV32 change,dl_clear_root_domain-base-emit.log.gz,post_init_entity_util_avg,do not rewrite or delete the original branch

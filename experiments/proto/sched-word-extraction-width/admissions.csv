@@ -1,0 +1,9 @@
+function,arm,form,result,writer_rows,functions,slots,verified,jit_bytes
+cputime_adjust,base,cputime_adjust-base,0,2,2,138,7933,702
+cputime_adjust,move,cputime_adjust-move,0,2,2,131,7926,668
+vruntime_eligible,base,vruntime_eligible-base,0,0,2,94,114,760
+vruntime_eligible,move,vruntime_eligible-move,0,0,2,81,101,709
+post_init_entity_util_avg,base,post_init_entity_util_avg-base,0,3,2,91,157,684
+post_init_entity_util_avg,move,post_init_entity_util_avg-move,0,3,2,91,157,684
+effective_cpu_util,base,effective_cpu_util-base,0,0,2,90,191,691
+effective_cpu_util,move,effective_cpu_util-move,0,0,2,90,191,691

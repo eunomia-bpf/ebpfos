@@ -1,0 +1,5 @@
+function,direct_equals_unmodified_mir_executable,retained_rt_equals_direct_executable
+cputime_adjust,True,True
+vruntime_eligible,True,True
+post_init_entity_util_avg,True,True
+effective_cpu_util,True,True

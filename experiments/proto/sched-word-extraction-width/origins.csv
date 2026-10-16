@@ -1,0 +1,70 @@
+function,form,origin,instructions
+cputime_adjust,base,call boundary,2
+cputime_adjust,base,frame/register save/return,13
+cputime_adjust,base,ordinary JIT entry/patch slots,4
+cputime_adjust,base,source integer work or register copies,90
+cputime_adjust,base,source or safety branch,19
+cputime_adjust,base,source or safety condition,16
+cputime_adjust,base,source trap or retained NULL failure; not automatically removable,2
+cputime_adjust,base,spill or reload,14
+cputime_adjust,base,word extraction or source shift,17
+cputime_adjust,move,32-bit register move with zero extension,5
+cputime_adjust,move,call boundary,2
+cputime_adjust,move,frame/register save/return,13
+cputime_adjust,move,ordinary JIT entry/patch slots,4
+cputime_adjust,move,source integer work or register copies,88
+cputime_adjust,move,source or safety branch,19
+cputime_adjust,move,source or safety condition,16
+cputime_adjust,move,source trap or retained NULL failure; not automatically removable,2
+cputime_adjust,move,spill or reload,14
+cputime_adjust,move,word extraction or source shift,7
+vruntime_eligible,base,32-bit register move with zero extension,1
+vruntime_eligible,base,frame/register save/return,13
+vruntime_eligible,base,ordinary JIT entry/patch slots,4
+vruntime_eligible,base,source integer work or register copies,109
+vruntime_eligible,base,source or safety branch,26
+vruntime_eligible,base,source or safety condition,17
+vruntime_eligible,base,source trap or retained NULL failure; not automatically removable,1
+vruntime_eligible,base,spill or reload,4
+vruntime_eligible,base,word extraction or source shift,14
+vruntime_eligible,move,32-bit register move with zero extension,5
+vruntime_eligible,move,frame/register save/return,13
+vruntime_eligible,move,ordinary JIT entry/patch slots,4
+vruntime_eligible,move,source integer work or register copies,102
+vruntime_eligible,move,source or safety branch,26
+vruntime_eligible,move,source or safety condition,17
+vruntime_eligible,move,source trap or retained NULL failure; not automatically removable,1
+vruntime_eligible,move,spill or reload,2
+vruntime_eligible,move,word extraction or source shift,6
+post_init_entity_util_avg,base,call boundary,2
+post_init_entity_util_avg,base,frame/register save/return,10
+post_init_entity_util_avg,base,ordinary JIT entry/patch slots,4
+post_init_entity_util_avg,base,source integer work or register copies,96
+post_init_entity_util_avg,base,source or safety branch,32
+post_init_entity_util_avg,base,source or safety condition,20
+post_init_entity_util_avg,base,source trap or retained NULL failure; not automatically removable,4
+post_init_entity_util_avg,move,call boundary,2
+post_init_entity_util_avg,move,frame/register save/return,10
+post_init_entity_util_avg,move,ordinary JIT entry/patch slots,4
+post_init_entity_util_avg,move,source integer work or register copies,96
+post_init_entity_util_avg,move,source or safety branch,32
+post_init_entity_util_avg,move,source or safety condition,20
+post_init_entity_util_avg,move,source trap or retained NULL failure; not automatically removable,4
+effective_cpu_util,base,32-bit register move with zero extension,3
+effective_cpu_util,base,call boundary,2
+effective_cpu_util,base,frame/register save/return,13
+effective_cpu_util,base,ordinary JIT entry/patch slots,4
+effective_cpu_util,base,source integer work or register copies,79
+effective_cpu_util,base,source or safety branch,34
+effective_cpu_util,base,source or safety condition,24
+effective_cpu_util,base,source trap or retained NULL failure; not automatically removable,4
+effective_cpu_util,base,spill or reload,2
+effective_cpu_util,move,32-bit register move with zero extension,3
+effective_cpu_util,move,call boundary,2
+effective_cpu_util,move,frame/register save/return,13
+effective_cpu_util,move,ordinary JIT entry/patch slots,4
+effective_cpu_util,move,source integer work or register copies,79
+effective_cpu_util,move,source or safety branch,34
+effective_cpu_util,move,source or safety condition,24
+effective_cpu_util,move,source trap or retained NULL failure; not automatically removable,4
+effective_cpu_util,move,spill or reload,2

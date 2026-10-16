@@ -1,0 +1,5 @@
+function,rewrites,same_embedded_source_ir,same_other_machine_opcodes,before_left_shifts,after_left_shifts,before_right_shifts,after_right_shifts
+cputime_adjust,5,True,True,7,2,11,6
+vruntime_eligible,4,True,True,4,0,10,6
+post_init_entity_util_avg,0,True,True,0,0,2,2
+effective_cpu_util,0,True,True,0,0,1,1

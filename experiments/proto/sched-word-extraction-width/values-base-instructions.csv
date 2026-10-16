@@ -1,0 +1,63 @@
+address,bytes,instruction
+0,f30f1efa,endbr64
+4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+9,0f1f00,nopl   (%rax)
+12,55,push   %rbp
+13,4889e5,"mov    %rsp,%rbp"
+16,f30f1efa,endbr64
+20,4881ec08000000,"sub    $0x8,%rsp"
+27,53,push   %rbx
+28,c745fc00000000,"movl   $0x0,-0x4(%rbp)"
+35,4889ee,"mov    %rbp,%rsi"
+38,4883c6fc,"add    $0xfffffffffffffffc,%rsi"
+42,48bf009841008088ffff,"movabs $0xffff888000419800,%rdi"
+52,4881c750010000,"add    $0x150,%rdi"
+59,8b4600,"mov    0x0(%rsi),%eax"
+62,4883f801,"cmp    $0x1,%rax"
+66,7309,jae    0x4d
+68,486bc050,"imul   $0x50,%rax,%rax"
+72,4801f8,"add    %rdi,%rax"
+75,eb02,jmp    0x4f
+77,31c0,"xor    %eax,%eax"
+79,bf01000000,"mov    $0x1,%edi"
+84,4885c0,"test   %rax,%rax"
+87,0f847e000000,je     0xdb
+93,488b7800,"mov    0x0(%rax),%rdi"
+97,4889fe,"mov    %rdi,%rsi"
+100,48c1fe20,"sar    $0x20,%rsi"
+104,48897048,"mov    %rsi,0x48(%rax)"
+108,befeffffff,"mov    $0xfffffffe,%esi"
+113,4889fa,"mov    %rdi,%rdx"
+116,4821f2,"and    %rsi,%rdx"
+119,48895040,"mov    %rdx,0x40(%rax)"
+123,488b4808,"mov    0x8(%rax),%rcx"
+127,89ca,"mov    %ecx,%edx"
+129,01fa,"add    %edi,%edx"
+131,4889ce,"mov    %rcx,%rsi"
+134,81ff00000080,"cmp    $0x80000000,%edi"
+140,7703,ja     0x91
+142,4889fe,"mov    %rdi,%rsi"
+145,48c1e120,"shl    $0x20,%rcx"
+149,48c1e920,"shr    $0x20,%rcx"
+153,4989f8,"mov    %rdi,%r8"
+156,49c1e820,"shr    $0x20,%r8"
+160,4889cb,"mov    %rcx,%rbx"
+163,4c01c3,"add    %r8,%rbx"
+166,4989c8,"mov    %rcx,%r8"
+169,4c0fafc7,"imul   %rdi,%r8"
+173,48c1e720,"shl    $0x20,%rdi"
+177,48c1ef20,"shr    $0x20,%rdi"
+181,480fafcf,"imul   %rdi,%rcx"
+185,48897810,"mov    %rdi,0x10(%rax)"
+189,48894838,"mov    %rcx,0x38(%rax)"
+193,48895828,"mov    %rbx,0x28(%rax)"
+197,4c894020,"mov    %r8,0x20(%rax)"
+201,48895018,"mov    %rdx,0x18(%rax)"
+205,48c1e620,"shl    $0x20,%rsi"
+209,48c1ee20,"shr    $0x20,%rsi"
+213,48897030,"mov    %rsi,0x30(%rax)"
+217,31ff,"xor    %edi,%edi"
+219,89f8,"mov    %edi,%eax"
+221,5b,pop    %rbx
+222,c9,leave
+223,c3,ret

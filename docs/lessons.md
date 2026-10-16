@@ -1268,6 +1268,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [Renaming a generated package left its manifest pointing at staging files](lessons/published-manifest-retained-staging-paths.md) — Historical CLI consumer caught stale staged request paths; final-package path resolution remains a build obligation, not an admission result.
 - [A package mismatch inherited an unrelated system-call error](lessons/artifact-mismatch-inherited-stale-errno.md) — Historical loader separates failed fstat from wrong type/size; error attribution remains relevant to compiled-runtime diagnostics.
+- [An unmodified machine-file restart lost an inline branch label](lessons/mir-roundtrip-inline-branch-labels.md) — The normal BPF object emits, but its unchanged machine-file restart fails before the proposed optimization; preserve the branch and exclude that diagnostic route.
 - [BPF disassembly needs the emitted target features](lessons/bpf-disassembly-needs-target-features.md) — LLVM 18 default output hid an executed v3 32-bit atomic as unknown; selecting the emitted CPU repairs the report on identical bytes.
 - [Removing a disassembly label also removed branch operands](lessons/px2-disassembly-label-removal-ate-branch-operands.md) — Restricting symbol annotation removal restored complete guard text while encoded instructions and KVM results remained intact.
 
