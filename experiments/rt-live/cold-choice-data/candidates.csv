@@ -1,0 +1,5 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+sched_domains_mutex_lock,,True,True,False,False,True,False,True,False,,0,0,0,1,-2,0,,offered cold link refused: -2
+sched_domains_mutex_unlock,,True,True,False,False,False,True,True,True,,0,0,0,1,-2,-2,0,first graph export/callable resolution refused: -2; independently callable second selected
+replenish_dl_new_period,,True,False,False,False,False,False,False,,,0,0,-2,0,-2,-2,-2,cold link refused: -2
+i8042_command,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,14: (56) if w1 != 0x1 goto pc+14      ; R1=1 | ;  @ spinlock.h:619 | 15: (18) r1 = 0xffffffff8203a898      ; R1=ptr_spinlock() | 17: (85) call _raw_spin_lock_irqsave#34884 | R1 must be referenced or trusted | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0

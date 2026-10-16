@@ -43,6 +43,7 @@ def main():
                 assert name not in roots
                 roots[name] = dict(row, jit_version='1')
                 cold_refused.add(name)
+    observed_prefixes = {}
     native_symbols = {}
     for line in subprocess.check_output(
             ['llvm-nm-18', '-n', '--defined-only', str(args.native)], text=True).splitlines():
@@ -85,6 +86,19 @@ def main():
         names = set()
         final_prefix = selected[root]['dump_prefix'] if root in selected else root + (
             '-second' if roots[root].get('jit_version', '1') == '2' else '-first')
+        if root in cold_refused:
+            # Cold resolution can fail because only the first graph lacks the
+            # requested export. Read whichever actually dumped loaded graph
+            # contains it; that observation still earns no binding credit.
+            for suffix in ['-first', '-second']:
+                candidate = root + suffix
+                path = args.run / 'kvm/compiled' / (candidate + '.exports.csv.gz')
+                if path.is_file():
+                    exports = csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode()))
+                    if any(row['function'] == root for row in exports):
+                        final_prefix = candidate
+                        break
+        observed_prefixes[root] = final_prefix
         versions = [(root + '-first', 'jit-before'), (final_prefix, 'jit')] if roots[root].get('updated') == 'True' or root in applied else [(final_prefix, 'jit-unlinked' if root in cold_refused else 'jit')]
         for version, form in versions:
             prefix = args.run / 'kvm/compiled' / version
@@ -183,25 +197,29 @@ def main():
             writer.writeheader()
             writer.writerows(data)
         assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000
-    register_mentions(args, roots, rows)
+    register_mentions(args, roots, rows, observed_prefixes)
     print('Selected roots', len(roots), 'instructions', len(rows), 'aligned callers', len(callers))
 
 
-def register_mentions(args, roots, machine):
+def register_mentions(args, roots, machine, observed_prefixes):
     """Read descriptor fields as data; do not execute or rewrite bytecode."""
     current = json.loads(gzip.decompress(
         (args.run / 'current-functions.json.gz').read_bytes()))
     objects = {r['function']: Path(r['object']) for r in current}
     if any(name not in objects for name in roots):
         # Unlinked roots are intentionally absent from the canonical binding
-        # manifest. Follow the actual loaded first-object receipt instead.
+        # manifest. Follow the actual observed graph's input receipt instead.
         inputs = json.loads(gzip.decompress(
             (args.run / 'kvm/input-files.json.gz').read_bytes()))
-        versions = csv.DictReader(io.StringIO(gzip.decompress(
-            (args.run / 'kvm/compiled/versions.csv.gz').read_bytes()).decode()))
-        for row in versions:
-            if row['function'] in roots and row['function'] not in objects:
-                objects[row['function']] = Path(inputs[Path(row['first_object']).name])
+        snapshots = json.loads(gzip.decompress(
+            (args.run / 'kvm/snapshots.json.gz').read_bytes()))
+        offers = {row['function']: row for snapshot in snapshots for row in snapshot
+                  if row.get('status') == 'emitted'}
+        for name in roots:
+            if name not in objects:
+                row = offers[name]
+                key = 'next_object' if observed_prefixes[name].endswith('-second') else 'object'
+                objects[name] = Path(inputs[Path(row.get(key, row['object'])).name])
     counts, descriptors = [], []
     registers = [(6, 'rbx', ['%rbx', '%ebx', '%bx', '%bl', '%bh']),
                  (7, 'r13', ['%r13']), (8, 'r14', ['%r14']), (9, 'r15', ['%r15'])]

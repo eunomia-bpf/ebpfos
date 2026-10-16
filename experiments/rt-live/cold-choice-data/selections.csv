@@ -1,0 +1,13 @@
+phase,arm,function,load_first,load_second,paired_resolution,first_only_resolution,second_only_resolution,final_resolution,actual_L1_cold_requests,eligible,linked,selected_first,selected_second,actual_request_results,actual_descriptors
+before,compiled,sched_domains_mutex_lock,0,0,-2,,,0,1,1,True,1,0,0,1543
+before,compiled,sched_domains_mutex_unlock,0,0,-2,,,-2,0,0,False,0,0,,
+before,compiled,replenish_dl_new_period,0,0,-2,,,-2,2,0,False,0,0,-2;-2,-1;-1
+before,compiled,i8042_command,-22,-22,,,,-22,0,0,False,0,0,,
+corrected,compiled,sched_domains_mutex_lock,0,0,-2,0,,0,1,1,True,1,0,0,1543
+corrected,compiled,sched_domains_mutex_unlock,0,0,-2,-2,0,0,1,1,True,0,1,0,1547
+corrected,compiled,replenish_dl_new_period,0,0,-2,-2,-2,-2,3,0,False,0,0,-2;-2;-2,-1;-1;-1
+corrected,compiled,i8042_command,-22,-22,,,,-22,0,0,False,0,0,,
+corrected,failure,sched_domains_mutex_lock,0,0,-2,0,,0,1,1,True,1,0,0,1543
+corrected,failure,sched_domains_mutex_unlock,0,0,-2,-2,0,0,1,1,True,0,1,0,1547
+corrected,failure,replenish_dl_new_period,0,0,-2,-2,-2,-2,3,0,False,0,0,-2;-2;-2,-1;-1;-1
+corrected,failure,i8042_command,-22,-22,,,,-22,0,0,False,0,0,,

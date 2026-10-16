@@ -1,0 +1,6 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+replenish_dl_new_period,1,15,3,39071,39071,b73f890900000000854000009f980000
+replenish_dl_new_period,4,15,3,39071,39071,b73f890900000000854000009f980000
+replenish_dl_new_period,8,15,3,39071,39071,b73f890900000000854000009f980000
+sched_domains_mutex_lock,0,7,3,38887,38887,b7377e090000000085400000e7970000
+sched_domains_mutex_unlock,0,7,3,38887,38887,b7377e090000000085400000e7970000

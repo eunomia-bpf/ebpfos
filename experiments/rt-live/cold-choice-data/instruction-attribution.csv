@@ -1,0 +1,32 @@
+root,function,form,offset,bytes,instruction,target,category,origin,removed_by_this_step
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,0,f30f1efa,endbr64,,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,9,0f1f00,nopl   (%rax),,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,12,55,push   %rbp,,frame,compiled frame setup/teardown,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,13,4889e5,"mov    %rsp,%rbp",,frame,compiled frame setup/teardown,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,16,f30f1efa,endbr64,,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,20,4155,push   %r13,,spill,save/restore R13 mentioned only in descriptor payload; no ordinary register operand uses it,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,22,65488b042520d0fd81,"mov    %gs:0xffffffff81fdd020,%rax",,source operation,original source work/control,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,31,4889c7,"mov    %rax,%rdi",,argument copy,current-task register transport,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,34,31f6,"xor    %esi,%esi",,source operation,original source work/control,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,36,48c7c258310082,"mov    $0xffffffff82003158,%rdx",,global address,materialized mutex address; native atomic uses RIP-relative memory,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,43,f0480fb17200,"lock cmpxchg %rsi,0x0(%rdx)",,source operation,original source work/control,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,49,4839f8,"cmp    %rdi,%rax",,result check,explicit old-value comparison; native branches on cmpxchg flags,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,52,740c,je     0xffffffffa00359b6,,source operation,original source work/control,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,54,48c7c758310082,"mov    $0xffffffff82003158,%rdi",,source operation,original source work/control,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,61,e812000000,call   0xffffffffa00359c8,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,boundary call,compiled forwarding/native call instead of native root tail transfer,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,66,415d,pop    %r13,,spill,save/restore R13 mentioned only in descriptor payload; no ordinary register operand uses it,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,68,c9,leave,,frame,compiled frame setup/teardown,False
+sched_domains_mutex_unlock,sched_domains_mutex_unlock,jit,69,c3,ret,,source operation,original source work/control,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,0,f30f1efa,endbr64,,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,9,0f1f00,nopl   (%rax),,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,12,55,push   %rbp,,frame,compiled frame setup/teardown,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,13,4889e5,"mov    %rsp,%rbp",,frame,compiled frame setup/teardown,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,16,f30f1efa,endbr64,,entry glue,stock JIT landing/patch/alignment; duplicate landing after native entry jump,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,20,e8020131e1,call   0xffffffff81345ae3,__ebpfos_native_abi___mutex_unlock_slowpath,boundary call,compiled forwarding/native call instead of native root tail transfer,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,25,c9,leave,,frame,compiled frame setup/teardown,False
+sched_domains_mutex_unlock,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,jit,26,c3,ret,,boundary frame,return from compiled native-call forwarder,False
+sched_domains_mutex_unlock,__ebpfos_native_abi___mutex_unlock_slowpath,execution-native,0,f30f1efa,endbr64,,native boundary forwarder,existing C-ABI landing/NOP/tail jump to original Linux slowpath,False
+sched_domains_mutex_unlock,__ebpfos_native_abi___mutex_unlock_slowpath,execution-native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,native boundary forwarder,existing C-ABI landing/NOP/tail jump to original Linux slowpath,False
+sched_domains_mutex_unlock,__ebpfos_native_abi___mutex_unlock_slowpath,execution-native,9,e9af1a2c00,jmp    ffffffff816075a0 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,native boundary forwarder,existing C-ABI landing/NOP/tail jump to original Linux slowpath,False

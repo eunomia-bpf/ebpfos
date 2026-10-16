@@ -1,0 +1,4 @@
+phase,arm,linked,kernel_sched,admitted,load_refusals,cold_refusals,offered_resolution_refusals,retained_first,retained_second,journals,entry_checks,restored,controller_errors
+before,compiled,280,236,282,1,2,3,1,0,1,1400,280,0
+corrected,compiled,281,237,282,1,1,3,1,1,1,1405,281,0
+corrected,failure,281,237,282,1,1,3,1,1,1,1405,281,0

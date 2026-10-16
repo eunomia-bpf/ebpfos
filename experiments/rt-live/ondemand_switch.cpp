@@ -96,7 +96,7 @@ int main(int argc,char **argv){
  std::ofstream("/output/fd-limits.csv")<<"soft_before,soft_after,hard\n"<<previous<<','<<limit.rlim_cur<<','<<limit.rlim_max<<'\n';
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
- std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second\n";
+ std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second,first_only_cold_link,second_only_cold_link\n";
  std::ofstream versions("/output/versions.csv");versions<<"module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects\n";
  std::ofstream patches("/output/entry-bytes.csv");patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
  std::ofstream updates("/output/updates.csv");updates<<"attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied\n";
@@ -227,58 +227,57 @@ int main(int argc,char **argv){
     // still goes through the ordinary cold native-entry/ABI check below.
     // No rejected graph receives a callable binding.
     if(c.first.rc||c.second.rc)++load_failures;
-    c.retained_first=!c.first.rc&&c.second.rc;
-    c.retained_second=c.first.rc&&!c.second.rc;
-    // Independently verified completions do not depend on a rejected earlier
-    // version. Use the admitted second graph in both slots, through the same
-    // cold native callable checks. Keep raw load results and actual dump/input
-    // identities separate from the selected journal generations.
-    Loaded &first=c.retained_second?c.second:c.first;
-    std::string firstObject=c.retained_second?secondObject:object->str();
-    std::string firstTable=c.retained_second?secondTable:table->str();
-    std::string firstDump=c.name+(c.retained_second?"-second":"-first");
-    int rc=first.rc;
-    std::string offeredCold;
-    if(!rc){++admitted;int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(first.object),c.name.c_str(),BTF_KIND_FUNC);
+    Loaded *graphs[]={&c.first,&c.second};
+    std::string objects[]={object->str(),secondObject},tables[]={table->str(),secondTable};
+    std::string dumps[]={c.name+"-first",c.name+"-second"};
+    unsigned left=c.first.rc?1:0,right=c.second.rc?0:1;
+    int rc=graphs[left]->rc;
+    std::string offeredCold,firstOnlyCold,secondOnlyCold;
+    if(!rc){++admitted;int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC);
      bool coldClean=true;
-     auto resolve=[&](Loaded &selected,const std::string &suffix){
-      int nextId=btf__find_by_name_kind(bpf_object__btf(selected.object),c.name.c_str(),BTF_KIND_FUNC);
-      // The first graph uses the explicit ordinal; L1 resolves the second
-      // graph's same-named export independently and checks its native ABI.
-      if(nid<=0||id<=0||nextId<=0)return -2;
-      c.entry={unsigned(nid),unsigned(id),unsigned(first.fd),unsigned(selected.fd)};probe={};probe.count=1;probe.entries[0]=c.entry;
+     auto exported=[&](unsigned slot){return btf__find_by_name_kind(bpf_object__btf(graphs[slot]->object),c.name.c_str(),BTF_KIND_FUNC);};
+     auto resolve=[&](const std::string &suffix){
+      int id=exported(left),nextId=exported(right);
+      // A loaded object need not contain this export. No request or lease
+      // exists until both actual function IDs have resolved.
+      if(nid<=0||id<=0||nextId<=0)return -ENOENT;
+      c.entry={unsigned(nid),unsigned(id),unsigned(graphs[left]->fd),unsigned(graphs[right]->fd)};probe={};probe.count=1;probe.entries[0]=c.entry;
       int result=request(resolver,probe,journal,"resolve-"+suffix+c.name);
-      // A failed transport or release cannot establish a clean cold resolver.
-      // Stop publication rather than retrying against uncertain ownership.
+      // Refuse further selection on an uncertain transport or lease. A
+      // failed release must never be hidden by a retry with another graph.
       if(result){coldClean=probe.descriptor<0;return result;}
-      c.first_target=target(first,id,"/output/"+firstDump);
-      c.second_target=target(selected,nextId,prefix+(c.retained_first?"-first":"-second"));probe.operation=3;
+      c.first_target=target(*graphs[left],id,"/output/"+dumps[left]);
+      c.second_target=left==right?c.first_target:target(*graphs[right],nextId,"/output/"+dumps[right]);probe.operation=3;
       result=request(resolver,probe,journal,"release-cold-"+suffix+c.name);
       if(result){coldClean=false;return result;}
-      return c.first_target&&c.second_target?0:-2;
+      return c.first_target&&c.second_target?0:-ENOENT;
      };
-     rc=resolve(c.retained_first?first:c.second,"");
-     if(!c.retained_first){offeredCold=std::to_string(rc);if(rc)++offered_cold_failures;}
-     // Loading is only the first eligibility step. A cold-refused offered
-     // graph leaves the admitted first available after independent rechecking.
-     if(rc&&!c.retained_first&&!c.retained_second&&coldClean){c.retained_first=true;rc=resolve(first,"resident-");}
+     rc=resolve("");
+     if(!c.second.rc){offeredCold=std::to_string(rc);if(rc)++offered_cold_failures;}
+     if(left==right)(left?secondOnlyCold:firstOnlyCold)=std::to_string(rc);
+     // Each admitted graph gets its own unchanged native-entry/ABI/context
+     // check. A refusal of one graph cannot discard the independently
+     // callable other graph, in either direction.
+     if(rc&&left!=right&&coldClean){
+      left=right=0;rc=resolve("resident-");firstOnlyCold=std::to_string(rc);
+      if(rc&&coldClean){left=right=1;rc=resolve("offered-");secondOnlyCold=std::to_string(rc);}
+     }
      if(!coldClean)++errors;
-     Loaded &selected=c.retained_first?first:c.second;
-     int nextId=btf__find_by_name_kind(bpf_object__btf(selected.object),c.name.c_str(),BTF_KIND_FUNC);
-     c.bindings[0]={unsigned(first.fd),unsigned(id),c.first_target,firstObject,firstTable,firstDump};
-     c.bindings[1]={unsigned(selected.fd),unsigned(nextId),c.second_target,c.retained_first?firstObject:secondObject,c.retained_first?firstTable:secondTable,c.name+(c.retained_first?"-first":"-second")};
-     versions<<c.module<<','<<c.name<<','<<firstObject<<','<<(c.retained_first?firstObject:secondObject)<<','<<firstTable<<','<<(c.retained_first?firstTable:secondTable)<<','<<id<<','<<nextId<<','<<(!c.retained_first&&!c.retained_second&&object->str()!=secondObject)<<'\n';versions.flush();
+     c.retained_first=!rc&&left==right&&left==0;
+     c.retained_second=!rc&&left==right&&left==1;
+     int id=exported(left),nextId=exported(right);
+     c.bindings[0]={unsigned(graphs[left]->fd),unsigned(id),c.first_target,objects[left],tables[left],dumps[left]};
+     c.bindings[1]={unsigned(graphs[right]->fd),unsigned(nextId),c.second_target,objects[right],tables[right],dumps[right]};
+     versions<<c.module<<','<<c.name<<','<<objects[left]<<','<<objects[right]<<','<<tables[left]<<','<<tables[right]<<','<<id<<','<<nextId<<','<<(objects[left]!=objects[right])<<'\n';versions.flush();
      if(rc){
       ++cold_failures;
-      // Preserve stock JIT readback even when an admitted graph has no usable
-      // native entry. These addresses are observations, never bindings.
-      if(!c.first.rc){int firstId=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC);
-       if(firstId>0)target(c.first,firstId,prefix+"-first");}
-      if(!c.second.rc){int secondId=btf__find_by_name_kind(bpf_object__btf(c.second.object),c.name.c_str(),BTF_KIND_FUNC);
-       if(secondId>0)target(c.second,secondId,prefix+"-second");}
+      // Readback is an observation, never a binding. Unavailable exports
+      // have no matching JIT body to report under this requested name.
+      for(unsigned slot=0;slot<2;++slot)if(!graphs[slot]->rc){int found=exported(slot);
+       if(found>0)target(*graphs[slot],found,"/output/"+dumps[slot]);}
      }
     }
-    outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<(!rc&&c.retained_first)<<','<<offeredCold<<','<<(!rc&&c.retained_second)<<'\n';outcomes.flush();
+    outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<c.retained_first<<','<<offeredCold<<','<<c.retained_second<<','<<firstOnlyCold<<','<<secondOnlyCold<<'\n';outcomes.flush();
     if(rc){close(c.first);close(c.second);continue;}
     auto *site=row->getObject("site");if(!site||!site->getInteger("trace_address")){close(c.first);close(c.second);++errors;break;}c.ip=*site->getInteger("trace_address");
     resident[c.name]=ready.size();pending.push_back(ready.size());ready.push_back(c);

@@ -72,3 +72,12 @@ inherit its historical pointer-trust diagnosis. Both journal slots retain the
 actual admitted second graph. All281 prior canonical triples remain identical;
 this recovers a control's dropped binding, not a new distinct function or an
 execution, equivalence or cost observation.
+
+The [cold-version successor/CSVs](../../experiments/rt-live/cold-choice-analysis.md)
+then finds both graphs can load while the first lacks the requested export.
+The old control discards its callable second and keeps280; independent pair,
+first-only and second-only cold checks recover281 while retaining the reverse
+control's first. No missing-export lookup acquires a lease. Actual no-ftrace
+and pointer-trust negatives stay refused. The code reader follows the actual
+second export/input as jit-unlinked before the fix; a loaded graph or a JIT
+dump still supplies no binding, source equivalence or timing credit by itself.

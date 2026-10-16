@@ -1,0 +1,5 @@
+reader,result,extra_guests
+old collector on corrected actual KVM,asserts selected second must have failed first load; fails on actual cold-only refusal,0
+corrected collector,passes actual first-only refusal and second-only success plus all existing checks,0
+old code reader on actual before KVM,missing first export dump; FileNotFoundError,0
+corrected code reader on actual before KVM,reads actual second export/JIT/input as unlinked;426 decoded instructions,0

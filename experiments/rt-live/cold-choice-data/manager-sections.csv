@@ -1,0 +1,8 @@
+section,bytes,identical
+.text,0,True
+syscall,1272,True
+.relsyscall,368,True
+.maps,32,True
+.data,4,True
+license,4,True
+.symtab,816,True

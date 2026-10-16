@@ -139,8 +139,12 @@ def main():
                 assert version['first_btf_id'] == version['second_btf_id']
             for name in kept_second:
                 load = next(r for r in loads if r['function'] == name)
-                assert load['load_first'] != '0'
+                assert (load['load_first'] != '0' or
+                        (load.get('offered_cold_link', '') not in ['', '0'] and
+                         load.get('first_only_cold_link', '') not in ['', '0']))
                 assert load['load_second'] == load['cold_link'] == '0'
+                if 'second_only_cold_link' in load:
+                    assert load['second_only_cold_link'] == '0'
                 assert load['eligible'] == '1' and name in own
                 assert own[name]['first_target'] == own[name]['second_target']
                 version = versions[name]
@@ -265,6 +269,10 @@ def main():
         if name in loads and (name not in links or name in retained or name in retained_second):
             if load.get('cold_link', '') not in ['', '0'] and load.get('load_first') == '0':
                 reason = 'cold link refused: ' + load['cold_link']
+            elif name in retained_second and load.get('load_first') == '0':
+                reason = ('first graph export/callable resolution refused: ' +
+                          load.get('first_only_cold_link', '') +
+                          '; independently callable second selected')
             elif load.get('offered_cold_link', '') not in ['', '0']:
                 reason = 'offered cold link refused: ' + load['offered_cold_link']
             else:
@@ -281,7 +289,9 @@ def main():
             stage=row.get('stage', ''), load_first=load.get('load_first', ''),
             load_second=load.get('load_second', ''),
             cold_link=load.get('cold_link', ''), eligible=load.get('eligible', ''),
-            offered_cold_link=load.get('offered_cold_link', ''), reason=reason))
+            offered_cold_link=load.get('offered_cold_link', ''),
+            first_only_cold_link=load.get('first_only_cold_link', ''),
+            second_only_cold_link=load.get('second_only_cold_link', ''), reason=reason))
     write(args.out / 'candidates.csv', outcomes)
     current = {r['function']: r for r in baseline}
     for row in selected_rows.values():

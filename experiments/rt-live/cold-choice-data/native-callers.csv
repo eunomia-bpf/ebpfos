@@ -1,0 +1,6 @@
+function,caller,address,bytes,instruction
+replenish_dl_new_period,update_curr_dl_se,0xffffffff8126079e,e8bd050000,call   ffffffff81260d60 <replenish_dl_new_period>
+sched_domains_mutex_lock,sched_rt_handler,0xffffffff813ccbd5,e856e61f00,call   ffffffff815cb230 <sched_domains_mutex_lock>
+sched_domains_mutex_unlock,sched_rt_handler,0xffffffff813ccc61,e8fae51f00,call   ffffffff815cb260 <sched_domains_mutex_unlock>
+sched_domains_mutex_lock,sched_init_smp,0xffffffff81f04aaf,e87c676cff,call   ffffffff815cb230 <sched_domains_mutex_lock>
+sched_domains_mutex_unlock,sched_init_smp,0xffffffff81f04ac0,e89b676cff,call   ffffffff815cb260 <sched_domains_mutex_unlock>
