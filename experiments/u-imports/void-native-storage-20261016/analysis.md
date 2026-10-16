@@ -17,3 +17,5 @@ The binding comparison helper initially rejected a valid initializer-only to typ
 The separate `shmem_symlink` argument-type regression and scheduler `pick_task_idle`/`print_dl_stats` failures are not rerun. `pcpu_next_md_free_region` and `pcpu_chunk_refresh_hint` retain their last scoped admissions and are not rerun. `__mod_zone_page_state` retains its replacement memory-boundary stop; `_prb_read_valid` remains native/not rerun. Loop lowering and verifier limits are unchanged. There is no new KVM run, linked entry, stock admission, closure or per-call timing measurement.
 
 Raw `results/u-void-storage-20261016/` contains the actual commands, return codes, fixtures, native outputs and scoped type/body/writer comparisons. Its build is `.build/u-void-storage-20261016/`. Borrowed canonical/WK inputs remain.
+
+Removed 1482825728 allocated bytes of pushed U void-storage raw outputs and its completed build; zero U build trees remain, with no active reader or borrowed input removed. [Receipt](retirement.csv).
