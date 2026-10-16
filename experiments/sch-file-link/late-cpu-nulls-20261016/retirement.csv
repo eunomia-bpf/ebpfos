@@ -1,0 +1,2 @@
+path,files,logical_bytes,allocated_file_bytes,evidence_commit,remote_contains_commit,full_crc_readbacks,all_file_contents_compared,actual_image_archive_hashes_match,raw_results_retained,remaining_SCH_build_trees
+.build/sch-stack-reference-20261016-10,1647,893404641,897003520,b1cc2ca818ad1b31ecf20a28ee7681c599c8cc12,1,2,1,1,1,0
