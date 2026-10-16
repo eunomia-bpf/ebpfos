@@ -72,3 +72,5 @@ pointer_provenance: # invalid mem access '<symbol>',1,1,0,0,0,U / V,sched_put_rd
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,1,0,0,0,U / V,wake_up_bit
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,1,0,0,0,P / V,alloc_sched_domains
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,1,0,0,0,P / V,splice_balance_callbacks
+inline assembly,0,0,0,0,0,P,
+unimplemented opcode,0,0,0,0,0,U,
