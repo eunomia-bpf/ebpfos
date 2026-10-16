@@ -1,0 +1,9 @@
+metric,value
+previous_pushed_generated_paths,4
+completed_outer_wrapper_paths_removed,3
+total_completed_generated_paths_removed,7
+outer_regular_file_allocated_bytes,86016
+canonical_assets_deleted,0
+active_batches_changed,0
+new_compiler_calls,0
+new_KVM_calls,0
