@@ -1,0 +1,6 @@
+function,same_ELF,same_fields,retained,incoming
+account_process_tick,True,True,/workspaces/repository/results/rt-sched-utility-20261016-01/artifacts/account_process_tick/component.o,/workspaces/repository/results/sch-rest-20261016-01/artifacts/account_process_tick/component.o
+complete_all,True,True,/workspaces/repository/results/rt-sched-utility-20261016-01/artifacts/complete_all/component.o,/workspaces/repository/results/sch-rest-20261016-01/artifacts/complete_all/component.o
+complete_with_flags,True,True,/workspaces/repository/results/rt-sched-utility-20261016-01/artifacts/complete_with_flags/component.o,/workspaces/repository/results/sch-rest-20261016-01/artifacts/complete_with_flags/component.o
+cpufreq_this_cpu_can_update,True,True,/workspaces/repository/results/rt-sched-utility-20261016-01/artifacts/cpufreq_this_cpu_can_update/component.o,/workspaces/repository/results/sch-rest-20261016-01/artifacts/cpufreq_this_cpu_can_update/component.o
+swake_up_one,True,True,/workspaces/repository/results/rt-sched-utility-20261016-01/artifacts/swake_up_one/component.o,/workspaces/repository/results/sch-rest-20261016-01/artifacts/swake_up_one/component.o

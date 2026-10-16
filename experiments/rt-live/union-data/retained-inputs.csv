@@ -1,0 +1,25 @@
+function,ELF,owner_table,final_IR,native_ABI_report,entry_sites_report,entry_site_in_manifest,load_contract
+task_woken_rt,True,True,True,False,False,True,actual L1 cold prototype check
+push_rt_tasks,True,True,True,False,False,True,actual L1 cold prototype check
+task_woken_dl,True,True,True,False,False,True,actual L1 cold prototype check
+dl_scaled_delta_exec,True,True,True,False,False,True,actual L1 cold prototype check
+push_dl_tasks,True,True,True,False,False,True,actual L1 cold prototype check
+dl_server_stop,True,True,True,False,False,True,actual L1 cold prototype check
+set_user_nice,True,True,True,False,False,True,actual L1 cold prototype check
+add_wait_queue_priority_exclusive,True,True,True,False,False,True,actual L1 cold prototype check
+add_wait_queue_exclusive,True,True,True,False,False,True,actual L1 cold prototype check
+wakeup_preempt_idle,True,True,True,False,False,True,actual L1 cold prototype check
+put_prev_task_idle,True,True,True,False,False,True,actual L1 cold prototype check
+task_tick_idle,True,True,True,False,False,True,actual L1 cold prototype check
+update_curr_idle,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion_timeout,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion_state,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion_killable_timeout,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion_killable,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion_interruptible_timeout,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion_interruptible,True,True,True,False,False,True,actual L1 cold prototype check
+wait_for_completion,True,True,True,False,False,True,actual L1 cold prototype check
+complete,True,True,True,False,False,True,actual L1 cold prototype check
+complete_on_current_cpu,True,True,True,False,False,True,actual L1 cold prototype check
+enqueue_task_stop,True,True,True,False,False,True,actual L1 cold prototype check
+update_other_load_avgs,True,True,True,False,False,True,actual L1 cold prototype check

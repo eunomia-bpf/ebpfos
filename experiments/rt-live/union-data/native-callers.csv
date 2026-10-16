@@ -1,0 +1,12 @@
+function,caller,address,bytes,instruction
+dl_scaled_delta_exec,update_curr_dl_se,0xffffffff8125e52a,e861020000,call   ffffffff8125e790 <dl_scaled_delta_exec>
+dl_server_stop,sched_cpu_dying,0xffffffff8128007d,e8fe140300,call   ffffffff812b1580 <dl_server_stop>
+set_user_nice,create_worker,0xffffffff812873b5,e8e6120000,call   ffffffff812886a0 <set_user_nice>
+dl_server_stop,pick_task_dl,0xffffffff812d9c76,e80579fdff,call   ffffffff812b1580 <dl_server_stop>
+set_user_nice,call_usermodehelper_exec_async,0xffffffff81307492,e80912f8ff,call   ffffffff812886a0 <set_user_nice>
+dl_server_stop,dl_task_timer,0xffffffff8131a547,e83470f9ff,call   ffffffff812b1580 <dl_server_stop>
+update_other_load_avgs,__sched_balance_update_blocked_averages,0xffffffff8133be5e,e81d1e0000,call   ffffffff8133dc80 <update_other_load_avgs>
+set_user_nice,__x64_sys_nice,0xffffffff8136bf07,e894c7f1ff,call   ffffffff812886a0 <set_user_nice>
+set_user_nice,rescuer_thread,0xffffffff81413209,e89254e7ff,call   ffffffff812886a0 <set_user_nice>
+set_user_nice,set_one_prio,0xffffffff815513d3,e8c872d3ff,call   ffffffff812886a0 <set_user_nice>
+complete,rest_init,0xffffffff815d47da,e8d1fcc3ff,call   ffffffff812144b0 <complete>

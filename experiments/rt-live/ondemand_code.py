@@ -4,7 +4,9 @@ import argparse
 import csv
 import gzip
 import io
+import json
 import re
+import struct
 import subprocess
 from pathlib import Path
 from machine_code import instructions
@@ -105,7 +107,72 @@ def main():
             writer.writeheader()
             writer.writerows(data)
         assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000
+    register_mentions(args, roots, rows)
     print('New roots', len(roots), 'instructions', len(rows), 'aligned callers', len(callers))
+
+
+def register_mentions(args, roots, machine):
+    """Read descriptor fields as data; do not execute or rewrite bytecode."""
+    current = json.loads(gzip.decompress(
+        (args.run / 'current-functions.json.gz').read_bytes()))
+    objects = {r['function']: Path(r['object']) for r in current}
+    counts, descriptors = [], []
+    registers = [(6, 'rbx', ['%rbx', '%ebx', '%bx', '%bl', '%bh']),
+                 (7, 'r13', ['%r13']), (8, 'r14', ['%r14']), (9, 'r15', ['%r15'])]
+    for name in sorted(roots):
+        data = objects[name].read_bytes()
+        assert data[:6] == b'\x7fELF\x02\x01'
+        header = struct.unpack_from('<16sHHIQQQIHHHHHH', data)
+        sections = [struct.unpack_from('<IIQQQQIIQQ', data, header[6]+header[11]*i)
+                    for i in range(header[12])]
+        names = sections[header[13]]
+        strings = data[names[4]:names[4]+names[5]]
+        named = {strings[s[0]:strings.index(0, s[0])].decode(): s for s in sections}
+        symbols = named['.symtab']
+        names = sections[symbols[6]]
+        strings = data[names[4]:names[4]+names[5]]
+        body = None
+        for offset in range(symbols[4], symbols[4]+symbols[5], symbols[9]):
+            text, info, _, section, value, size = struct.unpack_from('<IBBHQQ', data, offset)
+            if info & 15 == 2 and strings[text:strings.index(0, text)].decode() == name:
+                start = sections[section][4] + value
+                body = data[start:start+size]
+        assert body is not None and len(body) % 8 == 0, name
+        insns = [struct.unpack_from('<BBhi', body, i) for i in range(0, len(body), 8)]
+        sidecars = set()
+        for i, (opcode, packed, offset, immediate) in enumerate(insns):
+            # Existing L1 sidecar marker followed by the existing KOperation
+            # call marker. The nibbles are payload bits here, not registers.
+            if (opcode == 0xb7 and packed >> 4 == 3 and i+1 < len(insns)
+                    and insns[i+1][0] == 0x85 and insns[i+1][1] >> 4 == 4):
+                sidecars.add(i)
+                descriptors.append(dict(function=name, bpf_instruction=i,
+                    encoded_dst_nibble=packed & 15, encoded_src_nibble=packed >> 4,
+                    payload=(packed & 15) | ((offset & 0xffff) << 4) |
+                            ((immediate & 0xffffffff) << 20),
+                    call_id=insns[i+1][3], bytes=body[i*8:(i+2)*8].hex()))
+        for bpf, x86, aliases in registers:
+            raw = sum(bpf in [x[1] & 15, x[1] >> 4] for x in insns)
+            ordinary = sum(bpf in [x[1] & 15, x[1] >> 4]
+                           for i, x in enumerate(insns) if i not in sidecars)
+            refs = [r for r in machine if r['root'] == r['function'] == name
+                    and r['form'] == 'jit' and
+                    any(alias in r['instruction'] for alias in aliases)]
+            unused = len(refs) == 2 and all(
+                r['instruction'].split()[0] in ['push', 'pop'] for r in refs)
+            counts.append(dict(function=name, bpf_register=bpf, x86_register=x86,
+                raw_mentions=raw, ordinary_instruction_mentions=ordinary,
+                descriptor_mentions=raw-ordinary, JIT_register_mentions=len(refs),
+                JIT_save_restore_only=unused,
+                descriptor_only_save=raw > 0 and ordinary == 0 and unused))
+    for name, data in [('register-mentions', counts), ('descriptor-encodings', descriptors)]:
+        if not data:
+            continue
+        with (args.out / (name + '.csv')).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(data[0]), lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(data)
+        assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000
 
 
 if __name__ == '__main__':

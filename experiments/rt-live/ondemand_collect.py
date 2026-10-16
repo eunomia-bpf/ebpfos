@@ -162,9 +162,14 @@ def main():
         source = Path(row['object']).parent
         target = args.run.resolve() / 'artifacts' / row['function']
         target.mkdir(parents=True, exist_ok=True)
-        for name in ['component.o', 'fields.tsv', 'component-final.bc',
-                     'native-abi.json', 'entry-sites.json']:
+        for name in ['component.o', 'fields.tsv', 'component-final.bc']:
             shutil.copyfile(source / name, target / name)
+        # Completed producers retain the executable/authority/IR triple. The
+        # consumed entry site is already in the ready row; old diagnostic
+        # reports may have retired and are not needed by the cold linker.
+        for name in ['native-abi.json', 'entry-sites.json']:
+            if (source / name).is_file():
+                shutil.copyfile(source / name, target / name)
         current.append(dict(row, object=str(target / 'component.o'),
                             fields=str(target / 'fields.tsv')))
     assert {r['function'] for r in current} == links.keys()

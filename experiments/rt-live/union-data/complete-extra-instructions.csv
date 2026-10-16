@@ -1,0 +1,12 @@
+root,function,form,offset,bytes,instruction,target,origin
+complete,complete,jit,9,0f1f00,nopl   (%rax),,JIT entry padding
+complete,complete,jit,12,55,push   %rbp,,JIT frame
+complete,complete,jit,13,4889e5,"mov    %rsp,%rbp",,JIT frame
+complete,complete,jit,16,f30f1efa,endbr64,,JIT second entry marker
+complete,complete,jit,20,4155,push   %r13,,R13 save; descriptor R7 nibble only
+complete,complete,jit,22,4885ff,"test   %rdi,%rdi",,checked nullable argument
+complete,complete,jit,25,7502,jne    0xffffffffa00279a5,,checked nullable argument
+complete,complete,jit,27,0f0b,ud2,,checked terminal failure
+complete,complete,jit,36,415d,pop    %r13,,R13 restore; descriptor R7 nibble only
+complete,complete,jit,38,c9,leave,,frame / non-tail return
+complete,complete,jit,39,c3,ret,,non-tail return
