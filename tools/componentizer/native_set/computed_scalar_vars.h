@@ -9,7 +9,10 @@
 #include <fcntl.h>
 #include <unistd.h>
 namespace ebpfos::native_set {
-struct ComputedScalar { StaticAllocation allocation; unsigned type; bool direct=false; };
+// Encoded values describe their physical bytes only. Their logical-value
+// contract must be composed before any source allocation can bind to them.
+inline constexpr const char *encodedStorageContract="ebpfos.storage.encoded_value";
+struct ComputedScalar { StaticAllocation allocation; unsigned type; bool direct=false,encoded=false; };
 inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF &image,
     const StaticDataIdentities &allocations) {
   int fd=open(path,O_RDONLY);if(fd<0)return {};
@@ -69,10 +72,29 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
         auto bytes=id?btf__resolve_size(image.data,id):0;
         std::vector<StorageValueOperation> expression;
         for(size_t i=1;i<count;++i)expression.push_back({ops[i].atom,ops[i].number});
-        if(located && bytes>0 && (count==1 || identityScalarStorage(expression,bytes)))
+        bool encoded=false;
+        if(count!=1 && bytes>0 && !identityScalarStorage(expression,bytes)) {
+          auto physical=scalarStorageExpression(expression);
+          // Preserve the existing native type graph. A compressed integer
+          // gets an unsigned physical cell, never its larger logical C type.
+          // Qualifiers/contracts and unsupported value expressions refuse.
+          auto *logical=image.type(id);unsigned storage=0;
+          if(physical && physical->factor && physical->bytes<=uint64_t(bytes) &&
+              logical && btf_is_int(logical) && !image.storageDeclTags.count(id))
+            for(unsigned candidate=1;candidate<btf__type_cnt(image.data);++candidate) {
+              auto *type=image.type(candidate);
+              if(btf_is_int(type) && type->size==physical->bytes &&
+                  btf_int_bits(type)==physical->bytes*8 && !btf_int_offset(type) &&
+                  !(btf_int_encoding(type)&~BTF_INT_CHAR) &&
+                  !image.storageDeclTags.count(candidate)) {storage=candidate;break;}
+            }
+          if(storage) {id=storage;bytes=physical->bytes;encoded=true;}
+          else id=0;
+        }
+        if(located && id && bytes>0 && (count==1 || encoded || identityScalarStorage(expression,bytes)))
           if(auto allocation=allocations.allocationAt(address,bytes)) {
-            auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id,count==1});
-            if(!inserted && entry->second.type!=id)ambiguous.insert(allocation->name);
+            auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id,count==1,encoded});
+            if(!inserted && (entry->second.type!=id || entry->second.encoded!=encoded))ambiguous.insert(allocation->name);
           }
       }
     }

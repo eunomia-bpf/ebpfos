@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Native vocabulary and complete retained-type comparison for encoded cells.
+#include "../btf_image.h"
+#include "global_storage_views.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/raw_ostream.h"
+#include <gelf.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <cstdio>
+#include <cstring>
+using namespace ebpfos;
+using namespace llvm;
+static std::vector<std::string> names(const BTF &b,unsigned id,std::vector<char> &bytes) {
+  auto *t=b.type(id);size_t size=sizeof(*t);unsigned count=btf_vlen(t);
+  switch(btf_kind(t)) {
+    case BTF_KIND_INT:case BTF_KIND_VAR:case BTF_KIND_DECL_TAG:size+=4;break;
+    case BTF_KIND_ARRAY:size+=sizeof(struct btf_array);break;
+    case BTF_KIND_STRUCT:case BTF_KIND_UNION:size+=count*sizeof(struct btf_member);break;
+    case BTF_KIND_ENUM:size+=count*sizeof(struct btf_enum);break;
+    case BTF_KIND_ENUM64:size+=count*sizeof(struct btf_enum64);break;
+    case BTF_KIND_FUNC_PROTO:size+=count*sizeof(struct btf_param);break;
+    case BTF_KIND_DATASEC:size+=count*sizeof(struct btf_var_secinfo);break;
+  }
+  bytes.assign(reinterpret_cast<const char *>(t),reinterpret_cast<const char *>(t)+size);
+  auto *copy=reinterpret_cast<btf_type *>(bytes.data());std::vector<std::string> result;
+  auto capture=[&](unsigned &offset){result.push_back(btf__name_by_offset(b.data,offset));offset=0;};
+  capture(copy->name_off);
+  for(unsigned i=0;i<count;++i) {
+    if(btf_is_struct(copy)||btf_is_union(copy))capture(const_cast<struct btf_member *>(btf_members(copy))[i].name_off);
+    else if(btf_is_enum(copy))capture(const_cast<struct btf_enum *>(btf_enum(copy))[i].name_off);
+    else if(btf_is_enum64(copy))capture(const_cast<struct btf_enum64 *>(btf_enum64(copy))[i].name_off);
+    else if(btf_is_func_proto(copy))capture(const_cast<struct btf_param *>(btf_params(copy))[i].name_off);
+  }
+  return result;
+}
+int main(int argc,char **argv) {
+  if(argc==5 && StringRef(argv[1])=="vocabulary") {
+    btf *image=btf__new_empty();std::string mode=argv[3];
+    btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
+    if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
+    btf__add_volatile(image,1);
+    elf_version(EV_CURRENT);int fd=open(argv[2],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);size_t strings;
+    if(!elf || elf_getshdrstrndx(elf,&strings))return 3;
+    for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {
+      GElf_Shdr h;if(!gelf_getshdr(section,&h))return 3;
+      if(h.sh_flags&SHF_ALLOC && !(h.sh_flags&(SHF_EXECINSTR|SHF_TLS)) && h.sh_size)
+        if(btf__add_datasec(image,elf_strptr(elf,strings,h.sh_name),h.sh_size)<0)return 3;
+    }
+    unsigned size;auto *data=btf__raw_data(image,&size);FILE *out=fopen(argv[4],"wb");
+    if(!out || fwrite(data,1,size,out)!=size || fclose(out))return 3;
+    btf__free(image);elf_end(elf);close(fd);return 0;
+  }
+  if(argc==4 && (StringRef(argv[1])=="compare" || StringRef(argv[1])=="graphs")) {
+    bool allowRebase=StringRef(argv[1])=="graphs";unsigned sectionsRebased=0;
+    BTF before(argv[2]),after(argv[3]);if(!before.data||!after.data)return 3;
+    unsigned count=btf__type_cnt(before.data);if(btf__type_cnt(after.data)<count)return 4;
+    for(unsigned id=1;id<count;++id) {
+      auto *a=before.type(id),*b=after.type(id);
+      if(btf_is_datasec(a)) {
+        if(!btf_is_datasec(b)||before.name(id)!=after.name(id))return 5;
+        bool rebased=a->size!=b->size;
+        for(unsigned j=0;j<btf_vlen(a);++j) {
+          auto old=btf_var_secinfos(a)[j];bool found=false;
+          for(unsigned k=0;k<btf_vlen(b);++k)found|=!memcmp(&old,&btf_var_secinfos(b)[k],sizeof(old));
+          rebased|=!found;
+        }
+        if(rebased && !allowRebase)return 5;
+        sectionsRebased+=rebased;
+      } else {
+        std::vector<char> aBytes,bBytes;
+        if(names(before,id,aBytes)!=names(after,id,bBytes)||aBytes!=bBytes) {errs()<<"changed retained type "<<id<<'\n';return 6;}
+      }
+    }
+    outs()<<json::Value(json::Object{{"retained_types",count-1},
+        {"lost_or_changed_non_datasec_types",0},{"datasec_rebased",sectionsRebased}})<<'\n';return 0;
+  }
+  if(argc!=3 || StringRef(argv[1])!="read")return 2;
+  BTF image(argv[2]);if(!image.data)return 3;json::Array rows;
+  for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
+    auto *var=image.type(id);if(!btf_is_var(var))continue;
+    auto value=native_set::globalStorageValue(image.data,var->type);if(!value)value=var->type;
+    auto *type=image.type(value);unsigned contracts=0;
+    for(unsigned j=1;j<btf__type_cnt(image.data);++j) {
+      auto *tag=image.type(j);
+      if(btf_is_decl_tag(tag) && tag->type==id && image.name(j)=="ebpfos.storage.encoded_value")++contracts;
+    }
+    rows.push_back(json::Object{{"symbol",image.name(id)},{"var",id},{"value",value},
+        {"bytes",int64_t(btf__resolve_size(image.data,value))},{"encoded_contracts",contracts},
+        {"unsigned_cell",btf_is_int(type)&&!(btf_int_encoding(type)&~BTF_INT_CHAR)}});
+  }
+  outs()<<json::Value(std::move(rows))<<'\n';return 0;
+}

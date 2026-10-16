@@ -1,0 +1,13 @@
+case,arm,described_encoded_cells,unproved_encoded_bindings,source_bodies_preserved,strict_rc,finalization_checked,executed
+poc,before,0,0,12,6,False,False
+poc,after,5,0,12,6,True,False
+alias,before,0,0,12,6,False,False
+alias,after,4,0,12,6,False,False
+wrong-extent,before,0,0,12,6,False,False
+wrong-extent,after,4,0,12,6,False,False
+init-data,before,0,0,12,6,False,False
+init-data,after,4,0,12,6,False,False
+no-byte,before,0,0,12,6,False,False
+no-byte,after,0,0,12,6,False,False
+wrong-logical,before,0,0,12,6,False,False
+wrong-logical,after,0,0,12,6,False,False

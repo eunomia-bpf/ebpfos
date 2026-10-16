@@ -1,0 +1,13 @@
+metric,before,after,scope
+new encoded cell descriptions,0,38,same native image metadata audit
+scheduler encoded cells described,0,2,whole827-original scheduler source cut
+scheduler encoded contracts unresolved,0,2,explicit first binding refusal
+scheduler typed binding rows,406,406,complete source cut
+scheduler original functions retained,827,827,current source selection
+scheduler definitions retained,831,831,four source support bodies retained
+live source allocations unbound,284,284,before instruction lifting; not prior six-failure stage
+source bindings lost,0,0,decisions compared for every row
+new original admissions,0,0,no new KVM or codegen
+retained original native types,67494,67494,non-DATASEC graphs and contracts unchanged;3 sections rebased in both arms
+encoded paired host rows,6,6,12 total rows
+scalar expression checks,66,95,original identity cases plus affine/refusal controls

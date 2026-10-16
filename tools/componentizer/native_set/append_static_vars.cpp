@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cstdio>
 using namespace ebpfos;
-struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; };
+struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false; };
 int main(int argc,char **argv) {
   if(argc!=4)return 2;
   BTF old(argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
@@ -135,7 +135,7 @@ int main(int argc,char **argv) {
     if(std::any_of(retained[sec].begin(),retained[sec].end(),overlaps) ||
         std::any_of(additions[sec].begin(),additions[sec].end(),overlaps))continue;
     unsigned id=total+cells.size();
-    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id});
+    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,BTF_VAR_STATIC,scalar.encoded});
     additions[sec].push_back({id,unsigned(a.offset),unsigned(a.bytes)});selected.insert(a.name);
     printf("%s\t%u\t%s\t%llu\t%llu\t%u\n",a.name.c_str(),id,a.section.c_str(),
         (unsigned long long)a.offset,(unsigned long long)a.bytes,scalar.type);
@@ -156,6 +156,10 @@ int main(int argc,char **argv) {
   }
   for(auto c:cells)
     if(btf__add_var(out,c.name.c_str(),c.linkage,c.value)!=int(c.id))return 5;
+  // A native value expression is not proof of the source compiler's value
+  // representation. The ordinary importer refuses this unresolved contract.
+  for(auto c:cells)if(c.encoded)
+    if(btf__add_decl_tag(out,native_set::encodedStorageContract,c.id,-1)<0)return 5;
   if(native_set::describeGlobalStorageViews(out)<0)return 6;
   raw=btf__raw_data(out,&size);FILE *file=fopen(argv[3],"wb");
   if(!file || fwrite(raw,1,size,file)!=size || fclose(file))return 6;
