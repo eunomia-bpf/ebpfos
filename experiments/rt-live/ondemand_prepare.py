@@ -12,6 +12,7 @@ def main():
  p.add_argument('--provider-manifest',type=Path)
  p.add_argument('--null-pass',type=Path)
  p.add_argument('--global-bounds-pass',type=Path)
+ p.add_argument('--percpu-bounds-pass',type=Path)
  p.add_argument('--compiled-imports',type=Path)
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  (w/'functions.complete').unlink(missing_ok=True)
@@ -21,6 +22,7 @@ def main():
  def run(d,label,args,env=env):
   if label=='emit'and a.null_pass:args=[*args,'--null-pass',a.null_pass]
   if label=='emit'and a.global_bounds_pass:args=[*args,'--global-bounds-pass',a.global_bounds_pass]
+  if label=='emit'and a.percpu_bounds_pass:args=[*args,'--percpu-bounds-pass',a.percpu_bounds_pass]
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env)
   (d/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
   if r.returncode:raise RuntimeError(label+': '+str(r.returncode))

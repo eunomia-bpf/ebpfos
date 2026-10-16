@@ -141,3 +141,33 @@ pointer fact is introduced. General Linux cleanup/error-path equivalence is
 not established by this check. The scoped scheduler comparison and its
 limits are recorded in
 [the SCH analysis](../../experiments/sch-file-link/percpu-null-20261016/analysis.md).
+
+## Checked fixed-array instruction displacements
+
+`checked_percpu_arrays.cpp` handles an existing scalar per-CPU arithmetic
+instruction whose sole-use byte GEP scales a sign- or zero-extended index of
+at most32 bits. The pointer index width must be64, so scaling by the1–8-byte
+scalar width cannot wrap. The matching image must describe a complete fixed
+integer array beginning at the instruction's existing displacement. The rule
+follows inline struct members, never pointed-to storage or unions. Arrays
+larger than64 remain unchanged; this is a compiler expansion limit, not a
+shortened source array or a verifier budget. Observed tied outputs, separate
+symbolic source-offset witnesses and displacement overflow also stay out.
+
+A switch on the unscaled index selects exactly the real array indices. Each
+arm uses the original template and amount with one existing instruction at
+`old displacement + index * element size`. Operation identity, high payload
+flags, result shape, register constraints, memory clobber and ordering remain.
+Only the first result may be observed; its values join at the original
+continuation. Source effects before the update occur once and stay before it.
+No CPU selection is moved and no address is made into a pointer capability.
+The default uses the existing checked-mode failure exit, with the same open
+cleanup/error-propagation limits as other explicit checks.
+
+The normal source-write analysis runs on these instructions before loading.
+Its per-element rows cover exactly the original array's possible scalar
+writes, retaining the function's other source writes. The verifier checks each
+instruction against those rows and the actual CPU object; no authority is
+added after admission. The product replay, unchanged-byte missing-permission
+control and per-file counts are in
+[the SCH analysis](../../experiments/sch-file-link/percpu-array-20261016/analysis.md).

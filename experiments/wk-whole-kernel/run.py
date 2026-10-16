@@ -60,6 +60,7 @@ PLUGINS = [
     ('kernel-globals', 'native_set/kernel_global_storage_pass.cpp', 'core analysis passes'),
     ('null-checks', 'idioms/checked_null_uses.cpp', 'core analysis passes transformutils'),
     ('global-bounds', 'idioms/checked_global_words.cpp', 'core analysis passes transformutils'),
+    ('percpu-bounds', 'idioms/checked_percpu_arrays.cpp', 'core analysis passes transformutils'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
     ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
     ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
@@ -562,6 +563,7 @@ def stages(build, source, work):
         ('native-reconcile', ['types'], 'ebpfos-native-reconcile,verify'),
     ] if NATIVE_SET or NATIVE_UNITS else []) + ([
         ('global-bounds', ['global-bounds'], 'ebpfos-checked-global-words,verify'),
+        ('percpu-bounds', ['percpu-bounds'], 'ebpfos-checked-percpu-arrays,verify'),
     ] if KERNEL_BUILD else [])
 
 

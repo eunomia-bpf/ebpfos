@@ -1,0 +1,10 @@
+control,passed
+operation/amount/flags/template/register ABI/stores/ten cases,True
+repeat no change,True
+exclude private,True
+exclude wide,True
+exclude tied,True
+exclude witness,True
+exclude index32,True
+WK pipeline nine cases,True
+optimizer cache two cases,True
