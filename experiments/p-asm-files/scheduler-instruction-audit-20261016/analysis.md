@@ -17,3 +17,5 @@ The empty `arch_cpu_idle_prepare` has native3/JIT8 instructions: five stock entr
 Raw: `results/p-scheduler-code-audit-20261016/`; [checks](checks.csv), [identities](identities.csv). `dump.cpp` performs load/readback only; `decode.py --help` documents decoding; `annotate.py` adds static instruction origins. The disabled `direct_candidate.h` and its test preserve the failed rewrite for the pointer-contract repair.
 
 Cleanup: removed the pushed catalog diagnostic raw and inactive derived IR, 135,143,424 allocated bytes; [paths](retirement.csv). Both existing P build roots remain active borrowed dependencies; no new build tree or canonical copy.
+
+After publication `d35546148`, retired this cited raw run and its two inactive temporary trees: **303,706,112 allocated bytes**, zero open-file readers. Full instruction listings, counts, failure and reproduction source remain committed. No canonical artifact or active build dependency was removed.
