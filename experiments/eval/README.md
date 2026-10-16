@@ -1,5 +1,31 @@
 # Evaluation, 2026-10-16
 
+<!-- current-cohort-begin -->
+The frozen RT281 handoff now has fresh execution counts and ordinary workload
+costs. Eight matching-image KVM guests pass 256 jobs and 2,248 entry-byte checks.
+All 281 entries install; 92 execute in fixed/BusyBox windows, including 59
+canonical BusyBox members and 60 scheduler originals. Both new filesystem
+entries execute. Raw: `results/ev-eval-20261016-23/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | 281 installed, 92 observed; 237/827 scheduler entries installed, 60 observed; drivers remain unobserved | [Scope](coverage/current-cohort-analysis.md), [entries](coverage/current-cohort-entries.csv), [modules](coverage/current-cohort-modules.csv) |
+| Overhead | Ordinary BusyBox 0.922–1.005x/accounting 1.660–1.814x native; get_next_ino copies +75/+5 ns, has_pid_permissions +30 ns | [Costs and limits](overhead/current-cohort-analysis.md), [all ratios](overhead/current-cohort-ratios.csv), [spans](overhead/current-cohort-comparisons.csv) |
+| Switching | 44 loaded retargets; ordinary medians 34.031/18.515 ms, distinct from initial publication | [Scope](switching/current-cohort-analysis.md), [summary](switching/current-cohort-summary.csv) |
+| Safety | All jobs/prefix checks pass; stale requests refuse and native restoration passes BusyBox | [Limits](safety/current-cohort-analysis.md), [outcomes](safety/current-cohort-completions.csv) |
+| Usefulness | No new policy in this unchanged-body handoff; prior ordinary-memory benefit remains conditional | [Existing proposal and result](usefulness/sodium-analysis.md), [default/unlocked comparison](usefulness/sodium-benefit.csv) |
+
+Counts and spans exclude publication from fixed-work windows but include
+background events inside those windows. No complete subsystem, individual
+return/state equivalence or causal disruption bound is established. Identical
+ELF copies have different measured medians; both stay. The older image's
+results are separate. No whole-image batch, kernel/verifier/budget/authority
+or runtime-product change. [Runner](cohort_run.py),
+[reader](current_cohort_report.py). The five RQs stay unchanged.
+
+## Earlier: guarded-memory library control
+
+<!-- current-cohort-end -->
 <!-- sodium-begin -->
 The ordinary memory proposal is now exercised through unmodified libsodium's
 guarded-memory API. Twelve same-image KVM guests pass 384 jobs,

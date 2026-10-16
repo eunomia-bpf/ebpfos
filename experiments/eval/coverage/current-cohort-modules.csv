@@ -1,0 +1,13 @@
+module,source_functions_fixed_census,installed,installed_percent_of_census,native_fixed_observed,compiled_fixed_observed,native_busybox_observed,compiled_busybox_observed
+arch/x86,,9,,7,7,7,7
+drivers/base,,1,,0,0,0,0
+drivers/input,,2,,0,0,0,0
+drivers/tty,,4,,0,0,0,0
+fs,,6,,5,5,5,5
+fs/proc,,2,,2,2,2,2
+fs/tracefs,,1,,0,0,0,0
+kernel,,4,,4,4,4,4
+kernel/rcu,,4,,4,4,4,4
+kernel/sched,827,237,28.657799274486095,61,60,61,60
+kernel/time,,8,,8,7,8,7
+mm,,3,,3,3,3,3

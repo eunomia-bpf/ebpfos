@@ -23,6 +23,16 @@ in this file with their complete evidence and trade-offs:
 - [More recurrence work](#px2-more-recurrence-work-obscures-step-argument-ranking).
 - [Longer warmup](#px2-longer-warmup-widens-heavy-bpf-contrasts).
 
+The [EV281 filesystem measurement](../../experiments/eval/overhead/current-cohort-analysis.md)
+repeats the loaded-copy warning on real Linux callers: identical get_next_ino
+ELF inputs produce 60/130 ns medians versus 55 ns native, with unchanged
+254-byte JIT roots and 83 processed verifier instructions. Retain both +5/+75 ns
+gaps; selecting the faster copy cannot establish a few-nanosecond compiler
+price. Source global state, contexts, placement and history remain unisolated.
+The same full 281-entry cohort has 0.922–1.005x BusyBox and 1.660–1.814x accounting
+costs; one favorable entry/workload cannot replace the complete matrix. Raw:
+`results/ev-eval-20261016-23/`.
+
 ## What happened
 
 [7bc1f721](https://github.com/eunomia-bpf/ebpfos/commit/7bc1f721), the [JIT load-placement prototype](../../experiments/proto/jit-load-placement/README.md),

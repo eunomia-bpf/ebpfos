@@ -107,11 +107,15 @@ int main(int argc,char **argv) {
  std::ofstream timing("/output/switch.csv"),loads("/output/loads.csv"),coverage("/output/coverage.csv"),checks("/output/checks.csv"),bytes("/output/entry-bytes.csv"),journal("/output/entry-journal.csv");
  timing<<"step,operation,from,to,transport_rc,result,state,begin_ns,end_ns,duration_ns\n";
  loads<<"function,version,rc,duration_ns\n";coverage<<"module,function,installed,observed_selection\n";
- checks<<"check,result,expected,passed\n";bytes<<"phase,module,function,version,trace_address,word0,word1,target,matched\n";
+ checks<<"check,result,expected,passed\n";bytes<<"phase,module,function,version,trace_address,word0,word1,target,matched,binding_dump\n";
  journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  auto check=[&](const char *name,int actual,int expected){bool ok=actual==expected;checks<<name<<','<<actual<<','<<expected<<','<<ok<<'\n';checks.flush();errors+=!ok;};
  std::set<std::string> selected={"account_system_time","arch_cpu_idle_exit","arch_cpu_idle_prepare","avg_vruntime","balance_push_set","calc_global_load","cputime_adjust","place_entity","post_init_entity_util_avg","rq_offline_fair","rq_online_fair","sched_cpu_starting","sd_degenerate","task_tick_stop","vruntime_eligible","group_balance_cpu"};
- if(const char *name=getenv("EV_OBSERVE_FUNCTION")){selected.clear();selected.insert(name);}
+ if(const char *names=getenv("EV_OBSERVE_FUNCTION")){
+  selected.clear();std::string list=names;size_t begin=0;
+  while(begin<list.size()){auto end=list.find(',',begin);auto name=list.substr(begin,end-begin);
+   if(!name.empty())selected.insert(name);if(end==std::string::npos)break;begin=end+1;}
+ }
  std::vector<Candidate> ready;std::vector<std::pair<unsigned,std::string>> slots;
  std::ofstream attachments("/output/count-attachments.csv");attachments<<"function,version,slot,rc\n";
  std::vector<std::pair<unsigned,std::string>> counted_slots;
@@ -232,7 +236,7 @@ int main(int argc,char **argv) {
   if(exists("/records-bench"))jobs.push_back({"protected-records","/records-bench /output/records-"+std::to_string(sequence)});
   for(const auto &job:jobs){
    ev_progress("begin job "+job.first);
-   bool count_job=counted&&job.first=="protected-records";std::vector<unsigned long long> before,after;
+   bool count_job=counted&&(job.first=="protected-records"||getenv("EV_JOB_COUNTS"));std::vector<unsigned long long> before,after;
    if(count_job)check("job-counter-before",job_snapshot(v,before),0);
    count_phase(2);auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();count_phase(0);
    if(count_job){int lookup=job_snapshot(v,after);check("job-counter-after",lookup,0);

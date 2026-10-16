@@ -25,7 +25,7 @@ def main():
  p.add_argument('--records-workload',action='store_true',help='measure protected record updates, fork snapshots and complete allocation lifetime')
  p.add_argument('--live-records-workload',action='store_true',help='retain one record process across streaming, mid-transaction updates and native rollback')
  p.add_argument('--merge-observer',action='store_true',help='observe shared anon_vma cases separately from ordinary timing')
- p.add_argument('--observe-function',help='select one original entry for removable span observation')
+ p.add_argument('--observe-function',help='select comma-separated original entries for removable span observation')
  p.add_argument('--repeat',type=int,default=1,help='independent serial guest repetitions; reverse arm order on alternate repetitions')
  p.add_argument('--arm',choices=['native-plain','compiled-plain','native-observed','compiled-observed','native-counted','compiled-counted'],action='append')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
