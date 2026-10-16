@@ -712,3 +712,19 @@ The later [RT224 union readback](../history/wk-runs/wk-runtime-progress-20261015
 ## Equal current manifests still need a union (October16 recurrence)
 
 The [242-entry scheduler readback](../history/wk-runs/wk-runtime-progress-20261015/core-readback.md) reproduces six primary tables and compares named manifests. RT230 lacks the earlier SCH224 resident sched_balance_trigger, while retaining internal_add_timer. Two initial compiled guests therefore reach241 after11 new core bindings. The corrected231-resident union plus11 is freshly checked in both final primary KVM arms and yields242, preserving all230 RT names and the earlier SCH resident. [Named delta](../history/wk-runs/wk-runtime-progress-20261015/core-membership-delta.csv) and [counts](../history/wk-runs/wk-runtime-progress-20261015/core-counts.csv) keep the restored resident separate from10 new logic/1 trace-forwarder arrivals. This repeats the earlier RT200/SCH223 fork: do not equate a ready-set total with membership, count a restore as a new admission, or promote an untested union. WK's report replay adds0 compiler/KVM calls; compressed manifests/readers are in `results/wk-sched-compiler-refresh-20261016T074400Z/sch-core-readback/`.
+
+
+## Identical scheduler units still had different loading recipes (October16)
+
+The [matched scheduler check comparison](../../experiments/proto/sched-matched-proof-checks/analysis.md)
+first joins fresh compiled-unit proof loads to WK's older271 and incremental283
+checked counts. An apparent loss is sched_getaffinity: the root contains no
+inserted check and its two source units are identical. WK adds a diagnostic
+caller before rerunning lowering; the new path adds that caller after linking
+final compiled units. The older load stops at a typed-write argument contract
+before the body starts. Both new prepared ELFs are byte-identical. Keep the
+initial extract as a different-recipe observation and run a fresh checked
+control through the same final linking and caller preparation before assigning
+a check-pass delta. Source-unit byte identity alone did not hold the whole
+loading recipe constant; generated contracts still establish no all-caller
+runtime substitution claim. No verifier or limit change follows.

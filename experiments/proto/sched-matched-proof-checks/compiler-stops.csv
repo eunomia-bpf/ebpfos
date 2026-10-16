@@ -1,0 +1,99 @@
+arm,id,function,stage,cause
+proof,3982,do_idle,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3574,perf_trace_sched_process_template,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,4106,replenish_dl_entity,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3576,perf_trace_sched_process_fork,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,3992,__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,compiled,source-cut refusal: __register_sysctl_init
+proof,3871,sched_init,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3594,perf_trace_sched_kthread_stop_ret,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30
+proof,4309,resched_latency_warn,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3596,perf_trace_sched_kthread_stop,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,3547,trace_raw_output_sched_switch,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,4292,clear_sched_clock_stable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,4187,housekeeping_setup,compiled,source-cut refusal: __memblock_alloc_or_panic
+proof,3600,perf_trace_ipi_send_cpu,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13
+proof,3598,perf_trace_ipi_send_cpumask,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,3588,perf_trace_sched_kthread_work_queue_work,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13
+proof,3759,__schedule,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3991,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,compiled,source-cut refusal: __register_sysctl_init
+proof,3586,perf_trace_sched_migrate_task,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,3790,wake_q_add,assembly-requirements,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add at line 2165637458
+proof,3993,sched_rt_handler,earlier input refusal,LLVM ERROR: native-set proc_first_pos_non_zero_ignore: source ABI differs from matching-image FUNC_PROTO
+proof,3876,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3994,sched_rr_handler,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3783,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,4357,housekeeping_init,compiled,source-cut refusal: memblock_free
+proof,3570,perf_trace_sched_stat_runtime,compiled,source-cut refusal: __ebpfos_null_args_perf_trace_run_bpf_submit_7
+proof,3568,perf_trace_sched_switch,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21
+proof,3572,perf_trace_sched_process_wait,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,3791,wake_q_add_safe,assembly-requirements,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add_safe at line 2165637458
+proof,4169,__x64_sys_sched_getaffinity,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3862,set_rq_offline,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3566,perf_trace_sched_wake_idle_without_ipi,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30
+proof,3933,sched_balance_rq,codegen,"error: kernel-src/kernel/sched/fair.c:12007:6: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proof,3578,perf_trace_sched_process_exit,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13
+proof,3843,sched_tick,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3869,sched_init_smp,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,4163,__x64_sys_sched_getattr,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3584,perf_trace_sched_pi_setprio,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,3580,perf_trace_sched_process_exec,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+proof,4288,sched_clock_init_late,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,4063,enqueue_task_dl,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3861,set_rq_online,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,4162,__x64_sys_sched_getparam,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3854,preempt_model_str,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3590,perf_trace_sched_kthread_work_execute_start,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_28
+proof,4306,sysrq_sched_debug_show,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3768,sched_show_task,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3592,perf_trace_sched_kthread_work_execute_end,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_28
+proof,3867,sched_cpu_wait_empty,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+proof,3582,perf_trace_sched_prepare_exec,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3982,do_idle,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3574,perf_trace_sched_process_template,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,4106,replenish_dl_entity,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3576,perf_trace_sched_process_fork,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3992,__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,compiled,source-cut refusal: __register_sysctl_init
+control,3871,sched_init,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3594,perf_trace_sched_kthread_stop_ret,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30
+control,4309,resched_latency_warn,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3596,perf_trace_sched_kthread_stop,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3547,trace_raw_output_sched_switch,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,4292,clear_sched_clock_stable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,4187,housekeeping_setup,compiled,source-cut refusal: __memblock_alloc_or_panic
+control,3600,perf_trace_ipi_send_cpu,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13
+control,3598,perf_trace_ipi_send_cpumask,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3588,perf_trace_sched_kthread_work_queue_work,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13
+control,3759,__schedule,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3991,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,compiled,source-cut refusal: __register_sysctl_init
+control,3586,perf_trace_sched_migrate_task,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3790,wake_q_add,assembly-requirements,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add at line 2165637458
+control,3993,sched_rt_handler,earlier input refusal,LLVM ERROR: native-set proc_first_pos_non_zero_ignore: source ABI differs from matching-image FUNC_PROTO
+control,3876,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3994,sched_rr_handler,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3783,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,4357,housekeeping_init,compiled,source-cut refusal: memblock_free
+control,3570,perf_trace_sched_stat_runtime,compiled,source-cut refusal: __ebpfos_null_args_perf_trace_run_bpf_submit_7
+control,3568,perf_trace_sched_switch,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21
+control,3572,perf_trace_sched_process_wait,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3791,wake_q_add_safe,assembly-requirements,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add_safe at line 2165637458
+control,4169,__x64_sys_sched_getaffinity,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3862,set_rq_offline,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3566,perf_trace_sched_wake_idle_without_ipi,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30
+control,3933,sched_balance_rq,codegen,"error: <unknown>:0:0: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+control,3578,perf_trace_sched_process_exit,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_13
+control,3843,sched_tick,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3869,sched_init_smp,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,4163,__x64_sys_sched_getattr,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3584,perf_trace_sched_pi_setprio,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,3580,perf_trace_sched_process_exec,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4
+control,4288,sched_clock_init_late,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,4063,enqueue_task_dl,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3861,set_rq_online,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,4162,__x64_sys_sched_getparam,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3854,preempt_model_str,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3590,perf_trace_sched_kthread_work_execute_start,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_28
+control,4306,sysrq_sched_debug_show,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3768,sched_show_task,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3592,perf_trace_sched_kthread_work_execute_end,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_28
+control,3867,sched_cpu_wait_empty,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage
+control,3582,perf_trace_sched_prepare_exec,compiled,source-cut refusal: __ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_4

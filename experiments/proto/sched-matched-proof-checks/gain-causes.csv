@@ -1,0 +1,27 @@
+proof,cause,functions
+rejected,Possibly NULL pointer passed to trusted arg0,40
+rejected,R6 invalid mem access 'trusted_ptr_or_null_',16
+rejected,R1 invalid mem access 'trusted_ptr_or_null_',15
+rejected,R0 invalid mem access 'trusted_ptr_or_null_',11
+rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",7
+rejected,R7 invalid mem access 'trusted_ptr_or_null_',4
+rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3
+rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3
+rejected,R9 invalid mem access 'trusted_ptr_or_null_',3
+rejected,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2
+rejected,"R1 type=percpu_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2
+rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2
+rejected,R9 invalid mem access 'untrusted_ptr_or_null_',1
+rejected,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1
+rejected,R8 invalid mem access 'untrusted_ptr_or_null_',1
+rejected,infinite loop detected at insn 23,1
+rejected,infinite loop detected at insn 30,1
+rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1
+rejected,infinite loop detected at insn 78,1
+rejected,infinite loop detected at insn 54,1
+rejected,R8 invalid mem access 'trusted_ptr_or_null_',1
+rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1
+rejected,infinite loop detected at insn 44,1
+rejected,infinite loop detected at insn 63,1
+rejected,infinite loop detected at insn 18,1
+rejected,R2 invalid mem access 'trusted_ptr_or_null_',1

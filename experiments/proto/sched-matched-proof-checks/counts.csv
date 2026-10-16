@@ -1,0 +1,5 @@
+form,originals,compiled,admitted,rejected,not_checked,not_compiled,new_real_entries
+without inserted NULL/backedge passes,827,778,150,473,155,49,0
+matched inserted NULL/backedge passes,827,778,272,351,155,49,0
+WK prior load preparation,827,778,271,349,158,49,0
+prior incremental five-rule census,827,778,283,337,158,49,0
