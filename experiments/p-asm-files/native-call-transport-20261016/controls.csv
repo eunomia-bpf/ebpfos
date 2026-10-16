@@ -1,0 +1,73 @@
+suite,test,before_passed,after_passed
+transport,metadata,0,1
+transport,witness,0,1
+transport,witness-only,0,1
+transport,ordinary,1,1
+transport,future-id,0,1
+transport,conflict,1,1
+imports,exact,0,1
+imports,flavored,0,1
+imports,wrong_section,1,1
+imports,definition,1,1
+imports,varargs,1,1
+imports,wrong_convention,1,1
+imports,wrong_width,1,1
+imports,missing_debug,1,1
+imports,wrong_pointee,1,1
+imports,missing_native,1,1
+imports,existing_record,1,1
+imports,inconsistent_call,1,1
+image_link,same_image,not rerun,1
+image_link,unknown_pointee_stays_unknown,not rerun,1
+image_link,invalid_nonzero_pointee,not rerun,1
+image_link,moved_allocation_and_ids,not rerun,1
+image_link,missing_gep_coordinate,not rerun,1
+image_link,different_allocation,not rerun,1
+image_link,changed_member_layout,not rerun,1
+image_link,changed_member_contract,not rerun,1
+image_link,cross_allocation_read,not rerun,1
+image_link,dynamic_root_coordinate,not rerun,1
+image_link,identical_layout_dynamic_address,not rerun,1
+image_link,identical_layout_dynamic_descriptor,not rerun,1
+image_link,changed_layout_dynamic_address,not rerun,1
+image_link,changed_layout_dynamic_descriptor,not rerun,1
+image_link,identical_layout_inexact_dynamic_marker,not rerun,1
+image_link,identical_layout_invalid_root_extent,not rerun,1
+image_link,escaped_root,not rerun,1
+image_link,inexact_source_gep,not rerun,1
+image_link,descriptor_bytes_disagree,not rerun,1
+image_link,root_extent_disagrees,not rerun,1
+image_link,cpu_callback_value_to_renamed,not rerun,1
+image_link,cpu_callback_value__nullable_to_value__nullable,not rerun,1
+image_link,cpu_callback_value__nullable_to_value,not rerun,1
+image_link,cpu_callback_value__nullable_to_other__nullable,not rerun,1
+image_link,record_var_same_allocation,not rerun,1
+image_link,record_var_changed_layout,not rerun,1
+image_link,record_var_changed_contract,not rerun,1
+image_link,record_var_missing_allocation,not rerun,1
+image_link,record_var_duplicate_variable,not rerun,1
+image_link,record_var_conflicting_owners,not rerun,1
+image_link,record_interface_same_interface,not rerun,1
+image_link,record_interface_pointer_interface,not rerun,1
+image_link,record_interface_changed_arity,not rerun,1
+image_link,record_interface_changed_qualifier,not rerun,1
+image_link,record_interface_changed_interface_contract,not rerun,1
+image_link,record_interface_missing_interface,not rerun,1
+image_link,record_interface_conflicting_interfaces,not rerun,1
+image_link,allocated_pointer_allocated_pointer,not rerun,1
+image_link,allocated_pointer_qualified_pointer,not rerun,1
+image_link,allocated_pointer_typedef_pointer,not rerun,1
+image_link,allocated_pointer_changed_layout,not rerun,1
+image_link,allocated_pointer_changed_qualifier,not rerun,1
+image_link,allocated_pointer_changed_contract,not rerun,1
+image_link,allocated_pointer_missing_allocation,not rerun,1
+image_link,allocated_pointer_duplicate_variable,not rerun,1
+image_link,allocated_pointer_conflicting_owners,not rerun,1
+image_link,allocated_pointer_duplicate_pointer,not rerun,1
+image_link,allocated_pointer_changed_pointer_contract,not rerun,1
+image_link,refused_ir_has_no_output,not rerun,1
+image_link,refused_table_suffix_has_no_outputs,not rerun,1
+image_link,stock_loop_branch_has_no_native_binding,not rerun,1
+image_link,marked_invalid_descriptor_refuses,not rerun,1
+image_link,unknown_assembly_refuses,not rerun,1
+image_link,missing_compiled_body_refuses,not rerun,1

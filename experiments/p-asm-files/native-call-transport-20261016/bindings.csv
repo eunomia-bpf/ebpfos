@@ -1,0 +1,4 @@
+native,calls,before_id,after_id,new_witness
+bpf_iter_num_destroy,9,38562,38751,bpf_iter_num_destroy:38751:17295
+bpf_iter_num_new,6,38564,38753,bpf_iter_num_new:38753:17296
+bpf_iter_num_next,3,38565,38754,bpf_iter_num_next:38754:17297

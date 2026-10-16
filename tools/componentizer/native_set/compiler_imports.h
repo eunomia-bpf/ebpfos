@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image_types.h"
 #include "../native_import_names.h"
+#include "call_witness.h"
 #include "llvm/IR/InstIterator.h"
 #include <cstdlib>
 
@@ -59,7 +60,7 @@ inline unsigned bindCompilerImports(llvm::Module &module) {
         MDString::get(module.getContext(),nativeEssentialName(function.getName())),number(id),number(prototype)});
     function.setMetadata("ebpfos.native.entry",record);
     module.getOrInsertNamedMetadata("ebpfos.native.entries")->addOperand(record);
-    for(CallInst *call:calls) {call->setMetadata("ebpfos.native.entry",record);++count;}
+    for(CallInst *call:calls) {markNativeCall(*call,record);++count;}
   }
   return count;
 }

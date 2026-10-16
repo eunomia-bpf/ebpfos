@@ -2,6 +2,7 @@
 // Resolve retained typed IR against an execution image before ELF emission.
 // Only image-local instruction bindings and named per-CPU coordinates change.
 #include "cpu_relocations.h"
+#include "../native_set/call_witness.h"
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/DebugInfo.h>
 #include <llvm/IR/InlineAsm.h>
@@ -251,6 +252,11 @@ struct Link {
       constant(context,32,next.type(targets[0])->type)});
  }
  void nativeEntries() {
+  // Recover a valid optimizer witness against the old image before IDs move.
+  // An invalid old witness must not accidentally match IDs in the new image.
+  ebpfos::native_set::restoreNativeCallWitnesses(module);
+  for (Function &function : module) for (Instruction &instruction : llvm::instructions(function))
+   if (auto *call=dyn_cast<CallBase>(&instruction))call->removeFnAttr("ebpfos.native.call");
   for (Function &function : module) {
    if (auto *record=function.getMetadata("ebpfos.native.entry"))
     function.setMetadata("ebpfos.native.entry",nativeRecord(record));
@@ -260,6 +266,11 @@ struct Link {
   }
   if (auto *table=module.getNamedMetadata("ebpfos.native.entries"))
    for (unsigned i=0;i<table->getNumOperands();++i) table->setOperand(i,nativeRecord(table->getOperand(i)));
+  // Stamp only the actual checked call after both call and declaration move.
+  for (Function &function : module) for (Instruction &instruction : llvm::instructions(function))
+   if (auto *call=dyn_cast<CallBase>(&instruction))
+    if (auto *record=ebpfos::native_set::checkedNativeCall(*call))
+     ebpfos::native_set::markNativeCall(*call,const_cast<MDNode *>(record));
  }
  void descriptors() {
   std::map<unsigned,std::string> names;

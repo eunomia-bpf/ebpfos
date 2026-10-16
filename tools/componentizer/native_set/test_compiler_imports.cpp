@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "compiler_imports.h"
+#include "call_witness.h"
 #include "../btf_debug_types.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
@@ -60,7 +61,9 @@ int main(int argc,char **argv) {
     bool expected=test=="exact" || test=="flavored";
     unsigned count=native_set::bindCompilerImports(module);
     bool pass=count==unsigned(expected) &&
-        (!expected || call->getMetadata("ebpfos.native.entry")==function->getMetadata("ebpfos.native.entry")) &&
+        (!expected || (call->getMetadata("ebpfos.native.entry")==function->getMetadata("ebpfos.native.entry") &&
+          call->getFnAttr("ebpfos.native.call").isStringAttribute() &&
+          call->getFnAttr("ebpfos.native.call").getValueAsString()==*native_set::nativeCallKey(function->getMetadata("ebpfos.native.entry")))) &&
         (test!="inconsistent_call" || call->getMetadata("ebpfos.native.entry")==inconsistent);
     errors+=!pass;std::cout<<test.str()<<','<<count<<','<<pass<<'\n';
   }

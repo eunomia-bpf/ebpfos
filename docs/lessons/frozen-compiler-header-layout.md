@@ -878,3 +878,5 @@ The standalone context reader also needs llvm/IR/ModuleSlotTracker.h rather
 than its forward declaration; both failures and corrected recipes are retained.
 
 The October 16 native-call-witness replay borrowed a completed WK build that was retired during the check. The first later rebuild consequently lost its `bpf/btf.h` include root. Rebuilding the same archived compiler sources with the repository kernel tools headers completed the three-root replay; exact failed/corrected commands are retained under `results/p-native-call-witness-20261016/`. [Replay evidence](../../experiments/p-asm-files/native-call-witness-20261016/analysis.md).
+
+The call-transport follow-up also confirms that the archived build recipe must retain the standalone linker's `-fexceptions` override after `llvm-config-18 --cxxflags`, which supplies `-fno-exceptions`. Omitting that existing product flag rejects its `throw`/`try` code before the control runs; the corrected build and72 host controls pass. Failed/corrected commands: `results/p-native-call-transport-20261016/`. [Evidence](../../experiments/p-asm-files/native-call-transport-20261016/analysis.md).

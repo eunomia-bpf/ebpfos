@@ -22,3 +22,5 @@ record three roots advancing with executable bytes unchanged, including the
 two compiler regressions. The single generic return/store family matches in
 200,000 KVM guest userspace pairs. This is not original scheduler admission or
 in-place execution. Raw: `results/p-native-call-witness-20261016/`.
+
+Image relinking must validate a surviving witness against the **old** image before rewriting native records, then replace its numeric IDs with the new checked IDs. Merely rewriting instruction metadata leaves the string stale; retaining an invalid old string can accidentally match future IDs. Compiler-created imports must use the same marker API. The [transport completion/CSVs](../../experiments/p-asm-files/native-call-transport-20261016/analysis.md) reproduces four failing transport cases and two importer cases, then passes all18 controls and54 existing linker controls. Eighteen actual iterator bindings move to the new image with byte-identical ELF and no new admission credit.
