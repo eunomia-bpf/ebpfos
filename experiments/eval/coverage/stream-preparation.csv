@@ -1,0 +1,3 @@
+stage,result,guests_completed,scope
+early extraction,pending guest output,5,host reader started before sixth guest completed; no guest or verifier failure; no guest rerun
+complete extraction,pass,9,all KVM outputs read after completion

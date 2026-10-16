@@ -1,5 +1,31 @@
 # Evaluation, 2026-10-16
 
+<!-- stream-begin -->
+Four persistent callers now span every trial request, faulty admission and
+native restoration. Nine KVM guests pass 72 jobs, 13,122,688 stream updates,
+147,456 warm-up updates, 12,976 COW checks and 216 access probes. All 36
+allocations are freed.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Both bodies execute on CPUs 0/1/2/3; locked control zero calls; all 192 actual trial requests intersect update blocks | [Scope](coverage/stream-analysis.md), [CPU hits](coverage/stream-hits.csv), [returns](coverage/stream-decisions.csv) |
+| Overhead | Whole BusyBox/simple jobs, complete-stream pair maxima, sparse samples and COW costs retained separately | [Method/costs](overhead/stream-analysis.md), [job ratios](overhead/stream-job-ratios.csv), [COW](switching/stream-cow-summary.csv) |
+| Switching | 96 retargets and 96 unchanged selections; all four workers alive; 80.681 ms request and 175.087 ms operation outliers retained | [Limits](switching/stream-analysis.md), [requests](switching/stream-requests.csv), [all-pair maxima](switching/stream-worker-latency.csv) |
+| Safety | 12 active actual faulty-body refusals, at least 396,928 updates before next retarget and 459,200 same-allocation updates after real native restoration | [Scope](safety/stream-analysis.md), [refusals](safety/stream-refusals.csv), [restored work](safety/stream-restored-work.csv) |
+| Usefulness | Unlocked resident-window rate-ratio bounds 13.02–14.19x / 13.37–15.42x; unchanged-copy bounds include 1 | [Scoped result](usefulness/stream-analysis.md), [ratio bounds](usefulness/stream-benefit.csv), [all windows](usefulness/stream-resident-windows.csv) |
+
+Raw: `results/ev-eval-20261016-33/`. Throughput bounds cover boundary-block
+uncertainty, not statistical error or future benefit. Source slots and guest
+order reverse across two ordinary triples. Native markers omit binding
+transport. One long operation may intersect several requests, so correlation
+is not a switch-only pause. Native-restoration requests take 128.682–143.247 ms
+while callers continue. Existing negative cases, resource regressions and
+ENOMEM after code rollback remain. Same earlier image/full-source policy and
+frozen runtime; only C/C++ evaluation transport changes. No new kernel,
+product-runtime, verifier/JIT, authority, budget, source policy or whole-image
+batch. [Runner](stream_run.py), [reader](stream_report.py). The five RQs remain.
+<!-- stream-end -->
+
 <!-- exec-call-begin -->
 Concurrent per-call evaluation retains 12 successful KVM guests: eight primary
 and four initial observer diagnostics. Primary runs pass 80 jobs and 9,830,400

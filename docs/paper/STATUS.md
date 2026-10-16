@@ -8,7 +8,22 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: corrected one/four-worker observations retain 1,311,969
+Latest EV evidence: four persistent callers span all 192 actual trial requests
+(96 retargets/96 unchanged selections), 12 faulty admissions and six native
+restorations. Nine KVM guests pass 72 jobs/13,122,688 stream updates; all 36
+allocations are freed. Both bodies execute on CPUs 0/1/2/3; locked control
+zero calls. Unlocked resident-window rate-ratio bounds are 13.02–14.19x and
+13.37–15.42x, with unchanged-copy bounds including 1. These cover block-edge
+uncertainty, not statistical confidence or future speedup. Request/operation
+outliers remain 80.681/175.087 ms; restoration takes 128.682–143.247 ms while
+work continues. At least 396,928 updates complete after refusals before next
+retarget and 459,200 on the same allocations after actual native restoration.
+Analyses/23 CSVs: `experiments/eval/*/stream-*`; raw
+`results/ev-eval-20261016-33/`. No executing faulty-body, state-inverse,
+whole-subsystem or universal disruption claim. Earlier negative cases remain;
+no new source policy or whole-image batch.
+
+Prior corrected per-call evidence: corrected one/four-worker observations retain 1,311,969
 paired function spans on CPUs 0/1/2/3, with 31 context-switch exclusions.
 Original/native medians are 40/30 ns for previous-VMA checks and 30/30 ns for
 next-VMA checks; revised false-return medians are 50 ns. The application gain
