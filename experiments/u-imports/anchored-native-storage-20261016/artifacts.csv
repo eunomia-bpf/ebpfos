@@ -1,0 +1,8 @@
+path,bytes,sha256
+.build/u-storage-obligations-20261016/before-encoder,128680,51251f12d7cb761df60d8a87309c90e17991c89489d54b262f2162fa2b5dbe04
+.build/u-storage-obligations-20261016/encoder,128680,2936a926bfead2755b3ce312985ec715059e2a26d06b8b240f1cf3524e5824a4
+.build/u-storage-obligations-20261016/globals,624000,b6b9286dbdf37bbed9ba11d8a642aa267635b00cac65444bce08028c60e5e129
+.build/u-storage-obligations-20261016/fields,756816,6a000b4d48de19a226c6c1ff901d841e28a95a8ea4aa7be4e0ecc8585178df71
+.build/u-storage-obligations-20261016/scope,83192,1af93f42f1e62a6afa3e24fb477302b53d22ef4e635b687674298e24c30e6eaa
+.build/u-storage-obligations-20261016/before.btf,3051792,3127ebf7613bf3f6a8b2cb4ac8fe5318ae09de7d6bee22fbfe75708be75f7bcc
+.build/u-storage-obligations-20261016/after.btf,3056285,53fd7b903da73e5d4fc4da806573324e336c02dabe2b93ca716f5ae21649e8cb

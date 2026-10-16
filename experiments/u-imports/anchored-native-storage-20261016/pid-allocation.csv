@@ -1,0 +1,2 @@
+symbol,native_type,nominal_bytes,allocation_bytes,type_graph_matches,allocation_bound
+init_struct_pid,62630,128,144,True,False

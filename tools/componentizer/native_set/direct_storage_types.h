@@ -173,12 +173,16 @@ class DirectStorageTypes {
             dwarf_attr(&die,DW_AT_address_class,&addressClass) ||
             (number(die,DW_AT_byte_size,bytes) && bytes!=8))return false;
       }
+      // A unique named alias fixes its native child ID, including an
+      // anonymous record. Carry that identity along the matched type edge.
+      bool childAnchored=anchored || (tag==DW_TAG_typedef && !name.empty() &&
+          image.find(BTF_KIND_TYPEDEF,name).size()==1);
       auto child=referenced(die);Dwarf_Attribute declared;
       if(dwarf_attr(&die,DW_AT_type,&declared) && !child)return false;
       // DWARF omits DW_AT_type for void, including qualified/aliased void.
       // BTF encodes that same leaf as type 0. Retain every wrapper and only
       // accept the absent leaf in a pointer target, never as stored bytes.
-      return child ? matches(*child,target,anchored,tag==DW_TAG_pointer_type || pointerTarget) :
+      return child ? matches(*child,target,childAnchored,tag==DW_TAG_pointer_type || pointerTarget) :
           !target && (tag==DW_TAG_pointer_type || pointerTarget);
     }
     if(tag==DW_TAG_array_type) {
@@ -218,9 +222,10 @@ class DirectStorageTypes {
     if((name.empty() && !anchored) || name!=image.name(id))return false;
     Dwarf_Attribute annotation;
     if(dwarf_attr(&die,DW_AT_declaration,&annotation)) {
-      // A pointer's declared target embeds no record layout. Its C name and
-      // record kind must identify one native type; complete objects, aliases,
-      // annotated declarations and ambiguous names still need their facts.
+      // A pointer's declared target embeds no record layout. A matched
+      // enclosing field or unique alias already fixes the exact native
+      // child ID; an unanchored name still requires a unique native type.
+      // Complete objects and annotations retain all their layout/contracts.
       bool declaration=false;Dwarf_Attribute size;
       if(kind!=recordKind &&
           (kind!=BTF_KIND_FWD || bool(btf_kflag(type))!=(tag==DW_TAG_union_type)))return false;
@@ -228,7 +233,8 @@ class DirectStorageTypes {
       return pointerTarget && !name.empty() && !dwarf_haschildren(&die) &&
           !dwarf_attr(&die,DW_AT_byte_size,&size) &&
           !dwarf_formflag(&annotation,&declaration) && declaration &&
-          candidates.size()==1 && candidates.front()==id &&
+          ((candidates.size()==1 && candidates.front()==id) ||
+           (anchored && kind==recordKind)) &&
           (kind!=BTF_KIND_FWD || image.find(recordKind,name).empty());
     }
     if(kind!=recordKind)return false;
