@@ -53,15 +53,28 @@ int main(int argc,char**argv) {
  for(auto &name:selected){auto f=image.find(BTF_KIND_FUNC,name);auto symbol=symbols.find(name);
   json::Object row{{"function",name}};
   if(f.size()!=1 || symbol==symbols.end() || symbol->second.size()!=1){row["status"]="native_symbol";refused.push_back(std::move(row));continue;}
+  // Type and text-site obligations are independent. A first type refusal
+  // must not hide a missing patch site: repairing its context contract alone
+  // cannot make a notrace callback publishable. Keep the historical primary
+  // status and acceptance decision, but report every cold obligation.
+  json::Array obligations;
+  auto refuse=[&](std::string reason){obligations.push_back(std::move(reason));};
   if(compiled){
    auto functions=compiled->find(BTF_KIND_FUNC,name);
    auto reason=functions.size()==1?ebpfos::component_link::entryTypeRefusal(image.data,f[0],compiled->data,functions[0]):"function";
-   if(!reason.empty()){row["status"]="emitted_native_contract_"+reason;refused.push_back(std::move(row));continue;}
+   if(!reason.empty())refuse("emitted_native_contract_"+reason);
   }
   const auto &sym=symbol->second[0].value;
-  if(sym.st_value<textStart || sym.st_value>=textLimit){row["status"]="outside_live_core_text";refused.push_back(std::move(row));continue;}
+  row["entry_address"]=int64_t(sym.st_value);
   auto site=sites.lower_bound(sym.st_value);
-  if(site==sites.end() || *site>=sym.st_value+sym.st_size || *site-sym.st_value>16){row["status"]="no_entry_trace_site";refused.push_back(std::move(row));continue;}
+  if(sym.st_value<textStart || sym.st_value>=textLimit)refuse("outside_live_core_text");
+  else if(site==sites.end() || *site>=sym.st_value+sym.st_size || *site-sym.st_value>16)refuse("no_entry_trace_site");
+  else row["trace_address"]=int64_t(*site);
+  if(!obligations.empty()) {
+   row["status"]=obligations.front().getAsString()->str();
+   row["obligations"]=std::move(obligations);
+   refused.push_back(std::move(row));continue;
+  }
   const auto *prototype=image.type(image.type(f[0])->type);bool scalar=true;json::Array widths;
   for(unsigned i=0;i<btf_vlen(prototype);++i){auto *type=image.type(image.strip(btf_params(prototype)[i].type));
    bool numeric=type && (btf_is_int(type)||btf_is_enum(type)||btf_is_enum64(type));widths.push_back(numeric?int(type->size*8):0);scalar&=numeric;}

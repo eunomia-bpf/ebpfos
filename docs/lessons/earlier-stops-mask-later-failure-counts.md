@@ -102,3 +102,8 @@ its cpumask offset and reach a variable sched_domain tail offset168. That
 advance supplies neither the flexible allocation extent nor admission.
 All earlier control statuses reproduce; an already-admitted complete program
 remains admitted. Twelve writer diagnostics derive no extra declarations.
+
+
+## Independent native entry obligations, 2026-10-16
+
+The [42-member scheduler entry audit](../../experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016.md) finds that all38 erased-context trace callbacks also lack a native entry trace site. The old planner stopped at emitted argument layout and hid that independent publication requirement. It now reports both obligations while preserving the original primary status and all44 paired acceptance decisions. The4 logic entries have trace sites and keep their extent stops. A context-contract repair alone must receive no predicted link gain; callback publication is a separate RT obligation. These are88 host comparisons of retained objects,not a KVM or admission result.
