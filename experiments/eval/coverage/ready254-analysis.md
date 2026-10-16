@@ -19,8 +19,9 @@ compiled per-function execution counts remain unmeasured. Raw:
 
 The first timeout is retained rather than rerun over its output. The two
 explicit diagnostic stops and their reasons are in raw `*-stop.json.gz`.
-The 4-GiB run last reports 3,862,616 KiB available (about 3.68 GiB). Raising
-RAM does not remove the stall. These observations locate a cold-load problem
+The 4-GiB run makes no further stage progress for at least 80 seconds before
+the stop. It last reports 3,862,616 KiB available (about 3.68 GiB); extra RAM
+does not resolve the stall within that observation. These observations locate a cold-load problem
 in the presence of many observers; they do not establish a faulty source
 function, an out-of-memory cause or a verifier rejection. No partial cold
 prefix receives publication/execution credit. RT can reproduce with the

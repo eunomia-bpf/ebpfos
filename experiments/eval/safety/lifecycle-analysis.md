@@ -29,3 +29,8 @@ arbitrary application state. The separate counting stall occurs before
 opening any binding set; it is neither a verifier-rejection verdict nor
 an observed faulty replacement execution. No verifier/JIT rule or budget is
 changed; the inherited-cap image remains explicit.
+
+These standalone admission checks do not exercise loading a bad new candidate
+while an old body is already active. [RT's separate refusal report](../../rt-live/native-forwarder-refusal-analysis.md)
+records a second-version refusal reducing a 254-entry ready set to 253. Live
+resident preservation on that path needs its own test; it is not credited here.

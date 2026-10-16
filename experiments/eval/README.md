@@ -25,13 +25,14 @@ fresh process. Its known-region recovery is not a general state inverse.
 The 254-entry call-counting preparation stalls before opening any binding set.
 Ordinary 254-entry execution completes twice, and io_schedule alone accepts
 both observers and binds, with zero source calls. Raising guest RAM to 4 GiB
-does not remove the full counting stall; the last serial readback reports
+also leaves at least 80 seconds without further stage progress before the
+diagnostic stop; the last serial readback reports
 about 3.68 GiB available before the second io_schedule load. Cause remains
 unresolved. Blank current compiled-call cells mean unmeasured, not zero or
 historical counts copied forward. The earlier 230-entry cohort has 72 observed
 compiled entries. The latest completed source-span comparison remains the
 [earlier memory measurement](overhead/budget-analysis.md), with all exclusions
-and unpaired states explicit. No new per-call estimate is invented.
+and unpaired states explicit.
 
 Exact CLI arrays and source snapshots are in raw `*-orchestration.json.gz`
 and group `executed-source.tar.gz`. `plain254/repeat-{00,01}` measures ordinary
@@ -208,3 +209,12 @@ The raw directory retains 1,932 actually packaged component/manifest members,
 all guest output. Archived members were byte-checked before deletion. The
 reusable candidate remains directly available under `candidate/`; no borrowed
 image, SDK, RT input or other lane's build was removed.
+
+After result commit `4c8ab2a0a` was pushed, the owned
+`ev-eval-20261016-08` build tree was removed: 4,833 files, 813,618,208 logical
+bytes and 827,908,096 allocated bytes. [Cleanup extract](lifecycle-cleanup.csv).
+The raw directory retains all guest outputs, failed-attempt serial logs,
+source snapshots and 4,616 actually packaged component/manifest members plus
+144 guest tools and the host build diagnostic. Archived members were
+byte-checked before deletion. No borrowed image, SDK, runtime input, earlier
+EV evidence or other lane's build was removed.

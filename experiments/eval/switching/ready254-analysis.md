@@ -24,3 +24,7 @@ code rollback is distinct from application-state recovery; neither stack
 draining, effect undo, migration nor physical code retirement is established.
 All ordinary guests stay at 2 GiB on the inherited-cap image; 4-GiB runs are
 counting diagnostics, not ordinary timing evidence.
+
+For rollback operation4, the raw request's `from`/`to` fields retain earlier
+values and are unused by that operation. The response `state` and the worker's
+`active_version` record the measured transition from revised code2 to native0.
