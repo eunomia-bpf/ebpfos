@@ -32,6 +32,12 @@ Exact new observer/workload sources and headers, fixed guest inputs, commands
 and outputs remain in raw results. An early read before final guest completion
 is retained; only extraction reruns after completion.
 
+After result commit `afcd2b8a0` reached origin/main, cleanup byte-checked 171
+retained component/tool files and removed only `.build/ev-eval-20261016-18`
+(187 regular files, 153,135,143 logical bytes). Exact guest inputs and raw
+outputs remain under the run. The reader reproduces every CSV after removal.
+[Cleanup extract](current-state-cleanup.csv).
+
 ## Earlier: native policy control
 
 <!-- current-state-end -->
