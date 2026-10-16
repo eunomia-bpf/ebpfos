@@ -1,0 +1,8 @@
+function,before_elf_bpf_slots,after_elf_bpf_slots,delta,scope
+dl_cpuset_cpumask_can_shrink,157,116,-41,own root; ELF size is not latency
+dl_server_apply_params,627,479,-148,own root; ELF size is not latency
+dl_task_offline_migration,432,392,-40,own root; ELF size is not latency
+sched_dl_overflow,677,534,-143,own root; ELF size is not latency
+select_task_rq_fair,1464,1390,-74,own root; ELF size is not latency
+update_group_capacity,404,287,-117,own root; ELF size is not latency
+update_rq_clock,169,75,-94,own root; ELF size is not latency

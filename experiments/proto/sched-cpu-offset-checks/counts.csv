@@ -1,0 +1,4 @@
+form,originals,compiled,admitted,rejected,not_checked,not_compiled,new_real_entries
+retained proof control with typed entries,827,778,151,484,143,49,0
+retained explicit checks with typed entries,827,778,289,346,143,49,0
+explicit checks plus checked CPU object selection,827,778,290,345,143,49,0

@@ -1,0 +1,4 @@
+copy,control,refusal
+0,bad_bound,arg#0 scalar exceeds declared global maximum 7
+1,bad_bound,arg#0 scalar exceeds declared global maximum 7
+2,bad_bound,arg#0 scalar exceeds declared global maximum 7

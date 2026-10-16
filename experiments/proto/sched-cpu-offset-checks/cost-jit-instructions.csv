@@ -1,0 +1,411 @@
+program,function,offset,bytes,instruction
+proof_short,proof_short,0,f30f1efa,endbr64
+proof_short,proof_short,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+proof_short,proof_short,9,0f1f00,nopl   (%rax)
+proof_short,proof_short,12,55,push   %rbp
+proof_short,proof_short,13,4889e5,"mov    %rsp,%rbp"
+proof_short,proof_short,16,f30f1efa,endbr64
+proof_short,proof_short,20,53,push   %rbx
+proof_short,proof_short,21,4155,push   %r13
+proof_short,proof_short,23,4156,push   %r14
+proof_short,proof_short,25,4157,push   %r15
+proof_short,proof_short,27,31ff,"xor    %edi,%edi"
+proof_short,proof_short,29,e842f8ffff,call   0xfffffffffffff864
+proof_short,proof_short,34,4889c3,"mov    %rax,%rbx"
+proof_short,proof_short,37,4531ff,"xor    %r15d,%r15d"
+proof_short,proof_short,40,41be80000000,"mov    $0x80,%r14d"
+proof_short,proof_short,46,e8457d3ce1,call   0xffffffffe13c7d78
+proof_short,proof_short,51,4989c5,"mov    %rax,%r13"
+proof_short,proof_short,54,31ff,"xor    %edi,%edi"
+proof_short,proof_short,56,e827f8ffff,call   0xfffffffffffff864
+proof_short,proof_short,61,4c01f8,"add    %r15,%rax"
+proof_short,proof_short,64,4183c6ff,"add    $0xffffffff,%r14d"
+proof_short,proof_short,68,4989c7,"mov    %rax,%r15"
+proof_short,proof_short,71,4585f6,"test   %r14d,%r14d"
+proof_short,proof_short,74,7402,je     0x4e
+proof_short,proof_short,76,ebe8,jmp    0x36
+proof_short,proof_short,78,4989c6,"mov    %rax,%r14"
+proof_short,proof_short,81,e8227d3ce1,call   0xffffffffe13c7d78
+proof_short,proof_short,86,4c29e8,"sub    %r13,%rax"
+proof_short,proof_short,89,bf00000080,"mov    $0x80000000,%edi"
+proof_short,proof_short,94,4839f8,"cmp    %rdi,%rax"
+proof_short,proof_short,97,7205,jb     0x68
+proof_short,proof_short,99,b8ffffffff,"mov    $0xffffffff,%eax"
+proof_short,proof_short,104,4c09f3,"or     %r14,%rbx"
+proof_short,proof_short,107,4885db,"test   %rbx,%rbx"
+proof_short,proof_short,110,7405,je     0x75
+proof_short,proof_short,112,b8ffffffff,"mov    $0xffffffff,%eax"
+proof_short,proof_short,117,415f,pop    %r15
+proof_short,proof_short,119,415e,pop    %r14
+proof_short,proof_short,121,415d,pop    %r13
+proof_short,proof_short,123,5b,pop    %rbx
+proof_short,proof_short,124,c9,leave
+proof_short,proof_short,125,c3,ret
+proof_short,cpu_before,0,f30f1efa,endbr64
+proof_short,cpu_before,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+proof_short,cpu_before,9,0f1f00,nopl   (%rax)
+proof_short,cpu_before,12,55,push   %rbp
+proof_short,cpu_before,13,4889e5,"mov    %rsp,%rbp"
+proof_short,cpu_before,16,f30f1efa,endbr64
+proof_short,cpu_before,20,89fe,"mov    %edi,%esi"
+proof_short,cpu_before,22,48c7c70090dc81,"mov    $0xffffffff81dc9000,%rdi"
+proof_short,cpu_before,29,e8c2893ce1,call   0xffffffffe13c89e4
+proof_short,cpu_before,34,4885c0,"test   %rax,%rax"
+proof_short,cpu_before,37,7509,jne    0x30
+proof_short,cpu_before,39,48c7c0f2ffffff,"mov    $0xfffffffffffffff2,%rax"
+proof_short,cpu_before,46,c9,leave
+proof_short,cpu_before,47,c3,ret
+proof_short,cpu_before,48,480528400100,"add    $0x14028,%rax"
+proof_short,cpu_before,54,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+proof_short,cpu_before,61,4989c3,"mov    %rax,%r11"
+proof_short,cpu_before,64,4d29d3,"sub    %r10,%r11"
+proof_short,cpu_before,67,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+proof_short,cpu_before,77,4d39d3,"cmp    %r10,%r11"
+proof_short,cpu_before,80,7704,ja     0x56
+proof_short,cpu_before,82,31c0,"xor    %eax,%eax"
+proof_short,cpu_before,84,eb03,jmp    0x59
+proof_short,cpu_before,86,8b4000,"mov    0x0(%rax),%eax"
+proof_short,cpu_before,89,ebd3,jmp    0x2e
+checked_short,checked_short,0,f30f1efa,endbr64
+checked_short,checked_short,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+checked_short,checked_short,9,0f1f00,nopl   (%rax)
+checked_short,checked_short,12,55,push   %rbp
+checked_short,checked_short,13,4889e5,"mov    %rsp,%rbp"
+checked_short,checked_short,16,f30f1efa,endbr64
+checked_short,checked_short,20,53,push   %rbx
+checked_short,checked_short,21,4155,push   %r13
+checked_short,checked_short,23,4156,push   %r14
+checked_short,checked_short,25,4157,push   %r15
+checked_short,checked_short,27,31ff,"xor    %edi,%edi"
+checked_short,checked_short,29,e88e000000,call   0xb0
+checked_short,checked_short,34,4889c3,"mov    %rax,%rbx"
+checked_short,checked_short,37,4531ff,"xor    %r15d,%r15d"
+checked_short,checked_short,40,41be80000000,"mov    $0x80,%r14d"
+checked_short,checked_short,46,e8bd823ce1,call   0xffffffffe13c82f0
+checked_short,checked_short,51,4989c5,"mov    %rax,%r13"
+checked_short,checked_short,54,31ff,"xor    %edi,%edi"
+checked_short,checked_short,56,e873000000,call   0xb0
+checked_short,checked_short,61,4c01f8,"add    %r15,%rax"
+checked_short,checked_short,64,4183c6ff,"add    $0xffffffff,%r14d"
+checked_short,checked_short,68,4989c7,"mov    %rax,%r15"
+checked_short,checked_short,71,4585f6,"test   %r14d,%r14d"
+checked_short,checked_short,74,7402,je     0x4e
+checked_short,checked_short,76,ebe8,jmp    0x36
+checked_short,checked_short,78,4989c6,"mov    %rax,%r14"
+checked_short,checked_short,81,e89a823ce1,call   0xffffffffe13c82f0
+checked_short,checked_short,86,4c29e8,"sub    %r13,%rax"
+checked_short,checked_short,89,bf00000080,"mov    $0x80000000,%edi"
+checked_short,checked_short,94,4839f8,"cmp    %rdi,%rax"
+checked_short,checked_short,97,7205,jb     0x68
+checked_short,checked_short,99,b8ffffffff,"mov    $0xffffffff,%eax"
+checked_short,checked_short,104,4c09f3,"or     %r14,%rbx"
+checked_short,checked_short,107,4885db,"test   %rbx,%rbx"
+checked_short,checked_short,110,7405,je     0x75
+checked_short,checked_short,112,b8ffffffff,"mov    $0xffffffff,%eax"
+checked_short,checked_short,117,415f,pop    %r15
+checked_short,checked_short,119,415e,pop    %r14
+checked_short,checked_short,121,415d,pop    %r13
+checked_short,checked_short,123,5b,pop    %rbx
+checked_short,checked_short,124,c9,leave
+checked_short,checked_short,125,c3,ret
+checked_short,cpu_after,0,f30f1efa,endbr64
+checked_short,cpu_after,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+checked_short,cpu_after,9,0f1f00,nopl   (%rax)
+checked_short,cpu_after,12,55,push   %rbp
+checked_short,cpu_after,13,4889e5,"mov    %rsp,%rbp"
+checked_short,cpu_after,16,f30f1efa,endbr64
+checked_short,cpu_after,20,89fe,"mov    %edi,%esi"
+checked_short,cpu_after,22,83fe08,"cmp    $0x8,%esi"
+checked_short,cpu_after,25,7209,jb     0x24
+checked_short,cpu_after,27,48c7c0deffffff,"mov    $0xffffffffffffffde,%rax"
+checked_short,cpu_after,34,c9,leave
+checked_short,cpu_after,35,c3,ret
+checked_short,cpu_after,36,48c7c70090dc81,"mov    $0xffffffff81dc9000,%rdi"
+checked_short,cpu_after,43,e8e0863ce1,call   0xffffffffe13c8710
+checked_short,cpu_after,48,4885c0,"test   %rax,%rax"
+checked_short,cpu_after,51,7509,jne    0x3e
+checked_short,cpu_after,53,48c7c0f2ffffff,"mov    $0xfffffffffffffff2,%rax"
+checked_short,cpu_after,60,ebe4,jmp    0x22
+checked_short,cpu_after,62,480528400100,"add    $0x14028,%rax"
+checked_short,cpu_after,68,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+checked_short,cpu_after,75,4989c3,"mov    %rax,%r11"
+checked_short,cpu_after,78,4d29d3,"sub    %r10,%r11"
+checked_short,cpu_after,81,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+checked_short,cpu_after,91,4d39d3,"cmp    %r10,%r11"
+checked_short,cpu_after,94,7704,ja     0x64
+checked_short,cpu_after,96,31c0,"xor    %eax,%eax"
+checked_short,cpu_after,98,eb03,jmp    0x67
+checked_short,cpu_after,100,8b4000,"mov    0x0(%rax),%eax"
+checked_short,cpu_after,103,ebb9,jmp    0x22
+twin_short,twin_short,0,f30f1efa,endbr64
+twin_short,twin_short,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+twin_short,twin_short,9,0f1f00,nopl   (%rax)
+twin_short,twin_short,12,55,push   %rbp
+twin_short,twin_short,13,4889e5,"mov    %rsp,%rbp"
+twin_short,twin_short,16,f30f1efa,endbr64
+twin_short,twin_short,20,53,push   %rbx
+twin_short,twin_short,21,4155,push   %r13
+twin_short,twin_short,23,4156,push   %r14
+twin_short,twin_short,25,4157,push   %r15
+twin_short,twin_short,27,31ff,"xor    %edi,%edi"
+twin_short,twin_short,29,e88e000000,call   0xb0
+twin_short,twin_short,34,4889c3,"mov    %rax,%rbx"
+twin_short,twin_short,37,4531ff,"xor    %r15d,%r15d"
+twin_short,twin_short,40,41be80000000,"mov    $0x80,%r14d"
+twin_short,twin_short,46,e88d7a3ce1,call   0xffffffffe13c7ac0
+twin_short,twin_short,51,4989c5,"mov    %rax,%r13"
+twin_short,twin_short,54,31ff,"xor    %edi,%edi"
+twin_short,twin_short,56,e873000000,call   0xb0
+twin_short,twin_short,61,4c01f8,"add    %r15,%rax"
+twin_short,twin_short,64,4183c6ff,"add    $0xffffffff,%r14d"
+twin_short,twin_short,68,4989c7,"mov    %rax,%r15"
+twin_short,twin_short,71,4585f6,"test   %r14d,%r14d"
+twin_short,twin_short,74,7402,je     0x4e
+twin_short,twin_short,76,ebe8,jmp    0x36
+twin_short,twin_short,78,4989c6,"mov    %rax,%r14"
+twin_short,twin_short,81,e86a7a3ce1,call   0xffffffffe13c7ac0
+twin_short,twin_short,86,4c29e8,"sub    %r13,%rax"
+twin_short,twin_short,89,bf00000080,"mov    $0x80000000,%edi"
+twin_short,twin_short,94,4839f8,"cmp    %rdi,%rax"
+twin_short,twin_short,97,7205,jb     0x68
+twin_short,twin_short,99,b8ffffffff,"mov    $0xffffffff,%eax"
+twin_short,twin_short,104,4c09f3,"or     %r14,%rbx"
+twin_short,twin_short,107,4885db,"test   %rbx,%rbx"
+twin_short,twin_short,110,7405,je     0x75
+twin_short,twin_short,112,b8ffffffff,"mov    $0xffffffff,%eax"
+twin_short,twin_short,117,415f,pop    %r15
+twin_short,twin_short,119,415e,pop    %r14
+twin_short,twin_short,121,415d,pop    %r13
+twin_short,twin_short,123,5b,pop    %rbx
+twin_short,twin_short,124,c9,leave
+twin_short,twin_short,125,c3,ret
+twin_short,cpu_before_twin,0,f30f1efa,endbr64
+twin_short,cpu_before_twin,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+twin_short,cpu_before_twin,9,0f1f00,nopl   (%rax)
+twin_short,cpu_before_twin,12,55,push   %rbp
+twin_short,cpu_before_twin,13,4889e5,"mov    %rsp,%rbp"
+twin_short,cpu_before_twin,16,f30f1efa,endbr64
+twin_short,cpu_before_twin,20,89fe,"mov    %edi,%esi"
+twin_short,cpu_before_twin,22,48c7c70090dc81,"mov    $0xffffffff81dc9000,%rdi"
+twin_short,cpu_before_twin,29,e8be7e3ce1,call   0xffffffffe13c7ee0
+twin_short,cpu_before_twin,34,4885c0,"test   %rax,%rax"
+twin_short,cpu_before_twin,37,7509,jne    0x30
+twin_short,cpu_before_twin,39,48c7c0f2ffffff,"mov    $0xfffffffffffffff2,%rax"
+twin_short,cpu_before_twin,46,c9,leave
+twin_short,cpu_before_twin,47,c3,ret
+twin_short,cpu_before_twin,48,480528400100,"add    $0x14028,%rax"
+twin_short,cpu_before_twin,54,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+twin_short,cpu_before_twin,61,4989c3,"mov    %rax,%r11"
+twin_short,cpu_before_twin,64,4d29d3,"sub    %r10,%r11"
+twin_short,cpu_before_twin,67,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+twin_short,cpu_before_twin,77,4d39d3,"cmp    %r10,%r11"
+twin_short,cpu_before_twin,80,7704,ja     0x56
+twin_short,cpu_before_twin,82,31c0,"xor    %eax,%eax"
+twin_short,cpu_before_twin,84,eb03,jmp    0x59
+twin_short,cpu_before_twin,86,8b4000,"mov    0x0(%rax),%eax"
+twin_short,cpu_before_twin,89,ebd3,jmp    0x2e
+proof_long,proof_long,0,f30f1efa,endbr64
+proof_long,proof_long,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+proof_long,proof_long,9,0f1f00,nopl   (%rax)
+proof_long,proof_long,12,55,push   %rbp
+proof_long,proof_long,13,4889e5,"mov    %rsp,%rbp"
+proof_long,proof_long,16,f30f1efa,endbr64
+proof_long,proof_long,20,53,push   %rbx
+proof_long,proof_long,21,4155,push   %r13
+proof_long,proof_long,23,4156,push   %r14
+proof_long,proof_long,25,4157,push   %r15
+proof_long,proof_long,27,31ff,"xor    %edi,%edi"
+proof_long,proof_long,29,e896000000,call   0xb8
+proof_long,proof_long,34,4889c3,"mov    %rax,%rbx"
+proof_long,proof_long,37,4531ff,"xor    %r15d,%r15d"
+proof_long,proof_long,40,41be00040000,"mov    $0x400,%r14d"
+proof_long,proof_long,46,e8917e3ce1,call   0xffffffffe13c7ec4
+proof_long,proof_long,51,4989c5,"mov    %rax,%r13"
+proof_long,proof_long,54,31ff,"xor    %edi,%edi"
+proof_long,proof_long,56,e87b000000,call   0xb8
+proof_long,proof_long,61,4c01f8,"add    %r15,%rax"
+proof_long,proof_long,64,4183c6ff,"add    $0xffffffff,%r14d"
+proof_long,proof_long,68,4989c7,"mov    %rax,%r15"
+proof_long,proof_long,71,4585f6,"test   %r14d,%r14d"
+proof_long,proof_long,74,7402,je     0x4e
+proof_long,proof_long,76,ebe8,jmp    0x36
+proof_long,proof_long,78,4989c6,"mov    %rax,%r14"
+proof_long,proof_long,81,e86e7e3ce1,call   0xffffffffe13c7ec4
+proof_long,proof_long,86,4c29e8,"sub    %r13,%rax"
+proof_long,proof_long,89,bf00000080,"mov    $0x80000000,%edi"
+proof_long,proof_long,94,4839f8,"cmp    %rdi,%rax"
+proof_long,proof_long,97,7205,jb     0x68
+proof_long,proof_long,99,b8ffffffff,"mov    $0xffffffff,%eax"
+proof_long,proof_long,104,4c09f3,"or     %r14,%rbx"
+proof_long,proof_long,107,4885db,"test   %rbx,%rbx"
+proof_long,proof_long,110,7405,je     0x75
+proof_long,proof_long,112,b8ffffffff,"mov    $0xffffffff,%eax"
+proof_long,proof_long,117,415f,pop    %r15
+proof_long,proof_long,119,415e,pop    %r14
+proof_long,proof_long,121,415d,pop    %r13
+proof_long,proof_long,123,5b,pop    %rbx
+proof_long,proof_long,124,c9,leave
+proof_long,proof_long,125,c3,ret
+proof_long,cpu_before,0,f30f1efa,endbr64
+proof_long,cpu_before,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+proof_long,cpu_before,9,0f1f00,nopl   (%rax)
+proof_long,cpu_before,12,55,push   %rbp
+proof_long,cpu_before,13,4889e5,"mov    %rsp,%rbp"
+proof_long,cpu_before,16,f30f1efa,endbr64
+proof_long,cpu_before,20,89fe,"mov    %edi,%esi"
+proof_long,cpu_before,22,48c7c70090dc81,"mov    $0xffffffff81dc9000,%rdi"
+proof_long,cpu_before,29,e8ba823ce1,call   0xffffffffe13c82dc
+proof_long,cpu_before,34,4885c0,"test   %rax,%rax"
+proof_long,cpu_before,37,7509,jne    0x30
+proof_long,cpu_before,39,48c7c0f2ffffff,"mov    $0xfffffffffffffff2,%rax"
+proof_long,cpu_before,46,c9,leave
+proof_long,cpu_before,47,c3,ret
+proof_long,cpu_before,48,480528400100,"add    $0x14028,%rax"
+proof_long,cpu_before,54,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+proof_long,cpu_before,61,4989c3,"mov    %rax,%r11"
+proof_long,cpu_before,64,4d29d3,"sub    %r10,%r11"
+proof_long,cpu_before,67,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+proof_long,cpu_before,77,4d39d3,"cmp    %r10,%r11"
+proof_long,cpu_before,80,7704,ja     0x56
+proof_long,cpu_before,82,31c0,"xor    %eax,%eax"
+proof_long,cpu_before,84,eb03,jmp    0x59
+proof_long,cpu_before,86,8b4000,"mov    0x0(%rax),%eax"
+proof_long,cpu_before,89,ebd3,jmp    0x2e
+checked_long,checked_long,0,f30f1efa,endbr64
+checked_long,checked_long,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+checked_long,checked_long,9,0f1f00,nopl   (%rax)
+checked_long,checked_long,12,55,push   %rbp
+checked_long,checked_long,13,4889e5,"mov    %rsp,%rbp"
+checked_long,checked_long,16,f30f1efa,endbr64
+checked_long,checked_long,20,53,push   %rbx
+checked_long,checked_long,21,4155,push   %r13
+checked_long,checked_long,23,4156,push   %r14
+checked_long,checked_long,25,4157,push   %r15
+checked_long,checked_long,27,31ff,"xor    %edi,%edi"
+checked_long,checked_long,29,e8b2000000,call   0xd4
+checked_long,checked_long,34,4889c3,"mov    %rax,%rbx"
+checked_long,checked_long,37,4531ff,"xor    %r15d,%r15d"
+checked_long,checked_long,40,41be00040000,"mov    $0x400,%r14d"
+checked_long,checked_long,46,e861843ce1,call   0xffffffffe13c8494
+checked_long,checked_long,51,4989c5,"mov    %rax,%r13"
+checked_long,checked_long,54,31ff,"xor    %edi,%edi"
+checked_long,checked_long,56,e897000000,call   0xd4
+checked_long,checked_long,61,4c01f8,"add    %r15,%rax"
+checked_long,checked_long,64,4183c6ff,"add    $0xffffffff,%r14d"
+checked_long,checked_long,68,4989c7,"mov    %rax,%r15"
+checked_long,checked_long,71,4585f6,"test   %r14d,%r14d"
+checked_long,checked_long,74,7402,je     0x4e
+checked_long,checked_long,76,ebe8,jmp    0x36
+checked_long,checked_long,78,4989c6,"mov    %rax,%r14"
+checked_long,checked_long,81,e83e843ce1,call   0xffffffffe13c8494
+checked_long,checked_long,86,4c29e8,"sub    %r13,%rax"
+checked_long,checked_long,89,bf00000080,"mov    $0x80000000,%edi"
+checked_long,checked_long,94,4839f8,"cmp    %rdi,%rax"
+checked_long,checked_long,97,7205,jb     0x68
+checked_long,checked_long,99,b8ffffffff,"mov    $0xffffffff,%eax"
+checked_long,checked_long,104,4c09f3,"or     %r14,%rbx"
+checked_long,checked_long,107,4885db,"test   %rbx,%rbx"
+checked_long,checked_long,110,7405,je     0x75
+checked_long,checked_long,112,b8ffffffff,"mov    $0xffffffff,%eax"
+checked_long,checked_long,117,415f,pop    %r15
+checked_long,checked_long,119,415e,pop    %r14
+checked_long,checked_long,121,415d,pop    %r13
+checked_long,checked_long,123,5b,pop    %rbx
+checked_long,checked_long,124,c9,leave
+checked_long,checked_long,125,c3,ret
+checked_long,cpu_after,0,f30f1efa,endbr64
+checked_long,cpu_after,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+checked_long,cpu_after,9,0f1f00,nopl   (%rax)
+checked_long,cpu_after,12,55,push   %rbp
+checked_long,cpu_after,13,4889e5,"mov    %rsp,%rbp"
+checked_long,cpu_after,16,f30f1efa,endbr64
+checked_long,cpu_after,20,89fe,"mov    %edi,%esi"
+checked_long,cpu_after,22,83fe08,"cmp    $0x8,%esi"
+checked_long,cpu_after,25,7209,jb     0x24
+checked_long,cpu_after,27,48c7c0deffffff,"mov    $0xffffffffffffffde,%rax"
+checked_long,cpu_after,34,c9,leave
+checked_long,cpu_after,35,c3,ret
+checked_long,cpu_after,36,48c7c70090dc81,"mov    $0xffffffff81dc9000,%rdi"
+checked_long,cpu_after,43,e860883ce1,call   0xffffffffe13c8890
+checked_long,cpu_after,48,4885c0,"test   %rax,%rax"
+checked_long,cpu_after,51,7509,jne    0x3e
+checked_long,cpu_after,53,48c7c0f2ffffff,"mov    $0xfffffffffffffff2,%rax"
+checked_long,cpu_after,60,ebe4,jmp    0x22
+checked_long,cpu_after,62,480528400100,"add    $0x14028,%rax"
+checked_long,cpu_after,68,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+checked_long,cpu_after,75,4989c3,"mov    %rax,%r11"
+checked_long,cpu_after,78,4d29d3,"sub    %r10,%r11"
+checked_long,cpu_after,81,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+checked_long,cpu_after,91,4d39d3,"cmp    %r10,%r11"
+checked_long,cpu_after,94,7704,ja     0x64
+checked_long,cpu_after,96,31c0,"xor    %eax,%eax"
+checked_long,cpu_after,98,eb03,jmp    0x67
+checked_long,cpu_after,100,8b4000,"mov    0x0(%rax),%eax"
+checked_long,cpu_after,103,ebb9,jmp    0x22
+twin_long,twin_long,0,f30f1efa,endbr64
+twin_long,twin_long,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+twin_long,twin_long,9,0f1f00,nopl   (%rax)
+twin_long,twin_long,12,55,push   %rbp
+twin_long,twin_long,13,4889e5,"mov    %rsp,%rbp"
+twin_long,twin_long,16,f30f1efa,endbr64
+twin_long,twin_long,20,53,push   %rbx
+twin_long,twin_long,21,4155,push   %r13
+twin_long,twin_long,23,4156,push   %r14
+twin_long,twin_long,25,4157,push   %r15
+twin_long,twin_long,27,31ff,"xor    %edi,%edi"
+twin_long,twin_long,29,e88e000000,call   0xb0
+twin_long,twin_long,34,4889c3,"mov    %rax,%rbx"
+twin_long,twin_long,37,4531ff,"xor    %r15d,%r15d"
+twin_long,twin_long,40,41be00040000,"mov    $0x400,%r14d"
+twin_long,twin_long,46,e8d17b3ce1,call   0xffffffffe13c7c04
+twin_long,twin_long,51,4989c5,"mov    %rax,%r13"
+twin_long,twin_long,54,31ff,"xor    %edi,%edi"
+twin_long,twin_long,56,e873000000,call   0xb0
+twin_long,twin_long,61,4c01f8,"add    %r15,%rax"
+twin_long,twin_long,64,4183c6ff,"add    $0xffffffff,%r14d"
+twin_long,twin_long,68,4989c7,"mov    %rax,%r15"
+twin_long,twin_long,71,4585f6,"test   %r14d,%r14d"
+twin_long,twin_long,74,7402,je     0x4e
+twin_long,twin_long,76,ebe8,jmp    0x36
+twin_long,twin_long,78,4989c6,"mov    %rax,%r14"
+twin_long,twin_long,81,e8ae7b3ce1,call   0xffffffffe13c7c04
+twin_long,twin_long,86,4c29e8,"sub    %r13,%rax"
+twin_long,twin_long,89,bf00000080,"mov    $0x80000000,%edi"
+twin_long,twin_long,94,4839f8,"cmp    %rdi,%rax"
+twin_long,twin_long,97,7205,jb     0x68
+twin_long,twin_long,99,b8ffffffff,"mov    $0xffffffff,%eax"
+twin_long,twin_long,104,4c09f3,"or     %r14,%rbx"
+twin_long,twin_long,107,4885db,"test   %rbx,%rbx"
+twin_long,twin_long,110,7405,je     0x75
+twin_long,twin_long,112,b8ffffffff,"mov    $0xffffffff,%eax"
+twin_long,twin_long,117,415f,pop    %r15
+twin_long,twin_long,119,415e,pop    %r14
+twin_long,twin_long,121,415d,pop    %r13
+twin_long,twin_long,123,5b,pop    %rbx
+twin_long,twin_long,124,c9,leave
+twin_long,twin_long,125,c3,ret
+twin_long,cpu_before_twin,0,f30f1efa,endbr64
+twin_long,cpu_before_twin,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+twin_long,cpu_before_twin,9,0f1f00,nopl   (%rax)
+twin_long,cpu_before_twin,12,55,push   %rbp
+twin_long,cpu_before_twin,13,4889e5,"mov    %rsp,%rbp"
+twin_long,cpu_before_twin,16,f30f1efa,endbr64
+twin_long,cpu_before_twin,20,89fe,"mov    %edi,%esi"
+twin_long,cpu_before_twin,22,48c7c70090dc81,"mov    $0xffffffff81dc9000,%rdi"
+twin_long,cpu_before_twin,29,e802803ce1,call   0xffffffffe13c8024
+twin_long,cpu_before_twin,34,4885c0,"test   %rax,%rax"
+twin_long,cpu_before_twin,37,7509,jne    0x30
+twin_long,cpu_before_twin,39,48c7c0f2ffffff,"mov    $0xfffffffffffffff2,%rax"
+twin_long,cpu_before_twin,46,c9,leave
+twin_long,cpu_before_twin,47,c3,ret
+twin_long,cpu_before_twin,48,480528400100,"add    $0x14028,%rax"
+twin_long,cpu_before_twin,54,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+twin_long,cpu_before_twin,61,4989c3,"mov    %rax,%r11"
+twin_long,cpu_before_twin,64,4d29d3,"sub    %r10,%r11"
+twin_long,cpu_before_twin,67,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+twin_long,cpu_before_twin,77,4d39d3,"cmp    %r10,%r11"
+twin_long,cpu_before_twin,80,7704,ja     0x56
+twin_long,cpu_before_twin,82,31c0,"xor    %eax,%eax"
+twin_long,cpu_before_twin,84,eb03,jmp    0x59
+twin_long,cpu_before_twin,86,8b4000,"mov    0x0(%rax),%eax"
+twin_long,cpu_before_twin,89,ebd3,jmp    0x2e

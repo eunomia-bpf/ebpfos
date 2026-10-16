@@ -1,0 +1,2 @@
+bytes,field,offset,source_recipe,volatile
+4,cpu_number,81960,CPU offset table plus real section template,True

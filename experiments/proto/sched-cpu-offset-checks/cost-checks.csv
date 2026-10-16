@@ -1,0 +1,16 @@
+copy,control,result,expected
+0,proof_value,0,0
+0,checked_value,0,0
+0,twin_value,0,0
+0,error_eight,4294967262,4294967262
+0,error_max,4294967262,4294967262
+1,proof_value,0,0
+1,checked_value,0,0
+1,twin_value,0,0
+1,error_eight,4294967262,4294967262
+1,error_max,4294967262,4294967262
+2,proof_value,0,0
+2,checked_value,0,0
+2,twin_value,0,0
+2,error_eight,4294967262,4294967262
+2,error_max,4294967262,4294967262

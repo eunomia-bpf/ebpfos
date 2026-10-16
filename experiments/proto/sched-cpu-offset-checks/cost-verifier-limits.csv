@@ -1,0 +1,7 @@
+log,processed,limit
+2-bad_bound.verifier.gz,2,1000000
+1-bad_bound.verifier.gz,2,1000000
+0-bad_bound.verifier.gz,2,1000000
+copy0.verifier.gz,12,1000000
+copy2.verifier.gz,12,1000000
+copy1.verifier.gz,12,1000000

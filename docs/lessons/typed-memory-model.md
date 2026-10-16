@@ -669,3 +669,16 @@ The [October16 native pointer-tag comparison/CSVs](../../experiments/u-imports/t
 The [October16 declared native-target comparison/CSVs](../../experiments/u-imports/declared-native-storage-20261016/analysis.md) distinguishes a pointer target declaration from an embedded object. Require an explicit sizeless/fieldless C declaration with one native name/kind; preserve qualifiers, type/field contracts, duplicate-name refusals and full checks for complete definitions. Include pointer-target context in the recursive comparison key so a declaration match cannot prove an incoming layout. Seven PoC shapes and six real native mutex descriptions recover; the827-body source cut removes two storage errors while all113 BusyBox root outcomes stay unchanged. One scheduler root still has an earlier native ABI stop, so two storage-object advances are not two new compilations. All963/3,778 write declarations remain equivalent; metadata does not add write authority or admission.
 
 The [October 16 stored function-prototype comparison/CSVs](../../experiments/u-imports/function-native-storage-20261016/analysis.md) matches complete return and ordered parameter types, pointer qualifiers/tags and variadic shape for stored C callbacks. Non-default calling conventions, unprototyped functions and uncomposed prototype/parameter contracts remain refused. Seven representative objects and 19 native ELF descriptions recover, including two prototype-capture objects; this grants no indirect-call authority. The 827-body scheduler cut and complete 113-root BusyBox group retain their storage outcomes. The next init_mm mismatch is an unsized array, with allocation extent still separate. Preserve complete write type graphs and distinguish a type-comparison advance from compilation, verifier admission or execution.
+
+
+The [checked scheduler CPU-offset prototype/CSVs](../../experiments/proto/sched-cpu-offset-checks/analysis.md)
+separates bounded indices from pointer capabilities: constant table selection
+leaves the loaded CPU offset unrestricted, while standard helper153 produces
+an actual nullable, read-only per-CPU object pointer. A CPU bound and NULL
+check admit update_rq_clock, but two deadline bodies next require trusted
+pointers. The writer compiler derives two additional source rows; neither is
+installed, and a field row would not make the helper result writable. Retain
+the original writes and the helper restriction. The source section-root IR
+type is an empty placeholder; its existing byte-extent description selects
+the real BTF global, while the helper checks the actual template capability.
+No layout name or extent check supplies trust, lifetime or write authority.

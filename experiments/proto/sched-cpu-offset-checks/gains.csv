@@ -1,0 +1,2 @@
+id,function,kind,compiled,proof,proof_cause,recorded_before,before,after,gain,loss,before_cause,after_cause,before_origin,after_origin,before_load_id,after_load_id,after_raw
+3733,update_rq_clock,scheduler logic and initialization,True,rejected,R6 invalid mem access 'trusted_ptr_or_null_',rejected,rejected,admitted,True,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,fresh named global check,fresh named global check,3733,3733,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz

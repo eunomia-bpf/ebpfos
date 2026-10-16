@@ -1,0 +1,2 @@
+attempt,scope,diagnostic
+cost-fixture-incomplete-debug-type.gz,host build; no KVM,DILocation needs its declaring DebugInfoMetadata header

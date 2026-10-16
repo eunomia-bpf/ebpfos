@@ -1,0 +1,205 @@
+arm,id,function,rc,errno,stage,slots,functions,log_full,processed,limit,cause,raw
+before,4073,task_woken_dl,-22,22,load,1806,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4070,set_next_task_dl,-22,22,load,3136,0,False,47,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4067,balance_dl,-13,13,load,1353,0,False,254,1000000,R0 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4072,migrate_task_rq_dl,-22,22,load,467,0,False,81,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4038,push_rt_tasks,-13,13,load,1807,0,False,10,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4065,yield_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4034,pull_rt_task,-13,13,load,1310,0,False,180,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4036,move_queued_task_locked,-13,13,load,853,0,False,18,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4031,prio_changed_rt,-22,22,load,1362,0,False,35,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4030,switched_to_rt,-22,22,load,3092,0,False,45,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4025,task_woken_rt,-13,13,load,1833,0,False,73,1000000,R6 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4029,switched_from_rt,-22,22,load,1342,0,False,28,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4023,set_next_task_rt,-22,22,load,3131,0,False,49,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4020,balance_rt,-13,13,load,1353,0,False,243,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4009,push_rt_task,-13,13,load,1797,0,False,25,1000000,R6 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4008,rto_push_irq_work_func,-13,13,load,1913,0,False,63,1000000,"invalid access to memory, mem_size=32 off=32 size=4",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3969,__sched_setscheduler,-22,22,load,3016,0,False,70,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3973,sched_dl_overflow,-22,22,load,781,0,False,51,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3967,set_user_nice,-22,22,load,1579,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3939,active_load_balance_cpu_stop,-22,22,load,1436,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3961,sched_balance_softirq,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [147] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3934,update_group_capacity,-13,13,load,456,0,False,33,1000000,pointer store: destination is not writable,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3896,select_task_rq_fair,-13,13,load,3674,0,False,69,1000000,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3903,task_dead_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3868,sched_cpu_dying,-13,13,load,1650,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3889,yield_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3890,yield_to_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3852,rt_mutex_setprio,-22,22,load,1180,0,False,31,1000000,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3865,sched_cpu_deactivate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3863,sched_cpu_activate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3859,cpuset_cpumask_can_shrink,-22,22,load,172,0,False,125,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3831,__balance_push_cpu_stop,-22,22,load,1791,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3842,task_sched_runtime,-13,13,load,476,0,False,25,1000000,R7 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3820,wake_up_state,-13,13,load,2222,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3827,wake_up_new_task,-22,22,load,1777,0,False,23,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3812,sched_ttwu_pending,-22,22,load,1037,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3809,relax_compatible_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5782] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3808,force_compatible_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5336] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3803,wait_task_inactive,-22,22,load,667,0,False,52,1000000,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3801,deactivate_task,-13,13,load,394,0,False,22,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3792,wake_up_q,-13,13,load,2254,0,False,12,1000000,pointer store: destination is not writable,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3778,default_wake_function,-13,13,load,2231,0,False,13,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3800,dequeue_task,-13,13,load,388,0,False,16,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3799,enqueue_task,-13,13,load,389,0,False,17,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3773,___migrate_enable,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5072] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3767,__migrate_task,-13,13,load,994,0,False,49,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3755,migration_cpu_stop,-13,13,load,2626,0,False,29,1000000,R1 type=scalar expected=fp,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3772,migrate_enable,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5074] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3762,do_set_cpus_allowed,-13,13,load,960,0,False,14,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3756,move_queued_task,-22,22,load,883,0,False,86,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3754,push_cpu_stop,-22,22,load,934,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3753,__set_cpus_allowed_ptr_locked,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [4592] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3750,set_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5305] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3751,__set_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5070] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3744,sched_change_end,-13,13,load,754,0,False,9,1000000,R7 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3743,sched_change_begin,-13,13,load,529,0,False,30,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3742,set_cpus_allowed_force,-13,13,load,1051,0,False,33,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3741,select_fallback_rq,-22,22,load,1350,0,False,261,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3739,activate_task,-13,13,load,398,0,False,25,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3738,ttwu_do_activate,-22,22,load,841,0,False,44,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3729,try_to_wake_up,-22,22,load,2222,0,False,145,1000000,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3728,wake_up_process,-13,13,load,2220,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3736,select_task_rq,-13,13,load,1479,0,False,17,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,3733,update_rq_clock,-22,22,load,353,0,False,55,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz
+before,4354,partition_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4348,build_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4333,init_rootdomain,-22,22,load,2077,0,False,5,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4332,init_defrootdomain,-22,22,load,2083,0,False,10,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4316,swake_up_all_locked,-13,13,load,2263,0,False,14,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4346,sched_init_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4315,complete_on_current_cpu,-13,13,load,2267,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4248,complete_with_flags,-13,13,load,2267,0,False,42,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4247,complete,-13,13,load,2267,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4246,complete_all,-13,13,load,2271,0,False,53,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4234,autoremove_wake_function,-13,13,load,2248,0,False,14,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4232,var_wake_function,-13,13,load,2294,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4239,housekeeping_affine,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5309] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4212,swake_up_all,-13,13,load,2297,0,False,25,1000000,pointer store: destination is not writable,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4211,swake_up_locked,-13,13,load,2247,0,False,16,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4210,swake_up_one,-13,13,load,2258,0,False,27,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4195,wake_bit_function,-13,13,load,2329,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4189,woken_wake_function,-13,13,load,2236,0,False,19,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4167,__x64_sys_sched_setaffinity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5904] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4166,sched_setaffinity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5885] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4165,__sched_setaffinity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5548] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4147,__x64_sys_nice,-22,22,load,1643,0,False,41,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4160,get_params,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4138,dl_task_offline_migration,-22,22,load,1358,0,False,157,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4140,dl_cpuset_cpumask_can_shrink,-22,22,load,163,0,False,116,1000000,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4137,inactive_task_timer,-13,13,load,844,0,False,11,1000000,R7 is ptr_hrtimer invalid negative access: off=-84,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4136,dl_task_timer,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4134,__getparam_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4127,dl_server_apply_params,-22,22,load,736,0,False,57,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4126,sched_init_dl_servers,-13,13,load,1274,0,False,8,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4098,push_dl_task,-13,13,load,1763,0,False,24,1000000,R6 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4097,push_dl_tasks,-22,22,load,1775,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4117,thread_group_cputime_adjusted,-22,22,load,785,0,False,16,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4114,thread_group_cputime,-13,13,load,634,0,False,26,1000000,R7 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4081,switched_to_dl,-22,22,load,3312,0,False,60,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4083,prio_changed_dl,-22,22,load,1351,0,False,33,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4080,switched_from_dl,-22,22,load,1697,0,False,60,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+before,4095,pull_dl_task,-13,13,load,1291,0,False,158,1000000,R0 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz
+after,4073,task_woken_dl,-22,22,load,1712,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4070,set_next_task_dl,-22,22,load,3042,0,False,47,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4067,balance_dl,-13,13,load,1259,0,False,254,1000000,R0 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4038,push_rt_tasks,-13,13,load,1713,0,False,10,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4072,migrate_task_rq_dl,-22,22,load,373,0,False,81,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4034,pull_rt_task,-13,13,load,1216,0,False,180,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4065,yield_task_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5385] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4036,move_queued_task_locked,-13,13,load,759,0,False,18,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4031,prio_changed_rt,-22,22,load,1268,0,False,35,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4030,switched_to_rt,-22,22,load,2998,0,False,45,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4025,task_woken_rt,-13,13,load,1739,0,False,73,1000000,R6 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4029,switched_from_rt,-22,22,load,1248,0,False,28,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4023,set_next_task_rt,-22,22,load,3037,0,False,49,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4009,push_rt_task,-13,13,load,1703,0,False,25,1000000,R6 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4008,rto_push_irq_work_func,-13,13,load,1819,0,False,63,1000000,"invalid access to memory, mem_size=32 off=32 size=4",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4020,balance_rt,-13,13,load,1259,0,False,243,1000000,R1 is ptr_list_head invalid negative access: off=-892,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3969,__sched_setscheduler,-22,22,load,2779,0,False,70,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3973,sched_dl_overflow,-22,22,load,638,0,False,51,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3967,set_user_nice,-22,22,load,1485,0,False,37,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3939,active_load_balance_cpu_stop,-22,22,load,1342,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3961,sched_balance_softirq,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'sched_balance_rq' [147] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3934,update_group_capacity,-13,13,load,339,0,False,34,1000000,pointer store: destination is not writable,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3896,select_task_rq_fair,-13,13,load,3600,0,False,70,1000000,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3903,task_dead_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5905] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3868,sched_cpu_dying,-13,13,load,1556,0,False,69,1000000,Possibly NULL pointer passed to trusted arg2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3890,yield_to_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3889,yield_task_fair,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5135] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3852,rt_mutex_setprio,-22,22,load,1086,0,False,31,1000000,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3865,sched_cpu_deactivate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [462] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3863,sched_cpu_activate,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_online' [459] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3859,cpuset_cpumask_can_shrink,-22,22,load,131,0,False,184,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3842,task_sched_runtime,-13,13,load,382,0,False,25,1000000,R7 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3831,__balance_push_cpu_stop,-22,22,load,1697,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3827,wake_up_new_task,-22,22,load,1683,0,False,23,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3820,wake_up_state,-13,13,load,2128,0,False,8,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3812,sched_ttwu_pending,-22,22,load,943,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3809,relax_compatible_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5782] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3808,force_compatible_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5336] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3803,wait_task_inactive,-22,22,load,573,0,False,52,1000000,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3778,default_wake_function,-13,13,load,2137,0,False,13,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3792,wake_up_q,-13,13,load,2160,0,False,12,1000000,pointer store: destination is not writable,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3801,deactivate_task,-13,13,load,300,0,False,22,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3800,dequeue_task,-13,13,load,294,0,False,16,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3799,enqueue_task,-13,13,load,295,0,False,17,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3767,__migrate_task,-13,13,load,900,0,False,49,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3773,___migrate_enable,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5072] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3772,migrate_enable,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5074] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3755,migration_cpu_stop,-13,13,load,2532,0,False,29,1000000,R1 type=scalar expected=fp,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3762,do_set_cpus_allowed,-13,13,load,866,0,False,14,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3756,move_queued_task,-22,22,load,789,0,False,86,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3754,push_cpu_stop,-22,22,load,840,0,False,2,1000000,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3753,__set_cpus_allowed_ptr_locked,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [4592] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3751,__set_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5070] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3744,sched_change_end,-13,13,load,660,0,False,9,1000000,R7 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3750,set_cpus_allowed_ptr,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5305] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3741,select_fallback_rq,-22,22,load,1256,0,False,261,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3743,sched_change_begin,-13,13,load,435,0,False,30,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3742,set_cpus_allowed_force,-13,13,load,957,0,False,33,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3739,activate_task,-13,13,load,304,0,False,25,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3738,ttwu_do_activate,-22,22,load,747,0,False,44,1000000,arg#1 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3729,try_to_wake_up,-22,22,load,2128,0,False,145,1000000,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3728,wake_up_process,-13,13,load,2126,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3736,select_task_rq,-13,13,load,1385,0,False,17,1000000,R1 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,3733,update_rq_clock,0,0,load,279,3,False,658,1000000,,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz
+after,4333,init_rootdomain,-22,22,load,1983,0,False,5,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4354,partition_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5288] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4332,init_defrootdomain,-22,22,load,1989,0,False,10,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4348,build_sched_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5184] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4316,swake_up_all_locked,-13,13,load,2169,0,False,14,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4346,sched_init_domains,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'set_rq_offline' [5210] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4315,complete_on_current_cpu,-13,13,load,2173,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4247,complete,-13,13,load,2173,0,False,7,1000000,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4248,complete_with_flags,-13,13,load,2173,0,False,42,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4246,complete_all,-13,13,load,2177,0,False,53,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4234,autoremove_wake_function,-13,13,load,2154,0,False,14,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4232,var_wake_function,-13,13,load,2200,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4212,swake_up_all,-13,13,load,2203,0,False,25,1000000,pointer store: destination is not writable,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4239,housekeeping_affine,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5309] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4211,swake_up_locked,-13,13,load,2153,0,False,16,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4210,swake_up_one,-13,13,load,2164,0,False,27,1000000,R6 is ptr_list_head invalid negative access: off=-8,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4195,wake_bit_function,-13,13,load,2235,0,False,24,1000000,R6 is ptr_wait_queue_entry invalid negative access: off=-24,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4189,woken_wake_function,-13,13,load,2142,0,False,19,1000000,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4167,__x64_sys_sched_setaffinity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5904] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4166,sched_setaffinity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5885] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4165,__sched_setaffinity,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern '__schedule' [5548] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4160,get_params,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5568] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4147,__x64_sys_nice,-22,22,load,1549,0,False,41,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4138,dl_task_offline_migration,-22,22,load,1318,0,False,193,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4140,dl_cpuset_cpumask_can_shrink,-22,22,load,122,0,False,175,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4137,inactive_task_timer,-13,13,load,750,0,False,11,1000000,R7 is ptr_hrtimer invalid negative access: off=-84,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4136,dl_task_timer,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'replenish_dl_entity' [320] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4134,__getparam_dl,-2,2,open,0,0,False,,,libbpf: failed to find BTF for extern 'enqueue_task_dl' [5334] section: -2,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4126,sched_init_dl_servers,-13,13,load,1032,0,False,8,1000000,R2 tried to subtract pointer from scalar,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4127,dl_server_apply_params,-22,22,load,588,0,False,56,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4097,push_dl_tasks,-22,22,load,1681,0,False,9,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4098,push_dl_task,-13,13,load,1669,0,False,24,1000000,R6 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4117,thread_group_cputime_adjusted,-22,22,load,691,0,False,16,1000000,arg#0 fixed memory cannot erase typed write authority,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4114,thread_group_cputime,-13,13,load,540,0,False,26,1000000,R7 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4081,switched_to_dl,-22,22,load,3218,0,False,60,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4080,switched_from_dl,-22,22,load,1603,0,False,60,1000000,R1 must be referenced or trusted,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4083,prio_changed_dl,-22,22,load,1257,0,False,33,1000000,callback function not static,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz
+after,4095,pull_dl_task,-13,13,load,1197,0,False,158,1000000,R0 invalid mem access 'scalar',results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz

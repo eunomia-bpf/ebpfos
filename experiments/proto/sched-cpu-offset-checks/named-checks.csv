@@ -1,0 +1,172 @@
+arm,load_id,raw,function,raw_function,subprogram,verdict,message,instruction
+before,4073,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,task_woken_dl,__wk_btf_7461736b5f776f6b656e5f646c,1,rejected,arg#0 fixed memory cannot erase typed write authority,37
+before,4070,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,set_next_task_dl,__wk_btf_7365745f6e6578745f7461736b5f646c,1,rejected,callback function not static,50
+before,4067,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,balance_dl,__wk_btf_62616c616e63655f646c,1,admitted,,
+before,4067,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,__ebpfos_read_64_a8.1,__wk_btf_5f5f656270666f735f726561645f36345f61382e31,2,admitted,,
+before,4067,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,admitted,,
+before,4067,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,__ebpfos_read_32_a4,__wk_btf_5f5f656270666f735f726561645f33325f6134,4,admitted,,
+before,4067,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,pull_dl_task,__wk_btf_70756c6c5f646c5f7461736b,5,rejected,R0 invalid mem access 'scalar',184
+before,4072,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,migrate_task_rq_dl,__wk_btf_6d6967726174655f7461736b5f72715f646c,1,rejected,R1 must be referenced or trusted,84
+before,4038,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,push_rt_tasks,__wk_btf_707573685f72745f7461736b73,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",10
+before,4034,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,pull_rt_task,__wk_btf_70756c6c5f72745f7461736b,1,rejected,R1 is ptr_list_head invalid negative access: off=-892,134
+before,4036,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,move_queued_task_locked,__wk_btf_6d6f76655f7175657565645f7461736b5f6c6f636b6564,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19
+before,4031,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,prio_changed_rt,__wk_btf_7072696f5f6368616e6765645f7274,1,rejected,callback function not static,39
+before,4030,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,switched_to_rt,__wk_btf_73776974636865645f746f5f7274,1,rejected,callback function not static,45
+before,4025,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,task_woken_rt,__wk_btf_7461736b5f776f6b656e5f7274,1,admitted,,
+before,4025,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,push_rt_task,__wk_btf_707573685f72745f7461736b,2,rejected,R6 invalid mem access 'scalar',58
+before,4029,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,switched_from_rt,__wk_btf_73776974636865645f66726f6d5f7274,1,rejected,callback function not static,29
+before,4023,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,set_next_task_rt,__wk_btf_7365745f6e6578745f7461736b5f7274,1,rejected,callback function not static,52
+before,4020,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,balance_rt,__wk_btf_62616c616e63655f7274,1,admitted,,
+before,4020,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,pull_rt_task,__wk_btf_70756c6c5f72745f7461736b,2,rejected,R1 is ptr_list_head invalid negative access: off=-892,174
+before,4009,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,push_rt_task,__wk_btf_707573685f72745f7461736b,1,rejected,R6 invalid mem access 'scalar',26
+before,4008,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,rto_push_irq_work_func,__wk_btf_72746f5f707573685f6972715f776f726b5f66756e63,1,rejected,"invalid access to memory, mem_size=32 off=32 size=4",61
+before,3969,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,__sched_setscheduler,__wk_btf_5f5f73636865645f7365747363686564756c6572,1,rejected,R1 must be referenced or trusted,111
+before,3973,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,sched_dl_overflow,__wk_btf_73636865645f646c5f6f766572666c6f77,1,rejected,R1 must be referenced or trusted,52
+before,3967,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,set_user_nice,__wk_btf_7365745f757365725f6e696365,1,rejected,arg#0 fixed memory cannot erase typed write authority,40
+before,3934,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,update_group_capacity,__wk_btf_7570646174655f67726f75705f6361706163697479,1,rejected,pointer store: destination is not writable,36
+before,3896,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,select_task_rq_fair,__wk_btf_73656c6563745f7461736b5f72715f66616972,1,rejected,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",74
+before,3868,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,sched_cpu_dying,__wk_btf_73636865645f6370755f6479696e67,1,rejected,Possibly NULL pointer passed to trusted arg2,87
+before,3852,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,rt_mutex_setprio,__wk_btf_72745f6d757465785f7365747072696f,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),30
+before,3859,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,cpuset_cpumask_can_shrink,__wk_btf_6370757365745f6370756d61736b5f63616e5f736872696e6b,1,admitted,,
+before,3859,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,dl_cpuset_cpumask_can_shrink,__wk_btf_646c5f6370757365745f6370756d61736b5f63616e5f736872696e6b,2,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,117
+before,3842,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,task_sched_runtime,__wk_btf_7461736b5f73636865645f72756e74696d65,1,rejected,R7 invalid mem access 'scalar',22
+before,3820,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,wake_up_state,__wk_btf_77616b655f75705f7374617465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",8
+before,3827,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,wake_up_new_task,__wk_btf_77616b655f75705f6e65775f7461736b,1,rejected,arg#0 fixed memory cannot erase typed write authority,22
+before,3803,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,wait_task_inactive,__wk_btf_776169745f7461736b5f696e616374697665,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),46
+before,3801,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,deactivate_task,__wk_btf_646561637469766174655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",23
+before,3792,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,wake_up_q,__wk_btf_77616b655f75705f71,1,rejected,pointer store: destination is not writable,11
+before,3778,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,default_wake_function,__wk_btf_64656661756c745f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+before,3800,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,dequeue_task,__wk_btf_646571756575655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",18
+before,3799,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,enqueue_task,__wk_btf_656e71756575655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19
+before,3767,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,__migrate_task,__wk_btf_5f5f6d6967726174655f7461736b,1,rejected,R1 invalid mem access 'scalar',96
+before,3755,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,migration_cpu_stop,__wk_btf_6d6967726174696f6e5f6370755f73746f70,1,rejected,R1 type=scalar expected=fp,30
+before,3762,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,do_set_cpus_allowed,__wk_btf_646f5f7365745f637075735f616c6c6f776564,1,rejected,R1 invalid mem access 'scalar',15
+before,3756,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,move_queued_task,__wk_btf_6d6f76655f7175657565645f7461736b,1,rejected,arg#1 fixed memory cannot erase typed write authority,90
+before,3744,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,sched_change_end,__wk_btf_73636865645f6368616e67655f656e64,1,rejected,R7 invalid mem access 'scalar',9
+before,3743,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,sched_change_begin,__wk_btf_73636865645f6368616e67655f626567696e,1,rejected,R1 invalid mem access 'scalar',32
+before,3742,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,set_cpus_allowed_force,__wk_btf_7365745f637075735f616c6c6f7765645f666f726365,1,rejected,R1 invalid mem access 'scalar',34
+before,3741,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,select_fallback_rq,__wk_btf_73656c6563745f66616c6c6261636b5f7271,1,rejected,R1 must be referenced or trusted,303
+before,3739,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,activate_task,__wk_btf_61637469766174655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",26
+before,3738,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,ttwu_do_activate,__wk_btf_747477755f646f5f6163746976617465,1,rejected,arg#1 fixed memory cannot erase typed write authority,61
+before,3729,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,try_to_wake_up,__wk_btf_7472795f746f5f77616b655f7570,1,rejected,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),64
+before,3728,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,wake_up_process,__wk_btf_77616b655f75705f70726f63657373,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+before,3736,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,select_task_rq,__wk_btf_73656c6563745f7461736b5f7271,1,rejected,R1 invalid mem access 'scalar',66
+before,3733,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/0.tar.gz,update_rq_clock,__wk_btf_7570646174655f72715f636c6f636b,1,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,100
+before,4333,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,1,rejected,callback function not static,5
+before,4332,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,init_defrootdomain,__wk_btf_696e69745f646566726f6f74646f6d61696e,1,admitted,,
+before,4332,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,2,rejected,callback function not static,11
+before,4316,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_all_locked,__wk_btf_7377616b655f75705f616c6c5f6c6f636b6564,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",14
+before,4315,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,complete_on_current_cpu,__wk_btf_636f6d706c6574655f6f6e5f63757272656e745f637075,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+before,4248,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,complete_with_flags,__wk_btf_636f6d706c6574655f776974685f666c616773,1,admitted,,
+before,4248,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,36
+before,4247,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,complete,__wk_btf_636f6d706c657465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+before,4246,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,complete_all,__wk_btf_636f6d706c6574655f616c6c,1,admitted,,
+before,4246,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,39
+before,4234,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,autoremove_wake_function,__wk_btf_6175746f72656d6f76655f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+before,4232,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,var_wake_function,__wk_btf_7661725f77616b655f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+before,4212,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_all,__wk_btf_7377616b655f75705f616c6c,1,rejected,pointer store: destination is not writable,25
+before,4211,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,1,rejected,R6 is ptr_list_head invalid negative access: off=-8,17
+before,4210,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_one,__wk_btf_7377616b655f75705f6f6e65,1,admitted,,
+before,4210,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,27
+before,4195,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,wake_bit_function,__wk_btf_77616b655f6269745f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+before,4189,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,woken_wake_function,__wk_btf_776f6b656e5f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",21
+before,4147,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,__x64_sys_nice,__wk_btf_5f5f7836345f7379735f6e696365,1,rejected,R1 must be referenced or trusted,45
+before,4138,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,dl_task_offline_migration,__wk_btf_646c5f7461736b5f6f66666c696e655f6d6967726174696f6e,1,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,156
+before,4140,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,dl_cpuset_cpumask_can_shrink,__wk_btf_646c5f6370757365745f6370756d61736b5f63616e5f736872696e6b,1,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,109
+before,4137,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,inactive_task_timer,__wk_btf_696e6163746976655f7461736b5f74696d6572,1,rejected,R7 is ptr_hrtimer invalid negative access: off=-84,10
+before,4127,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,dl_server_apply_params,__wk_btf_646c5f7365727665725f6170706c795f706172616d73,1,rejected,R1 must be referenced or trusted,60
+before,4126,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,sched_init_dl_servers,__wk_btf_73636865645f696e69745f646c5f73657276657273,1,rejected,R2 tried to subtract pointer from scalar,8
+before,4098,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,push_dl_task,__wk_btf_707573685f646c5f7461736b,1,rejected,R6 invalid mem access 'scalar',24
+before,4097,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,push_dl_tasks,__wk_btf_707573685f646c5f7461736b73,1,rejected,arg#0 fixed memory cannot erase typed write authority,9
+before,4117,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,thread_group_cputime_adjusted,__wk_btf_7468726561645f67726f75705f63707574696d655f61646a7573746564,1,rejected,arg#0 fixed memory cannot erase typed write authority,17
+before,4114,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,thread_group_cputime,__wk_btf_7468726561645f67726f75705f63707574696d65,1,rejected,R7 invalid mem access 'scalar',29
+before,4081,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,switched_to_dl,__wk_btf_73776974636865645f746f5f646c,1,rejected,callback function not static,73
+before,4083,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,prio_changed_dl,__wk_btf_7072696f5f6368616e6765645f646c,1,rejected,callback function not static,35
+before,4080,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,switched_from_dl,__wk_btf_73776974636865645f66726f6d5f646c,1,rejected,R1 must be referenced or trusted,61
+before,4095,results/proto-sched-cpu-offset-checks-20261016-01/before/kvm/1.tar.gz,pull_dl_task,__wk_btf_70756c6c5f646c5f7461736b,1,rejected,R0 invalid mem access 'scalar',113
+after,4073,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,task_woken_dl,__wk_btf_7461736b5f776f6b656e5f646c,1,rejected,arg#0 fixed memory cannot erase typed write authority,37
+after,4070,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,set_next_task_dl,__wk_btf_7365745f6e6578745f7461736b5f646c,1,rejected,callback function not static,50
+after,4067,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,balance_dl,__wk_btf_62616c616e63655f646c,1,admitted,,
+after,4067,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_64_a8.1,__wk_btf_5f5f656270666f735f726561645f36345f61382e31,2,admitted,,
+after,4067,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,admitted,,
+after,4067,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,__ebpfos_read_32_a4,__wk_btf_5f5f656270666f735f726561645f33325f6134,4,admitted,,
+after,4067,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,pull_dl_task,__wk_btf_70756c6c5f646c5f7461736b,5,rejected,R0 invalid mem access 'scalar',184
+after,4038,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,push_rt_tasks,__wk_btf_707573685f72745f7461736b73,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",10
+after,4072,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,migrate_task_rq_dl,__wk_btf_6d6967726174655f7461736b5f72715f646c,1,rejected,R1 must be referenced or trusted,84
+after,4034,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,pull_rt_task,__wk_btf_70756c6c5f72745f7461736b,1,rejected,R1 is ptr_list_head invalid negative access: off=-892,134
+after,4036,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,move_queued_task_locked,__wk_btf_6d6f76655f7175657565645f7461736b5f6c6f636b6564,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19
+after,4031,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,prio_changed_rt,__wk_btf_7072696f5f6368616e6765645f7274,1,rejected,callback function not static,39
+after,4030,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,switched_to_rt,__wk_btf_73776974636865645f746f5f7274,1,rejected,callback function not static,45
+after,4025,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,task_woken_rt,__wk_btf_7461736b5f776f6b656e5f7274,1,admitted,,
+after,4025,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,push_rt_task,__wk_btf_707573685f72745f7461736b,2,rejected,R6 invalid mem access 'scalar',58
+after,4029,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,switched_from_rt,__wk_btf_73776974636865645f66726f6d5f7274,1,rejected,callback function not static,29
+after,4023,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,set_next_task_rt,__wk_btf_7365745f6e6578745f7461736b5f7274,1,rejected,callback function not static,52
+after,4009,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,push_rt_task,__wk_btf_707573685f72745f7461736b,1,rejected,R6 invalid mem access 'scalar',26
+after,4008,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,rto_push_irq_work_func,__wk_btf_72746f5f707573685f6972715f776f726b5f66756e63,1,rejected,"invalid access to memory, mem_size=32 off=32 size=4",61
+after,4020,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,balance_rt,__wk_btf_62616c616e63655f7274,1,admitted,,
+after,4020,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,pull_rt_task,__wk_btf_70756c6c5f72745f7461736b,2,rejected,R1 is ptr_list_head invalid negative access: off=-892,174
+after,3969,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,__sched_setscheduler,__wk_btf_5f5f73636865645f7365747363686564756c6572,1,rejected,R1 must be referenced or trusted,111
+after,3973,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,sched_dl_overflow,__wk_btf_73636865645f646c5f6f766572666c6f77,1,rejected,R1 must be referenced or trusted,52
+after,3967,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,set_user_nice,__wk_btf_7365745f757365725f6e696365,1,rejected,arg#0 fixed memory cannot erase typed write authority,40
+after,3934,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,update_group_capacity,__wk_btf_7570646174655f67726f75705f6361706163697479,1,rejected,pointer store: destination is not writable,37
+after,3896,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,select_task_rq_fair,__wk_btf_73656c6563745f7461736b5f72715f66616972,1,rejected,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",75
+after,3868,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,sched_cpu_dying,__wk_btf_73636865645f6370755f6479696e67,1,rejected,Possibly NULL pointer passed to trusted arg2,87
+after,3852,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,rt_mutex_setprio,__wk_btf_72745f6d757465785f7365747072696f,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),30
+after,3859,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,cpuset_cpumask_can_shrink,__wk_btf_6370757365745f6370756d61736b5f63616e5f736872696e6b,1,admitted,,
+after,3859,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,dl_cpuset_cpumask_can_shrink,__wk_btf_646c5f6370757365745f6370756d61736b5f63616e5f736872696e6b,2,rejected,R1 must be referenced or trusted,169
+after,3842,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,task_sched_runtime,__wk_btf_7461736b5f73636865645f72756e74696d65,1,rejected,R7 invalid mem access 'scalar',22
+after,3827,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,wake_up_new_task,__wk_btf_77616b655f75705f6e65775f7461736b,1,rejected,arg#0 fixed memory cannot erase typed write authority,22
+after,3820,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,wake_up_state,__wk_btf_77616b655f75705f7374617465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",8
+after,3803,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,wait_task_inactive,__wk_btf_776169745f7461736b5f696e616374697665,1,rejected,Caller passes invalid args into func#3 ('__wk_btf_7570646174655f72715f636c6f636b'),46
+after,3778,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,default_wake_function,__wk_btf_64656661756c745f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+after,3792,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,wake_up_q,__wk_btf_77616b655f75705f71,1,rejected,pointer store: destination is not writable,11
+after,3801,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,deactivate_task,__wk_btf_646561637469766174655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",23
+after,3800,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,dequeue_task,__wk_btf_646571756575655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",18
+after,3799,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,enqueue_task,__wk_btf_656e71756575655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19
+after,3767,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,__migrate_task,__wk_btf_5f5f6d6967726174655f7461736b,1,rejected,R1 invalid mem access 'scalar',96
+after,3755,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,migration_cpu_stop,__wk_btf_6d6967726174696f6e5f6370755f73746f70,1,rejected,R1 type=scalar expected=fp,30
+after,3762,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,do_set_cpus_allowed,__wk_btf_646f5f7365745f637075735f616c6c6f776564,1,rejected,R1 invalid mem access 'scalar',15
+after,3756,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,move_queued_task,__wk_btf_6d6f76655f7175657565645f7461736b,1,rejected,arg#1 fixed memory cannot erase typed write authority,90
+after,3744,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,sched_change_end,__wk_btf_73636865645f6368616e67655f656e64,1,rejected,R7 invalid mem access 'scalar',9
+after,3741,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,select_fallback_rq,__wk_btf_73656c6563745f66616c6c6261636b5f7271,1,rejected,R1 must be referenced or trusted,303
+after,3743,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,sched_change_begin,__wk_btf_73636865645f6368616e67655f626567696e,1,rejected,R1 invalid mem access 'scalar',32
+after,3742,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,set_cpus_allowed_force,__wk_btf_7365745f637075735f616c6c6f7765645f666f726365,1,rejected,R1 invalid mem access 'scalar',34
+after,3739,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,activate_task,__wk_btf_61637469766174655f7461736b,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",26
+after,3738,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,ttwu_do_activate,__wk_btf_747477755f646f5f6163746976617465,1,rejected,arg#1 fixed memory cannot erase typed write authority,61
+after,3729,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,try_to_wake_up,__wk_btf_7472795f746f5f77616b655f7570,1,rejected,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),64
+after,3728,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,wake_up_process,__wk_btf_77616b655f75705f70726f63657373,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+after,3736,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,select_task_rq,__wk_btf_73656c6563745f7461736b5f7271,1,rejected,R1 invalid mem access 'scalar',66
+after,3733,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,update_rq_clock,__wk_btf_7570646174655f72715f636c6f636b,1,admitted,,
+after,3733,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/0.tar.gz,sched_clock_cpu,__wk_btf_73636865645f636c6f636b5f637075,2,admitted,,
+after,4333,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,1,rejected,callback function not static,5
+after,4332,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,init_defrootdomain,__wk_btf_696e69745f646566726f6f74646f6d61696e,1,admitted,,
+after,4332,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,init_rootdomain,__wk_btf_696e69745f726f6f74646f6d61696e,2,rejected,callback function not static,11
+after,4316,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_all_locked,__wk_btf_7377616b655f75705f616c6c5f6c6f636b6564,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",14
+after,4315,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,complete_on_current_cpu,__wk_btf_636f6d706c6574655f6f6e5f63757272656e745f637075,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+after,4247,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,complete,__wk_btf_636f6d706c657465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+after,4248,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,complete_with_flags,__wk_btf_636f6d706c6574655f776974685f666c616773,1,admitted,,
+after,4248,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,36
+after,4246,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,complete_all,__wk_btf_636f6d706c6574655f616c6c,1,admitted,,
+after,4246,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,39
+after,4234,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,autoremove_wake_function,__wk_btf_6175746f72656d6f76655f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+after,4232,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,var_wake_function,__wk_btf_7661725f77616b655f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+after,4212,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_all,__wk_btf_7377616b655f75705f616c6c,1,rejected,pointer store: destination is not writable,25
+after,4211,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,1,rejected,R6 is ptr_list_head invalid negative access: off=-8,17
+after,4210,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_one,__wk_btf_7377616b655f75705f6f6e65,1,admitted,,
+after,4210,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,27
+after,4195,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,wake_bit_function,__wk_btf_77616b655f6269745f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+after,4189,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,woken_wake_function,__wk_btf_776f6b656e5f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",21
+after,4147,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,__x64_sys_nice,__wk_btf_5f5f7836345f7379735f6e696365,1,rejected,R1 must be referenced or trusted,45
+after,4138,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,dl_task_offline_migration,__wk_btf_646c5f7461736b5f6f66666c696e655f6d6967726174696f6e,1,rejected,R1 must be referenced or trusted,164
+after,4140,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,dl_cpuset_cpumask_can_shrink,__wk_btf_646c5f6370757365745f6370756d61736b5f63616e5f736872696e6b,1,rejected,R1 must be referenced or trusted,161
+after,4137,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,inactive_task_timer,__wk_btf_696e6163746976655f7461736b5f74696d6572,1,rejected,R7 is ptr_hrtimer invalid negative access: off=-84,10
+after,4126,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,sched_init_dl_servers,__wk_btf_73636865645f696e69745f646c5f73657276657273,1,rejected,R2 tried to subtract pointer from scalar,8
+after,4127,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,dl_server_apply_params,__wk_btf_646c5f7365727665725f6170706c795f706172616d73,1,rejected,R1 must be referenced or trusted,59
+after,4097,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,push_dl_tasks,__wk_btf_707573685f646c5f7461736b73,1,rejected,arg#0 fixed memory cannot erase typed write authority,9
+after,4098,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,push_dl_task,__wk_btf_707573685f646c5f7461736b,1,rejected,R6 invalid mem access 'scalar',24
+after,4117,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,thread_group_cputime_adjusted,__wk_btf_7468726561645f67726f75705f63707574696d655f61646a7573746564,1,rejected,arg#0 fixed memory cannot erase typed write authority,17
+after,4114,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,thread_group_cputime,__wk_btf_7468726561645f67726f75705f63707574696d65,1,rejected,R7 invalid mem access 'scalar',29
+after,4081,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,switched_to_dl,__wk_btf_73776974636865645f746f5f646c,1,rejected,callback function not static,73
+after,4080,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,switched_from_dl,__wk_btf_73776974636865645f66726f6d5f646c,1,rejected,R1 must be referenced or trusted,61
+after,4083,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,prio_changed_dl,__wk_btf_7072696f5f6368616e6765645f646c,1,rejected,callback function not static,35
+after,4095,results/proto-sched-cpu-offset-checks-20261016-01/after/kvm/1.tar.gz,pull_dl_task,__wk_btf_70756c6c5f646c5f7461736b,1,rejected,R0 invalid mem access 'scalar',113

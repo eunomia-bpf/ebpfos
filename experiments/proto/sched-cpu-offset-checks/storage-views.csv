@@ -1,0 +1,2 @@
+cpu_table_btf_variable,cpu_table_bytes,root_btf_variable,root_btf_type,root_btf_bytes,source_root_type,source_root_description_bytes,scope
+31802,64,31803,31811,159040,%__percpu_layout = type {},159040,host readback of frozen source and actual image BTF; no pointer capability inferred

@@ -1,0 +1,3 @@
+stage,failure,fix,scope
+host shape previews,full record comparison and then LLVM allocation-size comparison exclude the section-root placeholder,match existing byte-extent description to actual image; pass the named template to the standard helper; no pointer annotations,three zero-match diagnostic previews; no KVM
+cost host build,DILocation lacked its declaring DebugInfoMetadata header,include the declaring header,host compilation stopped; no stale binary or KVM used

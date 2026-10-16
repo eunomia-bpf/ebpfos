@@ -1,0 +1,13 @@
+program,function,bpf_slots,jit_bytes,x86_instructions,bpf_calls,bpf_direct_calls,bpf_stack_stores,bpf_byte_loads,x86_conditional_branches,jit_sha256
+proof_short,proof_short,25,126,42,4,2,0,0,3,177b4942fee29ed06e2e8b3265c3a8c5962169d5d754efec6b1974c3d378a28c
+proof_short,cpu_before,10,91,25,1,0,0,0,2,5723ae2526354b16d65003c5bff56f94262cdda1adb04e8f407406fafc5fb49e
+checked_short,checked_short,25,126,42,4,2,0,0,3,0d2b6d264f21e166563773fd8f1a49d8581228ce6debf622b494b27bf509ffa4
+checked_short,cpu_after,13,105,29,1,0,0,0,3,62804352917adbf810dd305f2789596e9fbb10ab5c9af4d6c7795d2197db59f5
+twin_short,twin_short,25,126,42,4,2,0,0,3,14134b407ce39cf9b110e5b5a0d6a550fba146747a9a7b898082c4d38c2f68b0
+twin_short,cpu_before_twin,10,91,25,1,0,0,0,2,37377b39f20ce35945820b9cfac7b361bcd6a9530d1119e6fe2b5eeb7d4642f2
+proof_long,proof_long,25,126,42,4,2,0,0,3,42515ae50980f720500ef5fb4de25a497a41279636a3f2d720e9521d2a65f32b
+proof_long,cpu_before,10,91,25,1,0,0,0,2,39fd901d870dc0ada21c11b5530c8f71a2c8aa23baa80e8546ca8ee6e23c32cc
+checked_long,checked_long,25,126,42,4,2,0,0,3,168b1cfb3d9188a96ce2ddf9b598f694bec46ceb83200184b975c8f7df17ee3f
+checked_long,cpu_after,13,105,29,1,0,0,0,3,e7821c98252f5be9b87ed35cb45cf76e637e08b4a526c7081ec10ec2e7a7d997
+twin_long,twin_long,25,126,42,4,2,0,0,3,949fee12f5a3f12f64583bc8b0efae44842cb75956105ebd4f7ff65564642c62
+twin_long,cpu_before_twin,10,91,25,1,0,0,0,2,52d134d3e2604dd099699b91be7265e3fe8b69d03a8eb112a2e2b81e1c577f76

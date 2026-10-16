@@ -1,0 +1,3 @@
+unit,function,btf_id,offset,size,already_in_common,installed,scope
+select_task_rq_fair,select_task_rq_fair,65894,8,4,False,False,host compiler diagnostic only; load permissions unchanged
+update_group_capacity,update_group_capacity,31811,155784,8,False,False,host compiler diagnostic only; load permissions unchanged

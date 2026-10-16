@@ -1,0 +1,7 @@
+program,x86_instructions,helper_call_relocations,jit_without_helper_call_relocation_sha256,scope
+proof_short,25,1,5098c3d6aab1525a42f367ad27e62de80afe19489b119eee5ed98f4be455fa6e,exact instruction table retains original displacement; BPF comparison uses exact bytes
+checked_short,29,1,bbabc7e2ede011ebd2363c7ecaa3a1e74b2a3adf658aab53d6ba95b8f285bcaa,exact instruction table retains original displacement; BPF comparison uses exact bytes
+twin_short,25,1,5098c3d6aab1525a42f367ad27e62de80afe19489b119eee5ed98f4be455fa6e,exact instruction table retains original displacement; BPF comparison uses exact bytes
+proof_long,25,1,5098c3d6aab1525a42f367ad27e62de80afe19489b119eee5ed98f4be455fa6e,exact instruction table retains original displacement; BPF comparison uses exact bytes
+checked_long,29,1,bbabc7e2ede011ebd2363c7ecaa3a1e74b2a3adf658aab53d6ba95b8f285bcaa,exact instruction table retains original displacement; BPF comparison uses exact bytes
+twin_long,25,1,5098c3d6aab1525a42f367ad27e62de80afe19489b119eee5ed98f4be455fa6e,exact instruction table retains original displacement; BPF comparison uses exact bytes

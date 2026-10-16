@@ -1,0 +1,16 @@
+case,checks,scope
+direct,2,host compiler shape; no execution or admission
+zero_extend,2,host compiler shape; no execution or admission
+volatile_offset,0,host compiler shape; no execution or admission
+atomic_offset,0,host compiler shape; no execution or admission
+wrong_extent,0,host compiler shape; no execution or admission
+nonzero_base,0,host compiler shape; no execution or admission
+unknown_table,0,host compiler shape; no execution or admission
+arbitrary_offset,0,host compiler shape; no execution or admission
+outside_area,0,host compiler shape; no execution or admission
+unknown_root,0,host compiler shape; no execution or admission
+phi_same,2,host compiler shape; no execution or admission
+phi_different,0,host compiler shape; no execution or admission
+select_same,2,host compiler shape; no execution or admission
+select_different,0,host compiler shape; no execution or admission
+repeat identity,0,host compiler shape

@@ -1,0 +1,17 @@
+id,unit,cpu_count,failure,field_offset,function,guards,helper
+3896,select_task_rq_fair,8,integer -ERANGE/-EFAULT bits,93312,select_task_rq_fair,2,153
+3896,select_task_rq_fair,8,integer -ERANGE/-EFAULT bits,93264,select_task_rq_fair,2,153
+3896,select_task_rq_fair,8,integer -ERANGE/-EFAULT bits,93288,select_task_rq_fair,2,153
+3896,select_task_rq_fair,8,integer -ERANGE/-EFAULT bits,93276,select_task_rq_fair,2,153
+3896,select_task_rq_fair,8,integer -ERANGE/-EFAULT bits,93288,select_task_rq_fair,2,153
+3973,sched_dl_overflow,8,integer -ERANGE/-EFAULT bits,155776,sched_dl_overflow,2,153
+3973,sched_dl_overflow,8,integer -ERANGE/-EFAULT bits,155776,sched_dl_overflow,2,153
+3733,update_rq_clock,8,existing terminal operation,93216,update_rq_clock,2,153
+4127,dl_server_apply_params,8,integer -ERANGE/-EFAULT bits,155776,dl_server_apply_params,2,153
+4127,dl_server_apply_params,8,integer -ERANGE/-EFAULT bits,155776,dl_server_apply_params,2,153
+4140,dl_cpuset_cpumask_can_shrink,8,integer -ERANGE/-EFAULT bits,155776,dl_cpuset_cpumask_can_shrink,2,153
+3934,update_group_capacity,8,existing terminal operation,149400,update_group_capacity,2,153
+3934,update_group_capacity,8,existing terminal operation,155776,update_group_capacity,2,153
+3934,update_group_capacity,8,existing terminal operation,155776,update_group_capacity,2,153
+3934,update_group_capacity,8,existing terminal operation,155776,update_group_capacity,2,153
+4138,dl_task_offline_migration,8,existing terminal operation,155776,dl_task_offline_migration,2,153

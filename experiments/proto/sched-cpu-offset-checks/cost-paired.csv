@@ -1,0 +1,19 @@
+copy,count,arm,reference,pairs,median_added_ns,p95_added_ns,p99_added_ns,scope
+0,128,checked,proof,63,-0.625,-0.546875,-0.46875,paired call-window averages; timer and placement retained
+0,128,twin,proof,63,-0.625,-0.546875,-0.546875,paired call-window averages; timer and placement retained
+0,128,checked,twin,63,0.0,0.078125,0.078125,paired call-window averages; timer and placement retained
+0,1024,checked,proof,63,0.302734375,0.3125,0.33203125,paired call-window averages; timer and placement retained
+0,1024,twin,proof,63,0.60546875,0.615234375,0.6162109375,paired call-window averages; timer and placement retained
+0,1024,checked,twin,63,-0.302734375,-0.29296875,0.05859375,paired call-window averages; timer and placement retained
+1,128,checked,proof,63,0.625,0.625,0.6328125,paired call-window averages; timer and placement retained
+1,128,twin,proof,63,0.3125,0.3125,0.390625,paired call-window averages; timer and placement retained
+1,128,checked,twin,63,0.3125,0.3125,0.3203125,paired call-window averages; timer and placement retained
+1,1024,checked,proof,63,0.60546875,0.615234375,0.615234375,paired call-window averages; timer and placement retained
+1,1024,twin,proof,63,1.2109375,1.2216796875,8.7607421875,paired call-window averages; timer and placement retained
+1,1024,checked,twin,63,-0.60546875,-0.595703125,-0.5947265625,paired call-window averages; timer and placement retained
+2,128,checked,proof,63,0.625,0.625,0.625,paired call-window averages; timer and placement retained
+2,128,twin,proof,63,0.3125,0.3125,0.3125,paired call-window averages; timer and placement retained
+2,128,checked,twin,63,0.3125,0.390625,0.390625,paired call-window averages; timer and placement retained
+2,1024,checked,proof,63,1.50390625,1.5234375,22.7548828125,paired call-window averages; timer and placement retained
+2,1024,twin,proof,63,0.302734375,0.3125,0.3125,paired call-window averages; timer and placement retained
+2,1024,checked,twin,63,1.2099609375,1.220703125,22.4521484375,paired call-window averages; timer and placement retained
