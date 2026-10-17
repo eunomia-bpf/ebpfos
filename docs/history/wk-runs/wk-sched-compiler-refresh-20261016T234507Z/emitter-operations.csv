@@ -1,0 +1,11 @@
+metric,value
+cache_after_allocated_bytes,189999443968
+cache_max_bytes,200000000000
+collector_released_bytes,2018140160
+collector_bounded,True
+full_raw_directories,2
+scheduler_roots,827
+BusyBox_roots,1012
+active_guests_changed,0
+new_full_runs,0
+new_timing_samples,0

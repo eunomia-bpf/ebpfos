@@ -573,7 +573,7 @@ def measure(args):
         for path in [fields,scalar,sites]:packed(raw/(path.name+'.gz'),path.read_bytes())
         from terminal_authority import supplement as supplement_terminal_authority
         supplement_terminal_authority(runner,build,raw,rows.values(),jobs=args.jobs)
-        compiler={p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.suffix=='.so' or p.name in {'units','driver','loader','linker','compiled-calls','field-tool'})}
+        compiler={p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.suffix=='.so' or p.name in {'bpf-codegen','units','driver','loader','linker','compiled-calls','field-tool'})}
         if args.inventory_reader:compiler['inventory-reader']=runner.digest(args.inventory_reader)
         identity.update(compiler=compiler,source_key=key(dict(compiler=compiler,context=runner.CACHE.context)),lowering_stages=runner.stages(build,None,None))
         identity['input'].update({'image.bzImage':runner.CACHE.context['image'],'vmlinux.btf':runner.CACHE.context['btf']})
