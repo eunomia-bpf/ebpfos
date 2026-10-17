@@ -1,0 +1,349 @@
+member,line_in_preview,record,key,value
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,path,.build/sch-compiler-tools-20261017-13
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,files,16
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,logical_bytes,7873674
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,allocated_file_bytes,7901184
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,evidence_commit,7352252e09d384b1c2094c100a55defe897071e8
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,remote_contains_commit,1
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,full_crc_readbacks,2
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,all_file_contents_compared,1
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,raw_results_retained,1
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,stable_backend_retained,1
+sch-compiler-tools-20261017-13/retirement.json.gz,0,json,remaining_SCH_build_trees,0
+sch-compiler-tools-20261017-13/lesson-suffix.txt,5,observation,text,"The [SCH compiler-handoff check](../../experiments/sch-file-link/compiler-tools-20261017/analysis.md) finds that iterating only old artifact names silently drops an explicitly requested later `bpf-codegen`; the real selector falls back to `llc-18`. Restore the union of saved and explicitly requested artifacts, keeping the frozen pass recipe unchanged and recording a missing old tool hash as null. Two restoration controls and25 preparation-cache/nine pipeline controls pass. The paired host emission reproduces the existing488-byte sched_balance_rq object exactly, not a new current-WK admission or link. Current stack-record lowering and the backend still need coherent adoption together; do not credit35 new callers from the retained blocker count. Raw commands and corrected diagnostic attempts remain cited by the analysis."
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,.length,16
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[0].path,after/bpf-codegen
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[0].bytes,65112
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[0].allocated,65536
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[0].sha256,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[1].path,after/driver
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[1].bytes,2177368
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[1].allocated,2179072
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[1].sha256,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[2].path,after/sched_balance_rq.o
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[2].bytes,892944
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[2].allocated,897024
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[2].sha256,45ef02eb2dcdd0497d8058dda8b67361e60f179441c03e46ccedbefe3513b223
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[3].path,before/driver
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[3].bytes,2177368
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[3].allocated,2179072
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[3].sha256,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[4].path,compiler/bpf-codegen
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[4].bytes,65112
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[4].allocated,65536
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[4].sha256,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[5].path,sched_balance_rq.bc
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[5].bytes,1345304
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[5].allocated,1347584
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[5].sha256,99ff560f890aa9e0181b4a32c8caded7794d429ab07b7003dcc3bbec66639597
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[6].path,snapshot/compiler/driver.gz
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[6].bytes,991213
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[6].allocated,991232
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[6].sha256,40553acd36081d755991440518400e15dd0ed0387c60ec808c32e950a71520d5
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[7].path,snapshot/identity.json.gz
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[7].bytes,791
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[7].allocated,4096
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[7].sha256,5ede67a1db09530fffcffc50f58d961dd12bdff3e90a142aed051ef834adecdb
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[8].path,source-after/experiments/wk-whole-kernel/single_pass_benchmark.py
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[8].bytes,10657
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[8].allocated,12288
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[8].sha256,cfdf251b1bd4114373bde0b51944bd6191ddb0afba4edbdd07cb7eccc9adccd2
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[9].path,source-after/experiments/wk-whole-kernel/test_compiler_snapshot_tools.py
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[9].bytes,2726
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[9].allocated,4096
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[9].sha256,800b57f2f14476ea0366c5fbf136272d8aa5ed52e58bf22d786a912c5e2fe41d
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[10].path,source-after/tools/componentizer/whole_kernel/bpf_codegen.cpp
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[10].bytes,3313
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[10].allocated,4096
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[10].sha256,71879876df91f186d391e6a7c263704e505dad0c8bd4ccb07aee8fc25c4dbf8a
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[11].path,source-after/tools/componentizer/whole_kernel/bpf_spill_layout.h
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[11].bytes,3509
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[11].allocated,4096
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[11].sha256,1cab282eaf9ee6f2371a4b8972d8a8a31f0bc79298afbcba92b2a0e2b3e5ebd8
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[12].path,source-before/experiments/wk-whole-kernel/__pycache__/single_pass_benchmark.cpython-312.pyc
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[12].bytes,15127
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[12].allocated,16384
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[12].sha256,8643404282a7a72447afc56f9fd24cc606b0fde91df2448c575cfb3b4943f5b5
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[13].path,source-before/experiments/wk-whole-kernel/pipeline.py
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[13].bytes,5538
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[13].allocated,8192
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[13].sha256,fa0813b3457c41984b8645c7c55cf7564893d60c922542e650edf306a8af916c
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[14].path,source-before/experiments/wk-whole-kernel/run.py
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[14].bytes,107203
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[14].allocated,110592
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[14].sha256,5071234d0e9ce755352e3e851627dc20a53bb32aa4451b63009f8f7742825aa6
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[15].path,source-before/experiments/wk-whole-kernel/single_pass_benchmark.py
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[15].bytes,10389
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[15].allocated,12288
+sch-compiler-tools-20261017-13/retirement-inventory.json.gz,0,json,[15].sha256,ae507d5629704c9983413bf75f2f4902b4c9b419b4e270db47552e68d13f98e2
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,argv.length,3
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,argv[0],llvm-objdump-18
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,argv[1],-d
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-compiler-tools-20261017-13/after/sched_balance_rq.o
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,rc,0
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,stdout,
+sch-compiler-tools-20261017-13/after-disassembly.json.gz,0,json,stderr,
+sch-compiler-tools-20261017-13/driver-source.json.gz,0,json,source_archive,results/sch-table-prebind-20261017-12/inputs.zip
+sch-compiler-tools-20261017-13/driver-source.json.gz,0,json,actual_hash,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde
+sch-compiler-tools-20261017-13/driver-source.json.gz,0,json,WK_driver_hash,e8668c24a06d01ac68aaf48c5d3c5ac756dd22c49cb8db2277010157de223f0c
+sch-compiler-tools-20261017-13/driver-source.json.gz,0,json,scope,small restoration fixture; retained older driver is not the latest WK driver; never executed
+sch-compiler-tools-20261017-13/development-corrections.json.gz,0,json,scope,post-run description of stopped host diagnostic attempts; not new execution evidence
+sch-compiler-tools-20261017-13/development-corrections.json.gz,0,json,driver_fixture,initial assertion wrongly equated the older retained driver with WK221501; corrected fixture records both hashes and never executes driver
+sch-compiler-tools-20261017-13/development-corrections.json.gz,0,json,frame_parser,initial decimal-only regex parsed hexadecimal displacements as zero; corrected hexadecimal/decimal parser observes488 and exact historical ELF equality
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,source,results/wk-sched-compiler-refresh-20261016T221501Z/sched
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows.length,14
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].function,___task_rq_lock
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].verifier_instruction,52
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].verifier_message,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[0].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].function,_task_rq_lock
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].verifier_instruction,59
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].verifier_message,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[1].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].function,cpu_curr_snapshot
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].verifier_instruction,56
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].verifier_message,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[2].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].function,splice_balance_callbacks
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].verifier_instruction,16
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].verifier_message,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[3].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].function,__setscheduler_class
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].verifier_instruction,18
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].verifier_message,At subprogram exit the register R0 is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[4].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].function,pick_task_idle
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].verifier_instruction,12
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].verifier_message,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[5].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].function,idle_task
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].verifier_instruction,9
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].verifier_message,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[6].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].function,find_get_task
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].verifier_instruction,54
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].verifier_message,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[7].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].function,bit_waitqueue
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].verifier_instruction,30
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].verifier_message,At subprogram exit the register R0 is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[8].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].function,__var_waitqueue
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].verifier_instruction,21
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].verifier_message,At subprogram exit the register R0 is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[9].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].function,tl_smt_mask
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].verifier_instruction,14
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].verifier_message,At subprogram exit the register R0 is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[10].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].function,tl_cls_mask
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].verifier_instruction,14
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].verifier_message,At subprogram exit the register R0 is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[11].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].function,tl_mc_mask
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].verifier_instruction,14
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].verifier_message,At subprogram exit the register R0 is not a scalar value (ptr_)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[12].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].function,alloc_sched_domains
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].compiled,true
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].own_body_verdict,rejected
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].normalized_cause,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].verifier_instruction,9
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].verifier_message,At subprogram exit the register R0 is not a scalar value (scalar_or_null)
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].new_rule,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].new_links,0
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,rows[13].remaining_owner,P/V/RT return ABI; source caller-context checks remain
+sch-compiler-tools-20261017-13/pointer-return-review.json.gz,0,json,scope,retained WK verdict readback; no fresh loads and no pointer-return rule
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv.length,7
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-compiler-tools-20261017-13/after/bpf-codegen
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-compiler-tools-20261017-13/sched_balance_rq.bc
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[5],-o
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-compiler-tools-20261017-13/after/sched_balance_rq.o
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,rc,0
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,stdout,"bpf_natural_spills sched_balance_rq slots=22
+"
+sch-compiler-tools-20261017-13/after-codegen.json.gz,0,json,stderr,
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv.length,8
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[0],python3
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[1],-m
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[2],unittest
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[3],discover
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[4],-s
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[5],/workspaces/repository/experiments/wk-whole-kernel
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[6],-p
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,argv[7],test_compiler_snapshot_tools.py
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,rc,0
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,stdout,
+sch-compiler-tools-20261017-13/test_compiler_snapshot_tools.py.json.gz,0,json,stderr,"..
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+"
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv.length,8
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[0],python3
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[1],-m
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[2],unittest
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[3],discover
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[4],-s
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[5],/workspaces/repository/experiments/wk-whole-kernel
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[6],-p
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,argv[7],test_preparation_results.py
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,rc,0
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,stdout,
+sch-compiler-tools-20261017-13/test_preparation_results.py.json.gz,0,json,stderr,".........................
+----------------------------------------------------------------------
+Ran 25 tests in 0.179s
+
+OK
+"
+sch-compiler-tools-20261017-13/source-readback.json.gz,0,json,.length,2
+sch-compiler-tools-20261017-13/source-readback.json.gz,0,json,[0].path,compile/3931/codegen.gz
+sch-compiler-tools-20261017-13/source-readback.json.gz,0,json,[0].raw_sha256,17b630edb57155239a8d189a1ac4eb002b0ff849d3c6a7d32eb9a515e6975802
+sch-compiler-tools-20261017-13/source-readback.json.gz,0,json,[1].path,compile/3931/percpu-bounds.gz
+sch-compiler-tools-20261017-13/source-readback.json.gz,0,json,[1].raw_sha256,3713f18588132d9d157a16222fc1bc6080a022462629fb317158d7bf6cfa57a1
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,commit,557e69db63589c5ff7014dc0e07e4d4d3acba891
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,paths.length,4
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,paths[0],docs/implementation.md
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,paths[1],experiments/sch-file-link/compiler-tools-20261017/analysis.md
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,paths[2],experiments/sch-file-link/compiler-tools-20261017/handoff.csv
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,paths[3],experiments/sch-file-link/compiler-tools-20261017/retirement.csv
+sch-compiler-tools-20261017-13/publication-retirement.json.gz,0,json,result,"[main 557e69db6] SCH to WK: retain requested backend and retire checked compiler-handoff scratch
+ 4 files changed, 9 insertions(+), 1 deletion(-)
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/handoff.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/retirement.csv
+"
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv.length,7
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[0],/usr/bin/llc-18
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-compiler-tools-20261017-13/sched_balance_rq.bc
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[5],-o
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-compiler-tools-20261017-13/before/sched_balance_rq.o
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,rc,1
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,stdout,
+sch-compiler-tools-20261017-13/before-codegen.json.gz,0,json,stderr,"error: <unknown>:0:0: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+error: kernel-src/kernel/sched/fair.c:12113:25: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+error: kernel-src/kernel/sched/fair.c:0:0: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+error: kernel-src/kernel/sched/fair.c:12382:33: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+error: kernel-src/kernel/sched/fair.c:12383:24: in function sched_balance_rq i32 (ptr, ptr, i32, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,commit,7352252e09d384b1c2094c100a55defe897071e8
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths.length,13
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[0],docs/implementation.md
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[1],docs/lessons/frozen-compiler-header-layout.md
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[2],experiments/sch-file-link/compiler-tools-20261017/analysis.md
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[3],experiments/sch-file-link/compiler-tools-20261017/archives.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[4],experiments/sch-file-link/compiler-tools-20261017/controls.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[5],experiments/sch-file-link/compiler-tools-20261017/counts.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[6],experiments/sch-file-link/compiler-tools-20261017/files.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[7],experiments/sch-file-link/compiler-tools-20261017/inputs.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[8],experiments/sch-file-link/compiler-tools-20261017/pointer-return-review.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[9],experiments/sch-file-link/compiler-tools-20261017/restoration.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[10],experiments/sch-file-link/compiler-tools-20261017/wk-direct-blocker.csv
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[11],experiments/wk-whole-kernel/single_pass_benchmark.py
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,paths[12],experiments/wk-whole-kernel/test_compiler_snapshot_tools.py
+sch-compiler-tools-20261017-13/publication-rule.json.gz,0,json,result,"[main 7352252e0] SCH to WK/U/P/V/RT: restore explicitly requested new compiler tools; linked239 unchanged
+ 13 files changed, 195 insertions(+), 4 deletions(-)
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/analysis.md
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/archives.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/controls.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/counts.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/files.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/inputs.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/pointer-return-review.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/restoration.csv
+ create mode 100644 experiments/sch-file-link/compiler-tools-20261017/wk-direct-blocker.csv
+ create mode 100644 experiments/wk-whole-kernel/test_compiler_snapshot_tools.py
+"
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv.length,8
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[0],python3
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[1],-m
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[2],unittest
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[3],discover
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[4],-s
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[5],/workspaces/repository/experiments/wk-whole-kernel
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[6],-p
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,argv[7],test_pipeline.py
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,rc,0
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,stdout,
+sch-compiler-tools-20261017-13/test_pipeline.py.json.gz,0,json,stderr,".........
+----------------------------------------------------------------------
+Ran 9 tests in 0.014s
+
+OK
+"
+sch-compiler-tools-20261017-13:artifact-counts,0,json,regular_files,24
+sch-compiler-tools-20261017-13:artifact-counts,0,json,member_bytes,4473875
+sch-compiler-tools-20261017-13:artifact-counts,0,json,extensions..gz,17
+sch-compiler-tools-20261017-13:artifact-counts,0,json,extensions..txt,1
+sch-compiler-tools-20261017-13:artifact-counts,0,json,extensions..py,5
+sch-compiler-tools-20261017-13:artifact-counts,0,json,extensions..zip,1

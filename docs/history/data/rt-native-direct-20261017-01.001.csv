@@ -1,0 +1,1346 @@
+member,line_in_preview,record,key,value
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,.length,3
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[0].role,current native IR
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[0].path,/workspaces/repository/.build/sc-l1-refresh-20261016/native.bc
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[0].bytes,137516668
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[0].sha256,28c4e95e7d50b599b376de1ca0adfe3bd55a96e2981ce940a0019bfdd1dbcf7f
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[1].role,current registration
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[1].path,/workspaces/repository/.build/sc-l1-refresh-20261016/registration.def
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[1].bytes,791866
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[1].sha256,564bd70f4a80abfb5c54b56cde97135715cd54731e6dd4e55748bdbf25e8b7ae
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[2].role,refreshed native IR
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[2].path,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-next.bc
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[2].bytes,137689916
+rt-native-direct-20261017-01/native-inputs.json.gz,0,json,[2].sha256,74f76aed8342bdcdf727f252c716e1d5c7eda0300f1d41592fc4cd3ed4e1242c
+rt-native-direct-20261017-01/objtool.log.gz,24,observation,text,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o: warning: objtool: .eh_frame+0x4b44: data relocation to !ENDBR: bpf_selem_unlink_nofail+0x0
+rt-native-direct-20261017-01/objtool.log.gz,699,observation,text,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o: warning: objtool: .eh_frame+0xde328: data relocation to !ENDBR: alps_passthrough_mode_v2+0x0
+rt-native-direct-20261017-01/objtool.log.gz,707,observation,text,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o: warning: objtool: .eh_frame+0xde49c: data relocation to !ENDBR: alps_passthrough_mode_v3+0x0
+rt-native-direct-20261017-01/objtool.log.gz,911,observation,text,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o: warning: objtool: .eh_frame+0xe1208: data relocation to !ENDBR: tty_ldisc_failto+0x0
+rt-native-direct-20261017-01/objtool.log.gz,1432,observation,text,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o: warning: objtool: .eh_frame+0xe8964: data relocation to !ENDBR: __do_trace_mm_vmscan_kswapd_reclaim_fail+0x0
+rt-native-direct-20261017-01/build.json.gz,0,json,argv.length,9
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[0],clang++-18
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[1],-std=c++17
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[2],-O2
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[3],-I/usr/lib/llvm-18/include
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/source/tools/componentizer/native_set/inline_packet_entries.cpp
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[5],-L/usr/lib/llvm-18/lib
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[6],-lLLVM-18
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[7],-o
+rt-native-direct-20261017-01/build.json.gz,0,json,argv[8],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/inline-packet-entries
+rt-native-direct-20261017-01/build.json.gz,0,json,rc,0
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv.length,9
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[0],clang++-18
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[1],-std=c++17
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[2],-O2
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[3],-I/usr/lib/llvm-18/include
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/source/tools/componentizer/native_set/inline_packet_entries.cpp
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[5],-L/usr/lib/llvm-18/lib
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[6],-lLLVM-18
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[7],-o
+rt-native-direct-20261017-01/build-final.json.gz,0,json,argv[8],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/inline-packet-entries
+rt-native-direct-20261017-01/build-final.json.gz,0,json,rc,0
+rt-native-direct-20261017-01/class.json.gz,0,json,changed,33
+rt-native-direct-20261017-01/class.json.gz,0,json,entries.length,248
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[0].entry,__ebpfos_native_abi____slab_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[0].native_body,___slab_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[0].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[1].entry,__ebpfos_native_abi___do_trace_call_function_single_entry
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[1].native_body,__do_trace_call_function_single_entry
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[1].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[2].entry,__ebpfos_native_abi___do_trace_call_function_single_exit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[2].native_body,__do_trace_call_function_single_exit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[2].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[3].entry,__ebpfos_native_abi___do_trace_local_timer_entry
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[3].native_body,__do_trace_local_timer_entry
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[3].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[4].entry,__ebpfos_native_abi___do_trace_local_timer_exit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[4].native_body,__do_trace_local_timer_exit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[4].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[5].entry,__ebpfos_native_abi___kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[5].native_body,__kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[5].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[6].entry,__ebpfos_native_abi___mutex_unlock_slowpath
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[6].native_body,__mutex_unlock_slowpath
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[6].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[7].entry,__ebpfos_native_abi___set_pte_vaddr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[7].native_body,__set_pte_vaddr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[7].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[8].entry,__ebpfos_native_abi___sprint_symbol
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[8].native_body,__sprint_symbol
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[8].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[9].entry,__ebpfos_native_abi___static_call_transform
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[9].native_body,__static_call_transform
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[9].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[10].entry,__ebpfos_native_abi___tlb_remove_folio_pages_size
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[10].native_body,__tlb_remove_folio_pages_size
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[10].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[11].entry,__ebpfos_native_abi___vmap_pages_range_noflush
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[11].native_body,__vmap_pages_range_noflush
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[11].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[12].entry,__ebpfos_native_abi___wb_update_bandwidth
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[12].native_body,__wb_update_bandwidth
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[12].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[13].entry,__ebpfos_native_abi___xa_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[13].native_body,__xa_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[13].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[14].entry,__ebpfos_native_abi_alloc_from_pcs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[14].native_body,alloc_from_pcs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[14].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[15].entry,__ebpfos_native_abi_alloc_ucounts
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[15].native_body,alloc_ucounts
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[15].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[16].entry,__ebpfos_native_abi_can_align_down
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[16].native_body,can_align_down
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[16].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[17].entry,__ebpfos_native_abi_change_page_attr_set_clr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[17].native_body,change_page_attr_set_clr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[17].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[18].entry,__ebpfos_native_abi_choose_new_asid
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[18].native_body,choose_new_asid
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[18].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[19].entry,__ebpfos_native_abi_copy_from_vaddr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[19].native_body,copy_from_vaddr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[19].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[20].entry,__ebpfos_native_abi_copy_strings
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[20].native_body,copy_strings
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[20].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[21].entry,__ebpfos_native_abi_count
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[21].native_body,count
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[21].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[22].entry,__ebpfos_native_abi_cp_data_write
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[22].native_body,cp_data_write
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[22].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[23].entry,__ebpfos_native_abi_ct_kernel_exit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[23].native_body,ct_kernel_exit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[23].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[24].entry,__ebpfos_native_abi_do_brk_flags
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[24].native_body,do_brk_flags
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[24].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[25].entry,__ebpfos_native_abi_do_execveat_common
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[25].native_body,do_execveat_common
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[25].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[26].entry,__ebpfos_native_abi_do_getname
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[26].native_body,do_getname
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[26].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[27].entry,__ebpfos_native_abi_do_remap_pfn_range
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[27].native_body,do_remap_pfn_range
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[27].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[28].entry,__ebpfos_native_abi_do_sigaltstack
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[28].native_body,do_sigaltstack
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[28].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[29].entry,__ebpfos_native_abi_extract_entropy
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[29].native_body,extract_entropy
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[29].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[30].entry,__ebpfos_native_abi_fdget
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[30].native_body,fdget
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[30].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[31].entry,__ebpfos_native_abi_fdget_pos
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[31].native_body,fdget_pos
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[31].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[32].entry,__ebpfos_native_abi_fdget_raw
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[32].native_body,fdget_raw
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[32].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[33].entry,__ebpfos_native_abi_find_ucounts
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[33].native_body,find_ucounts
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[33].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[34].entry,__ebpfos_native_abi_finish_mkwrite_fault
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[34].native_body,finish_mkwrite_fault
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[34].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[35].entry,__ebpfos_native_abi_folio_pte_batch
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[35].native_body,folio_pte_batch
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[35].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[36].entry,__ebpfos_native_abi_free_to_partial_list
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[36].native_body,free_to_partial_list
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[36].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[37].entry,__ebpfos_native_abi_free_to_pcs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[37].native_body,free_to_pcs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[37].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[38].entry,__ebpfos_native_abi_gup_fast_pud_leaf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[38].native_body,gup_fast_pud_leaf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[38].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[39].entry,__ebpfos_native_abi_hrtimer_reprogram
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[39].native_body,hrtimer_reprogram
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[39].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[40].entry,__ebpfos_native_abi_in_group_p
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[40].native_body,in_group_p
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[40].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[41].entry,__ebpfos_native_abi_inc_ucount
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[41].native_body,inc_ucount
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[41].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[42].entry,__ebpfos_native_abi_init_counter_refs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[42].native_body,init_counter_refs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[42].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[43].entry,__ebpfos_native_abi_init_srcu_struct_nodes
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[43].native_body,init_srcu_struct_nodes
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[43].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[44].entry,__ebpfos_native_abi_insert_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[44].native_body,insert_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[44].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[45].entry,__ebpfos_native_abi_ioremap_page_range
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[45].native_body,ioremap_page_range
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[45].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[46].entry,__ebpfos_native_abi_kallsyms_expand_symbol
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[46].native_body,kallsyms_expand_symbol
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[46].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[47].entry,__ebpfos_native_abi_kernfs_create_dir_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[47].native_body,kernfs_create_dir_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[47].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[48].entry,__ebpfos_native_abi_kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[48].native_body,kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[48].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[49].entry,__ebpfos_native_abi_load_elf_interp
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[49].native_body,load_elf_interp
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[49].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[50].entry,__ebpfos_native_abi_map_anon_folio_pte_pf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[50].native_body,map_anon_folio_pte_pf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[50].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[51].entry,__ebpfos_native_abi_may_o_create
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[51].native_body,may_o_create
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[51].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[52].entry,__ebpfos_native_abi_mm_init
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[52].native_body,mm_init
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[52].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[53].entry,__ebpfos_native_abi_mprotect_folio_pte_batch
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[53].native_body,mprotect_folio_pte_batch
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[53].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[54].entry,__ebpfos_native_abi_mt_destroy_walk
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[54].native_body,mt_destroy_walk
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[54].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[55].entry,__ebpfos_native_abi_native_set_fixmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[55].native_body,native_set_fixmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[55].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[56].entry,__ebpfos_native_abi_perf_ctx_disable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[56].native_body,perf_ctx_disable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[56].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[57].entry,__ebpfos_native_abi_perf_ctx_enable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[57].native_body,perf_ctx_enable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[57].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[58].entry,__ebpfos_native_abi_perf_event_sched_in
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[58].native_body,perf_event_sched_in
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[58].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[59].entry,__ebpfos_native_abi_populate_pmd
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[59].native_body,populate_pmd
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[59].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[60].entry,__ebpfos_native_abi_populate_pte
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[60].native_body,populate_pte
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[60].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[61].entry,__ebpfos_native_abi_print_bad_page_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[61].native_body,print_bad_page_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[61].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[62].entry,__ebpfos_native_abi_proc_pid_make_base_inode
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[62].native_body,proc_pid_make_base_inode
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[62].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[63].entry,__ebpfos_native_abi_ptep_clear_flush
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[63].native_body,ptep_clear_flush
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[63].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[64].entry,__ebpfos_native_abi_radix_tree_node_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[64].native_body,radix_tree_node_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[64].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[65].entry,__ebpfos_native_abi_set_pte_vaddr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[65].native_body,set_pte_vaddr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[65].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[66].entry,__ebpfos_native_abi_set_tlb_ubc_flush_pending
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[66].native_body,set_tlb_ubc_flush_pending
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[66].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[67].entry,__ebpfos_native_abi_shmem_confirm_swap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[67].native_body,shmem_confirm_swap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[67].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[68].entry,__ebpfos_native_abi_slab_free
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[68].native_body,slab_free
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[68].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[69].entry,__ebpfos_native_abi_static_protections
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[69].native_body,static_protections
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[69].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[70].entry,__ebpfos_native_abi_switch_hrtimer_base
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[70].native_body,switch_hrtimer_base
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[70].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[71].entry,__ebpfos_native_abi_symbol_string
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[71].native_body,symbol_string
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[71].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[72].entry,__ebpfos_native_abi_sysfs_add_bin_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[72].native_body,sysfs_add_bin_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[72].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[73].entry,__ebpfos_native_abi_sysfs_add_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[73].native_body,sysfs_add_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[73].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[74].entry,__ebpfos_native_abi_tracepoint_add_func
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[74].native_body,tracepoint_add_func
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[74].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[75].entry,__ebpfos_native_abi_vm_normal_page
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[75].native_body,vm_normal_page
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[75].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[76].entry,__ebpfos_native_abi_vmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[76].native_body,vmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[76].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[77].entry,__ebpfos_native_abi_vmap_range_noflush
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[77].native_body,vmap_range_noflush
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[77].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[78].entry,__ebpfos_native_abi_write_irq_affinity
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[78].native_body,write_irq_affinity
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[78].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[79].entry,__ebpfos_native_abi_writeback_inodes_wb
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[79].native_body,writeback_inodes_wb
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[79].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[80].entry,__ebpfos_native_abi_xas_next_entry
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[80].native_body,xas_next_entry
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[80].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[81].entry,__ebpfos_native_packet___bpf_trace_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[81].native_body,__bpf_trace_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[81].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[82].entry,__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[82].native_body,__bpf_trace_amd_pstate_epp_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[82].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[83].entry,__ebpfos_native_packet___bpf_trace_amd_pstate_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[83].native_body,__bpf_trace_amd_pstate_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[83].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[84].entry,__ebpfos_native_packet___bpf_trace_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[84].native_body,__bpf_trace_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[84].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[85].entry,__ebpfos_native_packet___bpf_trace_cap_capable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[85].native_body,__bpf_trace_cap_capable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[85].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[86].entry,__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[86].native_body,__bpf_trace_cpuhp_multi_enter
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[86].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[87].entry,__ebpfos_native_packet___bpf_trace_dma_alloc_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[87].native_body,__bpf_trace_dma_alloc_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[87].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[88].entry,__ebpfos_native_packet___bpf_trace_dma_alloc_sgt
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[88].native_body,__bpf_trace_dma_alloc_sgt
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[88].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[89].entry,__ebpfos_native_packet___bpf_trace_dma_free_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[89].native_body,__bpf_trace_dma_free_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[89].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[90].entry,__ebpfos_native_packet___bpf_trace_dma_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[90].native_body,__bpf_trace_dma_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[90].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[91].entry,__ebpfos_native_packet___bpf_trace_dma_map_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[91].native_body,__bpf_trace_dma_map_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[91].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[92].entry,__ebpfos_native_packet___bpf_trace_dma_map_sg_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[92].native_body,__bpf_trace_dma_map_sg_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[92].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[93].entry,__ebpfos_native_packet___bpf_trace_dma_unmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[93].native_body,__bpf_trace_dma_unmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[93].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[94].entry,__ebpfos_native_packet___bpf_trace_dma_unmap_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[94].native_body,__bpf_trace_dma_unmap_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[94].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[95].entry,__ebpfos_native_packet___bpf_trace_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[95].native_body,__bpf_trace_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[95].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[96].entry,__ebpfos_native_packet___bpf_trace_kmem_cache_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[96].native_body,__bpf_trace_kmem_cache_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[96].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[97].entry,__ebpfos_native_packet___bpf_trace_mm_migrate_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[97].native_body,__bpf_trace_mm_migrate_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[97].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[98].entry,__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[98].native_body,__bpf_trace_mm_page_alloc_extfrag
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[98].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[99].entry,__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[99].native_body,__bpf_trace_mm_shrink_slab_end
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[99].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[100].entry,__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[100].native_body,__bpf_trace_mm_shrink_slab_start
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[100].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[101].entry,__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[101].native_body,__bpf_trace_mm_vmscan_lru_isolate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[101].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[102].entry,__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[102].native_body,__bpf_trace_mm_vmscan_lru_shrink_active
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[102].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[103].entry,__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[103].native_body,__bpf_trace_mm_vmscan_lru_shrink_inactive
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[103].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[104].entry,__ebpfos_native_packet___bpf_trace_pstate_sample
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[104].native_body,__bpf_trace_pstate_sample
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[104].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[105].entry,__ebpfos_native_packet___bpf_trace_reclaim_retry_zone
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[105].native_body,__bpf_trace_reclaim_retry_zone
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[105].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[106].entry,__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[106].native_body,__bpf_trace_sched_compute_energy_tp
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[106].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[107].entry,__ebpfos_native_packet___bpf_trace_signal_generate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[107].native_body,__bpf_trace_signal_generate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[107].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[108].entry,__ebpfos_native_packet___bpf_trace_task_prctl_unknown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[108].native_body,__bpf_trace_task_prctl_unknown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[108].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[109].entry,__ebpfos_native_packet___bpf_trace_vector_mod
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[109].native_body,__bpf_trace_vector_mod
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[109].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[110].entry,__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[110].native_body,__bpf_trace_xdp_cpumap_kthread
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[110].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[111].entry,__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[111].native_body,__bpf_trace_xdp_devmap_xmit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[111].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[112].entry,__ebpfos_native_packet___bpf_trace_xdp_redirect_template
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[112].native_body,__bpf_trace_xdp_redirect_template
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[112].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[113].entry,__ebpfos_native_packet___cpuhp_setup_state_cpuslocked
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[113].native_body,__cpuhp_setup_state_cpuslocked
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[113].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[114].entry,__ebpfos_native_packet___do_trace_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[114].native_body,__do_trace_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[114].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[115].entry,__ebpfos_native_packet___do_trace_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[115].native_body,__do_trace_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[115].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[116].entry,__ebpfos_native_packet___do_trace_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[116].native_body,__do_trace_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[116].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[117].entry,__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[117].native_body,__ebpfos_native_abi___kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[117].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[118].entry,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[118].native_body,__ebpfos_native_abi___vmalloc_node_range_noprof
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[118].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[119].entry,__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[119].native_body,__ebpfos_native_abi_change_page_attr_set_clr
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[119].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[120].entry,__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[120].native_body,__ebpfos_native_abi_gup_fast_pud_leaf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[120].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[121].entry,__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[121].native_body,__ebpfos_native_abi_kernfs_create_dir_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[121].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[122].entry,__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[122].native_body,__ebpfos_native_abi_kernfs_new_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[122].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[123].entry,__ebpfos_native_packet___ebpfos_native_abi_populate_pmd
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[123].native_body,__ebpfos_native_abi_populate_pmd
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[123].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[124].entry,__ebpfos_native_packet___ebpfos_native_abi_populate_pte
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[124].native_body,__ebpfos_native_abi_populate_pte
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[124].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[125].entry,__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[125].native_body,__ebpfos_native_abi_radix_tree_node_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[125].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[126].entry,__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[126].native_body,__ebpfos_native_abi_shmem_get_inode
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[126].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[127].entry,__ebpfos_native_packet___ebpfos_native_abi_static_protections
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[127].native_body,__ebpfos_native_abi_static_protections
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[127].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[128].entry,__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[128].native_body,__ebpfos_native_abi_sysfs_add_bin_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[128].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[129].entry,__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[129].native_body,__ebpfos_native_abi_sysfs_add_file_mode_ns
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[129].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[130].entry,__ebpfos_native_packet___ebpfos_native_null_128_perf_trace_run_bpf_submit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[130].native_body,__ebpfos_native_null_128_perf_trace_run_bpf_submit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[130].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[131].entry,__ebpfos_native_packet___free_one_page
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[131].native_body,__free_one_page
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[131].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[132].entry,__ebpfos_native_packet___get_unmapped_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[132].native_body,__get_unmapped_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[132].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[133].entry,__ebpfos_native_packet___get_user_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[133].native_body,__get_user_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[133].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[134].entry,__ebpfos_native_packet___get_vm_area_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[134].native_body,__get_vm_area_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[134].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[135].entry,__ebpfos_native_packet___gup_longterm_locked
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[135].native_body,__gup_longterm_locked
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[135].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[136].entry,__ebpfos_native_packet___irq_alloc_descs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[136].native_body,__irq_alloc_descs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[136].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[137].entry,__ebpfos_native_packet___irq_domain_alloc_irqs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[137].native_body,__irq_domain_alloc_irqs
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[137].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[138].entry,__ebpfos_native_packet___rmap_walk_file
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[138].native_body,__rmap_walk_file
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[138].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[139].entry,__ebpfos_native_packet___rmqueue_pcplist
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[139].native_body,__rmqueue_pcplist
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[139].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[140].entry,__ebpfos_native_packet___trace_define_field
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[140].native_body,__trace_define_field
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[140].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[141].entry,__ebpfos_native_packet_acpi_ev_address_space_dispatch
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[141].native_body,acpi_ev_address_space_dispatch
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[141].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[142].entry,__ebpfos_native_packet_acpi_fwnode_get_reference_args
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[142].native_body,acpi_fwnode_get_reference_args
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[142].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[143].entry,__ebpfos_native_packet_acpi_ns_check_package_elements
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[143].native_body,acpi_ns_check_package_elements
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[143].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[144].entry,__ebpfos_native_packet_acpi_ns_check_sorted_list
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[144].native_body,acpi_ns_check_sorted_list
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[144].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[145].entry,__ebpfos_native_packet_acpi_ns_lookup
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[145].native_body,acpi_ns_lookup
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[145].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[146].entry,__ebpfos_native_packet_acpi_ns_search_and_enter
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[146].native_body,acpi_ns_search_and_enter
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[146].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[147].entry,__ebpfos_native_packet_acpi_tb_install_standard_table
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[147].native_body,acpi_tb_install_standard_table
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[147].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[148].entry,__ebpfos_native_packet_acpi_ut_method_error
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[148].native_body,acpi_ut_method_error
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[148].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[149].entry,__ebpfos_native_packet_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[149].native_body,alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[149].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[150].entry,__ebpfos_native_packet_arch_get_unmapped_area_topdown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[150].native_body,arch_get_unmapped_area_topdown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[150].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[151].entry,__ebpfos_native_packet_bitmap_find_next_zero_area_off
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[151].native_body,bitmap_find_next_zero_area_off
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[151].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[152].entry,__ebpfos_native_packet_bpf_trace_run10
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[152].native_body,bpf_trace_run10
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[152].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[153].entry,__ebpfos_native_packet_bpf_trace_run5
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[153].native_body,bpf_trace_run5
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[153].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[154].entry,__ebpfos_native_packet_bpf_trace_run6
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[154].native_body,bpf_trace_run6
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[154].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[155].entry,__ebpfos_native_packet_bpf_trace_run7
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[155].native_body,bpf_trace_run7
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[155].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[156].entry,__ebpfos_native_packet_bpf_trace_run8
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[156].native_body,bpf_trace_run8
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[156].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[157].entry,__ebpfos_native_packet_bpf_trace_run9
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[157].native_body,bpf_trace_run9
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[157].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[158].entry,__ebpfos_native_packet_do_mmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[158].native_body,do_mmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[158].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[159].entry,__ebpfos_native_packet_do_new_mount
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[159].native_body,do_new_mount
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[159].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[160].entry,__ebpfos_native_packet_do_vmi_munmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[160].native_body,do_vmi_munmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[160].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[161].entry,__ebpfos_native_packet_elf_load
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[161].native_body,elf_load
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[161].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[162].entry,__ebpfos_native_packet_find_next_res
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[162].native_body,find_next_res
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[162].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[163].entry,__ebpfos_native_packet_free_frozen_page_commit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[163].native_body,free_frozen_page_commit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[163].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[164].entry,__ebpfos_native_packet_get_perf_callchain
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[164].native_body,get_perf_callchain
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[164].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[165].entry,__ebpfos_native_packet_get_user_pages_remote
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[165].native_body,get_user_pages_remote
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[165].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[166].entry,__ebpfos_native_packet_gup_fast_pud_leaf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[166].native_body,gup_fast_pud_leaf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[166].status,inlined
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[167].entry,__ebpfos_native_packet_hex_dump_to_buffer
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[167].native_body,hex_dump_to_buffer
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[167].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[168].entry,__ebpfos_native_packet_input_print_modalias_bits
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[168].native_body,input_print_modalias_bits
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[168].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[169].entry,__ebpfos_native_packet_irq_domain_alloc_irqs_locked
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[169].native_body,irq_domain_alloc_irqs_locked
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[169].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[170].entry,__ebpfos_native_packet_ksys_mmap_pgoff
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[170].native_body,ksys_mmap_pgoff
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[170].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[171].entry,__ebpfos_native_packet_mempool_init_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[171].native_body,mempool_init_node
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[171].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[172].entry,__ebpfos_native_packet_mm_get_unmapped_area_vmflags
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[172].native_body,mm_get_unmapped_area_vmflags
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[172].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[173].entry,__ebpfos_native_packet_mmap_region
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[173].native_body,mmap_region
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[173].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[174].entry,__ebpfos_native_packet_mp_map_pin_to_irq
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[174].native_body,mp_map_pin_to_irq
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[174].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[175].entry,__ebpfos_native_packet_mprotect_fixup
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[175].native_body,mprotect_fixup
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[175].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[176].entry,__ebpfos_native_packet_mtree_alloc_cyclic
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[176].native_body,mtree_alloc_cyclic
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[176].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[177].entry,__ebpfos_native_packet_perf_tp_event
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[177].native_body,perf_tp_event
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[177].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[178].entry,__ebpfos_native_packet_perf_trace_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[178].native_body,perf_trace_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[178].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[179].entry,__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[179].native_body,perf_trace_amd_pstate_epp_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[179].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[180].entry,__ebpfos_native_packet_perf_trace_amd_pstate_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[180].native_body,perf_trace_amd_pstate_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[180].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[181].entry,__ebpfos_native_packet_perf_trace_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[181].native_body,perf_trace_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[181].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[182].entry,__ebpfos_native_packet_perf_trace_cap_capable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[182].native_body,perf_trace_cap_capable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[182].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[183].entry,__ebpfos_native_packet_perf_trace_dma_alloc_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[183].native_body,perf_trace_dma_alloc_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[183].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[184].entry,__ebpfos_native_packet_perf_trace_dma_alloc_sgt
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[184].native_body,perf_trace_dma_alloc_sgt
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[184].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[185].entry,__ebpfos_native_packet_perf_trace_dma_free_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[185].native_body,perf_trace_dma_free_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[185].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[186].entry,__ebpfos_native_packet_perf_trace_dma_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[186].native_body,perf_trace_dma_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[186].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[187].entry,__ebpfos_native_packet_perf_trace_dma_map_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[187].native_body,perf_trace_dma_map_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[187].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[188].entry,__ebpfos_native_packet_perf_trace_dma_map_sg_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[188].native_body,perf_trace_dma_map_sg_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[188].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[189].entry,__ebpfos_native_packet_perf_trace_dma_unmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[189].native_body,perf_trace_dma_unmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[189].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[190].entry,__ebpfos_native_packet_perf_trace_dma_unmap_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[190].native_body,perf_trace_dma_unmap_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[190].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[191].entry,__ebpfos_native_packet_perf_trace_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[191].native_body,perf_trace_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[191].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[192].entry,__ebpfos_native_packet_perf_trace_kmem_cache_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[192].native_body,perf_trace_kmem_cache_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[192].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[193].entry,__ebpfos_native_packet_perf_trace_mm_migrate_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[193].native_body,perf_trace_mm_migrate_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[193].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[194].entry,__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[194].native_body,perf_trace_mm_page_alloc_extfrag
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[194].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[195].entry,__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[195].native_body,perf_trace_mm_vmscan_lru_isolate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[195].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[196].entry,__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[196].native_body,perf_trace_mm_vmscan_lru_shrink_active
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[196].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[197].entry,__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[197].native_body,perf_trace_mm_vmscan_lru_shrink_inactive
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[197].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[198].entry,__ebpfos_native_packet_perf_trace_pstate_sample
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[198].native_body,perf_trace_pstate_sample
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[198].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[199].entry,__ebpfos_native_packet_perf_trace_reclaim_retry_zone
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[199].native_body,perf_trace_reclaim_retry_zone
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[199].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[200].entry,__ebpfos_native_packet_perf_trace_signal_generate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[200].native_body,perf_trace_signal_generate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[200].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[201].entry,__ebpfos_native_packet_perf_trace_task_prctl_unknown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[201].native_body,perf_trace_task_prctl_unknown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[201].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[202].entry,__ebpfos_native_packet_perf_trace_vector_mod
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[202].native_body,perf_trace_vector_mod
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[202].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[203].entry,__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[203].native_body,perf_trace_xdp_cpumap_kthread
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[203].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[204].entry,__ebpfos_native_packet_perf_trace_xdp_devmap_xmit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[204].native_body,perf_trace_xdp_devmap_xmit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[204].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[205].entry,__ebpfos_native_packet_perf_trace_xdp_redirect_template
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[205].native_body,perf_trace_xdp_redirect_template
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[205].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[206].entry,__ebpfos_native_packet_print_hex_dump
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[206].native_body,print_hex_dump
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[206].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[207].entry,__ebpfos_native_packet_proc_create_seq_private
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[207].native_body,proc_create_seq_private
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[207].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[208].entry,__ebpfos_native_packet_proc_doulongvec_minmax_conv
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[208].native_body,proc_doulongvec_minmax_conv
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[208].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[209].entry,__ebpfos_native_packet_request_threaded_irq
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[209].native_body,request_threaded_irq
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[209].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[210].entry,__ebpfos_native_packet_simple_xattr_set
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[210].native_body,simple_xattr_set
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[210].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[211].entry,__ebpfos_native_packet_software_node_get_reference_args
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[211].native_body,software_node_get_reference_args
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[211].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[212].entry,__ebpfos_native_packet_string_escape_mem
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[212].native_body,string_escape_mem
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[212].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[213].entry,__ebpfos_native_packet_trace_define_field
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[213].native_body,trace_define_field
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[213].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[214].entry,__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[214].native_body,trace_event_raw_event_alloc_vmap_area
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[214].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[215].entry,__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[215].native_body,trace_event_raw_event_amd_pstate_epp_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[215].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[216].entry,__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[216].native_body,trace_event_raw_event_amd_pstate_perf
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[216].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[217].entry,__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[217].native_body,trace_event_raw_event_balance_dirty_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[217].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[218].entry,__ebpfos_native_packet_trace_event_raw_event_cap_capable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[218].native_body,trace_event_raw_event_cap_capable
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[218].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[219].entry,__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[219].native_body,trace_event_raw_event_dma_alloc_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[219].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[220].entry,__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[220].native_body,trace_event_raw_event_dma_alloc_sgt
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[220].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[221].entry,__ebpfos_native_packet_trace_event_raw_event_dma_free_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[221].native_body,trace_event_raw_event_dma_free_class
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[221].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[222].entry,__ebpfos_native_packet_trace_event_raw_event_dma_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[222].native_body,trace_event_raw_event_dma_map
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[222].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[223].entry,__ebpfos_native_packet_trace_event_raw_event_dma_map_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[223].native_body,trace_event_raw_event_dma_map_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[223].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[224].entry,__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[224].native_body,trace_event_raw_event_dma_map_sg_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[224].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[225].entry,__ebpfos_native_packet_trace_event_raw_event_dma_unmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[225].native_body,trace_event_raw_event_dma_unmap
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[225].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[226].entry,__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[226].native_body,trace_event_raw_event_dma_unmap_sg
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[226].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[227].entry,__ebpfos_native_packet_trace_event_raw_event_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[227].native_body,trace_event_raw_event_kmalloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[227].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[228].entry,__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[228].native_body,trace_event_raw_event_kmem_cache_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[228].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[229].entry,__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[229].native_body,trace_event_raw_event_mm_migrate_pages
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[229].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[230].entry,__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[230].native_body,trace_event_raw_event_mm_page_alloc_extfrag
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[230].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[231].entry,__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[231].native_body,trace_event_raw_event_mm_vmscan_lru_isolate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[231].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[232].entry,__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[232].native_body,trace_event_raw_event_mm_vmscan_lru_shrink_active
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[232].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[233].entry,__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[233].native_body,trace_event_raw_event_mm_vmscan_lru_shrink_inactive
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[233].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[234].entry,__ebpfos_native_packet_trace_event_raw_event_pstate_sample
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[234].native_body,trace_event_raw_event_pstate_sample
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[234].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[235].entry,__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[235].native_body,trace_event_raw_event_reclaim_retry_zone
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[235].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[236].entry,__ebpfos_native_packet_trace_event_raw_event_signal_generate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[236].native_body,trace_event_raw_event_signal_generate
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[236].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[237].entry,__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[237].native_body,trace_event_raw_event_task_prctl_unknown
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[237].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[238].entry,__ebpfos_native_packet_trace_event_raw_event_vector_mod
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[238].native_body,trace_event_raw_event_vector_mod
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[238].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[239].entry,__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[239].native_body,trace_event_raw_event_xdp_cpumap_kthread
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[239].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[240].entry,__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[240].native_body,trace_event_raw_event_xdp_devmap_xmit
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[240].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[241].entry,__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[241].native_body,trace_event_raw_event_xdp_redirect_template
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[241].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[242].entry,__ebpfos_native_packet_tracing_log_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[242].native_body,tracing_log_err
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[242].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[243].entry,__ebpfos_native_packet_try_to_claim_block
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[243].native_body,try_to_claim_block
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[243].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[244].entry,__ebpfos_native_packet_uart_set_options
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[244].native_body,uart_set_options
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[244].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[245].entry,__ebpfos_native_packet_va_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[245].native_body,va_alloc
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[245].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[246].entry,__ebpfos_native_packet_vm_mmap_pgoff
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[246].native_body,vm_mmap_pgoff
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[246].status,already direct body
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[247].entry,__ebpfos_native_packet_vma_modify_flags
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[247].native_body,vma_modify_flags
+rt-native-direct-20261017-01/class.json.gz,0,json,entries[247].status,already direct body
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,.length,7
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[0].label,archive-members
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[0].argv.length,3
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[0].argv[0],llvm-ar-18
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[0].argv[1],t
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/sc-l1-refresh-20261016/vmlinux.a
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[0].rc,0
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].label,archive
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv.length,42
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[0],llvm-ar-18
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[1],cDPrST
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/vmlinux.a
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-next.bc
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[4],/var/tmp/sc-native-inline-cr4-20261012/image/usr/initramfs_data.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[5],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/gdt_idt.pi.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[6],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/map_kernel.pi.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[7],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/entry.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[8],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/entry_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[9],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/vsyscall/vsyscall_emu_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[10],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/thunk.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[11],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/realmode/rmpiggy.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[12],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/head_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[13],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/ibt_selftest.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/irqflags.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/acpi/madt_playdead.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/ftrace_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[17],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/net/bpf_timed_may_goto.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[18],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/blake2s-core.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[19],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-ssse3-asm.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[20],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-avx-asm.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[21],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-avx2-asm.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[22],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-ni-asm.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[23],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/msr-reg.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/hweight.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[25],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/bhi.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[26],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/clear_page_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[27],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/cmpxchg16b_emu.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[28],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_mc_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[29],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_page_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[30],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_user_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[31],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_user_uncached_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[32],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/csum-copy_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[33],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/getuser.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[34],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/memcpy_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[35],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/memmove_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[36],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/memset_64.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[37],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/putuser.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[38],/workspaces/repository/.build/sc-l1-refresh-20261016/metadata/native_set.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[39],/workspaces/repository/.build/sc-catalog-current-20261016/image/kernel/ebpfos/native_inline.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[40],/tmp/p-native-coherent-20261015/abi-frontier/integration/probe.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].argv[41],/tmp/p-native-coherent-20261015/abi-frontier/integration/prototype-source/types.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[1].rc,0
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[2].label,initcalls
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[2].argv.length,3
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[2].argv[0],perl
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/wk-typed-store-callback-final-btf-20261016T1052Z/source/kernel/scripts/generate_initcall_order.pl
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[2].argv[2],vmlinux.a
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[2].rc,0
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].label,aggregate
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv.length,18
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[0],ld.lld-18
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[1],--threads=1
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[2],-m
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[3],elf_x86_64
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[4],-mllvm
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[5],-import-instr-limit=5
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[6],-z
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[7],noexecstack
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[8],-r
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[9],-o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[10],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[11],-T
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[12],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-initcalls.lds
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[13],--whole-archive
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[14],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/vmlinux.a
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[15],--no-whole-archive
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[16],--start-group
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].argv[17],--end-group
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[3].rc,0
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].label,objtool
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv.length,10
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[0],/var/tmp/sc-native-inline-cr4-20261012/image/tools/objtool/objtool
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[1],--hacks=jump_label
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[2],--hacks=noinstr
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[3],--ibt
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[4],--mcount
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[5],--mnop
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[6],--static-call
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[7],--uaccess
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[8],--link
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].argv[9],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[4].rc,0
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].label,append-runtime
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv.length,15
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[0],ld.lld-18
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[1],--threads=1
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[2],-m
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[3],elf_x86_64
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[4],-mllvm
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[5],-import-instr-limit=5
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[6],-z
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[7],noexecstack
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[8],-r
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[9],-T
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[10],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/append-initcalls.lds
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[11],-o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[12],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/vmlinux.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-vmlinux.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].argv[14],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/function_entries.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[5].rc,0
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].label,image
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv.length,18
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[0],python3
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/frozen/tools/componentizer/native_set/relink_registered_image.py
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[2],--base
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[3],/var/tmp/sc-native-inline-cr4-20261012/image
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[4],--source
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/wk-typed-store-callback-final-btf-20261016T1052Z/source/kernel
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[6],--native-set
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/registration.def
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[8],--machine-object
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[9],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/vmlinux.o
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[10],--btf-source
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-with-entries.btf
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[12],--storage-source
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[13],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-next.bc
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[14],--output
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[15],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[16],--raw
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].argv[17],/workspaces/repository/results/rt-native-direct-20261017-01/image
+rt-native-direct-20261017-01/image-commands.json.gz,0,json,[6].rc,0
+rt-native-direct-20261017-01/controls.json.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/source/tools/componentizer/native_set/test_inline_register_entries.py"", ""--tool"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/inline-packet-entries"", ""--out"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/controls""], ""rc"": 0}"
+rt-native-direct-20261017-01/controls.json.gz,1,json_log_field,rc,0
+rt-native-direct-20261017-01/controls.json.gz,2,observation,text,"{""controls"": 11, ""pairs"": 16384, ""differences"": 0}"
+rt-native-direct-20261017-01/controls.json.gz,2,json_log_field,controls,11
+rt-native-direct-20261017-01/controls.json.gz,2,json_log_field,pairs,16384
+rt-native-direct-20261017-01/controls.json.gz,2,json_log_field,differences,0
+rt-native-direct-20261017-01/refresh.json.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/inline-packet-entries"", ""/workspaces/repository/.build/sc-l1-refresh-20261016/native.bc"", ""/workspaces/repository/.build/sc-l1-refresh-20261016/registration.def"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-next.bc""], ""rc"": 0}"
+rt-native-direct-20261017-01/refresh.json.gz,1,json_log_field,rc,0
+rt-native-direct-20261017-01/refresh-compiler-lookup.json.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/inline-packet-entries"", ""/workspaces/repository/.build/sc-l1-refresh-20261016/native.bc"", ""/workspaces/repository/.build/sc-l1-refresh-20261016/registration.def"", ""/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/native-next.bc""], ""rc"": -6}"
+rt-native-direct-20261017-01/refresh-compiler-lookup.json.gz,1,json_log_field,rc,-6
+rt-native-direct-20261017-01/refresh-compiler-lookup.json.gz,2,observation,text,LLVM ERROR: invalid native set at byte 493795 in /workspaces/repository/.build/sc-l1-refresh-20261016/registration.def
+rt-native-direct-20261017-01/image/linux-zoffset-symbols.log.gz,53,observation,text,0000000000341b30 t error
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,.length,21
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command.length,14
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/tools/bpf/resolve_btfids
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[3],-g
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[4],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/tools/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[5],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/tools/include/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[10],-c
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[11],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[12],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/main.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].command[13],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[0].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command.length,11
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[0],ld.lld-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[1],-r
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[2],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/resolve_btfids-in.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/main.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/percpu_layout.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[6],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/rbtree.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[7],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/zalloc.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[8],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/string.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/ctype.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/str_error_r.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[1].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command.length,8
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/resolve_btfids-in.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[2],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/resolve_btfids
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[4],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].command[7],-lz
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[2].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].label,global-vars-tool
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command.length,9
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[0],clang++-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[1],-std=c++17
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[2],-I/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/frozen/tools/componentizer/native_set/append_storage_views.cpp
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[4],-l:libbpf.so.1
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[5],-lelf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[6],-lz
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[7],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].command[8],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/prepare-global-vars
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[3].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].label,complete-global-vars-tool
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command.length,21
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[0],clang++-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[1],-I/usr/lib/llvm-18/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[2],-std=c++17
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[3],-fno-exceptions
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[4],-funwind-tables
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[5],-D_GNU_SOURCE
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[6],-D__STDC_CONSTANT_MACROS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[7],-D__STDC_FORMAT_MACROS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[8],-D__STDC_LIMIT_MACROS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[9],-L/usr/lib/llvm-18/lib
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[10],-lLLVM-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[11],-O2
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[12],-std=c++17
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[13],-I/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[14],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/frozen/tools/componentizer/native_set/append_static_vars.cpp
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[15],-l:libbpf.so.1
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[16],-lelf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[17],-lz
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[18],-ldw
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[19],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].command[20],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/complete-global-vars
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[4].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].label,linux-final-link
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].command.length,5
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].command[0],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/scripts/link-vmlinux.sh
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].command[1],ld.lld-18 --threads=1
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].command[4],vmlinux.unstripped
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[5].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].label,linked-storage-tool
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command.length,20
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[0],clang++-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[1],-I/usr/lib/llvm-18/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[2],-std=c++17
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[3],-fno-exceptions
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[4],-funwind-tables
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[5],-D_GNU_SOURCE
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[6],-D__STDC_CONSTANT_MACROS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[7],-D__STDC_FORMAT_MACROS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[8],-D__STDC_LIMIT_MACROS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[9],-L/usr/lib/llvm-18/lib
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[10],-lLLVM-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[11],-O2
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[12],-std=c++17
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[13],-I/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[14],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/frozen/tools/componentizer/native_set/finalize_linked_storage.cpp
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[15],-l:libbpf.so.1
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[16],-lelf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[17],-lz
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[18],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].command[19],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/finalize-linked-storage
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[6].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].label,linked-storage-coordinates
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].command.length,4
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].command[0],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/native-resolver/finalize-linked-storage
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].command[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/vmlinux.unstripped
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].command[2],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/vmlinux.unstripped
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].command[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/.tmp-final-storage.btf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[7].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].label,linked-storage-embed
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].command.length,4
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].command[0],llvm-objcopy-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].command[1],--update-section
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].command[2],.BTF=/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/.tmp-final-storage.btf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].command[3],vmlinux.unstripped
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[8].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].label,linux-vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].command.length,5
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].command[0],llvm-objcopy-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].command[1],--set-section-flags
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].command[2],.modinfo=noload
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].command[3],vmlinux.unstripped
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].command[4],vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[9].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].label,linux-strip-modinfo
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].command.length,5
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].command[0],llvm-objcopy-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].command[1],--remove-section=.modinfo
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].command[2],-w
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].command[3],--strip-unneeded-symbol=__mod_device_table__*
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].command[4],vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[10].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].label,compression-input
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command.length,6
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command[0],llvm-objcopy-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command[1],-R
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command[2],.comment
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command[3],-S
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].command[5],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/compressed/vmlinux.bin
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[11].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[12].label,linux-xz
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[12].command.length,2
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[12].command[0],sh
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[12].command[1],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/scripts/xz_wrap.sh
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[12].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[12].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[13].label,linux-mkpiggy
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[13].command.length,2
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[13].command[0],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/mkpiggy
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[13].command[1],arch/x86/boot/compressed/vmlinux.bin.xz
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[13].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[13].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].label,linux-piggy-object
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command.length,63
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[0],clang-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[1],-nostdinc
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[2],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[3],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[4],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/image/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[6],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/include/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[8],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[9],-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[10],-include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[11],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/linux/compiler-version.h
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[12],-include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[13],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/linux/kconfig.h
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[14],-D__KERNEL__
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[15],--target=x86_64-linux-gnu
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[16],-fintegrated-as
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[17],-Werror=unknown-warning-option
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[18],-Werror=ignored-optimization-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[19],-Werror=option-ignored
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[20],-Werror=unused-command-line-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[21],-fmacro-prefix-map=/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/=
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[22],-m64
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[23],-O2
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[24],--target=x86_64-linux-gnu
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[25],-fintegrated-as
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[26],-Werror=unknown-warning-option
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[27],-Werror=ignored-optimization-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[28],-Werror=option-ignored
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[29],-Werror=unused-command-line-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[30],-std=gnu11
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[31],-fms-extensions
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[32],-Wno-gnu
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[33],-Wno-microsoft-anon-tag
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[34],-fno-strict-aliasing
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[35],-fPIE
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[36],-fno-jump-tables
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[37],-Wundef
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[38],-DDISABLE_BRANCH_PROFILING
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[39],-mcmodel=small
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[40],-mno-red-zone
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[41],-mno-mmx
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[42],-mno-sse
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[43],-ffreestanding
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[44],-fshort-wchar
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[45],-fno-stack-protector
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[46],-Wno-address-of-packed-member
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[47],-Wno-pointer-sign
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[48],-fno-asynchronous-unwind-tables
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[49],-D__DISABLE_EXPORTS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[50],"-Wa,-mrelax-relocations=no"
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[51],-include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[52],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/linux/hidden.h
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[53],-D__ASSEMBLY__
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[54],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/boot/compressed
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[55],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[56],"-DKBUILD_MODFILE=""arch/x86/boot/compressed/piggy"""
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[57],"-DKBUILD_MODNAME=""piggy"""
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[58],-D__KBUILD_MODNAME=piggy
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[59],-c
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[60],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[61],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/compressed/piggy.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].command[62],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/compressed/piggy.S
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[14].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].label,linux-boot-link
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command.length,27
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[0],ld.lld-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[1],--threads=1
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[2],-m
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[3],elf_x86_64
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[4],-pie
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[5],--no-dynamic-linker
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[6],--orphan-handling=warn
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[7],-z
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[8],noexecstack
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[9],-T
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/vmlinux.lds
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[11],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/kernel_info.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[12],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/head_64.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[13],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/misc.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/string.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/cmdline.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/error.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[17],arch/x86/boot/compressed/piggy.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[18],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/cpuflags.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[19],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/ident_map_64.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[20],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/idt_64.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[21],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/idt_handlers_64.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[22],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/pgtable_64.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[23],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/acpi.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/lib.a
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[25],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].command[26],arch/x86/boot/compressed/vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[15].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[16].label,linux-zoffset-symbols
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[16].command.length,2
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[16].command[0],llvm-nm-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[16].command[1],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/compressed/vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[16].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[16].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].label,linux-header-object
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command.length,65
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[0],clang-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[1],-I/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[2],-nostdinc
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[3],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[5],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[7],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/include/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[8],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[9],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[10],-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[11],-include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[12],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/linux/compiler-version.h
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[13],-include
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[14],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/include/linux/kconfig.h
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[15],-D__KERNEL__
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[16],--target=x86_64-linux-gnu
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[17],-fintegrated-as
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[18],-Werror=unknown-warning-option
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[19],-Werror=ignored-optimization-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[20],-Werror=option-ignored
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[21],-Werror=unused-command-line-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[22],-fmacro-prefix-map=/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/=
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[23],-std=gnu11
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[24],-fms-extensions
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[25],-Wno-gnu
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[26],-Wno-microsoft-anon-tag
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[27],-m16
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[28],-g
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[29],-Os
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[30],-DDISABLE_BRANCH_PROFILING
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[31],-D__DISABLE_EXPORTS
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[32],-Wall
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[33],-Wstrict-prototypes
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[34],-march=i386
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[35],-mregparm=3
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[36],-fno-strict-aliasing
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[37],-fomit-frame-pointer
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[38],-fno-pic
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[39],-mno-mmx
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[40],-mno-sse
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[41],-fcf-protection=none
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[42],-ffreestanding
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[43],-fno-stack-protector
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[44],-Wno-address-of-packed-member
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[45],-mstack-alignment=4
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[46],--target=x86_64-linux-gnu
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[47],-fintegrated-as
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[48],-Werror=unknown-warning-option
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[49],-Werror=ignored-optimization-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[50],-Werror=option-ignored
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[51],-Werror=unused-command-line-argument
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[52],-D_SETUP
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[53],-D__ASSEMBLY__
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[54],-DSVGA_MODE=NORMAL_VGA
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[55],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[56],-I/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/boot
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[57],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[58],"-DKBUILD_MODFILE=""arch/x86/boot/header"""
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[59],"-DKBUILD_MODNAME=""header"""
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[60],-D__KBUILD_MODNAME=header
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[61],-c
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[62],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[63],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/header.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].command[64],/workspaces/repository/.build/wk-typed-store-bitfield-final-btf-20261016T1015Z/source/kernel/arch/x86/boot/header.S
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[17].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].label,linux-setup-link
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command.length,40
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[0],ld.lld-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[1],--threads=1
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[2],-m
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[3],elf_x86_64
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[4],-mllvm
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[5],-import-instr-limit=5
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[6],-z
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[7],noexecstack
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[8],-m
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[9],elf_i386
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[10],-z
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[11],noexecstack
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[12],-T
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[13],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/setup.ld
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/a20.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/bioscall.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cmdline.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[17],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/copy.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[18],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpu.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[19],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpuflags.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[20],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpucheck.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[21],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/early_serial_console.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[22],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/edd.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[23],arch/x86/boot/header.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/main.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[25],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/memory.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[26],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/pm.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[27],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/pmjump.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[28],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/printf.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[29],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/regs.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[30],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/string.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[31],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/tty.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[32],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[33],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-mode.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[34],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/version.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[35],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-vga.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[36],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-vesa.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[37],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-bios.o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[38],-o
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].command[39],arch/x86/boot/setup.elf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[18].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].label,linux-boot-binary
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command.length,10
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[0],llvm-objcopy-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[1],-O
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[2],binary
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[3],-R
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[4],.note
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[5],-R
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[6],.comment
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[7],-S
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[8],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/compressed/vmlinux
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].command[9],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/vmlinux.bin
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[19].rc,0
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].label,linux-setup-binary
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].command.length,5
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].command[0],llvm-objcopy-18
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].command[1],-O
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].command[2],binary
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].command[3],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/setup.elf
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].command[4],/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image/arch/x86/boot/setup.bin
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].cwd,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/native-direct/image
+rt-native-direct-20261017-01/image/native-link-commands.json.gz,0,json,[20].rc,0
+rt-native-direct-20261017-01:artifact-counts,0,json,regular_files,39
+rt-native-direct-20261017-01:artifact-counts,0,json,member_bytes,3461631
+rt-native-direct-20261017-01:artifact-counts,0,json,extensions..gz,39
