@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+17552,dbg_pnp_show_option,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17553,id_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17554,options_show,0,not_compiled,,"native-boundary: native inline variable__ffs in options_show: refused frame: non-scalar, computational or m",,V
+17555,pnp_printf,1,rejected,-13,other: # type=scalar expected=fp,52,V
+17556,resources_show,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17557,resources_store,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17558,pnp_get_resource_value,0,not_compiled,,native-boundary,,V
+17559,pnp_fixup_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17560,quirk_awe32_resources,0,not_compiled,,native-boundary,,V
+17561,quirk_cmi8330_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17562,quirk_sb16audio_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17563,quirk_ad1815_mpu_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17564,quirk_add_irq_optional_dependent_sets,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17565,quirk_system_pci_resources,1,admitted,0,,,
+17566,quirk_awe32_add_ports,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17567,__initstub__kmod_pnp__297_113_pnp_system_init5,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,V
+17568,system_pnp_probe,0,not_compiled,,native-boundary,,V
+17569,reserve_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17570,pnpacpi_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17571,pnpacpi_get_resources,0,not_compiled,,native-boundary,,V
+17572,pnpacpi_set_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17573,pnpacpi_disable_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17574,__initstub__kmod_pnp__298_314_pnpacpi_init5,0,not_compiled,,native-boundary,,V
+17575,pnpacpi_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17576,pnpacpi_add_device_handler,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17577,pnpacpi_add_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17578,ispnpidacpi,1,admitted,0,,,
+17579,pnpacpi_parse_allocated_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17580,pnpacpi_allocated_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17581,dma_flags,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17582,pnpacpi_parse_allocated_vendor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17583,pnpacpi_parse_resource_option_data,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17584,pnpacpi_option_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17585,pnpacpi_parse_irq_option,0,not_compiled,,native-boundary,,V
+17586,pnpacpi_parse_dma_option,0,not_compiled,,native-boundary,,V
+17587,pnpacpi_parse_port_option,0,not_compiled,,native-boundary,,V
+17588,pnpacpi_parse_mem24_option,0,not_compiled,,native-boundary,,V
+17589,pnpacpi_parse_mem32_option,0,not_compiled,,native-boundary,,V
+17590,pnpacpi_parse_fixed_mem32_option,0,not_compiled,,native-boundary,,V
+17591,pnpacpi_parse_address_option,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17592,pnpacpi_parse_ext_address_option,0,not_compiled,,native-boundary,,V
+17593,pnpacpi_parse_ext_irq_option,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17594,pnpacpi_build_resource_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17595,pnpacpi_count_resources,1,admitted,0,,,
+17596,pnpacpi_type_resources,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+17597,pnpacpi_encode_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17598,decode_irq_flags,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17599,tty_wakeup,1,rejected,-13,other: pointer store: destination is not writable,36,V
+17600,tty_vhangup,1,admitted,0,,,
+17601,__tty_hangup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17602,check_tty_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17603,redirected_tty_write,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+17604,tty_write,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+17605,__tty_fasync,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17606,tty_kref_put,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in tty_kref_put: refused frame: non-scalar, computatio",,V
+17607,release_one_tty,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+17608,tty_driver_kref_put,1,admitted,-13,,,
+17609,free_tty_struct,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+17610,tty_unregister_device,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+17611,tty_devnode,1,admitted,0,,,
+17612,hung_up_tty_read,1,admitted,0,,,
+17613,hung_up_tty_write,1,admitted,0,,,
+17614,hung_up_tty_poll,1,admitted,0,,,
+17615,hung_up_tty_ioctl,1,admitted,0,,,
