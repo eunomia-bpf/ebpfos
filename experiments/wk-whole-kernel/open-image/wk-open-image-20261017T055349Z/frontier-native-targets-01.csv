@@ -2,7 +2,7 @@ callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
 bpf_log,29,P
-resilient_queued_spin_lock_slowpath,28,P
+resilient_queued_spin_lock_slowpath,29,P
 __btf_verifier_log_type,26,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
@@ -10,9 +10,9 @@ __bpf_prog_get,17,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
+__bpf_map_area_alloc,15,P
 __htab_map_lookup_elem,15,P
 __anon_inode_getfd,13,P
-__bpf_map_area_alloc,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 _dev_printk,12,P
@@ -26,11 +26,11 @@ simple_read_from_buffer,11,P
 smp_call_function_single,11,P
 atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
+bpf_map_init_from_attr,10,P
 bpf_mark_chain_precision,10,P
 kstrtobool,10,P
 trace_create_file,10,P
 bpf_iter_run_prog,9,P
-bpf_map_init_from_attr,9,P
 btf_show,9,P
 console_unlock,9,P
 htab_map_hash,9,P
@@ -68,6 +68,7 @@ old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
+__bpf_get_stack,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
@@ -90,6 +91,7 @@ task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
+__apply_to_page_range,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -129,7 +131,6 @@ unit_free,5,P
 verbose_linfo,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
-__apply_to_page_range,4,P
 __bpf_call_base,4,P
 __bpf_lru_node_move,4,P
 __bpf_obj_drop_impl,4,P
@@ -139,6 +140,8 @@ __check_ptr_off_reg,4,P
 __e820__range_add,4,P
 __htab_map_lookup_and_delete_elem,4,P
 __intel_pmu_enable_all,4,P
+__pcpu_freelist_pop,4,P
+__range_it_augment_rotate,4,P
 __text_poke,4,P
 __ww_mutex_check_waiters,4,P
 acquire_reference_state,4,P
@@ -178,6 +181,8 @@ nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
 perf_event_output,4,P
 perf_event_read_local,4,P
+range_tree_clear,4,P
+range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 remove_proc_subtree,4,P
@@ -209,7 +214,7 @@ __ftrace_hash_move,3,P
 __graph_entry,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
-__pcpu_freelist_pop,3,P
+__pcpu_freelist_push,3,P
 __raw_xsave_addr,3,P
 __rb_inc_dec_mapped,3,P
 __reset_stat_session,3,P
@@ -227,6 +232,7 @@ alloc_buffer,3,P
 alloc_bulk,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
+apply_range_set_cb,3,P
 arena_free_pages,3,P
 assign_vector_locked,3,P
 attach_type_to_prog_type,3,P
@@ -236,6 +242,7 @@ bpf_arch_text_poke,3,P
 bpf_copy_verifier_state,3,P
 bpf_fd_array_map_clear,3,P
 bpf_get_inode,3,P
+bpf_get_stackid,3,P
 bpf_is_reg64,3,P
 bpf_link_cleanup,3,P
 bpf_link_free_id,3,P
@@ -245,6 +252,7 @@ bpf_map_get,3,P
 bpf_mem_alloc_destroy,3,P
 bpf_mem_alloc_init,3,P
 bpf_prog_inc_not_zero,3,P
+bpf_prog_pack_alloc,3,P
 bpf_prog_type_to_kfunc_hook,3,P
 bpf_push_jmp_history,3,P
 bpf_send_signal_common,3,P
@@ -312,7 +320,7 @@ ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 put_mnt_ns,3,P
-range_tree_set,3,P
+range_it_remove,3,P
 rcu_barrier_entrain,3,P
 rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
@@ -363,7 +371,8 @@ __bpf_arch_text_poke,2,P
 __bpf_array_map_seq_show,2,P
 __bpf_async_init,2,P
 __bpf_dynptr_read,2,P
-__bpf_get_stack,2,P
+__bpf_get_stackid,2,P
+__bpf_get_task_stack,2,P
 __bpf_hash_map_seq_show,2,P
 __bpf_link_seq_show,2,P
 __bpf_list_add,2,P
@@ -414,7 +423,6 @@ __memblock_reserve,2,P
 __migrate_task,2,P
 __modify_ftrace_direct,2,P
 __pause_named_trigger,2,P
-__pcpu_freelist_push,2,P
 __queue_map_get,2,P
 __register_btf_kfunc_id_set,2,P
 __regset_get,2,P
@@ -445,7 +453,6 @@ alloc_htab_elem,2,P
 allocate_cmdlines_buffer,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
-apply_range_set_cb,2,P
 arch_exit_to_user_mode_prepare.842,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
@@ -461,16 +468,18 @@ bpf_copy_to_user,2,P
 bpf_core_essential_name_len,2,P
 bpf_file_fetch_bytes,2,P
 bpf_free_backedges,2,P
-bpf_get_stackid,2,P
 bpf_hash_map_seq_find_next,2,P
 bpf_int_jit_compile,2,P
+bpf_jit_alloc_exec,2,P
 bpf_jit_blind_constants,2,P
 bpf_jit_charge_modmem,2,P
+bpf_ksym_add,2,P
 bpf_link_by_id,2,P
 bpf_link_dealloc,2,P
 bpf_link_get_curr_or_next,2,P
 bpf_local_storage_update,2,P
 bpf_lru_pop_free,2,P
+bpf_map_alloc_pages,2,P
 bpf_map_free_deferred,2,P
 bpf_map_get_curr_or_next,2,P
 bpf_map_get_with_uref,2,P
@@ -490,13 +499,13 @@ bpf_prog_by_id,2,P
 bpf_prog_get_curr_or_next,2,P
 bpf_prog_jit_attempt_done,2,P
 bpf_prog_kallsyms_add,2,P
-bpf_prog_pack_alloc,2,P
 bpf_raw_tp_link_attach,2,P
 bpf_selem_free,2,P
 bpf_selem_free_list,2,P
 bpf_selem_free_trace_rcu,2,P
 bpf_selem_unlink_nofail,2,P
 bpf_selem_unlink_storage_nolock,2,P
+bpf_stackmap_extract,2,P
 bpf_task_release,2,P
 bpf_task_work_cancel,2,P
 btf_bitfield_show,2,P
@@ -704,6 +713,8 @@ oops_end,2,P
 out_of_line_wait_on_bit,2,P
 page_fault_oops,2,P
 parse_omr_data_source,2,P
+pcpu_freelist_init,2,P
+pcpu_freelist_populate,2,P
 pcpu_init_value,2,P
 pebs_update_state,2,P
 percpu_counter_destroy_many,2,P
@@ -740,7 +751,6 @@ ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
 put_pi_state,2,P
-range_tree_clear,2,P
 range_tree_destroy,2,P
 rcu_is_cpu_rrupt_from_idle,2,P
 rcu_spawn_tasks_kthread_generic,2,P
@@ -778,6 +788,7 @@ sg_free_table,2,P
 show_signal,2,P
 simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
+stack_map_get_build_id_offset,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
 task_blocks_on_rt_mutex,2,P
@@ -1042,6 +1053,7 @@ arch_exit_to_user_mode_prepare,1,P
 arch_exit_to_user_mode_prepare.6674,1,P
 arch_ftrace_match_adjust,1,P
 arch_irq_work_raise,1,P
+arch_prepare_bpf_dispatcher,1,P
 arch_ptrace,1,P
 arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
@@ -1077,6 +1089,7 @@ bpf_compute_postorder,1,P
 bpf_core_add_cands,1,P
 bpf_core_find_cands,1,P
 bpf_disable_instrumentation,1,P
+bpf_dispatcher_nop_func,1,P
 bpf_dup_insn_aux_data,1,P
 bpf_ebpfos_map_external_put_rcu,1,P
 bpf_ebpfos_map_prog_get,1,P
@@ -1104,14 +1117,13 @@ bpf_is_sync_callback_calling_insn,1,P
 bpf_iter_create,1,P
 bpf_iter_link_attach,1,P
 bpf_iter_new_fd,1,P
-bpf_jit_alloc_exec,1,P
 bpf_jit_alloc_exec_limit,1,P
 bpf_jit_bypass_spec_v1,1,P
+bpf_jit_fill_hole_with_zero,1,P
 bpf_jit_inlines_helper_call,1,P
 bpf_jit_needs_zext,1,P
 bpf_jit_subprogs,1,P
 bpf_jit_supports_far_kfunc_call,1,P
-bpf_ksym_add,1,P
 bpf_link_get_fd_by_id,1,P
 bpf_link_put_deferred,1,P
 bpf_list_head_free,1,P
@@ -1126,7 +1138,6 @@ bpf_local_storage_map_free,1,P
 bpf_lru_init,1,P
 bpf_lru_populate,1,P
 bpf_map_alloc_id,1,P
-bpf_map_alloc_pages,1,P
 bpf_map_do_batch,1,P
 bpf_map_free_rcu_gp,1,P
 bpf_map_get_fd_by_id,1,P
@@ -1184,7 +1195,6 @@ bpf_selem_alloc,1,P
 bpf_selem_unlink,1,P
 bpf_sock_convert_ctx_access,1,P
 bpf_stack_slot_alive,1,P
-bpf_stackmap_extract,1,P
 bpf_strnchr,1,P
 bpf_strnlen,1,P
 bpf_struct_ops_link_create,1,P
@@ -1238,6 +1248,7 @@ btf_parse_vmlinux,1,P
 btf_record_equal,1,P
 btf_resolve,1,P
 btf_struct_ids_match,1,P
+btf_vmlinux_init,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
@@ -1509,6 +1520,7 @@ futex_wait_setup,1,P
 futex_wake_op,1,P
 fwspec_to_domain,1,P
 get_boottime_timespec,1,P
+get_callchain_buffers,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
 get_data_src,1,P
@@ -1751,8 +1763,6 @@ pat_bp_init,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
-pcpu_freelist_init,1,P
-pcpu_freelist_populate,1,P
 pebs_update_adaptive_cfg,1,P
 percpu_ref_exit,1,P
 percpu_ref_kill_and_confirm,1,P
@@ -1792,6 +1802,7 @@ populate_cand_cache,1,P
 populate_rootfs,1,P
 prb_first_seq,1,P
 prb_reserve_in_last,1,P
+prealloc_elems_and_freelist,1,P
 prealloc_init,1,P
 precompute_cache_shard_ids,1,P
 preempt_schedule_common,1,P
@@ -1827,6 +1838,7 @@ ptrace_triggered,1,P
 push_insn,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
+range_it_insert,1,P
 range_within,1,P
 raw_irqentry_exit_cond_resched,1,P
 rb_allocate_cpu_buffer,1,P
