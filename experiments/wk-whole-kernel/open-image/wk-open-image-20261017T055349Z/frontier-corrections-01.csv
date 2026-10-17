@@ -1054,3 +1054,32 @@ rcutree_report_cpu_starting,5913,"native-boundary: {""native_entries"":#,""nativ
 rcutree_migrate_callbacks,5915,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rcu_barrier_entrain
 rcu_scheduler_starting,5919,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,nr_context_switches
 rcu_boot_init_percpu_data,5928,native-boundary,native-boundary: outside original function lacks a checked native binding,strict_work_handler
+dmam_free_coherent,6035,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devres_remove;dma_free_attrs;dmam_match;dmam_release
+dmam_release,6036,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_free_attrs
+dma_free_attrs,6038,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_free;dma_direct_free
+dmam_alloc_attrs,6040,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,dma_alloc_attrs;dmam_release
+dma_unmap_sg_attrs,6045,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_unmap_sg;dma_direct_unmap_sg
+dma_unmap_resource,6047,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_unmap_phys
+dma_unmap_phys,6048,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_unmap_phys;__swiotlb_tbl_unmap_single;swiotlb_bounce
+dma_unmap_page_attrs,6050,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_unmap_phys
+dma_set_mask,6051,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_supported
+dma_set_coherent_mask,6052,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_supported
+dma_opt_mapping_size,6054,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_max_mapping_size
+dma_mmap_pages,6056,native-boundary,native-boundary: outside original function lacks a checked native binding,remap_pfn_range
+dma_mmap_noncontiguous,6057,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_mmap_pages
+dma_mmap_attrs,6058,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_mmap
+dma_max_mapping_size,6059,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_max_mapping_size
+dma_map_sgtable,6060,native-boundary,native-boundary: outside original function lacks a checked native binding,__dma_map_sg_attrs
+__dma_map_sg_attrs,6061,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_map_sg;__do_trace_dma_map_sg_err;dma_direct_map_sg
+dma_map_sg_attrs,6064,native-boundary,native-boundary: outside original function lacks a checked native binding,__dma_map_sg_attrs
+dma_map_resource,6065,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_map_phys
+dma_map_phys,6066,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_map_phys;swiotlb_map
+dma_map_page_attrs,6068,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_map_phys
+dma_get_sgtable_attrs,6069,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_get_sgtable
+dma_get_required_mask,6070,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_get_required_mask
+dma_free_pages,6072,"native-boundary: native inline fls64 in dma_free_pages: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,__do_trace_dma_free_pages
+dma_free_noncontiguous,6074,"native-boundary: native inline fls64 in dma_free_noncontiguous: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__do_trace_dma_free_sgt;sg_free_table
+dma_alloc_noncontiguous,6079,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_dma_alloc_sgt;__do_trace_dma_alloc_sgt_err;dma_direct_alloc_pages;sg_alloc_table;sg_free_table
+dma_addressing_limited,6082,native-boundary,native-boundary: outside original function lacks a checked native binding,check_ram_in_range_map;dma_direct_get_required_mask;walk_system_ram_range
+__dma_sync_single_for_device,6083,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_sync_single_for_device;swiotlb_bounce
+__dma_sync_single_for_cpu,6085,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_sync_single_for_cpu;swiotlb_bounce
