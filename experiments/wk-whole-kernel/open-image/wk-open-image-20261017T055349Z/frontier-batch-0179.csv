@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11464,shmem_fh_to_dentry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11465,shmem_get_parent,1,admitted,0,,,,
+11466,shmem_match,1,admitted,0,,,,
+11467,shmem_next_opt,1,rejected,-13,other: # type=scalar expected=fp,11,11,V
+11468,shmem_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11469,shmem_init_inode,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+11470,tmpfs_sysfs_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+11471,shmem_zero_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11472,shmem_zero_setup_desc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11473,vmemdup_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+11474,vmalloc_array_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+11475,vma_set_file,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,28,28,V
+11476,vm_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+11477,vm_mmap_pgoff,1,rejected,-22,ownership: # must be referenced or trusted,56,56,U
+11478,vm_memory_committed,1,admitted,0,,,,
+11479,vcalloc_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+11480,strndup_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+11481,memdup_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+11482,page_offline_end,1,admitted,0,,,,
+11483,page_offline_begin,1,admitted,0,,,,
+11484,mmap_action_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11485,mmap_action_complete,1,rejected,-22,other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,80,80,V
+11486,memdup_user_nul,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+11487,mem_dump_obj,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11488,kvmemdup,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",31,31,V
+11489,kstrndup,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,15,V
+11490,kstrdup_const,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11491,kstrdup,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",12,12,V
+11492,kmemdup_nul,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",34,34,V
+11493,kmemdup_noprof,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",34,34,V
+11494,kmemdup_array,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",70,70,V
+11495,kfree_const,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11496,folio_mc_copy,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,30,30,V
+11497,folio_mapping,1,admitted,0,,,,
+11498,folio_copy,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+11500,compat_vma_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11501,__compat_vma_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11502,compat_set_desc_from_vma,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',8,8,V
+11503,account_locked_vm,1,rejected,-22,ownership: # must be referenced or trusted,71,71,U
+11504,__vmalloc_array_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+11505,__vcalloc_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+11506,__initstub__kmod_util__484_898_init_vm_util_sysctls4,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+11507,overcommit_policy_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11508,overcommit_ratio_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11509,overcommit_kbytes_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+11510,sync_overcommit_as,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11511,__initstub__kmod_util__467_206_init_user_buckets4,1,admitted,0,,,,
+11512,__account_locked_vm,1,admitted,0,,,,
+11513,vma_is_stack_for_current,1,admitted,0,,,,
+11514,randomize_stack_top,1,admitted,0,,,,
+11515,randomize_page,1,admitted,0,,,,
+11516,folio_anon_vma,1,admitted,0,,,,
+11517,vm_commit_limit,1,admitted,0,,,,
+11518,__vm_enough_memory,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11519,get_cmdline,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11520,memcmp_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11521,page_offline_freeze,1,admitted,0,,,,
+11522,page_offline_thaw,1,admitted,0,,,,
+11523,snapshot_page,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11524,set_ps_flags,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+11525,folio_pte_batch,1,admitted,0,,,,
+11526,first_online_pgdat,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
+11527,next_online_pgdat,1,admitted,0,,,,
+11528,next_zone,1,admitted,0,,,,
