@@ -1,0 +1,2 @@
+path,files,logical_bytes,file_blocks_512,status,canonical_triples_retained,RT_build_roots_remaining,reusable_inliner
+.build/rt-whole-scheduler-20261016-01/native-direct,8015,2077389041,4057048,removed after feature/analysis/CSV push and archive readback,343,2,.build/rt-whole-scheduler-20261016-01/arrivals/native-direct/inline-packet-entries

@@ -153,3 +153,12 @@ is retained here. [Archives](native-direct-data/archives.csv),
 [build inputs](native-direct-data/inliner-build-inputs.csv).
 No whole-image eBPF batch,new KOperation,kernel verifier/JIT change,code cache,
 new timing study or budget increase is part of this step.
+
+After feature `70b0c439d` and its analysis/extracts reached origin/main,
+removed the owned native-direct scratch:8,015 files/2,077,389,041
+logical bytes. Inventory precedes deletion;symlink sizes/blocks use lstat.
+All343 canonical triples,actual final image,native IR/aggregates,raw KVM,
+controls and checked archives remain. The reusable inliner is
+.build/rt-whole-scheduler-20261016-01/arrivals/native-direct/inline-packet-entries. Its executable mode is retained. Exactly two RT
+build roots remain;no borrowed or foreign tree was removed.
+[Retirement](native-direct-data/retirement.csv).
