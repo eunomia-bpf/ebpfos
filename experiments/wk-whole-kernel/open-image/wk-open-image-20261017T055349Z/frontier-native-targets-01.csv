@@ -40,11 +40,11 @@ atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
+do_getname_kernel,10,P
 trace_create_file,10,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 console_unlock,9,P
-do_getname_kernel,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
 perf_iterate_sb,9,P
@@ -366,6 +366,7 @@ event_trigger_print,3,P
 fasync_helper,3,P
 fd_array_map_free,3,P
 fgraph_retrieve_parent_data,3,P
+filename_renameat2,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
@@ -391,6 +392,7 @@ init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
 internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
+iterate_dir,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -767,9 +769,13 @@ event_pid_write,2,P
 event_trigger_parse_num,2,P
 event_trigger_separate_filter,2,P
 fair_server_pick_task,2,P
+fasync_remove_entry,2,P
 filemap_end_dropbehind,2,P
 filemap_get_pages,2,P
 filemap_invalidate_pages,2,P
+filename_linkat,2,P
+filename_mkdirat,2,P
+filename_rmdir,2,P
 find_canonical_prog_ctx_type,2,P
 find_get_task,2,P
 find_instance,2,P
@@ -1076,6 +1082,7 @@ user_single_step_report,2,P
 uts_proc_notify,2,P
 validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
+vfs_fallocate,2,P
 vfs_readv,2,P
 vfs_writev,2,P
 visit_groups_merge,2,P
@@ -1277,6 +1284,7 @@ __perf_event_set_bpf_prog,1,P
 __perf_event_stop,1,P
 __perf_install_in_context,1,P
 __perf_pmu_remove,1,P
+__pollwait,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
@@ -1860,7 +1868,7 @@ exclusive_event_init,1,P
 execdomains_proc_show,1,P
 existing_page_cb,1,P
 exit_mmap,1,P
-fasync_remove_entry,1,P
+fasync_insert_entry,1,P
 fault_in_kernel_space,1,P
 fault_in_writeable,1,P
 fetch_kfunc_meta,1,P
@@ -1879,6 +1887,9 @@ filemap_range_has_writeback,1,P
 filemap_read,1,P
 filesystems_freeze_callback,1,P
 filesystems_thaw_callback,1,P
+filldir,1,P
+filldir64,1,P
+fillonedir,1,P
 filter_parse_regex,1,P
 finalize_log,1,P
 find_active_uprobe_rcu,1,P
@@ -2103,6 +2114,7 @@ invalidate_dynptr,1,P
 invalidate_non_owning_refs,1,P
 io_check_error,1,P
 io_schedule_timeout,1,P
+ioctl_preallocate,1,P
 iomem_init_inode,1,P
 ioremap_prot,1,P
 ioresources_init,1,P
@@ -2217,6 +2229,7 @@ mask_and_ack_8259A,1,P
 match_id,1,P
 match_number,1,P
 match_token,1,P
+may_linkat,1,P
 may_update_sockmap,1,P
 maybe_fork_scalars,1,P
 maybe_kfree_parameter,1,P
@@ -2377,6 +2390,7 @@ pmd_set_huge,1,P
 pmu_dev_release,1,P
 pnc_latency_data,1,P
 poison_endbr,1,P
+pollwake,1,P
 pool_mayday_timeout,1,P
 pop_stack,1,P
 populate_cand_cache,1,P
@@ -2546,8 +2560,10 @@ scrub_special_slot,1,P
 search_extable,1,P
 select_comparison_fn,1,P
 send_sig_perf,1,P
+send_sigio_to_task,1,P
 send_signal_irq_work_init,1,P
 send_sigtrap,1,P
+send_sigurg_to_task,1,P
 seq_buf_hex_dump,1,P
 seq_buf_path,1,P
 seq_buf_to_user,1,P
@@ -2763,9 +2779,10 @@ verbose_arg_track,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
-vfs_fallocate,1,P
+vfs_clone_file_range,1,P
 vfs_fchown,1,P
 vfs_fsync_range,1,P
+vfs_link,1,P
 vfs_parse_monolithic_sep,1,P
 vfs_truncate,1,P
 vm_flags_set,1,P
