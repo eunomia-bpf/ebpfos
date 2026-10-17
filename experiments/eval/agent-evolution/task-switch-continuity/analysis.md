@@ -27,4 +27,6 @@ These are switching-progress measurements with an extra CPU1 observer workload. 
 
 Raw:`results/wk-task-switch-continuity-20261017T122436Z/`:full compressed worker series,commands/serial,actual verifier/JIT outputs,and prepared/source/all-guest launch input archives. No canonical IR/BTF/image copied. [Attempts](attempts.csv), [host preparation](preparation.md). Replay:`run.py --prepare`,then`--state STATE --arm forward` and`--arm reverse`;extract with`report.py --raw RAW --out OUT`.
 
-[interval-readback readback](interval-readback.csv) retains host-only validation or post-push allocated-file retirement;neither adds KVM execution.
+An [independent walk of every full completion gap](interval-readback.csv) reproduces all56 interval projections,complete-pair and completion counts. This host readback adds no KVM execution.
+
+After result commit `7a05116e2` was pushed, all 44 archived build members matched. The completed owned build and older shortcircuit full raw were removed after confirming their analysis/CSV were pushed. [Allocated-file retirements](retirement.csv) do not state exclusive physical bytes freed. The latest episode/task-continuity full raws, six frozen replay inputs and active census remain.
