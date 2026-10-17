@@ -1,0 +1,6 @@
+attempt,stage,KVM_launched,outcome
+runtime,host import,0,missing frozen kvm_guest.py
+runtime-corrected,host staging,0,missing frozen workload.sh
+runtime-checked/native,KVM,1,complete native oracle
+runtime-checked/compiled,KVM,1,complete export; 3 load refusals; controller rc1
+failure,not launched,0,no linked function after normal refusal

@@ -1,0 +1,4 @@
+function,cause,owner,instruction,processed,stop_subprogram,source_scope
+sched_set_normal,ownership: # must be referenced or trusted,U,121,137,__sched_setscheduler,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled
+sched_setattr,ownership: # must be referenced or trusted,U,111,128,__sched_setscheduler,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled
+sched_setattr_nocheck,ownership: # must be referenced or trusted,U,111,128,__sched_setscheduler,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled

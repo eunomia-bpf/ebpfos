@@ -1,0 +1,7 @@
+caller,body,verdict,instruction,cause
+sched_set_normal,sched_set_normal,admitted,,
+sched_set_normal,__sched_setscheduler,rejected,121,ownership: # must be referenced or trusted
+sched_setattr,sched_setattr,admitted,,
+sched_setattr,__sched_setscheduler,rejected,111,ownership: # must be referenced or trusted
+sched_setattr_nocheck,sched_setattr_nocheck,admitted,,
+sched_setattr_nocheck,__sched_setscheduler,rejected,111,ownership: # must be referenced or trusted

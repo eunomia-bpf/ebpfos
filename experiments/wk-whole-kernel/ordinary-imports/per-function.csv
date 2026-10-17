@@ -1,0 +1,4 @@
+function,compiled,own_body_admitted,complete_load_admitted,closure_complete,linked,stop_subprogram,cause,instruction,processed
+sched_set_normal,1,1,0,0,0,__sched_setscheduler,ownership: # must be referenced or trusted,121,137
+sched_setattr,1,1,0,0,0,__sched_setscheduler,ownership: # must be referenced or trusted,111,128
+sched_setattr_nocheck,1,1,0,0,0,__sched_setscheduler,ownership: # must be referenced or trusted,111,128

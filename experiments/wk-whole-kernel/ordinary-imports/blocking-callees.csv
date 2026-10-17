@@ -1,0 +1,2 @@
+callee,functions_blocked,body,stop_callee,cause,owner,native_boundary
+__sched_setscheduler,3,real compiled global subprogram,cap_capable,ownership: # must be referenced or trusted,U,cap_capable provided; argument contract rejected

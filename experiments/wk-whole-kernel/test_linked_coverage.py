@@ -17,6 +17,12 @@ class LaneUnion(unittest.TestCase):
         actual=[r for r in gap['functions']if r.get('runtime_cause')=='runtime: replacement result not scalar or void']
         self.assertEqual(len(actual),8)
         self.assertTrue(all(r['own_body_verdict']=='admitted'for r in actual))
+        advanced=[r for r in gap['functions']if r['function']in
+                  {'sched_set_normal','sched_setattr','sched_setattr_nocheck'}]
+        self.assertEqual(len(advanced),3)
+        self.assertTrue(all(r['own_body_verdict']=='admitted'and
+                            r.get('runtime_cause')=='ownership: # must be referenced or trusted'
+                            for r in advanced))
         self.assertEqual(len({r['function']for r in rt+functions+functions})-len(rt),1)
         classes=coverage.rows(source.parent/'tied-class-inputs.csv')
         visible={r['cause']for r in coverage.leading_classes(classes)}
