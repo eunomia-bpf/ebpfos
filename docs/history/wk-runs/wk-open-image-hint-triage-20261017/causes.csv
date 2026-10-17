@@ -1,6 +1,6 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,747,U,747,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',363,U,363,0
+hint-able,1,ownership: # must be referenced or trusted,749,U,749,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',365,U,365,0
 hint-able,3,other: pointer store: destination is not writable,186,U,186,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,151,V,151,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",124,V,124,0
@@ -41,8 +41,8 @@ hint-able,39,offset_bounds: math between fp pointer and register with unbounded 
 hint-able,40,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,41,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,42,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],736,P,0,736
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],502,P,502,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],738,P,0,738
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],503,P,503,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",149,U,149,0
 not hint-able,4,other: # type=scalar expected=fp,121,SC,81,40
 not hint-able,5,unresolved_symbol: unresolved extern or call binding,117,P,0,117
@@ -51,7 +51,7 @@ not hint-able,7,memory_bounds: access beyond BTF type bounds,101,U,101,0
 not hint-able,8,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",95,V,0,95
 not hint-able,9,btf_prototype: arg## fixed memory cannot erase typed write authority,80,P,2,78
 not hint-able,10,ownership: Unreleased reference id=# alloc_insn=#,66,U,66,0
-not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,58,P,58,0
+not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,60,P,60,0
 not hint-able,12,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,54,U,54,0
 not hint-able,13,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],53,P,0,53
 not hint-able,14,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],37,P,37,0
@@ -114,7 +114,7 @@ not hint-able,70,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,71,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
 not hint-able,72,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,1,U,1,0
 unknown,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V,0,255
-unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],165,V,165,0
+unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],167,V,167,0
 unknown,3,other: pointer store: stored value is untrusted or expired,28,U,28,0
 unknown,4,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,27,V,27,0
 unknown,5,other: # is not a scalar,19,V,7,12
