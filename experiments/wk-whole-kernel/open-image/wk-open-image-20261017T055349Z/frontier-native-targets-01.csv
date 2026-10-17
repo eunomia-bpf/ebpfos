@@ -291,6 +291,7 @@ __synchronize_irq,3,P
 __sys_bpf,3,P
 __timer_delete,3,P
 __trace_graph_return,3,P
+__unregister_chrdev_region,3,P
 __wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
 __xas_next,3,P
@@ -334,6 +335,7 @@ clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
+cp_old_stat,3,P
 cpu_clock_event_update,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
@@ -532,6 +534,7 @@ __perf_event_read_cpu,2,P
 __queue_map_get,2,P
 __rcu_free_sheaf_prepare,2,P
 __register_btf_kfunc_id_set,2,P
+__register_chrdev_region,2,P
 __regset_get,2,P
 __remove_instance,2,P
 __reserve_bp_slot,2,P
@@ -546,7 +549,6 @@ __task_file_seq_show,2,P
 __task_seq_show,2,P
 __task_vma_seq_show,2,P
 __trace_array_puts,2,P
-__unregister_chrdev_region,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
 __vm_insert_mixed,2,P
@@ -655,6 +657,7 @@ calc_wheel_index,2,P
 call_direct_funcs,2,P
 can_vma_merge_left,2,P
 can_vma_merge_right,2,P
+cdev_purge,2,P
 cea_map_percpu_pages,2,P
 change_pid,2,P
 check_deadlock_AA,2,P
@@ -675,6 +678,7 @@ cmt_get_event_constraints,2,P
 copy_from_bpfptr,2,P
 copy_page_to_iter_nofault,2,P
 copy_remote_vm_str,2,P
+cp_statx,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
 cpuhp_smt_disable,2,P
@@ -711,6 +715,7 @@ dma_unmap_phys,2,P
 dmam_pool_release,2,P
 dmam_release,2,P
 do_call_rcu_ttrace,2,P
+do_getname_kernel,2,P
 do_getpgid,2,P
 do_idle,2,P
 do_iter_readv_writev,2,P
@@ -719,6 +724,7 @@ do_mprotect_pkey,2,P
 do_nanosleep,2,P
 do_preadv,2,P
 do_pwritev,2,P
+do_readlinkat,2,P
 do_readv,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
@@ -1167,6 +1173,7 @@ __do_trace_dma_unmap_sg,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_file_check_and_advance_wb_err,1,P
 __do_trace_filemap_set_wb_err,1,P
+__do_trace_fill_mg_cmtime,1,P
 __do_trace_ipi_send_cpu.7212,1,P
 __do_trace_irq_handler_entry.5838,1,P
 __do_trace_irq_handler_exit.5839,1,P
@@ -1270,7 +1277,6 @@ __put_task_struct,1,P
 __rb_free_aux,1,P
 __rb_map_vma,1,P
 __reg_deduce_bounds,1,P
-__register_chrdev_region,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
@@ -1384,6 +1390,7 @@ assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
+base_probe,1,P
 bdi_set_max_bytes,1,P
 bdi_set_min_bytes,1,P
 bdi_set_strict_limit,1,P
@@ -1601,7 +1608,6 @@ cap_settime,1,P
 cap_validate_magic,1,P
 cblist_init_generic,1,P
 cdev_add,1,P
-cdev_purge,1,P
 change_clocksource,1,P
 check_all_holdout_tasks,1,P
 check_and_init_map_value,1,P
@@ -1746,7 +1752,6 @@ do_check_common,1,P
 do_emergency_remount,1,P
 do_ftruncate,1,P
 do_futex,1,P
-do_getname_kernel,1,P
 do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
@@ -1756,6 +1761,8 @@ do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
 do_settimeofday64,1,P
 do_sigbus,1,P
+do_statx,1,P
+do_statx_fd,1,P
 do_sync_core,1,P
 do_sync_mmap_readahead,1,P
 do_syslog,1,P
