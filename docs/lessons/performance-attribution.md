@@ -443,3 +443,6 @@ The [358-function replay/20 CSVs](../../experiments/eval/linked358/analysis.md) 
 
 
 The [364-cohort timing setup andselected-name CSV](../history/wk-runs/wk-linked364-costs-20261017T051226Z/analysis.md) corrects its initial descriptive count15 toall16 actual selected names,including group_balance_cpu. The unchanged controller selection comesfromthe actual manifest join,not fromwhich earlier functions retained spans. A zero-sample orzero-hit function isstill selected;keep membership,execution andretained-sample denominators separate. No guest outcome orcost isclaimed bythis setup check.
+
+
+The [completed364-cohort cost study/CSVs](../../experiments/eval/linked364-costs/analysis.md) reusesall364 retained graphs in8 reversed-order native/compiled ordinary/observed boots. Its14/16 selected native/compiled span comparisons andΔ-440..425ns medians includeobserver/body/callee effects andunpaired dynamic inputs. They do notisolate resolved-entry binding cost. Ordinary-job ratios andcold switch request times remainseparate;zero timing samples areunmeasured,notzero cost. Allsamples/exclusions andindependent loaded-copy cells remainvisible.
