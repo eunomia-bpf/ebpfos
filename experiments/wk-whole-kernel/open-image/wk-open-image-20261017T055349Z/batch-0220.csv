@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14089,__bpf_trace_writeback_sb_inodes_requeue,1,admitted,0,,,
+14090,__bpf_trace_writeback_queue_io,1,admitted,0,,,
+14091,__bpf_trace_writeback_pages_written,1,admitted,0,,,
+14092,__bpf_trace_writeback_dirty_inode_template,1,admitted,0,,,
+14093,__bpf_trace_writeback_inode_template,1,admitted,0,,,
+14094,__bpf_trace_writeback_folio_template,1,admitted,0,,,
+14095,__bpf_trace_writeback_bdi_register,1,admitted,0,,,
+14096,__bpf_trace_wbc_class,1,admitted,0,,,
+14097,__bpf_trace_global_dirty_state,1,admitted,0,,,
+14098,__bpf_trace_bdi_dirty_ratelimit,1,admitted,0,,,
+14099,__bpf_trace_balance_dirty_pages,1,admitted,0,,,
+14100,writeback_inodes_sb_nr,1,admitted,0,,,
+14101,__writeback_inodes_sb_nr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,V
+14102,bdi_split_work_to_wbs,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14103,wb_wait_for_completion,1,rejected,-22,ownership: # must be referenced or trusted,36,U
+14104,__do_trace_writeback_queue,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14105,finish_writeback_work,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14106,writeback_inodes_sb,1,admitted,0,,,
+14107,write_inode_now,0,not_compiled,,native-boundary,,V
+14108,writeback_single_inode,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14109,inode_wait_for_writeback,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14110,__writeback_single_inode,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14111,inode_cgwb_move_to_attached,1,rejected,-13,other: pointer store: destination is not writable,45,V
+14112,redirty_tail_locked,1,rejected,-13,other: pointer store: destination is not writable,47,V
+14113,inode_io_list_move_locked,1,rejected,-13,other: pointer store: destination is not writable,45,V
+14114,inode_sync_complete,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,41,V
+14115,wb_io_lists_depopulated,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,36,V
+14116,__do_trace_writeback_single_inode_start,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14117,sync_lazytime,1,admitted,0,,,
+14118,__do_trace_writeback_write_inode_start,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14119,__do_trace_writeback_write_inode,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14120,__do_trace_writeback_single_inode,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14121,__do_trace_writeback_lazytime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,64,V
+14122,__mark_inode_dirty,1,rejected,-22,ownership: # must be referenced or trusted,159,U
+14123,__do_trace_writeback_mark_inode_dirty,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,V
+14124,__do_trace_writeback_dirty_inode_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,V
+14125,__do_trace_writeback_dirty_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,V
+14126,wb_wakeup_delayed,1,rejected,-22,ownership: # must be referenced or trusted,34,U
+14127,__do_trace_writeback_dirty_inode_enqueue,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,64,V
+14128,try_to_writeback_inodes_sb,1,admitted,0,,,
+14129,sync_inodes_sb,1,rejected,-22,ownership: # must be referenced or trusted,37,U
+14130,wakeup_flusher_threads_bdi,1,admitted,0,,,
+14131,__wakeup_flusher_threads_bdi,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,19,V
+14132,wb_wakeup,1,rejected,-22,ownership: # must be referenced or trusted,25,U
+14133,sync_inode_metadata,0,not_compiled,,native-boundary,,V
+14134,inode_io_list_del,1,rejected,-22,ownership: # must be referenced or trusted,47,U
+14135,__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6,0,not_compiled,,native-boundary,,V
+14136,start_dirtytime_writeback,1,rejected,-22,ownership: # must be referenced or trusted,45,U
+14137,dirtytime_interval_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14138,wakeup_dirtytime_writeback,1,rejected,-13,memory_bounds: access beyond BTF type bounds,23,V
+14139,wb_start_background_writeback,1,admitted,0,,,
+14140,__do_trace_writeback_wake_background,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+14141,sb_mark_inode_writeback,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14142,__do_trace_sb_mark_inode_writeback,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+14143,sb_clear_inode_writeback,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14144,__do_trace_sb_clear_inode_writeback,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+14145,wb_workfn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14146,wb_writeback,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14147,__do_trace_writeback_pages_written,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+14148,writeback_inodes_wb,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+14149,queue_io,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14150,__writeback_inodes_wb,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14151,writeback_sb_inodes,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14152,__do_trace_writeback_sb_inodes_requeue,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,64,V
