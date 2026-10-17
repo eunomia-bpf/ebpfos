@@ -216,6 +216,7 @@ clockevents_config,4,P
 compute_scc_callchain,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
+do_getname_kernel,4,P
 do_trap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
@@ -349,7 +350,6 @@ ct_nmi_exit,3,P
 do_faccessat,3,P
 do_fchmodat,3,P
 do_fchownat,3,P
-do_getname_kernel,3,P
 do_no_restart_syscall,3,P
 do_page_cache_ra,3,P
 drain_pages_zone,3,P
@@ -872,6 +872,7 @@ kthread_create_worker_on_node,2,P
 kthread_flush_work_fn,2,P
 kvmemdup_bpfptr_noprof,2,P
 lock_device_hotplug,2,P
+lock_rename_child,2,P
 lock_vma_under_rcu,2,P
 lru_activate,2,P
 lru_deactivate,2,P
@@ -1056,6 +1057,7 @@ try_one_irq,2,P
 try_to_unmap_one,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
+unlock_rename,2,P
 unregister_console_locked,2,P
 unregister_event_command,2,P
 unregister_ftrace_command,2,P
@@ -2186,7 +2188,9 @@ load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 local_clock,1,P
 lock_mm_and_find_vma,1,P
+lock_two_directories,1,P
 log_buf_len_update,1,P
+lookup_one_common,1,P
 lookup_or_create_module_kobject,1,P
 loop_flag_is_zero,1,P
 lru_add_drain_per_cpu,1,P
