@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14665,proc_alloc_inum,1,admitted,0,,,
+14666,proc_free_inum,1,admitted,0,,,
+14667,proc_simple_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+14668,proc_task_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14669,render_sigset_t,1,rejected,-13,other: # type=scalar expected=fp,86,V
+14670,arch_proc_pid_thread_features,1,admitted,0,,,
+14671,proc_pid_status,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14672,render_cap_t,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14673,proc_tid_stat,1,admitted,0,,,
+14674,do_task_stat,1,rejected,-22,ownership: # must be referenced or trusted,25,U
+14675,proc_tgid_stat,1,admitted,0,,,
+14676,proc_pid_statm,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",49,V
+14677,proc_fd_permission,1,rejected,-22,ownership: # must be referenced or trusted,37,U
+14678,proc_fd_iterate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14679,proc_fd_instantiate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14680,proc_readfd_common,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14681,proc_fd_link,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',47,V
+14682,tid_fd_update_inode,1,admitted,0,,,
+14683,tid_fd_revalidate,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,V
+14684,proc_lookupfd,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14685,proc_fd_getattr,0,not_compiled,,"native-boundary: native inline __preempt_count_add in proc_fd_getattr: refused frame: non-scalar, computati",,V
+14686,proc_lookupfd_common,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14687,proc_fdinfo_instantiate,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+14688,seq_fdinfo_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14689,seq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14690,proc_fdinfo_permission,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,35,V
+14691,proc_lookupfdinfo,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14692,proc_fdinfo_iterate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14693,proc_tty_register_driver,1,not_checked,-22,unresolved_symbol: unresolved extern or call binding,,P
+14694,proc_tty_unregister_driver,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V
+14695,proc_tty_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+14696,t_start.15770,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),42,V
+14697,t_stop.15771,1,admitted,0,,,
+14698,t_next.15772,1,admitted,0,,,
+14699,show_tty_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14700,show_tty_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14701,__initstub__kmod_proc__327_24_proc_cmdline_init5,0,not_compiled,,native-boundary,,V
+14702,proc_cmdline_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14703,cmdline_proc_show,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",67,V
+14704,__initstub__kmod_proc__319_116_proc_consoles_init5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",12,V
+14705,c_start.15803,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,34,U
+14706,c_stop.15804,1,admitted,0,,,
+14707,c_next.15805,1,admitted,0,,,
+14708,show_console_dev,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14709,__initstub__kmod_proc__348_28_proc_cpuinfo_init5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+14710,cpuinfo_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+14711,__initstub__kmod_proc__397_64_proc_devices_init5,0,not_compiled,,native-boundary,,V
+14712,proc_devices_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",13,V
+14713,devinfo_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),11,V
+14714,devinfo_stop,1,admitted,0,,,
+14715,devinfo_next,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),16,V
+14716,devinfo_show,0,not_compiled,,native-boundary,,V
+14717,__initstub__kmod_proc__290_42_proc_interrupts_init5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",12,V
+14718,int_seq_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),14,V
+14719,int_seq_stop,1,admitted,0,,,
+14720,int_seq_next,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),19,V
+14721,__initstub__kmod_proc__327_37_proc_loadavg_init5,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14722,loadavg_proc_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14723,__initstub__kmod_proc__421_188_proc_meminfo_init5,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14724,meminfo_proc_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14725,__initstub__kmod_proc__299_216_proc_stat_init5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+14726,stat_open,0,not_compiled,,native-boundary,,V
+14727,show_stat,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14728,get_idle_time,1,admitted,0,,,
