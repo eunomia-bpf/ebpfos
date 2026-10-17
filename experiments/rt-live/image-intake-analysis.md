@@ -544,3 +544,5 @@ in `29a75afe5`:9,105 files /696,803,328 allocated bytes across four owned paths;
 all6,690 preceding canonical references stayed hash-identical. Remaining
 completed arrival raw/build copies retire after this evidence is pushed.
 Two reusable RT roots remain below3GiB.
+
+After `281c9afaf` was pushed, [retirement](image-intake-data/batch-15/retirement.csv) removed 38,391 completed files / 224,854,016 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,768 canonical 2,256 object/authority/final-IR references, current manifest, both execution-image pairs, exact source/executable replays, full mutex-fault archive, compact refusals/rollback receipts and shared-mm replays remain hash-identical. [Readback checks](image-intake-data/batch-15/retirement-checks.csv). No live reader referenced a removed path and no foreign path was removed. Two reusable RT build roots remain below3GiB.

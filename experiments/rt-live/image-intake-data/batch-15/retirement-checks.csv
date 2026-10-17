@@ -1,0 +1,4 @@
+check,count,result
+canonical object/authority/final IR references,6768,present and hash-identical before/after
+unique retained paths,6780,hash-identical
+RT build roots,2,retained;each below3GiB
