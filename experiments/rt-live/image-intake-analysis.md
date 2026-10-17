@@ -2055,3 +2055,5 @@ successful build and diagnostic guest. This repeats the existing frozen-header
 lesson and grants no verifier credit. Previous pushed cleanup `f9892f917`
 removed39,329 files/232,349,696 allocated bytes; this step's duplicate build and
 raw paths retire only after this analysis and extracts are pushed.
+
+After `439596064` was pushed, [retirement](image-intake-data/batch-29/retirement.csv) removed 39,631 completed files/248,147,968 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,260 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-29/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
