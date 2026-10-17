@@ -1,0 +1,14 @@
+metric,value
+actual_KVM_boots,10
+successful_KVM_boots,10
+application_batches,5088
+query_requests,274752
+pricing_decisions,4
+kept,0
+rejected,4
+compiled_entry_hits,864
+observed_eligible_inputs,432
+input_read_errors,0
+root_instances_admitted,16
+root_instances_retired,16
+new_unique_names,0

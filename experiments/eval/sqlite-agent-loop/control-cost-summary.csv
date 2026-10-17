@@ -1,0 +1,3 @@
+kind,requests,median_ns,min_ns,max_ns,scope
+trial selection,256,17316.0,6640,816199,self-selection API wall; no global pause bound
+actual rollback,256,8175.5,4410,1849422,self-selection API wall; no global pause bound

@@ -10,7 +10,7 @@ def write(out,name,data):
  with p.open('w')as f:w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
  assert p.stat().st_size<=1000000,p
 def report(raw,out):
- raw=raw.resolve();out.mkdir(parents=True,exist_ok=True);allrows={n:[]for n in ['runs','decisions','requests','routing','groups','pairs','trial-contrasts','admission','released','open','final','warmup','policy-inputs']};summaries=[];contrasts=[];native_contrasts=[];costs=[];subprograms=[]
+ raw=raw.resolve();out.mkdir(parents=True,exist_ok=True);allrows={n:[]for n in ['runs','decisions','requests','routing','groups','pairs','trial-contrasts','admission','released','open','final','warmup','policy-inputs']};summaries=[];contrasts=[];native_contrasts=[];costs=[];subprograms=[];batches=queries=0
  for subject in ['scan','lookup']:
   for arm in ['native','forward','reverse','counted','input-counted']:
    label=subject+'-'+arm;base=raw/'kvm'/label
@@ -22,7 +22,7 @@ def report(raw,out):
    if rc:continue
    assert summary[0]['errors']=='0'
    assert gzip.decompress((base/'database-before.gz').read_bytes())==gzip.decompress((base/'database-after.gz').read_bytes())
-   jobs=read(base/'jobs.csv.gz');write(out,'jobs-'+label,jobs)
+   jobs=read(base/'jobs.csv.gz');write(out,'jobs-'+label,jobs);batches+=len(jobs);queries+=sum(int(r['queries'])for r in jobs)
    local={}
    for name in allrows:
     if name=='runs':continue
@@ -39,10 +39,18 @@ def report(raw,out):
    assert all(r['load_rc']=='0'for r in local['admission'])and all(r['live']=='0'for r in local['released'])
    assert all(r['calls']==r['expected']for r in local['routing'])
    assert all(r['calls']=='0'for r in local['routing']if r['group']=='1')
+   if arm=='input-counted':
+    selected=next(r['pid']for r in local['groups']if r['group']=='0');assert len(local['policy-inputs'])==2
+    for r in local['policy-inputs']:
+     assert r['pid']==selected and r['slot']==str(int(r['version'])*16)and r['read_errors']=='0'
+     assert int(r['calls'])==sum(int(x['calls'])for x in local['routing']if x['version']==r['version'])
+     assert int(r['readonly_shared_maps'])<=int(r['calls'])
    for r in local['admission']:
     log=gzip.decompress((base/('v'+r['version']+'-f0.verifier.gz')).read_bytes()).decode()
     assert "('__x64_sys_mmap') is safe for any args that match its prototype"in log
-    subprograms.append(dict(arm=label,version=r['version'],function=r['function'],compiled=1,own_body_admitted=1,complete_load_admitted=1,all_eBPF_closure='not measured; checked native mapping boundary',basis='named safe global body and complete load'))
+    import re
+    processed=re.search(r'processed (\d+) insns \(limit (\d+)\)',log);assert processed and int(processed[2])==1000000
+    subprograms.append(dict(arm=label,version=r['version'],function=r['function'],compiled=1,own_body_admitted=1,complete_load_admitted=1,processed=processed[1],instruction_limit=processed[2],all_eBPF_closure='not measured; checked native mapping boundary',basis='named safe global body and complete load'))
    d=local['decisions'][0];trial=local['trial-contrasts'];assert len(trial)==int(d['blocks'])
    candidate=[int(r['proposal_ns'])for r in trial];reference=[int(r['reference_ns'])for r in trial];savings=[max(0,r-a)for a,r in zip(candidate,reference)];wins=sum(a*100<r*95 for a,r in zip(candidate,reference));blocks=len(trial)
    med=statistics.median_high;faster=med(candidate)*100<med(reference)*95 and wins*4>=blocks*3;fits=med(savings)*int(d['remaining_batches'])>int(d['guest_qualification_ns']);keep=arm in ['forward','reverse']and faster and fits
@@ -65,7 +73,14 @@ def report(raw,out):
      values=sorted(bootstrap[k]);native_contrasts.append(dict(arm=label,baseline=k,proposal_batch_ns=med(candidate),baseline_batch_ns=med(baseline_values[k]),ratio=med(candidate)/med(baseline_values[k]),bootstrap_low=values[500],bootstrap_high=values[19499],scope='whole SQLite request batch; not syscall or binding cost'))
  for name,data in allrows.items():write(out,name,data)
  write(out,'application-summary',summaries);write(out,'contrasts',contrasts);write(out,'native-comparisons',native_contrasts);write(out,'round-costs',costs);write(out,'per-subprogram',subprograms)
- result=dict(actual_KVM_boots=len(allrows['runs']),successful_KVM_boots=sum(r['controller_rc']==0 for r in allrows['runs']),pricing_decisions=sum(r['arm'].endswith(('forward','reverse'))for r in allrows['decisions']),kept=sum(int(r['keep'])for r in allrows['decisions']),compiled_entry_hits=sum(int(r['calls'])for r in allrows['routing']),new_unique_names=0)
+ primary=[r for r in allrows['decisions']if r['arm'].endswith(('forward','reverse'))];transitions=[r for r in allrows['requests']if r['arm'].endswith(('forward','reverse'))and r['trial']=='1']
+ control_costs=[]
+ for kind,field in [('trial selection','selection_ns'),('actual rollback','rollback_ns')]:
+  values=[int(r[field])for r in transitions]
+  if values:control_costs.append(dict(kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope='self-selection API wall; no global pause bound'))
+ write(out,'control-cost-summary',control_costs)
+ result=dict(actual_KVM_boots=len(allrows['runs']),successful_KVM_boots=sum(r['controller_rc']==0 for r in allrows['runs']),application_batches=batches,query_requests=queries,pricing_decisions=len(primary),kept=sum(int(r['keep'])for r in primary),rejected=sum(r['keep']=='0'for r in primary),compiled_entry_hits=sum(int(r['calls'])for r in allrows['routing']),observed_eligible_inputs=sum(int(r['readonly_shared_maps'])for r in allrows['policy-inputs']),input_read_errors=sum(int(r['read_errors'])for r in allrows['policy-inputs']),root_instances_admitted=len(allrows['admission']),root_instances_retired=len(allrows['released']),new_unique_names=0)
+ write(out,'result-summary',[dict(metric=k,value=v)for k,v in result.items()])
  print(json.dumps(result),flush=True);return result
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--out',type=Path,default=HERE);a=p.parse_args();report(a.raw,a.out)

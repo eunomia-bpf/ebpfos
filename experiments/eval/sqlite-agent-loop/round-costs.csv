@@ -3,7 +3,9 @@ scan,native,0,41884797627
 scan,forward,0,35251181793
 scan,reverse,0,42298669654
 scan,counted,0,23109579046
+scan,input-counted,0,30651571922
 lookup,native,0,33193890161
 lookup,forward,0,45763494854
 lookup,reverse,0,55652572469
 lookup,counted,0,24152766432
+lookup,input-counted,0,27510295423

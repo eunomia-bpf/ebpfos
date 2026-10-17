@@ -1,0 +1,5 @@
+arm,guest_qualification_ns,predicted_256_batch_saving_ns,estimated_break_even_batches,keep
+scan-forward,7992248021,672012544,3045,0
+scan-reverse,8986467047,543889152,4230,0
+lookup-forward,14182958477,0,unbounded from nonpositive observed saving,0
+lookup-reverse,17438645941,0,unbounded from nonpositive observed saving,0

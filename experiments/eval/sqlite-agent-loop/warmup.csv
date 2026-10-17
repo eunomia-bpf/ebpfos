@@ -7,6 +7,8 @@ scan-reverse,0,57,0,1,2281611264,0
 scan-reverse,1,58,1,1,632,0
 scan-counted,0,56,0,1,2281611264,0
 scan-counted,1,57,1,1,632,0
+scan-input-counted,0,56,0,1,2281611264,0
+scan-input-counted,1,57,1,1,632,0
 lookup-native,0,59,1,1,632,0
 lookup-native,1,60,0,1,2281611264,0
 lookup-forward,0,57,1,1,632,0
@@ -15,3 +17,5 @@ lookup-reverse,0,57,1,1,632,0
 lookup-reverse,1,58,0,1,2281611264,0
 lookup-counted,0,57,1,1,632,0
 lookup-counted,1,58,0,1,2281611264,0
+lookup-input-counted,0,57,1,1,632,0
+lookup-input-counted,1,58,0,1,2281611264,0

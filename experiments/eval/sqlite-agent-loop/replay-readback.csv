@@ -1,0 +1,6 @@
+check,actual,passed,new_KVM_calls
+compressed derived-input/source archive members match,123,True,0
+actual project/SDK dependencies captured by compiler,43,True,0
+frozen primary tables reproduce byte for byte,30,True,0
+older application tables reproduce before retirement,16,True,0
+pricing bytes unchanged after optional observer addition,1,True,0

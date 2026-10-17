@@ -7,6 +7,8 @@ scan-reverse,0,0,1758729,0
 scan-reverse,1,0,230,0
 scan-counted,0,0,8920,0
 scan-counted,1,0,250,0
+scan-input-counted,0,0,155024,0
+scan-input-counted,1,0,220,0
 lookup-native,0,0,240,0
 lookup-native,1,0,30,0
 lookup-forward,0,0,22760,0
@@ -15,3 +17,5 @@ lookup-reverse,0,0,19251,0
 lookup-reverse,1,0,30,0
 lookup-counted,0,0,21781,0
 lookup-counted,1,0,260,0
+lookup-input-counted,0,0,29110,0
+lookup-input-counted,1,0,60,0

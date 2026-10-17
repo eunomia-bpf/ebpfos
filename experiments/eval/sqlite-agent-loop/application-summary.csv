@@ -21,6 +21,12 @@ scan-counted,0,0,trial,1,2,16,36043455,16432
 scan-counted,0,0,future,-1,2,16,37955169,16432
 scan-counted,1,1,trial,-1,10,1000,8389769,2992
 scan-counted,1,1,future,-1,2,200,8288416,598
+scan-input-counted,0,0,trial,-1,6,48,84430885,49344
+scan-input-counted,0,0,trial,0,2,16,111395125,16448
+scan-input-counted,0,0,trial,1,2,16,98780559,16448
+scan-input-counted,0,0,future,-1,2,16,201253740,16448
+scan-input-counted,1,1,trial,-1,10,1000,18954834,2961
+scan-input-counted,1,1,future,-1,2,200,46116978,592
 lookup-native,0,1,trial,-1,160,16000,7761360,47530
 lookup-native,0,1,future,-1,256,25600,7805831,76032
 lookup-native,1,0,trial,-1,160,1280,38035392,1314571
@@ -43,3 +49,9 @@ lookup-counted,0,1,trial,1,2,200,221873298,205402
 lookup-counted,0,1,future,-1,2,200,8255753,594
 lookup-counted,1,0,trial,-1,10,80,40323088,82170
 lookup-counted,1,0,future,-1,2,16,39473688,16432
+lookup-input-counted,0,1,trial,-1,6,600,12565266,1770
+lookup-input-counted,0,1,trial,0,2,200,17893508,590
+lookup-input-counted,0,1,trial,1,2,200,275593358,205401
+lookup-input-counted,0,1,future,-1,2,200,9827904,590
+lookup-input-counted,1,0,trial,-1,10,80,44036993,82167
+lookup-input-counted,1,0,future,-1,2,16,42669772,16432

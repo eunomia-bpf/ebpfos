@@ -18,7 +18,7 @@ def table(name,rows):
 def archive(raw):
  with zipfile.ZipFile(raw/'replay-inputs.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
   for p in sorted(BUILD.rglob('*')):
-   if p.is_file()and not p.is_symlink()and 'guests'not in p.relative_to(BUILD).parts and p.name!='shared.db':z.write(p,str(p.relative_to(BUILD)))
+   if p.is_file()and not p.is_symlink()and not any(n in p.relative_to(BUILD).parts for n in ['guests','readback','old-readback','__pycache__'])and p.name not in ['shared.db','frozen-reader.py','old-application-reader.py']:z.write(p,str(p.relative_to(BUILD)))
   for p in HERE.glob('*'):
    if p.suffix in ['.py','.cpp','.c']:z.write(p,'published-source/'+str(p.relative_to(ROOT)))
 def prepare():

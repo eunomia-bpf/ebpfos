@@ -5,9 +5,13 @@ scan-reverse,0,__x64_sys_mmap,6,0
 scan-reverse,1,__x64_sys_mmap,8,0
 scan-counted,0,__x64_sys_mmap,6,0
 scan-counted,1,__x64_sys_mmap,10,0
+scan-input-counted,0,__x64_sys_mmap,6,0
+scan-input-counted,1,__x64_sys_mmap,11,0
 lookup-forward,0,__x64_sys_mmap,6,0
 lookup-forward,1,__x64_sys_mmap,8,0
 lookup-reverse,0,__x64_sys_mmap,6,0
 lookup-reverse,1,__x64_sys_mmap,8,0
 lookup-counted,0,__x64_sys_mmap,6,0
 lookup-counted,1,__x64_sys_mmap,10,0
+lookup-input-counted,0,__x64_sys_mmap,6,0
+lookup-input-counted,1,__x64_sys_mmap,11,0
