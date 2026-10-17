@@ -107,3 +107,5 @@ commands,host failures and exact sleeping-call preparation diagnostics. Existing
 shared SDK and execution images remain retained inputs. Completed owned scratch
 and duplicate raw retire only after this analysis and extracts are pushed;
 two reusable RT build roots stay below3GiB.
+
+After `20b30ea94` was pushed,[retirement](kill-data/retirement.csv) removed 1,521 completed files/74,866,688 allocated bytes across six owned build/raw paths. Raw directory citations above are historical. All7,014 canonical cohort/repair object-authority-final-IR references,both manifests,runtime quarantine,both image pairs,and eight component/exec/death replay archives remain hash-identical. Compact observations reproduce18 functional CSVs byte-for-byte,keeping abrupt-death and exec scope distinct. [Readback](kill-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
