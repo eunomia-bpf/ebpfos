@@ -35,3 +35,5 @@ interface-only diagnostic `kvm/socket-probe`.
 [Replay archives](queue-attempt-data/archives.csv) retain exact failed
 source/binary,unchanged inputs,base configuration,commands and raw outputs.
 Expanded owned files retire after evidence publication;two reusable RT roots stay.
+
+After `8d410ab3d` was pushed,[retirement](queue-attempt-data/retirement.csv) removed84 completed raw/build files/116,772,864 allocated bytes. Inventory was persisted before removal. All11 retained artifact,image and archive paths remain hash-identical,including five CRC-checked replay archives;no active reader or foreign path was removed. [Checks](queue-attempt-data/retirement-checks.csv). Raw directory citations are now historical;two RT roots remain below3GiB.

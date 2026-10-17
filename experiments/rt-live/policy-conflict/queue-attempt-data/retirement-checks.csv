@@ -1,0 +1,3 @@
+check,count,result
+retained component artifacts/images/replay archives,11,SHA256 unchanged after retirement;five ZIP CRC readbacks passed
+RT build roots,2,each below3GiB;queue attempt build subtree fully removed
