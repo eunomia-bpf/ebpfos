@@ -13,8 +13,15 @@ static bool write(const void *data, size_t size) {
 static int encode() {
   auto *context = ZSTD_createCCtx();
   if (!context) return 1;
-  ZSTD_CCtx_setParameter(context, ZSTD_c_compressionLevel, 1);
-  ZSTD_CCtx_setParameter(context, ZSTD_c_checksumFlag, 1);
+  // Completed verifier logs repeat whole earlier traces at larger diagnostic
+  // capacities. Retain those bytes while matching across a 128-MiB window;
+  // this compressor runs after all loads and changes no verifier work limit.
+  bool parameters =
+      !ZSTD_isError(ZSTD_CCtx_setParameter(context, ZSTD_c_compressionLevel, 6)) &&
+      !ZSTD_isError(ZSTD_CCtx_setParameter(context, ZSTD_c_checksumFlag, 1)) &&
+      !ZSTD_isError(ZSTD_CCtx_setParameter(context, ZSTD_c_enableLongDistanceMatching, 1)) &&
+      !ZSTD_isError(ZSTD_CCtx_setParameter(context, ZSTD_c_windowLog, 27));
+  if (!parameters) { ZSTD_freeCCtx(context); return 1; }
   std::vector<char> input(ZSTD_CStreamInSize()), output(ZSTD_CStreamOutSize());
   bool done = false, ok = true;
   while (!done && ok) {

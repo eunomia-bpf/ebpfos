@@ -1,0 +1,4 @@
+KVM_calls,compiler_calls,compressed_bytes,compression_level,decoded_bytes,decoded_bytes_exact,host_encode_seconds,long_distance_matching,new_admissions,original_tar_bytes,original_tar_sha256,setting,window_log
+0,1,33220445,1,524490240,True,2.850673490203917,False,0,524490240,0059c733d299094c83d66e9689a8c1694d3db1cd02f44f96026741fbcc314b62,level1,default
+0,1,24216689,6,524490240,True,4.661203391849995,False,0,524490240,0059c733d299094c83d66e9689a8c1694d3db1cd02f44f96026741fbcc314b62,level6,default
+0,1,8627063,6,524490240,True,3.5064782127738,True,0,524490240,0059c733d299094c83d66e9689a8c1694d3db1cd02f44f96026741fbcc314b62,long6,27
