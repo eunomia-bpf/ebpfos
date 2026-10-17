@@ -1,0 +1,8 @@
+path,bytes,sha256
+.build/u-ownership-class-20261017/types.so,2368568,4c8cf9584f0c66c6d8ccd23523e14c85eed700d06492e59a853f4b8d87a6513d
+.build/u-ownership-class-20261017/driver,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80
+.build/u-ownership-class-20261017/field-tool,2866728,6b547f2fbeb2a73cd95b2b5227749cd0c83d6d13ce16832c577e38e2b16e4574
+results/u-ownership-class-20261017/compiler-source.tar.gz,3183700,9fab4c361e4108de94731e9c4de8dcef20412ba724c0348c298a71b719db8536
+results/u-ownership-class-20261017/kernel-header-source.tar.gz,824114,8275b4618fbf8991a71829f150a38c6b9bf85998a64e67816df539df8c176b7e
+results/u-ownership-class-20261017/group.json.gz,107602,480c62475ee4fbfc8e74a10d435dbed1a14e9389591406669d4f68e0eb1c4fef
+results/u-ownership-class-20261017/input-triage.json.gz,18320,aeb1e1522a7a031f27068d0a35cd2d66511178850b01b6bb15b9aecc99d6b5d5
