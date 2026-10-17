@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16528,acpi_ds_result_push,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16529,acpi_ds_obj_stack_push,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16530,acpi_ds_obj_stack_pop,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16531,acpi_ds_obj_stack_pop_and_delete,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16532,acpi_ds_get_current_walk_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16533,acpi_ds_push_walk_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16534,acpi_ds_pop_walk_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16535,acpi_ds_create_walk_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16536,acpi_ds_init_aml_walk,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16537,acpi_ds_delete_walk_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16538,acpi_ev_initialize_events,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16539,acpi_ev_install_xrupt_handlers,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16540,acpi_ev_fixed_event_detect,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16541,acpi_any_fixed_event_status_set,1,admitted,0,,,
+16542,acpi_ev_update_gpe_enable_mask,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16543,acpi_ev_enable_gpe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16544,acpi_ev_mask_gpe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16545,acpi_ev_add_gpe_reference,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16546,acpi_ev_remove_gpe_reference,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16547,acpi_ev_low_get_gpe_info,1,admitted,0,,,
+16548,acpi_ev_get_gpe_event_info,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,16,V
+16549,acpi_ev_gpe_detect,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16550,acpi_ev_detect_gpe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16551,acpi_ev_gpe_dispatch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16552,acpi_ev_finish_gpe,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16553,acpi_ev_asynch_execute_gpe_method,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16554,acpi_ev_asynch_enable_gpe,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16555,acpi_ev_delete_gpe_block,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16556,acpi_ev_create_gpe_block,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16557,acpi_ev_initialize_gpe_block,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16558,acpi_ev_gpe_initialize,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16559,acpi_ev_update_gpes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16560,acpi_ev_match_gpe_method,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16561,acpi_ev_walk_gpe_list,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16562,acpi_ev_get_gpe_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16563,acpi_ev_get_gpe_xrupt_block,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16564,acpi_ev_delete_gpe_xrupt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16565,acpi_ev_delete_gpe_handlers,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16566,acpi_ev_init_global_lock_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16567,acpi_ev_global_lock_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16568,acpi_ev_remove_global_lock_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16569,acpi_ev_acquire_global_lock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16570,acpi_ev_release_global_lock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16571,acpi_ev_install_region_handlers,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16572,acpi_ev_install_space_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16573,acpi_ev_install_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16574,acpi_ev_has_default_handler,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+16575,acpi_ev_find_region_handler,1,admitted,0,,,
+16576,acpi_ev_is_notify_object,1,admitted,0,,,
+16577,acpi_ev_queue_notify_request,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16578,acpi_ev_notify_dispatch,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16579,acpi_ev_terminate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16580,acpi_ev_initialize_op_regions,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16581,acpi_ev_execute_reg_methods,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16582,acpi_ev_reg_run,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16583,acpi_ev_execute_reg_method,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16584,acpi_ev_address_space_dispatch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16585,acpi_ev_detach_region,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16586,acpi_ev_attach_region,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16587,acpi_ev_system_memory_region_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16588,acpi_ev_io_space_region_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16589,acpi_ev_pci_config_region_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16590,acpi_ev_is_pci_root_bridge,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16591,acpi_ev_pci_bar_region_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
