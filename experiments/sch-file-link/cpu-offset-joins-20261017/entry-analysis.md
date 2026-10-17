@@ -60,5 +60,11 @@ Stable new source/object/authority artifacts are in `artifacts/update_rq_clock/`
 [artifact extract](entry-handoff.csv). `current-functions.json.gz` retains all343
 entries for RT's next switch without depending on the owned build directory.
 [Input archives](archives.csv) preserve exact compiler and execution inputs.
-Owned scratch will be removed after this execution analysis and CSVs are pushed;
-previous providers and borrowed image/build trees remain untouched.
+After execution analysis commit `6a8214c00` was pushed, both archives passed
+full CRC/hash readback and all5030 owned files matched archived contents byte
+for byte. The one owned build directory is removed; all343 stable runtime
+source/object/authority triples remain outside it. [Retirement counters](retirement.csv)
+use lstat for allocated file blocks, including symlinks without counting their
+target blocks twice. These counters are not net filesystem reclamation.
+Previous providers, raw KVM evidence and borrowed image/build trees remain.
+Remaining SCH build roots:0.
