@@ -1,0 +1,4 @@
+path,files,logical_bytes,reason
+.build/u-memory-contracts-20261017,6925,2807308556,pushed analysis/extracts; every build-archive member checked
+.build/u-hints-20261017,2153,15769830,pushed analysis/extracts; every build-archive member checked
+results/u-memory-contracts-20261017/{expanded evidence},1989,245960652,pushed analysis/extracts; every evidence-archive member checked

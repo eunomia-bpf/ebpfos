@@ -1,3 +1,4 @@
 path,sha256,compressed_bytes,regular_members,uncompressed_file_bytes,all_members_match,canonical_assets_copied
 results/u-memory-contracts-20261017/build.tar.gz,8c4e55723dedbe916ba5006be8f5b7bb741376cb8d954988c94c8c9a1c15cc9c,1605770901,6925,2807308556,True,0
 results/u-memory-contracts-20261017/final-hints.tar.gz,e3ff717baf6af951c828ea12ffca94f8b852ae4ab599573212d59b017448e5da,4666093,2153,15769830,True,0
+results/u-memory-contracts-20261017/evidence.tar.gz,2c9485dd432c6db05b6f379594527f9f115c0d348ac27ac3cfbe31b1625d843f,235956232,1989,245960652,True,0

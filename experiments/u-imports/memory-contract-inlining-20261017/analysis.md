@@ -17,3 +17,9 @@ The representative private-storage differential matches2,048 records against sep
 Six completed scoped scheduler boots account for184 logical paired loads: four six-root pilots and two34-root runs. Three additional contract boots load12 controls. Three separate-native differential attempts use six boots; only the source-guarded pair completes. Thus15 completed boots are retained, alongside interrupted preparations without verdicts. Raw `results/u-memory-contracts-20261017/` contains frozen before/after compiler sources, tools, all selected units, products, complete guest outputs and failed attempts. LLVM18.1.3/BPFv4 and the aeda L1 boot image are recorded in [tools.csv](tools.csv). The inherited2048-subprogram cap differs from upstream256; it and the1,000,000-instruction limit are unchanged. No whole-image batch was run.
 
 Production annotations added0; existing total1. Test-only tags and simulated compiler roles are accounted separately in [annotations.csv](annotations.csv). The generated-hint work follows separately; no new field hint is assumed by this repair. WK containing acceptance, actual scheduler entry execution and field initialization/publication proofs remain open. Historical scan/refresh hubs were not rerun.
+
+After the generated-hint step was pushed, expanded build/raw views were retired.
+The complete guest logs, command records and failed attempts now reside in
+`results/u-memory-contracts-20261017/evidence.tar.gz` under their original relative
+paths; build.tar.gz and final-hints.tar.gz retain the input/tool trees.
+[Every archive member was checked before removal](../generated-field-hints-20261017/archives.csv).
