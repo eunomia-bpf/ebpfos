@@ -1,0 +1,5 @@
+function,version,cpu,calls
+__kernfs_setattr,0,0,4
+__kernfs_setattr,0,1,0
+__kernfs_setattr,0,2,0
+__kernfs_setattr,0,3,0

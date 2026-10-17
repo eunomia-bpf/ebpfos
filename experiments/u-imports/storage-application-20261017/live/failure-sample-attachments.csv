@@ -1,0 +1,3 @@
+function,version,slot,rc
+__kernfs_setattr,1,0,0
+__kernfs_setattr,2,16,0

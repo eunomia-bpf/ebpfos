@@ -1,0 +1,15 @@
+step,transport_rc,result,active_version,descriptor,recovery
+resolve-__kernfs_setattr,0,0,0,10,0
+release-cold-__kernfs_setattr,0,0,-1,-1,0
+wave0-invalid,0,-91,-1,-1,0
+wave0-open,0,0,0,27,0
+wave0-native-__kernfs_setattr,0,0,0,27,0
+wave0-publish,0,0,1,27,0
+wave0-first-__kernfs_setattr,0,0,1,27,0
+wave0-all-active-__kernfs_setattr,0,0,1,27,0
+wave0-update,0,0,2,27,0
+wave0-second-__kernfs_setattr,0,0,2,27,0
+all-updated-__kernfs_setattr,0,0,2,27,0
+wave0-restore-native,0,0,0,27,0
+wave0-restored-__kernfs_setattr,0,0,0,27,0
+wave0-close,0,0,-1,-1,0

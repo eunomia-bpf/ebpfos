@@ -72,3 +72,29 @@ saved/current/withdrawn tables, both candidate compiler snapshots, full
 verifier and loader logs, KVM serial output and replay commands are retained.
 One owned build remains active for common-runtime delivery and archive
 retirement. No foreign output was removed.
+
+## Common runtime delivery
+
+**Linked in place: +1 whole image, +0 scheduler, +0 BusyBox.**
+The common runtime prepares, verifies, installs and restores __kernfs_setattr
+without a special entry adapter. Separate native, compiled and forced-failure
+KVM guests pass the standard receipt reader: all ten entry-word comparisons
+match, all eight nonzero jump targets decode correctly, normal and forced
+rollback restore the native entry, and load/link/controller/recursion errors
+are zero. Complete workload blocks match the native oracle. The forced-failure
+arm intentionally reports workload failure and still restores the entry.
+[Checked bindings](live-checked/functions.csv), [entry words](live-checked/entry-bytes.csv),
+[workloads](live-checked/workload.csv), [summaries](live/summaries.csv).
+
+The observer records four compiled member entries; no per-call timing was
+measured. Entry installation, these four entries and restoration are witnessed.
+Both offered bodies use the same source; no new per-process compatibility or agent-evolution result is
+claimed. The original was absent from the frozen committed union ledger;
+this one-function resident cohort is not a joint test with that whole union.
+[Overlap](runtime-overlap.csv), [runtime identities](runtime-inputs.csv),
+[reusable source/write-table handoff](live-handoff.csv).
+
+Eight KVM boots ran in this step: five admission/diagnostic boots and three
+runtime boots. Hints and read promotions remain zero. The acceptance PoCs
+remain unaccepted. The replay archive and owned-build retirement follow this
+verified delivery; compressed raw execution evidence remains.

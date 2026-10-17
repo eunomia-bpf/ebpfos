@@ -1,0 +1,13 @@
+measure,value
+new_linked_in_place,1
+scheduler_new,0
+BusyBox_new,0
+entry_byte_checks,10
+decoded_targets,8
+normal_restored,1
+forced_restored,1
+observed_compiled_calls,4
+timing_samples,0
+runtime_KVM_boots,3
+new_field_hints,0
+new_read_promotions,0
