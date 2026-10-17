@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1095,P
-native-boundary,938,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,685,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",653,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1096,P
+native-boundary,971,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,686,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",659,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,402,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,390,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,394,V
 ownership: # must be referenced or trusted,372,U
 pointer_provenance: # invalid mem access 'scalar',178,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),118,V
 other: pointer store: destination is not writable,111,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",109,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",110,V
 unresolved_symbol: unresolved extern or call binding,94,P
 memory_bounds: access beyond BTF type bounds,65,V
 other: # type=scalar expected=fp,61,V
 codegen: unsupported argument ABI,59,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",53,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",54,V
 other: # cannot write into rdonly_untrusted_mem,48,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,41,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
@@ -38,8 +38,8 @@ lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,13
 memory_alignment: misaligned access off (#; #)+# size #,13,V
 verifier_limit: The sequence of # jumps is too complex.,13,U
 codegen: BPF stack limit exceeded,12,U
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,12,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,12,SC
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V
 other: # is not a scalar,11,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,11,V
 other: arg1 expected pointer to func,10,V
@@ -139,6 +139,7 @@ native-boundary: native inline __outb in init_8259A: refused frame: inline frame
 "native-boundary: native inline __preempt_count_add in __balance_push_cpu_stop: refused frame: non-scalar, c",1,V
 "native-boundary: native inline __preempt_count_add in __flush_work: refused frame: non-scalar, computationa",1,V
 native-boundary: native inline __preempt_count_add in __htab_lru_percpu_map_update_elem: refused frame: non,1,V
+native-boundary: native inline __preempt_count_add in __htab_map_lookup_and_delete_elem: refused frame: non,1,V
 "native-boundary: native inline __preempt_count_add in __mutex_lock: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in __schedule: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline __preempt_count_add in __trace_array_puts: refused frame: non-scalar, comput",1,V
@@ -172,6 +173,13 @@ native-boundary: native inline __preempt_count_add in fred_sysvec_reschedule_ipi
 "native-boundary: native inline __preempt_count_add in futex_pivot_pending: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline __preempt_count_add in futex_unqueue: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline __preempt_count_add in group_send_sig_info: refused frame: non-scalar, compu",1,V
+"native-boundary: native inline __preempt_count_add in htab_lru_map_delete_elem: refused frame: non-scalar, ",1,V
+"native-boundary: native inline __preempt_count_add in htab_lru_map_delete_node: refused frame: non-scalar, ",1,V
+"native-boundary: native inline __preempt_count_add in htab_lru_map_update_elem: refused frame: non-scalar, ",1,V
+"native-boundary: native inline __preempt_count_add in htab_map_delete_elem: refused frame: non-scalar, comp",1,V
+native-boundary: native inline __preempt_count_add in htab_map_free_internal_structs: refused frame: non-sc,1,V
+"native-boundary: native inline __preempt_count_add in htab_map_seq_show_elem: refused frame: non-scalar, co",1,V
+"native-boundary: native inline __preempt_count_add in htab_map_update_elem: refused frame: non-scalar, comp",1,V
 native-boundary: native inline __preempt_count_add in htab_map_update_elem_in_place: refused frame: non-sca,1,V
 "native-boundary: native inline __preempt_count_add in irq_enter: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline __preempt_count_add in irq_work_queue: refused frame: non-scalar, computatio",1,V
@@ -212,6 +220,7 @@ native-boundary: native inline __preempt_count_add in tracing_saved_cmdlines_siz
 "native-boundary: native inline __preempt_count_add in tracing_stats_read: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline __preempt_count_add in work_busy: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline __preempt_count_add in work_grab_pending: refused frame: non-scalar, computa",1,V
+native-boundary: native inline __preempt_count_dec_and_test in bpf_hash_map_seq_stop: refused frame: inline,1,V
 native-boundary: native inline __preempt_count_dec_and_test in nbcon_cpu_emergency_exit: refused frame: inl,1,V
 native-boundary: native inline __preempt_count_dec_and_test in rt_mutex_slowunlock: refused frame: inline f,1,V
 "native-boundary: native inline __preempt_count_sub in irqentry_nmi_exit: refused frame: non-scalar, computa",1,V
@@ -565,14 +574,17 @@ native-boundary: native inline native_cpuid in parse_topology: refused frame: in
 native-boundary: native inline native_cpuid in populate_cache_leaves: refused frame: inline frame is incomp,1,V
 native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused frame: inline frame is inc,1,V
 "native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline variable__ffs in __bpf_hash_map_seq_show: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline variable__ffs in __execute_only_pkey: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in __ftrace_clear_event_pids: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in _cpu_down: refused frame: non-scalar, computational or mult",1,V
+"native-boundary: native inline variable__ffs in alloc_extra_elems: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in amd_detect_prefcore: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in bpf_prog_alloc: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline variable__ffs in can_migrate_task: refused frame: non-scalar, computational ",1,V
+"native-boundary: native inline variable__ffs in check_and_cancel_fields: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline variable__ffs in clear_ftrace_pids: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in cpuhp_report_idle_dead: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline variable__ffs in cpuhp_sysfs_init: refused frame: non-scalar, computational ",1,V
@@ -583,6 +595,7 @@ native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused
 "native-boundary: native inline variable__ffs in housekeeping_init: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in hrtimers_cpu_dying: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in htab_map_free: refused frame: non-scalar, computational or ",1,V
+"native-boundary: native inline variable__ffs in htab_pcpu_mem_dtor: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in init_srcu_struct_fields: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline variable__ffs in intel_pmu_late_setup: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline variable__ffs in intel_pmu_lbr_filter: refused frame: non-scalar, computatio",1,V

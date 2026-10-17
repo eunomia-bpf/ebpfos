@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+9224,htab_map_free_internal_structs,0,not_compiled,,native-boundary: native inline __preempt_count_add in htab_map_free_internal_structs: refused frame: non-sc,,V
+9225,htab_map_lookup_batch,0,not_compiled,,native-boundary,,V
+9226,htab_map_lookup_and_delete_elem,0,not_compiled,,native-boundary,,V
+9227,htab_map_lookup_and_delete_batch,0,not_compiled,,native-boundary,,V
+9228,htab_map_lookup_elem,0,not_compiled,,native-boundary,,V
+9229,htab_map_update_elem,0,not_compiled,,"native-boundary: native inline __preempt_count_add in htab_map_update_elem: refused frame: non-scalar, comp",,V
+9230,htab_map_delete_elem,0,not_compiled,,"native-boundary: native inline __preempt_count_add in htab_map_delete_elem: refused frame: non-scalar, comp",,V
+9231,htab_map_gen_lookup,0,not_compiled,,native-boundary,,V
+9232,htab_map_seq_show_elem,0,not_compiled,,"native-boundary: native inline __preempt_count_add in htab_map_seq_show_elem: refused frame: non-scalar, co",,V
+9233,htab_map_check_btf,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9234,bpf_for_each_hash_elem,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9235,htab_map_mem_usage,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",6,V
+9236,bpf_iter_init_hash_map,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9237,bpf_iter_fini_hash_map,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9238,bpf_hash_map_seq_start,0,not_compiled,,native-boundary,,V
+9239,bpf_hash_map_seq_stop,0,not_compiled,,native-boundary: native inline __preempt_count_dec_and_test in bpf_hash_map_seq_stop: refused frame: inline,,V
+9240,bpf_hash_map_seq_next,0,not_compiled,,native-boundary,,V
+9241,bpf_hash_map_seq_show,0,not_compiled,,native-boundary,,V
+9242,__bpf_hash_map_seq_show,0,not_compiled,,"native-boundary: native inline variable__ffs in __bpf_hash_map_seq_show: refused frame: non-scalar, computa",,V
+9243,bpf_hash_map_seq_find_next,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",86,V
+9244,htab_pcpu_mem_dtor,0,not_compiled,,"native-boundary: native inline variable__ffs in htab_pcpu_mem_dtor: refused frame: non-scalar, computationa",,V
+9245,htab_mem_dtor,0,not_compiled,,native-boundary,,V
+9246,htab_dtor_ctx_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9247,free_htab_elem,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9248,check_and_cancel_fields,0,not_compiled,,"native-boundary: native inline variable__ffs in check_and_cancel_fields: refused frame: non-scalar, computa",,V
+9249,htab_elem_free,0,not_compiled,,native-boundary,,V
+9250,__htab_map_lookup_and_delete_batch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9251,htab_unlock_bucket,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,23,V
+9252,bpf_enable_instrumentation.9758,1,admitted,0,,,
+9253,__htab_map_lookup_and_delete_elem,0,not_compiled,,native-boundary: native inline __preempt_count_add in __htab_map_lookup_and_delete_elem: refused frame: non,,V
+9254,prealloc_destroy,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9255,htab_free_elems,1,admitted,-13,,,
+9256,prealloc_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9257,alloc_extra_elems,0,not_compiled,,"native-boundary: native inline variable__ffs in alloc_extra_elems: refused frame: non-scalar, computational",,V
+9258,htab_lru_map_delete_node,0,not_compiled,,"native-boundary: native inline __preempt_count_add in htab_lru_map_delete_node: refused frame: non-scalar, ",,V
+9259,htab_lru_map_lookup_elem_sys,0,not_compiled,,native-boundary,,V
+9260,htab_lru_map_lookup_batch,0,not_compiled,,native-boundary,,V
+9261,htab_lru_map_lookup_and_delete_elem,0,not_compiled,,native-boundary,,V
+9262,htab_lru_map_lookup_and_delete_batch,0,not_compiled,,native-boundary,,V
+9263,htab_lru_map_lookup_elem,0,not_compiled,,native-boundary,,V
+9264,htab_lru_map_update_elem,0,not_compiled,,"native-boundary: native inline __preempt_count_add in htab_lru_map_update_elem: refused frame: non-scalar, ",,V
+9265,htab_lru_map_delete_elem,0,not_compiled,,"native-boundary: native inline __preempt_count_add in htab_lru_map_delete_elem: refused frame: non-scalar, ",,V
+9266,htab_lru_map_gen_lookup,0,not_compiled,,native-boundary,,V
+9267,htab_percpu_map_lookup_batch,0,not_compiled,,native-boundary,,V
+9268,htab_percpu_map_lookup_and_delete_elem,0,not_compiled,,native-boundary,,V
+9269,htab_percpu_map_lookup_and_delete_batch,0,not_compiled,,native-boundary,,V
+9270,htab_percpu_map_lookup_elem,0,not_compiled,,native-boundary,,V
+9271,htab_percpu_map_update_elem,0,not_compiled,,native-boundary,,V
+9272,htab_percpu_map_lookup_percpu_elem,0,not_compiled,,native-boundary,,V
+9273,htab_percpu_map_gen_lookup,0,not_compiled,,native-boundary,,V
+9274,htab_percpu_map_seq_show_elem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9275,htab_lru_percpu_map_lookup_batch,0,not_compiled,,native-boundary,,V
+9276,htab_lru_percpu_map_lookup_and_delete_elem,0,not_compiled,,native-boundary,,V
+9277,htab_lru_percpu_map_lookup_and_delete_batch,0,not_compiled,,native-boundary,,V
+9278,htab_lru_percpu_map_lookup_elem,0,not_compiled,,native-boundary,,V
+9279,htab_lru_percpu_map_update_elem,0,not_compiled,,native-boundary,,V
+9280,htab_lru_percpu_map_lookup_percpu_elem,0,not_compiled,,native-boundary,,V
+9281,fd_htab_map_alloc_check,0,not_compiled,,native-boundary,,V
+9282,htab_of_map_alloc,0,not_compiled,,native-boundary,,V
+9283,htab_of_map_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9284,htab_of_map_lookup_elem,0,not_compiled,,native-boundary,,V
+9285,htab_of_map_gen_lookup,0,not_compiled,,native-boundary,,V
+9286,array_map_alloc_check,1,admitted,0,,,
+9287,bpf_percpu_array_copy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
