@@ -41,4 +41,4 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - v-native-contracts-before-reads-20261015/publication-before-push.json.gz: scalar staged_diff too large for a key-data record
 
-CSV extracts: [v-native-contracts-before-reads-20261015.001.csv](v-native-contracts-before-reads-20261015.001.csv), [v-native-contracts-before-reads-20261015.002.csv](v-native-contracts-before-reads-20261015.002.csv).
+CSV extracts: [v-native-contracts-before-reads-20261015.tar.gz.001.csv](v-native-contracts-before-reads-20261015.tar.gz.001.csv), [v-native-contracts-before-reads-20261015.002.csv](v-native-contracts-before-reads-20261015.002.csv).

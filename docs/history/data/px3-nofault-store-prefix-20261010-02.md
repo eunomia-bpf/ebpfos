@@ -52,4 +52,4 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - px3-nofault-store-prefix-20261010-02/measurements.csv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [px3-nofault-store-prefix-20261010-02.001.csv](px3-nofault-store-prefix-20261010-02.001.csv), [px3-nofault-store-prefix-20261010-02.002.csv](px3-nofault-store-prefix-20261010-02.002.csv), [px3-nofault-store-prefix-20261010-02.003.csv](px3-nofault-store-prefix-20261010-02.003.csv).
+CSV extracts: [px3-nofault-store-prefix-20261010-02.tar.gz.001.csv](px3-nofault-store-prefix-20261010-02.tar.gz.001.csv), [px3-nofault-store-prefix-20261010-02.tar.gz.002.csv](px3-nofault-store-prefix-20261010-02.tar.gz.002.csv), [px3-nofault-store-prefix-20261010-02.003.csv](px3-nofault-store-prefix-20261010-02.003.csv).

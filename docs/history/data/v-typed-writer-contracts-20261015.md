@@ -36,4 +36,4 @@ Reader inspection version: 11.
 
 Table format revision: 2.
 
-CSV extracts: [v-typed-writer-contracts-20261015.001.csv](v-typed-writer-contracts-20261015.001.csv), [v-typed-writer-contracts-20261015.002.csv](v-typed-writer-contracts-20261015.002.csv), [v-typed-writer-contracts-20261015.003.csv](v-typed-writer-contracts-20261015.003.csv), [v-typed-writer-contracts-20261015.004.csv](v-typed-writer-contracts-20261015.004.csv).
+CSV extracts: [v-typed-writer-contracts-20261015.tar.gz.001.csv](v-typed-writer-contracts-20261015.tar.gz.001.csv), [v-typed-writer-contracts-20261015.tar.gz.002.csv](v-typed-writer-contracts-20261015.tar.gz.002.csv), [v-typed-writer-contracts-20261015.tar.gz.003.csv](v-typed-writer-contracts-20261015.tar.gz.003.csv), [v-typed-writer-contracts-20261015.004.csv](v-typed-writer-contracts-20261015.004.csv).

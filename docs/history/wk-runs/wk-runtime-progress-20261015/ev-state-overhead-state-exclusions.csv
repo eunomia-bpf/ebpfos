@@ -1,7 +1,0 @@
-group,arm,version,entries,total,omitted,unpaired,migrated,switched,entry_lost
-states/repeat-00,compiled-observed,1,1616000,1615906,1613858,0,0,94,0
-states/repeat-00,compiled-observed,2,1616000,1615931,1613883,0,0,69,0
-states/repeat-00,native-observed,0,3232000,3231787,3229739,0,0,213,0
-states/repeat-01,compiled-observed,1,1616000,1615906,1613858,0,0,94,0
-states/repeat-01,compiled-observed,2,1616000,1615927,1613879,0,0,73,0
-states/repeat-01,native-observed,0,3232000,3231844,3229796,0,0,156,0

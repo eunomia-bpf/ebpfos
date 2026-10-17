@@ -36,4 +36,4 @@ Reader inspection version: 11.
 
 Table format revision: 2.
 
-CSV extracts: [v-object-use-screen-20261014.001.csv](v-object-use-screen-20261014.001.csv), [v-object-use-screen-20261014.002.csv](v-object-use-screen-20261014.002.csv).
+CSV extracts: [v-object-use-screen-20261014.tar.gz.001.csv](v-object-use-screen-20261014.tar.gz.001.csv), [v-object-use-screen-20261014.002.csv](v-object-use-screen-20261014.002.csv).

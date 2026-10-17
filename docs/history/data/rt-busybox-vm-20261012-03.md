@@ -37,4 +37,4 @@ Reader inspection version: 11.
 
 Table format revision: 2.
 
-CSV extracts: [rt-busybox-vm-20261012-03.001.csv](rt-busybox-vm-20261012-03.001.csv), [rt-busybox-vm-20261012-03.002.csv](rt-busybox-vm-20261012-03.002.csv).
+CSV extracts: [rt-busybox-vm-20261012-03.tar.gz.001.csv](rt-busybox-vm-20261012-03.tar.gz.001.csv), [rt-busybox-vm-20261012-03.002.csv](rt-busybox-vm-20261012-03.002.csv).

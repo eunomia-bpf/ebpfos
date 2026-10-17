@@ -1,7 +1,0 @@
-group,arm,function,version,fixed_memory_calls,paired_spans
-states/repeat-00,compiled-observed,is_mergeable_anon_vma,1,1616000,1615906
-states/repeat-00,compiled-observed,is_mergeable_anon_vma,2,1616000,1615931
-states/repeat-00,native-observed,is_mergeable_anon_vma,0,3232000,3231787
-states/repeat-01,compiled-observed,is_mergeable_anon_vma,1,1616000,1615906
-states/repeat-01,compiled-observed,is_mergeable_anon_vma,2,1616000,1615927
-states/repeat-01,native-observed,is_mergeable_anon_vma,0,3232000,3231844

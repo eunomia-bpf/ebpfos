@@ -94,3 +94,31 @@ The [lesson map](repo-layout-lessons.csv) records the eight moved records and
 their stable anchors. Incoming links and the individual catalog entries were
 updated in the same commit. `docs/lessons.md` remains the entry point, its
 28-entry Must read list is unchanged, and its unrelated entries are preserved.
+
+## Generated data and build-artifact audit
+
+The [data cleanup extract](repo-layout-data.csv) records every affected file,
+its retained identical table, row count and bytes. The historical-data scan
+found 77 exact-content groups; duplicate CSV copies are consolidated onto the
+most-cited retained copy, with incoming document citations updated together.
+No distinct measurement row is discarded. Historical captured strings inside
+other CSV evidence remain original source observations. Inventory/retirement
+CSV navigation columns are updated too, so index regeneration retains the
+current targets without changing measurements or raw-retirement records.
+
+Uncited generated evaluation-table copies under the WK historical progress
+directory were moved intact to
+`results/repo-layout-20261017/generated/docs/history/wk-runs/wk-runtime-progress-20261015/`.
+Each has an identical primary table under `experiments/eval/`; the small cleanup
+extract records that retained location. Original readback analyses still
+describe their actual saved-data replays, not new executions. Numbered source
+manifest and blocking-callee parts mentioned collectively by their analyses
+remain in git even where an exact-basename search did not find a citation.
+
+All tracked regular files were checked for ELF and archive magic, and tracked
+filenames for object files, libraries, bytecode, cache files and build logs.
+No stray tracked compiled build output was found. The `.ll` files are explicit
+source/regression fixtures and remain. Ignored `.build/`, active raw results
+and the kernel submodule are untouched. The stale October11 rebase metadata
+contained only an `autostash` reference, with no active rebase steps; it was
+preserved at `.git/rebase-residue-20261017/` so required pulls can proceed.
