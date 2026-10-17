@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+2250,mp_irqdomain_deactivate,1,admitted,0,,,
+2251,native_apic_mem_eoi,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+2252,native_apic_mem_write,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+2253,native_apic_mem_read,1,admitted,0,,,
+2254,physflat_probe,1,admitted,0,,,
+2255,physflat_acpi_madt_oem_check,1,admitted,0,,,
+2256,physflat_get_apic_id,1,admitted,0,,,
+2257,x86_64_probe_apic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2258,default_acpi_madt_oem_check,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2259,ftrace_arch_code_modify_prepare,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2260,ftrace_arch_code_modify_post_process,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2261,ftrace_make_nop,0,not_compiled,,native-boundary,,V
+2262,ftrace_call_replace,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
+2264,ftrace_modify_code_direct,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2265,ftrace_verify_code,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,V
+2266,ftrace_make_call,0,not_compiled,,native-boundary,,V
+2267,ftrace_modify_call,1,admitted,0,,,
+2268,ftrace_update_ftrace_func,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2269,ftrace_replace_code,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2270,arch_ftrace_update_code,1,admitted,0,,,
+2271,set_ftrace_ops_ro,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+2272,arch_ftrace_update_trampoline,0,not_compiled,,"native-boundary: native inline get_current in arch_ftrace_update_trampoline: refused frame: non-scalar, com",,V
+2273,arch_ftrace_trampoline_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2274,arch_ftrace_trampoline_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+2275,prepare_ftrace_return,0,not_compiled,,"native-boundary: native inline get_current in prepare_ftrace_return: refused frame: non-scalar, computation",,V
+2276,ftrace_graph_func,0,not_compiled,,"native-boundary: native inline get_current in ftrace_graph_func: refused frame: non-scalar, computational o",,V
+2277,trace_clock_x86_tsc,1,admitted,0,,,
+2278,hpet_setup,1,rejected,-13,other: # cannot write into rdonly_mem,15,V
+2279,disable_hpet,1,admitted,0,,,
+2280,is_hpet_enabled,1,admitted,0,,,
+2281,__initstub__kmod_hpet__303_1156_hpet_late_init5,0,not_compiled,,native-boundary,,V
+2282,hpet_late_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2283,hpet_enable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2284,_hpet_print_config,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2285,hpet_is_pc10_damaged,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2286,hpet_cfg_working,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2287,hpet_counting,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2288,hpet_legacy_clockevent_register,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2289,hpet_clkevt_set_state_oneshot,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,47,V
+2290,hpet_clkevt_set_next_event,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,50,V
+2291,hpet_clkevt_set_state_shutdown,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,46,V
+2292,hpet_clkevt_legacy_resume,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,26,V
+2293,hpet_clkevt_set_state_periodic,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,44,V
+2294,read_hpet,1,rejected,-13,memory_bounds: access beyond BTF type bounds,31,V
+2295,hpet_resume_counter,1,admitted,0,,,
+2296,hpet_restart_counter,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,24,V
+2297,hpet_readl,1,admitted,0,,,
+2298,hpet_disable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2299,__initstub__kmod_uprobes__436_908_arch_uprobes_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2300,arch_uretprobe_trampoline,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2301,__x64_sys_uretprobe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2302,arch_uprobe_init_state,1,admitted,0,,,
+2303,arch_uprobe_clear_state,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,30,V
+2304,__x64_sys_uprobe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2305,tramp_mremap,1,admitted,0,,,
+2306,set_swbp,0,not_compiled,,codegen: unsupported argument ABI,,V
+2307,is_optimized,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,V
+2308,copy_from_vaddr,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2309,set_orig_insn,0,not_compiled,,codegen: unsupported argument ABI,,V
+2310,int3_update,0,not_compiled,,codegen: unsupported argument ABI,,V
+2311,verify_insn,0,not_compiled,,native-boundary,,V
+2312,arch_uprobe_optimize,0,not_compiled,,"native-boundary: native inline get_current in arch_uprobe_optimize: refused frame: non-scalar, computationa",,V
+2313,arch_uprobe_analyze_insn,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2314,default_pre_xol_op,1,rejected,-13,other: pointer store: destination is not writable,33,V
