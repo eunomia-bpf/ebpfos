@@ -25,3 +25,5 @@ The six admitted original terminal bodies and exact pre-load field tables are re
 Frozen compiler build checked against every archived file/hash and link before publication: [archive record](archives.csv). The active tree is retained until the archive record is pushed.
 
 The frozen source trees differ only in the seven product/test files listed in [source-delta.csv](source-delta.csv). Both scoped arms use the same updated scope producer;the baseline keeps the previous terminal emitter,so scope-identity metadata itself cannot account for an instruction or permission gain. Final source,all tools and all6192 files/77 links are checked in [archives.csv](archives.csv) before retirement.
+
+After48c08e4df reached origin/main,checked the pushed archive record,every archived file/hash/link and the unchanged full live tree,persisted/fsynced its inventory,then removed only .build/u-rcu-terminal-20261017: 6,192 files/77 links/710,038,551 logical bytes/724,844,544 allocated bytes. Zero U build directories remain. Raw KVM/replay,the exact build archive and six-original source/authority handoff remain;no other lane's files were removed. [Retirement](retirement.csv).
