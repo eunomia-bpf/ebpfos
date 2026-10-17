@@ -3968,3 +3968,15 @@ vgacon_font_set,15883,native-boundary,native-boundary: outside original function
 vgacon_font_get,15884,native-boundary,native-boundary: outside original function lacks a checked native binding,vgacon_do_font_op
 vgacon_resize,15885,native-boundary,native-boundary: outside original function lacks a checked native binding,vgacon_doresize
 vgacon_set_palette,15886,native-boundary,native-boundary: outside original function lacks a checked native binding,vga_set_palette
+vgacon_do_font_op,15894,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,clear_buffer_attributes
+vgacon_adjust_height,15895,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vc_do_resize;vgacon_cursor
+acpi_table_parse_cedt,15904,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_parse_entries_array
+acpi_table_parse_entries,15905,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_parse_entries_array
+acpi_table_parse_madt,15906,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_parse_entries_array
+acpi_table_init_complete,15913,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_initrd_scan;check_multiple_madt
+acpi_table_init,15916,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_locate_initial_tables;acpi_table_initrd_scan;check_multiple_madt
+early_acpi_osi_init,15921,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_osi_dmi_darwin
+acpi_osi_init,15923,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_install_interface_handler;acpi_osi_handler;acpi_osi_setup_late
+acpi_os_unmap_iomem,15936,"native-boundary: native inline get_current in acpi_os_unmap_iomem: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,early_iounmap
+acpi_os_drop_map_ref,15937,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_map_remove
+acpi_check_region,15951,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_check_resource_conflict

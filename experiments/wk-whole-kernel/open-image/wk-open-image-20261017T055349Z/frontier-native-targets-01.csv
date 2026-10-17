@@ -252,6 +252,7 @@ d_walk,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
 do_trap,4,P
+early_iounmap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
 event_function_call,4,P
@@ -357,6 +358,7 @@ __wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
+acpi_table_parse_entries_array,3,P
 acpi_table_print_madt_entry,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
@@ -420,7 +422,6 @@ do_syslog,3,P
 do_utimes,3,P
 drain_pages_zone,3,P
 dynptr_type_str,3,P
-early_iounmap,3,P
 ebpfos_admission_burn_locked,3,P
 ebpfos_admission_put,3,P
 ebpfos_effect_object_put,3,P
@@ -534,6 +535,7 @@ trace_user_fault_destroy,3,P
 tracefs_get_inode,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
+vc_do_resize,3,P
 vfs_fileattr_set,3,P
 vfs_fsync_range,3,P
 vma_interval_tree_augment_rotate,3,P
@@ -671,6 +673,8 @@ __xstate_dump_leaves,2,P
 _kstrtoull,2,P
 _parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
+acpi_locate_initial_tables,2,P
+acpi_table_initrd_scan,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
 alloc_anon_inode,2,P
@@ -781,6 +785,7 @@ check_fastcall_stack_contract,2,P
 check_helper_mem_access,2,P
 check_kill_permission,2,P
 check_map_access,2,P
+check_multiple_madt,2,P
 check_ram_in_range_map,2,P
 check_timeout,2,P
 chip_data_update,2,P
@@ -1252,7 +1257,6 @@ user_buffer_put,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
 validate_page_before_insert,2,P
-vc_do_resize,2,P
 verbose_invalid_scalar,2,P
 vfs_fallocate,2,P
 vfs_open_tree,2,P
@@ -1555,8 +1559,13 @@ _perf_event_refresh,1,P
 account_event,1,P
 account_guest_time,1,P
 account_system_time,1,P
-acpi_locate_initial_tables,1,P
+acpi_check_resource_conflict,1,P
+acpi_install_interface_handler,1,P
 acpi_nvs_register,1,P
+acpi_os_map_remove,1,P
+acpi_osi_dmi_darwin,1,P
+acpi_osi_handler,1,P
+acpi_osi_setup_late,1,P
 acpi_parse_entries_array,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_reserve_initial_tables,1,P
@@ -1879,6 +1888,7 @@ chrdev_show,1,P
 class_register,1,P
 clean_sort_range,1,P
 clear_all_pkt_pointers,1,P
+clear_buffer_attributes,1,P
 clear_caller_saved_regs,1,P
 clear_ti_thread_flag,1,P
 clear_tracing_err_log,1,P
@@ -3229,6 +3239,7 @@ vfs_truncate,1,P
 vga_set_mem_top,1,P
 vga_set_palette,1,P
 vgacon_adjust_height,1,P
+vgacon_cursor,1,P
 vgacon_set_cursor_size,1,P
 vm_flags_set,1,P
 vm_flags_set.13568,1,P
