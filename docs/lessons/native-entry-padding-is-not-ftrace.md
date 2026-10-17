@@ -1,0 +1,7 @@
+# Native padding is independent of function tracing
+
+The [56-function scheduler preparation](../../experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017.md) reserves 48 ordinary native C entries while keeping existing fentry attributes. Six fastcc bodies, one noinstr entry and one replaceable definition remain refused. A reservation is patch space; it supplies no callable ABI, context lifetime or publication permission.
+
+Clang 18 translates C `patchable_function_entry(21,16)` into LLVM `patchable-function-entry=5` and `patchable-function-prefix=16`. The counters describe bytes after and before the symbol independently. Changing the entry counter must preserve the prefix. Eight host shapes retain all 16 preceding bytes and compare 524,288 result pairs; all 56 source bodies pass LLVM comparison. No original function or kernel entry executes.
+
+All 48 scoped native objects emit `0f1f440008` after ENDBR. Linux's [stock text patcher](../../kernel/arch/x86/kernel/alternative.c) defaults its emulation instruction to the new bytes, then compares a 5-byte NOP against canonical `0f1f440000`. A future consumer cannot pass LLVM's different NOP as its default emulation instruction; it needs a checked equivalent canonical emulation. This assertion consequence comes from source inspection, with no kernel patch attempt. The adjacent [fact extract](../../experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-patcher-facts.csv) and raw `results/sc-entry-slots-20261017/` retain exact IR, assembly, bytes and source lines. The L1 slot consumer remains unfinished.

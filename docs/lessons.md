@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Native padding is independent of function tracing](lessons/native-entry-padding-is-not-ftrace.md) — LLVM keeps entry/prefix counters separate; its NOP encoding differs from stock text-patcher emulation.
+
 - [Function-view file types belong to one implementation](lessons/function-view-file-type-per-compilation-unit.md) — A header produced distinct file types across C units; a common owner preserves recognition and leases across producer/consumer reload.
 
 - [Native LLVM entries need the kernel module code model](lessons/kernel-module-llvm-code-model.md) — Default relocations failed module loading; the native code model and mitigation settings must match the kernel.

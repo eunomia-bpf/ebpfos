@@ -1,0 +1,17 @@
+path,bytes,sha256
+/workspaces/repository/tools/componentizer/native_set/native_entry_padding.h,3338,75dcdf64899005ad6cfca70d5f1550e8d8dbf8149e8bb3d47eab2c15243d9d4b
+/workspaces/repository/tools/componentizer/native_set/reserve_entry_slots.cpp,3395,7db10fb5e1aa61ef8f857e910f816c6f51c76350dff765f4c105f9399a1c7836
+/workspaces/repository/tools/componentizer/native_set/test_native_entry_padding.cpp,5022,813e827c0f9e3cb332b4352df0386ec9199732382db02213adf8fdbcef9ad199
+/workspaces/repository/.build/sc-l1-refresh-20261016/native.bc,137516668,28c4e95e7d50b599b376de1ca0adfe3bd55a96e2981ce940a0019bfdd1dbcf7f
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/native.bc,137523316,c1a90e5e9544d22725ebaacaddf3104d7764a07dec420015088d304c95182431
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/reserve,75368,e3dc5b0d7960a5ef06be54ed9bf3f821c367999e1c3cb50e1c77af7892f4ad7f
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/controls,65752,9657ba45dd8b48467a57ccd1732d4e8f26a345811e5987eb8e4a08597b478f23
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/before.o,48912,908f453beb2e755a1ae0e23ff9750456b1123b57e52bd89b946f71fd15708ea6
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/after.o,59072,770dc90d4acb32d900c5f7810a23e37a0155751848deb09c87b16105c1a9c034
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/after-code.bc,33736,55f88c029194f2bfedcd0c97ec9d1545ef7cbebc9fc6e96c7deaf5b5c91fb208
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/after-final-code.bc,33736,55f88c029194f2bfedcd0c97ec9d1545ef7cbebc9fc6e96c7deaf5b5c91fb208
+/workspaces/repository/.build/sc-l1-refresh-20261016/entry-slots-20261017/host,16816,34d003dd245d569faab1fe207416161b58b4d2172bc659181ac899a053bd7bf9
+/workspaces/repository/kernel/arch/x86/kernel/alternative.c,79918,c7d9968028762831f12ad62ca4118730f35556805bfef7640f3fcbf465c7da67
+/workspaces/repository/kernel/arch/x86/include/asm/nops.h,2292,649baa06ab01b7d11533773ddc02f8e3795a20687558b38906f2da41445f5fb4
+/workspaces/repository/experiments/rt-live/context8459-analysis.md,10535,88544ca9ffe54a595c3ea2ea51c730955bb8506e650e516428fd04981dfba8a5
+/workspaces/repository/experiments/rt-live/log-retry8459-analysis.md,10746,a4fa5d10056ed97a211e0895fe2fe2ed072eeb6e8d8c8bdedfce579c8c5f31d5

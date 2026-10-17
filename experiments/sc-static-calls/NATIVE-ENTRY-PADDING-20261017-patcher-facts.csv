@@ -1,0 +1,4 @@
+scope,fact,evidence,executed_in_kernel
+Clang18 source/IR,"C patchable_function_entry(21,16) becomes LLVM after=5 before=16",results/sc-entry-slots-20261017/sc-entry-padding-20261016.ll.gz,0
+48 actual scoped native objects and8 host cases,first reserved instruction after ENDBR is0f1f440008,NATIVE-ENTRY-PADDING-20261017-functions.csv,0
+stock x86 source,NOP5 emulation requires canonical0f1f440000 when no explicit emulation instruction is supplied,kernel/arch/x86/kernel/alternative.c:3100-3155;kernel/arch/x86/include/asm/nops.h:65,0
