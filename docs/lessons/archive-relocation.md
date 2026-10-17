@@ -55,3 +55,14 @@ Run both original and archived paths; check resolved working directory before to
 [transitional removal](transitional-removal.md), [canonical inputs tmp](canonical-inputs-tmp.md).
 
 Check copied index links from the report's actual directory, including targets consolidated after the source snapshot. Keep the source extract intact while fixing presentation links. [Observed report](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.md), [consolidation mapping](../history/before-2026-10-consolidation.csv).
+
+## Themed prototype archive, 2026-10-17
+
+The [repository organization record](../repo-layout.md) relocates 711 reviewed
+S/N prototypes. Checking directory existence and Python syntax alone misses
+cross-theme sibling references, relative C++ includes and copied-source
+snapshots. The retained sources now discover the repository marker, keep
+snapshot directories aligned with repository-relative includes, and refer to
+neighboring fixtures in their actual theme. Historical evidence strings retain
+the old source coordinates. The same record reports host navigation, include,
+root and snapshot checks; no prototype execution or KVM result follows.

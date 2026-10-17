@@ -17,7 +17,7 @@ frozen=snapshot(ROOT,identity['git'],store=work/'sources').root
 sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
 inc=['-I'+str(frozen),'-I'+str(sdk/'libbpf-include'),'-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include'),'-I'+str(ROOT/'kernel/tools/include/uapi')]
 flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','irreader','bitwriter','transformutils','linker','passes','analysis','object'],text=True))
-command('pass-build',['clang++-18','-O2','-shared','-fPIC',*flags,'-std=c++17',*inc,HERE / '../archive/typed-memory/sched-percpu-array-checks/check.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'check.so'])
+command('pass-build',['clang++-18','-O2','-shared','-fPIC',*flags,'-std=c++17',*inc,HERE / '../../typed-memory/sched-percpu-array-checks/check.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'check.so'])
 command('fixture-build',['clang++-18','-O2',*flags,'-std=c++17',*inc,HERE/'fixture.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'fixture'])
 with zipfile.ZipFile(BASE/'module-sources.zip') as z:source=gzip.decompress(z.read('units/4110.bc.gz'))
 (out/'source.bc.gz').write_bytes(gzip.compress(source));(work/'source.bc').write_bytes(source)
@@ -38,7 +38,7 @@ for name in ['field_authority','field_authority_load']:
  target=work/(name+'.o');command(name,['clang-18','-O2','-std=c11',*inc,'-c',frozen/'tools/componentizer/idioms'/(name+'.c'),'-o',target]);objects.append(target)
 command('control-build',['clang++-18','-static','-O2',*inc,HERE/'control.cpp',*objects,sdk/'libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',work/'control'])
 for name in ['cost.bc','cost.o','fields.tsv','scalar.tsv','sites.tsv']:(out/(name+'.gz')).write_bytes(gzip.compress((work/name).read_bytes()))
-(out/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(frozen=identity,source_id=4110,image=str(image),check_sha256=hashlib.sha256((HERE / '../archive/typed-memory/sched-percpu-array-checks/check.cpp').read_bytes()).hexdigest(),fixture_sha256=hashlib.sha256((HERE/'fixture.cpp').read_bytes()).hexdigest())).encode()))
+(out/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(frozen=identity,source_id=4110,image=str(image),check_sha256=hashlib.sha256((HERE / '../../typed-memory/sched-percpu-array-checks/check.cpp').read_bytes()).hexdigest(),fixture_sha256=hashlib.sha256((HERE/'fixture.cpp').read_bytes()).hexdigest())).encode()))
 spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/rt-live/component_run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
 transport.guest(work/'guest',out/'kvm',image/'arch/x86/boot/bzImage',{'control':work/'control','cost.o':work/'cost.o','fields.tsv':work/'fields.tsv'},'echo 0 > /proc/sys/kernel/bpf_stats_enabled\n/bin/busybox taskset -c 0 /control > /output/control.log 2>&1\necho $? > /output/control.rc\n','cost')
 assert gzip.decompress((out/'kvm/cost/control.rc.gz').read_bytes()).strip()==b'0','cost refused; preserve raw'

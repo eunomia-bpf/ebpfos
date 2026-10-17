@@ -112,7 +112,7 @@ for path in sorted(compiled.glob('*.verifier.gz')):
   assert int(limit)==1_000_000;stats.append(dict(log=path.name,processed=count,limit=limit))
 assert stats
 table('samples',samples);table('summary',summary);table('paired',pairs);table('loads',loads);table('checks',checks);table('code',code);table('jit-instructions',instructions);table('verifier-stats',stats)
-table('counts',list(csv.DictReader((HERE / '../archive/typed-memory/sched-composed-checks/counts.csv').open())))
+table('counts',list(csv.DictReader((HERE / '../../typed-memory/sched-composed-checks/counts.csv').open())))
 inputs=re.findall(r'CASE\((\d+),(\w+)ULL,(\w+)U,(\w+)U\)',(HERE/'cases.h').read_text());assert len(inputs)==8
 table('cases',[dict(case=int(n),periods=int(periods,0),first=int(first,0),last=int(last,0),source_result=expected[int(n)]) for n,periods,first,last in inputs])
 table('attempts',[dict(attempt='host preparation 1',result='wchar_size module-flag conflict',resolution='compile C roots with -fshort-wchar'),dict(attempt='host preparation 2',result='u64 controller typedef collision',resolution='use local U64 alias'),dict(attempt='KVM attempt 1',result='12 EBUSY map ownership refusals before any instruction; native glibc profiling contaminated timing',resolution='explicitly remove native fentry-call attribute; retain excluded results'),dict(attempt='KVM attempt 2',result='4 EBUSY map ownership refusals; per-entry maps still supplied to all entries',resolution='return elapsed ns directly after checking the loop sum; no measurement maps')])
