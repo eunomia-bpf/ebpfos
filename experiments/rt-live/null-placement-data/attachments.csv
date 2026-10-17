@@ -1,0 +1,6 @@
+arm,function,version,slot,rc
+native,mutex_spin_on_owner,0,0,0
+compiled,mutex_spin_on_owner,1,0,0
+compiled,mutex_spin_on_owner,2,16,0
+failure,mutex_spin_on_owner,1,0,0
+failure,mutex_spin_on_owner,2,16,0

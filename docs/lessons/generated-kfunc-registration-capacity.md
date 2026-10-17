@@ -109,3 +109,5 @@ flag or relaxing the verifier. The failed link and corrected boot remain.
 Clang 18's sanitizer runtime archives are absent here; the actual-allocation
 host harness uses installed GCC ASan/UBSan. These are preparation facts, not
 native entry differentials or caller admission gains.
+
+The October17 RT [single-body replay](../../experiments/rt-live/null-placement-analysis.md) exposes a cold transport mismatch rather than registry exhaustion:one emitted name generates capacity1,but the inherited requested batch128 makes the controller return2 before execution. The runner now clamps that requested upper bound to generated capacity and reads controller failure before an absent summary can mask it. Both diagnostic boots remain separate from the passing source repair. No protocol capacity or verifier budget is raised and no ordinary-call operation is added.

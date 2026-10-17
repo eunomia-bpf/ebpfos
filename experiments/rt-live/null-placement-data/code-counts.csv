@@ -1,0 +1,15 @@
+stage,version,function,jit_bytes,instructions
+before,first,mutex_spin_on_owner,335,99
+before,first,__ebpfos_read_64_a8_volatile,65,20
+before,first,__ebpfos_read_64_a8,65,20
+before,second,mutex_spin_on_owner,335,99
+before,second,__ebpfos_read_64_a8_volatile,65,20
+before,second,__ebpfos_read_64_a8,65,20
+after,first,mutex_spin_on_owner,310,90
+after,first,__ebpfos_read_64_a8_volatile,65,20
+after,first,__ebpfos_read_64_a8,65,20
+after,second,mutex_spin_on_owner,310,90
+after,second,__ebpfos_read_64_a8_volatile,65,20
+after,second,__ebpfos_read_64_a8,65,20
+original native,,mutex_spin_on_owner,109,34
+original native,,__mutex_lock,1732,423

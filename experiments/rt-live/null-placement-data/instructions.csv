@@ -1,0 +1,996 @@
+stage,version,function,offset,bytes,instruction
+before,first,mutex_spin_on_owner,0x0,f30f1efa,endbr64
+before,first,mutex_spin_on_owner,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+before,first,mutex_spin_on_owner,0x9,0f1f00,nopl   (%rax)
+before,first,mutex_spin_on_owner,0xc,55,push   %rbp
+before,first,mutex_spin_on_owner,0xd,4889e5,"mov    %rsp,%rbp"
+before,first,mutex_spin_on_owner,0x10,f30f1efa,endbr64
+before,first,mutex_spin_on_owner,0x14,4881ec30000000,"sub    $0x30,%rsp"
+before,first,mutex_spin_on_owner,0x1b,53,push   %rbx
+before,first,mutex_spin_on_owner,0x1c,4155,push   %r13
+before,first,mutex_spin_on_owner,0x1e,4156,push   %r14
+before,first,mutex_spin_on_owner,0x20,4157,push   %r15
+before,first,mutex_spin_on_owner,0x22,48c745d0ffff0000,"movq   $0xffff,-0x30(%rbp)"
+before,first,mutex_spin_on_owner,0x2a,48c745d800000000,"movq   $0x0,-0x28(%rbp)"
+before,first,mutex_spin_on_owner,0x32,488955f8,"mov    %rdx,-0x8(%rbp)"
+before,first,mutex_spin_on_owner,0x36,4989f6,"mov    %rsi,%r14"
+before,first,mutex_spin_on_owner,0x39,4989ff,"mov    %rdi,%r15"
+before,first,mutex_spin_on_owner,0x3c,4d85f6,"test   %r14,%r14"
+before,first,mutex_spin_on_owner,0x3f,7502,jne    0x43
+before,first,mutex_spin_on_owner,0x41,0f0b,ud2
+before,first,mutex_spin_on_owner,0x43,4d85ff,"test   %r15,%r15"
+before,first,mutex_spin_on_owner,0x46,7502,jne    0x4a
+before,first,mutex_spin_on_owner,0x48,0f0b,ud2
+before,first,mutex_spin_on_owner,0x4a,48894df0,"mov    %rcx,-0x10(%rbp)"
+before,first,mutex_spin_on_owner,0x4e,488b7df8,"mov    -0x8(%rbp),%rdi"
+before,first,mutex_spin_on_owner,0x52,4885ff,"test   %rdi,%rdi"
+before,first,mutex_spin_on_owner,0x55,7502,jne    0x59
+before,first,mutex_spin_on_owner,0x57,0f0b,ud2
+before,first,mutex_spin_on_owner,0x59,4c89ff,"mov    %r15,%rdi"
+before,first,mutex_spin_on_owner,0x5c,e81b010000,call   0x17c
+before,first,mutex_spin_on_owner,0x61,bb01000000,"mov    $0x1,%ebx"
+before,first,mutex_spin_on_owner,0x66,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+before,first,mutex_spin_on_owner,0x6a,4c39f0,"cmp    %r14,%rax"
+before,first,mutex_spin_on_owner,0x6d,0f85d1000000,jne    0x144
+before,first,mutex_spin_on_owner,0x73,4c89ff,"mov    %r15,%rdi"
+before,first,mutex_spin_on_owner,0x76,4883c710,"add    $0x10,%rdi"
+before,first,mutex_spin_on_owner,0x7a,48897de0,"mov    %rdi,-0x20(%rbp)"
+before,first,mutex_spin_on_owner,0x7e,4c89ff,"mov    %r15,%rdi"
+before,first,mutex_spin_on_owner,0x81,4883c718,"add    $0x18,%rdi"
+before,first,mutex_spin_on_owner,0x85,48897de8,"mov    %rdi,-0x18(%rbp)"
+before,first,mutex_spin_on_owner,0x89,31db,"xor    %ebx,%ebx"
+before,first,mutex_spin_on_owner,0x8b,418b7e34,"mov    0x34(%r14),%edi"
+before,first,mutex_spin_on_owner,0x8f,85ff,"test   %edi,%edi"
+before,first,mutex_spin_on_owner,0x91,0f84ad000000,je     0x144
+before,first,mutex_spin_on_owner,0x97,418b7e14,"mov    0x14(%r14),%edi"
+before,first,mutex_spin_on_owner,0x9b,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+before,first,mutex_spin_on_owner,0xa4,488b7800,"mov    0x0(%rax),%rdi"
+before,first,mutex_spin_on_owner,0xa8,4883e710,"and    $0x10,%rdi"
+before,first,mutex_spin_on_owner,0xac,4885ff,"test   %rdi,%rdi"
+before,first,mutex_spin_on_owner,0xaf,0f858f000000,jne    0x144
+before,first,mutex_spin_on_owner,0xb5,488b7df8,"mov    -0x8(%rbp),%rdi"
+before,first,mutex_spin_on_owner,0xb9,4885ff,"test   %rdi,%rdi"
+before,first,mutex_spin_on_owner,0xbc,7443,je     0x101
+before,first,mutex_spin_on_owner,0xbe,488b7df8,"mov    -0x8(%rbp),%rdi"
+before,first,mutex_spin_on_owner,0xc2,8b7f10,"mov    0x10(%rdi),%edi"
+before,first,mutex_spin_on_owner,0xc5,85ff,"test   %edi,%edi"
+before,first,mutex_spin_on_owner,0xc7,740e,je     0xd7
+before,first,mutex_spin_on_owner,0xc9,488b7de8,"mov    -0x18(%rbp),%rdi"
+before,first,mutex_spin_on_owner,0xcd,e8aa000000,call   0x17c
+before,first,mutex_spin_on_owner,0xd2,4885c0,"test   %rax,%rax"
+before,first,mutex_spin_on_owner,0xd5,756d,jne    0x144
+before,first,mutex_spin_on_owner,0xd7,4c8b6df0,"mov    -0x10(%rbp),%r13"
+before,first,mutex_spin_on_owner,0xdb,4d85ed,"test   %r13,%r13"
+before,first,mutex_spin_on_owner,0xde,7513,jne    0xf3
+before,first,mutex_spin_on_owner,0xe0,4c89ff,"mov    %r15,%rdi"
+before,first,mutex_spin_on_owner,0xe3,e894000000,call   0x17c
+before,first,mutex_spin_on_owner,0xe8,4883e001,"and    $0x1,%rax"
+before,first,mutex_spin_on_owner,0xec,4885c0,"test   %rax,%rax"
+before,first,mutex_spin_on_owner,0xef,7410,je     0x101
+before,first,mutex_spin_on_owner,0xf1,eb51,jmp    0x144
+before,first,mutex_spin_on_owner,0xf3,488b7de0,"mov    -0x20(%rbp),%rdi"
+before,first,mutex_spin_on_owner,0xf7,e8f8000000,call   0x1f4
+before,first,mutex_spin_on_owner,0xfc,4c39e8,"cmp    %r13,%rax"
+before,first,mutex_spin_on_owner,0xff,7543,jne    0x144
+before,first,mutex_spin_on_owner,0x101,4c89ff,"mov    %r15,%rdi"
+before,first,mutex_spin_on_owner,0x104,e873000000,call   0x17c
+before,first,mutex_spin_on_owner,0x109,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+before,first,mutex_spin_on_owner,0x10d,bb01000000,"mov    $0x1,%ebx"
+before,first,mutex_spin_on_owner,0x112,4c39f0,"cmp    %r14,%rax"
+before,first,mutex_spin_on_owner,0x115,752d,jne    0x144
+before,first,mutex_spin_on_owner,0x117,4c8b55d0,"mov    -0x30(%rbp),%r10"
+before,first,mutex_spin_on_owner,0x11b,4d85d2,"test   %r10,%r10"
+before,first,mutex_spin_on_owner,0x11e,741b,je     0x13b
+before,first,mutex_spin_on_owner,0x120,4983ea01,"sub    $0x1,%r10"
+before,first,mutex_spin_on_owner,0x124,4d85d2,"test   %r10,%r10"
+before,first,mutex_spin_on_owner,0x127,750c,jne    0x135
+before,first,mutex_spin_on_owner,0x129,49c7c2d0ffffff,"mov    $0xffffffffffffffd0,%r10"
+before,first,mutex_spin_on_owner,0x130,e8532e20e1,call   0xffffffffe1202f88
+before,first,mutex_spin_on_owner,0x135,4c8955d0,"mov    %r10,-0x30(%rbp)"
+before,first,mutex_spin_on_owner,0x139,eb02,jmp    0x13d
+before,first,mutex_spin_on_owner,0x13b,eb05,jmp    0x142
+before,first,mutex_spin_on_owner,0x13d,e947ffffff,jmp    0x89
+before,first,mutex_spin_on_owner,0x142,0f0b,ud2
+before,first,mutex_spin_on_owner,0x144,89d8,"mov    %ebx,%eax"
+before,first,mutex_spin_on_owner,0x146,415f,pop    %r15
+before,first,mutex_spin_on_owner,0x148,415e,pop    %r14
+before,first,mutex_spin_on_owner,0x14a,415d,pop    %r13
+before,first,mutex_spin_on_owner,0x14c,5b,pop    %rbx
+before,first,mutex_spin_on_owner,0x14d,c9,leave
+before,first,mutex_spin_on_owner,0x14e,c3,ret
+before,first,__ebpfos_read_64_a8_volatile,0x0,f30f1efa,endbr64
+before,first,__ebpfos_read_64_a8_volatile,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+before,first,__ebpfos_read_64_a8_volatile,0x9,0f1f00,nopl   (%rax)
+before,first,__ebpfos_read_64_a8_volatile,0xc,55,push   %rbp
+before,first,__ebpfos_read_64_a8_volatile,0xd,4889e5,"mov    %rsp,%rbp"
+before,first,__ebpfos_read_64_a8_volatile,0x10,f30f1efa,endbr64
+before,first,__ebpfos_read_64_a8_volatile,0x14,4885ff,"test   %rdi,%rdi"
+before,first,__ebpfos_read_64_a8_volatile,0x17,7502,jne    0x1b
+before,first,__ebpfos_read_64_a8_volatile,0x19,0f0b,ud2
+before,first,__ebpfos_read_64_a8_volatile,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+before,first,__ebpfos_read_64_a8_volatile,0x22,4989fb,"mov    %rdi,%r11"
+before,first,__ebpfos_read_64_a8_volatile,0x25,4d29d3,"sub    %r10,%r11"
+before,first,__ebpfos_read_64_a8_volatile,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+before,first,__ebpfos_read_64_a8_volatile,0x32,4d39d3,"cmp    %r10,%r11"
+before,first,__ebpfos_read_64_a8_volatile,0x35,7704,ja     0x3b
+before,first,__ebpfos_read_64_a8_volatile,0x37,31c0,"xor    %eax,%eax"
+before,first,__ebpfos_read_64_a8_volatile,0x39,eb04,jmp    0x3f
+before,first,__ebpfos_read_64_a8_volatile,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+before,first,__ebpfos_read_64_a8_volatile,0x3f,c9,leave
+before,first,__ebpfos_read_64_a8_volatile,0x40,c3,ret
+before,first,__ebpfos_read_64_a8,0x0,f30f1efa,endbr64
+before,first,__ebpfos_read_64_a8,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+before,first,__ebpfos_read_64_a8,0x9,0f1f00,nopl   (%rax)
+before,first,__ebpfos_read_64_a8,0xc,55,push   %rbp
+before,first,__ebpfos_read_64_a8,0xd,4889e5,"mov    %rsp,%rbp"
+before,first,__ebpfos_read_64_a8,0x10,f30f1efa,endbr64
+before,first,__ebpfos_read_64_a8,0x14,4885ff,"test   %rdi,%rdi"
+before,first,__ebpfos_read_64_a8,0x17,7502,jne    0x1b
+before,first,__ebpfos_read_64_a8,0x19,0f0b,ud2
+before,first,__ebpfos_read_64_a8,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+before,first,__ebpfos_read_64_a8,0x22,4989fb,"mov    %rdi,%r11"
+before,first,__ebpfos_read_64_a8,0x25,4d29d3,"sub    %r10,%r11"
+before,first,__ebpfos_read_64_a8,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+before,first,__ebpfos_read_64_a8,0x32,4d39d3,"cmp    %r10,%r11"
+before,first,__ebpfos_read_64_a8,0x35,7704,ja     0x3b
+before,first,__ebpfos_read_64_a8,0x37,31c0,"xor    %eax,%eax"
+before,first,__ebpfos_read_64_a8,0x39,eb04,jmp    0x3f
+before,first,__ebpfos_read_64_a8,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+before,first,__ebpfos_read_64_a8,0x3f,c9,leave
+before,first,__ebpfos_read_64_a8,0x40,c3,ret
+before,second,mutex_spin_on_owner,0x0,f30f1efa,endbr64
+before,second,mutex_spin_on_owner,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+before,second,mutex_spin_on_owner,0x9,0f1f00,nopl   (%rax)
+before,second,mutex_spin_on_owner,0xc,55,push   %rbp
+before,second,mutex_spin_on_owner,0xd,4889e5,"mov    %rsp,%rbp"
+before,second,mutex_spin_on_owner,0x10,f30f1efa,endbr64
+before,second,mutex_spin_on_owner,0x14,4881ec30000000,"sub    $0x30,%rsp"
+before,second,mutex_spin_on_owner,0x1b,53,push   %rbx
+before,second,mutex_spin_on_owner,0x1c,4155,push   %r13
+before,second,mutex_spin_on_owner,0x1e,4156,push   %r14
+before,second,mutex_spin_on_owner,0x20,4157,push   %r15
+before,second,mutex_spin_on_owner,0x22,48c745d0ffff0000,"movq   $0xffff,-0x30(%rbp)"
+before,second,mutex_spin_on_owner,0x2a,48c745d800000000,"movq   $0x0,-0x28(%rbp)"
+before,second,mutex_spin_on_owner,0x32,488955f8,"mov    %rdx,-0x8(%rbp)"
+before,second,mutex_spin_on_owner,0x36,4989f6,"mov    %rsi,%r14"
+before,second,mutex_spin_on_owner,0x39,4989ff,"mov    %rdi,%r15"
+before,second,mutex_spin_on_owner,0x3c,4d85f6,"test   %r14,%r14"
+before,second,mutex_spin_on_owner,0x3f,7502,jne    0x43
+before,second,mutex_spin_on_owner,0x41,0f0b,ud2
+before,second,mutex_spin_on_owner,0x43,4d85ff,"test   %r15,%r15"
+before,second,mutex_spin_on_owner,0x46,7502,jne    0x4a
+before,second,mutex_spin_on_owner,0x48,0f0b,ud2
+before,second,mutex_spin_on_owner,0x4a,48894df0,"mov    %rcx,-0x10(%rbp)"
+before,second,mutex_spin_on_owner,0x4e,488b7df8,"mov    -0x8(%rbp),%rdi"
+before,second,mutex_spin_on_owner,0x52,4885ff,"test   %rdi,%rdi"
+before,second,mutex_spin_on_owner,0x55,7502,jne    0x59
+before,second,mutex_spin_on_owner,0x57,0f0b,ud2
+before,second,mutex_spin_on_owner,0x59,4c89ff,"mov    %r15,%rdi"
+before,second,mutex_spin_on_owner,0x5c,e813010000,call   0x174
+before,second,mutex_spin_on_owner,0x61,bb01000000,"mov    $0x1,%ebx"
+before,second,mutex_spin_on_owner,0x66,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+before,second,mutex_spin_on_owner,0x6a,4c39f0,"cmp    %r14,%rax"
+before,second,mutex_spin_on_owner,0x6d,0f85d1000000,jne    0x144
+before,second,mutex_spin_on_owner,0x73,4c89ff,"mov    %r15,%rdi"
+before,second,mutex_spin_on_owner,0x76,4883c710,"add    $0x10,%rdi"
+before,second,mutex_spin_on_owner,0x7a,48897de0,"mov    %rdi,-0x20(%rbp)"
+before,second,mutex_spin_on_owner,0x7e,4c89ff,"mov    %r15,%rdi"
+before,second,mutex_spin_on_owner,0x81,4883c718,"add    $0x18,%rdi"
+before,second,mutex_spin_on_owner,0x85,48897de8,"mov    %rdi,-0x18(%rbp)"
+before,second,mutex_spin_on_owner,0x89,31db,"xor    %ebx,%ebx"
+before,second,mutex_spin_on_owner,0x8b,418b7e34,"mov    0x34(%r14),%edi"
+before,second,mutex_spin_on_owner,0x8f,85ff,"test   %edi,%edi"
+before,second,mutex_spin_on_owner,0x91,0f84ad000000,je     0x144
+before,second,mutex_spin_on_owner,0x97,418b7e14,"mov    0x14(%r14),%edi"
+before,second,mutex_spin_on_owner,0x9b,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+before,second,mutex_spin_on_owner,0xa4,488b7800,"mov    0x0(%rax),%rdi"
+before,second,mutex_spin_on_owner,0xa8,4883e710,"and    $0x10,%rdi"
+before,second,mutex_spin_on_owner,0xac,4885ff,"test   %rdi,%rdi"
+before,second,mutex_spin_on_owner,0xaf,0f858f000000,jne    0x144
+before,second,mutex_spin_on_owner,0xb5,488b7df8,"mov    -0x8(%rbp),%rdi"
+before,second,mutex_spin_on_owner,0xb9,4885ff,"test   %rdi,%rdi"
+before,second,mutex_spin_on_owner,0xbc,7443,je     0x101
+before,second,mutex_spin_on_owner,0xbe,488b7df8,"mov    -0x8(%rbp),%rdi"
+before,second,mutex_spin_on_owner,0xc2,8b7f10,"mov    0x10(%rdi),%edi"
+before,second,mutex_spin_on_owner,0xc5,85ff,"test   %edi,%edi"
+before,second,mutex_spin_on_owner,0xc7,740e,je     0xd7
+before,second,mutex_spin_on_owner,0xc9,488b7de8,"mov    -0x18(%rbp),%rdi"
+before,second,mutex_spin_on_owner,0xcd,e8a2000000,call   0x174
+before,second,mutex_spin_on_owner,0xd2,4885c0,"test   %rax,%rax"
+before,second,mutex_spin_on_owner,0xd5,756d,jne    0x144
+before,second,mutex_spin_on_owner,0xd7,4c8b6df0,"mov    -0x10(%rbp),%r13"
+before,second,mutex_spin_on_owner,0xdb,4d85ed,"test   %r13,%r13"
+before,second,mutex_spin_on_owner,0xde,7513,jne    0xf3
+before,second,mutex_spin_on_owner,0xe0,4c89ff,"mov    %r15,%rdi"
+before,second,mutex_spin_on_owner,0xe3,e88c000000,call   0x174
+before,second,mutex_spin_on_owner,0xe8,4883e001,"and    $0x1,%rax"
+before,second,mutex_spin_on_owner,0xec,4885c0,"test   %rax,%rax"
+before,second,mutex_spin_on_owner,0xef,7410,je     0x101
+before,second,mutex_spin_on_owner,0xf1,eb51,jmp    0x144
+before,second,mutex_spin_on_owner,0xf3,488b7de0,"mov    -0x20(%rbp),%rdi"
+before,second,mutex_spin_on_owner,0xf7,e8ec000000,call   0x1e8
+before,second,mutex_spin_on_owner,0xfc,4c39e8,"cmp    %r13,%rax"
+before,second,mutex_spin_on_owner,0xff,7543,jne    0x144
+before,second,mutex_spin_on_owner,0x101,4c89ff,"mov    %r15,%rdi"
+before,second,mutex_spin_on_owner,0x104,e86b000000,call   0x174
+before,second,mutex_spin_on_owner,0x109,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+before,second,mutex_spin_on_owner,0x10d,bb01000000,"mov    $0x1,%ebx"
+before,second,mutex_spin_on_owner,0x112,4c39f0,"cmp    %r14,%rax"
+before,second,mutex_spin_on_owner,0x115,752d,jne    0x144
+before,second,mutex_spin_on_owner,0x117,4c8b55d0,"mov    -0x30(%rbp),%r10"
+before,second,mutex_spin_on_owner,0x11b,4d85d2,"test   %r10,%r10"
+before,second,mutex_spin_on_owner,0x11e,741b,je     0x13b
+before,second,mutex_spin_on_owner,0x120,4983ea01,"sub    $0x1,%r10"
+before,second,mutex_spin_on_owner,0x124,4d85d2,"test   %r10,%r10"
+before,second,mutex_spin_on_owner,0x127,750c,jne    0x135
+before,second,mutex_spin_on_owner,0x129,49c7c2d0ffffff,"mov    $0xffffffffffffffd0,%r10"
+before,second,mutex_spin_on_owner,0x130,e84b2b20e1,call   0xffffffffe1202c80
+before,second,mutex_spin_on_owner,0x135,4c8955d0,"mov    %r10,-0x30(%rbp)"
+before,second,mutex_spin_on_owner,0x139,eb02,jmp    0x13d
+before,second,mutex_spin_on_owner,0x13b,eb05,jmp    0x142
+before,second,mutex_spin_on_owner,0x13d,e947ffffff,jmp    0x89
+before,second,mutex_spin_on_owner,0x142,0f0b,ud2
+before,second,mutex_spin_on_owner,0x144,89d8,"mov    %ebx,%eax"
+before,second,mutex_spin_on_owner,0x146,415f,pop    %r15
+before,second,mutex_spin_on_owner,0x148,415e,pop    %r14
+before,second,mutex_spin_on_owner,0x14a,415d,pop    %r13
+before,second,mutex_spin_on_owner,0x14c,5b,pop    %rbx
+before,second,mutex_spin_on_owner,0x14d,c9,leave
+before,second,mutex_spin_on_owner,0x14e,c3,ret
+before,second,__ebpfos_read_64_a8_volatile,0x0,f30f1efa,endbr64
+before,second,__ebpfos_read_64_a8_volatile,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+before,second,__ebpfos_read_64_a8_volatile,0x9,0f1f00,nopl   (%rax)
+before,second,__ebpfos_read_64_a8_volatile,0xc,55,push   %rbp
+before,second,__ebpfos_read_64_a8_volatile,0xd,4889e5,"mov    %rsp,%rbp"
+before,second,__ebpfos_read_64_a8_volatile,0x10,f30f1efa,endbr64
+before,second,__ebpfos_read_64_a8_volatile,0x14,4885ff,"test   %rdi,%rdi"
+before,second,__ebpfos_read_64_a8_volatile,0x17,7502,jne    0x1b
+before,second,__ebpfos_read_64_a8_volatile,0x19,0f0b,ud2
+before,second,__ebpfos_read_64_a8_volatile,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+before,second,__ebpfos_read_64_a8_volatile,0x22,4989fb,"mov    %rdi,%r11"
+before,second,__ebpfos_read_64_a8_volatile,0x25,4d29d3,"sub    %r10,%r11"
+before,second,__ebpfos_read_64_a8_volatile,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+before,second,__ebpfos_read_64_a8_volatile,0x32,4d39d3,"cmp    %r10,%r11"
+before,second,__ebpfos_read_64_a8_volatile,0x35,7704,ja     0x3b
+before,second,__ebpfos_read_64_a8_volatile,0x37,31c0,"xor    %eax,%eax"
+before,second,__ebpfos_read_64_a8_volatile,0x39,eb04,jmp    0x3f
+before,second,__ebpfos_read_64_a8_volatile,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+before,second,__ebpfos_read_64_a8_volatile,0x3f,c9,leave
+before,second,__ebpfos_read_64_a8_volatile,0x40,c3,ret
+before,second,__ebpfos_read_64_a8,0x0,f30f1efa,endbr64
+before,second,__ebpfos_read_64_a8,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+before,second,__ebpfos_read_64_a8,0x9,0f1f00,nopl   (%rax)
+before,second,__ebpfos_read_64_a8,0xc,55,push   %rbp
+before,second,__ebpfos_read_64_a8,0xd,4889e5,"mov    %rsp,%rbp"
+before,second,__ebpfos_read_64_a8,0x10,f30f1efa,endbr64
+before,second,__ebpfos_read_64_a8,0x14,4885ff,"test   %rdi,%rdi"
+before,second,__ebpfos_read_64_a8,0x17,7502,jne    0x1b
+before,second,__ebpfos_read_64_a8,0x19,0f0b,ud2
+before,second,__ebpfos_read_64_a8,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+before,second,__ebpfos_read_64_a8,0x22,4989fb,"mov    %rdi,%r11"
+before,second,__ebpfos_read_64_a8,0x25,4d29d3,"sub    %r10,%r11"
+before,second,__ebpfos_read_64_a8,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+before,second,__ebpfos_read_64_a8,0x32,4d39d3,"cmp    %r10,%r11"
+before,second,__ebpfos_read_64_a8,0x35,7704,ja     0x3b
+before,second,__ebpfos_read_64_a8,0x37,31c0,"xor    %eax,%eax"
+before,second,__ebpfos_read_64_a8,0x39,eb04,jmp    0x3f
+before,second,__ebpfos_read_64_a8,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+before,second,__ebpfos_read_64_a8,0x3f,c9,leave
+before,second,__ebpfos_read_64_a8,0x40,c3,ret
+after,first,mutex_spin_on_owner,0x0,f30f1efa,endbr64
+after,first,mutex_spin_on_owner,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+after,first,mutex_spin_on_owner,0x9,0f1f00,nopl   (%rax)
+after,first,mutex_spin_on_owner,0xc,55,push   %rbp
+after,first,mutex_spin_on_owner,0xd,4889e5,"mov    %rsp,%rbp"
+after,first,mutex_spin_on_owner,0x10,f30f1efa,endbr64
+after,first,mutex_spin_on_owner,0x14,4881ec20000000,"sub    $0x20,%rsp"
+after,first,mutex_spin_on_owner,0x1b,53,push   %rbx
+after,first,mutex_spin_on_owner,0x1c,4155,push   %r13
+after,first,mutex_spin_on_owner,0x1e,4156,push   %r14
+after,first,mutex_spin_on_owner,0x20,4157,push   %r15
+after,first,mutex_spin_on_owner,0x22,48c745e0ffff0000,"movq   $0xffff,-0x20(%rbp)"
+after,first,mutex_spin_on_owner,0x2a,48c745e800000000,"movq   $0x0,-0x18(%rbp)"
+after,first,mutex_spin_on_owner,0x32,48894df0,"mov    %rcx,-0x10(%rbp)"
+after,first,mutex_spin_on_owner,0x36,488955f8,"mov    %rdx,-0x8(%rbp)"
+after,first,mutex_spin_on_owner,0x3a,4989f6,"mov    %rsi,%r14"
+after,first,mutex_spin_on_owner,0x3d,4989ff,"mov    %rdi,%r15"
+after,first,mutex_spin_on_owner,0x40,bb01000000,"mov    $0x1,%ebx"
+after,first,mutex_spin_on_owner,0x45,4d85ff,"test   %r15,%r15"
+after,first,mutex_spin_on_owner,0x48,0f84dd000000,je     0x12b
+after,first,mutex_spin_on_owner,0x4e,4c89ff,"mov    %r15,%rdi"
+after,first,mutex_spin_on_owner,0x51,e81e010000,call   0x174
+after,first,mutex_spin_on_owner,0x56,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+after,first,mutex_spin_on_owner,0x5a,4c39f0,"cmp    %r14,%rax"
+after,first,mutex_spin_on_owner,0x5d,0f85c8000000,jne    0x12b
+after,first,mutex_spin_on_owner,0x63,4d85f6,"test   %r14,%r14"
+after,first,mutex_spin_on_owner,0x66,7502,jne    0x6a
+after,first,mutex_spin_on_owner,0x68,0f0b,ud2
+after,first,mutex_spin_on_owner,0x6a,31db,"xor    %ebx,%ebx"
+after,first,mutex_spin_on_owner,0x6c,418b7e34,"mov    0x34(%r14),%edi"
+after,first,mutex_spin_on_owner,0x70,85ff,"test   %edi,%edi"
+after,first,mutex_spin_on_owner,0x72,0f84b3000000,je     0x12b
+after,first,mutex_spin_on_owner,0x78,418b7e14,"mov    0x14(%r14),%edi"
+after,first,mutex_spin_on_owner,0x7c,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+after,first,mutex_spin_on_owner,0x85,488b7800,"mov    0x0(%rax),%rdi"
+after,first,mutex_spin_on_owner,0x89,4883e710,"and    $0x10,%rdi"
+after,first,mutex_spin_on_owner,0x8d,4885ff,"test   %rdi,%rdi"
+after,first,mutex_spin_on_owner,0x90,0f8595000000,jne    0x12b
+after,first,mutex_spin_on_owner,0x96,488b7df8,"mov    -0x8(%rbp),%rdi"
+after,first,mutex_spin_on_owner,0x9a,4885ff,"test   %rdi,%rdi"
+after,first,mutex_spin_on_owner,0x9d,7449,je     0xe8
+after,first,mutex_spin_on_owner,0x9f,488b7df8,"mov    -0x8(%rbp),%rdi"
+after,first,mutex_spin_on_owner,0xa3,8b7f10,"mov    0x10(%rdi),%edi"
+after,first,mutex_spin_on_owner,0xa6,85ff,"test   %edi,%edi"
+after,first,mutex_spin_on_owner,0xa8,7411,je     0xbb
+after,first,mutex_spin_on_owner,0xaa,4c89ff,"mov    %r15,%rdi"
+after,first,mutex_spin_on_owner,0xad,4883c718,"add    $0x18,%rdi"
+after,first,mutex_spin_on_owner,0xb1,e8be000000,call   0x174
+after,first,mutex_spin_on_owner,0xb6,4885c0,"test   %rax,%rax"
+after,first,mutex_spin_on_owner,0xb9,7570,jne    0x12b
+after,first,mutex_spin_on_owner,0xbb,4c8b6df0,"mov    -0x10(%rbp),%r13"
+after,first,mutex_spin_on_owner,0xbf,4d85ed,"test   %r13,%r13"
+after,first,mutex_spin_on_owner,0xc2,7513,jne    0xd7
+after,first,mutex_spin_on_owner,0xc4,4c89ff,"mov    %r15,%rdi"
+after,first,mutex_spin_on_owner,0xc7,e8a8000000,call   0x174
+after,first,mutex_spin_on_owner,0xcc,4883e001,"and    $0x1,%rax"
+after,first,mutex_spin_on_owner,0xd0,4885c0,"test   %rax,%rax"
+after,first,mutex_spin_on_owner,0xd3,7413,je     0xe8
+after,first,mutex_spin_on_owner,0xd5,eb54,jmp    0x12b
+after,first,mutex_spin_on_owner,0xd7,4c89ff,"mov    %r15,%rdi"
+after,first,mutex_spin_on_owner,0xda,4883c710,"add    $0x10,%rdi"
+after,first,mutex_spin_on_owner,0xde,e815010000,call   0x1f8
+after,first,mutex_spin_on_owner,0xe3,4c39e8,"cmp    %r13,%rax"
+after,first,mutex_spin_on_owner,0xe6,7543,jne    0x12b
+after,first,mutex_spin_on_owner,0xe8,4c89ff,"mov    %r15,%rdi"
+after,first,mutex_spin_on_owner,0xeb,e884000000,call   0x174
+after,first,mutex_spin_on_owner,0xf0,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+after,first,mutex_spin_on_owner,0xf4,bb01000000,"mov    $0x1,%ebx"
+after,first,mutex_spin_on_owner,0xf9,4c39f0,"cmp    %r14,%rax"
+after,first,mutex_spin_on_owner,0xfc,752d,jne    0x12b
+after,first,mutex_spin_on_owner,0xfe,4c8b55e0,"mov    -0x20(%rbp),%r10"
+after,first,mutex_spin_on_owner,0x102,4d85d2,"test   %r10,%r10"
+after,first,mutex_spin_on_owner,0x105,741b,je     0x122
+after,first,mutex_spin_on_owner,0x107,4983ea01,"sub    $0x1,%r10"
+after,first,mutex_spin_on_owner,0x10b,4d85d2,"test   %r10,%r10"
+after,first,mutex_spin_on_owner,0x10e,750c,jne    0x11c
+after,first,mutex_spin_on_owner,0x110,49c7c2e0ffffff,"mov    $0xffffffffffffffe0,%r10"
+after,first,mutex_spin_on_owner,0x117,e86c2e20e1,call   0xffffffffe1202f88
+after,first,mutex_spin_on_owner,0x11c,4c8955e0,"mov    %r10,-0x20(%rbp)"
+after,first,mutex_spin_on_owner,0x120,eb02,jmp    0x124
+after,first,mutex_spin_on_owner,0x122,eb05,jmp    0x129
+after,first,mutex_spin_on_owner,0x124,e93affffff,jmp    0x63
+after,first,mutex_spin_on_owner,0x129,0f0b,ud2
+after,first,mutex_spin_on_owner,0x12b,89d8,"mov    %ebx,%eax"
+after,first,mutex_spin_on_owner,0x12d,415f,pop    %r15
+after,first,mutex_spin_on_owner,0x12f,415e,pop    %r14
+after,first,mutex_spin_on_owner,0x131,415d,pop    %r13
+after,first,mutex_spin_on_owner,0x133,5b,pop    %rbx
+after,first,mutex_spin_on_owner,0x134,c9,leave
+after,first,mutex_spin_on_owner,0x135,c3,ret
+after,first,__ebpfos_read_64_a8_volatile,0x0,f30f1efa,endbr64
+after,first,__ebpfos_read_64_a8_volatile,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+after,first,__ebpfos_read_64_a8_volatile,0x9,0f1f00,nopl   (%rax)
+after,first,__ebpfos_read_64_a8_volatile,0xc,55,push   %rbp
+after,first,__ebpfos_read_64_a8_volatile,0xd,4889e5,"mov    %rsp,%rbp"
+after,first,__ebpfos_read_64_a8_volatile,0x10,f30f1efa,endbr64
+after,first,__ebpfos_read_64_a8_volatile,0x14,4885ff,"test   %rdi,%rdi"
+after,first,__ebpfos_read_64_a8_volatile,0x17,7502,jne    0x1b
+after,first,__ebpfos_read_64_a8_volatile,0x19,0f0b,ud2
+after,first,__ebpfos_read_64_a8_volatile,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+after,first,__ebpfos_read_64_a8_volatile,0x22,4989fb,"mov    %rdi,%r11"
+after,first,__ebpfos_read_64_a8_volatile,0x25,4d29d3,"sub    %r10,%r11"
+after,first,__ebpfos_read_64_a8_volatile,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+after,first,__ebpfos_read_64_a8_volatile,0x32,4d39d3,"cmp    %r10,%r11"
+after,first,__ebpfos_read_64_a8_volatile,0x35,7704,ja     0x3b
+after,first,__ebpfos_read_64_a8_volatile,0x37,31c0,"xor    %eax,%eax"
+after,first,__ebpfos_read_64_a8_volatile,0x39,eb04,jmp    0x3f
+after,first,__ebpfos_read_64_a8_volatile,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+after,first,__ebpfos_read_64_a8_volatile,0x3f,c9,leave
+after,first,__ebpfos_read_64_a8_volatile,0x40,c3,ret
+after,first,__ebpfos_read_64_a8,0x0,f30f1efa,endbr64
+after,first,__ebpfos_read_64_a8,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+after,first,__ebpfos_read_64_a8,0x9,0f1f00,nopl   (%rax)
+after,first,__ebpfos_read_64_a8,0xc,55,push   %rbp
+after,first,__ebpfos_read_64_a8,0xd,4889e5,"mov    %rsp,%rbp"
+after,first,__ebpfos_read_64_a8,0x10,f30f1efa,endbr64
+after,first,__ebpfos_read_64_a8,0x14,4885ff,"test   %rdi,%rdi"
+after,first,__ebpfos_read_64_a8,0x17,7502,jne    0x1b
+after,first,__ebpfos_read_64_a8,0x19,0f0b,ud2
+after,first,__ebpfos_read_64_a8,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+after,first,__ebpfos_read_64_a8,0x22,4989fb,"mov    %rdi,%r11"
+after,first,__ebpfos_read_64_a8,0x25,4d29d3,"sub    %r10,%r11"
+after,first,__ebpfos_read_64_a8,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+after,first,__ebpfos_read_64_a8,0x32,4d39d3,"cmp    %r10,%r11"
+after,first,__ebpfos_read_64_a8,0x35,7704,ja     0x3b
+after,first,__ebpfos_read_64_a8,0x37,31c0,"xor    %eax,%eax"
+after,first,__ebpfos_read_64_a8,0x39,eb04,jmp    0x3f
+after,first,__ebpfos_read_64_a8,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+after,first,__ebpfos_read_64_a8,0x3f,c9,leave
+after,first,__ebpfos_read_64_a8,0x40,c3,ret
+after,second,mutex_spin_on_owner,0x0,f30f1efa,endbr64
+after,second,mutex_spin_on_owner,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+after,second,mutex_spin_on_owner,0x9,0f1f00,nopl   (%rax)
+after,second,mutex_spin_on_owner,0xc,55,push   %rbp
+after,second,mutex_spin_on_owner,0xd,4889e5,"mov    %rsp,%rbp"
+after,second,mutex_spin_on_owner,0x10,f30f1efa,endbr64
+after,second,mutex_spin_on_owner,0x14,4881ec20000000,"sub    $0x20,%rsp"
+after,second,mutex_spin_on_owner,0x1b,53,push   %rbx
+after,second,mutex_spin_on_owner,0x1c,4155,push   %r13
+after,second,mutex_spin_on_owner,0x1e,4156,push   %r14
+after,second,mutex_spin_on_owner,0x20,4157,push   %r15
+after,second,mutex_spin_on_owner,0x22,48c745e0ffff0000,"movq   $0xffff,-0x20(%rbp)"
+after,second,mutex_spin_on_owner,0x2a,48c745e800000000,"movq   $0x0,-0x18(%rbp)"
+after,second,mutex_spin_on_owner,0x32,48894df0,"mov    %rcx,-0x10(%rbp)"
+after,second,mutex_spin_on_owner,0x36,488955f8,"mov    %rdx,-0x8(%rbp)"
+after,second,mutex_spin_on_owner,0x3a,4989f6,"mov    %rsi,%r14"
+after,second,mutex_spin_on_owner,0x3d,4989ff,"mov    %rdi,%r15"
+after,second,mutex_spin_on_owner,0x40,bb01000000,"mov    $0x1,%ebx"
+after,second,mutex_spin_on_owner,0x45,4d85ff,"test   %r15,%r15"
+after,second,mutex_spin_on_owner,0x48,0f84dd000000,je     0x12b
+after,second,mutex_spin_on_owner,0x4e,4c89ff,"mov    %r15,%rdi"
+after,second,mutex_spin_on_owner,0x51,e826010000,call   0x17c
+after,second,mutex_spin_on_owner,0x56,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+after,second,mutex_spin_on_owner,0x5a,4c39f0,"cmp    %r14,%rax"
+after,second,mutex_spin_on_owner,0x5d,0f85c8000000,jne    0x12b
+after,second,mutex_spin_on_owner,0x63,4d85f6,"test   %r14,%r14"
+after,second,mutex_spin_on_owner,0x66,7502,jne    0x6a
+after,second,mutex_spin_on_owner,0x68,0f0b,ud2
+after,second,mutex_spin_on_owner,0x6a,31db,"xor    %ebx,%ebx"
+after,second,mutex_spin_on_owner,0x6c,418b7e34,"mov    0x34(%r14),%edi"
+after,second,mutex_spin_on_owner,0x70,85ff,"test   %edi,%edi"
+after,second,mutex_spin_on_owner,0x72,0f84b3000000,je     0x12b
+after,second,mutex_spin_on_owner,0x78,418b7e14,"mov    0x14(%r14),%edi"
+after,second,mutex_spin_on_owner,0x7c,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax"
+after,second,mutex_spin_on_owner,0x85,488b7800,"mov    0x0(%rax),%rdi"
+after,second,mutex_spin_on_owner,0x89,4883e710,"and    $0x10,%rdi"
+after,second,mutex_spin_on_owner,0x8d,4885ff,"test   %rdi,%rdi"
+after,second,mutex_spin_on_owner,0x90,0f8595000000,jne    0x12b
+after,second,mutex_spin_on_owner,0x96,488b7df8,"mov    -0x8(%rbp),%rdi"
+after,second,mutex_spin_on_owner,0x9a,4885ff,"test   %rdi,%rdi"
+after,second,mutex_spin_on_owner,0x9d,7449,je     0xe8
+after,second,mutex_spin_on_owner,0x9f,488b7df8,"mov    -0x8(%rbp),%rdi"
+after,second,mutex_spin_on_owner,0xa3,8b7f10,"mov    0x10(%rdi),%edi"
+after,second,mutex_spin_on_owner,0xa6,85ff,"test   %edi,%edi"
+after,second,mutex_spin_on_owner,0xa8,7411,je     0xbb
+after,second,mutex_spin_on_owner,0xaa,4c89ff,"mov    %r15,%rdi"
+after,second,mutex_spin_on_owner,0xad,4883c718,"add    $0x18,%rdi"
+after,second,mutex_spin_on_owner,0xb1,e8c6000000,call   0x17c
+after,second,mutex_spin_on_owner,0xb6,4885c0,"test   %rax,%rax"
+after,second,mutex_spin_on_owner,0xb9,7570,jne    0x12b
+after,second,mutex_spin_on_owner,0xbb,4c8b6df0,"mov    -0x10(%rbp),%r13"
+after,second,mutex_spin_on_owner,0xbf,4d85ed,"test   %r13,%r13"
+after,second,mutex_spin_on_owner,0xc2,7513,jne    0xd7
+after,second,mutex_spin_on_owner,0xc4,4c89ff,"mov    %r15,%rdi"
+after,second,mutex_spin_on_owner,0xc7,e8b0000000,call   0x17c
+after,second,mutex_spin_on_owner,0xcc,4883e001,"and    $0x1,%rax"
+after,second,mutex_spin_on_owner,0xd0,4885c0,"test   %rax,%rax"
+after,second,mutex_spin_on_owner,0xd3,7413,je     0xe8
+after,second,mutex_spin_on_owner,0xd5,eb54,jmp    0x12b
+after,second,mutex_spin_on_owner,0xd7,4c89ff,"mov    %r15,%rdi"
+after,second,mutex_spin_on_owner,0xda,4883c710,"add    $0x10,%rdi"
+after,second,mutex_spin_on_owner,0xde,e821010000,call   0x204
+after,second,mutex_spin_on_owner,0xe3,4c39e8,"cmp    %r13,%rax"
+after,second,mutex_spin_on_owner,0xe6,7543,jne    0x12b
+after,second,mutex_spin_on_owner,0xe8,4c89ff,"mov    %r15,%rdi"
+after,second,mutex_spin_on_owner,0xeb,e88c000000,call   0x17c
+after,second,mutex_spin_on_owner,0xf0,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+after,second,mutex_spin_on_owner,0xf4,bb01000000,"mov    $0x1,%ebx"
+after,second,mutex_spin_on_owner,0xf9,4c39f0,"cmp    %r14,%rax"
+after,second,mutex_spin_on_owner,0xfc,752d,jne    0x12b
+after,second,mutex_spin_on_owner,0xfe,4c8b55e0,"mov    -0x20(%rbp),%r10"
+after,second,mutex_spin_on_owner,0x102,4d85d2,"test   %r10,%r10"
+after,second,mutex_spin_on_owner,0x105,741b,je     0x122
+after,second,mutex_spin_on_owner,0x107,4983ea01,"sub    $0x1,%r10"
+after,second,mutex_spin_on_owner,0x10b,4d85d2,"test   %r10,%r10"
+after,second,mutex_spin_on_owner,0x10e,750c,jne    0x11c
+after,second,mutex_spin_on_owner,0x110,49c7c2e0ffffff,"mov    $0xffffffffffffffe0,%r10"
+after,second,mutex_spin_on_owner,0x117,e8202b20e1,call   0xffffffffe1202c3c
+after,second,mutex_spin_on_owner,0x11c,4c8955e0,"mov    %r10,-0x20(%rbp)"
+after,second,mutex_spin_on_owner,0x120,eb02,jmp    0x124
+after,second,mutex_spin_on_owner,0x122,eb05,jmp    0x129
+after,second,mutex_spin_on_owner,0x124,e93affffff,jmp    0x63
+after,second,mutex_spin_on_owner,0x129,0f0b,ud2
+after,second,mutex_spin_on_owner,0x12b,89d8,"mov    %ebx,%eax"
+after,second,mutex_spin_on_owner,0x12d,415f,pop    %r15
+after,second,mutex_spin_on_owner,0x12f,415e,pop    %r14
+after,second,mutex_spin_on_owner,0x131,415d,pop    %r13
+after,second,mutex_spin_on_owner,0x133,5b,pop    %rbx
+after,second,mutex_spin_on_owner,0x134,c9,leave
+after,second,mutex_spin_on_owner,0x135,c3,ret
+after,second,__ebpfos_read_64_a8_volatile,0x0,f30f1efa,endbr64
+after,second,__ebpfos_read_64_a8_volatile,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+after,second,__ebpfos_read_64_a8_volatile,0x9,0f1f00,nopl   (%rax)
+after,second,__ebpfos_read_64_a8_volatile,0xc,55,push   %rbp
+after,second,__ebpfos_read_64_a8_volatile,0xd,4889e5,"mov    %rsp,%rbp"
+after,second,__ebpfos_read_64_a8_volatile,0x10,f30f1efa,endbr64
+after,second,__ebpfos_read_64_a8_volatile,0x14,4885ff,"test   %rdi,%rdi"
+after,second,__ebpfos_read_64_a8_volatile,0x17,7502,jne    0x1b
+after,second,__ebpfos_read_64_a8_volatile,0x19,0f0b,ud2
+after,second,__ebpfos_read_64_a8_volatile,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+after,second,__ebpfos_read_64_a8_volatile,0x22,4989fb,"mov    %rdi,%r11"
+after,second,__ebpfos_read_64_a8_volatile,0x25,4d29d3,"sub    %r10,%r11"
+after,second,__ebpfos_read_64_a8_volatile,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+after,second,__ebpfos_read_64_a8_volatile,0x32,4d39d3,"cmp    %r10,%r11"
+after,second,__ebpfos_read_64_a8_volatile,0x35,7704,ja     0x3b
+after,second,__ebpfos_read_64_a8_volatile,0x37,31c0,"xor    %eax,%eax"
+after,second,__ebpfos_read_64_a8_volatile,0x39,eb04,jmp    0x3f
+after,second,__ebpfos_read_64_a8_volatile,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+after,second,__ebpfos_read_64_a8_volatile,0x3f,c9,leave
+after,second,__ebpfos_read_64_a8_volatile,0x40,c3,ret
+after,second,__ebpfos_read_64_a8,0x0,f30f1efa,endbr64
+after,second,__ebpfos_read_64_a8,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+after,second,__ebpfos_read_64_a8,0x9,0f1f00,nopl   (%rax)
+after,second,__ebpfos_read_64_a8,0xc,55,push   %rbp
+after,second,__ebpfos_read_64_a8,0xd,4889e5,"mov    %rsp,%rbp"
+after,second,__ebpfos_read_64_a8,0x10,f30f1efa,endbr64
+after,second,__ebpfos_read_64_a8,0x14,4885ff,"test   %rdi,%rdi"
+after,second,__ebpfos_read_64_a8,0x17,7502,jne    0x1b
+after,second,__ebpfos_read_64_a8,0x19,0f0b,ud2
+after,second,__ebpfos_read_64_a8,0x1b,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+after,second,__ebpfos_read_64_a8,0x22,4989fb,"mov    %rdi,%r11"
+after,second,__ebpfos_read_64_a8,0x25,4d29d3,"sub    %r10,%r11"
+after,second,__ebpfos_read_64_a8,0x28,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+after,second,__ebpfos_read_64_a8,0x32,4d39d3,"cmp    %r10,%r11"
+after,second,__ebpfos_read_64_a8,0x35,7704,ja     0x3b
+after,second,__ebpfos_read_64_a8,0x37,31c0,"xor    %eax,%eax"
+after,second,__ebpfos_read_64_a8,0x39,eb04,jmp    0x3f
+after,second,__ebpfos_read_64_a8,0x3b,488b4700,"mov    0x0(%rdi),%rax"
+after,second,__ebpfos_read_64_a8,0x3f,c9,leave
+after,second,__ebpfos_read_64_a8,0x40,c3,ret
+original native,,mutex_spin_on_owner,0x0,f30f1efa,endbr64
+original native,,mutex_spin_on_owner,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+original native,,mutex_spin_on_owner,0x9,4885ff,"test   %rdi,%rdi"
+original native,,mutex_spin_on_owner,0xc,7409,je     ffffffff81245737 <mutex_spin_on_owner+0x17>
+original native,,mutex_spin_on_owner,0xe,488b07,"mov    (%rdi),%rax"
+original native,,mutex_spin_on_owner,0x11,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+original native,,mutex_spin_on_owner,0x15,eb02,jmp    ffffffff81245739 <mutex_spin_on_owner+0x19>
+original native,,mutex_spin_on_owner,0x17,31c0,"xor    %eax,%eax"
+original native,,mutex_spin_on_owner,0x19,4839f0,"cmp    %rsi,%rax"
+original native,,mutex_spin_on_owner,0x1c,7548,jne    ffffffff81245786 <mutex_spin_on_owner+0x66>
+original native,,mutex_spin_on_owner,0x1e,837e3400,"cmpl   $0x0,0x34(%rsi)"
+original native,,mutex_spin_on_owner,0x22,7442,je     ffffffff81245786 <mutex_spin_on_owner+0x66>
+original native,,mutex_spin_on_owner,0x24,448b4614,"mov    0x14(%rsi),%r8d"
+original native,,mutex_spin_on_owner,0x28,654c8b042520d01d82,"mov    %gs:0xffffffff821dd020,%r8"
+original native,,mutex_spin_on_owner,0x31,49f70010000000,"testq  $0x10,(%r8)"
+original native,,mutex_spin_on_owner,0x38,752c,jne    ffffffff81245786 <mutex_spin_on_owner+0x66>
+original native,,mutex_spin_on_owner,0x3a,4885d2,"test   %rdx,%rdx"
+original native,,mutex_spin_on_owner,0x3d,7423,je     ffffffff81245782 <mutex_spin_on_owner+0x62>
+original native,,mutex_spin_on_owner,0x3f,837a1000,"cmpl   $0x0,0x10(%rdx)"
+original native,,mutex_spin_on_owner,0x43,7407,je     ffffffff8124576c <mutex_spin_on_owner+0x4c>
+original native,,mutex_spin_on_owner,0x45,48837f1800,"cmpq   $0x0,0x18(%rdi)"
+original native,,mutex_spin_on_owner,0x4a,751a,jne    ffffffff81245786 <mutex_spin_on_owner+0x66>
+original native,,mutex_spin_on_owner,0x4c,4885c9,"test   %rcx,%rcx"
+original native,,mutex_spin_on_owner,0x4f,7408,je     ffffffff81245779 <mutex_spin_on_owner+0x59>
+original native,,mutex_spin_on_owner,0x51,48394f10,"cmp    %rcx,0x10(%rdi)"
+original native,,mutex_spin_on_owner,0x55,740b,je     ffffffff81245782 <mutex_spin_on_owner+0x62>
+original native,,mutex_spin_on_owner,0x57,eb0d,jmp    ffffffff81245786 <mutex_spin_on_owner+0x66>
+original native,,mutex_spin_on_owner,0x59,48f70701000000,"testq  $0x1,(%rdi)"
+original native,,mutex_spin_on_owner,0x60,7504,jne    ffffffff81245786 <mutex_spin_on_owner+0x66>
+original native,,mutex_spin_on_owner,0x62,f390,pause
+original native,,mutex_spin_on_owner,0x64,eba3,jmp    ffffffff81245729 <mutex_spin_on_owner+0x9>
+original native,,mutex_spin_on_owner,0x66,4839f0,"cmp    %rsi,%rax"
+original native,,mutex_spin_on_owner,0x69,0f95c0,setne  %al
+original native,,mutex_spin_on_owner,0x6c,c3,ret
+original native,,__mutex_lock,0x0,f30f1efa,endbr64
+original native,,__mutex_lock,0x4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+original native,,__mutex_lock,0x9,55,push   %rbp
+original native,,__mutex_lock,0xa,4157,push   %r15
+original native,,__mutex_lock,0xc,4156,push   %r14
+original native,,__mutex_lock,0xe,4155,push   %r13
+original native,,__mutex_lock,0x10,4154,push   %r12
+original native,,__mutex_lock,0x12,53,push   %rbx
+original native,,__mutex_lock,0x13,4883ec40,"sub    $0x40,%rsp"
+original native,,__mutex_lock,0x17,89f5,"mov    %esi,%ebp"
+original native,,__mutex_lock,0x19,4989fe,"mov    %rdi,%r14"
+original native,,__mutex_lock,0x1c,488d5c2410,"lea    0x10(%rsp),%rbx"
+original native,,__mutex_lock,0x21,48c70301000000,"movq   $0x1,(%rbx)"
+original native,,__mutex_lock,0x28,48895b08,"mov    %rbx,0x8(%rbx)"
+original native,,__mutex_lock,0x2c,31c0,"xor    %eax,%eax"
+original native,,__mutex_lock,0x2e,4889442438,"mov    %rax,0x38(%rsp)"
+original native,,__mutex_lock,0x33,4889442430,"mov    %rax,0x30(%rsp)"
+original native,,__mutex_lock,0x38,4889442428,"mov    %rax,0x28(%rsp)"
+original native,,__mutex_lock,0x3d,4889442420,"mov    %rax,0x20(%rsp)"
+original native,,__mutex_lock,0x42,65ff0573e2ba00,incl   %gs:0xbae273(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x49,833d084bab0000,"cmpl   $0x0,0xab4b08(%rip)        # ffffffff820e38c8 <__tracepoint_contention_begin+0x8>"
+original native,,__mutex_lock,0x50,0f8fe7000000,jg     ffffffff8162eead <__mutex_lock+0x13d>
+original native,,__mutex_lock,0x56,654c8b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%r15"
+original native,,__mutex_lock,0x5f,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0x62,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x64,83e107,"and    $0x7,%ecx"
+original native,,__mutex_lock,0x67,4889c2,"mov    %rax,%rdx"
+original native,,__mutex_lock,0x6a,4883e2f8,"and    $0xfffffffffffffff8,%rdx"
+original native,,__mutex_lock,0x6e,740f,je     ffffffff8162edef <__mutex_lock+0x7f>
+original native,,__mutex_lock,0x70,83f904,"cmp    $0x4,%ecx"
+original native,,__mutex_lock,0x73,723f,jb     ffffffff8162ee24 <__mutex_lock+0xb4>
+original native,,__mutex_lock,0x75,4c39fa,"cmp    %r15,%rdx"
+original native,,__mutex_lock,0x78,753a,jne    ffffffff8162ee24 <__mutex_lock+0xb4>
+original native,,__mutex_lock,0x7a,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x7c,83e103,"and    $0x3,%ecx"
+original native,,__mutex_lock,0x7f,4c09f9,"or     %r15,%rcx"
+original native,,__mutex_lock,0x82,f0490fb10e,"lock cmpxchg %rcx,(%r14)"
+original native,,__mutex_lock,0x87,75d9,jne    ffffffff8162edd2 <__mutex_lock+0x62>
+original native,,__mutex_lock,0x89,833d084bab0000,"cmpl   $0x0,0xab4b08(%rip)        # ffffffff820e3908 <__tracepoint_contention_end+0x8>"
+original native,,__mutex_lock,0x90,0f8fb9000000,jg     ffffffff8162eebf <__mutex_lock+0x14f>
+original native,,__mutex_lock,0x96,31c0,"xor    %eax,%eax"
+original native,,__mutex_lock,0x98,65ff0d1de2ba00,decl   %gs:0xbae21d(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x9f,0f84b9000000,je     ffffffff8162eece <__mutex_lock+0x15e>
+original native,,__mutex_lock,0xa5,4883c440,"add    $0x40,%rsp"
+original native,,__mutex_lock,0xa9,5b,pop    %rbx
+original native,,__mutex_lock,0xaa,415c,pop    %r12
+original native,,__mutex_lock,0xac,415d,pop    %r13
+original native,,__mutex_lock,0xae,415e,pop    %r14
+original native,,__mutex_lock,0xb0,415f,pop    %r15
+original native,,__mutex_lock,0xb2,5d,pop    %rbp
+original native,,__mutex_lock,0xb3,c3,ret
+original native,,__mutex_lock,0xb4,49f70710000000,"testq  $0x10,(%r15)"
+original native,,__mutex_lock,0xbb,0f85b7000000,jne    ffffffff8162eee8 <__mutex_lock+0x178>
+original native,,__mutex_lock,0xc1,4d85f6,"test   %r14,%r14"
+original native,,__mutex_lock,0xc4,7416,je     ffffffff8162ee4c <__mutex_lock+0xdc>
+original native,,__mutex_lock,0xc6,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0xc9,4883e0f8,"and    $0xfffffffffffffff8,%rax"
+original native,,__mutex_lock,0xcd,740d,je     ffffffff8162ee4c <__mutex_lock+0xdc>
+original native,,__mutex_lock,0xcf,83783400,"cmpl   $0x0,0x34(%rax)"
+original native,,__mutex_lock,0xd3,0f849f000000,je     ffffffff8162eee8 <__mutex_lock+0x178>
+original native,,__mutex_lock,0xd9,8b4014,"mov    0x14(%rax),%eax"
+original native,,__mutex_lock,0xdc,4d8d660c,"lea    0xc(%r14),%r12"
+original native,,__mutex_lock,0xe0,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0xe3,e88894c0ff,call   ffffffff812382e0 <osq_lock>
+original native,,__mutex_lock,0xe8,84c0,"test   %al,%al"
+original native,,__mutex_lock,0xea,0f8488000000,je     ffffffff8162eee8 <__mutex_lock+0x178>
+original native,,__mutex_lock,0xf0,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0xf3,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0xf5,83e107,"and    $0x7,%ecx"
+original native,,__mutex_lock,0xf8,4889c6,"mov    %rax,%rsi"
+original native,,__mutex_lock,0xfb,4883e6f8,"and    $0xfffffffffffffff8,%rsi"
+original native,,__mutex_lock,0xff,740f,je     ffffffff8162ee80 <__mutex_lock+0x110>
+original native,,__mutex_lock,0x101,83f904,"cmp    $0x4,%ecx"
+original native,,__mutex_lock,0x104,7216,jb     ffffffff8162ee8c <__mutex_lock+0x11c>
+original native,,__mutex_lock,0x106,4c39fe,"cmp    %r15,%rsi"
+original native,,__mutex_lock,0x109,7511,jne    ffffffff8162ee8c <__mutex_lock+0x11c>
+original native,,__mutex_lock,0x10b,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x10d,83e103,"and    $0x3,%ecx"
+original native,,__mutex_lock,0x110,4c09f9,"or     %r15,%rcx"
+original native,,__mutex_lock,0x113,f0490fb10e,"lock cmpxchg %rcx,(%r14)"
+original native,,__mutex_lock,0x118,7416,je     ffffffff8162eea0 <__mutex_lock+0x130>
+original native,,__mutex_lock,0x11a,ebd7,jmp    ffffffff8162ee63 <__mutex_lock+0xf3>
+original native,,__mutex_lock,0x11c,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x11f,31d2,"xor    %edx,%edx"
+original native,,__mutex_lock,0x121,31c9,"xor    %ecx,%ecx"
+original native,,__mutex_lock,0x123,e88868c1ff,call   ffffffff81245720 <mutex_spin_on_owner>
+original native,,__mutex_lock,0x128,84c0,"test   %al,%al"
+original native,,__mutex_lock,0x12a,7444,je     ffffffff8162eee0 <__mutex_lock+0x170>
+original native,,__mutex_lock,0x12c,f390,pause
+original native,,__mutex_lock,0x12e,ebc0,jmp    ffffffff8162ee60 <__mutex_lock+0xf0>
+original native,,__mutex_lock,0x130,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x133,e8a895c0ff,call   ffffffff81238450 <osq_unlock>
+original native,,__mutex_lock,0x138,e94cffffff,jmp    ffffffff8162edf9 <__mutex_lock+0x89>
+original native,,__mutex_lock,0x13d,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x140,be21000000,"mov    $0x21,%esi"
+original native,,__mutex_lock,0x145,e82668c1ff,call   ffffffff812456e0 <__do_trace_contention_begin>
+original native,,__mutex_lock,0x14a,e907ffffff,jmp    ffffffff8162edc6 <__mutex_lock+0x56>
+original native,,__mutex_lock,0x14f,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x152,31f6,"xor    %esi,%esi"
+original native,,__mutex_lock,0x154,e8c768c1ff,call   ffffffff81245790 <__do_trace_contention_end>
+original native,,__mutex_lock,0x159,e938ffffff,jmp    ffffffff8162ee06 <__mutex_lock+0x96>
+original native,,__mutex_lock,0x15e,e84d32bdff,call   ffffffff81202120 <preempt_schedule_thunk>
+original native,,__mutex_lock,0x163,4889e1,"mov    %rsp,%rcx"
+original native,,__mutex_lock,0x166,31c0,"xor    %eax,%eax"
+original native,,__mutex_lock,0x168,4889cc,"mov    %rcx,%rsp"
+original native,,__mutex_lock,0x16b,e935ffffff,jmp    ffffffff8162ee15 <__mutex_lock+0xa5>
+original native,,__mutex_lock,0x170,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x173,e86895c0ff,call   ffffffff81238450 <osq_unlock>
+original native,,__mutex_lock,0x178,49f70710000000,"testq  $0x10,(%r15)"
+original native,,__mutex_lock,0x17f,7428,je     ffffffff8162ef19 <__mutex_lock+0x1a9>
+original native,,__mutex_lock,0x181,833dd067ab0000,"cmpl   $0x0,0xab67d0(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x188,0f8ff9030000,jg     ffffffff8162f2f7 <__mutex_lock+0x587>
+original native,,__mutex_lock,0x18e,41c7471800000000,"movl   $0x0,0x18(%r15)"
+original native,,__mutex_lock,0x196,65ff0d1fe1ba00,decl   %gs:0xbae11f(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x19d,e8beebffff,call   ffffffff8162dad0 <schedule>
+original native,,__mutex_lock,0x1a2,65ff0513e1ba00,incl   %gs:0xbae113(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x1a9,4d8d6608,"lea    0x8(%r14),%r12"
+original native,,__mutex_lock,0x1ad,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x1b0,e88b460000,call   ffffffff816335b0 <_raw_spin_lock_irqsave>
+original native,,__mutex_lock,0x1b5,4989c5,"mov    %rax,%r13"
+original native,,__mutex_lock,0x1b8,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0x1bb,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x1bd,83e107,"and    $0x7,%ecx"
+original native,,__mutex_lock,0x1c0,4889c2,"mov    %rax,%rdx"
+original native,,__mutex_lock,0x1c3,4883e2f8,"and    $0xfffffffffffffff8,%rdx"
+original native,,__mutex_lock,0x1c7,740f,je     ffffffff8162ef48 <__mutex_lock+0x1d8>
+original native,,__mutex_lock,0x1c9,83f904,"cmp    $0x4,%ecx"
+original native,,__mutex_lock,0x1cc,726f,jb     ffffffff8162efad <__mutex_lock+0x23d>
+original native,,__mutex_lock,0x1ce,4c39fa,"cmp    %r15,%rdx"
+original native,,__mutex_lock,0x1d1,756a,jne    ffffffff8162efad <__mutex_lock+0x23d>
+original native,,__mutex_lock,0x1d3,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x1d5,83e103,"and    $0x3,%ecx"
+original native,,__mutex_lock,0x1d8,4c09f9,"or     %r15,%rcx"
+original native,,__mutex_lock,0x1db,f0490fb10e,"lock cmpxchg %rcx,(%r14)"
+original native,,__mutex_lock,0x1e0,75d9,jne    ffffffff8162ef2b <__mutex_lock+0x1bb>
+original native,,__mutex_lock,0x1e2,833daf49ab0000,"cmpl   $0x0,0xab49af(%rip)        # ffffffff820e3908 <__tracepoint_contention_end+0x8>"
+original native,,__mutex_lock,0x1e9,0f8f7f030000,jg     ffffffff8162f2de <__mutex_lock+0x56e>
+original native,,__mutex_lock,0x1ef,65ff05c6e0ba00,incl   %gs:0xbae0c6(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x1f6,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x1f9,4c89ee,"mov    %r13,%rsi"
+original native,,__mutex_lock,0x1fc,e86f460000,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+original native,,__mutex_lock,0x201,4889df,"mov    %rbx,%rdi"
+original native,,__mutex_lock,0x204,e84772beff,call   ffffffff812161c0 <wake_up_q>
+original native,,__mutex_lock,0x209,48c744241001000000,"movq   $0x1,0x10(%rsp)"
+original native,,__mutex_lock,0x212,48895c2418,"mov    %rbx,0x18(%rsp)"
+original native,,__mutex_lock,0x217,65ff0d9ee0ba00,decl   %gs:0xbae09e(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x21e,0f8459030000,je     ffffffff8162f2ed <__mutex_lock+0x57d>
+original native,,__mutex_lock,0x224,31c0,"xor    %eax,%eax"
+original native,,__mutex_lock,0x226,65ff0d8fe0ba00,decl   %gs:0xbae08f(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x22d,0f8572feffff,jne    ffffffff8162ee15 <__mutex_lock+0xa5>
+original native,,__mutex_lock,0x233,e87831bdff,call   ffffffff81202120 <preempt_schedule_thunk>
+original native,,__mutex_lock,0x238,e926ffffff,jmp    ffffffff8162eed3 <__mutex_lock+0x163>
+original native,,__mutex_lock,0x23d,4c897c2430,"mov    %r15,0x30(%rsp)"
+original native,,__mutex_lock,0x242,498b4610,"mov    0x10(%r14),%rax"
+original native,,__mutex_lock,0x246,4885c0,"test   %rax,%rax"
+original native,,__mutex_lock,0x249,7419,je     ffffffff8162efd4 <__mutex_lock+0x264>
+original native,,__mutex_lock,0x24b,488b4808,"mov    0x8(%rax),%rcx"
+original native,,__mutex_lock,0x24f,488d542420,"lea    0x20(%rsp),%rdx"
+original native,,__mutex_lock,0x254,48895008,"mov    %rdx,0x8(%rax)"
+original native,,__mutex_lock,0x258,488902,"mov    %rax,(%rdx)"
+original native,,__mutex_lock,0x25b,48894a08,"mov    %rcx,0x8(%rdx)"
+original native,,__mutex_lock,0x25f,488911,"mov    %rdx,(%rcx)"
+original native,,__mutex_lock,0x262,eb15,jmp    ffffffff8162efe9 <__mutex_lock+0x279>
+original native,,__mutex_lock,0x264,488d442420,"lea    0x20(%rsp),%rax"
+original native,,__mutex_lock,0x269,488900,"mov    %rax,(%rax)"
+original native,,__mutex_lock,0x26c,48894008,"mov    %rax,0x8(%rax)"
+original native,,__mutex_lock,0x270,49894610,"mov    %rax,0x10(%r14)"
+original native,,__mutex_lock,0x274,f049830e01,"lock orq $0x1,(%r14)"
+original native,,__mutex_lock,0x279,498dbf98060000,"lea    0x698(%r15),%rdi"
+original native,,__mutex_lock,0x280,48897c2408,"mov    %rdi,0x8(%rsp)"
+original native,,__mutex_lock,0x285,e8f6470000,call   ffffffff816337f0 <_raw_spin_lock>
+original native,,__mutex_lock,0x28a,4d89b790060000,"mov    %r14,0x690(%r15)"
+original native,,__mutex_lock,0x291,833dc066ab0000,"cmpl   $0x0,0xab66c0(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x298,0f8f05030000,jg     ffffffff8162f313 <__mutex_lock+0x5a3>
+original native,,__mutex_lock,0x29e,89e8,"mov    %ebp,%eax"
+original native,,__mutex_lock,0x2a0,41874718,"xchg   %eax,0x18(%r15)"
+original native,,__mutex_lock,0x2a4,833dad48ab0000,"cmpl   $0x0,0xab48ad(%rip)        # ffffffff820e38c8 <__tracepoint_contention_begin+0x8>"
+original native,,__mutex_lock,0x2ab,0f8ff0010000,jg     ffffffff8162f211 <__mutex_lock+0x4a1>
+original native,,__mutex_lock,0x2b1,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0x2b4,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x2b6,83e107,"and    $0x7,%ecx"
+original native,,__mutex_lock,0x2b9,4889c2,"mov    %rax,%rdx"
+original native,,__mutex_lock,0x2bc,4883e2f8,"and    $0xfffffffffffffff8,%rdx"
+original native,,__mutex_lock,0x2c0,740f,je     ffffffff8162f041 <__mutex_lock+0x2d1>
+original native,,__mutex_lock,0x2c2,83f904,"cmp    $0x4,%ecx"
+original native,,__mutex_lock,0x2c5,721a,jb     ffffffff8162f051 <__mutex_lock+0x2e1>
+original native,,__mutex_lock,0x2c7,4c39fa,"cmp    %r15,%rdx"
+original native,,__mutex_lock,0x2ca,7515,jne    ffffffff8162f051 <__mutex_lock+0x2e1>
+original native,,__mutex_lock,0x2cc,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x2ce,83e103,"and    $0x3,%ecx"
+original native,,__mutex_lock,0x2d1,4c09f9,"or     %r15,%rcx"
+original native,,__mutex_lock,0x2d4,f0490fb10e,"lock cmpxchg %rcx,(%r14)"
+original native,,__mutex_lock,0x2d9,0f8457020000,je     ffffffff8162f2a6 <__mutex_lock+0x536>
+original native,,__mutex_lock,0x2df,ebd3,jmp    ffffffff8162f024 <__mutex_lock+0x2b4>
+original native,,__mutex_lock,0x2e1,488b7c2408,"mov    0x8(%rsp),%rdi"
+original native,,__mutex_lock,0x2e6,e8c5470000,call   ffffffff81633820 <_raw_spin_unlock>
+original native,,__mutex_lock,0x2eb,f7c501010000,"test   $0x101,%ebp"
+original native,,__mutex_lock,0x2f1,742a,je     ffffffff8162f08d <__mutex_lock+0x31d>
+original native,,__mutex_lock,0x2f3,49f70704000000,"testq  $0x4,(%r15)"
+original native,,__mutex_lock,0x2fa,7509,jne    ffffffff8162f075 <__mutex_lock+0x305>
+original native,,__mutex_lock,0x2fc,49f70702000000,"testq  $0x2,(%r15)"
+original native,,__mutex_lock,0x303,7418,je     ffffffff8162f08d <__mutex_lock+0x31d>
+original native,,__mutex_lock,0x305,40f6c501,"test   $0x1,%bpl"
+original native,,__mutex_lock,0x309,0f85c8020000,jne    ffffffff8162f347 <__mutex_lock+0x5d7>
+original native,,__mutex_lock,0x30f,41f6870906000001,"testb  $0x1,0x609(%r15)"
+original native,,__mutex_lock,0x317,0f85ba020000,jne    ffffffff8162f347 <__mutex_lock+0x5d7>
+original native,,__mutex_lock,0x31d,65ff0598dfba00,incl   %gs:0xbadf98(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x324,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x327,4c89ee,"mov    %r13,%rsi"
+original native,,__mutex_lock,0x32a,e841450000,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+original native,,__mutex_lock,0x32f,4889df,"mov    %rbx,%rdi"
+original native,,__mutex_lock,0x332,e81971beff,call   ffffffff812161c0 <wake_up_q>
+original native,,__mutex_lock,0x337,48c744241001000000,"movq   $0x1,0x10(%rsp)"
+original native,,__mutex_lock,0x340,48895c2418,"mov    %rbx,0x18(%rsp)"
+original native,,__mutex_lock,0x345,65ff0d70dfba00,decl   %gs:0xbadf70(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x34c,0f84b4000000,je     ffffffff8162f176 <__mutex_lock+0x406>
+original native,,__mutex_lock,0x352,65ff0d63dfba00,decl   %gs:0xbadf63(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x359,e802eaffff,call   ffffffff8162dad0 <schedule>
+original native,,__mutex_lock,0x35e,65ff0557dfba00,incl   %gs:0xbadf57(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x365,498b4610,"mov    0x10(%r14),%rax"
+original native,,__mutex_lock,0x369,48890424,"mov    %rax,(%rsp)"
+original native,,__mutex_lock,0x36d,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x370,e8cb440000,call   ffffffff816335b0 <_raw_spin_lock_irqsave>
+original native,,__mutex_lock,0x375,4989c5,"mov    %rax,%r13"
+original native,,__mutex_lock,0x378,488b7c2408,"mov    0x8(%rsp),%rdi"
+original native,,__mutex_lock,0x37d,e8fe460000,call   ffffffff816337f0 <_raw_spin_lock>
+original native,,__mutex_lock,0x382,4d89b790060000,"mov    %r14,0x690(%r15)"
+original native,,__mutex_lock,0x389,833dc865ab0000,"cmpl   $0x0,0xab65c8(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x390,7f7e,jg     ffffffff8162f180 <__mutex_lock+0x410>
+original native,,__mutex_lock,0x392,89e8,"mov    %ebp,%eax"
+original native,,__mutex_lock,0x394,41874718,"xchg   %eax,0x18(%r15)"
+original native,,__mutex_lock,0x398,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0x39b,89c2,"mov    %eax,%edx"
+original native,,__mutex_lock,0x39d,83e207,"and    $0x7,%edx"
+original native,,__mutex_lock,0x3a0,4889c1,"mov    %rax,%rcx"
+original native,,__mutex_lock,0x3a3,4883e1f8,"and    $0xfffffffffffffff8,%rcx"
+original native,,__mutex_lock,0x3a7,7428,je     ffffffff8162f141 <__mutex_lock+0x3d1>
+original native,,__mutex_lock,0x3a9,83fa04,"cmp    $0x4,%edx"
+original native,,__mutex_lock,0x3ac,7319,jae    ffffffff8162f137 <__mutex_lock+0x3c7>
+original native,,__mutex_lock,0x3ae,488d742420,"lea    0x20(%rsp),%rsi"
+original native,,__mutex_lock,0x3b3,48393424,"cmp    %rsi,(%rsp)"
+original native,,__mutex_lock,0x3b7,753c,jne    ffffffff8162f165 <__mutex_lock+0x3f5>
+original native,,__mutex_lock,0x3b9,83fa01,"cmp    $0x1,%edx"
+original native,,__mutex_lock,0x3bc,7737,ja     ffffffff8162f165 <__mutex_lock+0x3f5>
+original native,,__mutex_lock,0x3be,4883ca02,"or     $0x2,%rdx"
+original native,,__mutex_lock,0x3c2,4889ce,"mov    %rcx,%rsi"
+original native,,__mutex_lock,0x3c5,eb0d,jmp    ffffffff8162f144 <__mutex_lock+0x3d4>
+original native,,__mutex_lock,0x3c7,4c39f9,"cmp    %r15,%rcx"
+original native,,__mutex_lock,0x3ca,7529,jne    ffffffff8162f165 <__mutex_lock+0x3f5>
+original native,,__mutex_lock,0x3cc,89c2,"mov    %eax,%edx"
+original native,,__mutex_lock,0x3ce,83e203,"and    $0x3,%edx"
+original native,,__mutex_lock,0x3d1,4c89fe,"mov    %r15,%rsi"
+original native,,__mutex_lock,0x3d4,4809f2,"or     %rsi,%rdx"
+original native,,__mutex_lock,0x3d7,f0490fb116,"lock cmpxchg %rdx,(%r14)"
+original native,,__mutex_lock,0x3dc,75bd,jne    ffffffff8162f10b <__mutex_lock+0x39b>
+original native,,__mutex_lock,0x3de,4c39fe,"cmp    %r15,%rsi"
+original native,,__mutex_lock,0x3e1,0f94c0,sete   %al
+original native,,__mutex_lock,0x3e4,4885c9,"test   %rcx,%rcx"
+original native,,__mutex_lock,0x3e7,0f8449010000,je     ffffffff8162f2a6 <__mutex_lock+0x536>
+original native,,__mutex_lock,0x3ed,a801,"test   $0x1,%al"
+original native,,__mutex_lock,0x3ef,0f8541010000,jne    ffffffff8162f2a6 <__mutex_lock+0x536>
+original native,,__mutex_lock,0x3f5,488d442420,"lea    0x20(%rsp),%rax"
+original native,,__mutex_lock,0x3fa,48390424,"cmp    %rax,(%rsp)"
+original native,,__mutex_lock,0x3fe,0f85adfeffff,jne    ffffffff8162f021 <__mutex_lock+0x2b1>
+original native,,__mutex_lock,0x404,eb26,jmp    ffffffff8162f19c <__mutex_lock+0x42c>
+original native,,__mutex_lock,0x406,e8a52fbdff,call   ffffffff81202120 <preempt_schedule_thunk>
+original native,,__mutex_lock,0x40b,e942ffffff,jmp    ffffffff8162f0c2 <__mutex_lock+0x352>
+original native,,__mutex_lock,0x410,833d4165ab0000,"cmpl   $0x0,0xab6541(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x417,0f8e75ffffff,jle    ffffffff8162f102 <__mutex_lock+0x392>
+original native,,__mutex_lock,0x41d,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x420,89ee,"mov    %ebp,%esi"
+original native,,__mutex_lock,0x422,e8792fbfff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+original native,,__mutex_lock,0x427,e966ffffff,jmp    ffffffff8162f102 <__mutex_lock+0x392>
+original native,,__mutex_lock,0x42c,49c7879006000000000000,"movq   $0x0,0x690(%r15)"
+original native,,__mutex_lock,0x437,488b7c2408,"mov    0x8(%rsp),%rdi"
+original native,,__mutex_lock,0x43c,e86f460000,call   ffffffff81633820 <_raw_spin_unlock>
+original native,,__mutex_lock,0x441,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x444,4c89ee,"mov    %r13,%rsi"
+original native,,__mutex_lock,0x447,e824440000,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+original native,,__mutex_lock,0x44c,833d0547ab0000,"cmpl   $0x0,0xab4705(%rip)        # ffffffff820e38c8 <__tracepoint_contention_begin+0x8>"
+original native,,__mutex_lock,0x453,0f8fb6000000,jg     ffffffff8162f27f <__mutex_lock+0x50f>
+original native,,__mutex_lock,0x459,498b06,"mov    (%r14),%rax"
+original native,,__mutex_lock,0x45c,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x45e,83e107,"and    $0x7,%ecx"
+original native,,__mutex_lock,0x461,4889c6,"mov    %rax,%rsi"
+original native,,__mutex_lock,0x464,4883e6f8,"and    $0xfffffffffffffff8,%rsi"
+original native,,__mutex_lock,0x468,740f,je     ffffffff8162f1e9 <__mutex_lock+0x479>
+original native,,__mutex_lock,0x46a,83f904,"cmp    $0x4,%ecx"
+original native,,__mutex_lock,0x46d,721b,jb     ffffffff8162f1fa <__mutex_lock+0x48a>
+original native,,__mutex_lock,0x46f,4c39fe,"cmp    %r15,%rsi"
+original native,,__mutex_lock,0x472,7516,jne    ffffffff8162f1fa <__mutex_lock+0x48a>
+original native,,__mutex_lock,0x474,89c1,"mov    %eax,%ecx"
+original native,,__mutex_lock,0x476,83e103,"and    $0x3,%ecx"
+original native,,__mutex_lock,0x479,4c09f9,"or     %r15,%rcx"
+original native,,__mutex_lock,0x47c,f0490fb10e,"lock cmpxchg %rcx,(%r14)"
+original native,,__mutex_lock,0x481,b101,"mov    $0x1,%cl"
+original native,,__mutex_lock,0x483,890c24,"mov    %ecx,(%rsp)"
+original native,,__mutex_lock,0x486,745f,je     ffffffff8162f257 <__mutex_lock+0x4e7>
+original native,,__mutex_lock,0x488,ebd2,jmp    ffffffff8162f1cc <__mutex_lock+0x45c>
+original native,,__mutex_lock,0x48a,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x48d,31d2,"xor    %edx,%edx"
+original native,,__mutex_lock,0x48f,488d4c2420,"lea    0x20(%rsp),%rcx"
+original native,,__mutex_lock,0x494,e81765c1ff,call   ffffffff81245720 <mutex_spin_on_owner>
+original native,,__mutex_lock,0x499,84c0,"test   %al,%al"
+original native,,__mutex_lock,0x49b,7416,je     ffffffff8162f223 <__mutex_lock+0x4b3>
+original native,,__mutex_lock,0x49d,f390,pause
+original native,,__mutex_lock,0x49f,ebb8,jmp    ffffffff8162f1c9 <__mutex_lock+0x459>
+original native,,__mutex_lock,0x4a1,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x4a4,be20000000,"mov    $0x20,%esi"
+original native,,__mutex_lock,0x4a9,e8c264c1ff,call   ffffffff812456e0 <__do_trace_contention_begin>
+original native,,__mutex_lock,0x4ae,e9fefdffff,jmp    ffffffff8162f021 <__mutex_lock+0x2b1>
+original native,,__mutex_lock,0x4b3,49f70710000000,"testq  $0x10,(%r15)"
+original native,,__mutex_lock,0x4ba,7424,je     ffffffff8162f250 <__mutex_lock+0x4e0>
+original native,,__mutex_lock,0x4bc,833d9564ab0000,"cmpl   $0x0,0xab6495(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x4c3,7f5c,jg     ffffffff8162f291 <__mutex_lock+0x521>
+original native,,__mutex_lock,0x4c5,41c7471800000000,"movl   $0x0,0x18(%r15)"
+original native,,__mutex_lock,0x4cd,65ff0de8ddba00,decl   %gs:0xbadde8(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x4d4,e887e8ffff,call   ffffffff8162dad0 <schedule>
+original native,,__mutex_lock,0x4d9,65ff05dcddba00,incl   %gs:0xbadddc(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x4e0,c7042400000000,"movl   $0x0,(%rsp)"
+original native,,__mutex_lock,0x4e7,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x4ea,e851430000,call   ffffffff816335b0 <_raw_spin_lock_irqsave>
+original native,,__mutex_lock,0x4ef,4989c5,"mov    %rax,%r13"
+original native,,__mutex_lock,0x4f2,488b7c2408,"mov    0x8(%rsp),%rdi"
+original native,,__mutex_lock,0x4f7,e884450000,call   ffffffff816337f0 <_raw_spin_lock>
+original native,,__mutex_lock,0x4fc,4d89b790060000,"mov    %r14,0x690(%r15)"
+original native,,__mutex_lock,0x503,803c2400,"cmpb   $0x0,(%rsp)"
+original native,,__mutex_lock,0x507,0f8497fdffff,je     ffffffff8162f014 <__mutex_lock+0x2a4>
+original native,,__mutex_lock,0x50d,eb27,jmp    ffffffff8162f2a6 <__mutex_lock+0x536>
+original native,,__mutex_lock,0x50f,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x512,be21000000,"mov    $0x21,%esi"
+original native,,__mutex_lock,0x517,e85464c1ff,call   ffffffff812456e0 <__do_trace_contention_begin>
+original native,,__mutex_lock,0x51c,e938ffffff,jmp    ffffffff8162f1c9 <__mutex_lock+0x459>
+original native,,__mutex_lock,0x521,833d3064ab0000,"cmpl   $0x0,0xab6430(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x528,7e9b,jle    ffffffff8162f235 <__mutex_lock+0x4c5>
+original native,,__mutex_lock,0x52a,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x52d,31f6,"xor    %esi,%esi"
+original native,,__mutex_lock,0x52f,e86c2ebfff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+original native,,__mutex_lock,0x534,eb8f,jmp    ffffffff8162f235 <__mutex_lock+0x4c5>
+original native,,__mutex_lock,0x536,49c7879006000000000000,"movq   $0x0,0x690(%r15)"
+original native,,__mutex_lock,0x541,833d1064ab0000,"cmpl   $0x0,0xab6410(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x548,7f75,jg     ffffffff8162f32f <__mutex_lock+0x5bf>
+original native,,__mutex_lock,0x54a,41c7471800000000,"movl   $0x0,0x18(%r15)"
+original native,,__mutex_lock,0x552,488b7c2408,"mov    0x8(%rsp),%rdi"
+original native,,__mutex_lock,0x557,e854450000,call   ffffffff81633820 <_raw_spin_unlock>
+original native,,__mutex_lock,0x55c,488d742420,"lea    0x20(%rsp),%rsi"
+original native,,__mutex_lock,0x561,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x564,e8f764c1ff,call   ffffffff812457d0 <__mutex_remove_waiter>
+original native,,__mutex_lock,0x569,e974fcffff,jmp    ffffffff8162ef52 <__mutex_lock+0x1e2>
+original native,,__mutex_lock,0x56e,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x571,31f6,"xor    %esi,%esi"
+original native,,__mutex_lock,0x573,e8a864c1ff,call   ffffffff81245790 <__do_trace_contention_end>
+original native,,__mutex_lock,0x578,e972fcffff,jmp    ffffffff8162ef5f <__mutex_lock+0x1ef>
+original native,,__mutex_lock,0x57d,e82e2ebdff,call   ffffffff81202120 <preempt_schedule_thunk>
+original native,,__mutex_lock,0x582,e99dfcffff,jmp    ffffffff8162ef94 <__mutex_lock+0x224>
+original native,,__mutex_lock,0x587,833dca63ab0000,"cmpl   $0x0,0xab63ca(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x58e,0f8efafbffff,jle    ffffffff8162eefe <__mutex_lock+0x18e>
+original native,,__mutex_lock,0x594,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x597,31f6,"xor    %esi,%esi"
+original native,,__mutex_lock,0x599,e8022ebfff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+original native,,__mutex_lock,0x59e,e9ebfbffff,jmp    ffffffff8162eefe <__mutex_lock+0x18e>
+original native,,__mutex_lock,0x5a3,833dae63ab0000,"cmpl   $0x0,0xab63ae(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x5aa,0f8eeefcffff,jle    ffffffff8162f00e <__mutex_lock+0x29e>
+original native,,__mutex_lock,0x5b0,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x5b3,89ee,"mov    %ebp,%esi"
+original native,,__mutex_lock,0x5b5,e8e62dbfff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+original native,,__mutex_lock,0x5ba,e9dffcffff,jmp    ffffffff8162f00e <__mutex_lock+0x29e>
+original native,,__mutex_lock,0x5bf,833d9263ab0000,"cmpl   $0x0,0xab6392(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x5c6,7e82,jle    ffffffff8162f2ba <__mutex_lock+0x54a>
+original native,,__mutex_lock,0x5c8,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x5cb,31f6,"xor    %esi,%esi"
+original native,,__mutex_lock,0x5cd,e8ce2dbfff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+original native,,__mutex_lock,0x5d2,e973ffffff,jmp    ffffffff8162f2ba <__mutex_lock+0x54a>
+original native,,__mutex_lock,0x5d7,488b6c2408,"mov    0x8(%rsp),%rbp"
+original native,,__mutex_lock,0x5dc,4889ef,"mov    %rbp,%rdi"
+original native,,__mutex_lock,0x5df,e85c420000,call   ffffffff816335b0 <_raw_spin_lock_irqsave>
+original native,,__mutex_lock,0x5e4,49c7879006000000000000,"movq   $0x0,0x690(%r15)"
+original native,,__mutex_lock,0x5ef,4889ef,"mov    %rbp,%rdi"
+original native,,__mutex_lock,0x5f2,4889c6,"mov    %rax,%rsi"
+original native,,__mutex_lock,0x5f5,e876420000,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+original native,,__mutex_lock,0x5fa,833d5763ab0000,"cmpl   $0x0,0xab6357(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x601,0f8f8b000000,jg     ffffffff8162f402 <__mutex_lock+0x692>
+original native,,__mutex_lock,0x607,41c7471800000000,"movl   $0x0,0x18(%r15)"
+original native,,__mutex_lock,0x60f,488d742420,"lea    0x20(%rsp),%rsi"
+original native,,__mutex_lock,0x614,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x617,e84464c1ff,call   ffffffff812457d0 <__mutex_remove_waiter>
+original native,,__mutex_lock,0x61c,4c8b7c2408,"mov    0x8(%rsp),%r15"
+original native,,__mutex_lock,0x621,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x624,e817420000,call   ffffffff816335b0 <_raw_spin_lock_irqsave>
+original native,,__mutex_lock,0x629,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x62c,4889c6,"mov    %rax,%rsi"
+original native,,__mutex_lock,0x62f,e83c420000,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+original native,,__mutex_lock,0x634,833d5d45ab0000,"cmpl   $0x0,0xab455d(%rip)        # ffffffff820e3908 <__tracepoint_contention_end+0x8>"
+original native,,__mutex_lock,0x63b,7f71,jg     ffffffff8162f41e <__mutex_lock+0x6ae>
+original native,,__mutex_lock,0x63d,65ff0578dcba00,incl   %gs:0xbadc78(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x644,4c89e7,"mov    %r12,%rdi"
+original native,,__mutex_lock,0x647,4c89ee,"mov    %r13,%rsi"
+original native,,__mutex_lock,0x64a,e821420000,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+original native,,__mutex_lock,0x64f,4889df,"mov    %rbx,%rdi"
+original native,,__mutex_lock,0x652,e8f96dbeff,call   ffffffff812161c0 <wake_up_q>
+original native,,__mutex_lock,0x657,48c744241001000000,"movq   $0x1,0x10(%rsp)"
+original native,,__mutex_lock,0x660,48895c2418,"mov    %rbx,0x18(%rsp)"
+original native,,__mutex_lock,0x665,65ff0d50dcba00,decl   %gs:0xbadc50(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x66c,744f,je     ffffffff8162f42d <__mutex_lock+0x6bd>
+original native,,__mutex_lock,0x66e,65ff0d47dcba00,decl   %gs:0xbadc47(%rip)        # ffffffff821dd02c <__preempt_count>
+original native,,__mutex_lock,0x675,b8fcffffff,"mov    $0xfffffffc,%eax"
+original native,,__mutex_lock,0x67a,0f8525faffff,jne    ffffffff8162ee15 <__mutex_lock+0xa5>
+original native,,__mutex_lock,0x680,e82b2dbdff,call   ffffffff81202120 <preempt_schedule_thunk>
+original native,,__mutex_lock,0x685,4889e1,"mov    %rsp,%rcx"
+original native,,__mutex_lock,0x688,b8fcffffff,"mov    $0xfffffffc,%eax"
+original native,,__mutex_lock,0x68d,e9d6faffff,jmp    ffffffff8162eed8 <__mutex_lock+0x168>
+original native,,__mutex_lock,0x692,833dbf62ab0000,"cmpl   $0x0,0xab62bf(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+original native,,__mutex_lock,0x699,0f8e68ffffff,jle    ffffffff8162f377 <__mutex_lock+0x607>
+original native,,__mutex_lock,0x69f,4c89ff,"mov    %r15,%rdi"
+original native,,__mutex_lock,0x6a2,31f6,"xor    %esi,%esi"
+original native,,__mutex_lock,0x6a4,e8f72cbfff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+original native,,__mutex_lock,0x6a9,e959ffffff,jmp    ffffffff8162f377 <__mutex_lock+0x607>
+original native,,__mutex_lock,0x6ae,4c89f7,"mov    %r14,%rdi"
+original native,,__mutex_lock,0x6b1,befcffffff,"mov    $0xfffffffc,%esi"
+original native,,__mutex_lock,0x6b6,e86563c1ff,call   ffffffff81245790 <__do_trace_contention_end>
+original native,,__mutex_lock,0x6bb,eb80,jmp    ffffffff8162f3ad <__mutex_lock+0x63d>
+original native,,__mutex_lock,0x6bd,e8ee2cbdff,call   ffffffff81202120 <preempt_schedule_thunk>
+original native,,__mutex_lock,0x6c2,ebaa,jmp    ffffffff8162f3de <__mutex_lock+0x66e>

@@ -1,0 +1,9 @@
+stage,function,inserted_checks,sunk_addresses,proven_nonnull_uses
+before,__ebpfos_read_64_a8_volatile,1,0,0
+before,__ebpfos_read_64_a8,1,0,0
+before,mutex_spin_on_owner,4,0,5
+before,__ebpfos_read_64_a8.1,1,0,0
+after,__ebpfos_read_64_a8_volatile,1,0,0
+after,__ebpfos_read_64_a8,1,0,0
+after,mutex_spin_on_owner,2,5,7
+after,__ebpfos_read_64_a8.1,1,0,0

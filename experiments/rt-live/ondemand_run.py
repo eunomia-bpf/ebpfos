@@ -31,13 +31,16 @@ def main():
  p.add_argument('--snapshot',type=Path,action='append',required=True)
  p.add_argument('--sample-history',type=Path,help='prior observed entry counts; default uses deterministic module sampling')
  p.add_argument('--sample-size',type=int,default=0,choices=range(0,17))
+ p.add_argument('--count-only',action='store_true',help='use removable entry counters without timing or scalar observations')
  p.add_argument('--batch-size',type=int,default=128)
  p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
  p.add_argument('--retire-staging',action='store_true',help='remove duplicate guest staging after each fully exported and checked arm')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
  a=p.parse_args()
+ if a.batch_size<=0:p.error('--batch-size must be positive')
  if a.sample_size and not a.build_inputs:p.error('sampled run requires build-inputs')
+ if a.count_only and not a.sample_size:p.error('--count-only requires a nonempty automatic sample selection')
  if bool(a.build_inputs)==bool(a.controller or a.manager) or (not a.build_inputs and not(a.controller and a.manager)):
   p.error('provide --build-inputs or both --controller and --manager')
  w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
@@ -59,6 +62,9 @@ def main():
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
  # Observation is removable and explicitly recorded, separate from direct binding.
  by_name={row['function']:row for rows in raw_snapshots for row in rows if row['status']=='emitted'}
+ # A requested batch is an upper bound. The generated transport is sized to
+ # this cut's actual names, which may contain just one independently ready body.
+ batch_size=min(a.batch_size,len(by_name))if a.build_inputs else a.batch_size
  scores={}
  if a.sample_history:
   for row in csv.DictReader(a.sample_history.open()):
@@ -69,7 +75,7 @@ def main():
  sample_plan=w/'sample-plan.json';sample_plan.write_text(json.dumps(plan));files['sample-plan.json']=sample_plan;packed(o/'sample-plan.json.gz',sample_plan.read_bytes())
  if a.sample_size:
   specification=json.loads(a.build_inputs.read_text());sdk=(a.build_inputs.parent/Path(specification['sdk'])).resolve()
-  observer=w/'sample-observer.o';source=Path(__file__).resolve().parents[1]/'eval/overhead/reservoir.bpf.c'
+  observer=w/'sample-observer.o';source=Path(__file__).with_name('entry_counts.bpf.c')if a.count_only else Path(__file__).resolve().parents[1]/'eval/overhead/reservoir.bpf.c'
   argv=list(map(str,['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_ENTRY_CAPACITY=16','-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib'),'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',observer]))
   q=subprocess.run(argv,capture_output=True);packed(o/'sample-build.json.gz',json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)
   if q.returncode:raise RuntimeError(q.stderr.decode())
@@ -96,7 +102,7 @@ def main():
  for arm in a.arm or ['native','compiled','failure']:
   launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\ncp /snapshot0.json /tmp/functions.json\n'
   if arm!='native':launch+='/feed > /output/feed.log 2>&1 &\nfeeder=$!\n'
-  launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+(' --sample-plan=/sample-plan.json --sample-observer=/sample-observer.o'if a.sample_size else'')+' --batch-size='+str(a.batch_size)+' > /output/controller.log 2>&1\nrc=$?\n'
+  launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+(' --sample-plan=/sample-plan.json --sample-observer=/sample-observer.o'if a.sample_size else'')+(' --count-only'if a.count_only else'')+' --batch-size='+str(batch_size)+' > /output/controller.log 2>&1\nrc=$?\n'
   if arm!='native':launch+='kill "$feeder" 2>/dev/null\nwait "$feeder" 2>/dev/null\n'
   launch+='echo $rc > /output/controller.rc\n';packed(o/(arm+'-launch.sh.gz'),launch.encode())
   try:
@@ -106,6 +112,7 @@ def main():
    packed(o/(arm+'-fault-feedback.json.gz'),json.dumps(feedback).encode())
    # A failed guest is still a failed guest: no rollback or live-link credit.
    raise
-  rc=int(gzip.decompress((o/arm/'controller.rc.gz').read_bytes()));s=json.loads(gzip.decompress((o/arm/'summary.json.gz').read_bytes()));print(json.dumps(dict(arm=arm,rc=rc,**s)),flush=True)
-  if rc:raise RuntimeError(arm+' linker failed; retain raw diagnostics')
+  rc=int(gzip.decompress((o/arm/'controller.rc.gz').read_bytes()))
+  if rc:raise RuntimeError(arm+' controller failed (rc='+str(rc)+'); retain raw diagnostics')
+  s=json.loads(gzip.decompress((o/arm/'summary.json.gz').read_bytes()));print(json.dumps(dict(arm=arm,rc=rc,**s)),flush=True)
 if __name__=='__main__':main()

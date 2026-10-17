@@ -1,0 +1,10 @@
+attempt,kind,result,KVM_boot,accepted_execution
+plugin include absent,host,missing bpf/btf.h;explicit shared SDK includes/library repair,0,0
+types started before plugin ready,host,missing before.so;prefix preserved and paired stages resumed,0,0
+before index absent,host,missing failure-index input;initialized empty local index,0,0
+before runtime v1,KVM,controller2:batch128 exceeds generated capacity1,1,0
+after native runtime v1,KVM,controller2:batch128 exceeds generated capacity1,1,0
+before compiled runtime v2,KVM,actual NULL ww_ctx Oops;controller errors1;physical binding restoration1;guest invalid,1,0
+after native runtime v2,KVM,complete native oracle;7088 count-only entries;timing0,1,1
+after compiled runtime v2,KVM,linked/restored1;8966 count-only entries (generation2 only);timing0,1,1
+after forced runtime v2,KVM,linked/restored1;compiled entries0;timing0,1,1

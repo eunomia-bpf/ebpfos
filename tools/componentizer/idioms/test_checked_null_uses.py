@@ -51,6 +51,73 @@ void *wrong_cpu_abi(void *p,unsigned long cpu) {
 }
 '''
 
+OFFSETS = r'''
+%guard.object = type { i64, [2 x i64] }
+define i64 @optional_offset(ptr %p) {
+entry:
+  %field = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1, i64 0
+  %null = icmp eq ptr %p, null
+  br i1 %null, label %end, label %read
+read:
+  %value = load i64, ptr %field
+  br label %end
+end:
+  %result = phi i64 [ 0, %entry ], [ %value, %read ]
+  ret i64 %result
+}
+define i64 @required_offset(ptr %p) {
+  %field = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1, i64 0
+  %value = load i64, ptr %field
+  ret i64 %value
+}
+define i64 @nested_offset(ptr %p) {
+entry:
+  %array = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1
+  %field = getelementptr inbounds [2 x i64], ptr %array, i64 0, i64 1
+  %null = icmp eq ptr %p, null
+  br i1 %null, label %end, label %read
+read:
+  %value = load i64, ptr %field
+  br label %end
+end:
+  %result = phi i64 [ 0, %entry ], [ %value, %read ]
+  ret i64 %result
+}
+define ptr @phi_offset(ptr %p, i1 %choose) {
+entry:
+  %field = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1, i64 0
+  br i1 %choose, label %a, label %b
+a:
+  br label %end
+b:
+  br label %end
+end:
+  %result = phi ptr [ %field, %a ], [ null, %b ]
+  ret ptr %result
+}
+define i64 @shared_offset(ptr %p, i1 %choose) {
+entry:
+  %field = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1, i64 0
+  %null = icmp eq ptr %p, null
+  br i1 %null, label %end, label %select
+select:
+  br i1 %choose, label %a, label %b
+a:
+  %va = load i64, ptr %field
+  br label %end
+b:
+  %vb = load i64, ptr %field
+  br label %end
+end:
+  %result = phi i64 [ 0, %entry ], [ %va, %a ], [ %vb, %b ]
+  ret i64 %result
+}
+define ptr @returned_offset(ptr %p) {
+  %field = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1, i64 0
+  ret ptr %field
+}
+'''
+
 
 def main():
     parser=argparse.ArgumentParser(__doc__)
@@ -127,7 +194,23 @@ def main():
             assert rejected.returncode,'a conflicting declaration or callback must retain the prior exit'
             assert 'checked NULL uses require the existing terminal UD2 descriptor'in rejected.stderr,name
         (args.out/'commands.json').write_text(json.dumps(commands))
-    print(json.dumps(dict(controls=len(expected),repeat_insertions=0,
+    (args.out/'offsets.ll').write_text(OFFSETS)
+    run('offset-link',['llvm-link-18',args.input,args.out/'offsets.ll',
+        '-o',args.out/'offset-input.bc'])
+    offsets=json.loads(run('offset-guards',[*command,args.out/'offset-input.bc',
+        '-o',args.out/'offset-guards.bc']))
+    offset_rows={row['function']:row for row in offsets['functions']}
+    expected_offsets={'optional_offset':(0,1),'nested_offset':(0,2),
+        'required_offset':(1,0),'phi_offset':(1,0),'shared_offset':(1,0),
+        'returned_offset':(1,0)}
+    for name,(checks,sunk) in expected_offsets.items():
+        row=offset_rows[name]
+        assert (row['inserted_checks'],row['sunk_address_computations'])==(checks,sunk),(name,row)
+    offset_repeat=json.loads(run('offset-repeat',[*command,args.out/'offset-guards.bc',
+        '-o',args.out/'offset-repeat.bc']))
+    assert offset_repeat['checked_null_uses']==offset_repeat['sunk_address_computations']==0,offset_repeat
+    run('offset-unchanged',['llvm-diff-18',args.out/'offset-guards.bc',args.out/'offset-repeat.bc'])
+    print(json.dumps(dict(controls=len(expected)+len(expected_offsets),repeat_insertions=0,
         stock_exception=args.expect_stock_exception,kvm_run=False)))
 
 

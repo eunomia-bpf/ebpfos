@@ -1,0 +1,7 @@
+obligation,observed,open
+representation,original mutex/task/ww_ctx layouts and empty field-write authority table unchanged,no layout migration or arbitrary object-layout closure
+synchronization and lock order,move only pure single-use address arithmetic;original memory/atomic/call ordering and caller preemption discipline retained,generic context/lock-order inference and IRQ/NMI compatibility not established
+ownership and lifetimes,original borrowed lock/owner/context values and native lifetime protocol retained;no new allocation or reference,all asynchronous producer/consumer lifetimes remain outside this bounded check
+callbacks,no new callback target or address escape,general callback propagation not measured
+in-flight calls,real SMP pipe callers while component switches;normal/forced journal restoration has10 matched entry checks,aggregate counters include controller/background calls;all interleavings not proved
+migration and rollback,data layout unchanged;entry selection and native bytes restore,committed I/O effects are not undone;not complete PoC5 state/effect rollback

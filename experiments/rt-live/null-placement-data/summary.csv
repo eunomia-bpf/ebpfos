@@ -1,0 +1,2 @@
+function,linked_in_place_scoped,native_recorded_entries,compiled_recorded_entries,normal_new_timing_samples,forced_compiled_entries,before_kernel_fault,automatic_fault_attributed,final_kernel_faults,entry_byte_checks,complete_native_blocks,complete_compiled_blocks,complete_forced_blocks,whole_image_together_credit,admission_gain_credit
+mutex_spin_on_owner,1,7088,8966,0,0,1,1,0,10,2,4,1,0,0

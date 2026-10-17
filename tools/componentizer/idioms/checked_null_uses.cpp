@@ -126,6 +126,28 @@ using component_link::hasStockExceptionUnwinder;
 // incompatible declaration is never replaced, and absence retains the prior
 // terminal-instruction path. Resource/lock obligations remain verifier checks.
 using component_link::checkedExceptionExit;
+// Optimizers may speculate address arithmetic out of a conditional dereference.
+// A terminal NULL guard at that arithmetic would make the formerly skipped
+// source path fail. Sink single-use GEPs to their actual consumer before placing
+// guards. Memory operations, checked call contracts and verifier duties remain.
+unsigned sinkSingleUseAddresses(Function &function) {
+  SmallVector<GetElementPtrInst *,32> addresses;
+  for (Instruction &instruction:instructions(function))
+    if (auto *gep=dyn_cast<GetElementPtrInst>(&instruction))
+      if (!gep->hasAllZeroIndices())addresses.push_back(gep);
+  unsigned moved=0;
+  // Sink the end of an address chain first, then its single-use predecessors.
+  for (auto *gep:reverse(addresses)) {
+    if (!gep->hasOneUse())continue;
+    auto *consumer=dyn_cast<Instruction>(*gep->user_begin());
+    // PHI operands are used on predecessor edges, not at the PHI instruction.
+    if (!consumer || isa<PHINode>(consumer) ||
+        consumer->getParent()==gep->getParent())continue;
+    gep->moveBefore(consumer);
+    ++moved;
+  }
+  return moved;
+}
 unsigned failureExit(Module &module,ebpfos::ImageTypes &types) {
   // Reuse the image's already registered exact terminal instruction. Never
   // synthesize a descriptor or guess an ID on unsupported configurations.
@@ -146,6 +168,12 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     // and every compiled callee it reaches. LLVM retention roots alone are
     // not callback uses. No function-name list or caller trust is introduced.
     auto callbackReachable=component_link::exceptionCallbackClosure(module);
+    DenseMap<Function *,unsigned> sunk;
+    unsigned sunkTotal=0;
+    for (Function &function:module)if (!function.isDeclaration()) {
+      sunk[&function]=sinkSingleUseAddresses(function);
+      sunkTotal+=sunk[&function];
+    }
     struct RequiredUse { Instruction *instruction;Value *pointer;bool contract=false; };
     SmallVector<RequiredUse,32> uses;
     for (Function &function:module)for (Instruction &instruction:instructions(function)) {
@@ -237,6 +265,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     for (Function &function:module)if (!function.isDeclaration()) {
       unsigned checks=inserted.lookup(&function);
       functions.push_back(json::Object{{"function",function.getName()},
+          {"sunk_address_computations",sunk.lookup(&function)},
           {"inserted_checks",checks},{"proven_nonnull_uses",proven.lookup(&function)},
           {"null_contract_conflicts",conflicting.lookup(&function)},
           {"added_ir_comparisons",comparisons.lookup(&function)},
@@ -244,8 +273,9 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
           {"added_ir_terminal_calls",checks},{"runtime_cycles",nullptr}});
     }
     outs()<<json::Value(json::Object{{"checked_null_uses",count},
+        {"sunk_address_computations",sunkTotal},
         {"null_contract_conflicts",conflicts},{"functions",std::move(functions)}})<<'\n';
-    return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return count || sunkTotal ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }

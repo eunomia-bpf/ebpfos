@@ -135,13 +135,14 @@ static void marker(const char *path,unsigned value){
  std::string temporary=std::string(path)+".tmp";{std::ofstream out(temporary);out<<value<<'\n';}rename(temporary.c_str(),path);
 }
 int main(int argc,char **argv){
- if(argc<4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure");
+ if(argc<4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure"),count_only=false;
  unsigned batch=RT_ENTRY_CAPACITY;std::string complete,sample_plan,sample_object;
  for(int i=4;i<argc;++i){std::string arg=argv[i];
   if(arg.rfind("--batch-size=",0)==0){char *end;auto value=strtoul(arg.c_str()+13,&end,10);if(*end||!value||value>RT_ENTRY_CAPACITY)return 2;batch=value;}
   else if(arg.rfind("--complete=",0)==0)complete=arg.substr(11);
   else if(arg.rfind("--sample-plan=",0)==0)sample_plan=arg.substr(14);
-  else if(arg.rfind("--sample-observer=",0)==0)sample_object=arg.substr(18);else return 2;
+  else if(arg.rfind("--sample-observer=",0)==0)sample_object=arg.substr(18);
+  else if(arg=="--count-only")count_only=true;else return 2;
  }
  // Loading independent objects needs descriptors only on this cold path.
  // PID1's inherited soft limit can be lower than the existing hard limit.
@@ -166,7 +167,7 @@ int main(int argc,char **argv){
  unsigned update_attempts=0,update_admitted=0,update_load_failures=0,update_cold_failures=0,updates_applied=0;
  unsigned admitted=0,load_failures=0,cold_failures=0,offered_cold_failures=0,duplicates=0;int errors=0;bool child_reaped=false;int status=0;
  unlink("/tmp/rt-stop");unlink("/tmp/rt-final-block");marker("/tmp/rt-active",0);
- RtObserver observer;if(!observer.open(sample_plan,sample_object))return 2;
+ RtObserver observer;if(!observer.open(sample_plan,sample_object,count_only))return 2;
  std::ofstream("/output/sample-attachments.csv")<<"function,version,slot,rc\n";
  if(native)observer.native();
  pid_t child=fork();if(child<0)return 2;
