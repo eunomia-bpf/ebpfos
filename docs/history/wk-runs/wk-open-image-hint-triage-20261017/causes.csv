@@ -3,8 +3,8 @@ hint-able,1,ownership: # must be referenced or trusted,707,U,707,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',346,U,346,0
 hint-able,3,other: pointer store: destination is not writable,181,U,181,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,142,V,142,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",95,V,95,0
-hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,84,U,84,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",98,V,98,0
+hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,85,U,85,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",80,U,80,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",76,V,0,76
 hint-able,9,other: # cannot write into rdonly_untrusted_mem,72,U,72,0
@@ -15,8 +15,8 @@ hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,27,V,27,0
 hint-able,14,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,V,17,0
 hint-able,15,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V,16,0
 hint-able,16,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,13,V,13,0
-hint-able,17,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,11,V,11,0
-hint-able,18,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",11,V,11,0
+hint-able,17,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",12,V,12,0
+hint-able,18,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,11,V,11,0
 hint-able,19,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V,10,0
 hint-able,20,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V,9,0
 hint-able,21,offset_bounds: value -# makes mem pointer be out of bounds,9,V,9,0
@@ -30,17 +30,18 @@ hint-able,28,"offset_bounds: # unbounded memory access, make sure to bounds chec
 hint-able,29,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V,3,0
 hint-able,30,other: # cannot write into rdonly_mem,3,U,3,0
 hint-able,31,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3,U,3,0
-hint-able,32,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V,2,0
-hint-able,33,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V,0,1
-hint-able,34,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",1,V,1,0
-hint-able,35,offset_bounds: invalid unbounded variable-offset write to stack #,1,V,1,0
-hint-able,36,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V,1,0
-hint-able,37,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
-hint-able,38,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
-hint-able,39,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
-hint-able,40,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],659,P,0,659
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],465,P,465,0
+hint-able,32,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V,2,0
+hint-able,33,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V,2,0
+hint-able,34,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size,1,V,1,0
+hint-able,35,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V,0,1
+hint-able,36,offset_bounds: invalid unbounded variable-offset write to stack #,1,V,1,0
+hint-able,37,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V,1,0
+hint-able,38,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
+hint-able,39,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
+hint-able,40,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
+hint-able,41,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],661,P,0,661
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],466,P,466,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",141,U,141,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,115,P,0,115
 not hint-able,5,other: # type=scalar expected=fp,107,SC,70,37
@@ -51,7 +52,7 @@ not hint-able,9,btf_prototype: arg## fixed memory cannot erase typed write autho
 not hint-able,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],50,P,0,50
 not hint-able,11,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,50,U,50,0
 not hint-able,12,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,49,P,49,0
-not hint-able,13,ownership: Unreleased reference id=# alloc_insn=#,48,U,48,0
+not hint-able,13,ownership: Unreleased reference id=# alloc_insn=#,49,U,49,0
 not hint-able,14,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],34,P,34,0
 not hint-able,15,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V,31,0
 not hint-able,16,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V,25,0
@@ -64,14 +65,14 @@ not hint-able,22,other: arg# expected pointer to func,14,SC,14,0
 not hint-able,23,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),14,V,14,0
 not hint-able,24,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,13,P,13,0
 not hint-able,25,other: math between trusted_ptr_ pointer and # is not allowed,13,U,13,0
-not hint-able,26,native_argument: kernel function <symbol> args## pointer type INT char is not supported,11,P,11,0
-not hint-able,27,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,P,0,10
-not hint-able,28,other: pointer store: immediate is not a nullable null pointer,10,U,10,0
-not hint-able,29,return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V,10,0
-not hint-able,30,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),9,V,9,0
-not hint-able,31,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
-not hint-able,32,return_abi: At subprogram exit the register # is not a scalar value (mem),8,V,8,0
-not hint-able,33,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),8,V,8,0
+not hint-able,26,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),12,V,12,0
+not hint-able,27,native_argument: kernel function <symbol> args## pointer type INT char is not supported,11,P,11,0
+not hint-able,28,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,P,0,10
+not hint-able,29,other: pointer store: immediate is not a nullable null pointer,10,U,10,0
+not hint-able,30,return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V,10,0
+not hint-able,31,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),9,V,9,0
+not hint-able,32,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
+not hint-able,33,return_abi: At subprogram exit the register # is not a scalar value (mem),8,V,8,0
 not hint-able,34,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V,8,0
 not hint-able,35,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),7,V,7,0
 not hint-able,36,call_structure: recursive call,6,SC,0,6
@@ -108,7 +109,7 @@ not hint-able,66,pointer_provenance: # pointer arithmetic with >>= operator proh
 not hint-able,67,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
 not hint-able,68,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,69,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),226,V,0,226
+unknown,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),227,V,0,227
 unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],163,V,163,0
 unknown,3,other: pointer store: stored value is untrusted or expired,28,U,28,0
 unknown,4,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,27,V,27,0
