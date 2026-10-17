@@ -1,0 +1,4 @@
+check,count,result
+2462 cohort plus one scoped repair and prior and current task-version export artifact references,7448,present and hash-identical before/after
+retained paths including images and exact replay archives,7500,hash-identical;all ZIP CRC readbacks passed
+RT build roots,2,retained;each below3GiB

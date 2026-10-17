@@ -2357,7 +2357,7 @@ equality is narrower evidence. [Attachments](image-intake-data/batch-33/sampled-
 [costs](image-intake-data/batch-33/sampled-costs.csv),
 [differentials](image-intake-data/batch-33/sampled-differentials.csv).
 
-Historical named union2,482→2,494(+12) is separate from2,462 active together.
+The frozen prior named union plus this cohort,2,482→2,494(+12),is separate from2,462 active together.
 Post-run readback checks all7,350 preceding canonical references against prior
 pushed Batch32 goldens;it is not an invented pre-run capture. Twelve new roots
 retain5,937 decoded instruction rows and19 aligned native caller edges. This
@@ -2392,3 +2392,7 @@ commands. [Images](image-intake-data/batch-33/images.csv). Prior live-derivation
 cleanup removed461 files/69,697,536 allocated bytes,with7,412 canonical refs
 unchanged. Current owned builds/raw retire after this evidence push;two RT
 build roots stay. No whole-image compiler/admission batch ran.
+
+After `4b6af6b90` was pushed, [retirement](image-intake-data/batch-33/retirement.csv) removed 40,915 completed files/256,114,688 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,448 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all four execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-33/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+The [canonical readback](image-intake-data/batch-33/canonical-readback.csv) at2026-10-17T21:01:30Z records **2,538 named linked functions across checked lane cohorts**,of which2,462 are the common RT cohort. Concurrent scoped lane gains account for the additional44 names beyond the isolated2,482+12 comparison above. Scheduler286/827 and BusyBox151/1,012 are union counts;the common cohort remains272/149. No new compiler or KVM run was needed for this committed-table readback.
