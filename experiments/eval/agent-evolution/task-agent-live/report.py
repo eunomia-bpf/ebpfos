@@ -135,8 +135,11 @@ def default_control(raw,out):
  for r in samples:assert r['errno']==r['content_errors']==r['unmap_rc']=='0'and r['maps_before']==r['maps_after']and r['argument']==r['result']and int(r['pid'])==s['pid']
  for r in aa:
   seen=[x for x in actual if x['slot']==r['slot']];assert len(seen)==1 and seen[0]['calls']=='3'and int(seen[0]['pid'])==s['pid']
- with tarfile.open(raw/'default-control-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,tarfile.open(ROOT/'results/wk-task-component-cost-20261017T131417Z/prepared-inputs.tar.gz')as old:
-  for name in prepared.getnames():assert prepared.extractfile(name).read()==old.extractfile(name).read()==guests.extractfile('guest/default-control-guest/fs/'+name).read()
+ # The actual default-control inputs already live in this run's capsule.
+ # Do not keep an older full raw alive merely for a duplicate input archive.
+ with tarfile.open(raw/'default-control-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,tarfile.open(ROOT/'results/wk-task-agent-20261017T100419Z/prepared-inputs.tar.gz')as foundation:
+  for name in prepared.getnames():assert prepared.extractfile(name).read()==guests.extractfile('guest/default-control-guest/fs/'+name).read()
+  for name in ['v0.o','v1.o','task-manager.o','fields.tsv']:assert prepared.extractfile(name).read()==foundation.extractfile(name).read()
  result=dict(checks=len(checks),mappings=len(samples),releases=len(release),compiled_mmap_hits=18,compiled_munmap_hits=18,on_serial=False,scope='Old short controller through default transport; no benefit or cost estimate')
  write(out/'default-transport.csv',[result]);return result
 

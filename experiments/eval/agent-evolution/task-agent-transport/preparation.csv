@@ -4,3 +4,4 @@ composer-build,0,6419355831,Host diagnostic; no KVM result yet
 host-toolchain,0,26994669,Host diagnostic; no KVM result yet
 raw-control-disassembly,0,,Host diagnostic; no KVM result yet
 old-live-reader-readback,0,,40 emitted CSV byte-identical
+retired-input-dependency-readback,0,,40 live CSV byte-identical using own default-input capsule and minimal foundation
