@@ -348,3 +348,94 @@ scratch retire only after evidence push; two reusable RT roots stay below
 3 GiB each.
 
 After `5a565954b` was pushed, [retirement](image-intake-data/batch-13/retirement.csv) removed 37,386 completed files / 225,673,216 allocated bytes across 13 owned paths: arrival preparation, three guest exports, dump/build copies and archived host-collection diagnostics. Raw directory citations above are now historical. All 6,630 canonical 2,210 object/authority/final-IR references, current manifest, original execution images, source/executable/postprocessing replays and the per-process cancellation replays stayed present and hash-identical. [Compact runtime receipts](image-intake-data/batch-13/retained-receipts.csv) retain the exact four load refusals across both copies and arms. [Readback checks](image-intake-data/batch-13/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT roots remain.
+
+## Batch 14: 2,230 linked together, including kernel-thread and workqueue entries
+
+**Whole image linked in place: 2,230 together (+20)** across 74 modules,
+including 268 scheduler functions and 142/1,012 canonical BusyBox members.
+Separate native, normal-switch and forced-rollback KVM guests complete.
+Both switched guests load, link and restore all 2,230 across 19 switch journals,
+with 153,064 matching entry-byte checks and zero runtime errors. Native has
+two complete BusyBox blocks; normal has 271, including two at the final cohort;
+forced has 264, none at the final cohort. Every complete body matches native.
+The forced arm's 140-byte partial tail receives no complete-block credit.
+[Arms](image-intake-data/batch-14/arms.csv),
+[workload](image-intake-data/batch-14/workload.csv),
+[journals](image-intake-data/batch-14/journals-parts.csv),
+[entry checks](image-intake-data/batch-14/entry-byte-parts.csv).
+
+The cut takes 32 fresh complete own-load offers, filtering incomplete offers
+before selection. All source units are retained; 24 emit for this execution
+image. Eight preparation refusals remain: five unavailable source/native
+entry bindings, one missing entry trace site, one emitted pointer-result contract and
+one executable-poison source refusal in `kthread_use_mm`.
+[Candidates](image-intake-data/batch-14/candidates.csv),
+[preparation](image-intake-data/batch-14/preparation.csv).
+
+Four emitted functions refuse in both copies and both switched arms.
+`__x64_sys_getresgid`, `__x64_sys_getresuid` and `__x64_sys_rt_sigsuspend` call
+sleepable globals from the current non-sleepable replacement context, at the
+wrapper call at instruction 2, after two processed instructions. An earlier
+UNKNOWN reference-size message is also retained; it is not substituted for
+the final context refusal. `kthread_unuse_mm` needs existing KOperation BTF ID
+41185, absent from this image, and stops before instruction checking. These
+functions remain native. No context check is removed, sleepable permission
+is granted without a caller contract, budget is raised or KOperation is added.
+[All copy/arm refusals](image-intake-data/batch-14/load-refusals.csv),
+[named causes and owners](image-intake-data/batch-14/live-load-causes.csv).
+
+The twenty newly linked names are `__kernel_text_address`, `__kthread_parkme`,
+`__ns_common_free`, `abort_creds`, `apply_workqueue_attrs`, `flag_nproc_exceeded`,
+`kernel_param_lock`, `kernel_param_unlock`, `kthread_cancel_delayed_work_sync`,
+`kthread_cancel_work_sync`, `kthread_fetch_affinity`,
+`kthread_freezable_should_stop`, `kthread_should_park`, `kthread_should_stop`,
+`kthread_should_stop_or_park`, `kthreads_online_cpu`,
+`kthreads_update_housekeeping`, `platform_power_off_notify`, `uevent_filter`
+and `workqueue_set_min_active`. The canonical manifest retains their actual
+object/authority/final-IR triples alongside the existing 2,210. Installation of
+these functions does not establish kernel-worker execution or callback closure
+for the separate per-process ownership experiment.
+[Functions](image-intake-data/batch-14/functions.csv),
+[modules](image-intake-data/batch-14/modules.csv).
+
+Existing automatic observation records **366,695 body/callee spans**: 52,541
+native, 167,227 normal and 146,927 forced. Fifteen functions are timed from
+16 selected rows. Normal median differences are 0..+821 ns; the upper
+`update_curr_fair` generation has 209 compiled samples against only two native
+samples. All medians, tails and counts remain visible. These unpaired,
+state-dependent instrumented spans do not isolate direct-binding overhead or
+establish a causal speedup/regression. The twenty new names are outside the
+historical sample selection; their individual hit counts and costs remain
+unknown. There are 230 matching deterministic common scalar observations for
+`fault_in_kernel_space`, with zero mismatches. The other 2,229 members receive
+no individual differential or state/effect proof from this sample.
+[Costs](image-intake-data/batch-14/sampled-costs.csv),
+[differentials](image-intake-data/batch-14/sampled-differentials.csv).
+
+The existing lossless code exporter completes without the previous per-file
+size stop: all 20 new roots, 13,239 instruction rows in two parts and 21 aligned
+native caller edges are retained. The extent counts equal the instruction-row
+count and every CSV stays below 1 MB. Native callees use the existing one-hop
+and straight-line-tail census, not an unbounded native closure. No ordinary-call
+instruction is changed by this batch.
+[Extents](image-intake-data/batch-14/code-counts.csv),
+[instructions](image-intake-data/batch-14/instructions-parts.csv),
+[callers](image-intake-data/batch-14/native-callers.csv),
+[partition check](image-intake-data/batch-14/code-partition.csv).
+
+The independent [constructor-result delivery step](../pp-process-versions/delivery-analysis.md)
+is pushed as `a8f861f32`: 64 final native/compiled cancellation cases deliver
+32 successful file descriptors and 32 errors, with no unclaimed successful
+objects. It uses the historical 272/230-scheduler image and adds zero coverage
+to this 2,230-function cohort. Its completed scratch is retired in `52cc1358a`;
+compact receipts reproduce all 35 functional CSVs byte-for-byte.
+
+Raw: `results/rt-image-intake-20261017-01/batch-14/{native,compiled,failure}/`.
+[Replay archives](image-intake-data/batch-14/input-archives.csv) retain source,
+authority, prepared triples, frozen runtime, actual controllers/managers,
+observer, manifests and commands. LLVM 18.1.3, the original execution image,
+retained L1 extensions, inherited 2,048-subprogram ceiling versus upstream 256,
+and 1,000,000 processed-instruction budget remain unchanged; all three guests
+retain TSC. No whole-image compiler/admission batch, kernel change or new
+KOperation is made. Completed raw and rebuildable scratch retire after this
+analysis/extract push, retaining two reusable RT roots below 3 GiB each.

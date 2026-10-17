@@ -1,0 +1,5 @@
+function,cause,diagnostic,call_instruction,processed,instruction_limit,owner,linked_in_place
+__x64_sys_getresgid,sleepable global in non-sleepable replacement context,sleepable global function __x64_sys_getresgid() called in non-sleepable prog,2,2,1000000,RT/P entry execution-context contract,0
+__x64_sys_getresuid,sleepable global in non-sleepable replacement context,sleepable global function __x64_sys_getresuid() called in non-sleepable prog,2,2,1000000,RT/P entry execution-context contract,0
+__x64_sys_rt_sigsuspend,sleepable global in non-sleepable replacement context,sleepable global function __x64_sys_rt_sigsuspend() called in non-sleepable prog,2,2,1000000,RT/P entry execution-context contract,0
+kthread_unuse_mm,missing existing KOperation registration,kfunc btf_id 41185 is not registered as a KOperation,,0,1000000,P retained L1 registration,0

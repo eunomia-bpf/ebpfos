@@ -1,0 +1,22 @@
+function,caller,address,bytes,instruction
+kthread_fetch_affinity,kthread_affine_preferred,0xffffffff812b42be,e85d000000,call   ffffffff812b4320 <kthread_fetch_affinity>
+__kthread_parkme,smpboot_thread_fn,0xffffffff812b48fa,e891020000,call   ffffffff812b4b90 <__kthread_parkme>
+__kthread_parkme,kthread_parkme,0xffffffff812b4b89,e902000000,jmp    ffffffff812b4b90 <__kthread_parkme>
+abort_creds,call_usermodehelper_exec_async,0xffffffff81309bbf,e82c3d0100,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,prepare_creds,0xffffffff8131d8a7,e844000000,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,free_bprm,0xffffffff81326b7f,e86c6dffff,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,__x64_sys_capset,0xffffffff813efba6,e845ddf2ff,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,__sys_setregid,0xffffffff813f3bcc,e81f9df2ff,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,__sys_setgid,0xffffffff813f3cd6,e8159cf2ff,call   ffffffff8131d8f0 <abort_creds>
+flag_nproc_exceeded,__sys_setreuid,0xffffffff813f3e0f,e84cdc2100,call   ffffffff81611a60 <flag_nproc_exceeded>
+abort_creds,__sys_setreuid,0xffffffff813f3e2f,e8bc9af2ff,call   ffffffff8131d8f0 <abort_creds>
+flag_nproc_exceeded,__sys_setuid,0xffffffff813f3f22,e839db2100,call   ffffffff81611a60 <flag_nproc_exceeded>
+abort_creds,__sys_setuid,0xffffffff813f3f39,e8b299f2ff,call   ffffffff8131d8f0 <abort_creds>
+flag_nproc_exceeded,__sys_setresuid,0xffffffff813f40b2,e8a9d92100,call   ffffffff81611a60 <flag_nproc_exceeded>
+abort_creds,__sys_setresuid,0xffffffff813f40c9,e82298f2ff,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,__sys_setfsuid,0xffffffff813f4418,e8d394f2ff,call   ffffffff8131d8f0 <abort_creds>
+abort_creds,__sys_setfsgid,0xffffffff813f44e7,e80494f2ff,call   ffffffff8131d8f0 <abort_creds>
+__kthread_parkme,kthread,0xffffffff813fae79,e8129debff,call   ffffffff812b4b90 <__kthread_parkme>
+kthread_fetch_affinity,kthreads_update_affinity,0xffffffff816101d6,e84541caff,call   ffffffff812b4320 <kthread_fetch_affinity>
+kthread_fetch_affinity,kthread_affine_node,0xffffffff816102ca,e85140caff,call   ffffffff812b4320 <kthread_fetch_affinity>
+workqueue_set_min_active,async_init,0xffffffff82104720,e91b442fff,jmp    ffffffff813f8b40 <workqueue_set_min_active>

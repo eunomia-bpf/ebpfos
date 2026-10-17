@@ -1,0 +1,33 @@
+function,module,status,stage,reason,diagnostic
+__kernel_text_address,kernel,emitted,,,{}
+__kthread_parkme,kernel,emitted,,,{}
+__ns_common_free,kernel,emitted,,,{}
+__x64_sys_getegid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_getegid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_getegid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_geteuid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_geteuid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_geteuid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_getgid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_getgid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_getgid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_getresgid,kernel,emitted,,,{}
+__x64_sys_getresuid,kernel,emitted,,,{}
+__x64_sys_getuid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_getuid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_getuid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_pause,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_pause"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_pause"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_rt_sigsuspend,kernel,emitted,,,{}
+abort_creds,kernel,emitted,,,{}
+core_kernel_text,kernel,native,emit,native-entry: no_entry_trace_site,{}
+apply_workqueue_attrs,kernel,emitted,,,{}
+flag_nproc_exceeded,kernel,emitted,,,{}
+kernel_param_lock,kernel,emitted,,,{}
+kernel_param_unlock,kernel,emitted,,,{}
+kthread_cancel_delayed_work_sync,kernel,emitted,,,{}
+kthread_cancel_work_sync,kernel,emitted,,,{}
+kthread_fetch_affinity,kernel,emitted,,,{}
+kthread_freezable_should_stop,kernel,emitted,,,{}
+kthread_probe_data,kernel,native,emit,native-entry: emitted_native_contract_result,{}
+kthread_should_park,kernel,emitted,,,{}
+kthread_should_stop,kernel,emitted,,,{}
+kthread_should_stop_or_park,kernel,emitted,,,{}
+kthread_unuse_mm,kernel,emitted,,,{}
+kthread_use_mm,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""kthread_use_mm"", ""function"": ""kthread_use_mm"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""kthread_use_mm"", ""function"": ""kthread_use_mm"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""kthread_use_mm"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+kthreads_online_cpu,kernel,emitted,,,{}
+kthreads_update_housekeeping,kernel,emitted,,,{}
+platform_power_off_notify,kernel,emitted,,,{}
+uevent_filter,kernel,emitted,,,{}
+workqueue_set_min_active,kernel,emitted,,,{}
