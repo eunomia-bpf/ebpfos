@@ -1,0 +1,74 @@
+form,caller,address,instruction,target
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcbd,call   ffffffff81242370 <ktime_get>,call   ffffffff81242370 <ktime_get>
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcc9,call   ffffffff8120e1b0 <sched_clock>,call   ffffffff8120e1b0 <sched_clock>
+before-native,cpu_util_cfs,0xffffffff81401772,jmp    ffffffff8133e3c0 <cpu_util>,jmp    ffffffff8133e3c0 <cpu_util>
+before-native,cpu_util_cfs_boost,0xffffffff813bef15,jmp    ffffffff8133e3c0 <cpu_util>,jmp    ffffffff8133e3c0 <cpu_util>
+before-native,default_idle_call,0xffffffff8162b02a,call   ffffffff8127e490 <cond_tick_broadcast_enter>,call   ffffffff8127e490 <cond_tick_broadcast_enter>
+before-native,default_idle_call,0xffffffff8162b03b,call   ffffffff8127e030 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,call   ffffffff8127e030 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>
+before-native,default_idle_call,0xffffffff8162b040,call   ffffffff81629190 <ct_idle_enter>,call   ffffffff81629190 <ct_idle_enter>
+before-native,default_idle_call,0xffffffff8162b045,call   ffffffff8162b0c0 <arch_cpu_idle>,call   ffffffff8162b0c0 <arch_cpu_idle>
+before-native,default_idle_call,0xffffffff8162b04a,call   ffffffff816291a0 <ct_idle_exit>,call   ffffffff816291a0 <ct_idle_exit>
+before-native,default_idle_call,0xffffffff8162b05b,call   ffffffff8127e030 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,call   ffffffff8127e030 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>
+before-native,default_idle_call,0xffffffff8162b060,call   ffffffff8127e4b0 <cond_tick_broadcast_exit>,call   ffffffff8127e4b0 <cond_tick_broadcast_exit>
+before-native,sched_clock_init,0xffffffff8210535a,call   ffffffff8127fcb0 <__sched_clock_gtod_offset>,call   ffffffff8127fcb0 <__sched_clock_gtod_offset>
+before-native,sched_clock_tick_stable,0xffffffff8127fc9e,call   ffffffff8127fcb0 <__sched_clock_gtod_offset>,call   ffffffff8127fcb0 <__sched_clock_gtod_offset>
+before-native,sched_cpu_util,0xffffffff81401795,call   ffffffff8133e3c0 <cpu_util>,call   ffffffff8133e3c0 <cpu_util>
+before-native,sched_cpu_util,0xffffffff814017dc,jmp    ffffffff814017c8 <sched_cpu_util+0x48>,jmp    ffffffff814017c8 <sched_cpu_util+0x48>
+before-native,sugov_get_util,0xffffffff813bee86,call   ffffffff8133e3c0 <cpu_util>,call   ffffffff8133e3c0 <cpu_util>
+before-native,sugov_get_util,0xffffffff813bee97,call   ffffffff813bef20 <effective_cpu_util>,call   ffffffff813bef20 <effective_cpu_util>
+jit,__sched_clock_gtod_offset,0xffffffffa0000294,call   0xffffffff81240cc0,ktime_get
+jit,__sched_clock_gtod_offset,0xffffffffa00002a4,call   0xffffffff8120cb00,sched_clock
+jit,__sched_clock_gtod_offset,0xffffffffa00002d2,jmp    0xffffffffa00002d8,__sched_clock_gtod_offset+0x84
+jit,__sched_clock_gtod_offset,0xffffffffa00002f9,jmp    0xffffffffa00002ff,__sched_clock_gtod_offset+0xab
+jit,__wk_load_component,0xffffffffa0000160,call   0xffffffffa0000254,__sched_clock_gtod_offset
+jit,__wk_load_component,0xffffffffa0000165,call   0xffffffffa0000358,cond_tick_broadcast_enter
+jit,__wk_load_component,0xffffffffa000016a,call   0xffffffffa00003cc,cond_tick_broadcast_exit
+jit,__wk_load_component,0xffffffffa000017c,call   0xffffffffa000044c,cpu_util_cfs
+jit,__wk_load_component,0xffffffffa000018e,call   0xffffffffa000048c,cpu_util_cfs_boost
+jit,__wk_load_component,0xffffffffa00001a0,call   0xffffffffa00004d8,sched_cpu_util
+jit,__wk_load_component,0xffffffffa00001c9,call   0xffffffffa000064c,sugov_get_util
+jit,__wk_load_component,0xffffffffa00001fd,call   0xffffffffa000073c,effective_cpu_util
+jit,cond_tick_broadcast_enter,0xffffffffa0000393,jmp    0xffffffffa0000398,cond_tick_broadcast_enter+0x40
+jit,cond_tick_broadcast_exit,0xffffffffa0000407,jmp    0xffffffffa000040c,cond_tick_broadcast_exit+0x40
+jit,cpu_util_cfs,0xffffffffa0000467,call   0xffffffff813a076e,__ebpfos_native_null_2_cpu_util
+jit,cpu_util_cfs_boost,0xffffffffa00004aa,call   0xffffffff813a076e,__ebpfos_native_null_2_cpu_util
+jit,effective_cpu_util,0xffffffffa000076b,call   0xffffffff8137cc20,__ebpfos_cpu_instance_72756e717565756573
+jit,effective_cpu_util,0xffffffffa0000798,jmp    0xffffffffa000079d,effective_cpu_util+0x61
+jit,effective_cpu_util,0xffffffffa00007af,jmp    0xffffffffa0000848,effective_cpu_util+0x10c
+jit,effective_cpu_util,0xffffffffa00007d9,jmp    0xffffffffa00007df,effective_cpu_util+0xa3
+jit,effective_cpu_util,0xffffffffa00007e9,call   0xffffffff8144c970,bpf_per_cpu_ptr
+jit,effective_cpu_util,0xffffffffa0000813,jmp    0xffffffffa0000819,effective_cpu_util+0xdd
+jit,effective_cpu_util,0xffffffffa000083e,jmp    0xffffffffa00008ce,effective_cpu_util+0x192
+jit,sched_cpu_util,0xffffffffa00004fd,call   0xffffffff813a076e,__ebpfos_native_null_2_cpu_util
+jit,sched_cpu_util,0xffffffffa0000530,jmp    0xffffffffa0000535,sched_cpu_util+0x5d
+jit,sched_cpu_util,0xffffffffa000055f,jmp    0xffffffffa0000565,sched_cpu_util+0x8d
+jit,sched_cpu_util,0xffffffffa000056f,call   0xffffffff8144c970,bpf_per_cpu_ptr
+jit,sched_cpu_util,0xffffffffa000059f,jmp    0xffffffffa00005a5,sched_cpu_util+0xcd
+jit,sched_cpu_util,0xffffffffa00005ad,call   0xffffffff8137cc20,__ebpfos_cpu_instance_72756e717565756573
+jit,sugov_get_util,0xffffffffa0000696,call   0xffffffff813a076e,__ebpfos_native_null_2_cpu_util
+jit,sugov_get_util,0xffffffffa00006af,call   0xffffffffa000073c,effective_cpu_util
+native,__sched_clock_gtod_offset,0xffffffff8127e622,call   ffffffff81240cc0 <ktime_get>,ktime_get
+native,__sched_clock_gtod_offset,0xffffffff8127e62e,call   ffffffff8120cb00 <sched_clock>,sched_clock
+native,cpu_util_cfs,0xffffffff81400702,jmp    ffffffff8133cd40 <cpu_util>,cpu_util
+native,cpu_util_cfs_boost,0xffffffff813be175,jmp    ffffffff8133cd40 <cpu_util>,cpu_util
+native,default_idle_call,0xffffffff8162bd0f,call   ffffffff8127cdf0 <cond_tick_broadcast_enter>,cond_tick_broadcast_enter
+native,default_idle_call,0xffffffff8162bd20,call   ffffffff8127c980 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle
+native,default_idle_call,0xffffffff8162bd25,call   ffffffff81629e70 <ct_idle_enter>,ct_idle_enter
+native,default_idle_call,0xffffffff8162bd2a,call   ffffffff8162bda0 <arch_cpu_idle>,arch_cpu_idle
+native,default_idle_call,0xffffffff8162bd2f,call   ffffffff81629e80 <ct_idle_exit>,ct_idle_exit
+native,default_idle_call,0xffffffff8162bd40,call   ffffffff8127c980 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle
+native,default_idle_call,0xffffffff8162bd45,call   ffffffff8127ce10 <cond_tick_broadcast_exit>,cond_tick_broadcast_exit
+native,ktime_get,0xffffffff81240cdf,jmp    ffffffff81240cd2 <ktime_get+0x12>,ktime_get+0x12
+native,ktime_get,0xffffffff81240d46,jmp    ffffffff81240d77 <ktime_get+0xb7>,ktime_get+0xb7
+native,ktime_get,0xffffffff81240d4d,jmp    ffffffff81240d04 <ktime_get+0x44>,ktime_get+0x44
+native,ktime_get,0xffffffff81240d61,jmp    ffffffff81240d33 <ktime_get+0x73>,ktime_get+0x73
+native,ktime_get,0xffffffff81240d6d,call   ffffffff81240e70 <delta_to_ns_safe>,delta_to_ns_safe
+native,ktime_get,0xffffffff81240d75,jmp    ffffffff81240d3c <ktime_get+0x7c>,ktime_get+0x7c
+native,sched_clock,0xffffffff8120cb0b,call   ffffffff81629b10 <native_sched_clock>,sched_clock_noinstr
+native,sched_clock,0xffffffff8120cb1a,call   ffffffff81202150 <preempt_schedule_notrace_thunk>,preempt_schedule_notrace_thunk
+native,sched_clock_init,0xffffffff8210533a,call   ffffffff8127e610 <__sched_clock_gtod_offset>,__sched_clock_gtod_offset
+native,sched_clock_tick_stable,0xffffffff8127e603,call   ffffffff8127e610 <__sched_clock_gtod_offset>,__sched_clock_gtod_offset
+native,sched_cpu_util,0xffffffff81400725,call   ffffffff8133cd40 <cpu_util>,cpu_util
+native,sched_cpu_util,0xffffffff8140076c,jmp    ffffffff81400758 <sched_cpu_util+0x48>,sched_cpu_util+0x48
+native,sugov_get_util,0xffffffff813be0e6,call   ffffffff8133cd40 <cpu_util>,cpu_util
+native,sugov_get_util,0xffffffff813be0f7,call   ffffffff813be180 <effective_cpu_util>,effective_cpu_util

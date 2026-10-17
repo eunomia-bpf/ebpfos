@@ -1,0 +1,7 @@
+stage,arm,checks,differences,return_and_state_compared,native_machine_ABI,eBPF_family_execution
+kvm,native,49152,0,True,True,False
+kvm,compiled,49152,0,True,True,False
+kvm,failure,49152,0,True,True,False
+combined-kvm,native,49152,0,True,True,False
+combined-kvm,compiled,49152,0,True,True,False
+combined-kvm,failure,49152,0,True,True,False

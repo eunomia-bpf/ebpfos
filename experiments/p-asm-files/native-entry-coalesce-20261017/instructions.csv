@@ -1,0 +1,835 @@
+form,function,address,bytes,instruction,category
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcb0,f30f1efa,endbr64,source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcb4,53,push   %rbx,source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcb5,65488b1d5bd3f500,"mov    %gs:0xf5d35b(%rip),%rbx        # ffffffff821dd018 <this_cpu_off>",source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcbd,e8ae26fcff,call   ffffffff81242370 <ktime_get>,source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcc2,48898348ec1e82,"mov    %rax,-0x7de113b8(%rbx)",source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcc9,e8e2e4f8ff,call   ffffffff8120e1b0 <sched_clock>,source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcce,48898340ec1e82,"mov    %rax,-0x7de113c0(%rbx)",source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcd5,480305c4c3e600,"add    0xe6c3c4(%rip),%rax        # ffffffff820ec0a0 <__sched_clock_offset>",source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcdc,482b8348ec1e82,"sub    -0x7de113b8(%rbx),%rax",source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fce3,488905c6c3e600,"mov    %rax,0xe6c3c6(%rip)        # ffffffff820ec0b0 <__gtod_offset>",source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fcea,5b,pop    %rbx,source operation
+before-native,__sched_clock_gtod_offset,0xffffffff8127fceb,c3,ret,source operation
+before-native,cond_tick_broadcast_enter,0xffffffff8127e490,833d494cf80000,"cmpl   $0x0,0xf84c49(%rip)        # ffffffff822030e0 <arch_needs_tick_broadcast>",source operation
+before-native,cond_tick_broadcast_enter,0xffffffff8127e497,7f01,jg     ffffffff8127e49a <cond_tick_broadcast_enter+0xa>,source operation
+before-native,cond_tick_broadcast_enter,0xffffffff8127e499,c3,ret,source operation
+before-native,cond_tick_broadcast_enter,0xffffffff8127e49a,65488b0576ebf500,"mov    %gs:0xf5eb76(%rip),%rax        # ffffffff821dd018 <this_cpu_off>",source operation
+before-native,cond_tick_broadcast_enter,0xffffffff8127e4a2,c3,ret,source operation
+before-native,cond_tick_broadcast_exit,0xffffffff8127e4b0,833d294cf80000,"cmpl   $0x0,0xf84c29(%rip)        # ffffffff822030e0 <arch_needs_tick_broadcast>",source operation
+before-native,cond_tick_broadcast_exit,0xffffffff8127e4b7,7f01,jg     ffffffff8127e4ba <cond_tick_broadcast_exit+0xa>,source operation
+before-native,cond_tick_broadcast_exit,0xffffffff8127e4b9,c3,ret,source operation
+before-native,cond_tick_broadcast_exit,0xffffffff8127e4ba,65488b0556ebf500,"mov    %gs:0xf5eb56(%rip),%rax        # ffffffff821dd018 <this_cpu_off>",source operation
+before-native,cond_tick_broadcast_exit,0xffffffff8127e4c2,c3,ret,source operation
+before-native,cpu_util_cfs,0xffffffff81401760,f30f1efa,endbr64,source operation
+before-native,cpu_util_cfs,0xffffffff81401764,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+before-native,cpu_util_cfs,0xffffffff81401769,31f6,"xor    %esi,%esi",source operation
+before-native,cpu_util_cfs,0xffffffff8140176b,baffffffff,"mov    $0xffffffff,%edx",source operation
+before-native,cpu_util_cfs,0xffffffff81401770,31c9,"xor    %ecx,%ecx",source operation
+before-native,cpu_util_cfs,0xffffffff81401772,e949ccf3ff,jmp    ffffffff8133e3c0 <cpu_util>,source operation
+before-native,cpu_util_cfs_boost,0xffffffff813bef00,f30f1efa,endbr64,source operation
+before-native,cpu_util_cfs_boost,0xffffffff813bef04,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+before-native,cpu_util_cfs_boost,0xffffffff813bef09,31f6,"xor    %esi,%esi",source operation
+before-native,cpu_util_cfs_boost,0xffffffff813bef0b,baffffffff,"mov    $0xffffffff,%edx",source operation
+before-native,cpu_util_cfs_boost,0xffffffff813bef10,b901000000,"mov    $0x1,%ecx",source operation
+before-native,cpu_util_cfs_boost,0xffffffff813bef15,e9a6f4f7ff,jmp    ffffffff8133e3c0 <cpu_util>,source operation
+before-native,default_idle_call,0xffffffff8162b010,f30f1efa,endbr64,source operation
+before-native,default_idle_call,0xffffffff8162b014,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax",source operation
+before-native,default_idle_call,0xffffffff8162b01d,f08020bf,"lock andb $0xbf,(%rax)",source operation
+before-native,default_idle_call,0xffffffff8162b021,48f70010000000,"testq  $0x10,(%rax)",source operation
+before-native,default_idle_call,0xffffffff8162b028,753b,jne    ffffffff8162b065 <default_idle_call+0x55>,source operation
+before-native,default_idle_call,0xffffffff8162b02a,e86134c5ff,call   ffffffff8127e490 <cond_tick_broadcast_enter>,source operation
+before-native,default_idle_call,0xffffffff8162b02f,658b35f21fbb00,"mov    %gs:0xbb1ff2(%rip),%esi        # ffffffff821dd028 <cpu_number>",source operation
+before-native,default_idle_call,0xffffffff8162b036,bf01000000,"mov    $0x1,%edi",source operation
+before-native,default_idle_call,0xffffffff8162b03b,e8f02fc5ff,call   ffffffff8127e030 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,source operation
+before-native,default_idle_call,0xffffffff8162b040,e84be1ffff,call   ffffffff81629190 <ct_idle_enter>,source operation
+before-native,default_idle_call,0xffffffff8162b045,e876000000,call   ffffffff8162b0c0 <arch_cpu_idle>,source operation
+before-native,default_idle_call,0xffffffff8162b04a,e851e1ffff,call   ffffffff816291a0 <ct_idle_exit>,source operation
+before-native,default_idle_call,0xffffffff8162b04f,658b35d21fbb00,"mov    %gs:0xbb1fd2(%rip),%esi        # ffffffff821dd028 <cpu_number>",source operation
+before-native,default_idle_call,0xffffffff8162b056,bfffffffff,"mov    $0xffffffff,%edi",source operation
+before-native,default_idle_call,0xffffffff8162b05b,e8d02fc5ff,call   ffffffff8127e030 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,source operation
+before-native,default_idle_call,0xffffffff8162b060,e84b34c5ff,call   ffffffff8127e4b0 <cond_tick_broadcast_exit>,source operation
+before-native,default_idle_call,0xffffffff8162b065,fb,sti,source operation
+before-native,default_idle_call,0xffffffff8162b066,c3,ret,source operation
+before-native,effective_cpu_util,0xffffffff813bef20,f30f1efa,endbr64,source operation
+before-native,effective_cpu_util,0xffffffff813bef24,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+before-native,effective_cpu_util,0xffffffff813bef29,4863c7,"movslq %edi,%rax",source operation
+before-native,effective_cpu_util,0xffffffff813bef2c,488b3cc5e08d9f81,"mov    -0x7e607220(,%rax,8),%rdi",source operation
+before-native,effective_cpu_util,0xffffffff813bef34,833dc1dae30000,"cmpl   $0x0,0xe3dac1(%rip)        # ffffffff821fc9fc <arch_hybrid_cap_scale_key>",source operation
+before-native,effective_cpu_util,0xffffffff813bef3b,7f6b,jg     ffffffff813befa8 <effective_cpu_util+0x88>,source operation
+before-native,effective_cpu_util,0xffffffff813bef3d,b800040000,"mov    $0x400,%eax",source operation
+before-native,effective_cpu_util,0xffffffff813bef42,4885d2,"test   %rdx,%rdx",source operation
+before-native,effective_cpu_util,0xffffffff813bef45,7437,je     ffffffff813bef7e <effective_cpu_util+0x5e>,source operation
+before-native,effective_cpu_util,0xffffffff813bef47,4c8b8fc0f81e82,"mov    -0x7de10740(%rdi),%r9",source operation
+before-native,effective_cpu_util,0xffffffff813bef4e,49c1e90a,"shr    $0xa,%r9",source operation
+before-native,effective_cpu_util,0xffffffff813bef52,49b8ffffffffff0f0000,"movabs $0xfffffffffff,%r8",source operation
+before-native,effective_cpu_util,0xffffffff813bef5c,4d21c8,"and    %r9,%r8",source operation
+before-native,effective_cpu_util,0xffffffff813bef5f,4c8902,"mov    %r8,(%rdx)",source operation
+before-native,effective_cpu_util,0xffffffff813bef62,83bf78f81e8200,"cmpl   $0x0,-0x7de10788(%rdi)",source operation
+before-native,effective_cpu_util,0xffffffff813bef69,7413,je     ffffffff813bef7e <effective_cpu_util+0x5e>,source operation
+before-native,effective_cpu_util,0xffffffff813bef6b,83bf50f81e8200,"cmpl   $0x0,-0x7de107b0(%rdi)",source operation
+before-native,effective_cpu_util,0xffffffff813bef72,740a,je     ffffffff813bef7e <effective_cpu_util+0x5e>,source operation
+before-native,effective_cpu_util,0xffffffff813bef74,4939c0,"cmp    %rax,%r8",source operation
+before-native,effective_cpu_util,0xffffffff813bef77,4c0f46c0,"cmovbe %rax,%r8",source operation
+before-native,effective_cpu_util,0xffffffff813bef7b,4c8902,"mov    %r8,(%rdx)",source operation
+before-native,effective_cpu_util,0xffffffff813bef7e,4803b730fb1e82,"add    -0x7de104d0(%rdi),%rsi",source operation
+before-native,effective_cpu_util,0xffffffff813bef85,4803b770fb1e82,"add    -0x7de10490(%rdi),%rsi",source operation
+before-native,effective_cpu_util,0xffffffff813bef8c,4885c9,"test   %rcx,%rcx",source operation
+before-native,effective_cpu_util,0xffffffff813bef8f,740f,je     ffffffff813befa0 <effective_cpu_util+0x80>,source operation
+before-native,effective_cpu_util,0xffffffff813bef91,ba00040000,"mov    $0x400,%edx",source operation
+before-native,effective_cpu_util,0xffffffff813bef96,4839d0,"cmp    %rdx,%rax",source operation
+before-native,effective_cpu_util,0xffffffff813bef99,480f42d0,"cmovb  %rax,%rdx",source operation
+before-native,effective_cpu_util,0xffffffff813bef9d,488911,"mov    %rdx,(%rcx)",source operation
+before-native,effective_cpu_util,0xffffffff813befa0,4839c6,"cmp    %rax,%rsi",source operation
+before-native,effective_cpu_util,0xffffffff813befa3,480f42c6,"cmovb  %rsi,%rax",source operation
+before-native,effective_cpu_util,0xffffffff813befa7,c3,ret,source operation
+before-native,effective_cpu_util,0xffffffff813befa8,488b0551dae300,"mov    0xe3da51(%rip),%rax        # ffffffff821fca00 <arch_cpu_scale>",source operation
+before-native,effective_cpu_util,0xffffffff813befaf,488b0407,"mov    (%rdi,%rax,1),%rax",source operation
+before-native,effective_cpu_util,0xffffffff813befb3,4885c0,"test   %rax,%rax",source operation
+before-native,effective_cpu_util,0xffffffff813befb6,758a,jne    ffffffff813bef42 <effective_cpu_util+0x22>,source operation
+before-native,effective_cpu_util,0xffffffff813befb8,4885d2,"test   %rdx,%rdx",source operation
+before-native,effective_cpu_util,0xffffffff813befbb,7407,je     ffffffff813befc4 <effective_cpu_util+0xa4>,source operation
+before-native,effective_cpu_util,0xffffffff813befbd,48c70200000000,"movq   $0x0,(%rdx)",source operation
+before-native,effective_cpu_util,0xffffffff813befc4,4885c9,"test   %rcx,%rcx",source operation
+before-native,effective_cpu_util,0xffffffff813befc7,7407,je     ffffffff813befd0 <effective_cpu_util+0xb0>,source operation
+before-native,effective_cpu_util,0xffffffff813befc9,48c70100000000,"movq   $0x0,(%rcx)",source operation
+before-native,effective_cpu_util,0xffffffff813befd0,31c0,"xor    %eax,%eax",source operation
+before-native,effective_cpu_util,0xffffffff813befd2,c3,ret,source operation
+before-native,sched_clock_init,0xffffffff82105350,f30f1efa,endbr64,source operation
+before-native,sched_clock_init,0xffffffff82105354,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+before-native,sched_clock_init,0xffffffff82105359,fa,cli,source operation
+before-native,sched_clock_init,0xffffffff8210535a,e851a917ff,call   ffffffff8127fcb0 <__sched_clock_gtod_offset>,source operation
+before-native,sched_clock_init,0xffffffff8210535f,fb,sti,source operation
+before-native,sched_clock_init,0xffffffff82105360,8b05cadd0f00,"mov    0xfddca(%rip),%eax        # ffffffff82203130 <sched_clock_running>",source operation
+before-native,sched_clock_init,0xffffffff82105366,85c0,"test   %eax,%eax",source operation
+before-native,sched_clock_init,0xffffffff82105368,7810,js     ffffffff8210537a <sched_clock_init+0x2a>,source operation
+before-native,sched_clock_init,0xffffffff8210536a,89c1,"mov    %eax,%ecx",source operation
+before-native,sched_clock_init,0xffffffff8210536c,ffc1,inc    %ecx,source operation
+before-native,sched_clock_init,0xffffffff8210536e,780a,js     ffffffff8210537a <sched_clock_init+0x2a>,source operation
+before-native,sched_clock_init,0xffffffff82105370,f00fb10db8dd0f00,"lock cmpxchg %ecx,0xfddb8(%rip)        # ffffffff82203130 <sched_clock_running>",source operation
+before-native,sched_clock_init,0xffffffff82105378,75ec,jne    ffffffff82105366 <sched_clock_init+0x16>,source operation
+before-native,sched_clock_init,0xffffffff8210537a,c3,ret,source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fc90,f30f1efa,endbr64,source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fc94,833d8d34f80000,"cmpl   $0x0,0xf8348d(%rip)        # ffffffff82203128 <__sched_clock_stable>",source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fc9b,7e07,jle    ffffffff8127fca4 <sched_clock_tick_stable+0x14>,source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fc9d,fa,cli,source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fc9e,e80d000000,call   ffffffff8127fcb0 <__sched_clock_gtod_offset>,source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fca3,fb,sti,source operation
+before-native,sched_clock_tick_stable,0xffffffff8127fca4,c3,ret,source operation
+before-native,sched_cpu_util,0xffffffff81401780,f30f1efa,endbr64,source operation
+before-native,sched_cpu_util,0xffffffff81401784,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+before-native,sched_cpu_util,0xffffffff81401789,53,push   %rbx,source operation
+before-native,sched_cpu_util,0xffffffff8140178a,89fb,"mov    %edi,%ebx",source operation
+before-native,sched_cpu_util,0xffffffff8140178c,31f6,"xor    %esi,%esi",source operation
+before-native,sched_cpu_util,0xffffffff8140178e,baffffffff,"mov    $0xffffffff,%edx",source operation
+before-native,sched_cpu_util,0xffffffff81401793,31c9,"xor    %ecx,%ecx",source operation
+before-native,sched_cpu_util,0xffffffff81401795,e826ccf3ff,call   ffffffff8133e3c0 <cpu_util>,source operation
+before-native,sched_cpu_util,0xffffffff8140179a,4863cb,"movslq %ebx,%rcx",source operation
+before-native,sched_cpu_util,0xffffffff8140179d,488b0ccde08d9f81,"mov    -0x7e607220(,%rcx,8),%rcx",source operation
+before-native,sched_cpu_util,0xffffffff814017a5,ba00040000,"mov    $0x400,%edx",source operation
+before-native,sched_cpu_util,0xffffffff814017aa,833d4bb2df0000,"cmpl   $0x0,0xdfb24b(%rip)        # ffffffff821fc9fc <arch_hybrid_cap_scale_key>",source operation
+before-native,sched_cpu_util,0xffffffff814017b1,7f17,jg     ffffffff814017ca <sched_cpu_util+0x4a>,source operation
+before-native,sched_cpu_util,0xffffffff814017b3,48038130fb1e82,"add    -0x7de104d0(%rcx),%rax",source operation
+before-native,sched_cpu_util,0xffffffff814017ba,48038170fb1e82,"add    -0x7de10490(%rcx),%rax",source operation
+before-native,sched_cpu_util,0xffffffff814017c1,4839d0,"cmp    %rdx,%rax",source operation
+before-native,sched_cpu_util,0xffffffff814017c4,480f43c2,"cmovae %rdx,%rax",source operation
+before-native,sched_cpu_util,0xffffffff814017c8,5b,pop    %rbx,source operation
+before-native,sched_cpu_util,0xffffffff814017c9,c3,ret,source operation
+before-native,sched_cpu_util,0xffffffff814017ca,488b152fb2df00,"mov    0xdfb22f(%rip),%rdx        # ffffffff821fca00 <arch_cpu_scale>",source operation
+before-native,sched_cpu_util,0xffffffff814017d1,488b1411,"mov    (%rcx,%rdx,1),%rdx",source operation
+before-native,sched_cpu_util,0xffffffff814017d5,4885d2,"test   %rdx,%rdx",source operation
+before-native,sched_cpu_util,0xffffffff814017d8,75d9,jne    ffffffff814017b3 <sched_cpu_util+0x33>,source operation
+before-native,sched_cpu_util,0xffffffff814017da,31c0,"xor    %eax,%eax",source operation
+before-native,sched_cpu_util,0xffffffff814017dc,ebea,jmp    ffffffff814017c8 <sched_cpu_util+0x48>,source operation
+before-native,sugov_get_util,0xffffffff813bee50,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+before-native,sugov_get_util,0xffffffff813bee55,4157,push   %r15,source operation
+before-native,sugov_get_util,0xffffffff813bee57,4156,push   %r14,source operation
+before-native,sugov_get_util,0xffffffff813bee59,4154,push   %r12,source operation
+before-native,sugov_get_util,0xffffffff813bee5b,53,push   %rbx,source operation
+before-native,sugov_get_util,0xffffffff813bee5c,4883ec10,"sub    $0x10,%rsp",source operation
+before-native,sugov_get_util,0xffffffff813bee60,4989f6,"mov    %rsi,%r14",source operation
+before-native,sugov_get_util,0xffffffff813bee63,4889fb,"mov    %rdi,%rbx",source operation
+before-native,sugov_get_util,0xffffffff813bee66,31c0,"xor    %eax,%eax",source operation
+before-native,sugov_get_util,0xffffffff813bee68,4c8d7c2408,"lea    0x8(%rsp),%r15",source operation
+before-native,sugov_get_util,0xffffffff813bee6d,498907,"mov    %rax,(%r15)",source operation
+before-native,sugov_get_util,0xffffffff813bee70,4989e4,"mov    %rsp,%r12",source operation
+before-native,sugov_get_util,0xffffffff813bee73,49890424,"mov    %rax,(%r12)",source operation
+before-native,sugov_get_util,0xffffffff813bee77,8b7f10,"mov    0x10(%rdi),%edi",source operation
+before-native,sugov_get_util,0xffffffff813bee7a,31f6,"xor    %esi,%esi",source operation
+before-native,sugov_get_util,0xffffffff813bee7c,baffffffff,"mov    $0xffffffff,%edx",source operation
+before-native,sugov_get_util,0xffffffff813bee81,b901000000,"mov    $0x1,%ecx",source operation
+before-native,sugov_get_util,0xffffffff813bee86,e835f5f7ff,call   ffffffff8133e3c0 <cpu_util>,source operation
+before-native,sugov_get_util,0xffffffff813bee8b,8b7b10,"mov    0x10(%rbx),%edi",source operation
+before-native,sugov_get_util,0xffffffff813bee8e,4889c6,"mov    %rax,%rsi",source operation
+before-native,sugov_get_util,0xffffffff813bee91,4c89fa,"mov    %r15,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813bee94,4c89e1,"mov    %r12,%rcx",source operation
+before-native,sugov_get_util,0xffffffff813bee97,e884000000,call   ffffffff813bef20 <effective_cpu_util>,source operation
+before-native,sugov_get_util,0xffffffff813bee9c,4c39f0,"cmp    %r14,%rax",source operation
+before-native,sugov_get_util,0xffffffff813bee9f,4c0f47f0,"cmova  %rax,%r14",source operation
+before-native,sugov_get_util,0xffffffff813beea3,498b07,"mov    (%r15),%rax",source operation
+before-native,sugov_get_util,0xffffffff813beea6,48894330,"mov    %rax,0x30(%rbx)",source operation
+before-native,sugov_get_util,0xffffffff813beeaa,498b0c24,"mov    (%r12),%rcx",source operation
+before-native,sugov_get_util,0xffffffff813beeae,4c89f2,"mov    %r14,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beeb1,48c1ea02,"shr    $0x2,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beeb5,4c01f2,"add    %r14,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beeb8,4839ca,"cmp    %rcx,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beebb,480f43d1,"cmovae %rcx,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beebf,4839c2,"cmp    %rax,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beec2,480f46d0,"cmovbe %rax,%rdx",source operation
+before-native,sugov_get_util,0xffffffff813beec6,48895328,"mov    %rdx,0x28(%rbx)",source operation
+before-native,sugov_get_util,0xffffffff813beeca,4883c410,"add    $0x10,%rsp",source operation
+before-native,sugov_get_util,0xffffffff813beece,5b,pop    %rbx,source operation
+before-native,sugov_get_util,0xffffffff813beecf,415c,pop    %r12,source operation
+before-native,sugov_get_util,0xffffffff813beed1,415e,pop    %r14,source operation
+before-native,sugov_get_util,0xffffffff813beed3,415f,pop    %r15,source operation
+before-native,sugov_get_util,0xffffffff813beed5,c3,ret,source operation
+jit,__sched_clock_gtod_offset,0xffffffffa0000254,f30f1efa,endbr64,entry landing/padding
+jit,__sched_clock_gtod_offset,0xffffffffa0000258,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,__sched_clock_gtod_offset,0xffffffffa000025d,0f1f00,nopl   (%rax),entry landing/padding
+jit,__sched_clock_gtod_offset,0xffffffffa0000260,55,push   %rbp,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa0000261,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa0000264,f30f1efa,endbr64,entry landing/padding
+jit,__sched_clock_gtod_offset,0xffffffffa0000268,53,push   %rbx,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa0000269,4155,push   %r13,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa000026b,4157,push   %r15,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa000026d,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa0000274,4889f8,"mov    %rdi,%rax",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa0000277,654803042518d01d82,"add    %gs:0xffffffff821dd018,%rax",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa0000280,4889c3,"mov    %rax,%rbx",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa0000283,4885db,"test   %rbx,%rbx",source or inserted check
+jit,__sched_clock_gtod_offset,0xffffffffa0000286,7502,jne    0xffffffffa000028a,source or inserted check
+jit,__sched_clock_gtod_offset,0xffffffffa0000288,0f0b,ud2,source operation
+jit,__sched_clock_gtod_offset,0xffffffffa000028a,4989dd,"mov    %rbx,%r13",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa000028d,4981c5485c0200,"add    $0x25c48,%r13",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa0000294,e8270a24e1,call   0xffffffff81240cc0,boundary/control transfer
+jit,__sched_clock_gtod_offset,0xffffffffa0000299,49894500,"mov    %rax,0x0(%r13)",source load/store or global access
+jit,__sched_clock_gtod_offset,0xffffffffa000029d,4881c3405c0200,"add    $0x25c40,%rbx",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa00002a4,e857c820e1,call   0xffffffff8120cb00,boundary/control transfer
+jit,__sched_clock_gtod_offset,0xffffffffa00002a9,48894300,"mov    %rax,0x0(%rbx)",source load/store or global access
+jit,__sched_clock_gtod_offset,0xffffffffa00002ad,48c7c7a0c00e82,"mov    $0xffffffff820ec0a0,%rdi",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002b4,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002bb,4989fb,"mov    %rdi,%r11",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002be,4d29d3,"sub    %r10,%r11",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa00002c1,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002cb,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,__sched_clock_gtod_offset,0xffffffffa00002ce,7704,ja     0xffffffffa00002d4,source or inserted check
+jit,__sched_clock_gtod_offset,0xffffffffa00002d0,31ff,"xor    %edi,%edi",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002d2,eb04,jmp    0xffffffffa00002d8,boundary/control transfer
+jit,__sched_clock_gtod_offset,0xffffffffa00002d4,488b7f00,"mov    0x0(%rdi),%rdi",source load/store or global access
+jit,__sched_clock_gtod_offset,0xffffffffa00002d8,4801c7,"add    %rax,%rdi",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa00002db,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002e2,4d89eb,"mov    %r13,%r11",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002e5,4d29d3,"sub    %r10,%r11",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa00002e8,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002f2,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,__sched_clock_gtod_offset,0xffffffffa00002f5,7704,ja     0xffffffffa00002fb,source or inserted check
+jit,__sched_clock_gtod_offset,0xffffffffa00002f7,31f6,"xor    %esi,%esi",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa00002f9,eb04,jmp    0xffffffffa00002ff,boundary/control transfer
+jit,__sched_clock_gtod_offset,0xffffffffa00002fb,498b7500,"mov    0x0(%r13),%rsi",source load/store or global access
+jit,__sched_clock_gtod_offset,0xffffffffa00002ff,4829f7,"sub    %rsi,%rdi",source operation
+jit,__sched_clock_gtod_offset,0xffffffffa0000302,48c7c6b0c00e82,"mov    $0xffffffff820ec0b0,%rsi",register/value setup
+jit,__sched_clock_gtod_offset,0xffffffffa0000309,48897e00,"mov    %rdi,0x0(%rsi)",source load/store or global access
+jit,__sched_clock_gtod_offset,0xffffffffa000030d,415f,pop    %r15,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa000030f,415d,pop    %r13,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa0000311,5b,pop    %rbx,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa0000312,c9,leave,frame/spill/return
+jit,__sched_clock_gtod_offset,0xffffffffa0000313,c3,ret,frame/spill/return
+jit,__wk_load_component,0xffffffffa000014c,f30f1efa,endbr64,entry landing/padding
+jit,__wk_load_component,0xffffffffa0000150,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,__wk_load_component,0xffffffffa0000155,0f1f00,nopl   (%rax),entry landing/padding
+jit,__wk_load_component,0xffffffffa0000158,55,push   %rbp,frame/spill/return
+jit,__wk_load_component,0xffffffffa0000159,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,__wk_load_component,0xffffffffa000015c,f30f1efa,endbr64,entry landing/padding
+jit,__wk_load_component,0xffffffffa0000160,e8ef000000,call   0xffffffffa0000254,boundary/control transfer
+jit,__wk_load_component,0xffffffffa0000165,e8ee010000,call   0xffffffffa0000358,boundary/control transfer
+jit,__wk_load_component,0xffffffffa000016a,e85d020000,call   0xffffffffa00003cc,boundary/control transfer
+jit,__wk_load_component,0xffffffffa000016f,48bf500d44008088ffff,"movabs $0xffff888000440d50,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa0000179,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,__wk_load_component,0xffffffffa000017c,e8cb020000,call   0xffffffffa000044c,boundary/control transfer
+jit,__wk_load_component,0xffffffffa0000181,48bf580d44008088ffff,"movabs $0xffff888000440d58,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa000018b,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,__wk_load_component,0xffffffffa000018e,e8f9020000,call   0xffffffffa000048c,boundary/control transfer
+jit,__wk_load_component,0xffffffffa0000193,48bf600d44008088ffff,"movabs $0xffff888000440d60,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa000019d,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,__wk_load_component,0xffffffffa00001a0,e833030000,call   0xffffffffa00004d8,boundary/control transfer
+jit,__wk_load_component,0xffffffffa00001a5,48c7c788fc1d82,"mov    $0xffffffff821dfc88,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa00001ac,4889f8,"mov    %rdi,%rax",register/value setup
+jit,__wk_load_component,0xffffffffa00001af,654803042518d01d82,"add    %gs:0xffffffff821dd018,%rax",source operation
+jit,__wk_load_component,0xffffffffa00001b8,48bf680d44008088ffff,"movabs $0xffff888000440d68,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa00001c2,488b7700,"mov    0x0(%rdi),%rsi",source load/store or global access
+jit,__wk_load_component,0xffffffffa00001c6,4889c7,"mov    %rax,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa00001c9,e87e040000,call   0xffffffffa000064c,boundary/control transfer
+jit,__wk_load_component,0xffffffffa00001ce,48bf700d44008088ffff,"movabs $0xffff888000440d70,%rdi",register/value setup
+jit,__wk_load_component,0xffffffffa00001d8,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,__wk_load_component,0xffffffffa00001db,48be780d44008088ffff,"movabs $0xffff888000440d78,%rsi",register/value setup
+jit,__wk_load_component,0xffffffffa00001e5,488b7600,"mov    0x0(%rsi),%rsi",source load/store or global access
+jit,__wk_load_component,0xffffffffa00001e9,48ba500f44008088ffff,"movabs $0xffff888000440f50,%rdx",register/value setup
+jit,__wk_load_component,0xffffffffa00001f3,48b9501744008088ffff,"movabs $0xffff888000441750,%rcx",register/value setup
+jit,__wk_load_component,0xffffffffa00001fd,e83a050000,call   0xffffffffa000073c,boundary/control transfer
+jit,__wk_load_component,0xffffffffa0000202,31c0,"xor    %eax,%eax",register/value setup
+jit,__wk_load_component,0xffffffffa0000204,c9,leave,frame/spill/return
+jit,__wk_load_component,0xffffffffa0000205,c3,ret,frame/spill/return
+jit,cond_tick_broadcast_enter,0xffffffffa0000358,f30f1efa,endbr64,entry landing/padding
+jit,cond_tick_broadcast_enter,0xffffffffa000035c,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,cond_tick_broadcast_enter,0xffffffffa0000361,0f1f00,nopl   (%rax),entry landing/padding
+jit,cond_tick_broadcast_enter,0xffffffffa0000364,55,push   %rbp,frame/spill/return
+jit,cond_tick_broadcast_enter,0xffffffffa0000365,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,cond_tick_broadcast_enter,0xffffffffa0000368,f30f1efa,endbr64,entry landing/padding
+jit,cond_tick_broadcast_enter,0xffffffffa000036c,4156,push   %r14,frame/spill/return
+jit,cond_tick_broadcast_enter,0xffffffffa000036e,48c7c7a0302082,"mov    $0xffffffff822030a0,%rdi",register/value setup
+jit,cond_tick_broadcast_enter,0xffffffffa0000375,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,cond_tick_broadcast_enter,0xffffffffa000037c,4989fb,"mov    %rdi,%r11",register/value setup
+jit,cond_tick_broadcast_enter,0xffffffffa000037f,4d29d3,"sub    %r10,%r11",source operation
+jit,cond_tick_broadcast_enter,0xffffffffa0000382,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,cond_tick_broadcast_enter,0xffffffffa000038c,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,cond_tick_broadcast_enter,0xffffffffa000038f,7704,ja     0xffffffffa0000395,source or inserted check
+jit,cond_tick_broadcast_enter,0xffffffffa0000391,31ff,"xor    %edi,%edi",register/value setup
+jit,cond_tick_broadcast_enter,0xffffffffa0000393,eb03,jmp    0xffffffffa0000398,boundary/control transfer
+jit,cond_tick_broadcast_enter,0xffffffffa0000395,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,cond_tick_broadcast_enter,0xffffffffa0000398,83ff01,"cmp    $0x1,%edi",source or inserted check
+jit,cond_tick_broadcast_enter,0xffffffffa000039b,7c0f,jl     0xffffffffa00003ac,source or inserted check
+jit,cond_tick_broadcast_enter,0xffffffffa000039d,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",register/value setup
+jit,cond_tick_broadcast_enter,0xffffffffa00003a4,65488b8718400100,"mov    %gs:0x14018(%rdi),%rax",source load/store or global access
+jit,cond_tick_broadcast_enter,0xffffffffa00003ac,415e,pop    %r14,frame/spill/return
+jit,cond_tick_broadcast_enter,0xffffffffa00003ae,c9,leave,frame/spill/return
+jit,cond_tick_broadcast_enter,0xffffffffa00003af,c3,ret,frame/spill/return
+jit,cond_tick_broadcast_exit,0xffffffffa00003cc,f30f1efa,endbr64,entry landing/padding
+jit,cond_tick_broadcast_exit,0xffffffffa00003d0,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,cond_tick_broadcast_exit,0xffffffffa00003d5,0f1f00,nopl   (%rax),entry landing/padding
+jit,cond_tick_broadcast_exit,0xffffffffa00003d8,55,push   %rbp,frame/spill/return
+jit,cond_tick_broadcast_exit,0xffffffffa00003d9,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,cond_tick_broadcast_exit,0xffffffffa00003dc,f30f1efa,endbr64,entry landing/padding
+jit,cond_tick_broadcast_exit,0xffffffffa00003e0,4156,push   %r14,frame/spill/return
+jit,cond_tick_broadcast_exit,0xffffffffa00003e2,48c7c7a0302082,"mov    $0xffffffff822030a0,%rdi",register/value setup
+jit,cond_tick_broadcast_exit,0xffffffffa00003e9,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,cond_tick_broadcast_exit,0xffffffffa00003f0,4989fb,"mov    %rdi,%r11",register/value setup
+jit,cond_tick_broadcast_exit,0xffffffffa00003f3,4d29d3,"sub    %r10,%r11",source operation
+jit,cond_tick_broadcast_exit,0xffffffffa00003f6,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,cond_tick_broadcast_exit,0xffffffffa0000400,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,cond_tick_broadcast_exit,0xffffffffa0000403,7704,ja     0xffffffffa0000409,source or inserted check
+jit,cond_tick_broadcast_exit,0xffffffffa0000405,31ff,"xor    %edi,%edi",register/value setup
+jit,cond_tick_broadcast_exit,0xffffffffa0000407,eb03,jmp    0xffffffffa000040c,boundary/control transfer
+jit,cond_tick_broadcast_exit,0xffffffffa0000409,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,cond_tick_broadcast_exit,0xffffffffa000040c,83ff01,"cmp    $0x1,%edi",source or inserted check
+jit,cond_tick_broadcast_exit,0xffffffffa000040f,7c0f,jl     0xffffffffa0000420,source or inserted check
+jit,cond_tick_broadcast_exit,0xffffffffa0000411,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",register/value setup
+jit,cond_tick_broadcast_exit,0xffffffffa0000418,65488b8718400100,"mov    %gs:0x14018(%rdi),%rax",source load/store or global access
+jit,cond_tick_broadcast_exit,0xffffffffa0000420,415e,pop    %r14,frame/spill/return
+jit,cond_tick_broadcast_exit,0xffffffffa0000422,c9,leave,frame/spill/return
+jit,cond_tick_broadcast_exit,0xffffffffa0000423,c3,ret,frame/spill/return
+jit,cpu_util_cfs,0xffffffffa000044c,f30f1efa,endbr64,entry landing/padding
+jit,cpu_util_cfs,0xffffffffa0000450,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,cpu_util_cfs,0xffffffffa0000455,0f1f00,nopl   (%rax),entry landing/padding
+jit,cpu_util_cfs,0xffffffffa0000458,55,push   %rbp,frame/spill/return
+jit,cpu_util_cfs,0xffffffffa0000459,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,cpu_util_cfs,0xffffffffa000045c,f30f1efa,endbr64,entry landing/padding
+jit,cpu_util_cfs,0xffffffffa0000460,beffffffff,"mov    $0xffffffff,%esi",register/value setup
+jit,cpu_util_cfs,0xffffffffa0000465,31d2,"xor    %edx,%edx",register/value setup
+jit,cpu_util_cfs,0xffffffffa0000467,e802033ae1,call   0xffffffff813a076e,boundary/control transfer
+jit,cpu_util_cfs,0xffffffffa000046c,c9,leave,frame/spill/return
+jit,cpu_util_cfs,0xffffffffa000046d,c3,ret,frame/spill/return
+jit,cpu_util_cfs_boost,0xffffffffa000048c,f30f1efa,endbr64,entry landing/padding
+jit,cpu_util_cfs_boost,0xffffffffa0000490,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,cpu_util_cfs_boost,0xffffffffa0000495,0f1f00,nopl   (%rax),entry landing/padding
+jit,cpu_util_cfs_boost,0xffffffffa0000498,55,push   %rbp,frame/spill/return
+jit,cpu_util_cfs_boost,0xffffffffa0000499,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,cpu_util_cfs_boost,0xffffffffa000049c,f30f1efa,endbr64,entry landing/padding
+jit,cpu_util_cfs_boost,0xffffffffa00004a0,beffffffff,"mov    $0xffffffff,%esi",register/value setup
+jit,cpu_util_cfs_boost,0xffffffffa00004a5,ba01000000,"mov    $0x1,%edx",register/value setup
+jit,cpu_util_cfs_boost,0xffffffffa00004aa,e8bf023ae1,call   0xffffffff813a076e,boundary/control transfer
+jit,cpu_util_cfs_boost,0xffffffffa00004af,c9,leave,frame/spill/return
+jit,cpu_util_cfs_boost,0xffffffffa00004b0,c3,ret,frame/spill/return
+jit,effective_cpu_util,0xffffffffa000073c,f30f1efa,endbr64,entry landing/padding
+jit,effective_cpu_util,0xffffffffa0000740,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,effective_cpu_util,0xffffffffa0000745,0f1f00,nopl   (%rax),entry landing/padding
+jit,effective_cpu_util,0xffffffffa0000748,55,push   %rbp,frame/spill/return
+jit,effective_cpu_util,0xffffffffa0000749,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,effective_cpu_util,0xffffffffa000074c,f30f1efa,endbr64,entry landing/padding
+jit,effective_cpu_util,0xffffffffa0000750,4881ec08000000,"sub    $0x8,%rsp",frame/spill/return
+jit,effective_cpu_util,0xffffffffa0000757,53,push   %rbx,frame/spill/return
+jit,effective_cpu_util,0xffffffffa0000758,4155,push   %r13,frame/spill/return
+jit,effective_cpu_util,0xffffffffa000075a,4156,push   %r14,frame/spill/return
+jit,effective_cpu_util,0xffffffffa000075c,4157,push   %r15,frame/spill/return
+jit,effective_cpu_util,0xffffffffa000075e,4889cb,"mov    %rcx,%rbx",register/value setup
+jit,effective_cpu_util,0xffffffffa0000761,4989d6,"mov    %rdx,%r14",register/value setup
+jit,effective_cpu_util,0xffffffffa0000764,488975f8,"mov    %rsi,-0x8(%rbp)",frame/spill/return
+jit,effective_cpu_util,0xffffffffa0000768,4189fd,"mov    %edi,%r13d",register/value setup
+jit,effective_cpu_util,0xffffffffa000076b,e8b0c437e1,call   0xffffffff8137cc20,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa0000770,4989c7,"mov    %rax,%r15",register/value setup
+jit,effective_cpu_util,0xffffffffa0000773,48c7c7dcc91f82,"mov    $0xffffffff821fc9dc,%rdi",register/value setup
+jit,effective_cpu_util,0xffffffffa000077a,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,effective_cpu_util,0xffffffffa0000781,4989fb,"mov    %rdi,%r11",register/value setup
+jit,effective_cpu_util,0xffffffffa0000784,4d29d3,"sub    %r10,%r11",source operation
+jit,effective_cpu_util,0xffffffffa0000787,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,effective_cpu_util,0xffffffffa0000791,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000794,7704,ja     0xffffffffa000079a,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000796,31ff,"xor    %edi,%edi",register/value setup
+jit,effective_cpu_util,0xffffffffa0000798,eb03,jmp    0xffffffffa000079d,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa000079a,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000079d,85ff,"test   %edi,%edi",source or inserted check
+jit,effective_cpu_util,0xffffffffa000079f,7f13,jg     0xffffffffa00007b4,source or inserted check
+jit,effective_cpu_util,0xffffffffa00007a1,bf00040000,"mov    $0x400,%edi",register/value setup
+jit,effective_cpu_util,0xffffffffa00007a6,4d85f6,"test   %r14,%r14",source or inserted check
+jit,effective_cpu_util,0xffffffffa00007a9,0f84de000000,je     0xffffffffa000088d,source or inserted check
+jit,effective_cpu_util,0xffffffffa00007af,e994000000,jmp    0xffffffffa0000848,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa00007b4,48c7c7e0c91f82,"mov    $0xffffffff821fc9e0,%rdi",register/value setup
+jit,effective_cpu_util,0xffffffffa00007bb,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,effective_cpu_util,0xffffffffa00007c2,4989fb,"mov    %rdi,%r11",register/value setup
+jit,effective_cpu_util,0xffffffffa00007c5,4d29d3,"sub    %r10,%r11",source operation
+jit,effective_cpu_util,0xffffffffa00007c8,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,effective_cpu_util,0xffffffffa00007d2,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,effective_cpu_util,0xffffffffa00007d5,7704,ja     0xffffffffa00007db,source or inserted check
+jit,effective_cpu_util,0xffffffffa00007d7,31ff,"xor    %edi,%edi",register/value setup
+jit,effective_cpu_util,0xffffffffa00007d9,eb04,jmp    0xffffffffa00007df,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa00007db,488b7f00,"mov    0x0(%rdi),%rdi",source load/store or global access
+jit,effective_cpu_util,0xffffffffa00007df,4885ff,"test   %rdi,%rdi",source or inserted check
+jit,effective_cpu_util,0xffffffffa00007e2,7502,jne    0xffffffffa00007e6,source or inserted check
+jit,effective_cpu_util,0xffffffffa00007e4,0f0b,ud2,source operation
+jit,effective_cpu_util,0xffffffffa00007e6,4489ee,"mov    %r13d,%esi",register/value setup
+jit,effective_cpu_util,0xffffffffa00007e9,e882c144e1,call   0xffffffff8144c970,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa00007ee,4885c0,"test   %rax,%rax",source or inserted check
+jit,effective_cpu_util,0xffffffffa00007f1,7502,jne    0xffffffffa00007f5,source or inserted check
+jit,effective_cpu_util,0xffffffffa00007f3,0f0b,ud2,source operation
+jit,effective_cpu_util,0xffffffffa00007f5,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,effective_cpu_util,0xffffffffa00007fc,4989c3,"mov    %rax,%r11",register/value setup
+jit,effective_cpu_util,0xffffffffa00007ff,4d29d3,"sub    %r10,%r11",source operation
+jit,effective_cpu_util,0xffffffffa0000802,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,effective_cpu_util,0xffffffffa000080c,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,effective_cpu_util,0xffffffffa000080f,7704,ja     0xffffffffa0000815,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000811,31ff,"xor    %edi,%edi",register/value setup
+jit,effective_cpu_util,0xffffffffa0000813,eb04,jmp    0xffffffffa0000819,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa0000815,488b7800,"mov    0x0(%rax),%rdi",source load/store or global access
+jit,effective_cpu_util,0xffffffffa0000819,4885ff,"test   %rdi,%rdi",source or inserted check
+jit,effective_cpu_util,0xffffffffa000081c,7525,jne    0xffffffffa0000843,source or inserted check
+jit,effective_cpu_util,0xffffffffa000081e,4d85f6,"test   %r14,%r14",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000821,7408,je     0xffffffffa000082b,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000823,49c7460000000000,"movq   $0x0,0x0(%r14)",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000082b,31c0,"xor    %eax,%eax",register/value setup
+jit,effective_cpu_util,0xffffffffa000082d,4885db,"test   %rbx,%rbx",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000830,0f8498000000,je     0xffffffffa00008ce,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000836,48c7430000000000,"movq   $0x0,0x0(%rbx)",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000083e,e98b000000,jmp    0xffffffffa00008ce,boundary/control transfer
+jit,effective_cpu_util,0xffffffffa0000843,4d85f6,"test   %r14,%r14",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000846,7445,je     0xffffffffa000088d,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000848,4d85ff,"test   %r15,%r15",source or inserted check
+jit,effective_cpu_util,0xffffffffa000084b,7502,jne    0xffffffffa000084f,source or inserted check
+jit,effective_cpu_util,0xffffffffa000084d,0f0b,ud2,source operation
+jit,effective_cpu_util,0xffffffffa000084f,498bb740080000,"mov    0x840(%r15),%rsi",source load/store or global access
+jit,effective_cpu_util,0xffffffffa0000856,48c1ee0a,"shr    $0xa,%rsi",source operation
+jit,effective_cpu_util,0xffffffffa000085a,48baffffffffff0f0000,"movabs $0xfffffffffff,%rdx",register/value setup
+jit,effective_cpu_util,0xffffffffa0000864,4821d6,"and    %rdx,%rsi",source operation
+jit,effective_cpu_util,0xffffffffa0000867,49897600,"mov    %rsi,0x0(%r14)",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000086b,418b97f8070000,"mov    0x7f8(%r15),%edx",source load/store or global access
+jit,effective_cpu_util,0xffffffffa0000872,85d2,"test   %edx,%edx",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000874,7417,je     0xffffffffa000088d,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000876,418b97d0070000,"mov    0x7d0(%r15),%edx",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000087d,85d2,"test   %edx,%edx",source or inserted check
+jit,effective_cpu_util,0xffffffffa000087f,740c,je     0xffffffffa000088d,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000881,4839fe,"cmp    %rdi,%rsi",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000884,7703,ja     0xffffffffa0000889,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000886,4889fe,"mov    %rdi,%rsi",register/value setup
+jit,effective_cpu_util,0xffffffffa0000889,49897600,"mov    %rsi,0x0(%r14)",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000088d,4d85ff,"test   %r15,%r15",source or inserted check
+jit,effective_cpu_util,0xffffffffa0000890,7502,jne    0xffffffffa0000894,source or inserted check
+jit,effective_cpu_util,0xffffffffa0000892,0f0b,ud2,source operation
+jit,effective_cpu_util,0xffffffffa0000894,498b87b00a0000,"mov    0xab0(%r15),%rax",source load/store or global access
+jit,effective_cpu_util,0xffffffffa000089b,488b75f8,"mov    -0x8(%rbp),%rsi",frame/spill/return
+jit,effective_cpu_util,0xffffffffa000089f,4801f0,"add    %rsi,%rax",source operation
+jit,effective_cpu_util,0xffffffffa00008a2,498bb7f00a0000,"mov    0xaf0(%r15),%rsi",source load/store or global access
+jit,effective_cpu_util,0xffffffffa00008a9,4801f0,"add    %rsi,%rax",source operation
+jit,effective_cpu_util,0xffffffffa00008ac,4885db,"test   %rbx,%rbx",source or inserted check
+jit,effective_cpu_util,0xffffffffa00008af,7415,je     0xffffffffa00008c6,source or inserted check
+jit,effective_cpu_util,0xffffffffa00008b1,4889fe,"mov    %rdi,%rsi",register/value setup
+jit,effective_cpu_util,0xffffffffa00008b4,4881ff00040000,"cmp    $0x400,%rdi",source or inserted check
+jit,effective_cpu_util,0xffffffffa00008bb,7205,jb     0xffffffffa00008c2,source or inserted check
+jit,effective_cpu_util,0xffffffffa00008bd,be00040000,"mov    $0x400,%esi",register/value setup
+jit,effective_cpu_util,0xffffffffa00008c2,48897300,"mov    %rsi,0x0(%rbx)",source load/store or global access
+jit,effective_cpu_util,0xffffffffa00008c6,4839f8,"cmp    %rdi,%rax",source or inserted check
+jit,effective_cpu_util,0xffffffffa00008c9,7203,jb     0xffffffffa00008ce,source or inserted check
+jit,effective_cpu_util,0xffffffffa00008cb,4889f8,"mov    %rdi,%rax",register/value setup
+jit,effective_cpu_util,0xffffffffa00008ce,415f,pop    %r15,frame/spill/return
+jit,effective_cpu_util,0xffffffffa00008d0,415e,pop    %r14,frame/spill/return
+jit,effective_cpu_util,0xffffffffa00008d2,415d,pop    %r13,frame/spill/return
+jit,effective_cpu_util,0xffffffffa00008d4,5b,pop    %rbx,frame/spill/return
+jit,effective_cpu_util,0xffffffffa00008d5,c9,leave,frame/spill/return
+jit,effective_cpu_util,0xffffffffa00008d6,c3,ret,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004d8,f30f1efa,endbr64,entry landing/padding
+jit,sched_cpu_util,0xffffffffa00004dc,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,sched_cpu_util,0xffffffffa00004e1,0f1f00,nopl   (%rax),entry landing/padding
+jit,sched_cpu_util,0xffffffffa00004e4,55,push   %rbp,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004e5,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004e8,f30f1efa,endbr64,entry landing/padding
+jit,sched_cpu_util,0xffffffffa00004ec,53,push   %rbx,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004ed,4155,push   %r13,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004ef,4156,push   %r14,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004f1,4157,push   %r15,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00004f3,4189fd,"mov    %edi,%r13d",register/value setup
+jit,sched_cpu_util,0xffffffffa00004f6,beffffffff,"mov    $0xffffffff,%esi",register/value setup
+jit,sched_cpu_util,0xffffffffa00004fb,31d2,"xor    %edx,%edx",register/value setup
+jit,sched_cpu_util,0xffffffffa00004fd,e86c023ae1,call   0xffffffff813a076e,boundary/control transfer
+jit,sched_cpu_util,0xffffffffa0000502,4889c3,"mov    %rax,%rbx",register/value setup
+jit,sched_cpu_util,0xffffffffa0000505,41be00040000,"mov    $0x400,%r14d",register/value setup
+jit,sched_cpu_util,0xffffffffa000050b,48c7c7dcc91f82,"mov    $0xffffffff821fc9dc,%rdi",register/value setup
+jit,sched_cpu_util,0xffffffffa0000512,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,sched_cpu_util,0xffffffffa0000519,4989fb,"mov    %rdi,%r11",register/value setup
+jit,sched_cpu_util,0xffffffffa000051c,4d29d3,"sub    %r10,%r11",source operation
+jit,sched_cpu_util,0xffffffffa000051f,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,sched_cpu_util,0xffffffffa0000529,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,sched_cpu_util,0xffffffffa000052c,7704,ja     0xffffffffa0000532,source or inserted check
+jit,sched_cpu_util,0xffffffffa000052e,31ff,"xor    %edi,%edi",register/value setup
+jit,sched_cpu_util,0xffffffffa0000530,eb03,jmp    0xffffffffa0000535,boundary/control transfer
+jit,sched_cpu_util,0xffffffffa0000532,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+jit,sched_cpu_util,0xffffffffa0000535,83ff01,"cmp    $0x1,%edi",source or inserted check
+jit,sched_cpu_util,0xffffffffa0000538,7c70,jl     0xffffffffa00005aa,source or inserted check
+jit,sched_cpu_util,0xffffffffa000053a,48c7c7e0c91f82,"mov    $0xffffffff821fc9e0,%rdi",register/value setup
+jit,sched_cpu_util,0xffffffffa0000541,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,sched_cpu_util,0xffffffffa0000548,4989fb,"mov    %rdi,%r11",register/value setup
+jit,sched_cpu_util,0xffffffffa000054b,4d29d3,"sub    %r10,%r11",source operation
+jit,sched_cpu_util,0xffffffffa000054e,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,sched_cpu_util,0xffffffffa0000558,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,sched_cpu_util,0xffffffffa000055b,7704,ja     0xffffffffa0000561,source or inserted check
+jit,sched_cpu_util,0xffffffffa000055d,31ff,"xor    %edi,%edi",register/value setup
+jit,sched_cpu_util,0xffffffffa000055f,eb04,jmp    0xffffffffa0000565,boundary/control transfer
+jit,sched_cpu_util,0xffffffffa0000561,488b7f00,"mov    0x0(%rdi),%rdi",source load/store or global access
+jit,sched_cpu_util,0xffffffffa0000565,4885ff,"test   %rdi,%rdi",source or inserted check
+jit,sched_cpu_util,0xffffffffa0000568,7502,jne    0xffffffffa000056c,source or inserted check
+jit,sched_cpu_util,0xffffffffa000056a,0f0b,ud2,source operation
+jit,sched_cpu_util,0xffffffffa000056c,4489ee,"mov    %r13d,%esi",register/value setup
+jit,sched_cpu_util,0xffffffffa000056f,e8fcc344e1,call   0xffffffff8144c970,boundary/control transfer
+jit,sched_cpu_util,0xffffffffa0000574,4889c7,"mov    %rax,%rdi",register/value setup
+jit,sched_cpu_util,0xffffffffa0000577,4885ff,"test   %rdi,%rdi",source or inserted check
+jit,sched_cpu_util,0xffffffffa000057a,7502,jne    0xffffffffa000057e,source or inserted check
+jit,sched_cpu_util,0xffffffffa000057c,0f0b,ud2,source operation
+jit,sched_cpu_util,0xffffffffa000057e,31c0,"xor    %eax,%eax",register/value setup
+jit,sched_cpu_util,0xffffffffa0000580,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+jit,sched_cpu_util,0xffffffffa0000587,4989fb,"mov    %rdi,%r11",register/value setup
+jit,sched_cpu_util,0xffffffffa000058a,4d29d3,"sub    %r10,%r11",source operation
+jit,sched_cpu_util,0xffffffffa000058d,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+jit,sched_cpu_util,0xffffffffa0000597,4d39d3,"cmp    %r10,%r11",source or inserted check
+jit,sched_cpu_util,0xffffffffa000059a,7705,ja     0xffffffffa00005a1,source or inserted check
+jit,sched_cpu_util,0xffffffffa000059c,4531f6,"xor    %r14d,%r14d",register/value setup
+jit,sched_cpu_util,0xffffffffa000059f,eb04,jmp    0xffffffffa00005a5,boundary/control transfer
+jit,sched_cpu_util,0xffffffffa00005a1,4c8b7700,"mov    0x0(%rdi),%r14",source load/store or global access
+jit,sched_cpu_util,0xffffffffa00005a5,4d85f6,"test   %r14,%r14",source or inserted check
+jit,sched_cpu_util,0xffffffffa00005a8,742e,je     0xffffffffa00005d8,source or inserted check
+jit,sched_cpu_util,0xffffffffa00005aa,4489ef,"mov    %r13d,%edi",register/value setup
+jit,sched_cpu_util,0xffffffffa00005ad,e86ec637e1,call   0xffffffff8137cc20,boundary/control transfer
+jit,sched_cpu_util,0xffffffffa00005b2,4889c7,"mov    %rax,%rdi",register/value setup
+jit,sched_cpu_util,0xffffffffa00005b5,4885ff,"test   %rdi,%rdi",source or inserted check
+jit,sched_cpu_util,0xffffffffa00005b8,7502,jne    0xffffffffa00005bc,source or inserted check
+jit,sched_cpu_util,0xffffffffa00005ba,0f0b,ud2,source operation
+jit,sched_cpu_util,0xffffffffa00005bc,488b87b00a0000,"mov    0xab0(%rdi),%rax",source load/store or global access
+jit,sched_cpu_util,0xffffffffa00005c3,4801d8,"add    %rbx,%rax",source operation
+jit,sched_cpu_util,0xffffffffa00005c6,488bbff00a0000,"mov    0xaf0(%rdi),%rdi",source load/store or global access
+jit,sched_cpu_util,0xffffffffa00005cd,4801f8,"add    %rdi,%rax",source operation
+jit,sched_cpu_util,0xffffffffa00005d0,4c39f0,"cmp    %r14,%rax",source or inserted check
+jit,sched_cpu_util,0xffffffffa00005d3,7203,jb     0xffffffffa00005d8,source or inserted check
+jit,sched_cpu_util,0xffffffffa00005d5,4c89f0,"mov    %r14,%rax",register/value setup
+jit,sched_cpu_util,0xffffffffa00005d8,415f,pop    %r15,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00005da,415e,pop    %r14,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00005dc,415d,pop    %r13,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00005de,5b,pop    %rbx,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00005df,c9,leave,frame/spill/return
+jit,sched_cpu_util,0xffffffffa00005e0,c3,ret,frame/spill/return
+jit,sugov_get_util,0xffffffffa000064c,f30f1efa,endbr64,entry landing/padding
+jit,sugov_get_util,0xffffffffa0000650,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+jit,sugov_get_util,0xffffffffa0000655,0f1f00,nopl   (%rax),entry landing/padding
+jit,sugov_get_util,0xffffffffa0000658,55,push   %rbp,frame/spill/return
+jit,sugov_get_util,0xffffffffa0000659,4889e5,"mov    %rsp,%rbp",frame/spill/return
+jit,sugov_get_util,0xffffffffa000065c,f30f1efa,endbr64,entry landing/padding
+jit,sugov_get_util,0xffffffffa0000660,4881ec10000000,"sub    $0x10,%rsp",frame/spill/return
+jit,sugov_get_util,0xffffffffa0000667,53,push   %rbx,frame/spill/return
+jit,sugov_get_util,0xffffffffa0000668,4155,push   %r13,frame/spill/return
+jit,sugov_get_util,0xffffffffa000066a,4157,push   %r15,frame/spill/return
+jit,sugov_get_util,0xffffffffa000066c,4989f5,"mov    %rsi,%r13",register/value setup
+jit,sugov_get_util,0xffffffffa000066f,4889fb,"mov    %rdi,%rbx",register/value setup
+jit,sugov_get_util,0xffffffffa0000672,48c745f800000000,"movq   $0x0,-0x8(%rbp)",frame/spill/return
+jit,sugov_get_util,0xffffffffa000067a,48c745f000000000,"movq   $0x0,-0x10(%rbp)",frame/spill/return
+jit,sugov_get_util,0xffffffffa0000682,4885db,"test   %rbx,%rbx",source or inserted check
+jit,sugov_get_util,0xffffffffa0000685,7502,jne    0xffffffffa0000689,source or inserted check
+jit,sugov_get_util,0xffffffffa0000687,0f0b,ud2,source operation
+jit,sugov_get_util,0xffffffffa0000689,8b7b10,"mov    0x10(%rbx),%edi",source load/store or global access
+jit,sugov_get_util,0xffffffffa000068c,beffffffff,"mov    $0xffffffff,%esi",register/value setup
+jit,sugov_get_util,0xffffffffa0000691,ba01000000,"mov    $0x1,%edx",register/value setup
+jit,sugov_get_util,0xffffffffa0000696,e8d3003ae1,call   0xffffffff813a076e,boundary/control transfer
+jit,sugov_get_util,0xffffffffa000069b,8b7b10,"mov    0x10(%rbx),%edi",source load/store or global access
+jit,sugov_get_util,0xffffffffa000069e,4889ea,"mov    %rbp,%rdx",frame/spill/return
+jit,sugov_get_util,0xffffffffa00006a1,4883c2f8,"add    $0xfffffffffffffff8,%rdx",source operation
+jit,sugov_get_util,0xffffffffa00006a5,4889e9,"mov    %rbp,%rcx",frame/spill/return
+jit,sugov_get_util,0xffffffffa00006a8,4883c1f0,"add    $0xfffffffffffffff0,%rcx",source operation
+jit,sugov_get_util,0xffffffffa00006ac,4889c6,"mov    %rax,%rsi",register/value setup
+jit,sugov_get_util,0xffffffffa00006af,e888000000,call   0xffffffffa000073c,boundary/control transfer
+jit,sugov_get_util,0xffffffffa00006b4,4c39e8,"cmp    %r13,%rax",source or inserted check
+jit,sugov_get_util,0xffffffffa00006b7,7703,ja     0xffffffffa00006bc,source or inserted check
+jit,sugov_get_util,0xffffffffa00006b9,4c89e8,"mov    %r13,%rax",register/value setup
+jit,sugov_get_util,0xffffffffa00006bc,4889c7,"mov    %rax,%rdi",register/value setup
+jit,sugov_get_util,0xffffffffa00006bf,48c1ef02,"shr    $0x2,%rdi",source operation
+jit,sugov_get_util,0xffffffffa00006c3,4801c7,"add    %rax,%rdi",source operation
+jit,sugov_get_util,0xffffffffa00006c6,488b75f8,"mov    -0x8(%rbp),%rsi",frame/spill/return
+jit,sugov_get_util,0xffffffffa00006ca,48897330,"mov    %rsi,0x30(%rbx)",source load/store or global access
+jit,sugov_get_util,0xffffffffa00006ce,488b55f0,"mov    -0x10(%rbp),%rdx",frame/spill/return
+jit,sugov_get_util,0xffffffffa00006d2,4839d7,"cmp    %rdx,%rdi",source or inserted check
+jit,sugov_get_util,0xffffffffa00006d5,7203,jb     0xffffffffa00006da,source or inserted check
+jit,sugov_get_util,0xffffffffa00006d7,4889d7,"mov    %rdx,%rdi",register/value setup
+jit,sugov_get_util,0xffffffffa00006da,4839f7,"cmp    %rsi,%rdi",source or inserted check
+jit,sugov_get_util,0xffffffffa00006dd,7703,ja     0xffffffffa00006e2,source or inserted check
+jit,sugov_get_util,0xffffffffa00006df,4889f7,"mov    %rsi,%rdi",register/value setup
+jit,sugov_get_util,0xffffffffa00006e2,48897b28,"mov    %rdi,0x28(%rbx)",source load/store or global access
+jit,sugov_get_util,0xffffffffa00006e6,415f,pop    %r15,frame/spill/return
+jit,sugov_get_util,0xffffffffa00006e8,415d,pop    %r13,frame/spill/return
+jit,sugov_get_util,0xffffffffa00006ea,5b,pop    %rbx,frame/spill/return
+jit,sugov_get_util,0xffffffffa00006eb,c9,leave,frame/spill/return
+jit,sugov_get_util,0xffffffffa00006ec,c3,ret,frame/spill/return
+native,__sched_clock_gtod_offset,0xffffffff8127e610,f30f1efa,endbr64,source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e614,0f1f440008,"nopl   0x8(%rax,%rax,1)",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e619,53,push   %rbx,source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e61a,65488b1df6e9f500,"mov    %gs:0xf5e9f6(%rip),%rbx        # ffffffff821dd018 <this_cpu_off>",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e622,e89926fcff,call   ffffffff81240cc0 <ktime_get>,source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e627,48898348ec1e82,"mov    %rax,-0x7de113b8(%rbx)",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e62e,e8cde4f8ff,call   ffffffff8120cb00 <sched_clock>,source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e633,48898340ec1e82,"mov    %rax,-0x7de113c0(%rbx)",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e63a,4803055fdae600,"add    0xe6da5f(%rip),%rax        # ffffffff820ec0a0 <__sched_clock_offset>",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e641,482b8348ec1e82,"sub    -0x7de113b8(%rbx),%rax",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e648,48890561dae600,"mov    %rax,0xe6da61(%rip)        # ffffffff820ec0b0 <__gtod_offset>",source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e64f,5b,pop    %rbx,source operation
+native,__sched_clock_gtod_offset,0xffffffff8127e650,c3,ret,source operation
+native,cond_tick_broadcast_enter,0xffffffff8127cdf0,f30f1efa,endbr64,source operation
+native,cond_tick_broadcast_enter,0xffffffff8127cdf4,0f1f440008,"nopl   0x8(%rax,%rax,1)",source operation
+native,cond_tick_broadcast_enter,0xffffffff8127cdf9,833da062f80000,"cmpl   $0x0,0xf862a0(%rip)        # ffffffff822030a0 <arch_needs_tick_broadcast>",source operation
+native,cond_tick_broadcast_enter,0xffffffff8127ce00,7f01,jg     ffffffff8127ce03 <cond_tick_broadcast_enter+0x13>,source operation
+native,cond_tick_broadcast_enter,0xffffffff8127ce02,c3,ret,source operation
+native,cond_tick_broadcast_enter,0xffffffff8127ce03,65488b050d02f600,"mov    %gs:0xf6020d(%rip),%rax        # ffffffff821dd018 <this_cpu_off>",source operation
+native,cond_tick_broadcast_enter,0xffffffff8127ce0b,c3,ret,source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce10,f30f1efa,endbr64,source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce14,0f1f440008,"nopl   0x8(%rax,%rax,1)",source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce19,833d8062f80000,"cmpl   $0x0,0xf86280(%rip)        # ffffffff822030a0 <arch_needs_tick_broadcast>",source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce20,7f01,jg     ffffffff8127ce23 <cond_tick_broadcast_exit+0x13>,source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce22,c3,ret,source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce23,65488b05ed01f600,"mov    %gs:0xf601ed(%rip),%rax        # ffffffff821dd018 <this_cpu_off>",source operation
+native,cond_tick_broadcast_exit,0xffffffff8127ce2b,c3,ret,source operation
+native,cpu_util_cfs,0xffffffff814006f0,f30f1efa,endbr64,source operation
+native,cpu_util_cfs,0xffffffff814006f4,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,cpu_util_cfs,0xffffffff814006f9,31f6,"xor    %esi,%esi",source operation
+native,cpu_util_cfs,0xffffffff814006fb,baffffffff,"mov    $0xffffffff,%edx",source operation
+native,cpu_util_cfs,0xffffffff81400700,31c9,"xor    %ecx,%ecx",source operation
+native,cpu_util_cfs,0xffffffff81400702,e939c6f3ff,jmp    ffffffff8133cd40 <cpu_util>,source operation
+native,cpu_util_cfs_boost,0xffffffff813be160,f30f1efa,endbr64,source operation
+native,cpu_util_cfs_boost,0xffffffff813be164,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,cpu_util_cfs_boost,0xffffffff813be169,31f6,"xor    %esi,%esi",source operation
+native,cpu_util_cfs_boost,0xffffffff813be16b,baffffffff,"mov    $0xffffffff,%edx",source operation
+native,cpu_util_cfs_boost,0xffffffff813be170,b901000000,"mov    $0x1,%ecx",source operation
+native,cpu_util_cfs_boost,0xffffffff813be175,e9c6ebf7ff,jmp    ffffffff8133cd40 <cpu_util>,source operation
+native,default_idle_call,0xffffffff8162bcf0,f30f1efa,endbr64,source operation
+native,default_idle_call,0xffffffff8162bcf4,0f1f440008,"nopl   0x8(%rax,%rax,1)",source operation
+native,default_idle_call,0xffffffff8162bcf9,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax",source operation
+native,default_idle_call,0xffffffff8162bd02,f08020bf,"lock andb $0xbf,(%rax)",source operation
+native,default_idle_call,0xffffffff8162bd06,48f70010000000,"testq  $0x10,(%rax)",source operation
+native,default_idle_call,0xffffffff8162bd0d,753b,jne    ffffffff8162bd4a <default_idle_call+0x5a>,source operation
+native,default_idle_call,0xffffffff8162bd0f,e8dc10c5ff,call   ffffffff8127cdf0 <cond_tick_broadcast_enter>,source operation
+native,default_idle_call,0xffffffff8162bd14,658b350d13bb00,"mov    %gs:0xbb130d(%rip),%esi        # ffffffff821dd028 <cpu_number>",source operation
+native,default_idle_call,0xffffffff8162bd1b,bf01000000,"mov    $0x1,%edi",source operation
+native,default_idle_call,0xffffffff8162bd20,e85b0cc5ff,call   ffffffff8127c980 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,source operation
+native,default_idle_call,0xffffffff8162bd25,e846e1ffff,call   ffffffff81629e70 <ct_idle_enter>,source operation
+native,default_idle_call,0xffffffff8162bd2a,e871000000,call   ffffffff8162bda0 <arch_cpu_idle>,source operation
+native,default_idle_call,0xffffffff8162bd2f,e84ce1ffff,call   ffffffff81629e80 <ct_idle_exit>,source operation
+native,default_idle_call,0xffffffff8162bd34,658b35ed12bb00,"mov    %gs:0xbb12ed(%rip),%esi        # ffffffff821dd028 <cpu_number>",source operation
+native,default_idle_call,0xffffffff8162bd3b,bfffffffff,"mov    $0xffffffff,%edi",source operation
+native,default_idle_call,0xffffffff8162bd40,e83b0cc5ff,call   ffffffff8127c980 <__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle>,source operation
+native,default_idle_call,0xffffffff8162bd45,e8c610c5ff,call   ffffffff8127ce10 <cond_tick_broadcast_exit>,source operation
+native,default_idle_call,0xffffffff8162bd4a,fb,sti,source operation
+native,default_idle_call,0xffffffff8162bd4b,c3,ret,source operation
+native,effective_cpu_util,0xffffffff813be180,f30f1efa,endbr64,source operation
+native,effective_cpu_util,0xffffffff813be184,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,effective_cpu_util,0xffffffff813be189,4863c7,"movslq %edi,%rax",source operation
+native,effective_cpu_util,0xffffffff813be18c,488b3cc5708d9f81,"mov    -0x7e607290(,%rax,8),%rdi",source operation
+native,effective_cpu_util,0xffffffff813be194,833d41e8e30000,"cmpl   $0x0,0xe3e841(%rip)        # ffffffff821fc9dc <arch_hybrid_cap_scale_key>",source operation
+native,effective_cpu_util,0xffffffff813be19b,7f6b,jg     ffffffff813be208 <effective_cpu_util+0x88>,source operation
+native,effective_cpu_util,0xffffffff813be19d,b800040000,"mov    $0x400,%eax",source operation
+native,effective_cpu_util,0xffffffff813be1a2,4885d2,"test   %rdx,%rdx",source operation
+native,effective_cpu_util,0xffffffff813be1a5,7437,je     ffffffff813be1de <effective_cpu_util+0x5e>,source operation
+native,effective_cpu_util,0xffffffff813be1a7,4c8b8fc0f81e82,"mov    -0x7de10740(%rdi),%r9",source operation
+native,effective_cpu_util,0xffffffff813be1ae,49c1e90a,"shr    $0xa,%r9",source operation
+native,effective_cpu_util,0xffffffff813be1b2,49b8ffffffffff0f0000,"movabs $0xfffffffffff,%r8",source operation
+native,effective_cpu_util,0xffffffff813be1bc,4d21c8,"and    %r9,%r8",source operation
+native,effective_cpu_util,0xffffffff813be1bf,4c8902,"mov    %r8,(%rdx)",source operation
+native,effective_cpu_util,0xffffffff813be1c2,83bf78f81e8200,"cmpl   $0x0,-0x7de10788(%rdi)",source operation
+native,effective_cpu_util,0xffffffff813be1c9,7413,je     ffffffff813be1de <effective_cpu_util+0x5e>,source operation
+native,effective_cpu_util,0xffffffff813be1cb,83bf50f81e8200,"cmpl   $0x0,-0x7de107b0(%rdi)",source operation
+native,effective_cpu_util,0xffffffff813be1d2,740a,je     ffffffff813be1de <effective_cpu_util+0x5e>,source operation
+native,effective_cpu_util,0xffffffff813be1d4,4939c0,"cmp    %rax,%r8",source operation
+native,effective_cpu_util,0xffffffff813be1d7,4c0f46c0,"cmovbe %rax,%r8",source operation
+native,effective_cpu_util,0xffffffff813be1db,4c8902,"mov    %r8,(%rdx)",source operation
+native,effective_cpu_util,0xffffffff813be1de,4803b730fb1e82,"add    -0x7de104d0(%rdi),%rsi",source operation
+native,effective_cpu_util,0xffffffff813be1e5,4803b770fb1e82,"add    -0x7de10490(%rdi),%rsi",source operation
+native,effective_cpu_util,0xffffffff813be1ec,4885c9,"test   %rcx,%rcx",source operation
+native,effective_cpu_util,0xffffffff813be1ef,740f,je     ffffffff813be200 <effective_cpu_util+0x80>,source operation
+native,effective_cpu_util,0xffffffff813be1f1,ba00040000,"mov    $0x400,%edx",source operation
+native,effective_cpu_util,0xffffffff813be1f6,4839d0,"cmp    %rdx,%rax",source operation
+native,effective_cpu_util,0xffffffff813be1f9,480f42d0,"cmovb  %rax,%rdx",source operation
+native,effective_cpu_util,0xffffffff813be1fd,488911,"mov    %rdx,(%rcx)",source operation
+native,effective_cpu_util,0xffffffff813be200,4839c6,"cmp    %rax,%rsi",source operation
+native,effective_cpu_util,0xffffffff813be203,480f42c6,"cmovb  %rsi,%rax",source operation
+native,effective_cpu_util,0xffffffff813be207,c3,ret,source operation
+native,effective_cpu_util,0xffffffff813be208,488b05d1e7e300,"mov    0xe3e7d1(%rip),%rax        # ffffffff821fc9e0 <arch_cpu_scale>",source operation
+native,effective_cpu_util,0xffffffff813be20f,488b0407,"mov    (%rdi,%rax,1),%rax",source operation
+native,effective_cpu_util,0xffffffff813be213,4885c0,"test   %rax,%rax",source operation
+native,effective_cpu_util,0xffffffff813be216,758a,jne    ffffffff813be1a2 <effective_cpu_util+0x22>,source operation
+native,effective_cpu_util,0xffffffff813be218,4885d2,"test   %rdx,%rdx",source operation
+native,effective_cpu_util,0xffffffff813be21b,7407,je     ffffffff813be224 <effective_cpu_util+0xa4>,source operation
+native,effective_cpu_util,0xffffffff813be21d,48c70200000000,"movq   $0x0,(%rdx)",source operation
+native,effective_cpu_util,0xffffffff813be224,4885c9,"test   %rcx,%rcx",source operation
+native,effective_cpu_util,0xffffffff813be227,7407,je     ffffffff813be230 <effective_cpu_util+0xb0>,source operation
+native,effective_cpu_util,0xffffffff813be229,48c70100000000,"movq   $0x0,(%rcx)",source operation
+native,effective_cpu_util,0xffffffff813be230,31c0,"xor    %eax,%eax",source operation
+native,effective_cpu_util,0xffffffff813be232,c3,ret,source operation
+native,ktime_get,0xffffffff81240cc0,f30f1efa,endbr64,source operation
+native,ktime_get,0xffffffff81240cc4,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,ktime_get,0xffffffff81240cc9,4156,push   %r14,source operation
+native,ktime_get,0xffffffff81240ccb,53,push   %rbx,source operation
+native,ktime_get,0xffffffff81240ccc,8b1d2e49fe00,"mov    0xfe492e(%rip),%ebx        # ffffffff82225600 <timekeeper_data>",source operation
+native,ktime_get,0xffffffff81240cd2,f6c301,"test   $0x1,%bl",source operation
+native,ktime_get,0xffffffff81240cd5,740a,je     ffffffff81240ce1 <ktime_get+0x21>,source operation
+native,ktime_get,0xffffffff81240cd7,f390,pause,source operation
+native,ktime_get,0xffffffff81240cd9,8b1d2149fe00,"mov    0xfe4921(%rip),%ebx        # ffffffff82225600 <timekeeper_data>",source operation
+native,ktime_get,0xffffffff81240cdf,ebf1,jmp    ffffffff81240cd2 <ktime_get+0x12>,source operation
+native,ktime_get,0xffffffff81240ce1,4c8b354849fe00,"mov    0xfe4948(%rip),%r14        # ffffffff82225630 <timekeeper_data+0x30>",source operation
+native,ktime_get,0xffffffff81240ce8,488b3d1949fe00,"mov    0xfe4919(%rip),%rdi        # ffffffff82225608 <timekeeper_data+0x8>",source operation
+native,ktime_get,0xffffffff81240cef,833dc24bfe0000,"cmpl   $0x0,0xfe4bc2(%rip)        # ffffffff822258b8 <clocksource_read_inlined>",source operation
+native,ktime_get,0xffffffff81240cf6,7e50,jle    ffffffff81240d48 <ktime_get+0x88>,source operation
+native,ktime_get,0xffffffff81240cf8,0f31,rdtsc,source operation
+native,ktime_get,0xffffffff81240cfa,90,nop,source operation
+native,ktime_get,0xffffffff81240cfb,90,nop,source operation
+native,ktime_get,0xffffffff81240cfc,90,nop,source operation
+native,ktime_get,0xffffffff81240cfd,48c1e220,"shl    $0x20,%rdx",source operation
+native,ktime_get,0xffffffff81240d01,4809c2,"or     %rax,%rdx",source operation
+native,ktime_get,0xffffffff81240d04,488b050549fe00,"mov    0xfe4905(%rip),%rax        # ffffffff82225610 <timekeeper_data+0x10>",source operation
+native,ktime_get,0xffffffff81240d0b,482b150649fe00,"sub    0xfe4906(%rip),%rdx        # ffffffff82225618 <timekeeper_data+0x18>",source operation
+native,ktime_get,0xffffffff81240d12,4821c2,"and    %rax,%rdx",source operation
+native,ktime_get,0xffffffff81240d15,488b0dec48fe00,"mov    0xfe48ec(%rip),%rcx        # ffffffff82225608 <timekeeper_data+0x8>",source operation
+native,ktime_get,0xffffffff81240d1c,483b5128,"cmp    0x28(%rcx),%rdx",source operation
+native,ktime_get,0xffffffff81240d20,772d,ja     ffffffff81240d4f <ktime_get+0x8f>,source operation
+native,ktime_get,0xffffffff81240d22,8b05f848fe00,"mov    0xfe48f8(%rip),%eax        # ffffffff82225620 <timekeeper_data+0x20>",source operation
+native,ktime_get,0xffffffff81240d28,480fafd0,"imul   %rax,%rdx",source operation
+native,ktime_get,0xffffffff81240d2c,480315f548fe00,"add    0xfe48f5(%rip),%rdx        # ffffffff82225628 <timekeeper_data+0x28>",source operation
+native,ktime_get,0xffffffff81240d33,8a0deb48fe00,"mov    0xfe48eb(%rip),%cl        # ffffffff82225624 <timekeeper_data+0x24>",source operation
+native,ktime_get,0xffffffff81240d39,48d3ea,"shr    %cl,%rdx",source operation
+native,ktime_get,0xffffffff81240d3c,8b05be48fe00,"mov    0xfe48be(%rip),%eax        # ffffffff82225600 <timekeeper_data>",source operation
+native,ktime_get,0xffffffff81240d42,39d8,"cmp    %ebx,%eax",source operation
+native,ktime_get,0xffffffff81240d44,7586,jne    ffffffff81240ccc <ktime_get+0xc>,source operation
+native,ktime_get,0xffffffff81240d46,eb2f,jmp    ffffffff81240d77 <ktime_get+0xb7>,source operation
+native,ktime_get,0xffffffff81240d48,ff17,call   *(%rdi),source operation
+native,ktime_get,0xffffffff81240d4a,4889c2,"mov    %rax,%rdx",source operation
+native,ktime_get,0xffffffff81240d4d,ebb5,jmp    ffffffff81240d04 <ktime_get+0x44>,source operation
+native,ktime_get,0xffffffff81240d4f,48d1e8,"shr    $1,%rax",source operation
+native,ktime_get,0xffffffff81240d52,48f7d0,not    %rax,source operation
+native,ktime_get,0xffffffff81240d55,4885c2,"test   %rax,%rdx",source operation
+native,ktime_get,0xffffffff81240d58,7409,je     ffffffff81240d63 <ktime_get+0xa3>,source operation
+native,ktime_get,0xffffffff81240d5a,488b15c748fe00,"mov    0xfe48c7(%rip),%rdx        # ffffffff82225628 <timekeeper_data+0x28>",source operation
+native,ktime_get,0xffffffff81240d61,ebd0,jmp    ffffffff81240d33 <ktime_get+0x73>,source operation
+native,ktime_get,0xffffffff81240d63,48c7c708562282,"mov    $0xffffffff82225608,%rdi",source operation
+native,ktime_get,0xffffffff81240d6a,4889d6,"mov    %rdx,%rsi",source operation
+native,ktime_get,0xffffffff81240d6d,e8fe000000,call   ffffffff81240e70 <delta_to_ns_safe>,source operation
+native,ktime_get,0xffffffff81240d72,4889c2,"mov    %rax,%rdx",source operation
+native,ktime_get,0xffffffff81240d75,ebc5,jmp    ffffffff81240d3c <ktime_get+0x7c>,source operation
+native,ktime_get,0xffffffff81240d77,4c01f2,"add    %r14,%rdx",source operation
+native,ktime_get,0xffffffff81240d7a,4889d0,"mov    %rdx,%rax",source operation
+native,ktime_get,0xffffffff81240d7d,5b,pop    %rbx,source operation
+native,ktime_get,0xffffffff81240d7e,415e,pop    %r14,source operation
+native,ktime_get,0xffffffff81240d80,c3,ret,source operation
+native,sched_clock,0xffffffff8120cb00,f30f1efa,endbr64,source operation
+native,sched_clock,0xffffffff8120cb04,65ff052105fd00,incl   %gs:0xfd0521(%rip)        # ffffffff821dd02c <__preempt_count>,source operation
+native,sched_clock,0xffffffff8120cb0b,e800d04100,call   ffffffff81629b10 <native_sched_clock>,source operation
+native,sched_clock,0xffffffff8120cb10,65ff0d1505fd00,decl   %gs:0xfd0515(%rip)        # ffffffff821dd02c <__preempt_count>,source operation
+native,sched_clock,0xffffffff8120cb17,7401,je     ffffffff8120cb1a <sched_clock+0x1a>,source operation
+native,sched_clock,0xffffffff8120cb19,c3,ret,source operation
+native,sched_clock,0xffffffff8120cb1a,e83156ffff,call   ffffffff81202150 <preempt_schedule_notrace_thunk>,source operation
+native,sched_clock,0xffffffff8120cb1f,c3,ret,source operation
+native,sched_clock_init,0xffffffff82105330,f30f1efa,endbr64,source operation
+native,sched_clock_init,0xffffffff82105334,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,sched_clock_init,0xffffffff82105339,fa,cli,source operation
+native,sched_clock_init,0xffffffff8210533a,e8d19217ff,call   ffffffff8127e610 <__sched_clock_gtod_offset>,source operation
+native,sched_clock_init,0xffffffff8210533f,fb,sti,source operation
+native,sched_clock_init,0xffffffff82105340,8b05aadd0f00,"mov    0xfddaa(%rip),%eax        # ffffffff822030f0 <sched_clock_running>",source operation
+native,sched_clock_init,0xffffffff82105346,85c0,"test   %eax,%eax",source operation
+native,sched_clock_init,0xffffffff82105348,7810,js     ffffffff8210535a <sched_clock_init+0x2a>,source operation
+native,sched_clock_init,0xffffffff8210534a,89c1,"mov    %eax,%ecx",source operation
+native,sched_clock_init,0xffffffff8210534c,ffc1,inc    %ecx,source operation
+native,sched_clock_init,0xffffffff8210534e,780a,js     ffffffff8210535a <sched_clock_init+0x2a>,source operation
+native,sched_clock_init,0xffffffff82105350,f00fb10d98dd0f00,"lock cmpxchg %ecx,0xfdd98(%rip)        # ffffffff822030f0 <sched_clock_running>",source operation
+native,sched_clock_init,0xffffffff82105358,75ec,jne    ffffffff82105346 <sched_clock_init+0x16>,source operation
+native,sched_clock_init,0xffffffff8210535a,c3,ret,source operation
+native,sched_clock_tick_stable,0xffffffff8127e5f0,f30f1efa,endbr64,source operation
+native,sched_clock_tick_stable,0xffffffff8127e5f4,0f1f440008,"nopl   0x8(%rax,%rax,1)",source operation
+native,sched_clock_tick_stable,0xffffffff8127e5f9,833de84af80000,"cmpl   $0x0,0xf84ae8(%rip)        # ffffffff822030e8 <__sched_clock_stable>",source operation
+native,sched_clock_tick_stable,0xffffffff8127e600,7e07,jle    ffffffff8127e609 <sched_clock_tick_stable+0x19>,source operation
+native,sched_clock_tick_stable,0xffffffff8127e602,fa,cli,source operation
+native,sched_clock_tick_stable,0xffffffff8127e603,e808000000,call   ffffffff8127e610 <__sched_clock_gtod_offset>,source operation
+native,sched_clock_tick_stable,0xffffffff8127e608,fb,sti,source operation
+native,sched_clock_tick_stable,0xffffffff8127e609,c3,ret,source operation
+native,sched_cpu_util,0xffffffff81400710,f30f1efa,endbr64,source operation
+native,sched_cpu_util,0xffffffff81400714,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,sched_cpu_util,0xffffffff81400719,53,push   %rbx,source operation
+native,sched_cpu_util,0xffffffff8140071a,89fb,"mov    %edi,%ebx",source operation
+native,sched_cpu_util,0xffffffff8140071c,31f6,"xor    %esi,%esi",source operation
+native,sched_cpu_util,0xffffffff8140071e,baffffffff,"mov    $0xffffffff,%edx",source operation
+native,sched_cpu_util,0xffffffff81400723,31c9,"xor    %ecx,%ecx",source operation
+native,sched_cpu_util,0xffffffff81400725,e816c6f3ff,call   ffffffff8133cd40 <cpu_util>,source operation
+native,sched_cpu_util,0xffffffff8140072a,4863cb,"movslq %ebx,%rcx",source operation
+native,sched_cpu_util,0xffffffff8140072d,488b0ccd708d9f81,"mov    -0x7e607290(,%rcx,8),%rcx",source operation
+native,sched_cpu_util,0xffffffff81400735,ba00040000,"mov    $0x400,%edx",source operation
+native,sched_cpu_util,0xffffffff8140073a,833d9bc2df0000,"cmpl   $0x0,0xdfc29b(%rip)        # ffffffff821fc9dc <arch_hybrid_cap_scale_key>",source operation
+native,sched_cpu_util,0xffffffff81400741,7f17,jg     ffffffff8140075a <sched_cpu_util+0x4a>,source operation
+native,sched_cpu_util,0xffffffff81400743,48038130fb1e82,"add    -0x7de104d0(%rcx),%rax",source operation
+native,sched_cpu_util,0xffffffff8140074a,48038170fb1e82,"add    -0x7de10490(%rcx),%rax",source operation
+native,sched_cpu_util,0xffffffff81400751,4839d0,"cmp    %rdx,%rax",source operation
+native,sched_cpu_util,0xffffffff81400754,480f43c2,"cmovae %rdx,%rax",source operation
+native,sched_cpu_util,0xffffffff81400758,5b,pop    %rbx,source operation
+native,sched_cpu_util,0xffffffff81400759,c3,ret,source operation
+native,sched_cpu_util,0xffffffff8140075a,488b157fc2df00,"mov    0xdfc27f(%rip),%rdx        # ffffffff821fc9e0 <arch_cpu_scale>",source operation
+native,sched_cpu_util,0xffffffff81400761,488b1411,"mov    (%rcx,%rdx,1),%rdx",source operation
+native,sched_cpu_util,0xffffffff81400765,4885d2,"test   %rdx,%rdx",source operation
+native,sched_cpu_util,0xffffffff81400768,75d9,jne    ffffffff81400743 <sched_cpu_util+0x33>,source operation
+native,sched_cpu_util,0xffffffff8140076a,31c0,"xor    %eax,%eax",source operation
+native,sched_cpu_util,0xffffffff8140076c,ebea,jmp    ffffffff81400758 <sched_cpu_util+0x48>,source operation
+native,sugov_get_util,0xffffffff813be0b0,0f1f440000,"nopl   0x0(%rax,%rax,1)",source operation
+native,sugov_get_util,0xffffffff813be0b5,4157,push   %r15,source operation
+native,sugov_get_util,0xffffffff813be0b7,4156,push   %r14,source operation
+native,sugov_get_util,0xffffffff813be0b9,4154,push   %r12,source operation
+native,sugov_get_util,0xffffffff813be0bb,53,push   %rbx,source operation
+native,sugov_get_util,0xffffffff813be0bc,4883ec10,"sub    $0x10,%rsp",source operation
+native,sugov_get_util,0xffffffff813be0c0,4989f6,"mov    %rsi,%r14",source operation
+native,sugov_get_util,0xffffffff813be0c3,4889fb,"mov    %rdi,%rbx",source operation
+native,sugov_get_util,0xffffffff813be0c6,31c0,"xor    %eax,%eax",source operation
+native,sugov_get_util,0xffffffff813be0c8,4c8d7c2408,"lea    0x8(%rsp),%r15",source operation
+native,sugov_get_util,0xffffffff813be0cd,498907,"mov    %rax,(%r15)",source operation
+native,sugov_get_util,0xffffffff813be0d0,4989e4,"mov    %rsp,%r12",source operation
+native,sugov_get_util,0xffffffff813be0d3,49890424,"mov    %rax,(%r12)",source operation
+native,sugov_get_util,0xffffffff813be0d7,8b7f10,"mov    0x10(%rdi),%edi",source operation
+native,sugov_get_util,0xffffffff813be0da,31f6,"xor    %esi,%esi",source operation
+native,sugov_get_util,0xffffffff813be0dc,baffffffff,"mov    $0xffffffff,%edx",source operation
+native,sugov_get_util,0xffffffff813be0e1,b901000000,"mov    $0x1,%ecx",source operation
+native,sugov_get_util,0xffffffff813be0e6,e855ecf7ff,call   ffffffff8133cd40 <cpu_util>,source operation
+native,sugov_get_util,0xffffffff813be0eb,8b7b10,"mov    0x10(%rbx),%edi",source operation
+native,sugov_get_util,0xffffffff813be0ee,4889c6,"mov    %rax,%rsi",source operation
+native,sugov_get_util,0xffffffff813be0f1,4c89fa,"mov    %r15,%rdx",source operation
+native,sugov_get_util,0xffffffff813be0f4,4c89e1,"mov    %r12,%rcx",source operation
+native,sugov_get_util,0xffffffff813be0f7,e884000000,call   ffffffff813be180 <effective_cpu_util>,source operation
+native,sugov_get_util,0xffffffff813be0fc,4c39f0,"cmp    %r14,%rax",source operation
+native,sugov_get_util,0xffffffff813be0ff,4c0f47f0,"cmova  %rax,%r14",source operation
+native,sugov_get_util,0xffffffff813be103,498b07,"mov    (%r15),%rax",source operation
+native,sugov_get_util,0xffffffff813be106,48894330,"mov    %rax,0x30(%rbx)",source operation
+native,sugov_get_util,0xffffffff813be10a,498b0c24,"mov    (%r12),%rcx",source operation
+native,sugov_get_util,0xffffffff813be10e,4c89f2,"mov    %r14,%rdx",source operation
+native,sugov_get_util,0xffffffff813be111,48c1ea02,"shr    $0x2,%rdx",source operation
+native,sugov_get_util,0xffffffff813be115,4c01f2,"add    %r14,%rdx",source operation
+native,sugov_get_util,0xffffffff813be118,4839ca,"cmp    %rcx,%rdx",source operation
+native,sugov_get_util,0xffffffff813be11b,480f43d1,"cmovae %rcx,%rdx",source operation
+native,sugov_get_util,0xffffffff813be11f,4839c2,"cmp    %rax,%rdx",source operation
+native,sugov_get_util,0xffffffff813be122,480f46d0,"cmovbe %rax,%rdx",source operation
+native,sugov_get_util,0xffffffff813be126,48895328,"mov    %rdx,0x28(%rbx)",source operation
+native,sugov_get_util,0xffffffff813be12a,4883c410,"add    $0x10,%rsp",source operation
+native,sugov_get_util,0xffffffff813be12e,5b,pop    %rbx,source operation
+native,sugov_get_util,0xffffffff813be12f,415c,pop    %r12,source operation
+native,sugov_get_util,0xffffffff813be131,415e,pop    %r14,source operation
+native,sugov_get_util,0xffffffff813be133,415f,pop    %r15,source operation
+native,sugov_get_util,0xffffffff813be135,c3,ret,source operation

@@ -1,0 +1,13 @@
+stage,arm,program,rc,source_entries,evidence
+kvm,compiled,first,0,3,results/p-native-entry-coalesce-20261017/kvm/compiled/first.verifier.bz2.gz
+kvm,compiled,second,0,3,results/p-native-entry-coalesce-20261017/kvm/compiled/second.verifier.bz2.gz
+kvm,compiled,manager,0,3,results/p-native-entry-coalesce-20261017/kvm/compiled/manager.verifier.bz2.gz
+kvm,failure,first,0,3,results/p-native-entry-coalesce-20261017/kvm/failure/first.verifier.bz2.gz
+kvm,failure,second,0,3,results/p-native-entry-coalesce-20261017/kvm/failure/second.verifier.bz2.gz
+kvm,failure,manager,0,3,results/p-native-entry-coalesce-20261017/kvm/failure/manager.verifier.bz2.gz
+combined-kvm,compiled,first,0,8,results/p-native-entry-coalesce-20261017/combined-kvm/compiled/first.verifier.bz2.gz
+combined-kvm,compiled,second,0,8,results/p-native-entry-coalesce-20261017/combined-kvm/compiled/second.verifier.bz2.gz
+combined-kvm,compiled,manager,0,8,results/p-native-entry-coalesce-20261017/combined-kvm/compiled/manager.verifier.bz2.gz
+combined-kvm,failure,first,0,8,results/p-native-entry-coalesce-20261017/combined-kvm/failure/first.verifier.bz2.gz
+combined-kvm,failure,second,0,8,results/p-native-entry-coalesce-20261017/combined-kvm/failure/second.verifier.bz2.gz
+combined-kvm,failure,manager,0,8,results/p-native-entry-coalesce-20261017/combined-kvm/failure/manager.verifier.bz2.gz

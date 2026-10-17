@@ -1,0 +1,100 @@
+function,ordinal,bytes,instruction,origin
+__sched_clock_gtod_offset,0,f30f1efa,endbr64,entry landing/padding
+__sched_clock_gtod_offset,1,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+__sched_clock_gtod_offset,2,0f1f00,nopl   (%rax),entry landing/padding
+__sched_clock_gtod_offset,3,55,push   %rbp,frame/spill/return
+__sched_clock_gtod_offset,4,4889e5,"mov    %rsp,%rbp",frame/spill/return
+__sched_clock_gtod_offset,5,f30f1efa,endbr64,entry landing/padding
+__sched_clock_gtod_offset,6,53,push   %rbx,frame/spill/return
+__sched_clock_gtod_offset,7,4155,push   %r13,frame/spill/return
+__sched_clock_gtod_offset,8,4157,push   %r15,frame/spill/return
+__sched_clock_gtod_offset,9,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",register/value setup
+__sched_clock_gtod_offset,10,4889f8,"mov    %rdi,%rax",register/value setup
+__sched_clock_gtod_offset,11,654803042518d01d82,"add    %gs:0xffffffff821dd018,%rax",source operation
+__sched_clock_gtod_offset,12,4889c3,"mov    %rax,%rbx",register/value setup
+__sched_clock_gtod_offset,13,4885db,"test   %rbx,%rbx",source or inserted check
+__sched_clock_gtod_offset,14,7502,jne    0xffffffffa000028a,source or inserted check
+__sched_clock_gtod_offset,15,0f0b,ud2,source operation
+__sched_clock_gtod_offset,16,4989dd,"mov    %rbx,%r13",register/value setup
+__sched_clock_gtod_offset,17,4981c5485c0200,"add    $0x25c48,%r13",source operation
+__sched_clock_gtod_offset,18,e8270a24e1,call   0xffffffff81240cc0,boundary/control transfer
+__sched_clock_gtod_offset,19,49894500,"mov    %rax,0x0(%r13)",source load/store or global access
+__sched_clock_gtod_offset,20,4881c3405c0200,"add    $0x25c40,%rbx",source operation
+__sched_clock_gtod_offset,21,e857c820e1,call   0xffffffff8120cb00,boundary/control transfer
+__sched_clock_gtod_offset,22,48894300,"mov    %rax,0x0(%rbx)",source load/store or global access
+__sched_clock_gtod_offset,23,48c7c7a0c00e82,"mov    $0xffffffff820ec0a0,%rdi",register/value setup
+__sched_clock_gtod_offset,24,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+__sched_clock_gtod_offset,25,4989fb,"mov    %rdi,%r11",register/value setup
+__sched_clock_gtod_offset,26,4d29d3,"sub    %r10,%r11",source operation
+__sched_clock_gtod_offset,27,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+__sched_clock_gtod_offset,28,4d39d3,"cmp    %r10,%r11",source or inserted check
+__sched_clock_gtod_offset,29,7704,ja     0xffffffffa00002d4,source or inserted check
+__sched_clock_gtod_offset,30,31ff,"xor    %edi,%edi",register/value setup
+__sched_clock_gtod_offset,31,eb04,jmp    0xffffffffa00002d8,boundary/control transfer
+__sched_clock_gtod_offset,32,488b7f00,"mov    0x0(%rdi),%rdi",source load/store or global access
+__sched_clock_gtod_offset,33,4801c7,"add    %rax,%rdi",source operation
+__sched_clock_gtod_offset,34,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+__sched_clock_gtod_offset,35,4d89eb,"mov    %r13,%r11",register/value setup
+__sched_clock_gtod_offset,36,4d29d3,"sub    %r10,%r11",source operation
+__sched_clock_gtod_offset,37,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+__sched_clock_gtod_offset,38,4d39d3,"cmp    %r10,%r11",source or inserted check
+__sched_clock_gtod_offset,39,7704,ja     0xffffffffa00002fb,source or inserted check
+__sched_clock_gtod_offset,40,31f6,"xor    %esi,%esi",register/value setup
+__sched_clock_gtod_offset,41,eb04,jmp    0xffffffffa00002ff,boundary/control transfer
+__sched_clock_gtod_offset,42,498b7500,"mov    0x0(%r13),%rsi",source load/store or global access
+__sched_clock_gtod_offset,43,4829f7,"sub    %rsi,%rdi",source operation
+__sched_clock_gtod_offset,44,48c7c6b0c00e82,"mov    $0xffffffff820ec0b0,%rsi",register/value setup
+__sched_clock_gtod_offset,45,48897e00,"mov    %rdi,0x0(%rsi)",source load/store or global access
+__sched_clock_gtod_offset,46,415f,pop    %r15,frame/spill/return
+__sched_clock_gtod_offset,47,415d,pop    %r13,frame/spill/return
+__sched_clock_gtod_offset,48,5b,pop    %rbx,frame/spill/return
+__sched_clock_gtod_offset,49,c9,leave,frame/spill/return
+__sched_clock_gtod_offset,50,c3,ret,frame/spill/return
+cond_tick_broadcast_enter,0,f30f1efa,endbr64,entry landing/padding
+cond_tick_broadcast_enter,1,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+cond_tick_broadcast_enter,2,0f1f00,nopl   (%rax),entry landing/padding
+cond_tick_broadcast_enter,3,55,push   %rbp,frame/spill/return
+cond_tick_broadcast_enter,4,4889e5,"mov    %rsp,%rbp",frame/spill/return
+cond_tick_broadcast_enter,5,f30f1efa,endbr64,entry landing/padding
+cond_tick_broadcast_enter,6,4156,push   %r14,frame/spill/return
+cond_tick_broadcast_enter,7,48c7c7a0302082,"mov    $0xffffffff822030a0,%rdi",register/value setup
+cond_tick_broadcast_enter,8,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+cond_tick_broadcast_enter,9,4989fb,"mov    %rdi,%r11",register/value setup
+cond_tick_broadcast_enter,10,4d29d3,"sub    %r10,%r11",source operation
+cond_tick_broadcast_enter,11,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+cond_tick_broadcast_enter,12,4d39d3,"cmp    %r10,%r11",source or inserted check
+cond_tick_broadcast_enter,13,7704,ja     0xffffffffa0000395,source or inserted check
+cond_tick_broadcast_enter,14,31ff,"xor    %edi,%edi",register/value setup
+cond_tick_broadcast_enter,15,eb03,jmp    0xffffffffa0000398,boundary/control transfer
+cond_tick_broadcast_enter,16,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+cond_tick_broadcast_enter,17,83ff01,"cmp    $0x1,%edi",source or inserted check
+cond_tick_broadcast_enter,18,7c0f,jl     0xffffffffa00003ac,source or inserted check
+cond_tick_broadcast_enter,19,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",register/value setup
+cond_tick_broadcast_enter,20,65488b8718400100,"mov    %gs:0x14018(%rdi),%rax",source load/store or global access
+cond_tick_broadcast_enter,21,415e,pop    %r14,frame/spill/return
+cond_tick_broadcast_enter,22,c9,leave,frame/spill/return
+cond_tick_broadcast_enter,23,c3,ret,frame/spill/return
+cond_tick_broadcast_exit,0,f30f1efa,endbr64,entry landing/padding
+cond_tick_broadcast_exit,1,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry landing/padding
+cond_tick_broadcast_exit,2,0f1f00,nopl   (%rax),entry landing/padding
+cond_tick_broadcast_exit,3,55,push   %rbp,frame/spill/return
+cond_tick_broadcast_exit,4,4889e5,"mov    %rsp,%rbp",frame/spill/return
+cond_tick_broadcast_exit,5,f30f1efa,endbr64,entry landing/padding
+cond_tick_broadcast_exit,6,4156,push   %r14,frame/spill/return
+cond_tick_broadcast_exit,7,48c7c7a0302082,"mov    $0xffffffff822030a0,%rdi",register/value setup
+cond_tick_broadcast_exit,8,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",register/value setup
+cond_tick_broadcast_exit,9,4989fb,"mov    %rdi,%r11",register/value setup
+cond_tick_broadcast_exit,10,4d29d3,"sub    %r10,%r11",source operation
+cond_tick_broadcast_exit,11,49ba0000a00000800000,"movabs $0x800000a00000,%r10",register/value setup
+cond_tick_broadcast_exit,12,4d39d3,"cmp    %r10,%r11",source or inserted check
+cond_tick_broadcast_exit,13,7704,ja     0xffffffffa0000409,source or inserted check
+cond_tick_broadcast_exit,14,31ff,"xor    %edi,%edi",register/value setup
+cond_tick_broadcast_exit,15,eb03,jmp    0xffffffffa000040c,boundary/control transfer
+cond_tick_broadcast_exit,16,8b7f00,"mov    0x0(%rdi),%edi",source load/store or global access
+cond_tick_broadcast_exit,17,83ff01,"cmp    $0x1,%edi",source or inserted check
+cond_tick_broadcast_exit,18,7c0f,jl     0xffffffffa0000420,source or inserted check
+cond_tick_broadcast_exit,19,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",register/value setup
+cond_tick_broadcast_exit,20,65488b8718400100,"mov    %gs:0x14018(%rdi),%rax",source load/store or global access
+cond_tick_broadcast_exit,21,415e,pop    %r14,frame/spill/return
+cond_tick_broadcast_exit,22,c9,leave,frame/spill/return
+cond_tick_broadcast_exit,23,c3,ret,frame/spill/return

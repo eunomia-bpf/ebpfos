@@ -3,10 +3,30 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <string>
 
 namespace ebpfos::native_set {
+// On Linux x86-64 a zero-argument fastcc integer/void function uses the same
+// return register and stack call/return convention as C. There are no argument
+// registers to remap. Retain fastcc on the body and all its native callers;
+// the normal entry importer still checks the complete actual image prototype.
+// Physical arity alone is insufficient: optimization may have dropped source
+// parameters, so require the retained complete source signature too.
+inline bool nativeEntryRegisterConvention(const llvm::Function &function) {
+  using namespace llvm;
+  if(function.getCallingConv()==CallingConv::C)return true;
+  auto *scope=function.getSubprogram();
+  auto *type=function.getReturnType();
+  return function.getCallingConv()==CallingConv::Fast &&
+    Triple(function.getParent()->getTargetTriple()).getArch()==Triple::x86_64 &&
+    Triple(function.getParent()->getTargetTriple()).isOSLinux() &&
+    function.arg_empty() && !function.isVarArg() && scope && scope->getType() &&
+    scope->getType()->getTypeArray().size()==1 &&
+    (type->isVoidTy() || (type->isIntegerTy() && type->getIntegerBitWidth()<=64));
+}
 // Reserve an entry instruction without adding function tracing. LLVM's two
 // attributes count padding AFTER and BEFORE the symbol independently. Kernel
 // call padding before the symbol must remain intact.
@@ -16,7 +36,7 @@ inline std::string reserveNativeEntryPadding(llvm::Function &function) {
   if(!StringRef(module.getTargetTriple()).starts_with("x86_64") ||
      module.getDataLayout().getPointerSizeInBits()!=64)return "native_architecture";
   if(function.isDeclaration() || function.isIntrinsic())return "native_definition";
-  if(function.getCallingConv()!=CallingConv::C || function.getAddressSpace())return "native_calling_convention";
+  if(!nativeEntryRegisterConvention(function) || function.getAddressSpace())return "native_calling_convention";
   if(function.isWeakForLinker() || function.hasAvailableExternallyLinkage())return "replaceable_definition";
   if(function.hasFnAttribute(Attribute::Naked))return "naked_body";
   auto section=function.getSection();

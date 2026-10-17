@@ -11,5 +11,5 @@ for source in entry_abi entry_points register_entry private_arguments; do
  "$cxx" "$root/tools/componentizer/component_link/$source.cpp" \
   -I"$kernel/include/uapi" -I"$kernel/tools/lib" -I"$kernel/tools/include" \
   $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader support bitwriter passes ipo) \
-  -std=c++17 -O2 -l:libbpf.so.1 -lelf -lz -lzstd -o "$output/$name"
+  -std=c++17 -fexceptions -O2 -l:libbpf.so.1 -lelf -lz -lzstd -o "$output/$name"
 done

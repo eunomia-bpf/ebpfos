@@ -1,0 +1,7 @@
+stage,arm,complete_BusyBox_blocks,native_equal_blocks,partial_tail_bytes,CPU_hotplug,RR_workers,source_hits
+kvm,native,48,48,0,True,8,unmeasured
+kvm,compiled,48,48,0,True,8,unmeasured
+kvm,failure,15,15,295,True,8,unmeasured
+combined-kvm,native,45,45,0,True,8,unmeasured
+combined-kvm,compiled,46,46,0,True,8,unmeasured
+combined-kvm,failure,15,15,254,True,8,unmeasured

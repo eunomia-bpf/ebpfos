@@ -1,0 +1,7 @@
+stage,arm,controller_rc,native,injected_failure,cells,observers,errors,active_together,loaded_generations,journals,unexpected_controller_errors,timing_samples,source_hits
+kvm,native,0,True,False,3,0,0,0,0,0,0,0,unmeasured
+kvm,compiled,0,False,False,3,0,0,3,2,1,0,0,unmeasured
+kvm,failure,1,False,True,3,0,2,3,2,1,0,0,unmeasured
+combined-kvm,native,0,True,False,8,0,0,0,0,0,0,0,unmeasured
+combined-kvm,compiled,0,False,False,8,0,0,8,2,1,0,0,unmeasured
+combined-kvm,failure,1,False,True,8,0,2,8,2,1,0,0,unmeasured
