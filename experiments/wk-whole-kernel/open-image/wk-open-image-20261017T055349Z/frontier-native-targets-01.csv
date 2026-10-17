@@ -7,6 +7,7 @@ vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
 cpudl_clear,3,P
 cpudl_set,3,P
+cpupri_find_fitness,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
 get_push_task,3,P
@@ -23,7 +24,6 @@ __sched_setaffinity,2,P
 __wait_on_bit,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
-cpupri_find_fitness,2,P
 dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
 do_idle,2,P
@@ -58,6 +58,7 @@ calc_global_load_tick,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 cpudl_find,1,P
+dattrs_equal,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -71,11 +72,13 @@ init_rt_rq,1,P
 init_sched_dl_class,1,P
 init_sched_fair_class,1,P
 init_sched_rt_class,1,P
+memblock_free,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
 rt_task_fits_capacity,1,P
+rto_push_irq_work_func,1,P
 sched_clock_init_late,1,P
 sched_init_debug,1,P
 sched_init_domains,1,P

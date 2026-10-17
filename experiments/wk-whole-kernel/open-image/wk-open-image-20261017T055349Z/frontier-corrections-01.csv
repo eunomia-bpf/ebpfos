@@ -110,3 +110,7 @@ sugov_get_util,4856,"native-boundary: {""native_constant_formals"":#}
 {""native_null_formals"":#}
 {""native_entries"":#,""native_bodies",native-boundary: outside original function lacks a checked native binding,effective_cpu_util
 __initstub__kmod_build_utility__808_247_sched_clock_init_late7,4864,native-boundary,native-boundary: outside original function lacks a checked native binding,sched_clock_init_late
+cpupri_find,4898,native-boundary,native-boundary: outside original function lacks a checked native binding,cpupri_find_fitness
+init_rootdomain,4910,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rto_push_irq_work_func
+partition_sched_domains,4931,"native-boundary: native inline get_current in partition_sched_domains: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,dattrs_equal
+housekeeping_init,4934,"native-boundary: native inline variable__ffs in housekeeping_init: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,memblock_free

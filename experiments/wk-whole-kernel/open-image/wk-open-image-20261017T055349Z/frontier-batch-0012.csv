@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+0,trace_raw_output_initcall_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1,trace_raw_output_initcall_level,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2,trace_raw_output_initcall_finish,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3,trace_event_raw_event_initcall_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4,perf_trace_initcall_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4889,calc_load_n,1,admitted,0,,,,
+4890,calc_global_load,1,admitted,0,,,,
+4891,calc_global_load_tick,1,admitted,0,,,,
+4892,complete_on_current_cpu,1,admitted,0,,,,
+4893,swake_up_all_locked,1,admitted,0,,,,
+4894,__prepare_to_swait,1,rejected,-13,other: pointer store: stored value is untrusted or expired,23,23,V
+4895,wait_bit_init,1,admitted,0,,,,
+4896,__wake_up_on_current_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4897,__wake_up_pollfree,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+4898,cpupri_find,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4899,cpupri_find_fitness,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,61,61,U
+4900,cpupri_set,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",71,71,V
+4901,cpupri_init,1,rejected,-13,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",8,8,V
+4902,cpupri_cleanup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+4903,sched_domains_mutex_lock,1,admitted,0,,,,
+4904,sched_domains_mutex_unlock,1,admitted,0,,,,
+4905,rq_attach_root,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",54,54,V
+4906,free_rootdomain,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4907,sched_get_rd,1,admitted,0,,,,
+4908,sched_put_rd,1,rejected,-22,other: arg1 expected pointer to func,20,20,V
+4909,init_defrootdomain,1,admitted,0,,,,
+4910,init_rootdomain,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4911,group_balance_cpu,1,admitted,0,,,,
+4912,sched_update_asym_prefer_cpu,1,rejected,-13,other: pointer store: destination is not writable,137,137,V
+4913,cpu_smt_flags,1,admitted,0,,,,
+4914,tl_smt_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,14,V
+4915,cpu_cluster_flags,1,admitted,0,,,,
+4916,tl_cls_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,14,V
+4917,cpu_core_flags,1,admitted,0,,,,
+4918,tl_mc_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,14,V
+4919,tl_pkg_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,10,V
+4920,set_sched_topology,1,admitted,0,,,,
+4921,alloc_sched_domains,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),9,9,V
+4922,free_sched_domains,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+4923,sched_init_domains,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+4924,asym_cpu_capacity_scan,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,9,9,U
+4925,build_sched_domains,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4926,cpu_attach_domain,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4927,sd_degenerate,1,admitted,0,,,,
+4928,destroy_sched_domain,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+4929,destroy_sched_domains_rcu,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,10,10,V
+4930,free_asym_cap_entry,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4931,partition_sched_domains,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4932,dattrs_equal,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+4933,housekeeping_update,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+4934,housekeeping_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4935,enqueue_task_stop,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+4936,dequeue_task_stop,1,admitted,0,,,,
+4937,yield_task_stop,1,admitted,0,,,,
+4938,wakeup_preempt_stop,1,admitted,0,,,,
+4939,balance_stop,1,admitted,0,,,,
+4940,pick_task_stop,1,admitted,0,,,,
+4941,put_prev_task_stop,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+4942,set_next_task_stop,1,admitted,0,,,,
+4943,select_task_rq_stop,1,admitted,0,,,,
+4944,task_tick_stop,1,admitted,0,,,,
+4945,switching_to_stop,1,admitted,0,,,,
+4946,prio_changed_stop,1,admitted,0,,,,
+4947,update_curr_stop,1,admitted,0,,,,
