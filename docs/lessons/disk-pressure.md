@@ -9,6 +9,13 @@ All nine owned build roots are actually absent and224 handoff artifacts remain.
 Directory removal, summed file blocks and net filesystem reclamation are
 different observations, particularly with shared aliases and concurrent writers.
 
+U's [numeric-writer retirement](../../experiments/u-imports/image-value-bounds-20261017/analysis.md)
+removes its member-checked build and older pushed raw, then its report asserts
+on seven `.build/u-*` files mistaken for directories. Persist counters before
+removal and count build directories separately from loose logs. The checked
+archive recovers the exact build count/bytes, but the older raw total remains
+unknown; report only its recorded archive minimum, never an invented total.
+
 Many lanes storing their own images, IR and expanded logs can fill the shared volume and stop unrelated compiler sessions.
 
 ## What happened

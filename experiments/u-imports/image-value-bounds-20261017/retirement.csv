@@ -1,0 +1,3 @@
+path,files,logical_bytes,known_minimum_bytes,exact_inventory,removed,evidence
+.build/u-image-value-bounds-20261017,4911,235185460,235185460,1,1,all4911 archive file/hardlink byte and file-set matches completed before removal
+results/u-writer-effects-20261017,,,23197556,0,1,published prior archive size; additional compressed diagnostics removed; full pre-removal counters were not persisted before report assertion
