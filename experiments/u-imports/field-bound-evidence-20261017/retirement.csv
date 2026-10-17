@@ -1,0 +1,4 @@
+path,files,logical_bytes,allocated_bytes,status
+.build/u-field-bounds-20261017,3129,173647268,182853632,removed_after_analysis_push
+.build/u-source-guards-20261017,7,18149640,18161664,removed_after_analysis_push
+results/u-bounded-storage-20261017,7,142990875,143011840,removed_after_analysis_push
