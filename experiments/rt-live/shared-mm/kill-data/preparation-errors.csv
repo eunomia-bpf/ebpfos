@@ -1,0 +1,3 @@
+stage,result,correction
+first frozen controller build,clang missing relative tools/componentizer/idioms/field_authority.h;no KVM,freeze sibling idioms tree in same directory layout;rebuild controller
+binding plugin first build,non-PIC SDK static libbpf TLS relocation;no KVM,existing shared SDK libbpf with rpath;no product change

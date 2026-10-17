@@ -1,0 +1,13 @@
+arm,role,pid,wait_status
+native-kill-specialization,creator,62,9
+native-kill-specialization,survivor,63,0
+compiled-kill-specialization,creator,58,9
+compiled-kill-specialization,survivor,59,0
+compiled-observed-kill-specialization,creator,62,9
+compiled-observed-kill-specialization,survivor,63,0
+native-kill-policy,creator,58,9
+native-kill-policy,survivor,59,0
+compiled-kill-policy,creator,58,9
+compiled-kill-policy,survivor,59,0
+compiled-observed-kill-policy,creator,58,9
+compiled-observed-kill-policy,survivor,59,0

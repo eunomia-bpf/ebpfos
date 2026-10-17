@@ -7,7 +7,8 @@
 int rt_mm_lease_run(void *argument)
 {
  struct rt_mm_lease_worker *l=argument;struct rt_mm_worker *w=&l->base;
- struct rt_mm_lease_shared *s=l->lease;unsigned g=w->group;int v=s->exec_mode?3-g:2+g;
+ struct rt_mm_lease_shared *s=l->lease;unsigned g=w->group;
+ int v=g?s->peer_version:s->creator_version;
  long rc=SC(setpgid,0,0,0,0,0,0);row(w,0,v,0,0,0,rc,rc==0);
  rc=select_view(w,w->views[v]);row(w,0,v,2,0,0,rc,rc==0);if(rc)return 40;
  for(unsigned n=0;n<4;++n)if(w->views[n]>=0)SC(close,w->views[n],0,0,0,0,0);
@@ -15,7 +16,8 @@ int rt_mm_lease_run(void *argument)
  // fds. Keep only this worker's request transport and backing file; otherwise
  // an inherited probe/program fd could masquerade as a task code lease.
  unsigned keep[5],used=0;
- if(s->exec_mode){keep[used++]=s->control_fd;keep[used++]=s->gate_read;}
+ if(s->exec_mode)keep[used++]=s->control_fd;
+ if(s->exec_mode||s->kill_mode)keep[used++]=s->gate_read;
  keep[used++]=w->backing;
  if(!w->oracle){keep[used++]=w->manager_map;keep[used++]=w->manager_program;}
  for(unsigned i=0;i<used;++i)for(unsigned j=i+1;j<used;++j)if(keep[j]<keep[i]){unsigned x=keep[i];keep[i]=keep[j];keep[j]=x;}
@@ -31,6 +33,12 @@ int rt_mm_lease_run(void *argument)
  s->calls.alias[g]=rc;*(unsigned*)rc=0x9000+g;
  put(&s->calls.ready[g],1);if(wait_for(&s->calls.ready[1-g],1))return 43;
  if(!g){
+  if(s->kill_mode){
+   // Fatal termination releases the selected code lease without a userspace
+   // restore. The committed VMA remains owned by the surviving shared mm.
+   put(&s->child_called,1);char byte;
+   SC(read,s->gate_read,&byte,1,0,0,0);return 53;
+  }
   long child=SC(fork,0,0,0,0,0,0);if(child<0)return 44;
   if(!child){
    // The creator exits before this child calls the selected implementation.

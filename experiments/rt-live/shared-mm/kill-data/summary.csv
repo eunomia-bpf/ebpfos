@@ -1,0 +1,7 @@
+arm,functional_checks,lease_checks,failures,process_groups,creator_signal,admitted_bodies,actual_compiled_calls,per_call_instructions_added,new_timing_samples
+native-kill-specialization,14,0,0,2,9,0,0,0,0
+compiled-kill-specialization,14,18,0,2,9,8,0,0,0
+compiled-observed-kill-specialization,14,18,0,2,9,8,6,0,0
+native-kill-policy,14,0,0,2,9,0,0,0,0
+compiled-kill-policy,14,18,0,2,9,8,0,0,0
+compiled-observed-kill-policy,14,18,0,2,9,8,6,0,0

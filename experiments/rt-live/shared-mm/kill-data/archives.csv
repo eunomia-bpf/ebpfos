@@ -1,0 +1,3 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-mm-kill-20261017-01/inputs.zip,32759285,055e7ed78588a24abb6db986312fba4bbf7962a5ecb395145810a8421f062512,1153,passed
+results/rt-mm-kill-20261017-01/observations.zip,353396,385d472da1e70ac9b5f296334ee6c63ef9cbab8a8db16832a7d7ce5a56562e0d,408,passed

@@ -1,0 +1,17 @@
+arm,version,exports,invalid_index,result
+compiled-kill-specialization,0,2,1,-91
+compiled-kill-specialization,1,2,1,-91
+compiled-kill-specialization,2,2,1,-91
+compiled-kill-specialization,3,2,1,-91
+compiled-observed-kill-specialization,0,2,1,-91
+compiled-observed-kill-specialization,1,2,1,-91
+compiled-observed-kill-specialization,2,2,1,-91
+compiled-observed-kill-specialization,3,2,1,-91
+compiled-kill-policy,0,2,1,-91
+compiled-kill-policy,1,2,1,-91
+compiled-kill-policy,2,2,1,-91
+compiled-kill-policy,3,2,1,-91
+compiled-observed-kill-policy,0,2,1,-91
+compiled-observed-kill-policy,1,2,1,-91
+compiled-observed-kill-policy,2,2,1,-91
+compiled-observed-kill-policy,3,2,1,-91

@@ -1,0 +1,10 @@
+arm,role,pid,wait_status
+native-exec-component,creator,58,0
+native-exec-component,fork_descendant,60,0
+native-exec-component,survivor,59,0
+compiled-exec-component,creator,58,0
+compiled-exec-component,fork_descendant,60,0
+compiled-exec-component,survivor,59,0
+compiled-observed-exec-component,creator,68,0
+compiled-observed-exec-component,fork_descendant,70,0
+compiled-observed-exec-component,survivor,69,0

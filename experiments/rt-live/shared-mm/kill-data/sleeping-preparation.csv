@@ -1,0 +1,5 @@
+attempt,function,status,stage,reason,diagnostic
+read-prepare,__x64_sys_read,native,emit,emit: 1,{}
+read-bound-prepare,__x64_sys_read,native,emit,emit: 1,{}
+read-target-prepare,__x64_sys_read,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""ksys_read"", ""function"": ""__x64_sys_read"", ""reason"": ""missing_compiled_body""}], ""function"": ""__x64_sys_read"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+native-entry-inspection,__x64_sys_pause,refused before preparation,native BTF,ELF symbol present;native BTF FUNC absent,ffffffff81342e40 t __x64_sys_pause

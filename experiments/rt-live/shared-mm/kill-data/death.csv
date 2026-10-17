@@ -1,0 +1,7 @@
+arm,pid,state,syscall,descriptor,blocked_read,kill_rc,wait_status,signal,pass
+native-kill-specialization,62,S,0,3,1,0,9,9,1
+compiled-kill-specialization,58,S,0,3,1,0,9,9,1
+compiled-observed-kill-specialization,62,S,0,3,1,0,9,9,1
+native-kill-policy,58,S,0,3,1,0,9,9,1
+compiled-kill-policy,58,S,0,3,1,0,9,9,1
+compiled-observed-kill-policy,58,S,0,3,1,0,9,9,1

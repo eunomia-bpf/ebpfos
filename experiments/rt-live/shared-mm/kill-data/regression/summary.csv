@@ -1,0 +1,4 @@
+arm,checks,failures,process_groups,fork_descendants,shared_mm,producer_views_closed,admitted_versions,lease_checks,peer_vma_after_creator_and_child_exit,individual_mmap_observations,new_timing_samples,admitted_bodies,exports_per_view,individual_munmap_observations,partial_view_refusals,exec_descendants,absent_fd_slots_after_exec,real_cloexec_descriptors,after_exec_graph_presence_checks
+native-exec-component,17,0,2,1,1,0,0,0,1,0,0,0,2,0,0,1,3,1,0
+compiled-exec-component,17,0,2,1,1,4,4,22,1,0,0,8,2,0,4,1,3,3,4
+compiled-observed-exec-component,17,0,2,1,1,4,4,22,1,5,0,8,2,4,4,1,3,3,4

@@ -1,0 +1,7 @@
+arm,pid,slot,function,expected,actual
+compiled-observed-kill-specialization,62,0,__x64_sys_mmap,1,1
+compiled-observed-kill-specialization,63,8,__x64_sys_mmap,2,2
+compiled-observed-kill-specialization,63,9,__x64_sys_munmap,3,3
+compiled-observed-kill-policy,58,24,__x64_sys_mmap,1,1
+compiled-observed-kill-policy,59,16,__x64_sys_mmap,2,2
+compiled-observed-kill-policy,59,17,__x64_sys_munmap,3,3
