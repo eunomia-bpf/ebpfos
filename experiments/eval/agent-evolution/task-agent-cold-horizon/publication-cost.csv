@@ -1,0 +1,15 @@
+arm,phase,samples,minimum_ns,median_ns,maximum_ns,scope
+demand-short-forward,initial-keep,1,11850,11850,11850,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-forward,initial-rollback,2,11450,12680.5,13911,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-forward,monitor-rollback,3,12380,14720,15680,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-forward,restore-native,3,15101,16110,17810,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-long-forward,initial-keep,3,11771,12750,14420,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-long-forward,monitor-rollback,3,9620,11970,13450,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-long-forward,restore-native,3,11360,14171,14460,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-long-reverse,initial-keep,3,10400,18311,36751,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-long-reverse,monitor-rollback,3,12820,15220,22481,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-long-reverse,restore-native,3,12700,13790,15110,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-reverse,initial-keep,2,13220,14330.5,15441,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-reverse,initial-rollback,1,13890,13890,13890,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-reverse,monitor-rollback,3,12420,13410,14511,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-short-reverse,restore-native,3,12780,13901,15100,Synchronous selection API; not ordinary-call cost or a machine-wide pause

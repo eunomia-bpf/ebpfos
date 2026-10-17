@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same two original exports; actual chosen-task witnesses; zero new names,observed-entry.csv;admissions.csv;exports.csv,No new coverage epoch or all-eBPF closure
+overhead,All live profile/compose-delivery/admission/qualification/monitor/restore/retire costs retained,cost-components.csv;live-arrival.csv,"Installed tools, startup and common setup excluded; no isolated call price"
+switching,Per-task original/proposal views and restore on the same live kernel/PID,requests.csv;sharing.csv,Sequential shared-mm work; no machine-wide pause bound
+safety,"Normal verifier and real metadata; equal useful work, bytes, addresses, retries and release checked",native-work-matches.csv;checks.csv;releases.csv,"Fixed scalar policy/native memory owner; finite inputs, no arbitrary shared-state proof"
+usefulness,Only requested horizon differs; all first refusals and signed outcomes remain,horizon-work.csv;models.csv;episode-comparisons.csv,"Sequential shared-host boots; fixed observation-to-template heuristic, not general search or causal/lifetime profit"

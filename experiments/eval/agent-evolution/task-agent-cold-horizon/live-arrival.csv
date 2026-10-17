@@ -1,0 +1,6 @@
+arm,encoding,profile_pid,evaluation_pid,preloaded_proposal,arrived_bytes,payload_wire_bytes,arrived_equals_compiled,profile_and_preparation_ns,live_compose_and_transfer_wait_ns,admission_ns,total_cold_ns,host_nested_ns,clock,scope
+demand-short-forward,binary,55,55,False,11264,11264,True,374123853,764178236,415396614,1553698703,107966938,CLOCK_MONOTONIC,"One guest clock partitions cold phase; wait includes polling, composition and transport"
+demand-long-forward,binary,61,61,False,11264,11264,True,387261557,1007746211,368078707,1763086475,117677193,CLOCK_MONOTONIC,"One guest clock partitions cold phase; wait includes polling, composition and transport"
+demand-long-reverse,binary,57,57,False,11264,11264,True,324305690,1318335419,245306454,1887947563,103016308,CLOCK_MONOTONIC,"One guest clock partitions cold phase; wait includes polling, composition and transport"
+demand-short-reverse,binary,57,57,False,11264,11264,True,311515860,880635703,238661037,1430812600,105781466,CLOCK_MONOTONIC,"One guest clock partitions cold phase; wait includes polling, composition and transport"
+observed,binary,61,61,False,11264,11264,True,371381975,894853924,245237973,1511473872,119198011,CLOCK_MONOTONIC,"One guest clock partitions cold phase; wait includes polling, composition and transport"

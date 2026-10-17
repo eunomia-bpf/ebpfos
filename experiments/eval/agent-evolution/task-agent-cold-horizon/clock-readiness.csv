@@ -1,0 +1,6 @@
+arm,clock_before,clock_after,skip_unless_ready,nominal_one_second_waits,scope
+demand-short-forward,tsc,tsc,False,,Startup readiness only; nominal sleeps are not an elapsed-time measurement; startup excluded
+demand-long-forward,tsc,tsc,True,3,Startup readiness only; nominal sleeps are not an elapsed-time measurement; startup excluded
+demand-long-reverse,tsc,tsc,True,1,Startup readiness only; nominal sleeps are not an elapsed-time measurement; startup excluded
+demand-short-reverse,tsc,tsc,True,1,Startup readiness only; nominal sleeps are not an elapsed-time measurement; startup excluded
+observed,tsc,tsc,True,3,Startup readiness only; nominal sleeps are not an elapsed-time measurement; startup excluded

@@ -1,0 +1,5 @@
+arm,legacy_units_per_episode,aligned_units_per_episode,raw_probe_units_per_episode,matched_total_units_per_episode,initial_keeps,post_deployment_rollbacks,positive_signed_episodes,sum_signed_saving_ns,cold_ns,admission_inside_qualification_ns,initial_qualification_ns,monitor_qualification_ns,scope
+demand-short-forward,524288,131072,64,655424,1,1,1,-2228417390,1553698703,420019682,2650391443,267067259,"Actual horizons, decisions and fully charged signed sums; no cross-boot noise subtraction"
+demand-long-forward,2097152,131072,64,2228288,3,3,3,7803500060,1763086475,530084738,3165910434,246828475,"Actual horizons, decisions and fully charged signed sums; no cross-boot noise subtraction"
+demand-long-reverse,2097152,131072,64,2228288,3,3,2,4552042462,1887947563,409417825,3164608732,271326298,"Actual horizons, decisions and fully charged signed sums; no cross-boot noise subtraction"
+demand-short-reverse,524288,131072,64,655424,2,2,2,-1043590455,1430812600,494835399,2802785675,255039916,"Actual horizons, decisions and fully charged signed sums; no cross-boot noise subtraction"

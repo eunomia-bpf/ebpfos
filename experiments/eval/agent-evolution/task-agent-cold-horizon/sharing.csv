@@ -1,0 +1,6 @@
+arm,selected_pid,selected_pgid,control_pid,control_pgid,private_marker,clone_vm,worker_uses_libc
+demand-short-forward,55,55,56,56,56,1,0
+demand-long-forward,61,61,62,62,62,1,0
+demand-long-reverse,57,57,58,58,58,1,0
+demand-short-reverse,57,57,58,58,58,1,0
+observed,61,61,62,62,62,1,0

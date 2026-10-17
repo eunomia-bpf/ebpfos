@@ -7,12 +7,18 @@ spec=importlib.util.spec_from_file_location('demand',ROOT/'experiments/eval/agen
 rows=base.rows;write=base.write
 PRIMARY=['demand-short-forward','demand-long-forward','demand-long-reverse','demand-short-reverse'];ARMS=PRIMARY+['observed'];HORIZONS={a:(2097152 if '-long-'in a else 524288)for a in ARMS}
 def extract(raw,out):
- plan=json.loads(gzip.decompress((raw/'plan.json.gz').read_bytes()));assert plan['horizons']==HORIZONS
+ plan=json.loads(gzip.decompress((raw/'plan.json.gz').read_bytes()));assert plan['horizons']==HORIZONS;clock_ready=[]
  with tarfile.open(raw/'guest-launch-inputs.tar.gz')as t:
   for arm in ARMS:
    s=json.loads(gzip.decompress((raw/arm/'summary.json.gz').read_bytes()));assert s['legacy_units']==HORIZONS[arm]and s['demand_admission']
-   order='observed'if arm=='observed'else arm.rsplit('-',1)[1];assert f'/controller {order} demand {HORIZONS[arm]} >'.encode()in t.extractfile('guest/'+arm+'-guest/fs/init').read()
+   order='observed'if arm=='observed'else arm.rsplit('-',1)[1];init=t.extractfile('guest/'+arm+'-guest/fs/init').read();assert f'/controller {order} demand {HORIZONS[arm]} >'.encode()in init
+   repaired=b'controller skipped:'in init;wait=raw/arm/'clock-wait-seconds.gz';nominal=int(gzip.decompress(wait.read_bytes()))if wait.exists()else''
+   if repaired:assert isinstance(nominal,int)and 0<=nominal<=60
+   else:assert arm=='demand-short-forward'
+   clocks=[gzip.decompress((raw/arm/('clock-'+side+'.gz')).read_bytes()).strip().decode()for side in ['before','after']];assert clocks==['tsc','tsc']
+   clock_ready.append(dict(arm=arm,clock_before=clocks[0],clock_after=clocks[1],skip_unless_ready=repaired,nominal_one_second_waits=nominal,scope='Startup readiness only; nominal sleeps are not an elapsed-time measurement; startup excluded'))
  counts=base.extract(raw,out,primary_arms=PRIMARY);totals=rows(out/'episode-totals.csv');comparisons=rows(out/'episode-comparisons.csv');models=rows(out/'models.csv');loads=rows(out/'admission-totals.csv');data=[]
+ write(out/'clock-readiness.csv',clock_ready)
  for arm in PRIMARY:
   n=HORIZONS[arm];tt=next(x for x in totals if x['arm']==arm);load=next(x for x in loads if x['arm']==arm);cc=[x for x in comparisons if x['arm']==arm];mm=[x for x in models if x['arm']==arm]
   assert all(int(x['matched_units'])==n+131136 for x in cc)and all(int(x['remaining_units'])==(n if x['client']=='L'else 65536)for x in mm)
@@ -23,6 +29,8 @@ def extract(raw,out):
   d=next(x for x in models if x['arm']==c['arm']and x['copy']==c['copy']and x['client']=='L');projected=int(d['minimum_saving_per4096_ns'])*int(d['remaining_units'])
   forecasts.append(dict(arm=c['arm'],copy=c['copy'],legacy_units=HORIZONS[c['arm']],initial_keep=c['initial_keep'],local_cost_fits=d['cost_fits'],projected_legacy_saving_numerator_ns=projected,projection_denominator=4096,charged_initial_qualification_ns=int(d['qualification_ns']),projected_margin_after_qualification_ns=projected/4096-int(d['qualification_ns']),signed_full_episode_saving_ns=int(c['signed_saving_vs_faster_native_ns']),full_episode_positive=int(c['signed_saving_vs_faster_native_ns'])>0,native_before_ns=int(c['native_before_ns']),native_after_ns=int(c['native_after_ns']),scope='Local legacy projection versus observed complete charged episode; later monitoring and history differ; no causal prediction proof'))
  write(out/'forecast-outcomes.csv',forecasts)
+ misses=[r for r in forecasts if r['initial_keep']in ['True','1']and not r['full_episode_positive']];counts['kept_episodes_without_positive_complete_saving']=len(misses);write(out/'counts.csv',[dict(metric=k,value=v)for k,v in counts.items()])
+ miss_text=(str(len(misses))+' kept episodes have nonpositive complete signed differences;the worst is '+f"{min(r['signed_full_episode_saving_ns']for r in misses)/1e6:.3f}"+'ms.')if misses else'No kept episode has a nonpositive complete signed difference in these observations.'
  questions=[('coverage','Same two original exports; actual chosen-task witnesses; zero new names','observed-entry.csv;admissions.csv;exports.csv','No new coverage epoch or all-eBPF closure'),('overhead','All live profile/compose-delivery/admission/qualification/monitor/restore/retire costs retained','cost-components.csv;live-arrival.csv','Installed tools, startup and common setup excluded; no isolated call price'),('switching','Per-task original/proposal views and restore on the same live kernel/PID','requests.csv;sharing.csv','Sequential shared-mm work; no machine-wide pause bound'),('safety','Normal verifier and real metadata; equal useful work, bytes, addresses, retries and release checked','native-work-matches.csv;checks.csv;releases.csv','Fixed scalar policy/native memory owner; finite inputs, no arbitrary shared-state proof'),('usefulness','Only requested horizon differs; all first refusals and signed outcomes remain','horizon-work.csv;models.csv;episode-comparisons.csv','Sequential shared-host boots; fixed observation-to-template heuristic, not general search or causal/lifetime profit')]
  write(out/'research-questions.csv',[dict(question=q,result=r,evidence=e,limit=l)for q,r,e,l in questions])
  table='\n'.join(f"| {r['arm']} | {r['legacy_units_per_episode']:,} | {r['initial_keeps']}/3 | {r['post_deployment_rollbacks']} | {r['positive_signed_episodes']}/3 | {r['cold_ns']/1e9:.3f} | {r['sum_signed_saving_ns']/1e9:+.3f} |"for r in data)
@@ -39,6 +47,8 @@ The only experimental input changed between short and long labels is requested u
 Native4096-unit profile observations trigger fresh source-template composition only after boot. Actual proposal bytes arrive in the same live kernel/PID and equal the newly compiled artifact;the proposal is absent from initial guest filesystems. [Native profile](native-profile.csv),[fresh compilation commands](live-compilation.csv),[arrival/wait](live-arrival.csv). This is a fixed observation-to-scalar-template heuristic,not LLM search. The original Linux-derived mmap body changes only its pure hint policy;munmap retains its unchanged Linux-derived body. Both independently verified exports switch together through immutable per-task views. Native callees remain checked boundaries;this is not an all-eBPF mm closure or arbitrary data-layout migration.
 
 [Forecast and outcomes](forecast-outcomes.csv) retain each local remaining-legacy projection,its qualification charge,actual keep and complete signed outcome. The local forecast prices the initial qualification;it does not predict later monitoring cost or eliminate native-history variation. A positive local margin therefore supplies no proof of positive complete-episode or future profit.
+
+{miss_text} Per-boot signed sums do not hide those individual outcomes.
 
 All actual profile/preparation,host composition/transfer wait and manager setup are charged once to the first copy. Every demand load stays inside its initial qualification and agent wall;[admission placement](admission-placement.csv) checks0→4→8→12 graphs and exact chronology. [Cost components](cost-components.csv) split admission out of qualification without adding a second charge. All useful work,monitoring,selections,checks/reporting and restore stay inside the agent wall. Final retirement is charged once to the last copy. Native oracle windows,installed compiler/harness builds,startup and common backing/CLONE_VM setup remain excluded. Host command times are nested in the guest wait and never added across clocks. [Phase scope](phase-scope.csv),[independent raw sum](raw-readback.csv). Thus signed observations are cold-inclusive guest episode comparisons,not agent-lifetime profit.
 

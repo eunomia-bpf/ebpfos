@@ -1,0 +1,5 @@
+control,rejected,rejection_location,new_KVM_calls,scope
+summary-horizon-mismatch,True,experiments/eval/agent-evolution/task-agent-cold-horizon/report.py:13,0,Host reader only; actual raw untouched
+native-useful-job-horizon-mismatch,True,experiments/eval/agent-evolution/task-agent-episode/report.py:36,0,Host reader only; actual raw untouched
+remaining-work-horizon-mismatch,True,experiments/eval/agent-evolution/task-agent-regime/report.py:54,0,Host reader only; actual raw untouched
+removed-first-cold-charge,True,experiments/eval/agent-evolution/task-agent-regime/report.py:51,0,Host reader only; actual raw untouched

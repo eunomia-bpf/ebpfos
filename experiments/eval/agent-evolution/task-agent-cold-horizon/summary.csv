@@ -1,0 +1,5 @@
+arm,initial_keeps,initial_refusals,post_deployment_rollbacks,monitor_keeps,qualification_ns,cold_load_ns,checks,loaded,released
+demand-short-forward,1,2,1,0,2917458702,1553698703,1278,12,12
+demand-long-forward,3,0,3,0,3412738909,1763086475,1392,12,12
+demand-long-reverse,3,0,3,0,3435935030,1887947563,1392,12,12
+demand-short-reverse,2,1,2,0,3057825591,1430812600,1392,12,12

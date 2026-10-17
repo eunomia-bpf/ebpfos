@@ -1,0 +1,6 @@
+arm,demand,load_operations,graphs,views,admission_ns,pre_episode_cold_ns,graphs_loaded_before_first_decision,scope
+demand-short-forward,True,3,12,6,420019682,1553698703,4,All 12 graphs eventually verified; later demand loads stay charged
+demand-long-forward,True,3,12,6,530084738,1763086475,4,All 12 graphs eventually verified; later demand loads stay charged
+demand-long-reverse,True,3,12,6,409417825,1887947563,4,All 12 graphs eventually verified; later demand loads stay charged
+demand-short-reverse,True,3,12,6,494835399,1430812600,4,All 12 graphs eventually verified; later demand loads stay charged
+observed,True,3,12,6,279099016,1511473872,4,All 12 graphs eventually verified; later demand loads stay charged

@@ -1,0 +1,7 @@
+phase,clock,wall_ns,charged_to_agent,note
+controller-build,host monotonic,4981729153,False,Diagnostic harness build; not component source composition
+native-oracle-episodes,guest CLOCK_MONOTONIC,297766520803,False,Measurement controls; actual complete work remains in the raw counts
+profile-live-proposal-manager-and-eager-admission,guest CLOCK_MONOTONIC,6635545341,True,Eager: all graphs in cold; demand: graphs loaded within each actual qualification and episode
+final-graph-retirement,guest CLOCK_MONOTONIC,8101676,True,"Once per boot, allocated to last consumed copy"
+component-source-composition,guest CLOCK_MONOTONIC,,True,Included in guest wait; host command clocks not added
+KVM-startup-and-common-backing-fork-setup,,,False,Outside measured episode; no lifetime-profit claim
