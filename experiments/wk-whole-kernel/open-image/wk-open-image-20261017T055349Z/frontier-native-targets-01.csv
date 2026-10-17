@@ -4,6 +4,7 @@ trace_seq_printf,46,P
 bpf_log,33,P
 resilient_queued_spin_lock_slowpath,29,P
 __btf_verifier_log_type,26,P
+ebpfos_effect_current,26,P
 btf_type_skip_modifiers,19,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
@@ -601,6 +602,8 @@ ebpfos_admission_gate_lock,2,P
 ebpfos_admission_gate_unlock,2,P
 ebpfos_component_gate_abort,2,P
 ebpfos_component_gate_exit,2,P
+ebpfos_effect_bio_copy,2,P
+ebpfos_effect_block_copy,2,P
 ebpfos_executor_root_bundle_release,2,P
 ebpfos_executor_root_lease_begin,2,P
 ebpfos_executor_root_lease_end,2,P
@@ -1465,6 +1468,8 @@ ebpfos_component_gate_engage,1,P
 ebpfos_component_gate_enter,1,P
 ebpfos_component_typed_export,1,P
 ebpfos_component_typed_null_args,1,P
+ebpfos_effect_mutex_get,1,P
+ebpfos_effect_mutex_put,1,P
 ebpfos_executor_root_commit,1,P
 ebpfos_executor_root_lease_try_begin_slot,1,P
 ebpfos_executor_root_resume,1,P
@@ -2154,6 +2159,7 @@ tracing_wait_pipe,1,P
 trigger_data_free_init,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
+tty_ioctl,1,P
 uid_cache_init,1,P
 umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
