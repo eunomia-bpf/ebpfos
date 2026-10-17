@@ -96,10 +96,9 @@ committed compiler changes trigger the next content-addressed refresh after the 
     return counts
 
 
-def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity,compile_group):
+def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity,compile_group,audit):
     from subprograms import collect_evidence,configure_names
     from report import enrich_compiler_failures,refresh_preparation_failures
-    from scoped import audit
     # Keep source write permissions; linked_authority adds only the actual
     # retained-unit writes. Both tables enter the existing load/cache protocol.
     fields,scalar,sites=(build/n for n in ['field-authority.tsv','scalar-authority.tsv','write-sites.tsv'])

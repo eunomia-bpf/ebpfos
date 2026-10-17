@@ -555,7 +555,7 @@ def measure(args):
         if whole_open:
             from whole_open import measure as measure_open
             return measure_open(runner,args,build,raw,prepared,inventory,rows,by_name,
-                                roots,identity,compile_group)
+                                roots,identity,compile_group,audit)
         def needed():
             pending=list(roots);seen=set()
             while pending:

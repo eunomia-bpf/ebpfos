@@ -1,0 +1,10 @@
+metric,value
+before_scoped_import_available,False
+after_scoped_import_available,True
+audit_callable,True
+alias,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/scoped.py
+target,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z-controller.py
+controller_sha256,e3b87e8b747754b459cf94d952815b5336939835fecc180004c91a7a45ff5e25
+compiler_changes,0
+kvm_loads,0
+scope,host audit import alias to exact already-frozen controller; current compilation unchanged
