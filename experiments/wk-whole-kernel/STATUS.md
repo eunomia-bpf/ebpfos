@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,436/20,965** | ≥170 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Whole image | **2,439/20,965** | ≥171 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | Target kernel/sched | **279/827** | ≥70 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **148/1,012** | ≥128 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **149/1,012** | ≥129 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,419 +17 distinct scoped lane names;scheduler +7 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,419,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,422 +17 distinct scoped lane names;scheduler +7 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,422,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Latest entry cut](ready-entry-round2/analysis.md):**+5 whole-image/+0 scheduler/+0 BusyBox** versus captured union;5 own/5 complete real-entry loads,50 entry-byte checks. Of10 offers,2 bodies reject and3 are not checked,including2 pre-instruction0 attachment refusals. Eighteen cold barriers remain;0 new sampled execution witnesses. All-eBPF closure and individual benefits remain unestablished.

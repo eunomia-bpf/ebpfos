@@ -1,5 +1,5 @@
 source_id,lane,source_run,function_table,analysis,linked_functions,overlap_prior,added_to_union,scheduler_functions,VFS_functions,BusyBox_functions,new_KVM_calls
-RT-batch-29,RT,results/rt-image-intake-20261017-01/batch-29,experiments/rt-live/image-intake-data/batch-29/functions.csv,experiments/rt-live/image-intake-analysis.md,2419,0,2419,272,97,146,0
+RT-batch-30,RT,results/rt-image-intake-20261017-01/batch-30,experiments/rt-live/image-intake-data/batch-30/functions.csv,experiments/rt-live/image-intake-analysis.md,2422,0,2422,272,97,147,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
 U-field-writer-spans-20261017,U,results/u-field-writer-spans-20261017/ready-run-receipts,experiments/u-imports/field-writer-spans-20261017/live/compiled-linked.csv,experiments/u-imports/field-writer-spans-20261017/analysis.md,9,0,9,0,0,0,0
 U-loop-pointer-origins-20261017,U,results/u-loop-pointer-origins-20261017/live-run-receipts,experiments/u-imports/loop-pointer-origins-20261017/live/compiled-linked.csv,experiments/u-imports/loop-pointer-origins-20261017/analysis.md,4,0,4,4,0,2,0
