@@ -1,10 +1,10 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,144,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,129,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,173,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,137,P
+native-boundary,92,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,86,V
-native-boundary,76,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,66,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",58,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,67,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",62,V
 ownership: # must be referenced or trusted,44,U
 other: pointer store: destination is not writable,22,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
@@ -13,22 +13,23 @@ other: # is ptr_<type> invalid negative access: off=-#,10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),9,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,7,U
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",7,V
 pointer_provenance: # invalid mem access 'scalar',7,V
 memory_bounds: access beyond BTF type bounds,6,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V
 other: # type=scalar expected=fp,6,V
 other: pointer store: stored value is untrusted or expired,6,V
 btf_metadata: pointer store: stored value is not a BTF pointer,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,4,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,4,V
+other: # cannot write into rdonly_untrusted_mem,4,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
 unresolved_symbol: unresolved extern or call binding,4,P
-other: # cannot write into rdonly_untrusted_mem,3,V
 other: arg1 expected pointer to func,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
@@ -98,7 +99,6 @@ native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refu
 {""native_entries"":#,""native_bodies",1,V
 no_diagnostic,1,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
-offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,V
 other: # is not a scalar,1,V
 other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
