@@ -1,6 +1,6 @@
 # Published own-body first stops
 
-**16,704 measured /9,211 compiled /3,782 own-body admitted /3,725 complete loads admitted;4,261 pending of20,965.**
+**16,768 measured /9,231 compiled /3,791 own-body admitted /3,730 complete loads admitted;4,197 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
@@ -18,7 +18,7 @@ measured roots, not predicted admission gains or a claim that the native callee 
 Dependency-not-compiled, inline assembly and unimplemented opcode remain explicit, including zero rows.
 
 Every `frontier-batch-NNNN.csv` retains the original named body instruction separately from
-`load_instruction`. 1421 unchecked bodies have a real load/driver stop position;
+`load_instruction`. 1422 unchecked bodies have a real load/driver stop position;
 those positions are not instructions verified in that body's own code.
 All compiled/admitted/whole-load flags are identical to the immutable published batch receipts.
 The original `batch-NNNN.csv` and frozen compiler/load artifacts are not rewritten.
