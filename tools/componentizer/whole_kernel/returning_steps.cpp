@@ -205,6 +205,10 @@ int main(int argc, char **argv) {
     // resolution and can report completion with another definition's result.
     if (!ebpfos::sourceRetainedDefinition(*source))
       report_fatal_error("unbound_suspended_source_definition");
+    // Reusing an emitted child must not bypass the same source-frame check
+    // that cut() applies to a newly cloned implementation.
+    if (ebpfos::returning_steps::sourceFrameDependent(*source))
+      report_fatal_error("source_frame_dependency");
     if (children.count(source)) return;
     if (!active.insert(source).second) report_fatal_error("recursive_suspended_calls");
     // Reusing a parent does not discharge its selected children's binding

@@ -1,5 +1,16 @@
 # Bounded lowering truncated valid Linux I/O
 
+The October17 [source-frame regression/CSVs](../../experiments/u-imports/returning-source-frames-20261017/analysis.md)
+shows why complete iteration counts and equal effects still do not establish
+the source result. A generated returning group exposes its own caller frame:
+all100 native KVM controls complete with the wrong caller-range result while
+the effects match. Preserve the logical frame or refuse explicit frame,
+return-slot and saved-stack dependencies before cloning, including selected
+children and reused implementations. The valid BPF object remains exact and
+2,048 native/BPF records match; real fault/exhaustion/cleanup acceptance and
+new replacements remain open. The compiler mechanism stays in the existing
+[constant-loop-counts idiom](../idioms/constant-loop-counts.md).
+
 The October17 [returning-source binding repair/CSVs](../../experiments/u-imports/retry-source-bindings-20261017/analysis.md)
 adds a separate completion counterexample:cloning a weak callee bypassed the
 native linker's selected definition. All100 native KVM controls completed

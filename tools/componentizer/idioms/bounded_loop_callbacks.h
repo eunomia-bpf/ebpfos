@@ -129,6 +129,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
   static bool lower(llvm::Function &source, const llvm::APInt &backedges,
                     llvm::ScalarEvolution &evolution) {
     using namespace llvm;
+    if (returning_steps::sourceFrameDependent(source)) return false;
     auto &context = source.getContext();
     Module &module = *source.getParent();
     if (source.isVarArg() || source.arg_size() > 32 ||

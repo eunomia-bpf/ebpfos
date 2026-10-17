@@ -75,6 +75,14 @@ __attribute__((noinline)) word unknown_nested(volatile word *p) {
  for(unsigned i=0;i<10000;++i)while(*p)observe((void*)p);
  return *p;
 }
+__attribute__((noinline)) word caller_frame(volatile word *p) {
+ for(unsigned i=0;i<10000;++i)*p+=i;
+ return (word)__builtin_frame_address(0);
+}
+__attribute__((noinline)) word caller_return(volatile word *p) {
+ for(unsigned i=0;i<10000;++i)*p+=i;
+ return (word)__builtin_return_address(0);
+}
 '''
 
 
@@ -125,8 +133,8 @@ def main():
     bodies=lambda t:[re.sub(r'[!#]\d+', 'ID', b) for b in re.findall(r'^define .*?^}',t,re.M|re.S)
                      if '@nested(' not in b and 'bounded.' not in b]
     assert bodies(before)==bodies(after)
-    assert len(bodies(before))==8
-    print('refusals=8 unchanged_source_bodies=8 proved_nested_loop=1 errors=0')
+    assert len(bodies(before))==10
+    print('refusals=10 unchanged_source_bodies=10 proved_nested_loop=1 errors=0')
     run(['llvm-extract-18','--func=nested',args.out/'refusals.bc','-o',args.out/'nested-before.bc'])
     run(['clang-18','-O2','-c',args.out/'nested-before.bc','-o',args.out/'nested-before.o'])
     run(['llvm-objcopy-18','--redefine-sym','nested=nested_before',args.out/'nested-before.o'])

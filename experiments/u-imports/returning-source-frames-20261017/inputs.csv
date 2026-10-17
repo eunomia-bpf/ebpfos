@@ -1,0 +1,17 @@
+role,path,sha256,bytes
+matched-before-tool,.build/u-returning-frame-20261017/matched-before-tool,2c7cdf926345ffe3acb8162d2638d9204c0b70cc34f9e6f9f66225dc2735c14f,303704
+after-tool,.build/u-returning-frame-20261017/after-tool,380dcdd176e9132cc9400cf748d9db70d274b6fee0fb5d07050bf42e9a055098,303776
+before-tool,.build/u-returning-frame-20261017/before-tool,c8a8767d1702d014e08460f7f87d3cc8e9b101b82a6b8d27b3cd4b041c99b037,308816
+loops-after.so,.build/u-returning-frame-20261017/loops-after.so,45525cd444646127f55fb1e8272fe05328ce1444d7a37721c483665e46f5bbda,1067136
+cut-control,.build/u-returning-frame-20261017/cut-control,e0a3027e5f72b447a92a080c7cabf2a31bf6a368fdbaff9437dce90152396885,157128
+native-frame-counterexample,.build/u-returning-frame-20261017/native-frame-counterexample,0ac20be826482c79c36646d6194c816703c772e626331f35f1e34f9636c64c77,796096
+differential/after-program.o,.build/u-returning-frame-20261017/differential/after-program.o,d967b6b77c8224215b4f6f60b76e9d696d7321ac6b89cfaffd334578ce253dbd,16848
+differential/current-program.o,.build/u-returning-frame-20261017/differential/current-program.o,d967b6b77c8224215b4f6f60b76e9d696d7321ac6b89cfaffd334578ce253dbd,16848
+differential/bpf,.build/u-returning-frame-20261017/differential/bpf,47ae06cef7b6cf9b5e0bd5b4741d98a6f6404b5622ee818731dc32526a73f100,5211568
+differential/native,.build/u-returning-frame-20261017/differential/native,3338ccec39ad1576d393ac386a1c581b6192b472cec2d42429aa01c7e64ffdfa,796520
+frame-scope,.build/u-returning-frame-20261017/frame-scope,37303b59faa8a3d62ae07be8d501426f6027022f0dc546628dd689e9bebb961e,18152
+loop-frame-scope.bc,.build/u-returning-frame-20261017/loop-frame-scope.bc,2f916419b3d25042ba51976d4c707b22ef2da14462b71b558659e86e31c0e3f7,23515376
+borrowed canonical input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,140173176
+borrowed canonical input,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,2978816
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144

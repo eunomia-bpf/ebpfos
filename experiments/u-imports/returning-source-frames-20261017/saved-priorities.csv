@@ -1,0 +1,8 @@
+function,compiled,own_body_verdict,stop,blocking_callees,compiler_stage,native_boundary_unavailable
+pcpu_next_md_free_region,True,admitted,,pcpu_next_md_free_region.bounded.group1,compiled,
+pcpu_chunk_refresh_hint,False,not_compiled,"{""native_entries"":1,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}",,native-boundary,pcpu_block_update
+__mod_zone_page_state,True,not_checked,arg#0 fixed memory cannot erase typed write authority,,compiled,
+_prb_read_valid,False,not_compiled,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}",,native-boundary,desc_read_finalized_seq;get_data;prb_first_seq;prb_next_reserve_seq
+_copy_from_user,False,not_compiled,LLVM ERROR: live Linux allocation lacks real kernel storage,,kernel-globals,
+__resched_curr,True,rejected,R1 must be referenced or trusted,,compiled,
+finish_task_switch,True,rejected,R1 must be referenced or trusted,__ebpfos_cpu_native____perf_sw_event;__ebpfos_native_member__raw_spin_unlock,compiled,

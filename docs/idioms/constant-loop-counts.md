@@ -328,6 +328,16 @@ backedge into a pending return. The C++ tool `whole_kernel/returning_steps.cpp`
 emits that implementation and optional groups of up to sixteen finite calls;
 it leaves the original function and its callers intact.
 
+Those physical calls do not preserve a source invocation's stack frame or
+return slot. Returning steps and bounded callbacks therefore refuse explicit
+return-address, frame-address, return-slot and saved/restored-stack intrinsics
+before moving the body. The same source check applies to selected children
+and reused implementations. A saved address would still name an implementation
+frame, so it cannot justify source completion. The
+[frame regression controls](../../experiments/u-imports/returning-source-frames-20261017/analysis.md)
+retain the native caller-result counterexample and the valid-loop comparisons;
+this does not supply a logical frame mapping for those refused functions.
+
 The compiler spills only values that survive a cut into a private invocation
 record. It models dispatch to every resume header and checks whether each
 definition still dominates its uses; a PHI operand is used on its predecessor

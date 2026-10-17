@@ -1,0 +1,4 @@
+scope,cases,differences,errors
+native caller-frame counterexample,100,100,0
+valid native/BPF differential,2048,0,0
+saved scheduler admitted controls,8,0,0

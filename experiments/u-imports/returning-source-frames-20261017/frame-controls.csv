@@ -1,0 +1,17 @@
+case,refused,passed
+return-address-root,True,True
+return-address-child,True,True
+return-address-direct,True,True
+frame-address-root,True,True
+frame-address-child,True,True
+frame-address-direct,True,True
+return-slot-root,True,True
+return-slot-child,True,True
+return-slot-direct,True,True
+saved-stack-root,True,True
+saved-stack-child,True,True
+saved-stack-direct,True,True
+restored-stack-root,True,True
+restored-stack-child,True,True
+restored-stack-direct,True,True
+reused-source,True,True

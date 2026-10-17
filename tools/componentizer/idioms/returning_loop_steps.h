@@ -28,6 +28,26 @@ struct Plan {
   explicit operator bool() const { return error.empty() && cuts; }
 };
 
+// Returning steps have physical frames distinct from the logical source
+// invocation. Neither a saved scalar nor the continuation record can stand in
+// for a source return slot or stack frame. Refuse those dependencies before
+// changing the CFG; observing an implementation frame is not source completion.
+inline bool sourceFrameDependent(llvm::Function &function) {
+  for (llvm::BasicBlock &block : function)
+    for (llvm::Instruction &instruction : block)
+      if (auto *call = llvm::dyn_cast<llvm::IntrinsicInst>(&instruction))
+        switch (call->getIntrinsicID()) {
+          case llvm::Intrinsic::returnaddress:
+          case llvm::Intrinsic::frameaddress:
+          case llvm::Intrinsic::addressofreturnaddress:
+          case llvm::Intrinsic::stacksave:
+          case llvm::Intrinsic::stackrestore:
+            return true;
+          default: break;
+        }
+  return false;
+}
+
 inline bool localCallUse(llvm::CallBase &call, llvm::Value &allocation) {
   using namespace llvm;
   auto *arguments = call.getMetadata("ebpfos.returning.local-arguments");
@@ -55,6 +75,7 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
       !function.getReturnType()->isIntegerTy(64) || reserved <= phaseSlot ||
       reserved <= resultSlot || phaseSlot == resultSlot)
     return refuse("unsupported_record_interface");
+  if (sourceFrameDependent(function)) return refuse("source_frame_dependency");
   DominatorTree dominance(function);
   LoopInfo loops(dominance);
   auto sourceLoops = loops.getLoopsInPreorder();
