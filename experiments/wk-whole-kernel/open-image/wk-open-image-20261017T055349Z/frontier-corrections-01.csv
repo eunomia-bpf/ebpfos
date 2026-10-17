@@ -3073,3 +3073,22 @@ vma_merge_extend,12413,"native-boundary: {""native_entries"":#,""native_bodies""
 copy_vma,12418,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,find_vma_prev;mas_next_range;mas_prev
 find_mergeable_anon_vma,12421,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mas_prev;reusable_anon_vma
 vma_needs_dirty_tracking,12423,native-boundary,native-boundary: outside original function lacks a checked native binding,vma_fs_can_writeback
+vma_wants_writenotify,12425,native-boundary,native-boundary: outside original function lacks a checked native binding,vma_fs_can_writeback
+mm_take_all_locks,12426,"native-boundary: native inline get_current in mm_take_all_locks: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,mm_drop_all_locks
+__mmap_complete,12429,"native-boundary: native inline get_current in __mmap_complete: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,vm_stat_account;vma_set_page_prot
+do_brk_flags,12430,"native-boundary: native inline get_current in do_brk_flags: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,mas_next_range
+unmapped_area,12431,"native-boundary: native inline get_current in unmapped_area: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,mas_prev
+unmapped_area_topdown,12432,"native-boundary: native inline get_current in unmapped_area_topdown: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,mas_prev
+expand_downwards,12433,"native-boundary: native inline get_current in expand_downwards: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,mas_next_range;mas_prev;vm_stat_account
+relocate_vma_down,12438,"native-boundary: {""native_constant_formals"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",native-boundary: outside original function lacks a checked native binding,mas_prev;mas_prev_range
+do_mseal,12440,"native-boundary: native inline get_current in do_mseal: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,mseal_apply
+mseal_apply,12441,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,mas_prev
+nr_free_buffer_pages,12444,native-boundary,native-boundary: outside original function lacks a checked native binding,nr_free_zone_pages
+get_page_from_freelist,12450,"native-boundary: native inline __preempt_count_add in get_page_from_freelist: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,__zone_watermark_ok;prep_new_page
+__drain_all_pages,12461,"native-boundary: native inline variable__ffs in __drain_all_pages: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,drain_pages_zone
+free_pcppages_bulk,12463,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
+__free_frozen_pages,12481,"native-boundary: native inline __preempt_count_add in __free_frozen_pages: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
+free_one_page,12487,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,add_page_to_zone_llist;split_large_buddy
