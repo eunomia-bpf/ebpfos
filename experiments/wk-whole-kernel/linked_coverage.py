@@ -183,6 +183,15 @@ def collect():
         ff,mm,records=checked_split_cohort(path.parent,ROOT/match[1].rstrip('/'),normal)
         normalizations[parent.name]=records
         add('U-'+parent.name,'U',path.parent/'compiled-linked.csv',analysis,records['source'][0]['source_run'],ff,mm,[r['function']for r in ff if r['execution_hits']>0])
+    # WK scoped applications use the same checked runtime receipts as RT/U.
+    for path in sorted((ROOT/'experiments/wk-whole-kernel').glob('*/live/functions.csv')):
+        try:ff,mm=checked_cohort(path.parent)
+        except (OSError,ValueError,KeyError,AssertionError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused WK runtime cohort',detail=type(e).__name__));continue
+        parent=path.parent.parent;analysis=parent/'analysis.md'
+        match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
+        add('WK-'+parent.name,'WK',path,analysis,match[1].rstrip('/'),ff,mm,
+            [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
     # Latest P catalog contract family supersedes its earlier 11/10-entry sets.
     p=ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017';pp=rows(p/'scheduler-links.csv');assert all(r['linked_together']=='1'and r['individually_observed']=='0'for r in pp)
     pc={r['metric']:int(r['value'])for r in rows(p/'counts.csv')};assert pc['scheduler_linked_in_place_together']==len(pp)==9 and pc['retained_scheduler_bindings_lost']==0
@@ -241,7 +250,12 @@ def scheduler_gap(data):
     names={r['function']for r in data['ledger']}
     rt_source=data['sources'][0]['source_id'];rt={r['function']for r in data['snapshot'][rt_source]['functions']}
     compiled={r['function']for r in frozen if r['compiled']=='1'}
-    gap=[r for r in frozen if r['function']in compiled-names]
+    runtime={r['function']:r for p in sorted((ROOT/'experiments/wk-whole-kernel').glob('*/runtime-refusals.csv'))for r in rows(p)}
+    gap=[dict(r)for r in frozen if r['function']in compiled-names]
+    for r in gap:
+        if r['own_body_verdict']=='admitted'and r['function']in runtime:
+            observed=runtime[r['function']]
+            r.update(runtime_cause=observed['cause'],runtime_owner=observed['owner'],runtime_scope=observed['source_scope'])
     counts=dict(compiled_unlinked=len(gap),named_refusals_unlinked=sum(r['own_body_verdict']=='rejected'for r in gap),unchecked_unlinked=sum(r['own_body_verdict']=='not_checked'for r in gap),admitted_unlinked=sum(r['own_body_verdict']=='admitted'for r in gap),RT_scheduler_linked=sum(r['function']in rt for r in frozen),RT_linked_not_compiled_in_this_context=sum(r['function']in rt and r['compiled']!='1'for r in frozen),union_scheduler_linked=sum(r['function']in names for r in frozen),union_linked_compiled_this_context=len(compiled&names),union_linked_not_compiled_this_context=sum(r['function']in names and r['compiled']!='1'for r in frozen),cross_lane_linked_compiled=len(compiled&names-rt))
     assert counts['compiled_unlinked']==sum(counts[k]for k in ['named_refusals_unlinked','unchecked_unlinked','admitted_unlinked'])
     assert len(compiled)==counts['compiled_unlinked']+counts['union_linked_compiled_this_context']
@@ -253,11 +267,11 @@ def render_scheduler_gap(data,raw):
         p=SCHEDULER/(name+'.csv');write(p,records);paths.append(p)
     runtime='runtime: admitted body; no current coherent link receipt'
     groups=defaultdict(list)
-    for r in gap:groups[runtime if r['own_body_verdict']=='admitted'else r['cause']].append(r)
+    for r in gap:groups[(r.get('runtime_cause')or runtime)if r['own_body_verdict']=='admitted'else r['cause']].append(r)
     zero={'dependency not compiled':'P/U/V/SC','assembly: inline asm':'P','codegen: unimplemented opcode':'U'}
     classes=[]
     for cause in set(groups)|set(zero):
-        selected=groups[cause];owners={'RT'if r['own_body_verdict']=='admitted'else r['owner']for r in selected}
+        selected=groups[cause];owners={(r.get('runtime_owner')or'RT')if r['own_body_verdict']=='admitted'else r['owner']for r in selected}
         classes.append(dict(cause=cause,functions=len(selected),owner='/'.join(sorted(owners))if selected else zero[cause],verdict_scope=json.dumps(dict(Counter(r['own_body_verdict']for r in selected)),sort_keys=True)))
     classes.sort(key=lambda r:(-r['functions'],r['cause']));assert sum(r['functions']for r in classes)==len(gap)
     p=SCHEDULER/'compiled-unlinked-classes.csv';write(p,classes);paths.append(p)
@@ -325,6 +339,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     revised=body[:a]+table+body[b:];revised=re.sub(r'\*\*\d+ compiled/unlinked:\d+ rejected /\d+ not checked /\d+ admitted\.\*\*',f"**{gap_counts['compiled_unlinked']} compiled/unlinked:{gap_counts['named_refusals_unlinked']} rejected /{gap_counts['unchecked_unlinked']} not checked /{gap_counts['admitted_unlinked']} admitted.**",revised)
     labels={
         'runtime: admitted body; no current coherent link receipt':'Admitted; no checked link receipt',
+        'runtime: replacement result not scalar or void':'Replacement result not scalar/void',
         'btf_prototype: native argument pointee must be scalar or a scalar-only struct':'Native argument pointee restriction',
         "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#":'Reference size unknown (not checked)',
         'ownership: # must be referenced or trusted':'Must be referenced/trusted',
@@ -333,7 +348,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
         'other: # is ptr_<type> invalid negative access: off=-#':'Negative BTF-pointer offset',
         'dependency not compiled':'Dependency not compiled',
         'assembly: inline asm':'Inline assembly','codegen: unimplemented opcode':'Unimplemented opcode'}
-    classes=rows(SCHEDULER/'compiled-unlinked-classes.csv');visible=[r for r in classes if int(r['functions'])][:7]
+    classes=rows(SCHEDULER/'compiled-unlinked-classes.csv');visible=[r for r in classes if int(r['functions'])][:8]
     visible.extend(r for r in classes if r['cause']in ['dependency not compiled','assembly: inline asm','codegen: unimplemented opcode']and r not in visible)
     cause_table='| Normalized compiled-gap cause | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {labels.get(r['cause'],r['cause'])} | {r['functions']} | {r['owner']} |"for r in visible)
     revised=re.sub(r'\| Normalized compiled-gap cause \| Functions \| Owner \|\n.*?(?=\n\n)',lambda _:cause_table,revised,flags=re.S)

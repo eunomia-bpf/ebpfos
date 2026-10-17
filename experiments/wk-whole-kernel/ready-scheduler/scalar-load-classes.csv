@@ -1,0 +1,8 @@
+cause,functions,owner,names
+replacement argument contract mismatch,6,P/V,copy_from_kernel_nofault_allowed;devm_region_match;devm_resource_match;proc_int_k2u_conv_kop;proc_int_u2k_conv_uop;proc_uint_u2k_conv_uop
+native binding not registered,4,P,flush_tlb_one_user;kernel_fpu_end;run_ktimerd;try_release_thread_stack_to_cache
+sleepable body in non-sleepable replacement,3,V/RT,__x64_sys_getresgid;__x64_sys_getresuid;__x64_sys_rt_sigsuspend
+noreturn native attachment unsupported,2,RT,__x64_sys_exit;__x64_sys_exit_group
+inline assembly,0,P,
+unimplemented opcode,0,U,
+dependency not compiled,0,P/U/V/SC,

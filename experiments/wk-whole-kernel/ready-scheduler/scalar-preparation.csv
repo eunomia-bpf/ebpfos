@@ -1,0 +1,33 @@
+function,module,status,stage,reason
+__region_intersects,kernel,native,emit,native-entry: emitted_native_contract_argument_0
+__do_softirq,kernel,native,emit,native-entry: no_entry_trace_site
+__try_to_del_timer_sync,kernel/time,emitted,,
+__set_task_blocked,kernel,native,emit,native-entry: emitted_native_contract_argument_1
+__x64_sys_exit,kernel,emitted,,
+__x64_sys_exit_group,kernel,emitted,,
+__x64_sys_getresgid,kernel,emitted,,
+__x64_sys_getresuid,kernel,emitted,,
+__x64_sys_pause,kernel,native,emit,emit: 1
+__x64_sys_restart_syscall,kernel,native,emit,emit: 1
+copy_from_kernel_nofault_allowed,arch/x86/mm,emitted,,
+__x64_sys_rt_sigsuspend,kernel,emitted,,
+cpu_smt_set_num_threads,kernel,native,emit,native-entry: outside_live_core_text
+cpuhp_bringup_mask,kernel,native,emit,native-entry: outside_live_core_text
+devm_region_match,kernel,emitted,,
+devm_resource_match,kernel,emitted,,
+file_caps_disable,kernel,native,emit,native-entry: outside_live_core_text
+flush_tlb_one_user,arch/x86/mm,emitted,,
+handle_irq_event_percpu,kernel/irq,native,emit,native-entry: replacement_result_not_scalar_or_void
+in_group_p,kernel,native,emit,emit: 1
+mm_free_global_asid,arch/x86/mm,native,native-text-variants,native-text-variants: 1
+kernel_fpu_end,arch/x86/kernel/fpu,emitted,,
+next_signal,kernel,native,emit,native-entry: emitted_native_contract_argument_1
+proc_int_conv,kernel,native,emit,emit: 1
+proc_int_k2u_conv_kop,kernel,emitted,,
+proc_int_u2k_conv_uop,kernel,emitted,,
+proc_uint_conv,kernel,native,emit,emit: 1
+proc_uint_u2k_conv_uop,kernel,emitted,,
+run_ktimerd,kernel,emitted,,
+siginfo_layout,kernel,native,emit,native-entry: replacement_result_not_scalar_or_void
+try_release_thread_stack_to_cache,kernel,emitted,,
+will_become_orphaned_pgrp,kernel,emitted,,

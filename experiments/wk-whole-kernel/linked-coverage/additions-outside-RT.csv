@@ -1,5 +1,6 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
+__try_to_del_timer_sync,6302,kernel-src/kernel/time/timer.c,False,False,True,other module,WK-ready-scheduler
 acr_is_visible,412,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
 activate_task,4310,kernel-src/kernel/sched/core.c,True,False,True,scheduler logic and initialization,U-sized-object-contracts-20261017
 amd_branches_is_visible,257,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017

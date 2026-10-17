@@ -1,0 +1,8 @@
+stage,arm,completed,errors,linked,rolled_back,admitted,load_failures,credited_links
+runtime,native,True,0,0,0,0,0,0
+runtime,compiled,True,1,0,0,0,8,0
+runtime-scalar,native,True,0,0,0,0,0,0
+runtime-scalar,compiled,False,unavailable,unavailable,unavailable,unavailable,unavailable,0
+runtime-scalar-checked,native,True,0,0,0,0,0,0
+runtime-scalar-checked,compiled,True,0,1,1,1,15,1
+runtime-scalar-checked,failure,True,0,1,1,1,15,1

@@ -5,6 +5,7 @@ addition,__irq_apply_affinity_hint,False,False,False,RT-batch-22,former RT2230 h
 addition,__irq_put_desc_unlock,False,False,False,RT-batch-22,former RT2230 headline
 addition,__percpu_rwsem_trylock,False,False,False,RT-batch-22,former RT2230 headline
 addition,__sched_clock_gtod_offset,True,False,False,P-boundary-composition,former RT2230 headline
+addition,__try_to_del_timer_sync,False,False,True,WK-ready-scheduler,former RT2230 headline
 addition,_raw_read_lock_bh,False,False,False,RT-batch-22,former RT2230 headline
 addition,_raw_read_lock_irq,False,False,False,RT-batch-22,former RT2230 headline
 addition,_raw_read_lock_irqsave,False,False,False,RT-batch-22,former RT2230 headline

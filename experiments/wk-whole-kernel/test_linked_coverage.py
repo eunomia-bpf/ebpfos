@@ -4,6 +4,21 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_checked_WK_application_and_separate_runtime_refusals(self):
+        source=coverage.ROOT/'experiments/wk-whole-kernel/ready-scheduler/live'
+        functions,metrics=coverage.checked_cohort(source)
+        self.assertEqual({r['function']for r in functions},{'__try_to_del_timer_sync'})
+        self.assertEqual(metrics['entry_byte_checks'],10)
+        self.assertEqual(metrics['normal_restored'],metrics['failure_restored'])
+        self.assertEqual(functions[0]['execution_hits'],'not measured')
+        rt=coverage.rows(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-21/functions.csv')
+        data=dict(ledger=rt,sources=[dict(source_id='frozenRT21')],snapshot=dict(frozenRT21=dict(functions=rt)))
+        gap=coverage.scheduler_gap(data)
+        actual=[r for r in gap['functions']if r.get('runtime_cause')=='runtime: replacement result not scalar or void']
+        self.assertEqual(len(actual),8)
+        self.assertTrue(all(r['own_body_verdict']=='admitted'for r in actual))
+        self.assertEqual(len({r['function']for r in rt+functions+functions})-len(rt),1)
+
     def test_frozen_cross_lane_union(self):
         root=coverage.ROOT
         rt=coverage.rows(root/'experiments/rt-live/image-intake-data/batch-14/functions.csv')

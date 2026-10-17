@@ -10,8 +10,8 @@ Own admissions:235 scheduler logic/42 trace-forwarding wrappers/44 generated tra
 
 | Normalized cause among compiled/unlinked | Functions | Owner |
 |---|---:|---|
-| runtime: admitted body; no current coherent link receipt | 83 | RT |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 81 | V |
+| runtime: admitted body; no current coherent link receipt | 75 | RT |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 54 | V |
 | ownership: # must be referenced or trusted | 36 | U |
 | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 16 | V |
