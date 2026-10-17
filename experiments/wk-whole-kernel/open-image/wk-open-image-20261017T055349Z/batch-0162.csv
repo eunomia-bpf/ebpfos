@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+10376,ebpfos_kop_read_cr2_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10377,ebpfos_kop_read_cr0_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10378,ebpfos_kop_read_cr0_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10379,ebpfos_kop_read_cr0_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10380,ebpfos_kop_sti_restore_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10381,ebpfos_kop_sti_restore_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10382,ebpfos_kop_sti_restore_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10383,ebpfos_kop_popf64_restore_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10384,ebpfos_kop_popf64_restore_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10385,ebpfos_kop_popf64_restore_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10386,ebpfos_kop_cli_save_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10387,ebpfos_kop_cli_save_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10388,ebpfos_kop_cli_save_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10389,ebpfos_kop_pushf64_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10390,ebpfos_kop_pushf64_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10391,ebpfos_kop_pushf64_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10392,bpf_ebpfos_kop_ptr_tag_parts,1,admitted,0,,,
+10393,__initstub__kmod_pointer_tag__534_90_ptr_tag_register7,0,not_compiled,,native-boundary,,V
+10394,ptr_tag_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10395,ptr_tag_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10396,ptr_tag_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10397,ebpfos_component_typed_null_args,0,not_compiled,,native-boundary,,V
+10398,ebpfos_component_context_null_args,0,not_compiled,,native-boundary,,V
+10399,__static_call_return0,1,admitted,0,,,
+10400,__static_call_update,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10401,__initstub__kmod_static_call_inline__188_523_static_call_initearly,0,not_compiled,,native-boundary,,V
+10402,static_call_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10403,static_call_site_cmp,1,admitted,0,,,
+10404,static_call_site_swap,1,admitted,0,,,
+10405,static_call_force_reinit,1,admitted,0,,,
+10406,static_call_text_reserved,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10407,perf_trace_run_bpf_submit,0,not_compiled,,codegen: unsupported argument ABI,,V
+10408,perf_tp_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10409,perf_tp_event_match,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',24,V
+10410,perf_swevent_event,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
+10411,perf_event_groups_first,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10412,__perf_tp_event_target_task,0,not_compiled,,codegen: unsupported argument ABI,,V
+10413,perf_event_groups_next,1,admitted,0,,,
+10414,perf_tp_event_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10415,perf_swevent_start,1,admitted,0,,,
+10416,perf_swevent_stop,1,admitted,0,,,
+10417,perf_swevent_read,1,admitted,0,,,
+10418,tp_perf_event_destroy,1,admitted,0,,,
+10419,__perf_event_overflow,1,rejected,-22,ownership: # must be referenced or trusted,30,U
+10420,perf_swevent_overflow,1,rejected,-13,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",67,V
+10421,perf_swevent_set_period,1,admitted,0,,,
+10422,__perf_event_account_interrupt,1,rejected,-22,ownership: # must be referenced or trusted,49,U
+10423,perf_event_aux_pause,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
+10424,perf_prepare_sample,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10425,__perf_event_header__init_id,0,not_compiled,,"native-boundary: native inline get_current in __perf_event_header__init_id: refused frame: non-scalar, comp",,V
+10426,perf_callchain,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),138,V
+10427,perf_get_page_size,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10428,ring_buffer_get,1,rejected,-13,other: pointer store: destination is not writable,30,V
+10429,ring_buffer_put,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in ring_buffer_put: refused frame: non-scalar, computa",,V
+10430,rb_free_rcu,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+10431,perf_event_pid,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+10432,perf_event_tid,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+10433,perf_event_throttle_group,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+10434,perf_adjust_period,1,admitted,0,,,
+10435,perf_event_throttle,1,admitted,0,,,
+10436,perf_log_throttle,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10437,perf_event__output_id_sample,0,not_compiled,,native-boundary,,V
+10438,perf_swevent_get_recursion_context,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,28,V
+10439,perf_report_aux_output_id,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
