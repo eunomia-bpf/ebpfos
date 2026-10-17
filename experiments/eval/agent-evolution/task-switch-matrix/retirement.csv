@@ -1,0 +1,3 @@
+path,regular_files,allocated_bytes,pushed_analysis
+.build/wk-whole-kernel/wk-task-switch-matrix-20261017T123358Z,100,119676928,experiments/eval/agent-evolution/task-switch-matrix/analysis.md
+results/wk-task-agent-episode-20261017T121409Z,106,19296256,experiments/eval/agent-evolution/task-agent-episode/analysis.md

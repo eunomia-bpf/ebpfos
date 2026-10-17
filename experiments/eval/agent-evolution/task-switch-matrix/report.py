@@ -67,7 +67,9 @@ Raw:`{raw.relative_to(ROOT)}/`:full compressed worker series,commands/serial,rea
    data=json.loads(gzip.decompress(p.read_bytes()));records=data if name=='interval-readback'else data['removed']
    if name=='interval-readback':assert all(r['passed']for r in records)
    base.reuse.write(out/(name+'.csv'),records)
-   with(out/'analysis.md').open('a')as f:f.write('\n['+name+' readback]('+name+'.csv) retains independent host extraction or post-push allocated-file retirement;neither adds KVM execution.\n')
+   with(out/'analysis.md').open('a')as f:
+    if name=='interval-readback':f.write('\nAn [independent full-gap walk](interval-readback.csv) reproduces all224 interval projections and their complete-pair/completion counts. This host readback adds no KVM execution.\n')
+    else:f.write('\nAfter result commit `'+data['result_commit']+'` was pushed, all '+str(data['archives_compared'])+' archived build members matched. The completed matrix build and older guest-episode full raw were removed after confirming their analysis/CSV were pushed. [Allocated-file retirements](retirement.csv) are not exclusive physical bytes freed. The latest task-continuity/matrix full raws, six frozen replay inputs and active census remain.\n')
  return counts
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))

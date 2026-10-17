@@ -36,4 +36,6 @@ All 3,100 controller checks pass across 416,255 worker pairs and 24,576 selected
 
 Raw:`results/wk-task-switch-matrix-20261017T123358Z/`:full compressed worker series,commands/serial,real verifier/JIT outputs,and prepared/source/all-eight-guest launch input archives. No canonical IR/BTF/image copied. [Actual KVM attempts](attempts.csv), [host build attempts](build-attempts.csv), [preparation](preparation.md). Replay:`run.py --prepare`,then`--state STATE --arm ARM` for the declared eight arms;read with`report.py --raw RAW --out OUT`.
 
-[interval-readback readback](interval-readback.csv) retains independent host extraction or post-push allocated-file retirement;neither adds KVM execution.
+An [independent full-gap walk](interval-readback.csv) reproduces all224 interval projections and their complete-pair/completion counts. This host readback adds no KVM execution.
+
+After result commit `cec36e261` was pushed, all 92 archived build members matched. The completed matrix build and older guest-episode full raw were removed after confirming their analysis/CSV were pushed. [Allocated-file retirements](retirement.csv) are not exclusive physical bytes freed. The latest task-continuity/matrix full raws, six frozen replay inputs and active census remain.
