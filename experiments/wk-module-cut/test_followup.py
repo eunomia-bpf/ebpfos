@@ -83,6 +83,37 @@ class FollowupPublication(unittest.TestCase):
             self.assertIsNone(module.carry_native_inline(root/'previous',root/'work',root,root/'image'))
             self.assertFalse((root/'work/inputs/native-inline.bc').exists())
 
+    def test_rt_registration_report_does_not_relabel_an_old_boot(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
+            root=Path(directory);raw=root/'results/old';output=root/'docs/old';image=root/'new-image'
+            raw.mkdir(parents=True);output.mkdir(parents=True);image.mkdir()
+            (raw/'candidate-definition.json.gz').write_bytes(b'host metadata fixture')
+            (output/'counts.csv').write_text('module,compiled,own_body_admitted,closure_complete\n'
+                                           'kernel/sched,813,323,81\n')
+            recipes=root/'experiments/wk-module-cut';recipes.mkdir(parents=True)
+            (recipes/'run.py').write_text('# host fixture; never executed\n')
+            status=root/'experiments/wk-whole-kernel/STATUS.md';status.parent.mkdir(parents=True)
+            status.write_text('# Host follow-up fixture\n')
+            (root/'.build/wk-whole-kernel').mkdir(parents=True)
+            report=root/'docs/rt-analysis.md';report.write_text('Published KVM evidence fixture.\n')
+            state=dict(raw=str(raw),build=str(root/'.build/old'),output=str(output),
+                       image=str(image),definition='native.def',image_sha256='old fixture',
+                       source_reader='reader',next_inputs=dict(image=str(image),
+                       image_sha256='new fixture',registration_report=str(report)))
+            with patch.object(module,'ROOT',root),patch.object(module,'retire'), \
+                 patch.object(module.subprocess,'check_output',return_value=b'# frozen fixture\n'), \
+                 patch.object(module.subprocess,'Popen',return_value=SimpleNamespace(pid=12345)), \
+                 patch.object(module,'submit'):
+                current=module.launch(state,'committed fixture',{})
+            new_raw=Path(current['raw']);setup=Path(current['output'])/'setup.md'
+            self.assertFalse((new_raw/'registry.json.gz').is_symlink())
+            self.assertFalse((new_raw/'registry.serial.log.gz').exists())
+            evidence=json.loads(gzip.decompress((new_raw/'registration-evidence.json.gz').read_bytes()))
+            self.assertEqual(evidence['report'],str(report))
+            self.assertEqual(current['registration_report'],str(report))
+            self.assertIn('retired raw serial log is not reconstructed',setup.read_text())
+            self.assertNotIn('reuses the measured bootstrap',setup.read_text())
+
     def test_doc_only_updates_do_not_trigger_a_different_compiler_snapshot(self):
         with patch.object(module.subprocess,'check_output',side_effect=['new-head\n','docs/implementation.md\ntools/componentizer/test_driver.cpp\n']):
             self.assertEqual(module.coalesced_revision('requested'),'requested')

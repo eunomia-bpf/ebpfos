@@ -92,8 +92,18 @@ def launch(state,revision,evidence):
     for directory in [build,raw,output]:directory.mkdir(parents=True)
     previous=Path(state['raw'])
     inputs=state.get('next_inputs',{})
-    for filename in ['candidate-definition.json.gz','registry.json.gz','registry.serial.log.gz','native-boundary.json.gz']:
+    registration_report=inputs.get('registration_report',state.get('registration_report'))
+    metadata=['candidate-definition.json.gz']
+    if not registration_report:
+        metadata+=['registry.json.gz','registry.serial.log.gz','native-boundary.json.gz']
+    for filename in metadata:
         (raw/filename).symlink_to(Path(inputs.get(filename,previous/filename)).resolve())
+    if registration_report:
+        # A retained RT execution may supply live registration evidence after
+        # its raw boot log was retired. Cite that evidence explicitly rather
+        # than relabelling an older guest's registry or inventing a serial log.
+        packed(raw/'registration-evidence.json.gz',dict(report=registration_report,
+            source='published RT KVM execution; no new registration boot'))
     image=Path(inputs.get('image',state['image'])).resolve(strict=True)
     image_view=build/'image';image_view.symlink_to(image)
     carry_native_inline(previous,build/'sched',raw,image)
@@ -109,17 +119,20 @@ def launch(state,revision,evidence):
         baseline=next(row for row in csv.DictReader(stream) if row['module']=='kernel/sched')
     rows=[dict(metric=key,value=value) for key,value in dict(compiler=revision,image=image_sha,
         baseline_compiled=baseline['compiled'],baseline_own_body=baseline['own_body_admitted'],
-        baseline_closure=baseline['closure_complete'],registry_source=str((raw/'registry.json.gz').resolve()),functions=827,compiled='pending',own_body='pending',
+        baseline_closure=baseline['closure_complete'],registry_source=registration_report or str((raw/'registry.json.gz').resolve()),functions=827,compiled='pending',own_body='pending',
         closure='pending',compile_workers=compile_jobs,load_preparation_workers=load_jobs,canonical_inputs_copied=0).items()]
     with (output/'setup.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=['metric','value'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
-    (output/'setup.md').write_text(f'''# Scheduler compiler follow-up\n\nAll827 scheduler originals are selected on committed compiler `{revision}`, using registered image `{image_sha}` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [{Path(state['output']).name}](../{Path(state['output']).name}/analysis.md).\n\nThis follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.\n\nRaw: `results/{name}/`. Native registry metadata reuses the measured bootstrap at `{(raw/'registry.json.gz').resolve()}`; no fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.\n''')
+    registration_evidence=(f'Native registration evidence is the published RT KVM report `{registration_report}`; its retired raw serial log is not reconstructed.'
+        if registration_report else f'Native registry metadata reuses the measured bootstrap at `{(raw/"registry.json.gz").resolve()}`.')
+    (output/'setup.md').write_text(f'''# Scheduler compiler follow-up\n\nAll827 scheduler originals are selected on committed compiler `{revision}`, using registered image `{image_sha}` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [{Path(state['output']).name}](../{Path(state['output']).name}/analysis.md).\n\nThis follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.\n\nRaw: `results/{name}/`. {registration_evidence} No fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.\n''')
     next_state=dict(state,name=name,build=str(build),raw=str(raw),output=str(output),revision=revision,
                     compile_jobs=compile_jobs,load_jobs=load_jobs,
                     previous_output=state['output'],previous_raw=state['raw'],image=str(image_view),
                     definition=definition,image_sha256=image_sha,
                     provider_image=inputs.get('provider_image',state.get('provider_image',str(image))))
     next_state.pop('next_inputs',None)
+    if registration_report:next_state['registration_report']=registration_report
     packed(raw/'setup.json.gz',next_state)
     argv=['python3','-P',str(parent),'--build',str(build),'--raw',str(raw),'--output',str(output),
         '--kernel-build',str(image_view),'--native-set',definition,'--definition-json',str(raw/'candidate-definition.json.gz'),

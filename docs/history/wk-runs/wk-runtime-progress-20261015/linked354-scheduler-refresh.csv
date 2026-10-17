@@ -1,0 +1,17 @@
+metric,value
+active_run,wk-sched-compiler-refresh-20261017T022753Z
+active_image,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+queued_image,744cbbde93f4aa23e68960e77de5e4b9da82794db8e2233d842b375da2724942
+queued_registered_interfaces,8517
+queued_compiler_metadata_entries,8252
+old_compiler_metadata_entries,8194
+old_registered_interfaces,8459
+added_compiler_entries,58
+added_registered_interfaces,58
+new_scheduler_runs_now,0
+observer_pid,2341503
+configuration,unchanged; inherited matching kernel configuration
+limits,unchanged; historical2048-subprogram cap disclosed
+registration_report,/workspaces/repository/experiments/rt-live/native-arrivals-analysis.md
+canonical_image_copies,0
+readback_controls_passed,17
