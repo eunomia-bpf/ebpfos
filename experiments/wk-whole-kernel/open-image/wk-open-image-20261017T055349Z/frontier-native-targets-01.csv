@@ -15,6 +15,7 @@ __accumulate_pelt_segments,4,P
 __intel_pmu_enable_all,4,P
 do_trap,4,P
 intel_pmu_disable_bts,4,P
+memunmap,4,P
 perf_aux_output_begin,4,P
 __die_body,3,P
 __die_header,3,P
@@ -68,6 +69,7 @@ find_lock_later_rq,2,P
 fixup_vdso_exception,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
+handle_level_irq,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 kstrtobool,2,P
@@ -104,6 +106,8 @@ warn_bad_vsyscall,2,P
 __amd_pmu_enable_all,1,P
 __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
+__do_trace_irq_work_entry,1,P
+__do_trace_irq_work_exit,1,P
 __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
 __e820__range_update,1,P
@@ -130,6 +134,7 @@ amd_pmu_lbr_reset,1,P
 apply_alternatives,1,P
 arch_cpu_idle_prepare,1,P
 arch_exit_to_user_mode_prepare,1,P
+boot_params_ksysfs_init,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
@@ -143,8 +148,11 @@ cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 copy_bootdata,1,P
 cpudl_find,1,P
+create_setup_data_node,1,P
+create_setup_data_nodes,1,P
 dattrs_equal,1,P
 decode_branch_type,1,P
+disable_8259A_irq,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -159,6 +167,7 @@ early_initrdmem,1,P
 effective_cpu_util,1,P
 enqueue_pushable_dl_task,1,P
 find_lock_lowest_rq,1,P
+find_oprom,1,P
 fixup_ht_bug,1,P
 force_exit_sig,1,P
 fpu__exception_code,1,P
@@ -167,6 +176,8 @@ free_excl_cntrs,1,P
 get_data_src,1,P
 get_option,1,P
 get_params,1,P
+get_setup_data_paddr,1,P
+get_setup_data_total_num,1,P
 get_si_code,1,P
 handle_bug,1,P
 handle_invalid_op,1,P
@@ -176,6 +187,7 @@ hpet_enable,1,P
 hsw_hw_config,1,P
 icl_get_event_constraints,1,P
 in_task_stack,1,P
+init_bsp_APIC,1,P
 init_hw_perf_events,1,P
 init_idle,1,P
 init_rmdir,1,P
@@ -213,6 +225,8 @@ knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
 lnl_latency_data,1,P
+mask_and_ack_8259A,1,P
+match_id,1,P
 memblock_free,1,P
 msr_event_start,1,P
 msr_init,1,P
@@ -222,6 +236,7 @@ nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
+parse_memmap_one,1,P
 pci_serr_error,1,P
 pebs_update_adaptive_cfg,1,P
 perf_allow_kernel,1,P
@@ -252,9 +267,13 @@ pt_init,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 read_cr0,1,P
+register_syscore,1,P
+romchecksum,1,P
+romsignature,1,P
 rt_task_fits_capacity,1,P
 rto_push_irq_work_func,1,P
 run_crash_ipi_callback,1,P
+sbf_init,1,P
 sched_clock_init_late,1,P
 sched_init_debug,1,P
 sched_init_domains,1,P
