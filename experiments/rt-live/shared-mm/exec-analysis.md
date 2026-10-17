@@ -125,3 +125,5 @@ final and historical extraction,and nine complete guest observations. Both
 pass full CRC readback. Shared SDK,images and earlier source replay archives
 remain inputs. Completed owned build/raw copies retire after this analysis
 and extracts are pushed;two reusable RT build roots stay below3GiB.
+
+After `ceea76ec5` was pushed,[retirement](exec-data/retirement.csv) removed 995 completed files/26,411,008 allocated bytes across seven owned build/raw/preparation paths. Raw directory citations above are historical. All7,005 canonical cohort/repair object-authority-final-IR references,both manifests,runtime quarantine,both image pairs,and six component/exec replay archives remain hash-identical. Compact observations reproduce26 functional CSVs byte-for-byte,keeping initial and checked scope distinct. [Readback](exec-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
