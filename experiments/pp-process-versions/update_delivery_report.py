@@ -4,10 +4,10 @@ import argparse,csv,gzip,io,json,subprocess,sys
 from collections import Counter
 from pathlib import Path
 
-def report(run,out):
+def report(run,out,stages=('before','after')):
  run=Path(run);out=Path(out);out.mkdir(parents=True,exist_ok=True)
  tables={n:[]for n in ['cases','pending','effect-results','objects','methods','constructor-regression','outcomes']};oracles={}
- for stage in ['before','after']:
+ for stage in stages:
   # These readers retain their earlier subset scopes. New operation/method
   # totals below come from actual rows,not their historical total columns.
   subprocess.run([sys.executable,Path(__file__).with_name('effect_cancel_report.py'),'--run',run/stage,'--out',out/(stage+'-regression')],check=True,capture_output=True)
@@ -20,7 +20,7 @@ def report(run,out):
    programs={int(r[1]):int(r[2])for r in rows if r[0]=='factory-loaded'}
    cases=[r for r in rows if r[0]=='factory-update-delivery'];assert len(cases)==48
    assert {tuple(map(int,r[1:6]))for r in cases}=={(g,p,f,m,a)for g in range(2)for p in range(2)for f in range(2)for m in range(3)for a in range(2)}
-   fresh=stage=='after';buffered={0:[],1:[]};method_oracle=[]
+   fresh=stage!='before';buffered={0:[],1:[]};method_oracle=[]
    for r in rows:
     if r[0]in ['factory-update-result-object','factory-update-result-policy']:buffered[int(r[1])].append(r)
     elif r[0]=='factory-update-delivery':
@@ -69,6 +69,7 @@ def report(run,out):
  for name,rows in tables.items():
   with(out/(name+'.csv')).open('w')as f:c=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');c.writeheader();c.writerows(rows)
   assert(out/(name+'.csv')).stat().st_size<=1000000
- return dict(final_cases=96,final_successful_objects_delivered=32,legacy_objects_unclaimed_before_manual_reap=32,final_persistent_outcomes=160,pending_gate_errors_delivered=48,partial_inverse_errors_delivered=16,failures=0)
+ final=[r for r in tables['outcomes']if r['stage']!='before']
+ return dict(final_cases=sum(r['update_cancellation_cases']for r in final),final_successful_objects_delivered=sum(r['delivered_successful_objects']for r in final),legacy_objects_unclaimed_before_manual_reap=sum(r['unclaimed_before_manual_reap']for r in tables['outcomes']),final_persistent_outcomes=sum(r['total_new_persistent_outcomes']for r in final),pending_gate_errors_delivered=sum(r['pending_errors_delivered']for r in final),partial_inverse_errors_delivered=sum(r['inverse_errors_delivered']for r in final),failures=0)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(report(a.run,a.out)))
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--stages',nargs='+',default=['before','after']);a=p.parse_args();print(json.dumps(report(a.run,a.out,a.stages)))

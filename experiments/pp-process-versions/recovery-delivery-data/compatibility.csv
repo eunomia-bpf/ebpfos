@@ -1,0 +1,8 @@
+obligation,checked_contract,evidence_scope
+representation,owner88/selected40/result8 unchanged;source-rebuilt API only,native layout executable and five C/C++ clients;Linux object layouts unchanged
+synchronization and lock order,deliver under existing cold owner before cancellation;ordinary methods use no owner lock,320 cancelled attempts;selector-only/no-op actual thread futex wait precedes queued cancellation
+ownership and lifetimes,surviving caller retains sink and inverse argument/code leases until recovery finishes,partial inverse/error retains journal;success clears callbacks and closes candidate/backup;all aliases and children released with descriptor balance
+callbacks and effects,retry inverse cursor;never reapply update or replay accepted delivery,64 real alias-graph scenarios;320 exact AuvBC bytes;no global I/O transaction claim
+in-flight calls,cold native recovery can be cancelled;existing compiled methods retain their own leases,deferred/asynchronous failure and success;kernel-worker/IRQ and arbitrary sleeping compiled frames remain open
+migration and rollback,reverse generated16-to24-byte owned work-record layout;restore selector only after inverse,EINVAL then ERANGE then EBADF partial states;successful restore plus idle no-op;not a Linux VMA/file relayout
+ordinary-call cost,native bootstrap cold completion only;four BPF code sections unchanged,zero new timing samples;existing task dispatch/binding overhead unisolated

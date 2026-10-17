@@ -1,0 +1,15 @@
+function,module,previous_PP_cut,status,stage,reason,diagnostic
+bpf_get_attach_cookie_trace,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+bpf_get_attach_cookie_tracing,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+bpf_get_attach_cookie_uprobe_multi,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+bpf_get_func_ip_uprobe_multi,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+bpf_session_is_return,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+bpf_session_cookie,kernel/trace,0,native,emit,native-entry: emitted_native_contract_result,{}
+fetch_store_strlen,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+f_stop,kernel/trace,1,native,emit,native-entry: no_entry_trace_site,{}
+ftrace_event_is_function,kernel/trace,1,native,emit,native-entry: no_entry_trace_site,{}
+p_stop,kernel/trace,1,native,emit,native-entry: no_entry_trace_site,{}
+perf_trace_buf_update,kernel/trace,0,native,emit,native-entry: emitted_native_contract_argument_0,{}
+set_named_trigger_data,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}
+t_stop.8192,kernel/trace,1,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""t_stop.8192"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""t_stop.8192"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+trigger_stop,kernel/trace,0,native,emit,native-entry: no_entry_trace_site,{}

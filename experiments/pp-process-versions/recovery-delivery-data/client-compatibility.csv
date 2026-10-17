@@ -1,0 +1,6 @@
+client,compiler,rc,scope
+creation_worker.c,gcc,0,host syntax;existing owner layout and return-only API retained
+process_updates_worker.c,gcc,0,host syntax;existing owner layout and return-only API retained
+resolve_worker.c,gcc,0,host syntax;existing owner layout and return-only API retained
+factory_worker.c,gcc,0,host syntax;existing owner layout and return-only API retained
+evolve_worker.cpp,clang++-18,0,host syntax;existing owner layout and return-only API retained

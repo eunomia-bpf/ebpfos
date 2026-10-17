@@ -82,7 +82,9 @@ static inline int rt_function_view_lock(struct rt_function_view_process *process
  * After inverse success only selector recovery can remain. Recovery never
  * reapplies the update. With neither pending operation it is an idempotent
  * no-op. The legacy API supplies no inverse and keeps its original contract. */
-static inline int rt_function_view_recover(struct rt_function_view_process *process)
+#define RT_FUNCTION_VIEW_RECOVERY_RESULT_DELIVERY 1
+static inline int rt_function_view_recover_owned(struct rt_function_view_process *process,
+ struct rt_function_view_result *delivery)
 {
  int previous_cancel,result=0;
  if(rt_function_view_lock_owner(process,&previous_cancel))return -1;
@@ -107,8 +109,24 @@ static inline int rt_function_view_recover(struct rt_function_view_process *proc
   }
  }
 done:
+ if(delivery){delivery->value=result;delivery->error=result<0?errno:0;}
  rt_function_view_unlock(process,previous_cancel);
  return result;
+}
+static inline int rt_function_view_recover(struct rt_function_view_process *process)
+{return rt_function_view_recover_owned(process,0);}
+/* The surviving owner learns this recovery attempt's result before cancellation
+ * resumes. A failure leaves unfinished journal entries and any still-pending
+ * inverse leases in the owner; success clears pending recovery, including an
+ * already-idle owner's no-op.
+ * Delivery does not retire the caller's context or undo committed effects.
+ * Sink access and its lifetime follow the same contract as delivered updates;
+ * a lock-acquisition failure leaves it unchanged. */
+static inline int rt_function_view_recover_delivered(struct rt_function_view_process *process,
+ struct rt_function_view_result *delivery)
+{
+ if(!delivery){errno=EINVAL;return -1;}
+ return rt_function_view_recover_owned(process,delivery);
 }
 /* prepare runs under the same writer lock as apply. It may inspect selected
  * and must return a newly owned descriptor, or -1 with errno, without changing

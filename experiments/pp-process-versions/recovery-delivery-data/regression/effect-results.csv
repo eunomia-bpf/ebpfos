@@ -1,0 +1,17 @@
+stage,arm,group,phase,flags,value,errno,actual_partial_inverse_pending,passed
+checked,native,0,0,0,-1,22,1,1
+checked,native,1,0,0,-1,22,1,1
+checked,native,0,0,1,-1,22,1,1
+checked,native,1,0,1,-1,22,1,1
+checked,native,0,1,0,-1,22,1,1
+checked,native,1,1,0,-1,22,1,1
+checked,native,0,1,1,-1,22,1,1
+checked,native,1,1,1,-1,22,1,1
+checked,compiled,0,0,0,-1,22,1,1
+checked,compiled,1,0,0,-1,22,1,1
+checked,compiled,0,0,1,-1,22,1,1
+checked,compiled,1,0,1,-1,22,1,1
+checked,compiled,0,1,0,-1,22,1,1
+checked,compiled,1,1,0,-1,22,1,1
+checked,compiled,0,1,1,-1,22,1,1
+checked,compiled,1,1,1,-1,22,1,1

@@ -90,7 +90,9 @@ def report(run, out):
         # All old policy observations still carry the actual program for this view.
         old_counts = Counter()
         for r in rows:
-            if r[0].startswith(('factory-effect-', 'factory-restore-', 'factory-pending-', 'factory-recovery-', 'factory-success-', 'factory-rollback-')) and r[0].endswith('-policy'):
+            if r[0] in ['factory-effect-restored-policy', 'factory-effect-pending-policy',
+                        'factory-pending-policy', 'factory-recovery-policy',
+                        'factory-success-policy', 'factory-rollback-policy']:
                 g, p, f, role, version, program, shared = map(int, r[1:8])
                 method, result = r[8], int(r[9])
                 assert program == (programs[version] if arm == 'compiled' else 0)
