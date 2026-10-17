@@ -80,3 +80,6 @@ product admission gate.
 - [Offline cache validity](offline-cache-validity.md).
 - [New stock loads versus changed objects](new-stock-loads-versus-changed-objects.md).
 - [Performance attribution](performance-attribution.md).
+
+
+The [October17 agent-loop extract](../../experiments/eval/agent-evolution/analysis.md) recurs with heterogeneous decision schemas:the pilot has single-window `baseline_ns/candidate_ns`,whereas paired rounds have `baseline_median_ns/candidate_median_ns`. A writer taking only the first record's fields refuses the later rows. Retain their union without relabeling single windows as medians;the corrected reader independently recomputes the paired medians and includes the resource-budget rollback separately. The first schema failure stays compressed in the cited raw run;no KVM or timing result changes.

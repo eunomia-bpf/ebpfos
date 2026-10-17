@@ -1,0 +1,6 @@
+question,result,limit
+coverage,1 ordinary memory predicate;2 concurrent processes;1 selected,whole-image linked2145 remains a separate RT cohort
+overhead,current-task helper plus typed TGID load and branch;whole mprotect-pair distributions extracted,isolated per-call router/binding price remains unmeasured
+switching,three original/candidate rounds;actual entry jumps and native restoration match,bounded process lifetime;restore before PID1 changes executable
+safety,faulty body refuses;all primary checks and32 COW checks pass,no proof of arbitrary shared-state interleavings or reversing completed memory effects
+usefulness,86.21% selected median pair reduction;candidate kept,three windows per version in one compiled guest;no general speedup or confidence interval

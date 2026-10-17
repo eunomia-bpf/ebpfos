@@ -1,3 +1,5 @@
+Current [chosen-process agent-evolution loop](agent-evolution/analysis.md): one ordinary memory predicate without an extension hook, two live processes, a measured keep decision and a resource-budget rollback. Three evaluation boots (native oracle, paired candidate, resource control) retain960,000 mprotect pairs and48 COW checks, plus three earlier diagnostics. This experimental TGID router adds a helper/typed load/branch;general process routing and isolated per-call cost remain open. Whole-image in-place count remains2,145 in its separate RT cohort. [Five research questions](agent-evolution/research-questions.csv). Coverage epochs now run at most twice daily.
+
 Current [2,140-function coherent runtime readback](linked2140/analysis.md) observes15 sampled real entries across waves and retains per-call-cost and policy-usefulness gaps explicitly. Both switched KVM arms restore2,140;all125,218 entry-byte checks match. The earlier339-function crypto-policy experiment separately completes all five research questions. [Current counts/scopes](linked2140/counts.csv).
 
 # Evaluation, 2026-10-17

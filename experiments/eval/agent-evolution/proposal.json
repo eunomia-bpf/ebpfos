@@ -1,0 +1,12 @@
+{
+  "component": "mm/vma.c:is_mergeable_anon_vma",
+  "baseline": "unmodified complete-C source output retained in EV39",
+  "change": "defer populated anonymous-VMA merges in a small single-user address space, for the selected held process only",
+  "source_patch": "experiments/eval/usefulness/single-user-merge.patch",
+  "selection": "experimental typed current-task TGID router; selected PID1 held until native restoration",
+  "objective": "at least 5% lower median mprotect-pair time over three windows, unchanged bytes/COW, control process remains original",
+  "region_vma_budget": 4,
+  "on_failed_verification": "do not publish",
+  "on_failed_measurement": "restore original routed body",
+  "on_keep": "observe one additional window, then restore native before teardown"
+}

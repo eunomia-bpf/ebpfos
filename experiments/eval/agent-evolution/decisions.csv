@@ -1,0 +1,5 @@
+arm,selected_pid,baseline_ns,candidate_ns,keep,reason,baseline_median_ns,candidate_median_ns,vma_budget,observed_vmas
+pid1,1,84866175,19204053,1,bounded mprotect objective with unchanged output,,,,
+native-oracle,1,,,0,bounded mprotect objective; VMA budget4; unchanged output,126719930,132208423,,
+compiled-paired,1,,,1,bounded mprotect objective; VMA budget4; unchanged output,120336430,16599008,,
+resource-budget,1,,,0,bounded mprotect objective; unchanged output,108905534,17120237,2,3

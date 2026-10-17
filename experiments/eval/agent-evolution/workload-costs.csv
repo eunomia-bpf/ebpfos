@@ -1,0 +1,25 @@
+arm,process,phase,windows,median_ns_per_mprotect_pair,minimum_ns_per_pair,maximum_ns_per_pair,scope
+native-oracle,selected,N,1,8708.7228,8708.7228,8708.7228,whole syscall pair; not a kernel-function per-call price
+native-oracle,selected,B,3,6335.9965,6297.97965,6646.3454,whole syscall pair; not a kernel-function per-call price
+native-oracle,selected,P,3,6610.42115,6037.4404,7092.74185,whole syscall pair; not a kernel-function per-call price
+native-oracle,selected,R,1,6404.55805,6404.55805,6404.55805,whole syscall pair; not a kernel-function per-call price
+native-oracle,control,N,1,7640.52855,7640.52855,7640.52855,whole syscall pair; not a kernel-function per-call price
+native-oracle,control,B,3,6321.9182,5151.79165,6403.914,whole syscall pair; not a kernel-function per-call price
+native-oracle,control,P,3,6581.8695,5044.47925,7177.95925,whole syscall pair; not a kernel-function per-call price
+native-oracle,control,R,1,7011.14855,7011.14855,7011.14855,whole syscall pair; not a kernel-function per-call price
+compiled-paired,selected,N,1,9038.5428,9038.5428,9038.5428,whole syscall pair; not a kernel-function per-call price
+compiled-paired,selected,B,3,6016.8215,5786.04965,6434.7923,whole syscall pair; not a kernel-function per-call price
+compiled-paired,selected,P,3,829.9504,769.5266,1081.11315,whole syscall pair; not a kernel-function per-call price
+compiled-paired,selected,K,1,720.0786,720.0786,720.0786,whole syscall pair; not a kernel-function per-call price
+compiled-paired,control,N,1,6712.9431,6712.9431,6712.9431,whole syscall pair; not a kernel-function per-call price
+compiled-paired,control,B,3,5003.9578,3207.08715,5760.27915,whole syscall pair; not a kernel-function per-call price
+compiled-paired,control,P,3,2531.62855,2103.41455,2622.85995,whole syscall pair; not a kernel-function per-call price
+compiled-paired,control,K,1,2335.75395,2335.75395,2335.75395,whole syscall pair; not a kernel-function per-call price
+resource-budget,selected,N,1,7642.5831,7642.5831,7642.5831,whole syscall pair; not a kernel-function per-call price
+resource-budget,selected,B,3,5445.2767,5229.22115,5699.6001,whole syscall pair; not a kernel-function per-call price
+resource-budget,selected,P,3,856.01185,770.29635,864.05755,whole syscall pair; not a kernel-function per-call price
+resource-budget,selected,R,1,4747.26905,4747.26905,4747.26905,whole syscall pair; not a kernel-function per-call price
+resource-budget,control,N,1,8213.78185,8213.78185,8213.78185,whole syscall pair; not a kernel-function per-call price
+resource-budget,control,B,3,5107.76335,4086.1707,6093.3417,whole syscall pair; not a kernel-function per-call price
+resource-budget,control,P,3,2600.50075,2335.1761,4195.50425,whole syscall pair; not a kernel-function per-call price
+resource-budget,control,R,1,4950.7742,4950.7742,4950.7742,whole syscall pair; not a kernel-function per-call price

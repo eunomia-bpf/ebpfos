@@ -1,0 +1,7 @@
+arm,controller_rc,role,credit
+two-process,7,earlier diagnostic,False
+task-field,9,earlier diagnostic,False
+pid1,0,earlier diagnostic,False
+native-oracle,0,primary,True
+compiled-paired,0,primary,True
+resource-budget,0,decision control,False

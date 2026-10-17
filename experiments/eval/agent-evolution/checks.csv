@@ -1,0 +1,291 @@
+arm,check,actual,expected,passed
+two-process,same compiled export ID,35,35,1
+two-process,open checked component,-95,0,0
+task-field,same compiled export ID,35,35,1
+task-field,open checked component,0,0,1
+task-field,read native entry,0,0,1
+task-field,actual faulty body refuses,1,1,1
+pid1,same compiled export ID,35,35,1
+pid1,open checked component,0,0,1
+pid1,read native entry,0,0,1
+pid1,actual faulty body refuses,1,1,1
+pid1,separate control process,1,1,1
+pid1,send measurement,1,1,1
+pid1,worker output,0,0,1
+pid1,same held process,1,1,1
+pid1,read measurement,40,40,1
+pid1,worker output,0,0,1
+pid1,same held process,55,55,1
+pid1,selected process baseline layout,1,1,1
+pid1,untargeted process remains baseline,1,1,1
+pid1,unchanged routed body,0,0,1
+pid1,entry target,1,1,1
+pid1,send measurement,1,1,1
+pid1,worker output,0,0,1
+pid1,same held process,1,1,1
+pid1,read measurement,40,40,1
+pid1,worker output,0,0,1
+pid1,same held process,55,55,1
+pid1,selected process baseline layout,1,1,1
+pid1,untargeted process remains baseline,1,1,1
+pid1,candidate for selected process,0,0,1
+pid1,entry target,1,1,1
+pid1,send measurement,1,1,1
+pid1,worker output,0,0,1
+pid1,same held process,1,1,1
+pid1,read measurement,40,40,1
+pid1,worker output,0,0,1
+pid1,same held process,55,55,1
+pid1,selected process candidate layout,3,3,1
+pid1,untargeted process remains baseline,1,1,1
+pid1,send measurement,1,1,1
+pid1,worker output,0,0,1
+pid1,same held process,1,1,1
+pid1,read measurement,40,40,1
+pid1,worker output,0,0,1
+pid1,same held process,55,55,1
+pid1,selected process candidate layout,3,3,1
+pid1,untargeted process remains baseline,1,1,1
+pid1,restore native before process exit,0,0,1
+pid1,restored entry bytes,1,1,1
+pid1,selected mapping released,0,0,1
+pid1,worker clean exit,0,0,1
+native-oracle,separate control process,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,send measurement,1,1,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,1,1,1
+native-oracle,read measurement,40,40,1
+native-oracle,worker output,0,0,1
+native-oracle,same held process,55,55,1
+native-oracle,selected process baseline layout,1,1,1
+native-oracle,untargeted process remains baseline,1,1,1
+native-oracle,selected mapping released,0,0,1
+native-oracle,worker clean exit,0,0,1
+compiled-paired,same compiled export ID,35,35,1
+compiled-paired,open checked component,0,0,1
+compiled-paired,read native entry,0,0,1
+compiled-paired,actual faulty body refuses,1,1,1
+compiled-paired,separate control process,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process baseline layout,1,1,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,unchanged routed body,0,0,1
+compiled-paired,entry target,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process baseline layout,1,1,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,candidate for selected process,0,0,1
+compiled-paired,entry target,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process candidate layout,3,3,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,unchanged routed body,0,0,1
+compiled-paired,entry target,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process baseline layout,1,1,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,candidate for selected process,0,0,1
+compiled-paired,entry target,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process candidate layout,3,3,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,unchanged routed body,0,0,1
+compiled-paired,entry target,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process baseline layout,1,1,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,candidate for selected process,0,0,1
+compiled-paired,entry target,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process candidate layout,3,3,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,send measurement,1,1,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,1,1,1
+compiled-paired,read measurement,40,40,1
+compiled-paired,worker output,0,0,1
+compiled-paired,same held process,55,55,1
+compiled-paired,selected process candidate layout,3,3,1
+compiled-paired,untargeted process remains baseline,1,1,1
+compiled-paired,restore native before process exit,0,0,1
+compiled-paired,restored entry bytes,1,1,1
+compiled-paired,selected mapping released,0,0,1
+compiled-paired,worker clean exit,0,0,1
+resource-budget,same compiled export ID,35,35,1
+resource-budget,open checked component,0,0,1
+resource-budget,read native entry,0,0,1
+resource-budget,actual faulty body refuses,1,1,1
+resource-budget,separate control process,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process baseline layout,1,1,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,unchanged routed body,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process baseline layout,1,1,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,candidate for selected process,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process candidate layout,3,3,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,unchanged routed body,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process baseline layout,1,1,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,candidate for selected process,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process candidate layout,3,3,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,unchanged routed body,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process baseline layout,1,1,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,candidate for selected process,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process candidate layout,3,3,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,rollback measured candidate,0,0,1
+resource-budget,entry target,1,1,1
+resource-budget,send measurement,1,1,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,1,1,1
+resource-budget,read measurement,40,40,1
+resource-budget,worker output,0,0,1
+resource-budget,same held process,55,55,1
+resource-budget,selected process baseline layout,1,1,1
+resource-budget,untargeted process remains baseline,1,1,1
+resource-budget,restore native before process exit,0,0,1
+resource-budget,restored entry bytes,1,1,1
+resource-budget,selected mapping released,0,0,1
+resource-budget,worker clean exit,0,0,1
