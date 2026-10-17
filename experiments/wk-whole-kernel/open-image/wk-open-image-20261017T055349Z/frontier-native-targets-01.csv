@@ -1,6 +1,6 @@
 callee,measured_roots_refused,owner
-irqentry_enter,13,P
-irqentry_exit,13,P
+irqentry_enter,14,P
+irqentry_exit,14,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 on_each_cpu_cond_mask,8,P
@@ -35,6 +35,7 @@ copy_uabi_to_xstate,3,P
 cpudl_clear,3,P
 cpudl_set,3,P
 cpupri_find_fitness,3,P
+crash_nmi_callback,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
 fpu_sync_fpstate,3,P
@@ -59,10 +60,13 @@ sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 vt8237_force_enable_hpet,3,P
 x86_event_sysfs_show,3,P
+x86_match_cpu,3,P
 x86_perf_event_update,3,P
 xstate_calculate_size,3,P
 __bitmap_weight,2,P
 __bts_event_start,2,P
+__do_trace_reschedule_entry,2,P
+__do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __migrate_task,2,P
@@ -101,6 +105,7 @@ fpstate_reset,2,P
 freq_invariance_enable,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
+get_option,2,P
 glc_get_event_constraints,2,P
 handle_level_irq,2,P
 intel_collect_cpu_info,2,P
@@ -144,12 +149,13 @@ user_single_step_report,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
-x86_match_cpu,2,P
 x86_read_arch_cap_msr,2,P
 xfeature_get_offset,2,P
 __amd_pmu_enable_all,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
+__do_trace_call_function_entry,1,P
+__do_trace_call_function_exit,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
@@ -178,6 +184,7 @@ account_guest_time,1,P
 account_system_time,1,P
 acpi_locate_initial_tables,1,P
 acpi_nvs_register,1,P
+acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_reserve_initial_tables,1,P
 add_rtc_cmos,1,P
 adl_hw_config,1,P
@@ -187,6 +194,7 @@ amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
 apic_needs_pit,1,P
+apic_send_IPI_allbutself,1,P
 apic_smt_update,1,P
 append_e820_table,1,P
 apply_alternatives,1,P
@@ -225,6 +233,8 @@ cpudl_find,1,P
 cpufreq_quick_get,1,P
 cpufreq_register_notifier,1,P
 cpufreq_register_tsc_scaling,1,P
+cpuhp_smt_disable,1,P
+cpuhp_smt_enable,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 cyc2ns_init_boot_cpu,1,P
@@ -254,6 +264,7 @@ early_memremap,1,P
 early_parse_cmdline,1,P
 effective_cpu_util,1,P
 enqueue_pushable_dl_task,1,P
+ffh_cstate_init,1,P
 find_blobs_in_containers,1,P
 find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
@@ -268,7 +279,6 @@ free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
 get_cpu_address_sizes,1,P
 get_data_src,1,P
-get_option,1,P
 get_params,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
@@ -280,6 +290,7 @@ handle_bug,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
 housekeeping_setup,1,P
+hpet_disable,1,P
 hpet_enable,1,P
 hsw_hw_config,1,P
 icl_get_event_constraints,1,P
@@ -346,8 +357,10 @@ mp_unmap_irq,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
+mwait_play_dead,1,P
 native_calibrate_cpu,1,P
 native_calibrate_cpu_early,1,P
+native_kick_ap,1,P
 native_sched_clock_from_tsc,1,P
 nmi_handle,1,P
 not_visible,1,P
@@ -412,6 +425,7 @@ sched_init_domains,1,P
 sched_init_granularity,1,P
 sched_setaffinity,1,P
 send_sigtrap,1,P
+set_cpu_online,1,P
 set_cyc2ns_scale,1,P
 set_preempt_buddy,1,P
 setup_APIC_eilvt,1,P
@@ -440,6 +454,8 @@ topology_get_logical_id,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
+trace_reschedule_entry,1,P
+trace_reschedule_exit,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 umwait_cpu_offline,1,P
@@ -452,6 +468,7 @@ update_tfa_sched,1,P
 uprobe_get_trap_addr,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
+work_on_cpu_key,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
 x64_sys_call,1,P

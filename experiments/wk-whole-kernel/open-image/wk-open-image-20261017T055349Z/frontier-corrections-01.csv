@@ -469,3 +469,20 @@ cpc_read_ffh,1855,native-boundary,native-boundary: outside original function lac
 cpc_write_ffh,1856,native-boundary,native-boundary: outside original function lacks a checked native binding,__wrmsr_safe_on_cpu;rdmsr_safe_on_cpu;smp_call_function_single
 alloc_pgt_page,1864,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_alloc_try_nid
 free_pgt_page,1865,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_free
+acpi_processor_ffh_play_dead,1868,native-boundary,native-boundary: outside original function lacks a checked native binding,mwait_play_dead
+acpi_processor_ffh_cstate_probe,1869,"native-boundary: native inline get_current in acpi_processor_ffh_cstate_probe: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,acpi_processor_ffh_cstate_probe_cpu;work_on_cpu_key
+__initstub__kmod_cstate__223_249_ffh_cstate_init3,1872,native-boundary,native-boundary: outside original function lacks a checked native binding,ffh_cstate_init
+native_machine_shutdown,1877,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,hpet_disable
+nmi_shootdown_cpus,1887,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,apic_send_IPI_allbutself;crash_nmi_callback
+run_crash_ipi_callback,1889,native-boundary,native-boundary: outside original function lacks a checked native binding,crash_nmi_callback
+nmi_panic_self_stop,1890,native-boundary,native-boundary: outside original function lacks a checked native binding,crash_nmi_callback
+arch_cpu_rescan_dead_smt_siblings,1894,native-boundary,native-boundary: outside original function lacks a checked native binding,cpuhp_smt_disable;cpuhp_smt_enable
+sysvec_reschedule_ipi,1898,"native-boundary: native inline __preempt_count_add in sysvec_reschedule_ipi: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,irqentry_enter;irqentry_exit;trace_reschedule_entry;trace_reschedule_exit
+trace_reschedule_entry,1899,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_reschedule_entry
+trace_reschedule_exit,1900,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_reschedule_exit
+fred_sysvec_reschedule_ipi,1903,native-boundary: native inline __preempt_count_add in fred_sysvec_reschedule_ipi: refused frame: non-scalar,native-boundary: outside original function lacks a checked native binding,__do_trace_reschedule_entry;__do_trace_reschedule_exit
+__sysvec_call_function,1905,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_call_function_entry;__do_trace_call_function_exit
+cpu_init_udelay,1914,native-boundary,native-boundary: outside original function lacks a checked native binding,get_option
+set_cpu_sibling_map,1917,"native-boundary: native inline variable__ffs in set_cpu_sibling_map: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,x86_match_cpu
+start_secondary,1922,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,set_cpu_online
+arch_cpuhp_cleanup_kick_cpu,1923,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,native_kick_ap

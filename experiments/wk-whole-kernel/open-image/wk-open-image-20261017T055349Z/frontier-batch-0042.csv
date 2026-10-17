@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1866,ffh_cstate_exit,1,rejected,-22,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,8,8,V
+1867,acpi_processor_power_init_bm_check,1,admitted,0,,,,
+1868,acpi_processor_ffh_play_dead,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1869,acpi_processor_ffh_cstate_probe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1870,acpi_processor_ffh_cstate_probe_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1871,acpi_processor_ffh_cstate_enter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1872,__initstub__kmod_cstate__223_249_ffh_cstate_init3,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1873,ffh_cstate_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,20,20,V
+1874,machine_real_restart,0,not_compiled,,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,,,P
+1875,__initstub__kmod_reboot__453_520_reboot_init1,1,admitted,0,,,,
+1876,mach_reboot_fixups,1,admitted,0,,,,
+1877,native_machine_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1878,machine_power_off,1,admitted,0,,,,
+1879,native_machine_restart,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1880,native_machine_halt,1,not_checked,-22,instruction: last insn is not an exit or jmp,,,U
+1881,native_machine_power_off,1,rejected,-13,other: # pointer |= pointer prohibited,9,9,V
+1882,native_machine_emergency_restart,0,not_compiled,,assembly: opcode=INT3; memory instruction requires its lowering: INT3,,,P
+1883,machine_shutdown,1,admitted,0,,,,
+1884,machine_emergency_restart,1,admitted,0,,,,
+1885,machine_restart,1,admitted,0,,,,
+1886,machine_halt,1,admitted,0,,,,
+1887,nmi_shootdown_cpus,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1888,crash_nmi_callback,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1889,run_crash_ipi_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1890,nmi_panic_self_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1891,nonmi_ipi_setup,1,admitted,0,,,,
+1892,native_stop_other_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1893,smp_stop_nmi_callback,1,admitted,0,,,,
+1894,arch_cpu_rescan_dead_smt_siblings,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1895,sysvec_reboot,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+1896,__sysvec_reboot,1,admitted,0,,,,
+1897,fred_sysvec_reboot,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+1898,sysvec_reschedule_ipi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1899,trace_reschedule_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1900,trace_reschedule_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1901,__do_trace_reschedule_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1902,__do_trace_reschedule_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1903,fred_sysvec_reschedule_ipi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1904,sysvec_call_function,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+1905,__sysvec_call_function,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1906,__do_trace_call_function_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1907,__do_trace_call_function_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1908,fred_sysvec_call_function,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1909,sysvec_call_function_single,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+1910,__sysvec_call_function_single,1,admitted,0,,,,
+1911,__do_trace_call_function_single_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1912,__do_trace_call_function_single_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1913,fred_sysvec_call_function_single,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1914,cpu_init_udelay,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1915,cpu_clustergroup_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),12,12,V
+1916,arch_update_cpu_topology,1,admitted,0,,,,
+1917,set_cpu_sibling_map,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1918,match_smt,1,admitted,0,,,,
+1919,cpu_coregroup_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),12,12,V
+1920,common_cpu_up,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,5,V
+1921,native_kick_ap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1922,start_secondary,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1923,arch_cpuhp_cleanup_kick_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1924,ap_starting,1,admitted,0,,,,
+1925,ap_calibrate_delay,1,admitted,0,,,,
+1926,arch_cpuhp_kick_ap_alive,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+1927,arch_cpuhp_cleanup_dead_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1928,arch_cpuhp_sync_state_poll,1,admitted,0,,,,
+1929,arch_disable_smp_support,1,admitted,0,,,,
