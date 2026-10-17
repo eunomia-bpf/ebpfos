@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+8584,__x64_sys_bpf,0,not_compiled,,native-boundary,,V
+8585,bpf_sys_bpf,0,not_compiled,,native-boundary,,V
+8586,bpf_sys_close,0,not_compiled,,native-boundary,,V
+8587,bpf_kallsyms_lookup_name,0,not_compiled,,"native-boundary: native inline get_current in bpf_kallsyms_lookup_name: refused frame: non-scalar, computat",,V
+8588,ebpfos_btf_struct_access,0,not_compiled,,codegen: unsupported argument ABI,,V
+8589,syscall_prog_func_proto,0,not_compiled,,native-boundary,,V
+8590,syscall_prog_is_valid_access,1,admitted,0,,,
+8591,bpf_subprog_is_global,1,admitted,0,,,
+8592,bpf_mark_subprog_exc_cb,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,13,V
+8593,bpf_is_sync_callback_calling_insn,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8594,bpf_is_async_callback_calling_insn,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8595,bpf_is_may_goto_insn,1,admitted,0,,,
+8596,bpf_clear_jmp_history,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,V
+8597,bpf_free_verifier_state,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8598,free_func_state,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+8599,bpf_copy_verifier_state,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8600,copy_array,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8601,bpf_explored_state,1,admitted,0,,,
+8602,bpf_free_backedges,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8603,bpf_mark_reg_unknown_imprecise,1,admitted,0,,,
+8604,bpf_mark_reg_not_init,1,admitted,0,,,
+8605,bpf_find_containing_subprog,1,admitted,0,,,
+8606,bpf_find_subprog,0,not_compiled,,native-boundary,,V
+8607,bpf_get_kfunc_addr,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,457,U
+8608,kfunc_desc_cmp_by_id_off,1,admitted,0,,,
+8609,bpf_free_kfunc_btf_tab,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",14,V
+8610,bpf_add_kfunc_call,0,not_compiled,,native-boundary,,V
+8611,bpf_add_kfunc_desc,0,not_compiled,,codegen: unsupported argument ABI,,V
+8612,verbose,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+8613,fetch_kfunc_meta,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+8614,find_kfunc_desc_btf,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8615,bpf_prog_has_kfunc_call,1,admitted,0,,,
+8616,bpf_prog_has_kop_call,1,admitted,0,,,
+8617,bpf_prog_kop_requirements,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8618,bpf_is_reg64,1,admitted,0,,,
+8619,bpf_verbose_insn,0,not_compiled,,native-boundary,,V
+8620,disasm_kfunc_name,0,not_compiled,,native-boundary,,V
+8621,bpf_bt_sync_linked_regs,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",56,V
+8622,mark_chain_precision,0,not_compiled,,native-boundary,,V
+8623,bpf_map_is_rdonly,1,admitted,0,,,
+8624,bpf_map_direct_read,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+8625,bpf_allow_tail_call_in_subprogs,1,admitted,0,,,
+8626,map_set_for_each_callback_args,1,admitted,0,,,
+8627,bpf_get_helper_proto,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,V
+8628,bpf_is_kfunc_pkt_changing,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8629,bpf_is_throw_kfunc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8630,bpf_fetch_kfunc_arg_meta,0,not_compiled,,native-boundary,,V
+8631,bpf_helper_stack_access_bytes,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',24,V
+8632,bpf_kfunc_stack_access_bytes,0,not_compiled,,codegen: unsupported argument ABI,,V
+8633,__is_kfunc_ptr_arg_type,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8634,bpf_verifier_inlines_helper_call,1,admitted,0,,,
+8635,bpf_get_call_summary,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8636,bpf_clear_singular_ids,1,rejected,-13,memory_bounds: access beyond BTF type bounds,122,V
+8637,bpf_prog_ctx_arg_info_init,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',102,V
+8638,bpf_check_attach_target,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8639,check_attach_modify_return,1,not_checked,-22,other: # is not a scalar,,V
+8640,bpf_get_btf_vmlinux,0,not_compiled,,"native-boundary: native inline get_current in bpf_get_btf_vmlinux: refused frame: non-scalar, computational",,V
+8641,bpf_fixup_kfunc_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8642,bpf_dynptr_from_skb_rdonly,1,admitted,0,,,
+8643,bpf_check,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8644,__add_used_map,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8645,__add_used_btf,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8646,add_subprog_and_kfunc,0,not_compiled,,native-boundary,,V
+8647,lower_kop_proof_regions,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
