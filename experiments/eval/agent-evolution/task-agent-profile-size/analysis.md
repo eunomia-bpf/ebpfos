@@ -38,3 +38,5 @@ All2004 checks pass over2967744 completed units including profiles;all12 loaded 
 [retirement host record](retirement.csv) adds no KVM execution.
 
 [retirement-readback host record](retirement-readback.csv) adds no KVM execution.
+
+After pushed analysis/extracts and a final35-table byte-identical replay,the older full raw retired during the [ordinary-import result cleanup](../../../wk-whole-kernel/ordinary-imports/retirement.csv). Its [post-retirement receipt](../../../wk-whole-kernel/ordinary-imports/retirement-readback.csv) reproduces all9 acceptance tables from committed extracts. Latest ready-application/import-repair full raws,six minimal replay inputs and the active census remain. Performance/shift outcomes are unchanged;this is0 new KVM calls,not a new measurement.
