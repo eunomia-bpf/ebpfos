@@ -61,6 +61,7 @@ __e820__range_update,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __raw_xsave_addr,3,P
+__synchronize_irq,3,P
 __wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
 _e820__mapped_any,3,P
@@ -98,6 +99,7 @@ ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 put_mnt_ns,3,P
+remove_proc_subtree,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
 set_user,3,P
@@ -117,6 +119,7 @@ __bitmap_weight,2,P
 __bpf_arch_text_poke,2,P
 __bts_event_start,2,P
 __change_pid,2,P
+__cleanup_nmi,2,P
 __copy_siginfo_from_user,2,P
 __devm_add_action,2,P
 __do_trace_contention_begin,2,P
@@ -127,6 +130,7 @@ __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
 __find_resource_space,2,P
+__free_percpu_irq,2,P
 __init_extra_mapping,2,P
 __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
@@ -167,6 +171,7 @@ cpudl_heapify_up,2,P
 cpuhp_smt_disable,2,P
 cpuhp_smt_enable,2,P
 cr4_update_pce,2,P
+create_percpu_irqaction,2,P
 data_push_tail,2,P
 dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
@@ -276,6 +281,7 @@ task_work_match,2,P
 tasklet_action_common,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
+try_one_irq,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
 unregister_console_locked,2,P
@@ -353,7 +359,6 @@ __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
-__synchronize_irq,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -499,6 +504,7 @@ devm_unregister_sys_off_handler,1,P
 devm_workqueue_release,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
+disable_percpu_irq,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -532,6 +538,7 @@ emit_mov_imm64,1,P
 emit_stx,1,P
 emulate_vsyscall_pf,1,P
 enable_IO_APIC,1,P
+enable_percpu_irq,1,P
 enqueue_pushable_dl_task,1,P
 execdomains_proc_show,1,P
 exit_mmap,1,P
@@ -814,6 +821,7 @@ set_cyc2ns_scale,1,P
 set_fs_pwd,1,P
 set_fs_root,1,P
 set_groups,1,P
+set_irq_wake_real,1,P
 set_is_seen,1,P
 set_is_seen.4661,1,P
 set_max_threads,1,P
