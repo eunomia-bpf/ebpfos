@@ -358,3 +358,13 @@ After7f911d6a4 pushed,144 completed event raw duplicates were removed,688,128
 allocated bytes;both CRC-checked event archives remain hash-identical.
 [Cleanup inventory](data/profile-event-raw-retirement.csv).
 Two reusable RT build roots remain;no whole-image compiler/admission batch ran.
+
+
+After2c2db3ae2 was pushed,the completed confirmation raw directories,command/
+serial/tar duplicates and the entire policy-conflict build subtree were removed:
+154 files,73,416,704 allocated bytes. All17 retained replay-archive/base-input/
+execution-image paths remain hash-identical;all eleven ZIPs pass CRC readback.
+[Final retirement inventory](data/profile-confirm-raw-retirement.csv).
+Expanded raw and temporary build paths above are historical;the frozen replay
+archives retain their exact inputs and outputs. No active reader was removed.
+The two reusable RT roots remain below3GiB each.
