@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-writer-effects-20261017/build.tar.gz,38355406,8237ea242980b3f1af24fd3c3117daf5fc1ff0bc786b36ad4e41b80bf4175b08,5387,6,276712360,every regular and symlink member matches;canonical IR/BTF/images absent

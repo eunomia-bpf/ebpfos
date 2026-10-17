@@ -43,6 +43,17 @@ scalar-field counts; it does not guess a smaller alias set. A missing bound rema
 even if another writer stores a small constant. Initializers participate in
 the maximum. These are writer evidence, not additional accepted field hints.
 
+Opaque call and assembly effects remain writer obligations even when an LLVM
+declaration or call carries `memory(none)` or `memory(read)`. Only an exactly
+bound, retained source body, traversed separately, or LLVM's fixed intrinsic
+definition can discharge that call's value-write obligation. Mutable intrinsic
+attributes cannot override its definition. Lifetime transitions still leave
+phase obligations. The field census and pointer-cell inference share this rule;
+neither an alias guess nor an optimization attribute closes a writer graph.
+The [opaque-writer correction](../../experiments/u-imports/opaque-writer-closure-20261017/analysis.md)
+retains5,348 previously omitted obligations across3,571 original functions,
+including354 obligations in192 scheduler functions. No stronger read follows.
+
 Executable source branches can bound the exact stored SSA value on a
 dominating edge. Signed and unsigned comparisons, conjunctions that are true,
 disjunctions that are false and BPF identity intrinsics retain their actual

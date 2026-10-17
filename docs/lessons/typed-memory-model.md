@@ -1,5 +1,17 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [opaque-writer correction/CSVs](../../experiments/u-imports/opaque-writer-closure-20261017/analysis.md)
+finds a closure shortcut in generated field evidence: read-only ordinary call
+attributes could omit an opaque writer, while the pointer-cell analysis already
+kept ordinary opaque calls unresolved. Three complete host counterexamples
+withdraw six unsupported non-null/scalar-bound candidates; they never promoted
+a read. Share the source-body/intrinsic-definition rule rather than trusting
+mutable call or declaration attributes. The paired complete-source census adds
+5,348 unresolved obligations in3,571 functions (354 in192 scheduler functions),
+retaining every authority row, stored-value observation and existing qualifier.
+These are metadata measurements, with no new KVM or in-place gain; every field
+phase and unknown writer remains an obligation under the existing model.
+
 The [original-caller retention control/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
 finds two source-proof losses: aggregate call-return pointer members were
 ineligible even under an exact source guard, and the native boundary erased

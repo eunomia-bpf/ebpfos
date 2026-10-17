@@ -13,6 +13,7 @@
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
 #include "generated_field_hints.h"
+#include "source_memory_effects.h"
 #include "source_integer_bounds.h"
 #include "image_integer_bounds.h"
 #include "written_object_fields.h"
@@ -1279,9 +1280,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         if(lifetime)effects<<function.getName()<<'\t'<<site<<"\tlifetime_transition\t\t\t\t0\t1\t0\n";
         // Defined callees are traversed separately. A declaration or asm
         // can mutate pointer cells even if its returned value is scalar.
-        if (!call->onlyReadsMemory() &&
-            (!call->getCalledFunction() || call->getCalledFunction()->isDeclaration()) &&
-            !isa<DbgInfoIntrinsic>(instruction)) {
+        if (ebpfos::sourceCallNeedsWriterProof(*call)) {
           auto *callee=call->getCalledFunction();
           openWriter(false,function.getName(),std::to_string(site),
               isa<InlineAsm>(call->getCalledOperand()) ? "unmodeled_assembly" :

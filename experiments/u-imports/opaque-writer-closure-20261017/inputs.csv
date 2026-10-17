@@ -1,0 +1,6 @@
+role,path,bytes,sha256
+prepared-source,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02
+matching-runtime-image,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+scheduler-snapshot,/workspaces/repository/results/u-writer-effects-20261017/scheduler-functions.csv.gz,10114,fc9dc21aeae9b7e6437ba311631236b24835b09d145a3fd3510c0e7e296d4b03
+before-tool,/workspaces/repository/.build/u-writer-effects-20261017/before-fields,2817312,e750097eef6ac5fdd1999c2240c69e5b95dbf10886419c443cfe24c67b6876b5
+after-tool,/workspaces/repository/.build/u-writer-effects-20261017/after-fields,2821656,221e8e48d84256278458a4f1dee7516905ca110455a9e19349f88ca7da7413b2

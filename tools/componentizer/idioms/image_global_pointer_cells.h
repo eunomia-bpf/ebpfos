@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "image_nonnull_arguments.h"
+#include "source_memory_effects.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
@@ -116,26 +117,7 @@ inline bool mayWriteCell(Instruction &instruction,GlobalVariable &cell,
   // memory(none) to waive an opaque machine effect here.
   if (auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm())return false;
   if (auto *call=dyn_cast<CallBase>(&instruction);call && !isa<MemIntrinsic>(call)) {
-    if (isa<DbgInfoIntrinsic>(call))return false;
-    auto *callee=call->getCalledFunction();
-    // These intrinsic semantics contain no memory effect. Function/call-site
-    // optimizer attributes cannot close an external or indirect ordinary call.
-    if (callee && callee->isIntrinsic())switch (callee->getIntrinsicID()) {
-      case Intrinsic::assume: case Intrinsic::ctpop: case Intrinsic::ctlz:
-      case Intrinsic::cttz: case Intrinsic::bswap: case Intrinsic::bitreverse:
-      case Intrinsic::abs: case Intrinsic::fshl: case Intrinsic::fshr:
-      case Intrinsic::sadd_with_overflow: case Intrinsic::uadd_with_overflow:
-      case Intrinsic::ssub_with_overflow: case Intrinsic::usub_with_overflow:
-      case Intrinsic::smul_with_overflow: case Intrinsic::umul_with_overflow:
-      case Intrinsic::smax: case Intrinsic::smin: case Intrinsic::umax: case Intrinsic::umin:
-        return false;
-      default:return true;
-    }
-    // Every defined ordinary callee's instructions are inspected once below.
-    if (callee && !callee->isDeclaration() && !callee->isDeclarationForLinker() &&
-        !callee->isInterposable() && call->getFunctionType()==callee->getFunctionType() &&
-        call->getCallingConv()==callee->getCallingConv() && !call->hasOperandBundles())return false;
-    return true;
+    return sourceCallNeedsWriterProof(*call);
   }
   if (!instruction.mayWriteToMemory())return false;
   const auto &layout=cell.getParent()->getDataLayout();
