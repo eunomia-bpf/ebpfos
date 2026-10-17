@@ -1,0 +1,2 @@
+source_raw,scope,compiled,own,closure,initial_unbounded_extract_bytes,per_function_parts,per_function_rows,all_parts_under_1MB,new_KVM_calls
+/workspaces/repository/results/wk-sched-compiler-refresh-20261017T043830Z,Earlier completed strict-cut metadata only; current new cut pending,814,346,82,9560114,11,827,True,0

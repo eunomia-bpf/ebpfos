@@ -291,6 +291,11 @@ def collect():
 
 SCHEDULER=ROOT/'experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler'
 
+def scheduler_source():
+    # A complete new strict-cut source remains separate from older verdicts.
+    current=ROOT/'experiments/wk-whole-kernel/scheduler-bulk-bindings/gap'
+    return current if (current/'functions.csv').is_file() else SCHEDULER
+
 def latest_runtime_refusals(paths=None):
     """Use the measured run's order, not the study directory's spelling."""
     if paths is None:
@@ -306,9 +311,10 @@ def latest_runtime_refusals(paths=None):
                 selected[name]=row;order[name]=rank
     return selected
 
-def scheduler_gap(data):
-    """Join frozen verdicts to the same current name union used by the headline."""
-    frozen=rows(SCHEDULER/'functions.csv');assert len(frozen)==827
+def scheduler_gap(data,source=None):
+    """Join one explicit complete body cohort to the current linked-name union."""
+    source=Path(source)if source is not None else scheduler_source()
+    frozen=rows(source/'functions.csv');assert len(frozen)==827 and len({r['function']for r in frozen})==827
     names={r['function']for r in data['ledger']}
     rt_source=data['sources'][0]['source_id'];rt={r['function']for r in data['snapshot'][rt_source]['functions']}
     compiled={r['function']for r in frozen if r['compiled']=='1'}
@@ -321,12 +327,12 @@ def scheduler_gap(data):
     counts=dict(compiled_unlinked=len(gap),named_refusals_unlinked=sum(r['own_body_verdict']=='rejected'for r in gap),unchecked_unlinked=sum(r['own_body_verdict']=='not_checked'for r in gap),admitted_unlinked=sum(r['own_body_verdict']=='admitted'for r in gap),RT_scheduler_linked=sum(r['function']in rt for r in frozen),RT_linked_not_compiled_in_this_context=sum(r['function']in rt and r['compiled']!='1'for r in frozen),union_scheduler_linked=sum(r['function']in names for r in frozen),union_linked_compiled_this_context=len(compiled&names),union_linked_not_compiled_this_context=sum(r['function']in names and r['compiled']!='1'for r in frozen),cross_lane_linked_compiled=len(compiled&names-rt))
     assert counts['compiled_unlinked']==sum(counts[k]for k in ['named_refusals_unlinked','unchecked_unlinked','admitted_unlinked'])
     assert len(compiled)==counts['compiled_unlinked']+counts['union_linked_compiled_this_context']
-    return dict(functions=gap,counts=counts,joined=[dict(**r,linked_in_union=r['function']in names,linked_in_RT=r['function']in rt)for r in frozen])
+    return dict(functions=gap,counts=counts,joined=[dict(**r,linked_in_union=r['function']in names,linked_in_RT=r['function']in rt)for r in frozen],source=str(source))
 
 def render_scheduler_gap(data,raw):
-    result=scheduler_gap(data);gap=result['functions'];counts=result['counts'];paths=[]
+    result=scheduler_gap(data);folder=Path(result['source']);gap=result['functions'];counts=result['counts'];paths=[]
     for name,records in [('compiled-unlinked-functions',gap),('link-join',result['joined'])]:
-        p=SCHEDULER/(name+'.csv');write(p,records);paths.append(p)
+        p=folder/(name+'.csv');write(p,records);paths.append(p)
     runtime='runtime: admitted body; no current coherent link receipt'
     groups=defaultdict(list)
     for r in gap:groups[(r.get('runtime_cause')or runtime)if r['own_body_verdict']=='admitted'else r['cause']].append(r)
@@ -336,13 +342,28 @@ def render_scheduler_gap(data,raw):
         selected=groups[cause];owners={(r.get('runtime_owner')or'RT')if r['own_body_verdict']=='admitted'else r['owner']for r in selected}
         classes.append(dict(cause=cause,functions=len(selected),owner='/'.join(sorted(owners))if selected else zero[cause],verdict_scope=json.dumps(dict(Counter(r['own_body_verdict']for r in selected)),sort_keys=True)))
     classes.sort(key=lambda r:(-r['functions'],r['cause']));assert sum(r['functions']for r in classes)==len(gap)
-    p=SCHEDULER/'compiled-unlinked-classes.csv';write(p,classes);paths.append(p)
-    metrics=rows(SCHEDULER/'counts.csv');known={r['metric']for r in metrics}
+    p=folder/'compiled-unlinked-classes.csv';write(p,classes);paths.append(p)
+    metrics=rows(folder/'counts.csv')if(folder/'counts.csv').exists()else[];known={r['metric']for r in metrics}
     for r in metrics:
         if r['metric']in counts:r['value']=counts[r['metric']]
     metrics.extend(dict(metric=k,value=v)for k,v in counts.items()if k not in known)
-    p=SCHEDULER/'counts.csv';write(p,metrics);paths.append(p)
-    p=SCHEDULER/'analysis.md';body=p.read_text()
+    p=folder/'counts.csv';write(p,metrics);paths.append(p)
+    p=folder/'analysis.md'
+    if folder!=SCHEDULER:
+        context=rows(folder/'source-context.csv')[0]
+        text=f"""# Current strict scheduler source joined to checked link receipts
+
+The complete827-function [strict cut](../analysis.md) records{context['compiled']} compiled/{context['own_body_admitted']} own-body admitted/{context['closure_complete']} closure-complete within its declared native boundary. Compiler`{context['compiler']}`,image`{context['image']}`;the [source table](functions.csv) retains actual scoped IDs,causes and PCs. Earlier open-cut verdicts remain in their own directory,unchanged by this join.
+
+**{counts['compiled_unlinked']} compiled functions lack a checked link receipt in the current union:{counts['named_refusals_unlinked']} own-body refusals/{counts['unchecked_unlinked']} not checked/{counts['admitted_unlinked']} own-body admitted.** [Every join](link-join.csv). Links are a union across images and contexts;{counts['union_linked_not_compiled_this_context']} linked scheduler names do not compile in this strict source recipe. Earlier verified bindings are not invalidated by that difference. Latest measured entry refusals retain their source run and may use another image/graph;they identify observed obligations,not an isolated compiler delta or a new same-context result.
+
+| Normalized compiled-gap cause | Functions | Owner |
+|---|---:|---|
+"""+'\n'.join(f"| {r['cause']} | {r['functions']} | {r['owner']} |"for r in leading_classes(classes)+[r for r in classes if r['cause']in zero and not r['functions']])+"\n\n[All cause-only classes](compiled-unlinked-classes.csv),[every unlinked compiled name](compiled-unlinked-functions.csv). Asm,opcode and dependency-not-compiled rows remain explicit. This is committed-evidence accounting with0 new compiler/KVM calls,admissions,links,execution witnesses or cost measurements.\n"
+        p.write_text(text);paths.append(p)
+        (raw/'scheduler-link-join.json.gz').write_bytes(gzip.compress(json.dumps(result,sort_keys=True).encode(),mtime=0))
+        return paths,counts
+    body=p.read_text()
     begin=body.index('**',body.index('Own admissions:'));end=body.index('\n\n| Normalized cause',begin)
     paragraph=f"**{counts['compiled_unlinked']} compiled functions lack a checked link in the current lane union:{counts['named_refusals_unlinked']} named refusals /{counts['unchecked_unlinked']} not checked /{counts['admitted_unlinked']} admitted.** Of{counts['union_scheduler_linked']} linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),{counts['union_linked_compiled_this_context']} compile in this stricter frozen source context;{counts['union_linked_not_compiled_this_context']} remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit."
     body=body[:begin]+paragraph+body[end:]
@@ -412,7 +433,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
         'other: # is ptr_<type> invalid negative access: off=-#':'Negative BTF-pointer offset',
         'dependency not compiled':'Dependency not compiled',
         'assembly: inline asm':'Inline assembly','codegen: unimplemented opcode':'Unimplemented opcode'}
-    classes=rows(SCHEDULER/'compiled-unlinked-classes.csv');visible=leading_classes(classes)
+    classes=rows(scheduler_source()/'compiled-unlinked-classes.csv');visible=leading_classes(classes)
     visible.extend(r for r in classes if r['cause']in ['dependency not compiled','assembly: inline asm','codegen: unimplemented opcode']and r not in visible)
     cause_table='| Normalized compiled-gap cause | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {labels.get(r['cause'],r['cause'])} | {r['functions']} | {r['owner']} |"for r in visible)
     revised=re.sub(r'\| Normalized compiled-gap cause \| Functions \| Owner \|\n.*?(?=\n\n)',lambda _:cause_table,revised,flags=re.S)

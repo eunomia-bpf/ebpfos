@@ -52,7 +52,7 @@ class LaneUnion(unittest.TestCase):
         self.assertEqual(frontier[0]['execution_hits'],'not measured')
         rt=coverage.rows(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-21/functions.csv')
         data=dict(ledger=rt,sources=[dict(source_id='frozenRT21')],snapshot=dict(frozenRT21=dict(functions=rt)))
-        gap=coverage.scheduler_gap(data)
+        gap=coverage.scheduler_gap(data,coverage.SCHEDULER)
         actual=[r for r in gap['functions']if r.get('runtime_cause')=='runtime: replacement result not scalar or void']
         self.assertEqual(len(actual),8)
         self.assertTrue(all(r['own_body_verdict']=='admitted'for r in actual))
@@ -106,9 +106,9 @@ class LaneUnion(unittest.TestCase):
         rt=coverage.rows(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-19/functions.csv')
         p=coverage.rows(coverage.ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv')
         data=dict(ledger=rt,sources=[dict(source_id='frozenRT19')],snapshot=dict(frozenRT19=dict(functions=rt)))
-        before=coverage.scheduler_gap(data)
+        before=coverage.scheduler_gap(data,coverage.SCHEDULER)
         data['ledger']=rt+p
-        joined=coverage.scheduler_gap(data)
+        joined=coverage.scheduler_gap(data,coverage.SCHEDULER)
         self.assertEqual(before['counts']['compiled_unlinked'],390)
         self.assertEqual(joined['counts']['compiled_unlinked'],387)
         self.assertEqual((before['counts']['admitted_unlinked'],joined['counts']['admitted_unlinked']),(86,83))
@@ -116,7 +116,25 @@ class LaneUnion(unittest.TestCase):
             self.assertEqual(before['counts'][key],joined['counts'][key])
         self.assertEqual({r['function']for r in before['functions']}-{r['function']for r in joined['functions']},{'__sched_clock_gtod_offset','cond_tick_broadcast_enter','cond_tick_broadcast_exit'})
         data['ledger']=rt
-        self.assertEqual(coverage.scheduler_gap(data),before)
+        self.assertEqual(coverage.scheduler_gap(data,coverage.SCHEDULER),before)
+
+    def test_complete_source_cohorts_stay_separate_from_historical_gap(self):
+        rt=coverage.rows(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-19/functions.csv')
+        data=dict(ledger=rt,sources=[dict(source_id='frozenRT19')],snapshot=dict(frozenRT19=dict(functions=rt)))
+        historical=coverage.scheduler_gap(data,coverage.SCHEDULER)
+        with tempfile.TemporaryDirectory()as temporary:
+            directory=Path(temporary);source=coverage.rows(coverage.SCHEDULER/'functions.csv')
+            linked={r['function']for r in rt}
+            changed=next(r for r in source if r['compiled']=='0'and r['function']not in linked)
+            changed.update(compiled='1',own_body_verdict='admitted',cause='',load_rc='0')
+            coverage.write(directory/'functions.csv',source)
+            with patch.object(coverage,'scheduler_source',return_value=directory):
+                current=coverage.scheduler_gap(data)
+            self.assertEqual(current['counts']['compiled_unlinked'],historical['counts']['compiled_unlinked']+1)
+            self.assertEqual(current['source'],str(directory))
+            self.assertEqual(coverage.scheduler_gap(data,coverage.SCHEDULER),historical)
+            coverage.write(directory/'functions.csv',source[:-1])
+            with self.assertRaises(AssertionError):coverage.scheduler_gap(data,directory)
 
     def test_task_component_requires_compiled_hits_and_release(self):
         source=coverage.ROOT/'experiments/eval/agent-evolution/task-agent-component'
