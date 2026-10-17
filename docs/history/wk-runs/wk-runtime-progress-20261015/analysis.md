@@ -1,3 +1,5 @@
+Latest coherent runtime:352 total/249 scheduler/134 BusyBox/13 VFS on8fea;[new actual-image readback](linked352-readback.md). Earlier339/343 hit measurements keep their prior9fee scope;P two-entry pair remains separate.
+
 Current runtime:**343 linked/240 scheduler/134 BusyBox/13 VFS**. New update_rq_clock is1 logic/0 wrapper gain,with actual sched_clock_cpu retained;cpu_util still refuses scalar-tail entry transport. Exact retained339 EV observations remain147 fixed/153 any-phase;later4 arrivals have no hit credit orper-call price. [Actual symbols/entry bytes/receipts](linked343-readback.md). Dated earlier cohorts retain their own scope.
 
 Current runtime: **342 linked/239 scheduler/133 BusyBox-path/13 VFS**. The exact retained339 manifest is separately evaluated on the same9fee image:147 fixed-window observed entries/61 scheduler/115 BusyBox/12 VFS;153 any-phase entries,including121 BusyBox. The3 arrivals have no hit credit;per-call prices remain unmeasured. [Independent actual symbols/bytes/phase counters andCSV](linked342-readback.md). Dated earlier cohorts retain their own scope.

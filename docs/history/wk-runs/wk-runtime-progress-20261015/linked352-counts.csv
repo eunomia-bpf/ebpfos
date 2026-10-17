@@ -1,0 +1,17 @@
+metric,value
+linked_all,352
+linked_scheduler,249
+linked_BusyBox,134
+linked_VFS,13
+new_scheduler_logic_links,9
+new_forwarder_links,0
+retained_object_authority_pairs,343
+retained_final_IR_changed,15
+actual_native_symbols,352
+entry_byte_checks,5206
+new_timing_samples,0
+current_individual_hits,unmeasured; earlier EV image only
+additional_P_scoped_pair,2
+P_pair_added_to_coherent_total,0
+new_readback_KVM_calls,0
+source_runtime_KVM_raw_present,False

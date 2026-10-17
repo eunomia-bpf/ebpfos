@@ -1,19 +1,19 @@
 # Whole-image batch
 
 <!-- WK REAL ENTRY -->
-| Scope | Linked in place | Running at real entry¹ | Per-call cost against native |
-|---|---:|---:|---|
-| kernel/sched | **240/827** | 61 | Unmeasured |
-| VFS core fs/*.c | **13/1,684** | 12 | Unmeasured |
-| Whole image | **343/20,965** | 147 fixed /153 any phase | Unmeasured |
-| BusyBox paths | **134/1,012** | 115 fixed /121 any phase | Unmeasured |
+| Scope | Linked in place | Running at real entry | Per-call cost against native |
+|---|---:|---|---|
+| kernel/sched | **249/827** | Unmeasured on new image | Unmeasured |
+| VFS core fs/*.c | **13/1,684** | Unmeasured on new image | Unmeasured |
+| Whole image | **352/20,965** | Unmeasured on new image | Unmeasured |
+| BusyBox paths | **134/1,012** | Unmeasured on new image | Unmeasured |
 
-SCH `update_rq_clock` adds **1 scheduler logic function /0 wrappers**; scheduler links comprise195 logic/42 instrumentation/3 forwarders. All343 native symbols and7,168 entry-byte checks pass. `cpu_util` admits but needs scalar-tail native-entry transport(SC/RT). ¹Observed hits cover the exact retained339-function EV cohort; four later arrivals have no hit credit. [Actual switches and CSVs](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked343-readback.md).
+RT reserved entries add9 logic/0 wrappers;all352 restore. Scheduler split204 logic/42 instrumentation/3 forwarders. All352 native symbols/5,206 entry-byte checks match;retained343 objects/authorities stay exact,sites change. Current image8fea differs from EV339's9fee(147 fixed/153 any-phase total hits);those older hits stay separate. P links2 scheduler bodies in a separate pair,not added to352. [Actual scopes/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked352-readback.md).
 <!-- END WK REAL ENTRY -->
 
 Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-complete** of827,delta **+1/+17/0** (`4dd5ebe17`,image`aeda2428a840`). All17 own gains are logic;0 wrappers/0 losses. First stops:17 newly admitted,20 advanced(19 dependency/1 stack),0 regressed;14 cause changes/3 PC changes unordered.811 graphs:518 exact verdict reuses/293 fresh checks;115.71min exceeds one-hour target. [Every flag/gain/input/independent closure](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/joined-readback.md). Incremental compiler refresh `d75ed8e3d` is pending: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T014628Z/setup.md).
 
-**573 compiled-but-unlinked scheduler functions:**355 named rejects/94 unchecked/124 own-admitted runtime obligations. Cause leaders:pointee77(P/V),extent67(P/V),entry42(P/RT),trust32(U/V),typed-write26(U/V),dependency-not-compiled6(callee owners);asm0/opcode0 remain [explicit](scheduler-frontier.md). Nine own gains were already RT-linked;8 new unlinked own admissions now haveactual CPU symbolic-source link refusals(P/U),0 new KVM loads/links. [716 real providers/current-tool check](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md). sched_balance_rq now compiles;[current uncompiled-callee ranking and eight offers](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507/analysis.md).
+**564 compiled-but-unlinked scheduler functions:**355 named rejects/94 unchecked/115 own-admitted runtime obligations. Cause leaders:pointee77(P/V),extent67(P/V),entry33(P/RT),trust32(U/V),typed-write26(U/V),dependency-not-compiled6(callee owners);asm0/opcode0 remain [explicit](scheduler-frontier.md). Nine own gains were already RT-linked;8 new unlinked own admissions now haveactual CPU symbolic-source link refusals(P/U),0 new KVM loads/links. [716 real providers/current-tool check](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md). sched_balance_rq now compiles;[current uncompiled-callee ranking and eight offers](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507/analysis.md).
 
 Latest scoped SCH callback rule advances10 logic graphs:9 next stop at code-pointer storage(SC/U/V),1 callback extent(SC/P/V). **0 admissions/complete graphs/new links;240 unchanged.** [20 actual named triplets and416 real provider definitions](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/callback-linkage-readback.md). Scoped advances do not rewrite the frozen primary census.
 
