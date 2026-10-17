@@ -1,0 +1,4 @@
+check,result,count,new_KVM_runs
+actual source-missing history permits later available8 offers,passed,8,0
+actual materialized history suppresses8 duplicate offers,passed,8,0
+all5 emitted and3 actual preparation refusals remain attempted,passed,8,0

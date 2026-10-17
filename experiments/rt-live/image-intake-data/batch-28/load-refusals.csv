@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,__x64_sys_time,first,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-28/kvm/compiled/__x64_sys_time-first.verifier.gz,,2,call pc+2,pc+2,sleepable global function __x64_sys_time() called in non-sleepable prog,2,1000000
+compiled,__x64_sys_time,second,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-28/kvm/compiled/__x64_sys_time-second.verifier.gz,,2,call pc+2,pc+2,sleepable global function __x64_sys_time() called in non-sleepable prog,2,1000000
+failure,__x64_sys_time,first,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-28/kvm/failure/__x64_sys_time-first.verifier.gz,,2,call pc+2,pc+2,sleepable global function __x64_sys_time() called in non-sleepable prog,2,1000000
+failure,__x64_sys_time,second,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-28/kvm/failure/__x64_sys_time-second.verifier.gz,,2,call pc+2,pc+2,sleepable global function __x64_sys_time() called in non-sleepable prog,2,1000000

@@ -1,0 +1,21 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,bpf_cpumask_weight,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bpf_cpumask_weight,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bpf_cpumask_weight,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bpf_cpumask_weight,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,irq_calc_affinity_vectors,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,irq_calc_affinity_vectors,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,irq_calc_affinity_vectors,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,irq_calc_affinity_vectors,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__x64_sys_time,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__x64_sys_time,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__x64_sys_time,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__x64_sys_time,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,mm_compute_batch,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,mm_compute_batch,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,mm_compute_batch,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,mm_compute_batch,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,shmem_truncate_range,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,shmem_truncate_range,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,shmem_truncate_range,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,shmem_truncate_range,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

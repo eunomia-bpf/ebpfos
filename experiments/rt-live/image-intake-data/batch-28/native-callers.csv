@@ -1,0 +1,5 @@
+function,caller,address,bytes,instruction
+shmem_truncate_range,shmem_fallocate,0xffffffff813abe3e,e82d010000,call   ffffffff813abf70 <shmem_truncate_range>
+shmem_truncate_range,shmem_setattr,0xffffffff813afec2,e8a9c0ffff,call   ffffffff813abf70 <shmem_truncate_range>
+shmem_truncate_range,shmem_evict_inode,0xffffffff8149cd59,e812f2f0ff,call   ffffffff813abf70 <shmem_truncate_range>
+irq_calc_affinity_vectors,devm_platform_get_irqs_affinity,0xffffffff81541dd1,e84ae3ecff,call   ffffffff81410120 <irq_calc_affinity_vectors>

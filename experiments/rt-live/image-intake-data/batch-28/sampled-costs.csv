@@ -1,0 +1,26 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,bpf_cpumask_weight,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bpf_cpumask_weight,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bpf_cpumask_weight,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bpf_cpumask_weight,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bpf_cpumask_weight,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,irq_calc_affinity_vectors,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,irq_calc_affinity_vectors,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,irq_calc_affinity_vectors,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,irq_calc_affinity_vectors,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,irq_calc_affinity_vectors,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,__x64_sys_time,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,__x64_sys_time,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,__x64_sys_time,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,__x64_sys_time,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,__x64_sys_time,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,mm_compute_batch,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,mm_compute_batch,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,mm_compute_batch,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,mm_compute_batch,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,mm_compute_batch,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,shmem_truncate_range,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,shmem_truncate_range,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,shmem_truncate_range,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,shmem_truncate_range,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,shmem_truncate_range,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

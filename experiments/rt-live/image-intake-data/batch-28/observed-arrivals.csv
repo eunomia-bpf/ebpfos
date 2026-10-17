@@ -1,0 +1,5 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+bpf_cpumask_weight,kernel/bpf,0,not measured,not measured
+irq_calc_affinity_vectors,kernel/irq,0,not measured,not measured
+mm_compute_batch,mm,0,not measured,not measured
+shmem_truncate_range,mm,111,not measured,not measured

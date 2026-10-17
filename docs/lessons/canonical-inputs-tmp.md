@@ -337,3 +337,15 @@ The [current352 entry-observation setup/builds](../history/wk-runs/wk-linked352-
 
 
 The [live-delivery preparation](../../experiments/eval/agent-evolution/task-agent-transport/preparation.md) found a transitive retirement dependency: the preceding live result reader reopened the older call-cost prepared archive even though the exact default-control capsule was already stored in its own raw. Comparing that local capsule with its actual guest inputs and the retained minimal foundation removes the duplicate full-raw dependency; all40 existing result CSVs remain byte-identical. The raw `results/wk-task-agent-transport-20261017T135240Z/reader-input-dependency.json.gz` records the inspected paths and readback. Before retiring an older result, inspect readers as well as active process arguments; pushed tables alone do not reveal a later reader opening a redundant old archive.
+
+
+RT's [Batch28 arrival-history repair](../../experiments/rt-live/image-intake-analysis.md#batch28-retry-sources-that-arrived-after-a-missing-input-census)
+finds the converse availability error: historical source-missing candidates
+were treated as completed attempts and their names excluded after exact sources
+became available. Sixteen actual rows suppressed eight later offers, including
+shmem_truncate_range. Shared intake now distinguishes missing/source-refused
+availability from materialized attempts; actual preparations and refusals still
+deduplicate. The public CLI and real history controls are retained beside the
+bounded KVM follow-up. A missing source establishes no compiler or ABI verdict
+and must not become a permanent name quarantine. This is cold discovery,
+not admission credit or a relaxation of any loader/verifier check.

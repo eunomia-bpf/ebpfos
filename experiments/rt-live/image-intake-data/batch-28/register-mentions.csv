@@ -1,0 +1,17 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+bpf_cpumask_weight,6,rbx,0,0,0,0,False,False
+bpf_cpumask_weight,7,r13,0,0,0,0,False,False
+bpf_cpumask_weight,8,r14,0,0,0,0,False,False
+bpf_cpumask_weight,9,r15,0,0,0,0,False,False
+irq_calc_affinity_vectors,6,rbx,0,0,0,0,False,False
+irq_calc_affinity_vectors,7,r13,0,0,0,0,False,False
+irq_calc_affinity_vectors,8,r14,0,0,0,0,False,False
+irq_calc_affinity_vectors,9,r15,0,0,0,0,False,False
+mm_compute_batch,6,rbx,0,0,0,0,False,False
+mm_compute_batch,7,r13,0,0,0,0,False,False
+mm_compute_batch,8,r14,0,0,0,0,False,False
+mm_compute_batch,9,r15,0,0,0,0,False,False
+shmem_truncate_range,6,rbx,9,9,0,11,False,False
+shmem_truncate_range,7,r13,0,0,0,0,False,False
+shmem_truncate_range,8,r14,0,0,0,0,False,False
+shmem_truncate_range,9,r15,0,0,0,0,False,False

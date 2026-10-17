@@ -1,0 +1,4 @@
+arm,complete_blocks,yields_per_complete_block,checked_zero_returns,scope
+native,2,384,768,ordinary scheduler workload;complete blocks only
+compiled,337,384,129408,ordinary scheduler workload;complete blocks only
+failure,335,384,128640,ordinary scheduler workload;complete blocks only

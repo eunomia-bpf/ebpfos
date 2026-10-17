@@ -1,0 +1,9 @@
+function,module,status,stage,reason,diagnostic
+bpf_cpumask_weight,kernel/bpf,emitted,,,{}
+__x64_sys_time,kernel/time,emitted,,,{}
+bpf_ebpfos_effect_pkru_read,kernel/ebpfos,native,native-text-variants,native-text-variants: 1,"{""accepted"": false, ""constant_source"": true, ""function"": ""bpf_ebpfos_effect_pkru_read"", ""refusal"": ""native constant source symbol is missing or ambiguous"", ""sites"": []}"
+bpf_ebpfos_effect_tsc,kernel/ebpfos,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""bpf_ebpfos_effect_tsc"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""bpf_ebpfos_effect_tsc"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+irq_calc_affinity_vectors,kernel/irq,emitted,,,{}
+mm_compute_batch,mm,emitted,,,{}
+mm_compute_batch_init,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mm_compute_batch_init"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""mm_compute_batch_init"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+shmem_truncate_range,mm,emitted,,,{}

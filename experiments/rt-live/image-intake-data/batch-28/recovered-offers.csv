@@ -1,0 +1,9 @@
+function,module,old_missing_records,preparation_status,linked_in_both_arms,normal_compiled_calls,per_call_cost,individual_source_effect_differential
+bpf_cpumask_weight,kernel/bpf,2,emitted,True,0,not measured,not measured
+__x64_sys_time,kernel/time,2,emitted,False,not linked,not measured,not measured
+bpf_ebpfos_effect_pkru_read,kernel/ebpfos,2,native,False,not linked,not measured,not measured
+bpf_ebpfos_effect_tsc,kernel/ebpfos,2,native,False,not linked,not measured,not measured
+irq_calc_affinity_vectors,kernel/irq,2,emitted,True,0,not measured,not measured
+mm_compute_batch,mm,2,emitted,True,0,not measured,not measured
+mm_compute_batch_init,mm,2,native,False,not linked,not measured,not measured
+shmem_truncate_range,mm,2,emitted,True,111,not measured,not measured

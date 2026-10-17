@@ -1,0 +1,5 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+bpf_cpumask_weight,1,0,3,41264,41264,b730130a000000008540000030a10000
+irq_calc_affinity_vectors,1,0,3,41264,41264,b730130a000000008540000030a10000
+shmem_truncate_range,2,0,3,41264,41264,b730130a000000008540000030a10000
+shmem_truncate_range,44,0,3,41264,41264,b730130a000000008540000030a10000

@@ -75,13 +75,31 @@ def intake(verdict, archives, source_runs, out, jobs=4):
  return manifest
 
 
-def intake_offers(offers, image, out):
+def materialized_names(records):
+ """An unavailable source is not a completed preparation attempt.
+
+ Old census candidates can predate publication of their actual unit or field
+ authority. Excluding those names forever drops later completed offers. Actual
+ materialized attempts still suppress duplicate intake; this does not turn a
+ failed preparation or load into an admission.
+ """
+ return {row['function'] for row in records
+         if row.get('status') not in ['missing', 'source_refused']}
+
+
+def intake_offers(offers, image, out, previous=()):
  """Materialize WK's actual final units and owning writer rows for cold linking."""
  out.mkdir(parents=True,exist_ok=True);units=out/'units';units.mkdir(exist_ok=True)
+ attempted=set()
+ for path in previous:
+  data=path.read_bytes()
+  attempted.update(materialized_names(json.loads(
+   gzip.decompress(data) if path.suffix=='.gz' else data)))
  selected={}
  for offer in offers:
   for row in csv.DictReader(offer.open()):
-   if row['complete_load_admitted']=='1':selected[row['function']]=dict(row,verdict=str(offer))
+   if row['complete_load_admitted']=='1' and row['function'] not in attempted:
+    selected[row['function']]=dict(row,verdict=str(offer))
  manifest=[]
  for index,(name,row) in enumerate(sorted(selected.items())):
   record=dict(id=index,function=name,source_own_admitted=True,verdict=row['verdict'],status='source_refused',module='unknown',source_file='')
@@ -134,14 +152,15 @@ def intake_cohorts(cohorts, authorities, image, out):
 
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path);p.add_argument('--offers',type=Path,action='append',default=[]);p.add_argument('--offer-image',type=Path);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--cohort',type=Path,action='append',default=[]);p.add_argument('--cohort-authority',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path);p.add_argument('--offers',type=Path,action='append',default=[]);p.add_argument('--offer-image',type=Path);p.add_argument('--previous-intake',type=Path,action='append',default=[]);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--cohort',type=Path,action='append',default=[]);p.add_argument('--cohort-authority',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
+ if a.previous_intake and not a.offers:p.error('--previous-intake requires --offers')
  if a.cohort:
   if a.verdict or a.offers or not a.offer_image or len(a.cohort)!=len(a.cohort_authority):p.error('--cohort requires --offer-image and one --cohort-authority per cohort;no verdict/offers')
   intake_cohorts(a.cohort,a.cohort_authority,a.offer_image,a.out)
  elif a.cohort_authority:p.error('--cohort-authority requires --cohort')
  elif a.offers:
   if a.verdict or not a.offer_image:p.error('--offers requires --offer-image and no --verdict')
-  intake_offers(a.offers,a.offer_image,a.out)
+  intake_offers(a.offers,a.offer_image,a.out,a.previous_intake)
  else:
   if not a.verdict:p.error('provide --verdict or --offers')
   intake(a.verdict,a.archive,a.source_run,a.out,a.jobs)

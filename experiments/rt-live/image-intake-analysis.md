@@ -1700,7 +1700,7 @@ After `50ffde116` was pushed, [retirement](image-intake-data/batch-26/retirement
 All2,399 previous residents retain. This is a bounded16-source arrival cut,
 frozen through WK batch180, not a whole-image compiler/admission batch or a
 compiler-rule gain. The upper bound was32;only16 fresh offers remained after
-prior actual attempts. They come from batches175–180. Thirteen prepare for
+the historical name cache. Batch28 below distinguishes unavailable sources from actual attempts. They come from batches175–180. Thirteen prepare for
 independent replacement-entry checks in both copies and both switched arms.
 [Scopes](image-intake-data/batch-27/coverage-scopes.csv),
 [functions](image-intake-data/batch-27/functions.csv),
@@ -1796,3 +1796,117 @@ Cleanup before this step:pushed `20e7e629e` removed39,300 completed files/
 240,857,088 allocated bytes. This step's duplicates retire after publication.
 
 After `f330903e9` was pushed, [retirement](image-intake-data/batch-27/retirement.csv) removed 39,759 completed files/239,476,736 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,236 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-27/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch28: retry sources that arrived after a missing-input census
+
+**2,415 entries linked together (+4); 2,370 outside project
+`kernel/ebpfos`, L1 remains 45; kernel/sched 272, canonical BusyBox
+146/1,012.** All 2,411 preceding residents retain. This step repairs a real
+arrival-selection defect, then applies it to the retained common cohort that
+same day. These are existing completed source offers, not new compiler
+admissions or per-process acceptance.
+[Scopes](image-intake-data/batch-28/coverage-scopes.csv),
+[functions](image-intake-data/batch-28/functions.csv),
+[modules](image-intake-data/batch-28/modules.csv).
+
+The bounded intake script formerly excluded every name in historical candidate
+manifests. Batches05/06 contained eight names with status `missing`: their source
+units had not been available, so no preparation had occurred. Once their actual
+sources arrived, that name cache still excluded all eight. Sixteen real
+historical rows witness this mistake, including `shmem_truncate_range`.
+The shared [intake](ondemand_intake.py) now distinguishes materialized attempts
+from `missing` and `source_refused` availability results. The optional
+`--previous-intake` offer filter uses the same generic rule; no function name
+or entry address is special-cased. Ordinary preparation and kernel checking
+still decide admission. Actual materialized preparations, including refusals,
+remain recorded and deduplicated.
+[Historical counterexamples](image-intake-data/batch-28/history-counterexamples.csv).
+
+Three host controls use actual manifests and the public CLI: the old missing
+history permits all eight available offers; their new materialized history
+suppresses all eight duplicates; all five emitted and three refused preparations
+remain actual attempts. These are host controls, not additional KVM boots or
+before-fix execution. Eight sources from completed WK offers are recovered;
+five prepare. The other three retain actual diagnostics:
+`bpf_ebpfos_effect_pkru_read` lacks an unambiguous native constant source symbol;
+`bpf_ebpfos_effect_tsc` lacks its source/native entry ABI;
+`mm_compute_batch_init` retains `physical_result_register`. No placeholder,
+guessed physical result, new KOperation or contract relaxation is added.
+[Host controls](image-intake-data/batch-28/history-controls.csv),
+[all recovered offers](image-intake-data/batch-28/recovered-offers.csv),
+[preparation](image-intake-data/batch-28/preparation.csv),
+[blocked classes](image-intake-data/batch-28/blocked-classes.csv).
+
+Separate native, normal switched and injected-failure four-vCPU/2GiB KVM guests
+return controller0/errors0. Both switched arms install 2,415 together and restore
+2,415 through 20 quiescent journals each; 169,944
+entry-byte checks match. Normal/forced load failures are
+1/1, cold failures
+0/0; passing bodies join without
+waiting for the other offers. Actual first-copy stock stops: __x64_sys_time: sleepable global function __x64_sys_time() called in non-sleepable prog (rc -22, processed 2).
+[Full load failures](image-intake-data/batch-28/load-refusals.csv). Normal 337 and
+forced 335 complete BusyBox bodies match native's
+2 oracle blocks. Normal includes
+2 full-cohort blocks; the forced
+145-byte partial tail is excluded. The shared
+scheduler workload stays unchanged at384 checked successful yields per complete
+block. All three arms retain `ECHILD` before restoration/program release; forced
+cancellation drains 5
+adopted descendants. This retains the Batch26 process-ownership fix, without
+claiming arbitrary sleeping selected-frame or kernel-worker closure.
+[Arms](image-intake-data/batch-28/arms.csv),
+[workload](image-intake-data/batch-28/workload.csv),
+[yields](image-intake-data/batch-28/workload-yields.csv),
+[process retirement](image-intake-data/batch-28/workload-retirement.csv),
+[journals](image-intake-data/batch-28/journals-parts.csv),
+[entry checks](image-intake-data/batch-28/entry-byte-parts.csv).
+
+Positive newly linked real-entry counts in the normal BusyBox arm are
+**shmem_truncate_range: 111**. Other selected arrival counters are observed zeros;
+2,411 residents are unsampled here. All 21 actual attachments pass.
+The entry observer is removable instrumentation. **No new timing samples or
+eligible observed scalar comparisons:** all 2,415 individual source/effect
+differentials and per-call median/tail costs remain unknown. Workload equality
+and checked returns are narrower evidence; no general shared-state invariant,
+near-native cost or algorithmic improvement follows.
+[Execution](image-intake-data/batch-28/observed-arrivals.csv),
+[counters](image-intake-data/batch-28/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-28/sampled-attachments.csv),
+[differential scope](image-intake-data/batch-28/sampled-differentials.csv).
+
+The frozen named historical union moves 2415→2418
+(+3), distinct from this common active cohort. Previous lane
+receipts receive no duplicate unique-function credit. Static dumps retain
+4 newly linked roots, 3,457 instruction rows,
+61 body records and 4 aligned native caller edges.
+All 7,233 previous canonical object/authority/final-IR references retain hashes.
+This repair changes cold host discovery only: zero ordinary component/binding
+instructions are changed, and all code still undergoes the ordinary loader.
+[Code](image-intake-data/batch-28/code-counts.csv),
+[instructions](image-intake-data/batch-28/instructions.csv),
+[caller edges](image-intake-data/batch-28/native-callers.csv).
+
+PoCs5/6 remain **not accepted** under the [route review](poc-route-review.csv).
+Source-supplied inverse/lifetime contracts, queued kernel effects, arbitrary
+sleeping selected frames, two stateful scheduler algorithms and worker/IRQ
+compatibility remain open. Further hint-policy variants stay stopped; this is
+not a new per-process/agent-evolution or migration demonstration. Existing data
+layouts and shared state remain in place. Binding rollback does not undo prior
+effects. The acceptance deadline remains21:26UTC; no expired-deadline success
+is claimed.
+
+Raw: `results/rt-image-intake-20261017-01/batch-28/`, `application-28/` and
+`open-next32-prepare/` under that parent. LLVM18.1.3 and retained runtime358
+identities are recorded independently of newer P context-contract images.
+Existing L1 rules and inherited2,048-subprogram/1,000,000-instruction limits
+stay unchanged. Eighteen exact published U preparation tools plus38 unchanged
+base references, source/authority, actual CLI commands, old candidate rows,
+controllers, final objects, refusals and all three guest outputs are archived
+and CRC-read. No kernel, verifier, JIT, KOperation, budget, program flag or
+ordinary call-path change; no whole-image compiler/admission batch. Each CSV
+is at most1MB.
+[Images](image-intake-data/batch-28/images.csv),
+[replay archives](image-intake-data/batch-28/input-archives.csv).
+Cleanup before this step: pushed `8670c85b8` removed39,759 completed files/
+239,476,736 allocated bytes, preserving the pending five-offer artifacts.
+This step's duplicate raw/build leaves retire after evidence push.
