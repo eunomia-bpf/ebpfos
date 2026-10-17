@@ -16,6 +16,7 @@ struct Source {
  std::string name,file,digest;unsigned line=0;
  bool maySleep=false,requiresRcu=false,localRcu=false,ambiguous=false;
  std::set<std::string> calls;json::Array obligations;
+ std::set<std::string> unprotectedRcuCalls;
 };
 json::Value readJSON(StringRef path) {
  auto input=MemoryBuffer::getFile(path);if(!input)report_fatal_error("missing source context inventory");
@@ -47,10 +48,21 @@ int main(int argc,char **argv) {
    s.name=name;s.file=o->getString("file")->str();s.line=*o->getInteger("line");
    s.digest=digest->str();
    if(auto *calls=o->getArray("calls"))for(auto &call:*calls)if(auto n=call.getAsString())s.calls.insert(n->str());
+   // Inventories without a call-site proof cannot use the presence of an
+   // unrelated local scope to erase an entry requirement.
+   std::set<std::string> protectedCalls,unprotectedCalls;
+   if(auto *sites=o->getArray("rcu_call_sites"))for(auto &site:*sites)
+    if(auto *call=site.getAsObject())if(auto callee=call->getString("callee")) {
+     if(call->getBoolean("local_rcu_held").value_or(false))protectedCalls.insert(callee->str());
+     else unprotectedCalls.insert(callee->str());
+    }
+   for(auto &callee:s.calls)if(!protectedCalls.count(callee) || unprotectedCalls.count(callee))
+    s.unprotectedRcuCalls.insert(callee);
    s.localRcu |= s.calls.count("rcu_read_lock") || s.calls.count("rcu_read_unlock");
    if(auto *effects=o->getArray("effects"))for(auto &effect:*effects)if(auto *e=effect.getAsObject()) {
     if(e->getString("effect")=="may_sleep")s.maySleep=true;
-    else if(e->getString("effect")=="requires_rcu")s.requiresRcu=true;
+    else if(e->getString("effect")=="requires_rcu")
+     s.requiresRcu |= !e->getBoolean("local_rcu_held").value_or(false);
     else s.obligations.push_back(json::Object(*e));
    }
    if(auto *annotations=o->getArray("annotations"))for(auto &a:*annotations)if(auto tag=a.getAsString();tag && tag->starts_with("context_"))
@@ -63,10 +75,9 @@ int main(int argc,char **argv) {
   for(auto &[name,s]:sources)if(!s.ambiguous)
    for(auto &callee:s.calls)if(auto found=sources.find(callee);found!=sources.end() && !found->second.ambiguous) {
     if(!s.maySleep && found->second.maySleep){s.maySleep=true;changed=true;}
-    // A helper that establishes its own RCU scope does not impose its
-    // internal preconditions on its caller. Without a source CFG proof,
-    // leave that effect unresolved rather than inventing an entry duty.
-    if(!s.localRcu && !s.requiresRcu && !found->second.localRcu && found->second.requiresRcu) {
+    // Compose each call's requirement, including calls before a local lock,
+    // after an unlock and on an unprotected control-flow predecessor.
+    if(s.unprotectedRcuCalls.count(callee) && !s.requiresRcu && found->second.requiresRcu) {
      s.requiresRcu=true;changed=true;
     }
    }
@@ -79,7 +90,7 @@ int main(int argc,char **argv) {
   if(!scope || !scope->getFile())return false;
   auto found=sources.find(scope->getName().str());if(found==sources.end())return false;
   auto &s=found->second;auto checksum=scope->getFile()->getChecksum();
-  return !s.ambiguous && (rcu?(s.requiresRcu && !s.localRcu):s.maySleep) && s.line==scope->getLine() &&
+  return !s.ambiguous && (rcu?s.requiresRcu:s.maySleep) && s.line==scope->getLine() &&
       checksum && checksum->Kind==DIFile::CSK_MD5 && checksum->Value==s.digest;
  };
  for(Function &f:*native)if(!f.isDeclaration()) {

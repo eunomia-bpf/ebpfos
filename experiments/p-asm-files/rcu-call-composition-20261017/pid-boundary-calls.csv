@@ -1,0 +1,5 @@
+function,callee,local_rcu_held,new_entry_flag
+find_get_task_by_vpid,rcu_read_lock,0,0
+find_get_task_by_vpid,find_task_by_vpid,1,0
+find_get_task_by_vpid,get_task_struct,0,0
+find_get_task_by_vpid,rcu_read_unlock,0,0

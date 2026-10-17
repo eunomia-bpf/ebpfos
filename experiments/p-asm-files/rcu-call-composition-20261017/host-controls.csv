@@ -1,0 +1,32 @@
+control,passed
+compiled-out inline fault marker survives,1
+compiled-out sleep marker survives,1
+conditional diagnostic is not unconditional sleepability,1
+exact RCU warning predicate survives configuration,1
+conditional RCU predicate stays unresolved,1
+inferred,1
+source call chain propagates duty,1
+source RCU duty propagates without granting pointer kinds,1
+locally satisfied RCU obligations do not become entry duties,1
+legacy source,1
+legacy local scopes cannot erase entry duties,1
+protected nested calls retain the outer scope,1
+merge requires every predecessor to hold RCU,1
+unmatched scopes,1
+unmatched scope identities grant no local protection,1
+empty scopes,1
+empty scope identities grant no protection,1
+conflicting scopes,1
+conflicting scope identities grant no protection,1
+effect selection retains other classes without applying candidates,1
+unknown effect selection emits no partial registry,1
+pointee tags remain C string literals,1
+locking assertion remains an unmodeled obligation,1
+repeat,1
+registry repeat is exact,1
+wrong source,1
+only stock sleepability and RCU-protection bits change,1
+RCU pointer-kind acceptance is never added,1
+relinked old metadata retains every previously required context,1
+flag repeat changes nothing,1
+unresolved contract writes no partial flags,1

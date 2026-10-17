@@ -1,0 +1,5 @@
+mode,operation,admitted,executed,diagnostic
+15,reference_acquisition,0,0,R1 must be a rcu pointer
+18,reference_acquisition,0,0,R1 must be a rcu pointer
+20,untrusted_probe_read,1,0,untrusted_ptr_task_struct
+21,untrusted_probe_read,1,0,untrusted_ptr_task_struct

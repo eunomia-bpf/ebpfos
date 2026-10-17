@@ -3,6 +3,7 @@
 // Selected exact macro scopes retain their original bodies until the LLVM
 // importer can bind an existing stock operation; unselected builds stay intact.
 #include "configured_source.h"
+#include "source_rcu_calls.h"
 #include "clang/AST/Attr.h"
 #include "clang/AST/RecursiveASTVisitor.h"
 #include "clang/Frontend/CompilerInstance.h"
@@ -81,7 +82,26 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::set<std::string> configuredNames;
   struct MacroAlias {std::string source,target,digest,body;unsigned line;};
   std::vector<MacroAlias> macroAliases;
+  std::vector<MacroAlias> rcuAliases;
+  std::map<const FunctionDecl *,int> rcuEffects;
   unsigned macroIndex=0;
+  int rcuEffect(const FunctionDecl *callee) {
+    auto *definition=callee->getDefinition();if(!definition)return 0;
+    auto [found,inserted]=rcuEffects.emplace(definition,0);
+    if(!inserted)return found->second;
+    if(!definition->isInlineSpecified() || definition->getStorageClass()!=SC_Static ||
+        definition->getNumParams() || definition->isVariadic() ||
+        !definition->getReturnType()->isVoidType())return 0;
+    auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(definition->getLocation());
+    for(auto &alias:rcuAliases)if(alias.source==definition->getName() &&
+        alias.line==sm.getSpellingLineNumber(where) && alias.digest==digest(where) &&
+        alias.body==configured.body(const_cast<FunctionDecl *>(definition))) {
+      int effect=alias.target=="bpf_rcu_read_lock"?1:-1;
+      if(found->second && found->second!=effect){found->second=0;return 0;}
+      found->second=effect;
+    }
+    return found->second;
+  }
   static std::string symbol(FunctionDecl *f) {
     if(auto *label=f->getAttr<AsmLabelAttr>())return label->getLabel().str();
     return f->getNameAsString();
@@ -189,7 +209,15 @@ public:
           auto target=row->getString("stock_function"),digest=row->getString("source_md5"),body=row->getString("source_body_sha256");auto line=row->getInteger("source_line");
           if(!target || !digest || !body || !line)llvm::report_fatal_error("invalid stock macro scope");
           macroAliases.push_back({name->str(),target->str(),digest->str(),body->str(),unsigned(*line)});
-        } else configuredNames.insert(name->str());
+        } else {
+          configuredNames.insert(name->str());
+          auto target=row->getString("stock_function"),digest=row->getString("source_md5"),body=row->getString("source_body_sha256");auto line=row->getInteger("source_line");
+          if(target && digest && body && line && *line>0 &&
+              digest->size()==32 && digest->find_first_not_of("0123456789abcdef")==llvm::StringRef::npos &&
+              body->size()==64 && body->find_first_not_of("0123456789abcdef")==llvm::StringRef::npos &&
+              (*target=="bpf_rcu_read_lock" || *target=="bpf_rcu_read_unlock"))
+            rcuAliases.push_back({name->str(),target->str(),digest->str(),body->str(),unsigned(*line)});
+        }
       }
     }
   }
@@ -236,6 +264,22 @@ public:
     auto begin=sm.getExpansionLoc(body->getBeginLoc()),end=sm.getExpansionLoc(body->getEndLoc());
     if(begin.isInvalid() || end.isInvalid() || sm.getFileID(begin)!=sm.getFileID(end))return true;
     calls.clear();markers.clear();RecursiveASTVisitor<Consumer>::TraverseStmt(body);
+    bool hasScope=false;
+    for(auto &alias:rcuAliases)hasScope |= calls.count(alias.source);
+    auto rcu=hasScope?ebpfos::native_set::sourceRcuCalls(f,
+        [&](const FunctionDecl *callee){return rcuEffect(callee);}):ebpfos::native_set::SourceRcuCalls{};
+    auto locallyProtected=[&](SourceLocation location) {
+      bool found=false;
+      for(auto &[statement,protectedHere]:rcu.protection) {
+        auto first=sm.getExpansionLoc(statement->getBeginLoc()),last=sm.getExpansionLoc(statement->getEndLoc());
+        if(first.isInvalid() || last.isInvalid() || sm.getFileID(first)!=sm.getFileID(location) ||
+            sm.getFileID(last)!=sm.getFileID(location) || sm.getFileOffset(location)<sm.getFileOffset(first) ||
+            sm.getFileOffset(location)>sm.getFileOffset(last))continue;
+        if(!protectedHere)return false;
+        found=true;
+      }
+      return found;
+    };
     llvm::json::Array edges,effects,annotations;
     for(auto &name:calls)edges.push_back(name);
     for(auto &event:state->events) {
@@ -243,7 +287,8 @@ public:
       if(location.isInvalid() || sm.getFileID(location)!=sm.getFileID(begin) ||
           sm.getFileOffset(location)<sm.getFileOffset(begin) || sm.getFileOffset(location)>sm.getFileOffset(end))continue;
       effects.push_back(llvm::json::Object{{"effect",event.effect},{"macro",event.macro},
-          {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)}});
+          {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
+          {"local_rcu_held",event.effect=="requires_rcu" && locallyProtected(location)}});
     }
     for(auto &event:markers) {
       auto location=sm.getExpansionLoc(event.location);
@@ -255,7 +300,8 @@ public:
     functions.push_back(llvm::json::Object{{"function",symbol(f)},{"source_name",f->getNameAsString()},
         {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
         {"source_md5",digest(location)},{"forwarding_scope",forwardingScope(f)},
-        {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)}});
+        {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)},
+        {"rcu_call_sites",std::move(rcu.calls)}});
     return true;
   }
   void HandleTranslationUnit(ASTContext &context)override {

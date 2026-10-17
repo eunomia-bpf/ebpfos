@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """One source-effect family; all execution-context claims require KVM."""
-import argparse,hashlib,json,subprocess
+import argparse,hashlib,json,subprocess,os
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for name in ['tools','pahole','out']:p.add_argument('--'+name,type=Path,required=True)
 a=p.parse_args();w=a.out.resolve();w.mkdir(parents=True,exist_ok=True);commands=[];controls=[]
-def run(args,accepted=(0,)):
- args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True);commands.append(dict(argv=args,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(w/'commands.json').write_text(json.dumps(commands,indent=2))
+def run(args,accepted=(0,),env=None):
+ args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env);commands.append(dict(argv=args,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(w/'commands.json').write_text(json.dumps(commands,indent=2))
  assert r.returncode in accepted,(args,r.returncode,r.stderr);return r
 def check(name,value):
  assert value,name;controls.append(dict(control=name,passed=True))
@@ -28,9 +28,21 @@ long source_rcu(long x) {RCU_LOCKDEP_WARN((!rcu_read_lock_held()), "held");retur
 long source_rcu_forward(long x) {return source_rcu(x);}
 long source_rcu_assert(long x) {lockdep_assert_in_rcu_reader();return x;}
 long source_rcu_conditional(long x) {RCU_LOCKDEP_WARN(!rcu_read_lock_held() && x, "conditional");return x;}
-void rcu_read_lock(void);void rcu_read_unlock(void);
+static inline void rcu_read_lock(void) {asm volatile("" ::: "memory");}
+static inline void rcu_read_unlock(void) {asm volatile("" ::: "memory");}
+void enter_wrapper(void) {rcu_read_lock();}
+void exit_wrapper(void) {rcu_read_unlock();}
 long source_rcu_local(long x) {rcu_read_lock();long y=source_rcu(x);rcu_read_unlock();return y;}
 long source_rcu_local_assert(long x) {rcu_read_lock();lockdep_assert_in_rcu_reader();rcu_read_unlock();return x;}
+long source_rcu_before(long x) {long y=source_rcu(x);rcu_read_lock();rcu_read_unlock();return y;}
+long source_rcu_after(long x) {rcu_read_lock();rcu_read_unlock();return source_rcu(x);}
+long source_rcu_merge(long x) {if(x)rcu_read_lock();long y=source_rcu(x);if(x)rcu_read_unlock();return y;}
+long source_rcu_nested(long x) {rcu_read_lock();rcu_read_lock();rcu_read_unlock();long y=source_rcu(x);rcu_read_unlock();return y;}
+long source_rcu_opaque(long x) {rcu_read_lock();long y=source_atomic(x);y=source_rcu(y);rcu_read_unlock();return y;}
+long source_rcu_full_merge(long x) {if(x)rcu_read_lock();else {rcu_read_lock();rcu_read_lock();rcu_read_unlock();}long y=source_rcu(x);rcu_read_unlock();return y;}
+long source_rcu_asm(long x) {rcu_read_lock();asm volatile("" ::: "memory");long y=source_rcu(x);rcu_read_unlock();return y;}
+long source_rcu_forward_before(long x) {return source_rcu_before(x);}
+
 '''
 (w/'family.c').write_text(source)
 run(['clang-18','-O1','-g','-fvisibility=hidden','-emit-llvm','-c',w/'family.c','-o',w/'native.bc'])
@@ -38,20 +50,55 @@ run(['llc-18','-filetype=obj',w/'native.bc','-o',w/'native.o'])
 run([a.pahole,'-j1','--btf_features=encode_force,var,global_var,optimized_func,consistent_func','--btf_encode_detached='+str(w/'native.btf'),w/'native.o'])
 run(['clang-18','-fsyntax-only','-Xclang','-load','-Xclang',a.tools/'source-context.so','-Xclang','-add-plugin','-Xclang','ebpfos-source-context-effects','-Xclang','-plugin-arg-ebpfos-source-context-effects','-Xclang',w/'source.json',w/'family.c'])
 facts=json.loads((w/'source.json').read_text());by={x['function']:x for x in facts}
+# These are host-only scope identities for the structural family, not Linux
+# registrations. Real source scopes are independently generated from its image.
+aliases=[]
+for wrapper,target in [('enter_wrapper','bpf_rcu_read_lock'),('exit_wrapper','bpf_rcu_read_unlock')]:
+ f=by[wrapper]['forwarding_scope'];aliases.append(dict(source_kind='function',source_function=f['function'],stock_function=target,source_md5=f['source_md5'],source_line=f['line'],source_body_sha256=f['configured_body_sha256']))
+(w/'scopes.json').write_text(json.dumps(dict(aliases=aliases)))
+run(['clang-18','-fsyntax-only','-Xclang','-load','-Xclang',a.tools/'source-context.so','-Xclang','-add-plugin','-Xclang','ebpfos-source-context-effects','-Xclang','-plugin-arg-ebpfos-source-context-effects','-Xclang',w/'source.json',w/'family.c'],env={**os.environ,'EBPFOS_STOCK_SOURCE_SCOPES':str(w/'scopes.json')})
+facts=json.loads((w/'source.json').read_text());by={x['function']:x for x in facts}
+
 check('compiled-out inline fault marker survives',by['source_fault']['effects'][0]['effect']=='may_sleep')
 check('compiled-out sleep marker survives',by['source_sleep']['effects'][0]['effect']=='may_sleep')
 check('conditional diagnostic is not unconditional sleepability',all(e['effect']=='conditional_may_sleep'for e in by['source_conditional']['effects']))
 check('exact RCU warning predicate survives configuration',by['source_rcu']['effects'][0]['effect']=='requires_rcu')
 check('conditional RCU predicate stays unresolved',by['source_rcu_conditional']['effects'][0]['effect']=='conditional_rcu_obligation')
-names=['source_fault','source_forward','source_sleep','source_atomic','source_conditional','source_locked','source_user','source_rcu','source_rcu_forward','source_rcu_assert','source_rcu_conditional','source_rcu_local','source_rcu_local_assert'];base=''.join('NATIVE_FUNCTION('+n+', '+n+', KF_DESTRUCTIVE)\n'for n in names)+'NATIVE_POINTEE_TAG(source_user, 0, "user")\n';(w/'base.def').write_text(base)
+names=['source_fault','source_forward','source_sleep','source_atomic','source_conditional','source_locked','source_user','source_rcu','source_rcu_forward','source_rcu_assert','source_rcu_conditional','source_rcu_local','source_rcu_local_assert','source_rcu_before','source_rcu_after','source_rcu_merge','source_rcu_nested','source_rcu_opaque','source_rcu_full_merge','source_rcu_forward_before','source_rcu_asm'];base=''.join('NATIVE_FUNCTION('+n+', '+n+', KF_DESTRUCTIVE)\n'for n in names)+'NATIVE_POINTEE_TAG(source_user, 0, "user")\n';(w/'base.def').write_text(base)
 def infer(label,definition=w/'base.def',facts=w/'source.json',expected=3):
  args=[a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',definition,w/'native.bc',w/(label+'.def'),w/(label+'.json'),facts];run(args);r=json.loads((w/(label+'.json')).read_text());check(label,r['added_sleepable']==expected);return r
 r=infer('inferred');check('source call chain propagates duty',{x['function']for x in r['functions']if x['add_sleepable']}=={'source_fault','source_forward','source_sleep'})
-check('source RCU duty propagates without granting pointer kinds',r['added_rcu_protected']==3 and {x['function']for x in r['functions']if x['add_rcu_protected']}=={'source_rcu','source_rcu_forward','source_rcu_assert'})
-check('locally satisfied RCU obligations do not become entry duties',not any(x['function'].startswith('source_rcu_local')for x in r['functions']))
+check('source RCU duty propagates without granting pointer kinds',r['added_rcu_protected']==9 and {x['function']for x in r['functions']if x['add_rcu_protected']}=={'source_rcu','source_rcu_forward','source_rcu_assert','source_rcu_before','source_rcu_after','source_rcu_merge','source_rcu_opaque','source_rcu_forward_before','source_rcu_asm'})
+check('locally satisfied RCU obligations do not become entry duties',not any(x['function']in {'source_rcu_local','source_rcu_local_assert','source_rcu_nested','source_rcu_full_merge'}for x in r['functions']))
+legacy=json.loads((w/'source.json').read_text())
+for row in legacy:
+ row.pop('rcu_call_sites',None)
+ for effect in row.get('effects',[]):effect.pop('local_rcu_held',None)
+(w/'legacy-source.json').write_text(json.dumps(legacy))
+old=infer('legacy source',facts=w/'legacy-source.json')
+check('legacy local scopes cannot erase entry duties',old['added_rcu_protected']==13)
+check('protected nested calls retain the outer scope',any(x['callee']=='source_rcu' and x['local_rcu_held']for x in by['source_rcu_nested']['rcu_call_sites']))
+check('merge requires every predecessor to hold RCU',any(x['callee']=='source_rcu' and not x['local_rcu_held']for x in by['source_rcu_merge']['rcu_call_sites']))
+wrong_scopes=json.loads((w/'scopes.json').read_text())
+for row in wrong_scopes['aliases']:row['source_body_sha256']='0'*64
+(w/'wrong-scopes.json').write_text(json.dumps(wrong_scopes))
+run(['clang-18','-fsyntax-only','-Xclang','-load','-Xclang',a.tools/'source-context.so','-Xclang','-add-plugin','-Xclang','ebpfos-source-context-effects','-Xclang','-plugin-arg-ebpfos-source-context-effects','-Xclang',w/'wrong-scopes-source.json',w/'family.c'],env={**os.environ,'EBPFOS_STOCK_SOURCE_SCOPES':str(w/'wrong-scopes.json')})
+unmatched=infer('unmatched scopes',facts=w/'wrong-scopes-source.json')
+check('unmatched scope identities grant no local protection',unmatched['added_rcu_protected']==13)
+for variant in ['empty','conflicting']:
+ invalid=json.loads((w/'scopes.json').read_text())
+ if variant=='empty':
+  for row in invalid['aliases']:row['source_body_sha256']=''
+ else:
+  for row in list(invalid['aliases']):
+   other=dict(row);other['stock_function']='bpf_rcu_read_unlock'if row['stock_function']=='bpf_rcu_read_lock'else 'bpf_rcu_read_lock';invalid['aliases'].append(other)
+ (w/(variant+'-scopes.json')).write_text(json.dumps(invalid))
+ run(['clang-18','-fsyntax-only','-Xclang','-load','-Xclang',a.tools/'source-context.so','-Xclang','-add-plugin','-Xclang','ebpfos-source-context-effects','-Xclang','-plugin-arg-ebpfos-source-context-effects','-Xclang',w/(variant+'-source.json'),w/'family.c'],env={**os.environ,'EBPFOS_STOCK_SOURCE_SCOPES':str(w/(variant+'-scopes.json'))})
+ invalid_result=infer(variant+' scopes',facts=w/(variant+'-source.json'))
+ check(variant+' scope identities grant no protection',invalid_result['added_rcu_protected']==13)
 run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'base.def',w/'native.bc',w/'rcu-only.def',w/'rcu-only.json',w/'source.json','--effects=rcu'])
 selected=json.loads((w/'rcu-only.json').read_text())
-check('effect selection retains other classes without applying candidates',selected['added_sleepable']==0 and selected['added_rcu_protected']==3 and selected['deferred_sleepable_candidates']==3)
+check('effect selection retains other classes without applying candidates',selected['added_sleepable']==0 and selected['added_rcu_protected']==9 and selected['deferred_sleepable_candidates']==3)
 run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'base.def',w/'native.bc',w/'invalid.def',w/'invalid.json',w/'source.json','--effects=invalid'],accepted=(2,))
 check('unknown effect selection emits no partial registry',not(w/'invalid.def').exists())
 prelude='#define NATIVE_FUNCTION(...)\n#define NATIVE_POINTEE_TAG(native,index,tag) tag,\nconst char *tags[]={\n'
@@ -68,7 +115,7 @@ entries=r['functions'];initializer=','.join('{'+str(x['native_btf_id'])+',0}'for
 (w/'metadata.c').write_text('struct pair {unsigned id,flags;}; struct set {unsigned count,flags;struct pair pairs['+str(len(entries))+'];};const struct set ebpfos_native_ids __attribute__((section(".BTF_ids"),used))={'+str(len(entries))+',1,{'+initializer+'}};\n')
 run(['clang-18','-c',w/'metadata.c','-o',w/'metadata.o']);run(['llvm-objcopy-18','--add-section','.BTF='+str(w/'native.btf'),w/'native.o',w/'typed.o']);run(['ld.lld-18','-r',w/'typed.o',w/'metadata.o','-o',w/'image.o'])
 before=(w/'image.o').read_bytes();run([a.tools/'apply-context-flags',w/'image.o',w/'inferred.json',w/'flags.json']);after=(w/'image.o').read_bytes();changes=[(x,y)for x,y in zip(before,after)if x!=y]
-check('only stock sleepability and RCU-protection bits change',len(before)==len(after)and len(changes)==6 and sorted(x^y for x,y in changes)==[8,8,8,32,32,32])
+check('only stock sleepability and RCU-protection bits change',len(before)==len(after)and len(changes)==12 and sorted(x^y for x,y in changes)==[8]*9+[32]*3)
 check('RCU pointer-kind acceptance is never added',all(not(x['after_flags']&128)for x in json.loads((w/'flags.json').read_text())['functions']))
 (w/'inherited.o').write_bytes(before);run([a.tools/'apply-context-flags',w/'inherited.o',w/'repeat.json',w/'inherited-flags.json'])
 check('relinked old metadata retains every previously required context',json.loads((w/'repeat.json').read_text())['functions']==[] and (w/'inherited.o').read_bytes()==after)

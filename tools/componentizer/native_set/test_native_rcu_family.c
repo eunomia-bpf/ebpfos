@@ -67,10 +67,10 @@ static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire
  emit(BPF_JMP|BPF_EXIT,0,0,0,0);
  char *log=calloc(1,131072);if(!log)exit(2);
  LIBBPF_OPTS(bpf_prog_load_opts,options,.prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT,
-     .log_buf=log,.log_size=131072,.log_level=1);
+     .log_buf=log,.log_size=131072,.log_level=2);
  int fd;
  if(source_object) {
-  LIBBPF_OPTS(bpf_object_open_opts,open,.kernel_log_buf=log,.kernel_log_size=131072,.kernel_log_level=1);
+  LIBBPF_OPTS(bpf_object_open_opts,open,.kernel_log_buf=log,.kernel_log_size=131072,.kernel_log_level=2);
   struct bpf_object *object=bpf_object__open_file(source_object,&open);
   if(libbpf_get_error(object))fd=-1;
   else {
@@ -107,20 +107,22 @@ int main(int argc,char **argv)
  for(unsigned n=0;n<btf_vlen(t);n++)if(!strcmp(btf__name_by_offset(types,m[n].name_off),"pid"))offset=btf_member_bit_offset(t,n)/8;
  if(!offset || offset>32767)return 2;
  char path[512];snprintf(path,sizeof(path),"%s/contexts.csv",argv[1]);FILE *out=fopen(path,"w");if(!out)return 2;
- fputs("context,expected_admission,admitted,load_only\n",out);int valid[3]={-1,-1,-1},failures=0;
- const char *names[]={"outside_rcu","inside_rcu","acquire_after_unlock","reference_after_unlock","nested_outer_rcu","relock_expired_pointer","release_borrow","release_twice","release_interior","leaked_reference","leaked_preempt","unmatched_preempt_enable","nested_preempt_leak","sleep_inside_preempt"};
- for(unsigned mode=0;mode<(preempt?14:native_release?10:6);mode++) {
+ fputs("context,expected_admission,admitted,load_only\n",out);int valid[6]={-1,-1,-1,-1,-1,-1},failures=0;
+ const char *names[]={"outside_rcu","inside_rcu","acquire_after_unlock","reference_after_unlock","nested_outer_rcu","relock_expired_pointer","release_borrow","release_twice","release_interior","leaked_reference","leaked_preempt","unmatched_preempt_enable","nested_preempt_leak","sleep_inside_preempt","cross_call_borrow","cross_call_expired_acquire","cross_call_transfer","cross_call_leak","cross_call_relock_acquire","cross_call_nested","cross_call_untrusted_probe","cross_call_relock_probe"};
+ for(unsigned mode=0;mode<(preempt?22:native_release?10:6);mode++) {
   int fd=load(function,lock,unlock,acquire,release,offset,mode,argv[1]);
   int expected=native_release?(mode==1 || mode==4 || (mode==3 && after)):(!after || mode==1 || mode==3 || mode==4);
-  fprintf(out,"%s,%d,%d,%d\n",names[mode],expected,fd>=0,mode!=1 && mode!=3 && mode!=4);
+  if(mode>=14)expected=mode==14 || mode==16 || mode==19 || mode==20 || mode==21;
+  int slot=mode==1?0:mode==3?1:mode==4?2:mode==14?3:mode==16?4:mode==19?5:-1;
+  fprintf(out,"%s,%d,%d,%d\n",names[mode],expected,fd>=0,slot<0);
   failures+=(fd>=0)!=expected;
-  if(mode==1)valid[0]=fd;else if(mode==3)valid[1]=fd;else if(mode==4)valid[2]=fd;else if(fd>=0)close(fd);
+  if(slot>=0)valid[slot]=fd;else if(fd>=0)close(fd);
  }
  fclose(out);if(valid[0]<0 || (valid[1]<0 && (!native_release || after)) || valid[2]<0 || failures)return 1;
  // Native gettid/child lifecycle is the oracle. Only the protected graph runs;
  // NULL and reaped-task PIDs exercise the native RCU lookup.
  puts("mode,case,kind,native_pid,bpf_pid,input_changed");
- for(unsigned variant=0;variant<3;variant++) {
+ for(unsigned variant=0;variant<6;variant++) {
  if(valid[variant]<0)continue;
  for(unsigned trial=0;trial<4096;trial++) {
   unsigned kind=trial%4;int pid=(int)syscall(SYS_gettid),expected=pid;
@@ -146,5 +148,5 @@ int main(int argc,char **argv)
  free(code);
  fprintf(stderr,"RCU_COMPARISONS mode=%u pairs=4096 mismatches=0 jit_bytes=%u jit_address=%llu native_btf_id=%d release_btf_id=%d pid_offset=%u\n",variant,bytes,(unsigned long long)address,function,release,offset);
  }
- close(valid[0]);if(valid[1]>=0)close(valid[1]);close(valid[2]);btf__free(types);return 0;
+ for(unsigned n=0;n<6;n++)if(valid[n]>=0)close(valid[n]);btf__free(types);return 0;
 }

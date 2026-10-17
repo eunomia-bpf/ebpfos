@@ -1,0 +1,6 @@
+function,native_btf_id,before_candidate,after_candidate,applied_to_image
+___migrate_enable,25213,1,1,0
+__set_cpus_allowed_ptr,34835,1,1,0
+__set_cpus_allowed_ptr_locked,34836,1,1,0
+schedule_tail,70780,1,1,0
+wait_for_common,77360,1,1,0
