@@ -14,7 +14,7 @@ def main():
  p.add_argument('--policy-source',type=Path,default=RT/'placement/policies.c',help='Recompose both checked hint policies from this source instead of reusing archived objects')
  p.add_argument('--demo-source',type=Path,default=HERE/'demo.cpp')
  p.add_argument('--worker-source',type=Path,default=HERE/'worker.c')
- p.add_argument('--component-manifest',type=Path,help='Additional independently verified exports included in every task view')
+ p.add_argument('--component-manifest',type=Path,help='Additional verified exports for controllers that read task-components.json')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def build(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True)

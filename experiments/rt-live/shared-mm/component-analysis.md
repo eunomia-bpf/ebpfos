@@ -114,3 +114,5 @@ commands/build logs,and all six real guest observations. Both archives pass full
 CRC readback. Shared images,SDK and preceding source replays remain retained
 inputs. Completed scratch/raw copies retire after these extracts are pushed;
 two reusable RT build roots remain below3GiB.
+
+After `63e746749` was pushed, [retirement](component-data/retirement.csv) removed 276 completed files / 15,597,568 allocated bytes across four owned build/raw paths. Raw directory citations above are now historical. All6,918 current canonical references, both manifests, both image pairs and two exact replay archives remain hash-identical. Fifteen functional CSVs reproduce byte-for-byte from extracted six-guest observations. [Readback](component-data/retirement-checks.csv). No live reader referenced the removed paths;no foreign path was removed. Two reusable RT roots remain below3GiB,with the independent bounded arrival run still active.
