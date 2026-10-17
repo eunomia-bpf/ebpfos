@@ -1,0 +1,7 @@
+function,arm,rc,named_verdict,first_stop_instruction,diagnostic,named_global_count,checked_safe_globals,processed_instructions,instruction_limit,owner,new_link_credit
+update_rq_clock,before,-22,rejected,47,math between ptr_ pointer and register with unbounded min value is not allowed,2,0,46,1000000,SCH,0
+update_rq_clock,after,0,admitted,,no terminating verifier diagnostic (last instruction: instruction),2,2,614,1000000,RT entry admission,0
+cpu_util,before,-22,rejected,45,math between ptr_ pointer and register with unbounded min value is not allowed,6,0,42,1000000,SCH,0
+cpu_util,after,0,admitted,,no terminating verifier diagnostic (last instruction: instruction),6,6,366,1000000,RT entry admission,0
+update_group_capacity,before,-13,rejected,36,pointer store: destination is not writable,3,0,33,1000000,SCH,0
+update_group_capacity,after,-13,rejected,37,pointer store: destination is not writable,3,0,34,1000000,U/V,0

@@ -1,0 +1,7 @@
+function,arm,load_id,rc,log_bytes,log_full,success_only_global_counter,object_sha256
+update_rq_clock,before,1,-22,29453,False,0,9ae8b6a95ee13ea45aa7f3c0b6160fdf4eb0970f58ebf7f57f5a133d2927954c
+update_rq_clock,after,2,0,96206,False,3,feafa3e2530daa865c8501c27495f95b7060413c2255a2824a3adf39f6b4d47f
+cpu_util,before,3,-22,30895,False,0,77d97375b59c1f95bbfcddf0b526b9e2b7190ed77cf8e2aad8eb859a881b0b22
+cpu_util,after,4,0,90619,False,7,b3a131c68824a726d24bc6c1d3471ffbccb21a50c8c710789299efa2c803679a
+update_group_capacity,before,5,-13,34618,False,0,6bd1a1db9365427bffb28dd493b3ac9ac9b01b4e8e2d8a062ebf9dd7efeba106
+update_group_capacity,after,6,-13,34139,False,0,aaf962e48a3aa0adda63535b9a61e4f770a9d0d82435c8daa2ab021df28e98a9
