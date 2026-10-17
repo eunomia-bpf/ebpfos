@@ -1,0 +1,3 @@
+path,regular_files,allocated_file_bytes,removed
+.build/wk-whole-kernel/wk-linked358-20261017T033155Z,1477,190955520,True
+.build/wk-whole-kernel/wk-linked358-20261017T033155Z-run.py,1,12288,True
