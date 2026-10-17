@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+4249,__probestub_pelt_se_tp,1,admitted,0,,,
+4250,__traceiter_pelt_rt_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,V
+4251,__probestub_pelt_rt_tp,1,admitted,0,,,
+4252,__traceiter_pelt_irq_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,V
+4253,__probestub_pelt_irq_tp,1,admitted,0,,,
+4254,__traceiter_pelt_hw_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,V
+4255,__probestub_pelt_hw_tp,1,admitted,0,,,
+4256,__traceiter_pelt_dl_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,V
+4257,__probestub_pelt_dl_tp,1,admitted,0,,,
+4258,__traceiter_pelt_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+4259,__probestub_pelt_cfs_tp,1,admitted,0,,,
+4260,__traceiter_ipi_send_cpumask,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4261,__probestub_ipi_send_cpumask,1,admitted,0,,,
+4262,__traceiter_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4263,__probestub_ipi_send_cpu,1,admitted,0,,,
+4264,setup_resched_latency_warn_ms,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4265,setup_proxy_exec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4266,__bpf_trace_sched_wakeup_template,1,admitted,0,,,
+4267,__bpf_trace_sched_wake_idle_without_ipi,1,admitted,0,,,
+4268,__bpf_trace_sched_process_template,1,admitted,0,,,
+4269,__bpf_trace_sched_util_est_se_tp,1,admitted,0,,,
+4270,__bpf_trace_sched_util_est_cfs_tp,1,admitted,0,,,
+4271,__bpf_trace_sched_update_nr_running_tp,1,admitted,0,,,
+4272,__bpf_trace_sched_switch,1,admitted,0,,,
+4273,__bpf_trace_sched_stat_runtime,1,admitted,0,,,
+4274,__bpf_trace_sched_set_need_resched_tp,1,admitted,0,,,
+4275,__bpf_trace_sched_process_wait,1,admitted,0,,,
+4276,__bpf_trace_sched_process_fork,1,admitted,0,,,
+4277,__bpf_trace_sched_process_exit,1,admitted,0,,,
+4278,__bpf_trace_sched_process_exec,1,admitted,0,,,
+4279,__bpf_trace_sched_prepare_exec,1,admitted,0,,,
+4280,__bpf_trace_sched_pi_setprio,1,admitted,0,,,
+4281,__bpf_trace_sched_overutilized_tp,1,admitted,0,,,
+4282,__bpf_trace_sched_migrate_task,1,admitted,0,,,
+4283,__bpf_trace_sched_kthread_work_queue_work,1,admitted,0,,,
+4284,__bpf_trace_sched_kthread_work_execute_start,1,admitted,0,,,
+4285,__bpf_trace_sched_kthread_work_execute_end,1,admitted,0,,,
+4286,__bpf_trace_sched_kthread_stop_ret,1,admitted,0,,,
+4287,__bpf_trace_sched_kthread_stop,1,admitted,0,,,
+4288,__bpf_trace_sched_exit_tp,1,admitted,0,,,
+4289,__bpf_trace_sched_entry_tp,1,admitted,0,,,
+4290,__bpf_trace_sched_dl_update_tp,1,admitted,0,,,
+4291,__bpf_trace_sched_dl_throttle_tp,1,admitted,0,,,
+4292,__bpf_trace_sched_dl_server_stop_tp,1,admitted,0,,,
+4293,__bpf_trace_sched_dl_server_start_tp,1,admitted,0,,,
+4294,__bpf_trace_sched_dl_replenish_tp,1,admitted,0,,,
+4295,__bpf_trace_sched_cpu_capacity_tp,1,admitted,0,,,
+4296,__bpf_trace_sched_compute_energy_tp,1,admitted,0,,,
+4297,__bpf_trace_pelt_se_tp,1,admitted,0,,,
+4298,__bpf_trace_pelt_rt_tp,1,admitted,0,,,
+4299,__bpf_trace_pelt_irq_tp,1,admitted,0,,,
+4300,__bpf_trace_pelt_hw_tp,1,admitted,0,,,
+4301,__bpf_trace_pelt_dl_tp,1,admitted,0,,,
+4302,__bpf_trace_pelt_cfs_tp,1,admitted,0,,,
+4303,__bpf_trace_ipi_send_cpumask,1,admitted,0,,,
+4304,__bpf_trace_ipi_send_cpu,1,admitted,0,,,
+4305,wake_up_process,1,admitted,0,,,
+4306,try_to_wake_up,1,admitted,0,,,
+4307,__do_trace_sched_waking,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+4308,__do_trace_sched_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+4309,___task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,V
+4310,update_rq_clock,1,admitted,0,,,
+4311,wakeup_preempt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,V
+4312,ttwu_queue_wakelist,1,admitted,0,,,

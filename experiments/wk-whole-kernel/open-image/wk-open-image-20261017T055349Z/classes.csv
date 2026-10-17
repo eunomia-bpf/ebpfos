@@ -1,4 +1,6 @@
 cause,functions,owner
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,38,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,20,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,40,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,22,P
+pointer_provenance: # invalid mem access 'scalar',1,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),1,V
