@@ -102,7 +102,7 @@ refusals; no priority-query result is substituted for a scheduler algorithm.
 
 Raw: `results/rt-null-placement-20261017-01/`. Six KVM boots are retained:
 two transport diagnostics, one actual before fault and three final arms.
-The actual runtime358 native/execution image is unchanged (four CPUs/2GiB,
+[The actual images and versions](null-placement-data/images.csv) retain the runtime358 native/execution image unchanged (four CPUs/2GiB,
 TSC selected and read back), LLVM18.1.3, existing L1 extensions and inherited
 2,048-subprogram ceiling, processed-instruction limit1,000,000. No kernel change
 or new timing study. The [CRC-checked exact replay](null-placement-data/archive.csv)
@@ -111,3 +111,5 @@ controllers, probes and actual observations. Canonical corrected triples and
 `results/rt-null-placement-20261017-01/ready-functions.json.gz` remain available
 for the next ordinary arrival switch, without waiting for a module. Completed
 scratch/raw copies retire only after analysis and CSVs are pushed.
+
+After `d2831c0c4` was pushed, [retirement](null-placement-data/retirement.csv) removed 3,831 completed files / 106,708,992 allocated bytes across 8 owned source/build/stage/raw paths. Directory raw citations are now historical;the full exact replay,corrected ready manifest and all6,855 canonical references for the independent2,284 cohort plus scoped repair remain hash-identical. The archive reproduces all 10 functional/code CSVs byte-for-byte after extraction and rebasing only temporary manifest paths. [Readback](null-placement-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.

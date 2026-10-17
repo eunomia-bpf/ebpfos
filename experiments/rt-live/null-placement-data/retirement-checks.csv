@@ -1,0 +1,4 @@
+check,count,result
+2284 current canonical plus one scoped repaired triple,6855,all hash-identical
+exact replay postprocessing CSV readback,10,byte-identical after extraction/path rebasing
+RT build roots,2,each below3GiB
