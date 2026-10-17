@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16976,acpi_rs_validate_parameters,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16977,acpi_resource_to_address64,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,269,U
+16978,acpi_get_vendor_resource,0,not_compiled,,native-boundary,,V
+16979,acpi_rs_match_vendor_resource,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16980,acpi_get_possible_resources,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16981,acpi_get_irq_routing_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16982,acpi_get_event_resources,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16983,acpi_get_current_resources,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16984,acpi_tb_unload_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16985,acpi_tb_is_table_loaded,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
+16986,acpi_tb_delete_namespace_by_owner,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16987,acpi_tb_release_owner_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16988,acpi_tb_set_table_loaded_flag,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",28,V
+16989,acpi_tb_install_and_load_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16990,acpi_tb_load_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16991,acpi_tb_get_owner_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16992,acpi_tb_init_table_descriptor,1,rejected,-13,memory_bounds: access beyond the end of member owner_id (mend:#) in struct acpi_table_desc with off # siz,15,V
+16993,acpi_tb_acquire_table,1,admitted,0,,,
+16994,acpi_tb_release_table,1,rejected,-22,other: kernel function acpi_os_unmap_memory args## pointer type UNKNOWN  is not supported,16,V
+16995,acpi_tb_acquire_temp_table,1,rejected,-13,memory_bounds: access beyond the end of member owner_id (mend:#) in struct acpi_table_desc with off # siz,60,V
+16996,acpi_tb_release_temp_table,1,admitted,0,,,
+16997,acpi_tb_invalidate_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16998,acpi_tb_validate_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16999,acpi_tb_validate_temp_table,1,admitted,0,,,
+17000,acpi_tb_verify_temp_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17001,acpi_tb_resize_root_table_list,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17002,acpi_tb_get_next_table_descriptor,1,admitted,0,,,
+17003,acpi_tb_terminate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17004,acpi_tb_allocate_owner_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17005,acpi_tb_notify_table,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+17006,acpi_tb_parse_fadt,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+17007,acpi_tb_create_local_fadt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17008,acpi_tb_find_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17009,acpi_tb_install_table_with_override,1,rejected,-22,ownership: # must be referenced or trusted,31,U
+17010,acpi_tb_override_table,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17011,acpi_tb_uninstall_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17012,acpi_tb_install_standard_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17013,acpi_tb_print_table_header,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17014,acpi_tb_initialize_facs,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,V
+17015,acpi_tb_check_dsdt_header,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17016,acpi_tb_copy_dsdt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17017,acpi_tb_parse_root_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17018,acpi_tb_get_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17019,acpi_tb_put_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17020,acpi_remove_table_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17021,acpi_put_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17022,acpi_install_table_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17023,acpi_get_table_header,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',206,V
+17024,acpi_get_table_by_index,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17025,acpi_get_table,1,rejected,-22,ownership: # must be referenced or trusted,122,U
+17026,acpi_allocate_root_table,1,admitted,0,,,
+17027,acpi_initialize_tables,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17028,acpi_reallocate_root_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17029,acpi_unload_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17030,acpi_unload_parent_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17031,acpi_load_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17032,acpi_load_tables,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17033,acpi_tb_load_namespace,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17034,acpi_install_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17035,acpi_install_physical_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17036,acpi_tb_get_rsdp_length,1,rejected,-22,other: kernel function strncmp args## pointer type INT char is not supported,11,V
+17037,acpi_tb_validate_rsdp,1,rejected,-13,other: # type=scalar expected=fp,19,V
+17038,acpi_find_root_pointer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17039,acpi_tb_scan_memory_for_rsdp,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
