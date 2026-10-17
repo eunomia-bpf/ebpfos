@@ -1,0 +1,2 @@
+stage,rc,reason,guests_started,repair
+host C client build,1,copied runner still named catalog_state.c while only cohort_state.c was staged,0,use staged cohort_state.c; reuse unchanged foundation inputs

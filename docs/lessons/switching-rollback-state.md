@@ -116,3 +116,17 @@ parent is parked during publication, so this adds neither an in-flight-call
 proof nor a general inverse. Five cold scalar-memory refusals remain separate
 from the admitted policy's functional resource failure. Raw:
 `results/ev-eval-20261017-37/`. No protocol or verifier rule changes.
+
+
+The [339-entry retained-state sweep/CSVs](../../experiments/eval/safety/cohort-state-analysis.md)
+extends the same code/state distinction to all 339 restored native entries on
+EV39's retained image. Three revised-policy boots keep the same parent and
+33/45 arena/total maps plus ENOMEM at limit 37 after restoration; ordinary
+protection pairs repair 17/29 and successful allocation at that same limit.
+All 192 one-page anonymous allocation probes leave mapping counts unchanged;
+limits are restored before reporting. The sampled smallest success/largest
+failure are not exact thresholds, and `/proc/self/maps` lines are not direct
+`mm->map_count` reads: success at limit 28 with 29 lines remains explicit.
+The parent is parked during code action, so no concurrent-call or general
+state inverse follows. Five native/unchanged-copy controls pass; all 48 COW
+children preserve sampled parent bytes. Raw: `results/ev-eval-20261017-40/`.

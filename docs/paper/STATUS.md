@@ -8,7 +8,21 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest integrated usefulness (2026-10-17): the existing full-C ordinary-memory
+Latest retained-state control (2026-10-17): the existing full-C ordinary-memory
+proposal now has a same-process resource control with all 339 functions
+installed. Eight KVM boots pass 64 jobs/2,097 checks/4,407 entry observations/
+48 COW children/1,152 sampled child page stores; all eight arenas are freed.
+All three revised-policy boots retain 33/45 arena/total maps and ENOMEM at
+limit 37 after all 339 native entries restore. Ordinary protection pairs
+repair 17/29 and allocation under the same limit; five native/unchanged-copy
+controls pass. A 192-probe limit sweep records sampled outcomes, not an exact
+threshold or physical-memory-pressure result. Parent parked during code action;
+no in-flight-call/state-inverse or new timing claim. Five analyses/17 CSVs:
+`experiments/eval/*/cohort-state-*`; raw `results/ev-eval-20261017-40/`.
+EV39's conditional unlocked benefit and all previous negatives remain. No
+new source policy, scheduler policy or whole-image batch.
+
+Prior integrated usefulness (2026-10-17): the existing full-C ordinary-memory
 proposal is verified and switched with all 339 linked functions on the retained
 context8459 image, keeping the other 338 source/authority pairs unchanged.
 Eight KVM boots pass 80 jobs/11,304,960 measured updates/14,490 COW checks/

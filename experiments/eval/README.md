@@ -1,5 +1,35 @@
 # Evaluation, 2026-10-17
 
+<!-- cohort-state-begin -->
+A retained-state control now keeps one process alive across restoration of all
+339 native entries. Eight KVM boots pass 64 fixed jobs, 2,097 controller
+checks, 4,407 entry-byte observations, 48 COW children and 1,152 sampled child
+page stores. All eight arenas are freed; fixed outputs match.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | 339 installed entries; 3,390 healthy copies admitted; selected parent counted separately | [Scope](coverage/cohort-state-analysis.md), [entries](safety/cohort-state-entries.csv), [parent counts](coverage/cohort-state-hits.csv) |
+| Overhead | 64 matching fixed jobs; phase timestamps are not a new call-cost study | [Scope](overhead/cohort-state-analysis.md), [jobs](overhead/cohort-state-jobs.csv) |
+| Switching | Three resource failures restore all 339 native entries while the parent keeps its mappings | [Scope](switching/cohort-state-analysis.md), [actions](switching/cohort-state-requests.csv) |
+| Safety | Code restores, but ENOMEM remains until ordinary protection repair; five cold actual faulty bodies reject | [Bounded recovery](safety/cohort-state-analysis.md), [states](safety/cohort-state-states.csv), [admissions](safety/cohort-state-admissions.csv) |
+| Usefulness | 16 extra VMAs/3,072 bytes of structure payload; 192 allocation probes retain the resource tradeoff | [Limits](usefulness/cohort-state-analysis.md), [resources](usefulness/cohort-state-resources.csv), [all probes](safety/cohort-state-pressure.csv) |
+
+Raw: `results/ev-eval-20261017-40/`. The existing full-C ordinary-memory proposal
+and all other 338 source/authority pairs are reused from EV39, on the same
+retained context8459 image. In all three revised-policy boots, allocation at
+limit 37 fails with 33 arena/45 total `/proc/self/maps` lines, even after all
+native entry bytes restore. Ordinary protection pairs return 17/29 lines and
+successful allocation at that same limit. Five native/unchanged-copy controls
+pass. Eight limits are probed before/after code restoration and after repair;
+these are sampled bounds, not exact thresholds or physical-memory pressure.
+The parent is parked during restoration; no in-flight-call proof or general
+state inverse. Earlier unlocked benefit, zero-hit locked cases and larger-pool
+regressions remain. One host filename failure is retained before any guest.
+All 17 CSVs are at most 463,263 bytes. [Runner](cohort_state_run.py),
+[reader](cohort_state_report.py), [C client](safety/cohort_state.c).
+The five RQs remain unchanged; no scheduler policy or whole-image batch.
+<!-- cohort-state-end -->
+
 <!-- cohort-policy-begin -->
 The existing full-C ordinary-memory proposal now runs with all 339 linked
 functions on the retained context8459 image. Eight KVM boots pass 80 fixed
