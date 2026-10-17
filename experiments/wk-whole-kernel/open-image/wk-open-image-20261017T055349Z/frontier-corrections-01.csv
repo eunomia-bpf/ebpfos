@@ -1341,3 +1341,17 @@ ring_buffer_discard_commit,7098,"native-boundary: native inline arch_atomic_inc 
 __ring_buffer_alloc,7104,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_buffer
 rb_flush_buffer_cb,7108,native-boundary,native-boundary: outside original function lacks a checked native binding,ring_buffer_record_off
 rb_validate_buffer,7110,native-boundary,native-boundary: outside original function lacks a checked native binding,rb_event_length
+ring_buffer_print_entry_header,7111,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+ring_buffer_print_page_header,7112,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+ring_buffer_wait,7116,"native-boundary: native inline get_current in ring_buffer_wait: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,rb_watermark_hit
+rb_watermark_hit,7118,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ring_buffer_empty
+__ring_buffer_alloc_range,7125,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_buffer
+__ring_buffer_alloc_remote,7126,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_buffer
+ring_buffer_map,7138,"native-boundary: native inline get_current in ring_buffer_map: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,__rb_inc_dec_mapped;__rb_map_vma
+ring_buffer_map_dup,7141,"native-boundary: native inline get_current in ring_buffer_map_dup: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,__rb_inc_dec_mapped
+ring_buffer_unmap,7142,"native-boundary: native inline get_current in ring_buffer_unmap: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,__rb_inc_dec_mapped
+trace_rb_cpu_prepare,7144,"native-boundary: native inline variable__ffs in trace_rb_cpu_prepare: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,on_each_cpu_cond_mask;rb_allocate_cpu_buffer;rb_cpu_sync
+tracing_on,7161,native-boundary,native-boundary: outside original function lacks a checked native binding,ring_buffer_record_on
+tracing_off,7162,native-boundary,native-boundary: outside original function lacks a checked native binding,ring_buffer_record_off
+ftrace_exports,7168,"native-boundary: native inline __preempt_count_add in ftrace_exports: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,rb_event_length
+__ftrace_trace_stack,7170,"native-boundary: native inline get_current in __ftrace_trace_stack: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,arch_stack_walk;stack_trace_consume_entry

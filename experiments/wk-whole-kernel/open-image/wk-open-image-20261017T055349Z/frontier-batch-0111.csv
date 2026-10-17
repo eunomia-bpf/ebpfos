@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7111,ring_buffer_print_entry_header,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7112,ring_buffer_print_page_header,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7113,ring_buffer_event_time_stamp,1,admitted,0,,,,
+7114,ring_buffer_nr_dirty_pages,1,admitted,0,,,,
+7115,ring_buffer_wake_waiters,1,not_checked,-22,call_structure: recursive call,,,SC
+7116,ring_buffer_wait,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7117,rb_wait_once,1,admitted,0,,,,
+7118,rb_watermark_hit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7119,ring_buffer_poll_wait,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+7120,ring_buffer_meta_seq_init,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,17,V
+7121,rbm_start,1,admitted,0,,,,
+7122,rbm_stop,1,admitted,0,,,,
+7123,rbm_next,1,admitted,0,,,,
+7124,rbm_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7125,__ring_buffer_alloc_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7126,__ring_buffer_alloc_remote,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7127,ring_buffer_meta_scratch,1,admitted,0,,,,
+7128,ring_buffer_set_clock,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,11,11,V
+7129,ring_buffer_set_time_stamp_abs,1,admitted,0,,,,
+7130,ring_buffer_time_stamp_abs,1,admitted,0,,,,
+7131,ring_buffer_nest_start,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',32,32,V
+7132,ring_buffer_nest_end,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+7133,ring_buffer_record_is_on,1,admitted,0,,,,
+7134,ring_buffer_record_is_set_on,1,admitted,0,,,,
+7135,ring_buffer_record_is_on_cpu,1,admitted,0,,,,
+7136,ring_buffer_reset_online_cpus,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',165,165,V
+7137,ring_buffer_poll_remote,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,17,V
+7138,ring_buffer_map,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7139,__rb_map_vma,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7140,__rb_inc_dec_mapped,1,rejected,-13,other: pointer store: destination is not writable,34,34,V
+7141,ring_buffer_map_dup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7142,ring_buffer_unmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7143,ring_buffer_map_get_reader,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7144,trace_rb_cpu_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7145,rb_cpu_sync,1,admitted,0,,,,
+7146,stop_trace_on_warning,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,10,V
+7147,set_tracing_thresh,1,admitted,0,,,,
+7148,set_tracepoint_printk_stop,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7149,set_tracepoint_printk,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,18,V
+7150,set_traceoff_after_boot,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7151,set_trace_boot_options,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7152,trace_append_boot_param,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,37,37,V
+7153,set_trace_boot_clock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7154,set_ftrace_dump_on_oops,1,rejected,-22,other: kernel function sized_strscpy args## pointer type INT char is not supported,33,33,V
+7155,set_cmdline_ftrace,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7156,set_buf_size,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,8,8,V
+7157,boot_instance,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7158,unregister_ftrace_export,1,rejected,-13,other: pointer store: destination is not writable,35,35,V
+7159,tracing_snapshot_alloc,1,admitted,0,,,,
+7160,tracing_snapshot,1,admitted,0,,,,
+7161,tracing_on,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7162,tracing_off,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7163,tracing_is_on,1,admitted,0,,,,
+7164,trace_handle_return,1,admitted,0,,,,
+7165,trace_event_buffer_lock_reserve,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,222,222,U
+7166,trace_event_buffer_commit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7167,__trace_event_discard_commit,1,admitted,0,,,,
+7168,ftrace_exports,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7169,trace_buffer_unlock_commit_regs,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,98,98,V
+7170,__ftrace_trace_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7171,trace_dump_stack,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+7172,tracing_gen_ctx_irq_test,1,admitted,0,,,,
+7173,trace_array_put,1,admitted,0,,,,
+7174,__trace_array_put,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
