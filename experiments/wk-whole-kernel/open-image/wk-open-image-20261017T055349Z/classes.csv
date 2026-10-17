@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,360,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,336,U
-native-boundary,219,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,135,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",114,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,376,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,341,U
+native-boundary,228,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,138,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",117,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,103,V
 ownership: # must be referenced or trusted,57,U
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",25,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,V
 other: pointer store: destination is not writable,23,V
 unresolved_symbol: unresolved extern or call binding,20,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,16,U
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 memory_bounds: access beyond BTF type bounds,12,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",12,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",11,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 other: # type=scalar expected=fp,11,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),11,V
@@ -27,9 +27,9 @@ btf_metadata: pointer store: stored value is not a BTF pointer,6,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,6,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
+other: # is not a scalar,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,4,P
-other: # is not a scalar,4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 codegen: unsupported argument ABI,3,V
 other: arg1 expected pointer to func,3,V
@@ -43,7 +43,9 @@ assembly: typed CPU/context storage binding required,2,U
 btf_metadata: pointer store: incompatible BTF pointee,2,V
 codegen: BPF stack limit exceeded,2,U
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
+offset_bounds: value -# makes ptr_ pointer be out of bounds,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
+other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
@@ -54,6 +56,7 @@ assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
 btf_prototype: arg## scalar exceeds declared maximum #,1,V
 call_structure: recursive call,1,SC
+codegen: aggregate returns are not supported,1,V
 codegen: only small returns supported,1,V
 memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
@@ -80,6 +83,7 @@ native-boundary: native inline __outb in init_8259A: refused frame: inline frame
 native-boundary: native inline __preempt_count_add in speculation_ctrl_update_current: refused frame: non-s,1,V
 native-boundary: native inline __rdmsr in pt_event_start: refused frame: intermediate inline value escapes ,1,V
 native-boundary: native inline __rdmsr in pt_pmu_hw_init: refused frame: inline frame is incomplete or has ,1,V
+native-boundary: native inline __rdmsr in staging_available: refused frame: intermediate inline value escap,1,V
 native-boundary: native inline __rdmsr in umwait_init: refused frame: intermediate inline value escapes the,1,V
 native-boundary: native inline __rdmsr in x86_pmu_amd_ibs_dying_cpu: refused frame: intermediate inline val,1,V
 native-boundary: native inline __wrmsrq in __switch_to_xtra: refused frame: inline instruction graph differ,1,P
@@ -137,8 +141,12 @@ native-boundary: native inline native_cpuid in check_xstate_against_struct: refu
 native-boundary: native inline native_cpuid in get_cpu_cap: refused frame: inline frame is incomplete or ha,1,V
 native-boundary: native inline native_cpuid in init_intel: refused frame: inline frame is incomplete or has,1,V
 native-boundary: native inline native_cpuid in init_xstate_size: refused frame: inline frame is incomplete ,1,V
+native-boundary: native inline native_cpuid in intel_collect_cpu_info: refused frame: inline frame is incom,1,V
+native-boundary: native inline native_cpuid in load_ucode_bsp: refused frame: inline frame is incomplete or,1,V
+native-boundary: native inline native_cpuid in microcode_bsp_resume: refused frame: inline frame is incompl,1,V
 native-boundary: native inline native_cpuid in parse_topology: refused frame: inline frame is incomplete or,1,V
 native-boundary: native inline native_cpuid in populate_cache_leaves: refused frame: inline frame is incomp,1,V
+native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused frame: inline frame is inc,1,V
 "native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
@@ -169,8 +177,8 @@ other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
+other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
-other: kernel function vfree args## pointer type UNKNOWN  is not supported,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: pointer store: immediate is not a nullable null pointer,1,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
