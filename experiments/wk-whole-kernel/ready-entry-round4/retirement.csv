@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,evidence_pushed_before_removal,removed
+.build/wk-ready-entry-round4-20261017T204249Z,3239,424185856,dfb0e1024,True
+results/wk-ready-entry-round4-20261017T204249Z/artifacts,270,24674304,dfb0e1024,True
+results/wk-sched-switch-progress-20261017T182654Z,173,4337664,dfb0e1024,True
