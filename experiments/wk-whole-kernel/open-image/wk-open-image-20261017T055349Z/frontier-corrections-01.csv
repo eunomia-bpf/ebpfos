@@ -534,3 +534,7 @@ __initstub__kmod_io_apic__392_2342_ioapic_init_ops6,2171,native-boundary,native-
 ioapic_suspend,2172,native-boundary,native-boundary: outside original function lacks a checked native binding,save_ioapic_entries
 ioapic_resume,2173,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,restore_ioapic_entries
 mp_register_handler,2185,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,handle_edge_irq;handle_fasteoi_irq
+mp_map_gsi_to_irq,2204,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,find_irq_entry
+mp_unmap_irq,2206,"native-boundary: native inline get_current in mp_unmap_irq: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,irq_domain_free_irqs
+mp_irqdomain_free,2248,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_domain_free_irqs_top
