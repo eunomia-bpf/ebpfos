@@ -23,3 +23,18 @@ The historical package declared its nonrelocatable build/prefix contract. [Desig
 ## Notice it early
 
 Inspect ELF dynamic paths and source helper constants, then resolve libraries from the actual guest working directory. Check the selected objects rather than only bundle filenames.
+
+
+## Pipelined live-link manifests, October 17
+
+[RT's whole-image rollout](../../experiments/rt-live/image-intake-analysis.md)
+pipelines a next KVM batch from a completed normal-arm selection while the
+forced-rollback export finishes. That provisional selection names the actual
+build inputs. Passing those paths through canonical publication would keep
+otherwise disposable build trees alive. Batch 06's collector compares the
+executed triples with batch 05's durable canonical baseline, preserves all
+1,757 byte-identical resident triples there, and copies the 383 new tested
+triples to durable result paths. The 2,140-entry canonical manifest has no
+build-path object/field references. This fixes packaging lifetime; it adds no
+per-call check or new execution/equivalence claim. Actual source/tool ZIP
+readback precedes intermediate retirement.

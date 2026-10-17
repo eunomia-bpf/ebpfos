@@ -1,0 +1,11 @@
+path,files,allocated_bytes
+.build/rt-whole-scheduler-20261016-01/providers,49,23605248
+.build/rt-whole-scheduler-20261016-01/busybox,289,45637632
+.build/rt-whole-scheduler-20261016-01/ondemand,702,136388608
+.build/rt-whole-scheduler-20261016-01/native-complete-image,2,77828096
+.build/rt-whole-scheduler-20261016-01/compact,96,27193344
+.build/rt-whole-scheduler-20261016-01/stream,15,14127104
+.build/rt-whole-scheduler-20261016-01/register,86,28635136
+.build/rt-whole-scheduler-20261016-01/imports,43,22642688
+.build/rt-whole-scheduler-20261016-01/refresh,51,1880064
+.build/rt-whole-scheduler-20261016-01/arrivals,81,166629376

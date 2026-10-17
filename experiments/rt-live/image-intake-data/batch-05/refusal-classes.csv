@@ -1,0 +1,110 @@
+class,owner,functions
+native replacement result interface,P/RT,78
+existing instruction registration unavailable,P,40
+kfunc trusted/reference argument contract,U/V,30
+typed pointer-store contract,U/V,14
+pointer arithmetic scalar bounds,U/V,12
+value -154618822656 makes ptr_ pointer be out of bounds,U/V/P,2
+"R3 is ptr___btf_global_storage_3239 invalid variable offset: off=0, var_off=(0x0; 0x8)",U/V/P,2
+"R1 is ptr___btf_global_storage_3239 invalid variable offset: off=0, var_off=(0x0; 0x8)",U/V/P,2
+"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",U/V/P,2
+R6 min value is outside of the allowed memory range,U/V/P,2
+"R2 is ptr___btf_global_storage_17278 invalid variable offset: off=0, var_off=(0x0; 0x3fc)",U/V/P,2
+Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit' is rejected.,U/V/P,1
+Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit_group' is rejected.,U/V/P,1
+sleepable global function __x64_sys_getcpu() called in non-sleepable prog,U/V/P,1
+Caller passes invalid args into func#5 ('arch_dup_task_struct.bounded.step'),U/V/P,1
+Caller passes invalid args into func#1 ('arch_get_shadow_stack_status'),U/V/P,1
+Caller passes invalid args into func#1 ('arch_prctl_get_branch_landing_pad_state'),U/V/P,1
+"R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",U/V/P,1
+"R3 is ptr___btf_global_storage_6048 invalid variable offset: off=0, var_off=(0x0; 0x3ffffffff8)",U/V/P,1
+Caller passes invalid args into func#1 ('copy_from_kernel_nofault_allowed'),U/V/P,1
+"R9 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",U/V/P,1
+Caller passes invalid args into func#4 ('detect_insn_reg_usage.bounded.step'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_region_match'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_resource_match'),U/V/P,1
+Caller passes invalid args into func#1 ('free_kernel_image_pages'),U/V/P,1
+Caller passes invalid args into func#1 ('func_ptr_is_kernel_text'),U/V/P,1
+R5 invalid mem access 'scalar',U/V/P,1
+Caller passes invalid args into func#1 ('intel_find_matching_signature'),U/V/P,1
+R2 pointer |= pointer prohibited,U/V/P,1
+Attaching fexit/fsession/fmod_ret to __noreturn function 'kthread_complete_and_exit' is rejected.,U/V/P,1
+"R2 is ptr___btf_global_storage_5767 invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff8)",U/V/P,1
+"R1 is ptr___btf_global_storage_6048 invalid variable offset: off=28, var_off=(0x0; 0x3ffffffff8)",U/V/P,1
+Caller passes invalid args into func#1 ('open_softirq'),U/V/P,1
+access beyond struct qspinlock at off 0 size 8,U/V/P,1
+Caller passes invalid args into func#1 ('set_emergency_nmi_handler'),U/V/P,1
+Caller passes invalid args into func#1 ('task_work_func_match'),U/V/P,1
+Caller passes invalid args into func#1 ('task_work_match'),U/V/P,1
+Caller passes invalid args into func#1 ('text_poke_memcpy'),U/V/P,1
+"R4 is ptr___btf_global_storage_6154 invalid variable offset: off=0, var_off=(0x0; 0xffffffff)",U/V/P,1
+"R2 is ptr___btf_global_storage_6154 invalid variable offset: off=0, var_off=(0x0; 0x7)",U/V/P,1
+value -2147483648 makes mem pointer be out of bounds,U/V/P,1
+Caller passes invalid args into func#1 ('ZSTD_frameHeaderSize_internal'),U/V/P,1
+Caller passes invalid args into func#1 ('ZSTD_getDictID_fromDict'),U/V/P,1
+Caller passes invalid args into func#1 ('ZSTD_getcBlockSize'),U/V/P,1
+R7 is ptr_callback_head invalid negative access: off=-1192,U/V/P,1
+"R1 unbounded memory access, make sure to bounds check any such access",U/V/P,1
+sleepable global function __get_old_timespec32() called in non-sleepable prog,U/V/P,1
+Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),U/V/P,1
+Caller passes invalid args into func#1 ('__thermal_thresholds_cmp'),U/V/P,1
+Caller passes invalid args into func#1 ('acpi_fan_speed_cmp'),U/V/P,1
+Caller passes invalid args into func#1 ('acpi_ns_get_attached_data'),U/V/P,1
+Caller passes invalid args into func#1 ('acpi_os_set_prepare_sleep'),U/V/P,1
+"R1 is ptr_acpi_table_desc invalid variable offset: off=26, var_off=(0x0; 0x1fffffffe0)",U/V/P,1
+Caller passes invalid args into func#1 ('acpi_ut_get_descriptor_length'),U/V/P,1
+Caller passes invalid args into func#1 ('acpi_ut_generate_checksum'),U/V/P,1
+Caller passes invalid args into func#1 ('acpi_ut_get_resource_length'),U/V/P,1
+"R3 is ptr_pglist_data invalid variable offset: off=128, var_off=(0x0; 0xfc0)",U/V/P,1
+Caller passes invalid args into func#1 ('bad_inode_readlink'),U/V/P,1
+Caller passes invalid args into func#1 ('bpf_cpumask_populate'),U/V/P,1
+Caller passes invalid args into func#1 ('bpf_dynptr_is_rdonly'),U/V/P,1
+Caller passes invalid args into func#1 ('bpf_dynptr_size'),U/V/P,1
+Caller passes invalid args into func#1 ('bpf_map_fd_sys_lookup_elem'),U/V/P,1
+Caller passes invalid args into func#1 ('bpf_struct_ops_id'),U/V/P,1
+R3 invalid mem access 'scalar',U/V/P,1
+"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",U/V/P,1
+Caller passes invalid args into func#1 ('btf_sec_info_cmp'),U/V/P,1
+"R7 is ptr_btf_field_info invalid variable offset: off=0, var_off=(0x0; 0x1fffffffff)",U/V/P,1
+value -103079215104 makes mem pointer be out of bounds,U/V/P,1
+"R3 is ptr___btf_global_storage_13509 invalid variable offset: off=0, var_off=(0x0; 0x1fe)",U/V/P,1
+Caller passes invalid args into func#1 ('cmp_subprogs'),U/V/P,1
+Caller passes invalid args into func#1 ('component_compare_dev'),U/V/P,1
+Caller passes invalid args into func#1 ('component_compare_of'),U/V/P,1
+"R2 is ptr___btf_global_storage_15838 invalid variable offset: off=1536, var_off=(0x0; 0x1fe)",U/V/P,1
+"R5 is ptr___btf_global_storage_15838 invalid variable offset: off=1536, var_off=(0x0; 0x1fe)",U/V/P,1
+Caller passes invalid args into func#1 ('cpuidle_setup_broadcast_timer'),U/V/P,1
+Caller passes invalid args into func#1 ('crc32_be'),U/V/P,1
+Caller passes invalid args into func#1 ('crc32_le'),U/V/P,1
+Caller passes invalid args into func#1 ('crc32c'),U/V/P,1
+kernel function kfree args#0 pointer type UNKNOWN  is not supported,U/V/P,1
+Caller passes invalid args into func#1 ('device_create_bin_file'),U/V/P,1
+Caller passes invalid args into func#1 ('device_match_acpi_dev'),U/V/P,1
+Caller passes invalid args into func#1 ('device_match_acpi_handle'),U/V/P,1
+Caller passes invalid args into func#1 ('device_match_fwnode'),U/V/P,1
+Caller passes invalid args into func#1 ('device_match_of_node'),U/V/P,1
+Caller passes invalid args into func#1 ('device_match_type'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_input_device_match'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_irq_desc_release'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_kmalloc_match'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_irq_match'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_memremap_match'),U/V/P,1
+Caller passes invalid args into func#1 ('devm_pages_release'),U/V/P,1
+Caller passes invalid args into func#1 ('dmam_match'),U/V/P,1
+Caller passes invalid args into func#1 ('dmam_pool_match'),U/V/P,1
+R9 max value is outside of the allowed memory range,U/V/P,1
+"R2 is ptr_execmem_info invalid variable offset: off=44, var_off=(0x0; 0x3ffffffff0)",U/V/P,1
+R7 invalid mem access 'scalar',U/V/P,1
+Caller passes invalid args into func#1 ('free_pages_exact'),U/V/P,1
+"R2 is ptr_pglist_data invalid variable offset: off=128, var_off=(0x0; 0xfc0)",U/V/P,1
+sleepable global function get_timespec64() called in non-sleepable prog,U/V/P,1
+"R2 is ptr_pglist_data invalid variable offset: off=128, var_off=(0x0; 0x7ffffffffc0)",U/V/P,1
+R2 invalid mem access 'scalar',U/V/P,1
+Caller passes invalid args into func#1 ('i8042_remove_filter'),U/V/P,1
+"R4 is ptr___btf_global_storage_17280 invalid variable offset: off=0, var_off=(0x0; 0x1c)",U/V/P,1
+Caller passes invalid args into func#5 ('index_update.bounded.step'),U/V/P,1
+"R3 is ptr___btf_global_storage_13678 invalid variable offset: off=0, var_off=(0x0; 0x1fe)",U/V/P,1
+Caller passes invalid args into func#1 ('invalid_folio_referenced_vma'),U/V/P,1
+Caller passes invalid args into func#1 ('invalid_migration_vma'),U/V/P,1
+"R1 is ptr___btf_global_storage_15834 invalid variable offset: off=0, var_off=(0x0; 0x3fffc)",U/V/P,1
+Caller passes invalid args into func#1 ('invalid_mkclean_vma'),U/V/P,1

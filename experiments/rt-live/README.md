@@ -341,9 +341,19 @@ applied update receipts even when reloaded source bytes are identical.
 The optional cold preparation kfunc is weak: old images keep initial
 snapshot support and return EOPNOTSUPP for later rebinds. Direct internal calls
 in immutable graphs stay fixed until their callers are re-emitted. Independent object descriptors are
-cold resources: the controller raises its inherited soft file-descriptor limit
-to the existing hard limit before loading. Neither verifier budgets nor source
-call paths change. The compiler's library audit refuses explicit poison/undef
+cold resources: after resolution the controller releases libbpf metadata descriptors
+and retains program references through quiescence and rollback. It establishes
+both userspace descriptor limits from the offered capacity; verifier budgets
+and source call paths do not change. Whole-image intake accepts completed WK
+verdicts or `ondemand_intake.py --offers TABLE --offer-image VMLINUX`;
+per-unit type images and owning write authority reach the same checked linker.
+Use `ondemand_prepare.py --discard-intermediates` to retain final triples and
+diagnostics after completed children, and `ondemand_run.py --retire-staging`
+to remove duplicate launch files after each fully checked export. Original
+inputs and compressed raw receipts remain. `--sample-size 16` attaches removable
+real-entry observers; their unpaired body/callee spans do not isolate binding
+overhead. [Whole-image execution and retention](image-intake-analysis.md)
+records the actual counts, refusals and limits. The compiler's library audit refuses explicit poison/undef
 control operands and noundef call arguments before publication, reporting
 originals/callers through the ordinary closed-subset selection. This catches an
 observed real-entry trap; it is not a general proof of source equivalence.
