@@ -7,6 +7,7 @@ addition,__inode_sub_bytes,False,True,False,WK-ready-entry-round4,former RT2230 
 addition,__intel_pmu_pebs_enable,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,__irq_apply_affinity_hint,False,False,False,RT-batch-34,former RT2230 headline
 addition,__irq_put_desc_unlock,False,False,False,RT-batch-34,former RT2230 headline
+addition,__kernfs_setattr,False,False,False,U-storage-application-20261017,former RT2230 headline
 addition,__mnt_is_readonly,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,__ns_tree_gen_id,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,__percpu_rwsem_trylock,False,False,False,RT-batch-34,former RT2230 headline

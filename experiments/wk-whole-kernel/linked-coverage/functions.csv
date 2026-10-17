@@ -75,6 +75,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2056,__irq_msi_compose_msg,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-34
 5348,__irq_put_desc_unlock,kernel/irq,kernel-src/kernel/irq/irqdesc.c,False,False,False,False,RT-batch-34
 3592,__kernel_text_address,kernel,kernel-src/kernel/extable.c,False,False,False,False,RT-batch-34
+14813,__kernfs_setattr,fs/kernfs,kernel-src/fs/kernfs/inode.c,False,False,False,True,U-storage-application-20261017
 12696,__kmem_cache_empty,mm,kernel-src/mm/slub.c,False,False,False,False,RT-batch-34
 3657,__kthread_bind_mask,kernel,kernel-src/kernel/kthread.c,False,False,False,False,RT-batch-34
 3670,__kthread_parkme,kernel,kernel-src/kernel/kthread.c,False,False,False,False,RT-batch-34

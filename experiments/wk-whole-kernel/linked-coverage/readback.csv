@@ -41,6 +41,12 @@ U-sized-object-contracts-20261017,decoded_nonzero_targets,24
 U-sized-object-contracts-20261017,normal_restored,3
 U-sized-object-contracts-20261017,failure_restored,3
 U-sized-object-contracts-20261017,positive_compiled_calls,979
+U-storage-application-20261017,functions,1
+U-storage-application-20261017,entry_byte_checks,10
+U-storage-application-20261017,decoded_nonzero_targets,8
+U-storage-application-20261017,normal_restored,1
+U-storage-application-20261017,failure_restored,1
+U-storage-application-20261017,positive_compiled_calls,4
 WK-callee-closure,functions,1
 WK-callee-closure,entry_byte_checks,10
 WK-callee-closure,decoded_nonzero_targets,8
