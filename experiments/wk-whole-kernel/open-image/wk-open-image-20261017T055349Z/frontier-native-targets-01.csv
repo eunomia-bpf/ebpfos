@@ -5,7 +5,7 @@ irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
 __bpf_prog_get,15,P
-bpf_log,14,P
+bpf_log,15,P
 delta_to_ns_safe,13,P
 _dev_printk,12,P
 __bpf_dynptr_write,11,P
@@ -43,6 +43,8 @@ __flush_work,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
+bpf_map_put_with_uref,6,P
+bpf_verifier_log_write,6,P
 console_trylock,6,P
 die,6,P
 double_rq_lock,6,P
@@ -102,12 +104,12 @@ bpf_async_update_prog_callback,4,P
 bpf_dynptr_slice,4,P
 bpf_get_btf_vmlinux,4,P
 bpf_link_get_from_fd,4,P
-bpf_map_put_with_uref,4,P
+bpf_mem_alloc,4,P
+bpf_mem_free,4,P
 bpf_mkobj_ops,4,P
 bpf_task_work_cancel_and_free,4,P
 bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
-bpf_verifier_log_write,4,P
 btf_type_skip_modifiers,4,P
 cap_task_fix_setuid,4,P
 check_mem_access,4,P
@@ -140,6 +142,7 @@ unlock_device_hotplug,4,P
 update_last_data_if_empty,4,P
 walk_res_desc,4,P
 __add_hash_entry,3,P
+__arg_track_join,3,P
 __bpf_strncasecmp,3,P
 __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
@@ -172,9 +175,11 @@ bpf_any_put,3,P
 bpf_find_containing_subprog,3,P
 bpf_free_verifier_state,3,P
 bpf_get_inode,3,P
+bpf_link_cleanup,3,P
 bpf_link_free_id,3,P
+bpf_link_prime,3,P
+bpf_link_settle,3,P
 bpf_map_get,3,P
-bpf_mem_alloc,3,P
 bpf_prog_inc_not_zero,3,P
 bpf_send_signal_common,3,P
 bpf_task_acquire,3,P
@@ -270,6 +275,7 @@ x86_match_cpu,3,P
 x86_perf_event_update,3,P
 xstate_calculate_size,3,P
 ___bpf_copy_key,2,P
+__anon_inode_getfile,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bitmap_weight,2,P
@@ -280,6 +286,7 @@ __bpf_get_stack,2,P
 __bpf_list_add,2,P
 __bpf_list_del,2,P
 __bpf_map_area_alloc,2,P
+__bpf_map_seq_show,2,P
 __bpf_prog_map_compatible,2,P
 __bpf_strtoull,2,P
 __bts_event_start,2,P
@@ -339,6 +346,7 @@ __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
+alloc_frame_masks,2,P
 allocate_cmdlines_buffer,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
@@ -350,18 +358,18 @@ bit_wait,2,P
 bpf_adj_branches,2,P
 bpf_async_cb_rcu_tasks_trace_free,2,P
 bpf_btf_printf_prepare,2,P
+bpf_check_uarg_tail_zero,2,P
 bpf_copy_to_user,2,P
 bpf_copy_verifier_state,2,P
 bpf_file_fetch_bytes,2,P
 bpf_get_stackid,2,P
+bpf_iter_run_prog,2,P
 bpf_jit_charge_modmem,2,P
-bpf_link_cleanup,2,P
 bpf_link_dealloc,2,P
-bpf_link_prime,2,P
 bpf_link_put,2,P
-bpf_link_settle,2,P
 bpf_map_free_deferred,2,P
-bpf_mem_free,2,P
+bpf_map_get_curr_or_next,2,P
+bpf_map_get_with_uref,2,P
 bpf_mem_free_rcu,2,P
 bpf_obj_name_cpy,2,P
 bpf_patch_insn_data,2,P
@@ -451,6 +459,7 @@ event_trigger_parse_num,2,P
 event_trigger_separate_filter,2,P
 fair_server_pick_task,2,P
 find_get_task,2,P
+find_instance,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
 find_prev_entry,2,P
@@ -504,6 +513,7 @@ hw_protection_action_parse,2,P
 init_func_state,2,P
 init_tracer_tracefs,2,P
 insn_rip_relative,2,P
+instance_hash,2,P
 intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
@@ -526,6 +536,7 @@ kthread_create_worker_on_node,2,P
 kthread_flush_work_fn,2,P
 kvmemdup_bpfptr_noprof,2,P
 lock_device_hotplug,2,P
+lock_vma_under_rcu,2,P
 make_file_dynptr,2,P
 match_records,2,P
 math_error,2,P
@@ -533,6 +544,7 @@ matrix_alloc_area,2,P
 mayday_cursor_func,2,P
 memblock_free,2,P
 mmdrop_async_fn,2,P
+mmput_async,2,P
 move_iter,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
@@ -560,6 +572,7 @@ post_copy_siginfo_from_user,2,P
 prb_commit,2,P
 prb_next_seq,2,P
 prb_reserve,2,P
+prepare_seq_file,2,P
 print_fn_trace,2,P
 print_graph_function_flags,2,P
 print_graph_lat_fmt,2,P
@@ -584,6 +597,7 @@ rdmsr_safe_on_cpu,2,P
 realloc_array,2,P
 recalc_sigpending_tsk,2,P
 ref_set_non_owning,2,P
+register_btf_kfunc_id_set,2,P
 register_ftrace_function_probe,2,P
 register_ftrace_graph,2,P
 release_reference,2,P
@@ -674,7 +688,6 @@ MP_lintsrc_info,1,P
 MP_processor_info,1,P
 __add_preferred_console,1,P
 __amd_pmu_enable_all,1,P
-__anon_inode_getfile,1,P
 __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bitmap_clear,1,P
@@ -851,7 +864,10 @@ arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
 arch_stack_walk_user,1,P
 arch_task_cache_init,1,P
+arg_join_imprecise,1,P
+arg_merge_offsets,1,P
 arg_to_dynptr_type,1,P
+arg_track_eq,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
@@ -867,7 +883,7 @@ bpf_btf_get_fd_by_id,1,P
 bpf_btf_load,1,P
 bpf_check,1,P
 bpf_check_attach_target,1,P
-bpf_check_uarg_tail_zero,1,P
+bpf_compute_postorder,1,P
 bpf_disable_instrumentation,1,P
 bpf_dup_insn_aux_data,1,P
 bpf_ebpfos_map_prog_get,1,P
@@ -892,7 +908,6 @@ bpf_is_reg64,1,P
 bpf_iter_create,1,P
 bpf_iter_link_attach,1,P
 bpf_iter_new_fd,1,P
-bpf_iter_run_prog,1,P
 bpf_jit_alloc_exec,1,P
 bpf_jit_alloc_exec_limit,1,P
 bpf_jit_blind_constants,1,P
@@ -909,7 +924,7 @@ bpf_map_do_batch,1,P
 bpf_map_free_internal_structs,1,P
 bpf_map_free_rcu_gp,1,P
 bpf_map_get_fd_by_id,1,P
-bpf_map_get_with_uref,1,P
+bpf_map_iter_init,1,P
 bpf_map_update_value,1,P
 bpf_mem_alloc_init,1,P
 bpf_mprog_detach_empty,1,P
@@ -940,6 +955,7 @@ bpf_prog_assoc_struct_ops,1,P
 bpf_prog_attach,1,P
 bpf_prog_bind_map,1,P
 bpf_prog_by_id,1,P
+bpf_prog_ctx_arg_info_init,1,P
 bpf_prog_detach,1,P
 bpf_prog_free_deferred,1,P
 bpf_prog_get_fd_by_id,1,P
@@ -1052,6 +1068,7 @@ console_call_setup,1,P
 construct_ioapic_table,1,P
 copy_array,1,P
 copy_bootdata,1,P
+copy_from_bpfptr.9709,1,P
 copy_map_value,1,P
 copy_map_value_locked,1,P
 copy_siginfo_from_user,1,P
@@ -1204,7 +1221,6 @@ find_fetch_type,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_good_pkt_pointers,1,P
-find_instance,1,P
 find_irq_entry,1,P
 find_kfunc_desc_btf,1,P
 find_lock_lowest_rq,1,P
@@ -1341,7 +1357,6 @@ init_vdso_image,1,P
 initcall_blacklisted,1,P
 insert_resource,1,P
 insert_stat,1,P
-instance_hash,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
 intel_find_matching_signature,1,P
@@ -1432,7 +1447,6 @@ load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 lock_mm_and_find_vma,1,P
-lock_vma_under_rcu,1,P
 log_buf_len_update,1,P
 logfc,1,P
 lookup_or_create_module_kobject,1,P
@@ -1460,7 +1474,6 @@ microcode_bsp_resume,1,P
 microcode_init,1,P
 mm_free_global_asid,1,P
 mmap_init,1,P
-mmput_async,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
 mp_unmap_irq,1,P
@@ -1603,7 +1616,6 @@ regex_match_front,1,P
 regex_match_full,1,P
 regex_match_glob,1,P
 regex_match_middle,1,P
-register_btf_kfunc_id_set,1,P
 register_pidns_sysctls,1,P
 register_tracer,1,P
 register_trigger_enable_disable_cmds,1,P
@@ -1841,10 +1853,12 @@ uprobes_init,1,P
 uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
 vbin_printf,1,P
+verbose_arg_track,1,P
 verifier_remove_insns,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
+vma_end_read,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 wait_on_pipe,1,P
