@@ -1,0 +1,17 @@
+arm,cell,pairs,median_makespan_ns,cost_credit,all_job_intervals_overlap,usefulness_accepted
+native-final-B,native,10,46010173.0,True,True,False
+compiled-B1,eager,10,206043963.5,True,True,False
+compiled-B1,native,10,42012872.0,True,True,False
+compiled-B1,per-process,10,43931761.0,True,True,False
+compiled-B1,reverse,10,203938980.5,True,True,False
+compiled-B1,unchanged,10,43962076.5,True,True,False
+compiled-B2,eager,10,204042148.0,True,True,False
+compiled-B2,native,10,42004593.5,True,True,False
+compiled-B2,per-process,10,40001352.5,True,True,False
+compiled-B2,reverse,10,199942698.5,True,True,False
+compiled-B2,unchanged,10,43967204.0,True,True,False
+functional-B,eager,1,39992474,False,True,False
+functional-B,native,1,43997190,False,True,False
+functional-B,per-process,1,44015081,False,False,False
+functional-B,reverse,1,43987280,False,True,False
+functional-B,unchanged,1,39997313,False,True,False

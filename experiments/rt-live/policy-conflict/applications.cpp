@@ -13,7 +13,7 @@
 #include <sys/syscall.h>
 #include <time.h>
 
-constexpr unsigned database_rows=131072;
+static unsigned database_rows=131072;
 struct Sample {
  unsigned long long begin=0,end=0,checksum=0,queries=0;
  long faults=0,major=0;int errors=0,cpu_begin=-1,cpu_end=-1,selection=0;
@@ -103,18 +103,26 @@ static int compatibility(unsigned g,int backing,const char *uri,bool native,Load
  if(!native)check("restore-native",rt_task_view_select(manager.object,-1),0);
  return errors;
 }
-static int run_child(unsigned g,int backing,Control *s,bool native,bool functional,int *views,Loaded &parent){
+static int run_child(unsigned g,int backing,Control *s,bool native,bool functional,bool warm,int *views,Loaded &parent){
  setpgid(0,0);close(parent);Loaded manager{};
  if(!native){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager-g"+std::to_string(g));if(manager.rc)return 21;}
  char uri[128];snprintf(uri,sizeof(uri),"file:/proc/self/fd/%d?immutable=1",backing);
  int errors=functional?compatibility(g,backing,uri,native,manager,views):0;
+ if(warm){
+  // Initialize the library identically under native Linux before comparing
+  // policies. Otherwise only the first cell pays SQLite's global startup.
+  auto sample=application(g,1,uri);errors+=sample.errors;
+  std::ofstream out("/output/g"+std::to_string(g)+"-warmup.csv");
+  out<<"group,native,queries,checksum,errors\n"<<g<<",1,"<<sample.queries<<','<<sample.checksum<<','<<sample.errors<<'\n';
+ }
  ++s->ready;unsigned previous=0;
  for(;;){
   while(s->command.load()==previous&&!s->finish.load())usleep(50);
   if(s->finish.load())break;
   unsigned sequence=s->command.load();int v=s->version[g];
   int rc=native?0:rt_task_view_select(manager.object,v<0?-1:views[v]);
-  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(1+((g+sequence)%2),&cpus);
+  unsigned block=(sequence-1)/(native?1:5);
+  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(1+((g+block)%2),&cpus);
   errors+=sched_setaffinity(0,sizeof(cpus),&cpus)!=0;
   s->selected[g].store(sequence);while(s->start.load()<sequence)usleep(50);
   Sample result=application(g,s->units[g],uri);result.selection=rc;result.errors+=rc!=0;
@@ -124,7 +132,10 @@ static int run_child(unsigned g,int backing,Control *s,bool native,bool function
  close(manager);::close(backing);return errors;
 }
 int main(int argc,char **argv){
- if(argc!=5)return 2;bool native=!strcmp(argv[1],"native"),calibrate=!strcmp(argv[2],"calibrate"),functional=!strcmp(argv[2],"functional");
+ if(argc!=5&&argc!=6)return 2;
+ if(argc==6)database_rows=strtoul(argv[5],nullptr,10);
+ if(!database_rows||database_rows>(1U<<24))return 2;
+ bool native=!strcmp(argv[1],"native"),calibrate=!strcmp(argv[2],"calibrate"),functional=!strcmp(argv[2],"functional");
  unsigned scan_units=calibrate?1:8,point_units=calibrate?16:strtoul(argv[3],nullptr,10),blocks=calibrate?1:strtoul(argv[4],nullptr,10);
  if(!point_units||point_units>4096||!blocks||blocks>32)return 3;
  int errors=0;Loaded manager{};rt_task_component_views component;int views[2]={-1,-1};
@@ -136,9 +147,13 @@ int main(int argc,char **argv){
  std::ofstream("/output/sqlite-version.txt")<<sqlite3_libversion()<<'\n'<<sqlite3_sourceid()<<'\n';
  int backing=open("/shared.db",O_RDONLY);if(backing<0)return 7;
  auto *s=new(mmap(nullptr,sizeof(Control),3,MAP_SHARED|MAP_ANONYMOUS,-1,0))Control{};
- pid_t children[2];for(unsigned g=0;g<2;++g){children[g]=fork();if(!children[g])_exit(run_child(g,backing,s,native,functional,views,manager)?10:0);if(children[g]<0)return 8;}
+ pid_t children[2];for(unsigned g=0;g<2;++g){children[g]=fork();if(!children[g])_exit(run_child(g,backing,s,native,functional,!calibrate&&!functional,views,manager)?10:0);if(children[g]<0)return 8;}
  auto await=[&](auto predicate){auto until=app_time()+60000000000ULL;while(!predicate()){if(app_time()>until)return false;usleep(50);}return true;};
  if(!await([&]{return s->ready.load()==2;}))return 9;
+ std::ofstream groups("/output/groups.csv");groups<<"group,pid,pgid,pass\n";
+ for(unsigned g=0;g<2;++g){int pgid=getpgid(children[g]);bool pass=pgid==children[g];
+  groups<<g<<','<<children[g]<<','<<pgid<<','<<pass<<'\n';errors+=!pass;
+ }
  component.close_producers();::close(backing);
  std::map<std::pair<unsigned,unsigned>,unsigned long long> prior_counts;
  std::ofstream cell_counts("/output/observed-cells.csv");

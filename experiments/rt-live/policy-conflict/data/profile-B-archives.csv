@@ -1,0 +1,4 @@
+path,bytes,sha256,CRC_readback
+results/rt-policy-conflict-20261017-01/profile-B-inputs.zip,20211313,1e62fd3382ea917d309131f5fa84362b95c61de6b698190190fa0104f0c06644,passed
+results/rt-policy-conflict-20261017-01/profile-B-outputs.zip,217584,1050c0090b65d7f8bb3f2d0847f515958dfcc6d8e59a29b76e7e27a7854ac207,passed
+results/rt-policy-conflict-20261017-01/profile-B-setup.zip,2034642,2ed66ebcd12af1822fcdae2fb11342718216ad2abda0d7e4eb7cac69b32ac13f,passed

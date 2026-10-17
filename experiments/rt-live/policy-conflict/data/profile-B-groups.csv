@@ -1,0 +1,9 @@
+arm,group,pid,pgid,pass
+native-final-B,0,56,56,1
+native-final-B,1,57,57,1
+compiled-B1,0,57,57,1
+compiled-B1,1,58,58,1
+compiled-B2,0,57,57,1
+compiled-B2,1,58,58,1
+functional-B,0,57,57,1
+functional-B,1,58,58,1

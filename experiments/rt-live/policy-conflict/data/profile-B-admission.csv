@@ -1,0 +1,7 @@
+arm,version,function,slot,load_rc,compiled_id,native_id,target
+compiled-B1,0,__x64_sys_mmap,0,0,17,36697,18446744072098939860
+compiled-B1,1,__x64_sys_mmap,16,0,17,36697,18446744072098940372
+compiled-B2,0,__x64_sys_mmap,0,0,17,36697,18446744072098939668
+compiled-B2,1,__x64_sys_mmap,16,0,17,36697,18446744072098940256
+functional-B,0,__x64_sys_mmap,0,0,17,36697,18446744072098939852
+functional-B,1,__x64_sys_mmap,16,0,17,36697,18446744072098940840

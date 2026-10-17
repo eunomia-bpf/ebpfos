@@ -27,7 +27,7 @@ calls through the selected compiled versions: in the mixed cell, eight scan
 mmap calls use the eager root and two lookup calls use the unchanged root.
 No call enters the other root in that cell. The two job intervals overlap.
 [Compatibility observations](data/profile-A-compatibility.csv),
-[routing](data/profile-A-routing.csv), [retirement](data/profile-A-retirement.csv).
+[routing](data/profile-A-routing.csv), [graph retirement](data/profile-A-graph-retirement.csv).
 
 ## Useful work and the negative result
 
@@ -111,3 +111,68 @@ Official SQLite public headers come from the retained 3.45.1 amalgamation ZIP;
 the engine is the unmodified system shared library, not rebuilt engine code.
 Owned completed duplicates retire after this evidence is pushed; at most two
 RT build roots remain. No whole-image compiler/admission batch ran.
+
+## Larger-record profile: retain the failed criterion and repair the harness
+
+Profile B uses 16,384 records with 3,500-byte payloads in a 67,268,608-byte
+immutable database. A separate native calibration fixes eight scans and100
+one-shot indexed requests. Before either compiled cost boot, each worker now
+performs the same unmeasured native warm-up; each complete comparison block
+keeps each worker on one guest CPU and swaps CPUs on the next block. The
+parameterized controller is identical across all three primary cost boots.
+The two kernel objects and authority table are byte-identical to profile A.
+[Object comparison](data/kernel-versions-unchanged.csv),
+[job samples](data/profile-B-applications.csv), [pairs](data/profile-B-pairs.csv),
+[actual process groups](data/profile-B-groups.csv), [native warm-up](data/profile-B-warmup.csv).
+
+| Assignment | Replica B1 median pair completion | Replica B2 |
+|---|---:|---:|
+| Native global |42.01 ms|42.00 ms|
+| Unchanged compiled global |43.96 ms|43.97 ms|
+| Eager global |206.04 ms|204.04 ms|
+| Eager scan / unchanged lookup |43.93 ms|40.00 ms|
+| Unchanged scan / eager lookup |203.94 ms|199.94 ms|
+
+The separately booted native median is46.01ms. **The declared usefulness
+criterion fails:** the mixed assignment does not beat the native global choice
+in both independent compiled boots. All220 timed job rows and110 pairs retain
+correct query results, checksums and overlapping job intervals. The final
+functional guest passes42 state/selector/lifetime observations and forty exact
+per-cell routed calls, but its short mixed-job cell does not overlap: the
+recorded overlap is-3.567ms. This is an additional execution-scope failure,
+not a successful concurrent-routing observation. All other data remain retained.
+[Summary/failed overlap](data/profile-B-summary.csv),
+[compatibility](data/profile-B-compatibility.csv),
+[routing](data/profile-B-routing.csv), [graph retirement](data/profile-B-retirement.csv).
+
+Code inspection identifies `usleep(50)` in both the workers' timed start gate
+and the parent's completion poll. Requested50microseconds does not establish
+actual wake-up resolution. Retained timestamps show median start waits of
+3.889/3.861ms and completion waits of1.291/1.828ms in B1/B2. Those waits are
+larger than the policy difference: the mixed scan itself takes36.25/35.90ms,
+versus39.26/38.77ms under native-global in the same boots. These secondary
+application intervals do not retroactively satisfy the failed primary metric.
+[Measured polling overhead](data/profile-B-polling-overhead.csv).
+
+The next run will replace timed polling with blocking native pipe messages for
+selection-ready, start and completion. It keeps the same database, work counts,
+kernel objects, comparison cells and parent wall metric, with two newly matched
+compiled boots plus a separately matched native boot. The functional run will
+use the full100 lookup requests so its concurrent-routing claim is checked at
+the same work size. This is a harness correction before claiming benefit;
+no native/compiled policy is changed or prior failed sample removed.
+
+The un-warmed native B setup and calibration use a separately archived earlier
+controller and receive no primary benefit credit. [Exact B inputs/outputs/setup](data/profile-B-archives.csv)
+retain those diagnostic versions separately. [Images](data/profile-B-images.csv).
+All reads still share the same immutable inode/page cache; the first profile's
+compatibility limits remain, and PoCs5/6 stay unaccepted. No new linked name
+or per-call latency distribution is claimed.
+
+After5fd0b5f4d was pushed, [profile-A retirement](data/profile-A-retirement.csv)
+removed163 completed input/raw/build duplicate files,58,048,512 allocated bytes.
+All ten retained archive/base-component/image paths stayed hash-identical.
+Profile-A expanded raw paths are historical; complete actual observations and
+the original database/controller remain in its pushed replay archives. Two
+reusable RT build roots remain, each below3GiB. Current B inputs/raw stay until
+this evidence is pushed. No whole-image compiler/admission batch ran.
