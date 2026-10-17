@@ -1,0 +1,11 @@
+metric,value
+selected_own_admitted,65
+prior_complete_load_admitted,55
+prior_own_admitted_load_refused,10
+cold_prepared,55
+missing_entry_site,52
+argument_contract_refused,3
+entry_objects_eligible,0
+new_KVM_calls,0
+new_entry_loads,0
+new_links,0

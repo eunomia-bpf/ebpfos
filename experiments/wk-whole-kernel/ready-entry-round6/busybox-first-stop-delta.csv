@@ -1,0 +1,2 @@
+function,previous_cause,previous_instruction,current_cause,current_instruction,newly_admitted,advanced,regressed,comparable_verifier_stages,scope
+___free_pages,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,82,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,82,0,0,0,False,unchanged source full-load refusal; no new entry load

@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[3]
 class RefusalReadback(unittest.TestCase):
  def rejected(self,change):
   state=json.loads((ROOT/'.build/wk-whole-kernel/task-applications-current.json').read_text());raw=Path(state['raw'])
-  with tempfile.TemporaryDirectory(dir=state['build'])as tmp:
+  with tempfile.TemporaryDirectory(prefix='wk-app-readback-')as tmp:
    tmp=Path(tmp);(tmp/'raw/kvm').mkdir(parents=True);target=tmp/'raw/kvm'
    for p in(raw/'kvm').iterdir():
     if p.name not in ['compiled-forward','compiled-forward-output.tar.gz']:(target/p.name).symlink_to(p)

@@ -1,0 +1,5 @@
+check,actual,passed,new_KVM_calls
+compressed derived replay members match,659,True,0
+six diagnostic tables reproduce,6,True,0
+common intake excludes prior full-load refusals,10,True,0
+retained-parent host controls,2,True,0

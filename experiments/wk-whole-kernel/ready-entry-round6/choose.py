@@ -12,6 +12,7 @@ def main(out):
  offers=[]
  for p in sorted((HERE.parent/'open-image/wk-open-image-20261017T055349Z').glob('rt-admitted-*.csv')):
   for row in csv.DictReader(p.open()):
+   if row['complete_load_admitted']!='1':continue
    n=row['function'];original=inventory.get(n)
    if not original or n in linked or n in tried or not all((ROOT/row[k]).is_file()for k in ['unit','object','load_object','fields']):continue
    src=original['source']

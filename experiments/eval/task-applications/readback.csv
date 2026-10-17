@@ -3,3 +3,4 @@ actual raw CSV projections reproduce,6,True,0
 compressed derived replay members match,58,True,0
 two target manifests byte-identical,10,True,0
 host false-credit refusal methods,4,True,0
+six tables and four host controls after build removal,10,True,0

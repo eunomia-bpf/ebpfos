@@ -17,3 +17,5 @@ This follows the latest real-application usefulness direction, but supplies no c
 After result/extract commit `f36feba96` was pushed, [retirement](retirement.csv) removes the owned application build (10,723,328 allocated regular-file bytes) after the compressed replay again matches every member. No canonical image, BTF, IR, borrowed SDK or active census unit is removed. All raw outputs are compressed. The two latest completed full scoped raw directories remain entry-round5/round4, plus this stopped diagnostic and the live census.
 
 Correction to retirement commit `ee064981a`: its subject says “261 files”, but the collector did not measure a file-count total. That subject is a typo and supplies no file-count evidence. The actual measured removal is10,723,328 allocated regular-file bytes in the single path in `retirement.csv`.
+
+The six diagnostic tables and four false-credit controls also pass after build retirement. The controls now use their own temporary scratch, so they do not require the deleted build directory; compressed post-retirement output remains in the cited raw.
