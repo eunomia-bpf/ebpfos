@@ -1,0 +1,12 @@
+id,function,own,rc,stop,same_verdict_as_paired
+2907,cpuhp_complete_idle_dead,admitted,0,,True
+4145,perf_trace_sched_switch,rejected,-22,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,True
+4169,perf_trace_sched_kthread_work_execute_end,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True
+1331,perf_trace_x86_fpu,rejected,-22,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,True
+2699,perf_trace_task_rename,rejected,-22,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,True
+3157,perf_trace_signal_deliver,rejected,-22,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,True
+6164,perf_trace_sys_enter,rejected,-22,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,True
+7956,perf_trace_bpf_trace_printk,rejected,-13,"invalid access to memory, mem_size=0 off=0 size=1",True
+11929,perf_trace_mmap_lock_acquire_returned,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True
+11931,perf_trace_mmap_lock,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True
+15075,perf_trace_cap_capable,rejected,-22,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,True

@@ -1,0 +1,10 @@
+role,path,sha256
+new_header,/workspaces/repository/tools/componentizer/native_set/forwarded_trusted_arguments.h,64bab47ea0e4b86b373716a3a32328e173f4849361ec2354f1029578c0d7bc63
+tests,/workspaces/repository/tools/componentizer/native_set/test_forwarded_trusted_arguments.py,804275929889c727ff2c42b534ab0e3afff03be072343c49f278f48303909a8e
+initial_product_plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/source-object-casts/types.so,a18faa5da3fbb95ed21ecb15c5948feb0abda583ccfd3bf0eb617762abe65103
+final_product_plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/source-object-casts/types-final.so,cb6780ff96c8f998887e7ba7e43f12036a1142c30957a15ee76ffe2148d8ed70
+image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+btf,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+definition,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+WK_driver,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/driver,71c1d72e3098abf2466a6c2a1ef3056c2badab1c777e9f0a3b40ab11b92bf448
+WK_codegen,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bpf-codegen,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65

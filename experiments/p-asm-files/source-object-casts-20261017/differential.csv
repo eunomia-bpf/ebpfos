@@ -1,0 +1,2 @@
+family,pairs,null_inputs,mismatches,scope
+source cast object contracts,40960,10240,0,KVM guest userspace C ABI; no BPF execution credit

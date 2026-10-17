@@ -382,6 +382,35 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             !(record->getSizeInBits()%8) &&
             ebpfos::requiresIncomingMemoryObject(*argument,record->getSizeInBits()/8);
       };
+      // Source casts impose checked nominal caller preconditions even when
+      // the native consumer sees only a field loaded from the cast object.
+      for(Argument &argument:function.args()) {
+        if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+            !erasedObjectPointer(dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])))continue;
+        std::set<unsigned> candidates;
+        auto observe=[&](Value *value,DILocalVariable *variable,DIExpression *expression) {
+          if(value!=&argument || variable->getArg() || expression->getNumElements())return;
+          unsigned type=objectParameterPointer(types,variable->getType()),raw=type;
+          while(raw && btf_is_typedef(types.image.type(raw)))raw=types.image.type(raw)->type;
+          auto *pointer=types.image.type(raw);
+          raw=pointer && btf_is_ptr(pointer) ? pointer->type:0;
+          while(raw && btf_is_typedef(types.image.type(raw)))raw=types.image.type(raw)->type;
+          // A cast supplies an ordinary object layout, never a user/RCU/
+          // per-CPU address-space contract or a new pointee qualifier.
+          auto *object=types.image.type(raw);
+          if(object && btf_is_struct(object) && nativeRecordHasPointer(types,type))
+            candidates.insert(type);
+        };
+        for(Instruction &instruction:instructions(function)) {
+          if(auto *value=dyn_cast<DbgValueInst>(&instruction);value && value->getNumVariableLocationOps()==1)
+            observe(value->getValue(),value->getVariable(),value->getExpression());
+          for(DPValue &value:instruction.getDbgValueRange())
+            if(value.isDbgValue() && value.getNumVariableLocationOps()==1)
+              observe(value.getValue(),value.getVariable(),value.getExpression());
+        }
+        for(unsigned type:candidates)if(erasedObjectSourceLayout(argument,types,type))
+          select(argument.getArgNo(),type,true);
+      }
       for(Instruction &instruction:instructions(function)) {
         auto *call=dyn_cast<CallInst>(&instruction);
         auto *callee=call ? call->getCalledFunction() : nullptr;

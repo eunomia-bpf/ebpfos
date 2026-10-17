@@ -1,0 +1,11 @@
+id,function,changed_sections,executable_equal
+4145,perf_trace_sched_switch,.BTF,True
+4169,perf_trace_sched_kthread_work_execute_end,.BTF,True
+1331,perf_trace_x86_fpu,.BTF,True
+2699,perf_trace_task_rename,.BTF,True
+3157,perf_trace_signal_deliver,.BTF,True
+6164,perf_trace_sys_enter,.BTF,True
+7956,perf_trace_bpf_trace_printk,.BTF,True
+11929,perf_trace_mmap_lock_acquire_returned,.BTF,True
+11931,perf_trace_mmap_lock,.BTF,True
+15075,perf_trace_cap_capable,.BTF,True

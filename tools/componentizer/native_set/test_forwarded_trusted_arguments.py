@@ -12,6 +12,7 @@ struct scalar_union { long prefix; union { struct scalar record; long bits; } st
 typedef struct scalar_union scalar_union_t;
 struct pointer_union { union { struct item record; long words[2]; } storage; };
 struct scalar_pointer_union { union { struct scalar record; struct item *pointer; } storage; };
+long const_item_type(const struct item *p) { return p->value; }
 long scalar_union_type(struct scalar_union *p) { return p->prefix; }
 long scalar_union_alias_type(scalar_union_t *p) { return p->prefix; }
 long pointer_union_type(struct pointer_union *p) { return p->storage.words[0]; }
@@ -156,6 +157,21 @@ long erased_spill(void *p) { void *volatile saved=p; return consume(saved); }
 long erased_user(void __attribute__((btf_type_tag("user"))) *p) { return consume(p); }
 long erased_scalar(void *p) { return scalar_consume(p); }
 '''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
+SOURCE+=r'''
+long source_cast_read(void *p) { struct item *object=p; return p ? object->value : 7; }
+long source_cast_write(void *p,long n) { struct item *object=p; if(!p)return 7;object->value=n;return object->value; }
+static __attribute__((always_inline)) inline long source_cast_inline_read(void *p) { struct item *object=p;return p ? object->value : 7; }
+long source_cast_inline(void *p) { return source_cast_inline_read(p); }
+__attribute__((noinline)) long source_cast_loaded(void *p) { struct item *object=p;return p ? consume(object->next) : 7; }
+long source_cast_forward(void *p) { return source_cast_loaded(p); }
+long source_cast_explicit(void *p __attribute__((btf_decl_tag("arg:untrusted")))) { struct item *object=p;return p ? object->value : 7; }
+long source_cast_const(void *p) { const struct item *object=p;return p ? object->value : 7; }
+long source_cast_scalar(void *p) { struct scalar *object=p;return p ? object->value : 7; }
+long source_cast_shift(void *p) { struct item *object=(struct item *)p+1;return p ? object->value : 7; }
+long source_cast_reload(void **p) { struct item *object=*p;return object ? object->value : 7; }
+long source_cast_user(void __attribute__((btf_type_tag("user"))) *p) { struct item *object=p;return p ? object->value : 7; }
+'''
+
 SOURCE+='\nlong inferred_direct(struct item *p) { return consume(p); }\nlong closed_direct(struct item *p) { return consume(p); }\n'
 SOURCE+=r'''long delayed_read(struct item *p,int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
 long delayed_unused(struct item *p,int flag) { long n=opaque_scalar();return n+(flag ? consume(p) : 3); }
@@ -217,6 +233,8 @@ def main():
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
+ positive.update({'source_cast_read','source_cast_write','source_cast_inline','source_cast_loaded','source_cast_forward'})
+ negative.update({'source_cast_const','source_cast_explicit','source_cast_scalar','source_cast_shift','source_cast_reload','source_cast_user'})
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  positive.add('guarded_displaced_compare')
  positive.update({'compiled_direct','compiled_member'})
@@ -267,6 +285,7 @@ def main():
  nullable.update({'erased_cast_read','erased_cast_guarded','erased_cast_inline'})
  nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
  nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
+ nullable.update({'source_cast_read','source_cast_write','source_cast_inline','source_cast_loaded','source_cast_forward'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  nullable.add('guarded_displaced_compare')
  nullable.update({'compiled_direct','compiled_member'})

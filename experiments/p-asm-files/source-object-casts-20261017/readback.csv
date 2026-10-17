@@ -1,0 +1,5 @@
+arm,triplets,replayed_exact,full_loads
+before,225,True,0
+after,225,True,1
+product-check,1,True,1
+product-variants,10,True,0

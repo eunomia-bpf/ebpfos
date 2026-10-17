@@ -1,0 +1,17 @@
+function,current_cause,P_SC_owned,source
+__note_gp_changes,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+can_vma_merge_left,pointer_provenance: # invalid mem access 'scalar',False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+can_vma_merge_right,pointer_provenance: # invalid mem access 'scalar',False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+check_vma_flags,pointer_provenance: # invalid mem access 'scalar',False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+choose_idle_cpu,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+current_time,pointer_provenance: # invalid mem access 'scalar',False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+default_send_IPI_single_phys,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+lru_add_drain_cpu,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+pcpu_chunk_refresh_hint,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+pcpu_find_block_fit,no_diagnostic,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+post_init_entity_util_avg,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+rcu_watching_snap_save,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+sane_fdtable_size,verifier_limit: The sequence of # jumps is too complex.,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+sched_use_asym_prio,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+ttwu_do_activate,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
+ttwu_queue_wakelist,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False,wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv
