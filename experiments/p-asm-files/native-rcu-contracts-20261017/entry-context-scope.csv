@@ -1,0 +1,5 @@
+source,line,finding,evidence
+kernel/kernel/bpf/verifier.c,5250,non-sleepable verification can satisfy RCU through its implicit entry context,static source inspection; no new execution
+kernel/kernel/ebpfos/function_native_context.h,4,bare-entry closure checks do not establish an implicit RCU scope,static source inspection; no new execution
+kernel/kernel/ebpfos/task_views.c,96,task-view binding currently selects non-sleepable replacement programs,static source inspection; no new execution
+tools/componentizer/native_set/test_native_rcu_family.c,58,this execution evidence checks explicit RCU and reference state in sleepable syscall programs,static source inspection; no new execution
