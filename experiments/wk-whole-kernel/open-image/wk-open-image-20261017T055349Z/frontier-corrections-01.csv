@@ -2894,3 +2894,12 @@ __compat_vma_mmap,11501,"native-boundary: {""native_entries"":#,""native_bodies"
 sync_overcommit_as,11510,native-boundary,native-boundary: outside original function lacks a checked native binding,percpu_counter_sync
 get_cmdline,11519,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,access_process_vm
 memcmp_pages,11520,native-boundary,native-boundary: outside original function lacks a checked native binding,memcmp
+__inc_zone_page_state,11541,native-boundary,native-boundary: outside original function lacks a checked native binding,__inc_zone_state
+__dec_zone_page_state,11545,native-boundary,native-boundary: outside original function lacks a checked native binding,__dec_zone_state
+cpu_vm_stats_fold,11552,native-boundary,native-boundary: outside original function lacks a checked native binding,fold_diff
+refresh_cpu_vm_stats,11559,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fold_diff
+start_shepherd_timer,11565,"native-boundary: native inline variable__ffs in start_shepherd_timer: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,vmstat_update
+zoneinfo_show,11571,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,walk_zones_in_node;zoneinfo_show_print
+frag_show,11582,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,frag_show_print;walk_zones_in_node
+bdi_register_va,11588,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_writeback_bdi_register;device_create
+strict_limit_store,11591,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bdi_set_strict_limit
