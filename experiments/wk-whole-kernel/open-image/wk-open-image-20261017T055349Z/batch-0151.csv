@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+9672,btf_verifier_log_member,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9673,__btf_verifier_log_type,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9674,__btf_verifier_log,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+9675,btf_name_valid_identifier,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,55,U
+9676,btf_decl_tag_check_meta,0,not_compiled,,native-boundary,,V
+9677,btf_decl_tag_resolve,0,not_compiled,,native-boundary,,V
+9678,btf_df_check_member,0,not_compiled,,native-boundary,,V
+9679,btf_df_check_kflag_member,0,not_compiled,,native-boundary,,V
+9680,btf_decl_tag_log,0,not_compiled,,native-boundary,,V
+9681,btf_df_show,0,not_compiled,,native-boundary,,V
+9682,env_type_is_resolve_sink,0,not_compiled,,native-boundary,,V
+9683,env_stack_push,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,27,V
+9684,btf_type_needs_resolve,1,not_checked,-22,other: # type=scalar expected=fp,,V
+9685,btf_float_check_meta,0,not_compiled,,native-boundary,,V
+9686,btf_float_check_member,0,not_compiled,,native-boundary,,V
+9687,btf_generic_check_kflag_member,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9688,btf_float_log,0,not_compiled,,native-boundary,,V
+9689,btf_datasec_check_meta,0,not_compiled,,native-boundary,,V
+9690,btf_datasec_resolve,0,not_compiled,,native-boundary,,V
+9691,btf_datasec_log,0,not_compiled,,native-boundary,,V
+9692,btf_datasec_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9693,btf_verifier_log_vsi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9694,btf_var_check_meta,0,not_compiled,,native-boundary,,V
+9695,btf_var_resolve,0,not_compiled,,native-boundary,,V
+9696,btf_var_log,0,not_compiled,,native-boundary,,V
+9697,btf_var_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9698,btf_type_id_resolve,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,59,U
+9699,btf_func_proto_check_meta,0,not_compiled,,native-boundary,,V
+9700,btf_func_proto_log,0,not_compiled,,native-boundary,,V
+9701,btf_func_check_meta,0,not_compiled,,native-boundary,,V
+9702,btf_func_resolve,0,not_compiled,,native-boundary,,V
+9703,btf_ref_type_log,0,not_compiled,,native-boundary,,V
+9704,btf_ref_type_check_meta,0,not_compiled,,native-boundary,,V
+9705,btf_modifier_resolve,0,not_compiled,,native-boundary,,V
+9706,btf_modifier_check_member,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9707,btf_modifier_check_kflag_member,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9708,btf_modifier_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9709,btf_fwd_check_meta,0,not_compiled,,native-boundary,,V
+9710,btf_fwd_type_log,0,not_compiled,,native-boundary,,V
+9711,btf_enum_check_meta,0,not_compiled,,native-boundary,,V
+9712,btf_enum_show,0,not_compiled,,native-boundary,,V
+9713,btf_struct_check_meta,0,not_compiled,,native-boundary,,V
+9714,btf_struct_resolve,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9715,btf_struct_check_member,0,not_compiled,,native-boundary,,V
+9716,btf_struct_log,0,not_compiled,,native-boundary,,V
+9717,btf_struct_show,0,not_compiled,,native-boundary,,V
+9718,__btf_struct_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9719,btf_show_start_aggr_type,0,not_compiled,,native-boundary,,V
+9720,btf_bitfield_show,0,not_compiled,,native-boundary,,V
+9721,btf_show_end_aggr_type,0,not_compiled,,native-boundary,,V
+9722,btf_int128_print,0,not_compiled,,native-boundary,,V
+9723,btf_array_check_meta,0,not_compiled,,native-boundary,,V
+9724,btf_array_resolve,0,not_compiled,,native-boundary,,V
+9725,btf_array_check_member,0,not_compiled,,native-boundary,,V
+9726,btf_array_log,0,not_compiled,,native-boundary,,V
+9727,btf_array_show,0,not_compiled,,native-boundary,,V
+9728,__btf_array_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9729,btf_ptr_resolve,0,not_compiled,,native-boundary,,V
+9730,btf_ptr_check_member,0,not_compiled,,native-boundary,,V
+9731,btf_ptr_show,0,not_compiled,,native-boundary,,V
+9732,btf_int_check_meta,0,not_compiled,,native-boundary,,V
+9733,btf_int_check_member,0,not_compiled,,native-boundary,,V
+9734,btf_int_check_kflag_member,0,not_compiled,,native-boundary,,V
+9735,btf_int_log,0,not_compiled,,native-boundary,,V
