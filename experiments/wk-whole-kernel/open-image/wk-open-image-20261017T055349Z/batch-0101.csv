@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6470,ntp_notify_cmos_timer,1,rejected,-22,ownership: # must be referenced or trusted,38,U
+6471,sync_hw_clock,1,admitted,0,,,
+6472,ntp_adjtimex,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,V
+6473,ntp_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6474,sync_timer_callback,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+6475,boot_override_clocksource,1,rejected,-22,other: kernel function sized_strscpy args## pointer type INT char is not supported,24,V
+6476,boot_override_clock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6477,clocksource_unregister,0,not_compiled,,"native-boundary: native inline get_current in clocksource_unregister: refused frame: non-scalar, computatio",,V
+6478,clocksource_unbind,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6479,clocksource_select_watchdog,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6480,__clocksource_select,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6481,__clocksource_suspend_select,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6482,clocksource_watchdog,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6483,cycles_to_nsec_safe,1,admitted,0,,,
+6484,watchdog_check_skew,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+6485,__clocksource_unstable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6486,watchdog_check_skew_remote,1,admitted,0,,,
+6487,clocksource_watchdog_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6488,clocksource_watchdog_kthread,1,admitted,0,,,
+6489,__clocksource_watchdog_kthread,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6490,clocks_calc_mult_shift,1,rejected,-7,verifier_limit: BPF program is too large. Processed # insn,134,U
+6491,__initstub__kmod_clocksource__221_1562_init_clocksource_sysfs6,0,not_compiled,,native-boundary,,V
+6492,init_clocksource_sysfs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6493,available_clocksource_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6494,unbind_clocksource_store,0,not_compiled,,"native-boundary: native inline get_current in unbind_clocksource_store: refused frame: non-scalar, computat",,V
+6495,current_clocksource_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6496,current_clocksource_store,1,admitted,-22,,,
+6497,__initstub__kmod_clocksource__210_1201_clocksource_done_booting5,0,not_compiled,,native-boundary,,V
+6498,clocksource_done_booting,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6499,__clocksource_update_freq_scale,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6500,__clocksource_register_scale,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6501,clocksource_mark_unstable,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+6502,clocksource_start_suspend_timing,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6503,clocksource_stop_suspend_timing,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6504,clocksource_suspend,1,rejected,-13,memory_bounds: access beyond BTF type bounds,9,V
+6505,clocksource_resume,1,rejected,-13,memory_bounds: access beyond BTF type bounds,9,V
+6506,clocksource_touch_watchdog,1,admitted,0,,,
+6507,clocks_calc_max_nsecs,1,admitted,0,,,
+6508,sysfs_get_uname,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+6509,proc_doulongvec_ms_jiffies_minmax,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6510,proc_dointvec_userhz_jiffies,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6511,do_proc_int_conv_userhz_jiffies,1,admitted,0,,,
+6512,proc_dointvec_ms_jiffies,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6513,do_proc_int_conv_ms_jiffies,1,admitted,0,,,
+6514,proc_dointvec_jiffies,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6515,do_proc_int_conv_jiffies,1,admitted,0,,,
+6516,clocksource_default_clock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6517,jiffies_read,1,admitted,0,,,
+6518,register_refined_jiffies,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
+6519,proc_dointvec_ms_jiffies_minmax,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6520,do_proc_int_conv_ms_jiffies_minmax,1,admitted,0,,,
+6521,__initstub__kmod_timer_list__334_359_init_timer_list_procfs6,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",12,V
+6522,timer_list_start,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6523,timer_list_stop,1,admitted,0,,,
+6524,timer_list_next,0,not_compiled,,native-boundary,,V
+6525,timer_list_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6526,SEQ_printf,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,V
+6527,print_cpu.6970,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6528,timer_list_show_tickdevices_header,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6529,print_tickdevice,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6530,move_iter,1,rejected,-13,other: pointer store: destination is not writable,61,V
+6531,sysrq_timer_list_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6532,time64_to_tm,1,admitted,0,,,
+6533,timecounter_read,1,rejected,-22,ownership: # must be referenced or trusted,15,U
