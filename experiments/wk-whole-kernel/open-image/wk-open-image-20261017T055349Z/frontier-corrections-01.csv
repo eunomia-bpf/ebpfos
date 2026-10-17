@@ -1904,3 +1904,34 @@ mark_btf_ld_reg,8770,native-boundary,native-boundary: outside original function 
 check_stack_access_within_bounds,8771,native-boundary,native-boundary: outside original function lacks a checked native binding,realloc_array;tnum_strn;verbose
 __check_buffer_access,8773,native-boundary,native-boundary: outside original function lacks a checked native binding,tnum_strn;verbose
 map_kptr_match_type,8774,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_ptr_off_reg;btf_struct_ids_match;reg_type_str;verbose
+is_kfunc_arg_const_mem_size,8777,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_param_match_suffix;btf_type_skip_modifiers
+__btf_type_is_scalar_struct,8778,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers;verbose
+process_iter_arg,8781,native-boundary,native-boundary: outside original function lacks a checked native binding,acquire_reference_state;btf_check_iter_arg;check_mem_access;iter_type_str;stack_slot_obj_get_spi;unmark_stack_slots_iter;verbose
+check_kfunc_mem_size_reg,8785,native-boundary,native-boundary: outside original function lacks a checked native binding,check_mem_size_reg;mark_ptr_not_null_reg
+set_rbtree_add_callback_state,8787,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_record_find;ref_set_non_owning;reg_btf_record
+ref_convert_owning_non_owning,8789,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;ref_set_non_owning
+btf_type_is_struct_ptr,8790,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers
+ref_set_non_owning,8792,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;reg_btf_record
+process_iter_next_call,8794,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;find_prev_entry;mark_ptr_not_null_reg;push_stack;widen_imprecise_scalars
+unmark_stack_slots_iter,8797,native-boundary,native-boundary: outside original function lacks a checked native binding,release_reference;stack_slot_obj_get_spi
+clear_caller_saved_regs,8798,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_reg_arg
+add_scalar_to_reg,8801,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_bounds_sync;scalar32_min_max_add;scalar_min_max_add
+check_ctx_access,8802,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__check_ptr_off_reg;check_ebpfos_component_ctx_range;check_mem_region_access;verbose;verbose_linfo
+check_stack_read,8803,"native-boundary: native inline fls64 in check_stack_read: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,assign_scalar_id_before_mov;bpf_push_jmp_history;check_fastcall_stack_contract;check_stack_range_initialized;mark_reg_stack_read;mark_reg_unknown;tnum_strn;verbose;verbose_linfo
+check_stack_write,8804,"native-boundary: native inline fls64 in check_stack_write: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,bpf_mark_chain_precision;bpf_push_jmp_history;check_fastcall_stack_contract;destroy_if_dynptr_stack_slot;save_register_state;scrub_special_slot;verbose;verbose_linfo
+check_sock_access,8805,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_type_str;verbose
+check_tp_buffer_access,8806,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_buffer_access
+coerce_reg_to_size,8808,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_bounds_sync
+mark_reg_stack_read,8812,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_reg_unknown
+check_reg_sane_offset_ptr,8814,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_type_str;verbose
+sanitize_ptr_alu,8815,native-boundary,native-boundary: outside original function lacks a checked native binding,push_stack
+sanitize_check_bounds,8817,native-boundary,native-boundary: outside original function lacks a checked native binding,check_map_access;tnum_strn;verbose
+__update_reg_bounds,8818,native-boundary,native-boundary: outside original function lacks a checked native binding,__update_reg32_bounds;tnum_step
+maybe_fork_scalars,8827,native-boundary,native-boundary: outside original function lacks a checked native binding,push_stack
+__initstub__kmod_inode__640_1106_bpf_init5,8831,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_init
+bpf_init,8832,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+bpf_parse_param,8836,"native-boundary: native inline get_current in bpf_parse_param: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,find_bpffs_btf_enums;logfc;strcasecmp;strncasecmp
+bpf_get_tree,8837,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_fill_super
+bpf_fill_super,8838,"native-boundary: native inline get_current in bpf_fill_super: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,bpf_link_put;bpf_mkobj_ops
+bpf_mkobj_ops,8839,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,bpf_get_inode

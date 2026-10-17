@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8776,is_kfunc_arg_scalar_with_name,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",23,23,V
+8777,is_kfunc_arg_const_mem_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8778,__btf_type_is_scalar_struct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8779,get_dynptr_type_flag,1,admitted,0,,,,
+8780,check_css_task_iter_allowlist,1,admitted,0,,,,
+8781,process_iter_arg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8782,__process_kf_arg_ptr_to_graph_root,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8783,__process_kf_arg_ptr_to_graph_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8784,process_kf_arg_ptr_to_btf_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8785,check_kfunc_mem_size_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8786,process_irq_flag,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8787,set_rbtree_add_callback_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8788,set_task_work_schedule_callback_state,1,admitted,0,,,,
+8789,ref_convert_owning_non_owning,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8790,btf_type_is_struct_ptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8791,check_special_kfunc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8792,ref_set_non_owning,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8793,mark_btf_func_reg_size,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+8794,process_iter_next_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8795,mark_reg_graph_node,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",16,16,V
+8796,is_bpf_list_api_kfunc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8797,unmark_stack_slots_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8798,clear_caller_saved_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8799,set_callee_state,1,admitted,0,,,,
+8800,check_map_kptr_access,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8801,add_scalar_to_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8802,check_ctx_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8803,check_stack_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8804,check_stack_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8805,check_sock_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8806,check_tp_buffer_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8807,check_ptr_to_map_access,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8808,coerce_reg_to_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8809,check_fastcall_stack_contract,1,not_checked,-22,other: # type=scalar expected=fp,,11,V
+8810,save_register_state,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,10,V
+8811,scrub_special_slot,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,16,V
+8812,mark_reg_stack_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8813,adjust_ptr_min_max_vals,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8814,check_reg_sane_offset_ptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8815,sanitize_ptr_alu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8816,sanitize_err,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8817,sanitize_check_bounds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8818,__update_reg_bounds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8819,__reg_deduce_bounds,1,admitted,0,,,,
+8820,__update_reg32_bounds,1,admitted,0,,,,
+8821,scalar32_min_max_sub,1,admitted,0,,,,
+8822,scalar_min_max_sub,1,admitted,0,,,,
+8823,scalar32_min_max_sdiv,1,not_checked,-22,other: # type=scalar expected=fp,,5,V
+8824,scalar_min_max_sdiv,1,not_checked,-22,other: # type=scalar expected=fp,,5,V
+8825,scalar32_min_max_smod,1,not_checked,-22,other: # type=scalar expected=fp,,5,V
+8826,scalar_min_max_smod,1,not_checked,-22,other: # type=scalar expected=fp,,5,V
+8827,maybe_fork_scalars,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8828,add_subprog,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8829,cmp_subprogs,1,admitted,0,,,,
+8830,bpf_prog_get_type_path,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
+8831,__initstub__kmod_inode__640_1106_bpf_init5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8832,bpf_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8833,bpf_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+8834,bpf_kill_super,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+8835,bpf_free_fc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+8836,bpf_parse_param,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8837,bpf_get_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8838,bpf_fill_super,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8839,bpf_mkobj_ops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
