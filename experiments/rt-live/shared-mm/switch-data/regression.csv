@@ -1,0 +1,3 @@
+check,count,result
+historical single-export conflict tables,10,byte-identical from retained observations
+fresh single-export switch native/compiled triplet,972,zero failures;137 actual compiled mmap calls;8 graph instances released

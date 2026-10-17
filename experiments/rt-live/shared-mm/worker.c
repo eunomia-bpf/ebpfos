@@ -155,6 +155,12 @@ int rt_mm_worker_run(void *argument){
   int status=-1;long waited=child<0?child:SC(wait4,child,&status,0,0,0,0);row(w,p,v,9,0,0,0,waited==child&&status==0);
   long bad=mapping(w,v,raw,4096,MAP_SHARED,w->backing,1);row(w,p,v,10,0,-EINVAL,bad,bad==-EINVAL);
   if(!w->oracle){error=select_view(w,999999);row(w,p,v,11,0,-EBADF,error,error==-EBADF);}
+  // A refused cold selection must leave the entire previous component in
+  // place. Exercise both exports before any next selection can mask a change.
+  unsigned long after_raw=raw+0xc00000UL,after_want=hint(v,after_raw,12288,MAP_SHARED);
+  long after=mapping(w,v,after_raw,12288,MAP_SHARED,w->backing,0);
+  int retained=after==(long)after_want;if(after>=0)retained&=SC(munmap,after,12288,0,0,0,0)==0;
+  row(w,p,v,21,after_raw,after_want,after,retained);
   // Small automatic samples include mmap+munmap+loop. They do not isolate the
   // binding or allocator's cost; observers are deliberately absent here.
   if(!w->functional){unsigned long start=clock_ns();ok=1;

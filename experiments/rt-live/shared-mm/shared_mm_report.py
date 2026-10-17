@@ -12,7 +12,7 @@ def report(root,out,functional=False):
    writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
   assert(out/(name+'.csv')).stat().st_size<=1000000
  arms=[];checks=[];groups=[];admission=[];released=[];costs=[];routing=[];setup=[];images=[]
- expected={};by_arm={}
+ expected={};by_arm={};component=False;refusals=[]
  labels=['native-functional','compiled-functional','compiled-observed-functional']if functional else['native-cost','compiled-cost','compiled-observed']
  for arm in labels:
   d=root/arm;summary=read(d/'summary.csv.gz')[0]
@@ -31,7 +31,17 @@ def report(root,out,functional=False):
   assert len([r for r in rows if r['kind']=='7'])==12
   assert len([r for r in rows if r['kind']=='8'])==12
   assert len([r for r in rows if r['kind']=='6'])==12
-  for r in read(d/'admission.csv.gz'):assert r['load_rc']=='0',(arm,r);admission.append(dict(arm=arm,**r))
+  admitted=read(d/'admission.csv.gz')
+  functions={r.get('function','__x64_sys_mmap')for r in admitted};component|=len(functions)>1
+  if admitted:
+   assert int(summary['exports'])==len(functions)and len(admitted)==4*len(functions)
+   assert all({r.get('function','__x64_sys_mmap')for r in admitted if int(r['version'])==v}==functions for v in range(4))
+   assert len({(r['version'],r.get('function','__x64_sys_mmap'))for r in admitted})==len(admitted)
+  for r in admitted:assert r['load_rc']=='0',(arm,r);admission.append(dict(arm=arm,**r))
+  if len(functions)>1:
+   controls=read(d/'view-refusals.csv.gz');assert len(controls)==4
+   assert all(r['exports']==str(len(functions))and r['invalid_index']=='1'and r['result']=='-91'for r in controls)
+   refusals.extend(dict(arm=arm,**r)for r in controls)
   for r in read(d/'released.csv.gz'):assert r['released']=='1',(arm,r);released.append(dict(arm=arm,**r))
   for r in read(d/'setup.csv.gz'):setup.append(dict(arm=arm,**r))
   if 'observed'not in arm and not functional:
@@ -40,14 +50,23 @@ def report(root,out,functional=False):
      assert int(r['result'])>0,(arm,'invalid elapsed time',r)
      costs.append(dict(arm=arm,group=r['group'],phase=r['phase'],version=r['version'],calls=r['input'],total_ns=r['result'],ns_per_call=int(r['result'])/int(r['input'])))
   if 'observed'in arm:
+   slots={(int(r['version']),r.get('function','__x64_sys_mmap')):int(r.get('slot',r['version']))for r in admitted}
+   def add(r,name,n):
+    if not n or int(r['version'])<0 or name not in functions:return
+    key=(int(r['pid']),slots[int(r['version']),name]);expected[key]=expected.get(key,0)+n
    for r in rows:
-    v=int(r['version'])
-    if v<0:continue
-    n=1 if r['kind']in ['4','5','6','10','13','14','15','17']else int(r['input'])if r['kind']=='12'else 0
-    if n:key=(int(r['pid']),v);expected[key]=expected.get(key,0)+n
+    n=1 if r['kind']in ['4','5','6','10','13','14','15','17','21']else int(r['input'])if r['kind']=='12'else 0
+    add(r,'__x64_sys_mmap',n)
+    # Each successful temporary map row includes its unmap. Kind3 precedes
+    # successful removal of the previous phase's persistent alias. Competing
+    # claim winner/loser each remove one common VMA (kind18/kind17).
+    n=1 if r['kind']in ['3','4','6','17','18','21']else int(r['input'])if r['kind']=='12'else 0
+    add(r,'__x64_sys_munmap',n)
    actual={(int(r['pid']),int(r['slot'])):int(r['calls'])for r in read(d/'observed.csv.gz')}
    assert actual==expected,(actual,expected)
-   routing=[dict(pid=p,version=v,expected=n,actual=actual[p,v])for(p,v),n in sorted(expected.items())]
+   lookup={slot:(v,n)for(v,n),slot in slots.items()}
+   if component:routing=[dict(pid=p,version=lookup[slot][0],function=lookup[slot][1],slot=slot,expected=n,actual=actual[p,slot])for(p,slot),n in sorted(expected.items())]
+   else:routing=[dict(pid=p,version=lookup[slot][0],expected=n,actual=actual[p,slot])for(p,slot),n in sorted(expected.items())]
  def normalize(rows):
   # Dynamic process/fd/graph IDs and elapsed cost are not differential values.
   return sorted(tuple(r[k]for k in ['group','phase','version','kind','input','expected','result','pass'])for r in rows if r['kind']not in ['11','12','15','17','18'])
@@ -80,8 +99,11 @@ def report(root,out,functional=False):
    assert len([r for r in phase_rows if r['kind']=='13'and r['result']=='-22'])==2
    assert len([r for r in phase_rows if r['kind']=='14'and r['result']=='-17'])==2
    conflicts.append(dict(arm=arm,phase=phase,exact_alignment_refusals=2,peer_collision_refusals=2,simultaneous_claims=2,winners=1,losers=1,cross_version_removals=2,remaps=1,passed=1))
+ if component:
+  summary.update(exports_per_view=len(functions),partial_view_refusals=len(refusals),post_refusal_checks=sum(r['kind']=='21'for r in checks),admitted_bodies=len(admission),new_timing_samples=0 if functional else len(costs))
+  for name in sorted(functions):summary['observed_'+name]=sum(r['actual']for r in routing if r['function']==name)
  if conflicts:summary.update(conflict_rounds=len(conflicts),exact_alignment_refusals=len(conflicts)*2,peer_collision_refusals=len(conflicts)*2,simultaneous_claims=len(conflicts)*2,cross_version_removals=len(conflicts)*2,remaps=len(conflicts),new_timing_samples=0 if functional else len(costs))
- for name,rows in [('arms',arms),('checks',checks),('groups',groups),('admission',admission),('released',released),('routing',routing),('setup',setup),('images',images),('cost-samples',costs),('costs',statistics_rows),('conflicts',conflicts),('summary',[summary])]:
+ for name,rows in [('arms',arms),('checks',checks),('groups',groups),('admission',admission),('released',released),('routing',routing),('setup',setup),('images',images),('cost-samples',costs),('costs',statistics_rows),('conflicts',conflicts),('view-refusals',refusals),('summary',[summary])]:
   if rows:save(name,rows)
  return summary
 if __name__=='__main__':

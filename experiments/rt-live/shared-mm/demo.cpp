@@ -2,7 +2,7 @@
 #define main rt_ondemand_unused_main
 #include "../ondemand_switch.cpp"
 #undef main
-#include "../task_views_client.h"
+#include "../task_components.h"
 #include "worker.h"
 #include <sys/mman.h>
 #include <sys/syscall.h>
@@ -34,26 +34,16 @@ static int prepare_clock(){
 #endif
 int RT_MM_DEMO_MAIN(int argc,char **argv){
  if(argc!=3)return 2;if(prepare_clock())return 16;bool oracle=!strcmp(argv[1],"native"),observed=strstr(argv[2],"observed"),functional=strstr(argv[2],"functional");
- const char *name="__x64_sys_mmap";int views[4]={-1,-1,-1,-1},errors=0,counts=-1;
- Loaded manager{},controllers[2]{};std::vector<unsigned> ids;std::vector<bpf_object*> observers;std::vector<bpf_link*> links;
- std::ofstream admission("/output/admission.csv");admission<<"version,load_rc,compiled_id,native_id,target\n";
+ int errors=0;Loaded manager{},controllers[2]{};rt_task_component_views component;
+ if(oracle){std::ofstream("/output/admission.csv")<<"version,function,slot,load_rc,compiled_id,native_id,target\n";
+  std::ofstream("/output/view-refusals.csv")<<"version,exports,invalid_index,result\n";}
  if(!oracle){
   manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 3;
-  auto *btf=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(btf))return 4;
-  for(unsigned v=0;v<4;++v){
-   std::string prefix="/output/v"+std::to_string(v),file="/v"+std::to_string(v)+".o";
-   auto p=load(file.c_str(),name,"/fields.tsv",prefix);int cid=p.rc?-1:btf__find_by_name_kind(bpf_object__btf(p.object),name,BTF_KIND_FUNC),nid=btf__find_by_name_kind(btf,name,BTF_KIND_FUNC);auto address=cid>0?target(p,cid,prefix):0;
-   admission<<v<<','<<p.rc<<','<<cid<<','<<nid<<','<<address<<'\n';admission.flush();if(p.rc||cid<0||nid<0||!address)return 5;
-   bpf_prog_info info{};unsigned size=sizeof(info);if(bpf_obj_get_info_by_fd(p.fd,&info,&size))return 6;ids.push_back(info.id);
-   if(observed){auto *o=bpf_object__open_file("/observer.o",nullptr);if(libbpf_get_error(o))return 7;
-    if(counts>=0&&bpf_map__reuse_fd(bpf_object__find_map_by_name(o,"calls"),counts))return 8;
-    bpf_map *m;bpf_object__for_each_map(m,o){size_t n=0;auto *data=bpf_map__initial_value(m,&n);if(data&&bpf_map__is_internal(m)&&n==sizeof(v))bpf_map__set_initial_value(m,&v,n);}
-    auto *b=bpf_object__next_program(o,nullptr);int rc=bpf_program__set_attach_target(b,p.fd,name);if(!rc)rc=bpf_object__load(o);if(rc)return 9;
-    auto *link=bpf_program__attach(b);if(libbpf_get_error(link))return 10;links.push_back(link);observers.push_back(o);if(counts<0)counts=dup(bpf_map__fd(bpf_object__find_map_by_name(o,"calls")));
-   }
-   rt_task_request request{};request.operation=1;request.count=1;request.generation=100+v;request.sources[0]={(unsigned)p.fd,(unsigned)nid,(unsigned)cid};views[v]=rt_task_view_request(manager.object,&request);close(p);if(views[v]<0)return 11;
-  }
-  btf__free(btf);
+  // Resolve and publish the whole prepared export set. All versions, including
+  // same-source controls, use the same loader and optional removable observer.
+  int rc=component.open(manager,"/task-components.json",observed,true,0);
+  if(rc){std::ofstream("/output/view-load-error")<<rc;return 4;}
+  if(component.views.size()!=4)return 5;
   for(unsigned g=0;g<2;++g){controllers[g]=load("/task-manager.o",nullptr,nullptr,"/output/group"+std::to_string(g));if(controllers[g].rc)return 12;}
  }
  int backing=syscall(SYS_memfd_create,"shared-mm-compatibility",0),sockets[2];
@@ -68,7 +58,7 @@ int RT_MM_DEMO_MAIN(int argc,char **argv){
  for(unsigned g=0;g<2;++g){
   stacks[g]=mmap(nullptr,1<<20,3,MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK,-1,0);if(stacks[g]==MAP_FAILED)return 14;
   workers[g].group=g;workers[g].oracle=oracle;workers[g].backing=backing;workers[g].socket=sockets[g];workers[g].shared=shared;workers[g].functional=functional;
-  for(unsigned v=0;v<4;++v)workers[g].views[v]=views[v];
+  for(unsigned v=0;v<4;++v)workers[g].views[v]=oracle?-1:component.views[v];
   if(!oracle){workers[g].manager_map=bpf_object__find_map_fd_by_name(controllers[g].object,"task_requests");workers[g].manager_program=bpf_program__fd(bpf_object__find_program_by_name(controllers[g].object,"task_control"));}
  }
  // Avoid allocating libc output streams or mutating libc state until both
@@ -81,13 +71,14 @@ int RT_MM_DEMO_MAIN(int argc,char **argv){
   for(unsigned n=0;n<std::min(shared->count[g],(unsigned)RT_MM_CASES);++n){auto &r=shared->rows[g][n];checks<<r.pid<<','<<r.pgid<<','<<r.group<<','<<r.phase<<','<<r.version<<','<<r.kind<<','<<r.input<<','<<r.expected<<','<<r.result<<','<<r.pass<<'\n';}
   munmap(stacks[g],1<<20);close(controllers[g]);
  }
- for(auto *l:links)bpf_link__destroy(l);
+ for(unsigned v=0;v<4;++v)component.detach(v);
  std::ofstream calls("/output/observed.csv");calls<<"pid,slot,calls\n";
- if(counts>=0){struct Key{unsigned pid,slot;}key{},next{};bool first=true;while(!bpf_map_get_next_key(counts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long n=0;if(!bpf_map_lookup_elem(counts,&key,&n))calls<<key.pid<<','<<key.slot<<','<<n<<'\n';}::close(counts);}
- for(auto *o:observers)bpf_object__close(o);for(int v:views)if(v>=0)::close(v);close(manager);
+ if(component.counts>=0){int counts=component.counts;struct Key{unsigned pid,slot;}key{},next{};bool first=true;while(!bpf_map_get_next_key(counts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long n=0;if(!bpf_map_lookup_elem(counts,&key,&n))calls<<key.pid<<','<<key.slot<<','<<n<<'\n';}}
+ unsigned exports=component.views.empty()?0:component.programs.size()/component.views.size();
+ component.close_producers();close(manager);
  for(int s:sockets)::close(s);::close(backing);munmap(shared,sizeof(*shared));
  std::ofstream released("/output/released.csv");released<<"program_id,released\n";
- for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}released<<id<<','<<gone<<'\n';errors+=!gone;}
- std::ofstream("/output/summary.csv")<<"errors,groups,exports,versions,observed,clone_vm\n"<<errors<<",2,1,4,"<<observed<<",1\n";
+ for(auto &p:component.programs){int alive=-1;for(unsigned n=0;n<200;++n){alive=component.alive(p);if(alive==0)break;usleep(1000);}released<<p.id<<','<<(alive==0)<<'\n';errors+=alive!=0;}
+ std::ofstream("/output/summary.csv")<<"errors,groups,exports,versions,observed,clone_vm\n"<<errors<<",2,"<<exports<<",4,"<<observed<<",1\n";
  return errors?1:0;
 }

@@ -1,0 +1,3 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-mm-component-switch-20261017-01/inputs.zip,3255079,f3d5c62a91974e2ba0f6800f36c64713402efa9db5214d69d45d7dd4fd7f6ca8,169,passed
+results/rt-mm-component-switch-20261017-01/observations.zip,270441,2e49c44e12a898394f112bda72839e92058a38de12cbccb499ef6e2deb7aeebf,234,passed
