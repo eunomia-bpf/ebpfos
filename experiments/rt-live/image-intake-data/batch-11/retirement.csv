@@ -1,0 +1,17 @@
+path,files,allocated_bytes,after_push,removed
+.build/rt-whole-scheduler-20261016-01/image-intake/open60,35,1363968,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+.build/rt-whole-scheduler-20261016-01/image-intake/open60-prepare,309,2588672,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+.build/rt-whole-scheduler-20261016-01/image-intake/batch-11,43,26296320,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/open60-prepare,941,3854336,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/native,36,1011712,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/compiled,17497,85499904,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/failure,17497,85180416,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/code,113,471040,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/collector-after-csv,97,38981632,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/kvm,0,0,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-image-intake-20261017-01/batch-11/prepare,0,0,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+.build/rt-whole-scheduler-20261016-01/clock-probe,1,794624,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+.build/rt-whole-scheduler-20261016-01/export-check,6,6389760,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-shared-mm-20261017-01/clock-probe,12,61440,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-export-check-20261017-01/fast-uart-command.json.gz,1,4096,a013cad20a098dbb671a4967f69f0e8a217c9375,1
+results/rt-export-check-20261017-01/fast-uart-serial.log.gz,1,4096,a013cad20a098dbb671a4967f69f0e8a217c9375,1

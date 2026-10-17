@@ -179,3 +179,5 @@ Guest launch staging is retired after checked export. Two RT build roots remain
 under3GiB each; completed raw/build duplicates retire only after this analysis
 and extracts are pushed. Canonical current2177 triples, exact replay archives
 and active per-process inputs remain.
+
+After `a013cad20` and the clock-interface correction were pushed, [retirement](image-intake-data/batch-11/retirement.csv) removed36589 completed files /252502016 allocated bytes across16 owned paths: arrival preparation/runtime/dump scratch, all three guest exports, paired collector copies, and the completed clock/transport diagnostics. Raw citations above are now historical. All6531 canonical2177 object/authority/final-IR references, current manifest and compact replay archives stayed present and hash-identical before/after. [Readback checks](image-intake-data/batch-11/retirement-checks.csv). No live process referenced a removed path. Two reusable RT build roots remain; no foreign path is removed.
