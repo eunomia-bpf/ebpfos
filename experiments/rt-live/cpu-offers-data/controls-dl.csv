@@ -1,0 +1,17 @@
+case,native_packet_calls_restored,expected_restored,IR_verified,introduced_inttoptr,execution_claim
+original,1,1,1,0,0
+null,1,1,1,0,0
+integer-address,0,0,1,0,0
+volatile,0,0,1,0,0
+atomic,0,0,1,0,0
+duplicate-store,0,0,1,0,0
+missing-store,0,0,1,0,0
+extra-read,0,0,1,0,0
+captured,0,0,1,0,0
+second-call,0,0,1,0,0
+byval,0,0,1,0,0
+not-native,0,0,1,0,0
+wrong-width,0,0,1,0,0
+wrong-witness,0,0,1,0,0
+address-space,0,0,1,0,0
+non-dominating,0,0,1,0,0

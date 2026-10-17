@@ -5,6 +5,7 @@
 // into a pointer. Ordinary typed provider contracts and verification remain.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/LegacyPassManager.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Pass.h"
@@ -119,6 +120,7 @@ static bool packetValues(CallInst &call,const Function &old,const PacketImport &
     !isa<ConstantInt>(packet->getArraySize()) || !cast<ConstantInt>(packet->getArraySize())->isOne())return false;
  SmallVector<Value *,8> pending{packet};SmallPtrSet<Value *,16> seen;
  SmallVector<StoreInst *,5> stores(plan.indices.size(),nullptr);
+ DominatorTree dominance(*call.getFunction());
  while(!pending.empty()){
   Value *address=pending.pop_back_val();if(!seen.insert(address).second)continue;
   for(auto &use:address->uses()){
@@ -133,7 +135,7 @@ static bool packetValues(CallInst &call,const Function &old,const PacketImport &
     int64_t offset=0;
     if(use.getOperandNo()!=1 || store->isVolatile() || store->isAtomic() ||
        !store->getValueOperand()->getType()->isIntegerTy(64) ||
-       store->getParent()!=call.getParent() || !store->comesBefore(&call) ||
+       !dominance.dominates(store,&call) ||
        GetPointerBaseWithConstantOffset(address,offset,call.getModule()->getDataLayout())!=packet ||
        offset<0 || uint64_t(offset)>=stores.size()*8 || offset%8 || stores[offset/8])return false;
     stores[offset/8]=store;continue;
@@ -141,8 +143,9 @@ static bool packetValues(CallInst &call,const Function &old,const PacketImport &
    if(auto *intrinsic=dyn_cast<IntrinsicInst>(user)){
     if(isa<DbgInfoIntrinsic>(intrinsic))continue;
     if((intrinsic->getIntrinsicID()==Intrinsic::lifetime_start || intrinsic->getIntrinsicID()==Intrinsic::lifetime_end) &&
-       intrinsic->getParent()==call.getParent() && address==packet &&
-       (intrinsic->getIntrinsicID()==Intrinsic::lifetime_start?intrinsic->comesBefore(&call):call.comesBefore(intrinsic)))continue;
+       address==packet &&
+       (intrinsic->getIntrinsicID()==Intrinsic::lifetime_start?
+        dominance.dominates(intrinsic,&call):dominance.dominates(&call,intrinsic)))continue;
    }
    if(user==&call && address==packet && call.isArgOperand(&use) && call.getArgOperandNo(&use)==parameter)continue;
    return false; // Loads, captures, other calls and ambiguous stores are not private packet forwarding.

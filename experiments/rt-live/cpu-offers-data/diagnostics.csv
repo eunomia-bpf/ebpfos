@@ -1,0 +1,3 @@
+stage,cause,correction,scope
+initial register tool invocation,build output retained entry-abi-next filename while invocation requested register-entry-next,rename owned output and retain successful compiler command; no code/verdict change,host path lookup only
+compiler source ownership audit,retained SDK headers were compared against Git-tracked project paths,"classify19 SDK headers separately; all18 project inputs captured,nonowned inputs HEAD-identical at freeze",host identity bookkeeping only

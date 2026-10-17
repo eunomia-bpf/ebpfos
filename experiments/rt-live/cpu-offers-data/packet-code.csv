@@ -1,0 +1,5 @@
+function,stage,decoded_BPF_instructions,fp_mentions,packet_alloca_present,inttoptr_introduced
+print_rt_stats,before,30,2,1,0
+print_rt_stats,after,28,0,0,0
+print_dl_stats,before,18,2,1,0
+print_dl_stats,after,16,0,0,0

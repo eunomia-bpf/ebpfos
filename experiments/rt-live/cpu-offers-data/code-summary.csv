@@ -1,0 +1,3 @@
+function,jit_root_instructions,jit_root_bytes,native_root_instructions,native_root_bytes,hot_instructions_removed,per_call_median_ns,per_call_tail_ns,observed_hit
+print_dl_stats,27,73,6,32,0,,,not measured
+print_rt_stats,48,166,13,57,0,,,not measured

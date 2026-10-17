@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+source producer ELF,.build/rt-whole-scheduler-20261016-01/cpu-offers/source-producer/vmlinux,77205136,2c41a879a1ea063c693a4de2819b9d394c4aabe5834df1647a4d521d021302f5
+source fields,.build/rt-whole-scheduler-20261016-01/cpu-offers/source-fields.tsv.gz,1724752,2526b28ed25453f0a99b6a54412dde621bd1113df0b10a7490bcbbb7a11125c6
+native definition,.build/rt-whole-scheduler-20261016-01/cpu-offers/native.def,804553,064e892234b58a4032a99875cdece768f8b9e6eb0dae4575e2d34c5a607089a7
+register-entry-before,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/register-entry-before,2150432,0824e9f5f39d618fcb31c052c9eec1656c5918f4add3039abae8562d5650d7eb
+register-entry-next,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/register-entry-next,2187128,321c27318ff240d2e124a2da702f424402f09b22c5c81e42139e6c716f1dd5a9
+register-entry-final,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/register-entry-final,2187232,a808d41d16120e4527094874d6b8e0e8088d8e04537977568b13b5424743227c
+register-entry-paired-before,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/register-entry-paired-before,2150432,0824e9f5f39d618fcb31c052c9eec1656c5918f4add3039abae8562d5650d7eb
+entry-abi,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/entry-abi,2069520,a32ec9853b6364e312a65191036b6ec51afd4a88241b460bf53b96e4a8cb9a37
+entry-points-emitted,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/entry-points-emitted,66568,0326055673cefdfb10f5cd403a998ced518aa82ba53f644cbc06c999b3b3c526
+export-abi,.build/rt-whole-scheduler-20261016-01/cpu-offers/tools/export-abi,60528,f0f244bd0790bdc0c117cf974b56293f78de6d3e82917d2831efc835cc143981
+controller,.build/rt-whole-scheduler-20261016-01/cpu-offers/runtime/runtime-build/controller,6931872,d720ba825587c923e04b9ba254020ac833a5e62e3024d29ff8d5f52bf5a54f81
+function_entries.bpf.o,.build/rt-whole-scheduler-20261016-01/cpu-offers/runtime/runtime-build/function_entries.bpf.o,15224,393d87306e85f340b9347b7b0ee1785b55188f9bb66cbbc68f23301e1bada162

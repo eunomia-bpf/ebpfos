@@ -1,0 +1,9 @@
+function,WK_before_own_admitted,WK_after_own_admitted,WK_full_program_rc,WK_failed_subprogram,runtime_preparation,runtime_reason,runtime_detail,linked,new_own_admission_credit
+__initstub__kmod_core__1269_8858_migration_initearly,False,True,0,,native,native-entry: outside_live_core_text,{},False,0
+kick_process,False,True,-22,__do_trace_ipi_send_cpu,emitted,,{},False,0
+sched_use_asym_prio,False,True,0,,native,emit: 1,"{""source"":""closure-selection"",""refused"":[{""function"":""sched_use_asym_prio"",""status"":""native_entry_dependency"",""dependencies"":[{""function"":""sched_use_asym_prio"",""callee"":"""",""reason"":""native_entry_abi"",""status"":""used_pointer_became_scalar""}]}]}",False,0
+select_idle_core,False,True,0,,native,native-entry: emitted_native_contract_argument_2,{},False,0
+select_task_rq_rt,False,True,-13,find_lowest_rq,native,emit: 1,"{""source"":""closure-selection"",""refused"":[{""function"":""select_task_rq_rt"",""status"":""missing_compiled_dependency"",""dependencies"":[{""callee"":""find_lowest_rq"",""function"":""select_task_rq_rt"",""reason"":""missing_compiled_body""}]}]}",False,0
+print_rt_stats,False,True,-13,print_rt_rq,emitted,,{},False,0
+select_task_rq_dl,False,True,-13,find_later_rq,native,emit: 1,"{""source"":""closure-selection"",""refused"":[{""function"":""select_task_rq_dl"",""status"":""missing_compiled_dependency"",""dependencies"":[{""callee"":""find_later_rq"",""function"":""select_task_rq_dl"",""reason"":""missing_compiled_body""}]}]}",False,0
+print_dl_stats,False,True,-13,print_dl_rq,emitted,,{},False,0

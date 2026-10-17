@@ -1,0 +1,19 @@
+function,origin,jit,native,net,scope
+print_dl_stats,NULL check/trap,6,0,6,static root instructions; not dynamic work or cost
+print_dl_stats,argument/address preparation,7,3,4,static root instructions; not dynamic work or cost
+print_dl_stats,checked CPU-instance boundary,1,0,1,static root instructions; not dynamic work or cost
+print_dl_stats,frame/save/restore,7,0,7,static root instructions; not dynamic work or cost
+print_dl_stats,landing/padding,4,2,2,static root instructions; not dynamic work or cost
+print_dl_stats,native callee transfer,1,1,0,static root instructions; not dynamic work or cost
+print_dl_stats,return,1,0,1,static root instructions; not dynamic work or cost
+print_rt_stats,NULL check/trap,6,0,6,static root instructions; not dynamic work or cost
+print_rt_stats,argument/address preparation,7,3,4,static root instructions; not dynamic work or cost
+print_rt_stats,checked CPU-instance boundary,1,0,1,static root instructions; not dynamic work or cost
+print_rt_stats,empty-queue branch,2,1,1,static root instructions; not dynamic work or cost
+print_rt_stats,existing assembly operand/result transport,10,0,10,static root instructions; not dynamic work or cost
+print_rt_stats,frame/save/restore,9,0,9,static root instructions; not dynamic work or cost
+print_rt_stats,landing/padding,4,2,2,static root instructions; not dynamic work or cost
+print_rt_stats,native callee transfer,2,2,0,static root instructions; not dynamic work or cost
+print_rt_stats,preemption memory operation,2,2,0,static root instructions; not dynamic work or cost
+print_rt_stats,preemption-result branch,4,1,3,static root instructions; not dynamic work or cost
+print_rt_stats,return,1,2,-1,static root instructions; not dynamic work or cost

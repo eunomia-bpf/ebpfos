@@ -102,3 +102,9 @@ verifier/JIT/budget change,new timing sample,hot instruction reduction or
 individual-function equivalence is claimed. Full graph readback exposes the
 remaining packet/context,loop transport and readonly-helper costs;root-only
 instruction counts would conceal that outlined work.
+
+## Private packets at a checked native import, October17
+
+The [RT eight-offer runtime check/CSVs](../../experiments/rt-live/cpu-offers-analysis.md) reproduces two native-call refusals: the exported call passes a private packet address where the real C kfunc expects the queue pointer stored in it. Reuse the private-slot proof, require the exact current native prototype/source layout/witness, and forward only the original SSA pointer or literal NULL. Unique stores may dominate across the intervening NULL-guard block; every other reader, capture or ambiguous write still refuses. Native contracts remain checked, and no integer address is reconstructed. Ordinary SROA removes one8-byte packet/two BPF instructions from each root. Thirty-two actual-module controls pass; same-header paired outputs reproduce the measured baseline, and final guards emit identical tested graphs.
+
+Own separate before/after native/normal/forced-failure KVM triplets move linked scheduler259→261 and total362→364. Both new entries share the next journal and restore with all residents; kick_process keeps its trusted-pointer refusal. Source own-admission credit stays with WK; BusyBox membership stays134 and neither new statistics-entry hit nor individual state differential/per-call cost is measured. Full JIT/native instruction readback retains the remaining CPU-boundary, NULL-check, frame and assembly-transport instructions; no speedup from previously rejected code is claimed. Existing AGENTS.md/design own safety/evidence; no verifier, JIT, budget or KOperation change.

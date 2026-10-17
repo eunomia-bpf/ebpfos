@@ -48,6 +48,7 @@ static Type *registerType(ebpfos::ImageTypes &types,unsigned id,LLVMContext &c) 
   return IntegerType::get(c,btf_is_int(t)&&(btf_int_encoding(t)&BTF_INT_BOOL)?1:t->size*8);
  }return nullptr;
 }
+#include "native_packet_import.h"
 static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Object &row) {
  auto *m=source.getParent();auto &c=m->getContext();auto packet=source.getFnAttribute("ebpfos.scalar-tail");
  if(!packet.isStringAttribute())return "already_registers";
@@ -172,7 +173,9 @@ int main(int argc,char **argv){
   failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed";
   row["status"]=status;rows.push_back(std::move(row));
  }
- if(!input.eof()||rows.empty()||verifyModule(*module,&errs()))return 5;
+ if(!input.eof()||rows.empty())return 5;
+ restoreNativePacketImports(*module,types,rows);
+ if(verifyModule(*module,&errs()))return 5;
  std::error_code error;{raw_fd_ostream report(argv[5],error,sys::fs::OF_None);if(error)return 6;report<<json::Value(std::move(rows))<<'\n';}
  if(failed)return 7;raw_fd_ostream output(argv[4],error,sys::fs::OF_None);if(error)return 6;WriteBitcodeToFile(*module,output);return 0;
 }

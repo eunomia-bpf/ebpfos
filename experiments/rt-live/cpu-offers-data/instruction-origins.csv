@@ -1,0 +1,95 @@
+root,function,form,offset,bytes,instruction,target,origin
+print_dl_stats,print_dl_stats,jit,0,f30f1efa,endbr64,,landing/padding
+print_dl_stats,print_dl_stats,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+print_dl_stats,print_dl_stats,jit,9,0f1f00,nopl   (%rax),,landing/padding
+print_dl_stats,print_dl_stats,jit,12,55,push   %rbp,,frame/save/restore
+print_dl_stats,print_dl_stats,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/restore
+print_dl_stats,print_dl_stats,jit,16,f30f1efa,endbr64,,landing/padding
+print_dl_stats,print_dl_stats,jit,20,53,push   %rbx,,frame/save/restore
+print_dl_stats,print_dl_stats,jit,21,4155,push   %r13,,frame/save/restore
+print_dl_stats,print_dl_stats,jit,23,89f3,"mov    %esi,%ebx",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,25,4989fd,"mov    %rdi,%r13",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,28,89df,"mov    %ebx,%edi",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,30,e8690033e1,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,checked CPU-instance boundary
+print_dl_stats,print_dl_stats,jit,35,4885c0,"test   %rax,%rax",,NULL check/trap
+print_dl_stats,print_dl_stats,jit,38,7502,jne    0xffffffffa004e3fe,,NULL check/trap
+print_dl_stats,print_dl_stats,jit,40,0f0b,ud2,,NULL check/trap
+print_dl_stats,print_dl_stats,jit,42,4d85ed,"test   %r13,%r13",,NULL check/trap
+print_dl_stats,print_dl_stats,jit,45,7502,jne    0xffffffffa004e405,,NULL check/trap
+print_dl_stats,print_dl_stats,jit,47,0f0b,ud2,,NULL check/trap
+print_dl_stats,print_dl_stats,jit,49,480500080000,"add    $0x800,%rax",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,55,4c89ef,"mov    %r13,%rdi",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,58,89de,"mov    %ebx,%esi",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,60,4889c2,"mov    %rax,%rdx",,argument/address preparation
+print_dl_stats,print_dl_stats,jit,63,e8784f22e1,call   0xffffffff81273390,print_dl_rq,native callee transfer
+print_dl_stats,print_dl_stats,jit,68,415d,pop    %r13,,frame/save/restore
+print_dl_stats,print_dl_stats,jit,70,5b,pop    %rbx,,frame/save/restore
+print_dl_stats,print_dl_stats,jit,71,c9,leave,,frame/save/restore
+print_dl_stats,print_dl_stats,jit,72,c3,ret,,return
+print_dl_stats,print_dl_stats,native,0,f30f1efa,endbr64,,landing/padding
+print_dl_stats,print_dl_stats,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+print_dl_stats,print_dl_stats,native,9,4863f6,"movslq %esi,%rsi",,argument/address preparation
+print_dl_stats,print_dl_stats,native,12,48c7c280f81e82,"mov    $0xffffffff821ef880,%rdx",,argument/address preparation
+print_dl_stats,print_dl_stats,native,19,480314f5e08d9f81,"add    -0x7e607220(,%rsi,8),%rdx",,argument/address preparation
+print_dl_stats,print_dl_stats,native,27,e990000000,jmp    ffffffff81273390 <print_dl_rq>,print_dl_rq,native callee transfer
+print_rt_stats,print_rt_stats,jit,0,f30f1efa,endbr64,,landing/padding
+print_rt_stats,print_rt_stats,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+print_rt_stats,print_rt_stats,jit,9,0f1f00,nopl   (%rax),,landing/padding
+print_rt_stats,print_rt_stats,jit,12,55,push   %rbp,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/restore
+print_rt_stats,print_rt_stats,jit,16,f30f1efa,endbr64,,landing/padding
+print_rt_stats,print_rt_stats,jit,20,53,push   %rbx,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,21,4155,push   %r13,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,23,4156,push   %r14,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,25,4189f5,"mov    %esi,%r13d",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,28,4989fe,"mov    %rdi,%r14",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,31,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,38,be01000000,"mov    $0x1,%esi",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,43,4889f3,"mov    %rsi,%rbx",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,46,65ff872c400100,incl   %gs:0x1402c(%rdi),,preemption memory operation
+print_rt_stats,print_rt_stats,jit,53,ba00000000,"mov    $0x0,%edx",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,58,b800000000,"mov    $0x0,%eax",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,63,4489ef,"mov    %r13d,%edi",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,66,e8890233e1,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,checked CPU-instance boundary
+print_rt_stats,print_rt_stats,jit,71,4885c0,"test   %rax,%rax",,NULL check/trap
+print_rt_stats,print_rt_stats,jit,74,7502,jne    0xffffffffa004e1de,,NULL check/trap
+print_rt_stats,print_rt_stats,jit,76,0f0b,ud2,,NULL check/trap
+print_rt_stats,print_rt_stats,jit,78,480580010000,"add    $0x180,%rax",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,84,4885c0,"test   %rax,%rax",,empty-queue branch
+print_rt_stats,print_rt_stats,jit,87,7415,je     0xffffffffa004e1fe,,empty-queue branch
+print_rt_stats,print_rt_stats,jit,89,4d85f6,"test   %r14,%r14",,NULL check/trap
+print_rt_stats,print_rt_stats,jit,92,7502,jne    0xffffffffa004e1f0,,NULL check/trap
+print_rt_stats,print_rt_stats,jit,94,0f0b,ud2,,NULL check/trap
+print_rt_stats,print_rt_stats,jit,96,4c89f7,"mov    %r14,%rdi",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,99,4489ee,"mov    %r13d,%esi",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,102,4889c2,"mov    %rax,%rdx",,argument/address preparation
+print_rt_stats,print_rt_stats,jit,105,e8b25222e1,call   0xffffffff812734b0,print_rt_rq,native callee transfer
+print_rt_stats,print_rt_stats,jit,110,be01000000,"mov    $0x1,%esi",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,115,48c7c700901c82,"mov    $0xffffffff821c9000,%rdi",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,122,4889f3,"mov    %rsi,%rbx",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,125,65ff8f2c400100,decl   %gs:0x1402c(%rdi),,preemption memory operation
+print_rt_stats,print_rt_stats,jit,132,ba00000000,"mov    $0x0,%edx",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,137,b800000000,"mov    $0x0,%eax",,existing assembly operand/result transport
+print_rt_stats,print_rt_stats,jit,142,0f94c0,sete   %al,,preemption-result branch
+print_rt_stats,print_rt_stats,jit,145,25ff000000,"and    $0xff,%eax",,preemption-result branch
+print_rt_stats,print_rt_stats,jit,150,85c0,"test   %eax,%eax",,preemption-result branch
+print_rt_stats,print_rt_stats,jit,152,7405,je     0xffffffffa004e22f,,preemption-result branch
+print_rt_stats,print_rt_stats,jit,154,e8f13e1be1,call   0xffffffff81202120,preempt_schedule_thunk,native callee transfer
+print_rt_stats,print_rt_stats,jit,159,415e,pop    %r14,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,161,415d,pop    %r13,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,163,5b,pop    %rbx,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,164,c9,leave,,frame/save/restore
+print_rt_stats,print_rt_stats,jit,165,c3,ret,,return
+print_rt_stats,print_rt_stats,native,0,f30f1efa,endbr64,,landing/padding
+print_rt_stats,print_rt_stats,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+print_rt_stats,print_rt_stats,native,9,65ff057c9df600,incl   %gs:0xf69d7c(%rip)        # ffffffff821dd02c <__preempt_count>,,preemption memory operation
+print_rt_stats,print_rt_stats,native,16,4863c6,"movslq %esi,%rax",,argument/address preparation
+print_rt_stats,print_rt_stats,native,19,48c7c200f21e82,"mov    $0xffffffff821ef200,%rdx",,argument/address preparation
+print_rt_stats,print_rt_stats,native,26,480314c5e08d9f81,"add    -0x7e607220(,%rax,8),%rdx",,argument/address preparation
+print_rt_stats,print_rt_stats,native,34,7405,je     ffffffff812732c9 <print_rt_stats+0x29>,,empty-queue branch
+print_rt_stats,print_rt_stats,native,36,e8e7010000,call   ffffffff812734b0 <print_rt_rq>,print_rt_rq,native callee transfer
+print_rt_stats,print_rt_stats,native,41,65ff0d5c9df600,decl   %gs:0xf69d5c(%rip)        # ffffffff821dd02c <__preempt_count>,,preemption memory operation
+print_rt_stats,print_rt_stats,native,48,7401,je     ffffffff812732d3 <print_rt_stats+0x33>,,preemption-result branch
+print_rt_stats,print_rt_stats,native,50,c3,ret,,return
+print_rt_stats,print_rt_stats,native,51,e848eef8ff,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,native callee transfer
+print_rt_stats,print_rt_stats,native,56,c3,ret,,return

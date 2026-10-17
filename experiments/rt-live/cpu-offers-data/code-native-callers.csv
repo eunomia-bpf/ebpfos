@@ -1,0 +1,2 @@
+function,caller,address,bytes,instruction
+print_rt_stats,sysrq_sched_debug_show,0xffffffff81272e76,e825040000,call   ffffffff812732a0 <print_rt_stats>

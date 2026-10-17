@@ -366,6 +366,15 @@ L1 admission still have to pass independently. No runtime adapter is installed.
 `component.py` automatically uses the `register-entry` sibling of `entry-abi`
 when installed; `--register-entry` overrides the tool path globally. No
 function-specific packet descriptions or configuration are needed.
+The same tool restores compiler-private packets at checked native imports.
+It checks the actual image prototype and retained source layout, and forwards
+pointer slots only from their original SSA pointer (or literal NULL). The
+common packet proof requires unique dominating stores and excludes aliases,
+other readers, captures and ambiguous writes. A dominating store can precede
+the call's NULL-guard block. Native types, call witnesses and `.ksyms` binding
+remain; ordinary SROA removes the obsolete packet. No scalar address becomes
+a pointer and no memory or lifetime permission is added. Native argument
+contracts and verifier admission still apply to the restored direct call.
 `build-entry.sh OUTPUT` builds the two read-only tools and this compiler tool. The complete scheduler
 publication, real-caller observations and limitations are in
 `experiments/rt-live/entry-analysis.md`.
