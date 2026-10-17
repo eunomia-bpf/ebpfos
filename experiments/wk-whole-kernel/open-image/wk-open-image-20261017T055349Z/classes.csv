@@ -1,11 +1,11 @@
 cause,functions,owner
-native-boundary,1775,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1653,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1647,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1406,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,811,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,803,V
-ownership: # must be referenced or trusted,746,U
+native-boundary,1781,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1664,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1650,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1424,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,812,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,806,V
+ownership: # must be referenced or trusted,747,U
 pointer_provenance: # invalid mem access 'scalar',363,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V
 other: pointer store: destination is not writable,186,V
@@ -16,9 +16,9 @@ other: # type=scalar expected=fp,121,V
 unresolved_symbol: unresolved extern or call binding,117,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,102,U
 memory_bounds: access beyond BTF type bounds,101,V
+btf_metadata: pointer store: stored value is not a BTF pointer,97,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",95,V
-btf_metadata: pointer store: stored value is not a BTF pointer,89,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",83,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",84,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V
 other: # cannot write into rdonly_untrusted_mem,77,V
@@ -61,11 +61,11 @@ other: math between trusted_ptr_ pointer and # is not allowed,13,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,13,V
 other: arg1 expected pointer to func,11,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,11,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg3,10,V
 call_structure: recursive call,9,SC
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
@@ -73,6 +73,7 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 return_abi: At subprogram exit the register # is not a scalar value (mem),9,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),9,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V
+loop_bound: infinite loop detected at insn #,7,U
 no_diagnostic,7,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),7,V
@@ -117,7 +118,6 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,V
 codegen: aggregate returns are not supported,2,V
 instruction: last insn is not an exit or jmp,2,U
-loop_bound: infinite loop detected at insn #,2,U
 memory_bounds: access beyond the end of member owner_id (mend:#) in struct acpi_table_desc with off # siz,2,V
 "native-boundary: native inline get_current in s_start.#: refused frame: non-scalar, computational or multi-",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
@@ -605,6 +605,7 @@ native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_t
 "native-boundary: native inline get_current in __x64_sys_setpgid: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in __x64_sys_setpriority: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in _vm_unmap_aliases: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in acpi_button_remove: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in acpi_debug_print: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in acpi_device_power_add_dependent: refused frame: non-scalar, c",1,V
 "native-boundary: native inline get_current in acpi_ec_block_transactions: refused frame: non-scalar, comput",1,V
