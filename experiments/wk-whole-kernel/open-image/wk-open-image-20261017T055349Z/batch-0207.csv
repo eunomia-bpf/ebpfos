@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13257,path_openat,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13258,do_tmpfile,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13259,do_o_path,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13260,lookup_open,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13261,do_file_open_root,0,not_compiled,,"native-boundary: native inline get_current in do_file_open_root: refused frame: non-scalar, computational o",,V
+13262,filename_mknodat,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+13263,__x64_sys_mknodat,1,rejected,-13,other: # type=scalar expected=fp,14,V
+13264,__x64_sys_mknod,1,rejected,-13,other: # type=scalar expected=fp,13,V
+13265,filename_mkdirat,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,V
+13266,__x64_sys_mkdirat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13267,__x64_sys_mkdir,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13268,filename_rmdir,0,not_compiled,,codegen: unsupported argument ABI,,V
+13269,__x64_sys_rmdir,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13270,filename_unlinkat,0,not_compiled,,codegen: unsupported argument ABI,,V
+13271,__x64_sys_unlinkat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13272,__x64_sys_unlink,1,rejected,-13,other: # type=scalar expected=fp,10,V
+13273,filename_symlinkat,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,V
+13274,__x64_sys_symlinkat,1,rejected,-13,other: # type=scalar expected=fp,13,V
+13275,__x64_sys_symlink,1,rejected,-13,other: # type=scalar expected=fp,12,V
+13276,filename_linkat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13277,__x64_sys_linkat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13278,__x64_sys_link,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13279,filename_renameat2,0,not_compiled,,codegen: unsupported argument ABI,,V
+13280,__x64_sys_renameat2,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13281,__x64_sys_renameat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13282,__x64_sys_rename,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13283,readlink_copy,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13284,kill_fasync,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13285,send_sigio,0,not_compiled,,"native-boundary: native inline __preempt_count_add in send_sigio: refused frame: non-scalar, computational ",,V
+13286,send_sigio_to_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,98,V
+13287,file_f_owner_allocate,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+13288,fasync_helper,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13289,fasync_remove_entry,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13290,fasync_insert_entry,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13291,f_setown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,V
+13292,__f_setown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+13293,__initstub__kmod_fcntl__461_1183_fcntl_init6,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",13,V
+13294,file_f_owner_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+13295,f_delown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+13296,f_getown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+13297,__x64_sys_fcntl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13298,check_fcntl_cmd,1,admitted,0,,,
+13299,send_sigurg,0,not_compiled,,"native-boundary: native inline __preempt_count_add in send_sigurg: refused frame: non-scalar, computational",,V
+13300,send_sigurg_to_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,64,V
+13301,fasync_alloc,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+13302,fasync_free,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+13303,fiemap_prep,1,rejected,-22,ownership: # must be referenced or trusted,71,U
+13304,fiemap_fill_next_extent,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13305,__x64_sys_ioctl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13306,ioctl_file_clone,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13307,file_ioctl,0,not_compiled,,"native-boundary: native inline get_current in file_ioctl: refused frame: non-scalar, computational or multi",,V
+13308,ioctl_preallocate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13309,wrap_directory_iterator,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,V
+13310,iterate_dir,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,V
+13311,__x64_sys_old_readdir,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_old_readdir: refused frame: non-scalar, computation",,V
+13312,fillonedir,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13313,__x64_sys_getdents,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_getdents: refused frame: non-scalar, computational ",,V
+13314,filldir,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13315,__x64_sys_getdents64,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_getdents64: refused frame: non-scalar, computationa",,V
+13316,filldir64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13317,poll_initwait,0,not_compiled,,"native-boundary: native inline get_current in poll_initwait: refused frame: non-scalar, computational or mu",,V
+13318,__pollwait,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13319,pollwake,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,26,V
+13320,poll_freewait,1,rejected,-22,ownership: # must be referenced or trusted,19,U
