@@ -3113,3 +3113,9 @@ page_alloc_init_cpuhp,12539,"native-boundary: {""native_scalar_packets"":#}
 page_alloc_cpu_online,12540,"native-boundary: native inline get_current in page_alloc_cpu_online: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,zone_set_pageset_high_and_batch
 page_alloc_cpu_dead,12541,"native-boundary: native inline get_current in page_alloc_cpu_dead: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,cpu_vm_stats_fold;drain_pages_zone;mlock_drain_remote;zone_set_pageset_high_and_batch
 zone_pcp_disable,12547,"native-boundary: native inline get_current in zone_pcp_disable: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__drain_all_pages
+reserve_mem_find_by_name,12558,"native-boundary: native inline get_current in reserve_mem_find_by_name: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,reserve_mem_find_by_name_nolock
+memblock_add_range,12563,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_double_array;memblock_insert_region;memblock_merge_regions
+memblock_remove_range,12570,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_isolate_range;memblock_remove_region
+memblock_isolate_range,12573,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_double_array;memblock_insert_region
+memblock_setclr_flag,12594,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_isolate_range;memblock_merge_regions
+memblock_phys_alloc_try_nid,12604,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_alloc_range_nid

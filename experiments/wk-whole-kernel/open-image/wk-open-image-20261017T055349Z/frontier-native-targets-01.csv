@@ -843,6 +843,10 @@ matrix_alloc_area,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
 memblock_alloc_try_nid,2,P
+memblock_double_array,2,P
+memblock_insert_region,2,P
+memblock_isolate_range,2,P
+memblock_merge_regions,2,P
 mempool_exit,2,P
 mlock_fixup,2,P
 mmdrop_async_fn,2,P
@@ -2127,9 +2131,11 @@ maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
 mem_init_print_info,1,P
 memblock_alloc_exact_nid_raw,1,P
+memblock_alloc_range_nid,1,P
 memblock_alloc_try_nid_raw,1,P
 memblock_discard,1,P
 memblock_is_region_memory,1,P
+memblock_remove_region,1,P
 memcmp,1,P
 memcpy_fromio,1,P
 memcpy_toio,1,P
@@ -2371,6 +2377,7 @@ release_lock_state,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
 reserve_bp_slot,1,P
+reserve_mem_find_by_name_nolock,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
