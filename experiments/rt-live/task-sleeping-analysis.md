@@ -193,3 +193,14 @@ Its [canonical union readback](task-sleeping-data/coverage-union.csv) records
 **2,482 named linked functions**, scheduler286, BusyBox150/1,012; the common
 cohort remains2,450/scheduler272/BusyBox148. These distinct scope counts were
 reconciled from committed evidence with zero new compiler or KVM calls.
+
+After `83d2f7a8b` and the runtime step were pushed, [retirement](task-sleeping-data/retirement.csv) removed 12,187 completed owned files/940,679,168 allocated bytes across 10 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,409 canonical common/repair/prior-task/new-task references and 7,453 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](task-sleeping-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.
+
+A real accounting regression followed the first reconciliation: the resident WK
+watcher still held its old Python reader and republished2,475 after2,482. The
+watch loop now re-execs its original interpreter/flags when its source changes,
+only between refreshes after releasing the publication lock. The old watcher
+was restarted once while sleeping outside a refresh; the new watch PID reports
+2,482 and its canonical reconciliation is pushed. [Readback](task-sleeping-data/watch-reload.csv).
+The small additional watch replay retains its exact source, restart command and
+readback; no compiler, admission or KVM experiment was repeated.

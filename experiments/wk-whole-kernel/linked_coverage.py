@@ -4,7 +4,7 @@ import argparse
 from collections import Counter,defaultdict
 import csv,gzip,io,json
 from pathlib import Path
-import re,subprocess,sys,time,traceback
+import os,re,subprocess,sys,time,traceback
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -521,7 +521,13 @@ def refresh(commit=False):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args()
+    source=Path(__file__).stat();loaded=(source.st_mtime_ns,source.st_size)
     while True:
+        source=Path(__file__).stat()
+        if a.watch and (source.st_mtime_ns,source.st_size)!=loaded:
+            # A resident old reader must not undo newly supported lane receipts.
+            # Refreshes have completed and released the publication lock here.
+            os.execv(sys.executable,sys.orig_argv)
         try:
             data=refresh(a.commit);report=dict(linked=len(data['ledger']),scopes=data['scopes'],pending=data['pending'],updated_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),pid=__import__('os').getpid())
             (raw_directory()/'linked-coverage-watch.json.gz').write_bytes(gzip.compress(json.dumps(report).encode()))

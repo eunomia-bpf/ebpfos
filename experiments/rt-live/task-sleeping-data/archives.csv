@@ -1,3 +1,4 @@
 path,bytes,sha256,members,CRC_readback
 results/rt-task-sleeping-20261017-01/inputs.zip,114534631,2892509ab68d79823da816cd1d0eaf6dbc04c765718781b8f866804389c02946,11159,passed
 results/rt-task-sleeping-20261017-01/outputs.zip,9265786,0c59a9304eee1b04adf947a86aeff43a53ec2be40e7bc9a97772b152f6a317e0,1315,passed
+results/rt-task-sleeping-20261017-01/watch-replay.zip,22334,f588c2c51c71eed49a1830528d0db47e6dbe74b018ce4b6f92f05ab2ce20064c,7,passed
