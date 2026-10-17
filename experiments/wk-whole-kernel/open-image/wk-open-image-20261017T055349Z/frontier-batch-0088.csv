@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5638,__probestub_irq_matrix_free,1,admitted,0,,,,
+5639,__traceiter_irq_matrix_assign_system,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+5640,__probestub_irq_matrix_assign_system,1,admitted,0,,,,
+5641,__traceiter_irq_matrix_assign,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+5642,__probestub_irq_matrix_assign,1,admitted,0,,,,
+5643,__traceiter_irq_matrix_alloc_managed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+5644,__probestub_irq_matrix_alloc_managed,1,admitted,0,,,,
+5645,__traceiter_irq_matrix_alloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+5646,__probestub_irq_matrix_alloc,1,admitted,0,,,,
+5647,__bpf_trace_irq_matrix_cpu,1,admitted,0,,,,
+5648,__bpf_trace_irq_matrix_global,1,admitted,0,,,,
+5649,__bpf_trace_irq_matrix_global_update,1,admitted,0,,,,
+5650,irq_alloc_matrix,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',27,27,V
+5651,irq_matrix_online,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,15,15,V
+5652,__do_trace_irq_matrix_online,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+5653,irq_matrix_offline,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,15,15,V
+5654,__do_trace_irq_matrix_offline,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+5655,irq_matrix_assign_system,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,57,57,V
+5656,__do_trace_irq_matrix_assign_system,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+5657,irq_matrix_reserve_managed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5658,matrix_alloc_area,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,7,V
+5659,__do_trace_irq_matrix_reserve_managed,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5660,irq_matrix_remove_managed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5661,__do_trace_irq_matrix_remove_managed,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5662,irq_matrix_alloc_managed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5663,__do_trace_irq_matrix_alloc_managed,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5664,irq_matrix_assign,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,24,24,V
+5665,__do_trace_irq_matrix_assign,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+5666,irq_matrix_reserve,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5667,__do_trace_irq_matrix_reserve,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5668,irq_matrix_remove_reserved,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5669,__do_trace_irq_matrix_remove_reserved,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5670,irq_matrix_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5671,__do_trace_irq_matrix_alloc,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5672,irq_matrix_free,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",31,31,V
+5673,__do_trace_irq_matrix_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+5674,irq_matrix_available,1,admitted,0,,,,
+5675,irq_matrix_reserved,1,admitted,0,,,,
+5676,irq_matrix_allocated,1,admitted,0,,,,
+5677,trace_raw_output_rcu_utilization,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5678,trace_raw_output_rcu_stall_warning,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5679,trace_event_raw_event_rcu_utilization,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+5680,perf_trace_rcu_utilization,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+5681,trace_event_raw_event_rcu_stall_warning,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+5682,perf_trace_rcu_stall_warning,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+5683,__traceiter_rcu_utilization,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+5684,__probestub_rcu_utilization,1,admitted,0,,,,
+5685,__traceiter_rcu_stall_warning,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+5686,__probestub_rcu_stall_warning,1,admitted,0,,,,
+5687,__bpf_trace_rcu_utilization,1,admitted,0,,,,
+5688,__bpf_trace_rcu_stall_warning,1,admitted,0,,,,
+5689,wakeme_after_rcu,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5690,synchronize_rcu_tasks_rude,1,admitted,0,,,,
+5691,synchronize_rcu_tasks,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,28,28,V
+5692,__wait_rcu_gp,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,64,64,U
+5693,rcu_tasks_one_gp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5694,rcu_tasks_invoke_cbs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5695,rcu_tasks_wait_gp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5696,call_rcu_tasks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5697,call_rcu_tasks_iw_wakeup,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5698,call_rcu_tasks_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5699,show_rcu_tasks_rude_gp_kthread,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5700,show_rcu_tasks_generic_gp_kthread,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5701,rcu_tasks_rude_wait_gp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
