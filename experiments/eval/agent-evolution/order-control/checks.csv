@@ -1,0 +1,595 @@
+arm,check,actual,expected,passed
+native-BP,separate control process,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,send measurement,1,1,1
+native-BP,worker output,0,0,1
+native-BP,same held process,1,1,1
+native-BP,read measurement,40,40,1
+native-BP,worker output,0,0,1
+native-BP,same held process,55,55,1
+native-BP,selected process baseline layout,1,1,1
+native-BP,untargeted process remains baseline,1,1,1
+native-BP,selected mapping released,0,0,1
+native-BP,worker clean exit,0,0,1
+compiled-PB,same compiled export ID,35,35,1
+compiled-PB,open checked component,0,0,1
+compiled-PB,read native entry,0,0,1
+compiled-PB,actual faulty body refuses,1,1,1
+compiled-PB,separate control process,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,candidate for selected process,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,unchanged routed body,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process baseline layout,1,1,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,keep measured candidate,0,0,1
+compiled-PB,entry target,1,1,1
+compiled-PB,send measurement,1,1,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,1,1,1
+compiled-PB,read measurement,40,40,1
+compiled-PB,worker output,0,0,1
+compiled-PB,same held process,54,54,1
+compiled-PB,selected process candidate layout,3,3,1
+compiled-PB,untargeted process remains baseline,1,1,1
+compiled-PB,restore native before process exit,0,0,1
+compiled-PB,restored entry bytes,1,1,1
+compiled-PB,selected mapping released,0,0,1
+compiled-PB,worker clean exit,0,0,1
+native-PB,separate control process,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,send measurement,1,1,1
+native-PB,worker output,0,0,1
+native-PB,same held process,1,1,1
+native-PB,read measurement,40,40,1
+native-PB,worker output,0,0,1
+native-PB,same held process,58,58,1
+native-PB,selected process baseline layout,1,1,1
+native-PB,untargeted process remains baseline,1,1,1
+native-PB,selected mapping released,0,0,1
+native-PB,worker clean exit,0,0,1
+compiled-BP,same compiled export ID,35,35,1
+compiled-BP,open checked component,0,0,1
+compiled-BP,read native entry,0,0,1
+compiled-BP,actual faulty body refuses,1,1,1
+compiled-BP,separate control process,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,unchanged routed body,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process baseline layout,1,1,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,candidate for selected process,0,0,1
+compiled-BP,entry target,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,send measurement,1,1,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,1,1,1
+compiled-BP,read measurement,40,40,1
+compiled-BP,worker output,0,0,1
+compiled-BP,same held process,55,55,1
+compiled-BP,selected process candidate layout,3,3,1
+compiled-BP,untargeted process remains baseline,1,1,1
+compiled-BP,restore native before process exit,0,0,1
+compiled-BP,restored entry bytes,1,1,1
+compiled-BP,selected mapping released,0,0,1
+compiled-BP,worker clean exit,0,0,1

@@ -12,7 +12,7 @@
 [RT2145 three-arm switch](../rt-live/image-intake-analysis.md):both guests restore all entries,0 errors;2 normal final-cohort blocks match native. Observed entries are lower bounds;9,060 recursion misses. Instrumented body/callee Δ0..+1,360ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
-Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**. The ordinary memory predicate's candidate is kept under a4-VMA budget and rolled back under budget2. [Five questions/KVM data](../eval/agent-evolution/analysis.md). This separate9fee-image experiment adds a typed TGID selector;general routing and per-call selector cost remain open.
+Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**. The ordinary memory predicate's candidate is kept under a4-VMA budget and rolled back under budget2. [Five questions/KVM data](../eval/agent-evolution/analysis.md). [Four-boot reversed-order control](../eval/agent-evolution/order-control/analysis.md):both compiled schedules keep;594 checks pass. This separate9fee-image route adds a typed TGID selector;general routing and per-call cost remain open.
 
 Open-boundary whole image: **694 own admitted /1,231 compiled /2,176 completed of20,965**;18,789 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 

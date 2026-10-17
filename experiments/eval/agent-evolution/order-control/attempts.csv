@@ -1,0 +1,5 @@
+arm,native,order,rounds,controller_rc,clock_before,clock_after
+native-BP,True,BP,7,0,tsc,tsc
+compiled-PB,False,PB,7,0,tsc,tsc
+native-PB,True,PB,7,0,tsc,tsc
+compiled-BP,False,BP,7,0,tsc,tsc

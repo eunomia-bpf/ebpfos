@@ -1,0 +1,9 @@
+arm,body,rc
+compiled-PB,manager,0
+compiled-PB,inactive,0
+compiled-PB,active,0
+compiled-PB,faulty,-13
+compiled-BP,manager,0
+compiled-BP,inactive,0
+compiled-BP,active,0
+compiled-BP,faulty,-13

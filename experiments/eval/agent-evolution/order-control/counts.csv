@@ -1,0 +1,16 @@
+metric,value
+kvm_boots,4
+concurrent_processes,2
+selected_processes,1
+source_components,1
+new_whole_image_linked_credit,0
+windows,128
+mprotect_pairs,2560000
+content_byte_comparisons,7680000
+COW_checks,128
+check_rows,594
+failed_checks,0
+matching_entry_checks,31
+actual_faulty_body_refusals,2
+compiled_keeps,2
+per_call_cost_isolated,False

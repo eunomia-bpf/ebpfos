@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>
+#include <climits>
 static uint64_t ticks(){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;}
 struct Sample {int pid,phase,rc,before,after;uint64_t elapsed,rounds;};
 static int mapping_count(unsigned char *p,size_t page){FILE *f=fopen("/proc/self/maps","r");if(!f)return -1;char line[1024];unsigned long low,high;int n=0;while(fgets(line,sizeof(line),f))if(sscanf(line,"%lx-%lx",&low,&high)==2&&low<(uintptr_t)(p+3*page)&&high>(uintptr_t)p)++n;fclose(f);return n;}
@@ -27,7 +28,7 @@ static void worker(int commands,int reports){
  while(read(commands,&phase,1)==1&&phase!='x'){auto s=measure_arena(a,phase);if(write(reports,&s,sizeof(s))!=sizeof(s))_exit(32);}
  if(munmap(a.area,5*a.page))_exit(33);_exit(0);
 }
-static int run_experiment(bool oracle,unsigned vma_budget){
+static int run_experiment(bool oracle,unsigned vma_budget,const std::string &order,unsigned rounds){
 
  alarm(180);if(getpid()!=1)return 11;int errors=0;std::ofstream checks("/output/checks.csv"),journal("/output/journal.csv"),bytes("/output/entry-bytes.csv"),samples("/output/samples.csv"),loads("/output/loads.csv");
  checks<<"check,actual,expected,passed\n";journal<<"step,transport_rc,result,state,descriptor,recovery\n";bytes<<"phase,module,function,version,address,word0,word1,target,matched,binding_dump\n";samples<<"phase,pid,rc,vmas_before,vmas_after,rounds,duration_ns\n";loads<<"body,rc\n";
@@ -61,11 +62,17 @@ static int run_experiment(bool oracle,unsigned vma_budget){
  auto select=[&](unsigned version,const char *label){if(oracle)return;r.operation=1;r.from=r.state;r.to=version;check(label,request(manager,r,journal,label),0);check("entry target",code(manager,r,journal,bytes,c,version,label),1);};
  if(!errors){
   measure('N');std::vector<uint64_t> base,candidate;unsigned maximum_vmas=0;
-  for(unsigned round=0;round<3;++round){select(1,"unchanged routed body");base.push_back(measure('B').elapsed);select(2,"candidate for selected process");auto proposed=measure('P');candidate.push_back(proposed.elapsed);maximum_vmas=std::max(maximum_vmas,unsigned(proposed.after));}
+  for(unsigned round=0;round<rounds;++round)for(char phase:order){
+   if(phase=='B'){select(1,"unchanged routed body");base.push_back(measure('B').elapsed);}
+   else{select(2,"candidate for selected process");auto proposed=measure('P');candidate.push_back(proposed.elapsed);maximum_vmas=std::max(maximum_vmas,unsigned(proposed.after));}
+  }
   std::sort(base.begin(),base.end());std::sort(candidate.begin(),candidate.end());
-  bool keep=!oracle&&!errors&&maximum_vmas<=vma_budget&&candidate[1]*100<base[1]*95;
-  std::ofstream decision("/output/decision.csv");decision<<"selected_pid,baseline_median_ns,candidate_median_ns,keep,vma_budget,observed_vmas,reason\n1,"<<base[1]<<','<<candidate[1]<<','<<keep<<','<<vma_budget<<','<<maximum_vmas<<",bounded mprotect objective; unchanged output\n";
-  if(!keep)select(1,"rollback measured candidate");measure(keep?'K':'R');
+  auto middle=rounds/2;
+  bool keep=!oracle&&!errors&&maximum_vmas<=vma_budget&&candidate[middle]*100<base[middle]*95;
+  std::ofstream decision("/output/decision.csv");decision<<"selected_pid,baseline_median_ns,candidate_median_ns,keep,vma_budget,observed_vmas,reason,order,rounds\n1,"<<base[middle]<<','<<candidate[middle]<<','<<keep<<','<<vma_budget<<','<<maximum_vmas<<",bounded mprotect objective; unchanged output,"<<order<<','<<rounds<<'\n';
+  // A candidate-first round ends on the original. A keep must publish the
+  // measured candidate again before the held-process observation window.
+  if(!oracle&&r.state!=(keep?2U:1U))select(keep?2:1,keep?"keep measured candidate":"rollback measured candidate");measure(keep?'K':'R');
  }
  // Always restore native before held PIDs can exit or be reused.
  if(!oracle){r.operation=4;check("restore native before process exit",request(manager,r,journal,"restore"),0);check("restored entry bytes",code(manager,r,journal,bytes,c,0,"restore"),1);}
@@ -75,8 +82,11 @@ static int run_experiment(bool oracle,unsigned vma_budget){
 }
 
 int main(int argc,char **argv){
- bool oracle=false;unsigned budget=4;for(int i=1;i<argc;++i){if(!strcmp(argv[i],"native"))oracle=true;else if(!strncmp(argv[i],"--vma-budget=",13))budget=strtoul(argv[i]+13,nullptr,10);else return 2;}if(!budget||budget>128)return 2;
- int rc=run_experiment(oracle,budget);{std::ofstream result("/output/controller.rc");result<<rc<<'\n';}
+ bool oracle=false;unsigned budget=4,rounds=3;std::string order="BP";
+ auto number=[](const char *text,unsigned &out){char *end=nullptr;errno=0;auto value=strtoul(text,&end,10);if(errno||!*text||*end||value>UINT_MAX)return false;out=value;return true;};
+ for(int i=1;i<argc;++i){if(!strcmp(argv[i],"native"))oracle=true;else if(!strncmp(argv[i],"--vma-budget=",13)){if(!number(argv[i]+13,budget))return 2;}else if(!strncmp(argv[i],"--rounds=",9)){if(!number(argv[i]+9,rounds))return 2;}else if(!strncmp(argv[i],"--order=",8))order=argv[i]+8;else return 2;}
+ if(!budget||budget>128||rounds<3||rounds>31||!(rounds&1)||(order!="BP"&&order!="PB"))return 2;
+ int rc=run_experiment(oracle,budget,order,rounds);{std::ofstream result("/output/controller.rc");result<<rc<<'\n';}
  if(getpid()==1){int console=open("/dev/console",O_WRONLY);if(console>=0){dup2(console,1);dup2(console,2);::close(console);}execl("/bin/busybox","busybox","sh","/export-results",(char*)nullptr);}
  return rc;
 }
