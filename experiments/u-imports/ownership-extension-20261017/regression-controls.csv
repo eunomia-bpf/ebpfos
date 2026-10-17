@@ -1,0 +1,4 @@
+suite,cases,rc,result
+forwarded object contracts,117,0,existing source/field/explicit-untrusted exclusions retained
+initial older mixed oracle,10,1,stale optional_path expectation after landed conditional object rule
+corrected mixed oracle,11,0,six nullable typed object contracts;pointer-free conditional and sized buffers retain memory roles;all bodies unchanged
