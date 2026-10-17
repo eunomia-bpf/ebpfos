@@ -1,5 +1,5 @@
 callee,measured_roots_refused,owner
-trace_seq_printf,44,P
+trace_seq_printf,46,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
@@ -12,9 +12,9 @@ simple_read_from_buffer,11,P
 smp_call_function_single,11,P
 atomic_notifier_call_chain,10,P
 kstrtobool,10,P
+trace_create_file,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
-trace_create_file,9,P
 __bpf_dynptr_write,8,P
 bpf_dynptr_slice_rdwr,8,P
 nbcon_get_cpu_emergency_nesting,8,P
@@ -327,6 +327,8 @@ do_sched_yield,2,P
 do_send_specific,2,P
 do_sys_settimeofday64,2,P
 do_tkill,2,P
+dyn_event_release,2,P
+dyn_events_release_all,2,P
 e820__end_ram_pfn,2,P
 e820__update_table,2,P
 emit_insn_suffix_SIB,2,P
@@ -508,8 +510,10 @@ trace_ctxwake_raw,2,P
 trace_graph_entry_args,2,P
 trace_graph_return,2,P
 trace_last_func_repeats,2,P
+trace_parse_run_command,2,P
 trace_pid_write,2,P
 trace_poll,2,P
+trace_probe_create,2,P
 trace_vbprintk,2,P
 tracefs_remove,2,P
 tracing_iter_reset,2,P
@@ -648,6 +652,7 @@ __sys_setuid,1,P
 __timekeeping_inject_offset,1,P
 __trace_early_add_event_dirs,1,P
 __trace_eprobe_create,1,P
+__trace_uprobe_create,1,P
 __tracing_open,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
@@ -700,6 +705,7 @@ arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
 arch_exit_to_user_mode_prepare.6674,1,P
 arch_ftrace_match_adjust,1,P
+arch_irq_work_raise,1,P
 arch_ptrace,1,P
 arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
@@ -792,6 +798,7 @@ cpus_share_numa,1,P
 cpus_share_smt,1,P
 create_dyn_event,1,P
 create_event_toplevel_files,1,P
+create_or_delete_trace_uprobe,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 create_trace_instances,1,P
@@ -860,8 +867,8 @@ down_trylock,1,P
 down_write_trylock,1,P
 drain_dead_softirq_workfn,1,P
 driver_init,1,P
-dyn_event_release,1,P
-dyn_events_release_all,1,P
+dyn_event_create,1,P
+dyn_event_register,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
 e820__update_table_print,1,P
@@ -1033,6 +1040,7 @@ init_timer_cpus,1,P
 init_trace_printk_function_export,1,P
 init_tsc_clocksource,1,P
 init_unlink,1,P
+init_uprobe_trace,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
 insert_resource,1,P
@@ -1078,6 +1086,7 @@ irq_matrix_reserve_managed,1,P
 irq_redirect_work,1,P
 irq_set_msi_desc_off,1,P
 irq_sysfs_init,1,P
+irq_work_claim,1,P
 irqentry_exit_to_kernel_mode_preempt,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
@@ -1424,11 +1433,9 @@ trace_nop_print,1,P
 trace_output_call,1,P
 trace_page_fault_kernel,1,P
 trace_page_fault_user,1,P
-trace_parse_run_command,1,P
 trace_pid_list_alloc,1,P
 trace_print_graph_duration,1,P
 trace_printk_start_stop_comm,1,P
-trace_probe_create,1,P
 trace_probe_match_command_args,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
@@ -1443,6 +1450,7 @@ trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 trace_user_fault_read,1,P
 tracepoint_probe_register_prio_may_exist,1,P
+traceprobe_split_symbol_offset,1,P
 tracer_init_tracefs,1,P
 tracing_clock_show,1,P
 tracing_nsecs_read,1,P
@@ -1470,9 +1478,12 @@ update_protect_slice,1,P
 update_tfa_sched,1,P
 update_tracer_options,1,P
 uprobe_clear_state,1,P
+uprobe_dispatcher,1,P
 uprobe_get_trap_addr,1,P
+uprobe_perf_filter,1,P
 uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
+uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
 vbin_printf,1,P
 verify_equivalence_table,1,P
