@@ -107,6 +107,7 @@ def main():
         if a.constructor_bitcode:
             compiler = ROOT/'tools/componentizer/plan/ops_constructor.cpp'
             pack('ops_constructor.cpp', compiler.read_bytes())
+            pack('ops_publication.h', (compiler.parent/'ops_publication.h').read_bytes())
             pack('debug_linkage.h', (ROOT/'tools/componentizer/debug_linkage.h').read_bytes())
             pack('constructor-original.bc', a.constructor_bitcode.read_bytes())
             llvm = run('constructor-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
@@ -127,7 +128,7 @@ def main():
                 selection = (['--owner-source', native/'probe.bc', '--factory', 'create_policy_file'] if a.discover_owner else
                              ['--path', 'file.private_data', '--owner', 'policy_file', '--member', 'mapping_operations'])
                 run('constructor-projection-build', [native/'ops-projection', '--input', a.constructor_bitcode,
-                    '--function', 'generic_file_mmap_prepare', '--table', 'generic_file_vm_ops', '--btf', a.rt_image,
+                    '--btf', a.rt_image,
                     '--owner-btf', native/'owner.btf', *selection, '--name', 'pp_factory_operations',
                     '--out', native/'factory_projection.bc', '--report', native/'projection.json'])
                 for name in ['ops-projection', 'projection.json']:
@@ -139,8 +140,7 @@ def main():
             for name in ['ops-constructor', 'factory_projection.bc']:
                 pack(name, (native/name).read_bytes())
             run('constructor-lower', [native/'ops-constructor', '--input', a.constructor_bitcode,
-                '--projection', native/'factory_projection.bc', '--function', 'generic_file_mmap_prepare',
-                '--table', 'generic_file_vm_ops', '--lens', 'pp_factory_operations', '--name', 'pp_owned_mmap_prepare',
+                '--projection', native/'factory_projection.bc', '--lens', 'pp_factory_operations', '--name', 'pp_owned_mmap_prepare',
                 '--out', native/'constructor.bc', '--report', native/'constructor.json'])
             run('constructor-emit', ['llc-18', '-filetype=obj', '-code-model=kernel', '-relocation-model=static',
                 native/'constructor.bc', '-o', native/'constructor.o'])

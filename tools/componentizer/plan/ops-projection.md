@@ -30,13 +30,17 @@ clang++-18 -O2 ops_projection.cpp -I /path/to/linux/tools/lib \
 ```
 
 The source bitcode has debug type declarations and a constant record table.
+As in the constructor pass, `--function` and `--table` may be omitted for a
+unique constructor definition and constant table publication. Both passes
+share the source-field selection code in `ops_publication.h`; each publication
+must target a constant, complete pointer field of the table's source type.
 The source-image BTF describes the same source ABI. Owner BTF comes from the
 object implementing its allocation; the owner member has the source table's
 nominal identity and size, and the projection uses its actual LLVM record type.
 The owner name and field path are supplied explicitly or derived from that
 source association; allocation and lifetime correctness still follow the owner.
 A final `void *` may bridge to that declared owner; a typed pointer must match
-the owner name and size. This does not infer an owner or establish lifetime,
+the owner name and size. This does not establish lifetime,
 nonnullness, or that another source/header combination is safe.
 
 Missing/ambiguous records or members, pointer-to-pointer roots, scalar paths, bitfields, incomplete

@@ -31,6 +31,7 @@ def main():
         ('vm_area_desc', 'file', 8, 'load pointer'), ('file', 'private_data', 24, 'load pointer'),
         ('policy_file', 'mapping_operations', 8, 'record address')]
     lowering = json.loads(read(image, 'constructor.json'))
+    lowering.pop('publication', None)
     assert (lowering['source_instructions'], lowering['result_instructions'], lowering['projection_instructions'],
             lowering['source_blocks'], lowering['result_blocks'], lowering['replaced_stores']) == (22, 27, 5, 5, 5, 1)
     assert lowering['original_calls'] == ['touch_atime']

@@ -38,7 +38,7 @@ def main():
             replaced.update({name+'.gz' for name in ['ops_bindings.cpp', 'ops-bindings', 'operations_bindings.h',
                             'operations_bindings.json', 'ops-compiler-build.log', 'ops-compile.log']})
         if constructor:
-            replaced.update({name+'.gz' for name in ['ops_constructor.cpp', 'debug_linkage.h', 'ops-constructor',
+            replaced.update({name+'.gz' for name in ['ops_constructor.cpp', 'ops_publication.h', 'debug_linkage.h', 'ops-constructor',
                 'factory_projection.c', 'factory_projection.bc', 'factory_projection.d', 'constructor.bc', 'constructor.json',
                 'constructor.o', 'constructor-compiler-build.log', 'constructor-projection-build.log',
                 'constructor-lower.log', 'constructor-emit.log']})
@@ -59,6 +59,7 @@ def main():
             name='factory_projection.c'
             data=(HERE/name).read_bytes();(work/'image-build/native'/name).write_bytes(data);pack(name,data)
             pack('ops_constructor.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_constructor.cpp').read_bytes())
+            pack('ops_publication.h', (HERE.parents[1]/'tools/componentizer/plan/ops_publication.h').read_bytes())
             pack('debug_linkage.h', (HERE.parents[1]/'tools/componentizer/debug_linkage.h').read_bytes())
         if projection:
             pack('ops_projection.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_projection.cpp').read_bytes())

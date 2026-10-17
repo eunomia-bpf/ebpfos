@@ -25,7 +25,7 @@ def main():
         assert (r.returncode==0)==accepted,(label,r.stderr)
         return r
     for name in ['constructor_fixture.h','constructor_source_fixture.c','constructor_execute_fixture.c',
-                 'owner_publication_fixture.c','ops_projection.cpp','ops_owner_path.h','test_ops_owner.py']:
+                 'owner_publication_fixture.c','ops_projection.cpp','ops_owner_path.h','ops_publication.h','test_ops_owner.py']:
         data=(HERE/name).read_bytes()
         if name=='constructor_fixture.h':
             data=data.replace(b'struct constructor_owner *owner;',b'void *owner;')

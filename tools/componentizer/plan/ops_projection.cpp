@@ -12,9 +12,10 @@
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/raw_ostream.h>
 #include <set>
+#include "ops_publication.h"
 using namespace llvm;
-static cl::opt<std::string> input("input",cl::Required), sourceName("function",cl::Required);
-static cl::opt<std::string> tableName("table",cl::Required), btfPath("btf",cl::Required), ownerBtf("owner-btf",cl::Required);
+static cl::opt<std::string> input("input",cl::Required), sourceName("function");
+static cl::opt<std::string> tableName("table"), btfPath("btf",cl::Required), ownerBtf("owner-btf",cl::Required);
 static cl::opt<std::string> path("path"), ownerName("owner"), memberName("member");
 static cl::opt<std::string> ownerInput("owner-source"), factoryName("factory");
 static cl::opt<std::string> name("name",cl::Required), output("out",cl::Required), report("report",cl::Required);
@@ -66,7 +67,9 @@ int main(int argc,char **argv) {
  cl::ParseCommandLineOptions(argc,argv);LLVMContext context;SMDiagnostic diagnostic;
  auto fail=[](const Twine &message){errs()<<"ops-projection: "<<message<<'\n';return 1;};
  auto source=parseIRFile(input,diagnostic,context);if(!source){diagnostic.print(argv[0],errs());return 1;}
- auto *root=source->getFunction(sourceName);auto *table=source->getGlobalVariable(tableName,true);
+ ops_publication::Choice publication;std::string publicationError;
+ if(!ops_publication::select(*source,sourceName,tableName,publication,publicationError))return fail(publicationError);
+ auto *root=publication.root;auto *table=publication.table;
  if(!root||root->isDeclaration()||argument>=root->arg_size()||!root->getArg(argument)->getType()->isPointerTy()||
     root->isVarArg()||!table||!table->isConstant()||!isa<StructType>(table->getValueType()))return fail("missing source interface");
  auto *scope=root->getSubprogram();SmallVector<DIGlobalVariableExpression *,2> globals;table->getDebugInfo(globals);

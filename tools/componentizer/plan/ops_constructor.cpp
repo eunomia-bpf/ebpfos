@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Retarget an original operations-table store through an owner's typed lens.
 #include "../debug_linkage.h"
+#include "ops_publication.h"
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/InstIterator.h>
@@ -16,7 +17,7 @@
 #include <llvm/Transforms/IPO/StripSymbols.h>
 using namespace llvm;
 static cl::opt<std::string> input("input",cl::Required), projection("projection",cl::Required);
-static cl::opt<std::string> sourceName("function",cl::Required), tableName("table",cl::Required);
+static cl::opt<std::string> sourceName("function"), tableName("table");
 static cl::opt<std::string> lensName("lens",cl::Required), outputName("name",cl::Required);
 static cl::opt<std::string> output("out",cl::Required), report("report",cl::Required);
 static unsigned count(Function &f) {unsigned n=0;for(auto &i:instructions(f))if(!isa<DbgInfoIntrinsic>(i))++n;return n;}
@@ -37,7 +38,11 @@ int main(int argc,char **argv) {
  auto module=parseIRFile(input,diagnostic,context), owner=parseIRFile(projection,diagnostic,context);
  if(!module||!owner){diagnostic.print(argv[0],errs());return 1;}
  if(verifyModule(*module,&errs())||verifyModule(*owner,&errs()))return fail("invalid input module");
- auto *root=module->getFunction(sourceName);auto *table=module->getGlobalVariable(tableName,true);
+ ops_publication::Choice publication;std::string publicationError;
+ if(!ops_publication::select(*module,sourceName,tableName,publication,publicationError))return fail(publicationError);
+ bool inferredFunction=sourceName.empty(),inferredTable=tableName.empty();
+ auto *root=publication.root;auto *table=publication.table;
+ sourceName=root->getName().str();tableName=table->getName().str();
  auto *lens=owner->getFunction(lensName);
  if(!root||root->isDeclaration()||root->isVarArg()||module->getNamedValue(outputName))return fail("missing constructor or conflicting output");
  if(!table||!table->isConstant()||!table->hasDefinitiveInitializer()||!isa<StructType>(table->getValueType()))return fail("table must be a constant record definition");
@@ -117,6 +122,7 @@ int main(int argc,char **argv) {
  facts<<formatv("{0:2}\n",json::Value(json::Object{{"source",sourceName.getValue()},{"output",outputName.getValue()},
   {"original_table",tableName.getValue()},{"projection",lensName.getValue()},{"replaced_stores",int64_t(stores.size())},
   {"source_instructions",before},{"result_instructions",count(*root)},{"projection_instructions",added},
-  {"source_blocks",blocks},{"result_blocks",root->size()},{"original_calls",std::move(calls)}}));
+  {"source_blocks",blocks},{"result_blocks",root->size()},{"original_calls",std::move(calls)},
+  {"inferred_constructor",inferredFunction},{"inferred_table",inferredTable},{"publication",std::move(publication.stores)}}));
  facts.close();return facts.has_error()?fail("report write failed"):0;
 }

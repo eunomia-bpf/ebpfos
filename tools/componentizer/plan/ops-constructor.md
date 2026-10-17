@@ -2,7 +2,7 @@
 
 `ops_constructor.cpp` is a C++ LLVM transformation. Given one original Linux
 definition and a typed projection supplied by an object owner, it replaces
-stores of a specified constant operations table with the owner's table address.
+stores of a constant operations table with the owner's table address.
 The projection is inlined at each selected store. No wrapper calls the original
 constructor and then overwrites its result.
 
@@ -11,7 +11,6 @@ clang++-18 -O2 ops_constructor.cpp \
   $(llvm-config-18 --cxxflags --ldflags --libs core irreader bitwriter \
     transformutils linker ipo analysis) -std=c++17 -o ops-constructor
 ./ops-constructor --input original.bc --projection owner.bc \
-  --function source_constructor --table original_operations \
   --lens owner_operations --name bound_constructor \
   --out bound.bc --report bound.json
 ```
@@ -19,6 +18,13 @@ clang++-18 -O2 ops_constructor.cpp \
 The input contains one extracted definition and a constant record table
 definition. Its ordinary native dependencies remain declarations resolved by
 the image linker; the output does not emit another copy of the original table.
+The compiler selects the unique definition and constant record table stored
+into its arguments. `--function` and `--table` can select them explicitly;
+automatic selection refuses multiple candidates. Every selected table store
+must address a constant, complete direct field of an argument's source record.
+The field must be a pointer to the table's declared record type. Casts into
+scalar storage, another record pointer, an interior byte or a dynamic offset
+refuse even when the constructor and table are selected explicitly.
 Modules containing module assembly require the normal closure compiler and are
 refused. The original constructor's arguments are pointers; the projection has
 the same arguments and returns the address of a record field. It is one basic
@@ -45,8 +51,13 @@ table have no new instructions.
 `test_ops_constructor.py` builds host C/LLVM fixtures and compares original
 and transformed behavior over 64 cases, including a NULL owner on the original
 refusal path. It also rejects another equally sized record, a writing lens and
-a global-rooted lens. These are host diagnostics. The PP
+a global-rooted lens. `test_ops_publication.py` also retains four inputs the
+previous compiler accepted, checks their refusal in both selection modes and
+in the projection compiler, and compares inferred/explicit bitcode. These are host diagnostics. The PP
 [KVM analysis](../../../experiments/pp-process-versions/constructor-analysis.md)
 uses the original Linux mmap constructor, a native diagnostic file owner and
 verified per-process policy graphs. Admission of the constructor as eBPF,
-automatic owner discovery and general constructor selection remain open.
+general owner lifetime and selection across unextracted modules remain open.
+The [publication KVM analysis](../../../experiments/pp-process-versions/publication-analysis.md)
+uses source-selected constructor and table names as well as the source-derived
+owner association; the factory entry itself is still supplied explicitly.

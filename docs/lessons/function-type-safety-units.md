@@ -248,3 +248,17 @@ factory association requires a direct allocation with source `noalias` and
 constant `allocsize`, a typed embedded table address and a publication store
 of that same value. Multiple supported associations refuse. This discovers
 an association, not object ownership or a view-lifetime proof.
+
+## Source-selected constructor publications, 2026-10-17
+
+The [PP publication follow-up](../../experiments/pp-process-versions/publication-analysis.md)
+retains four inputs accepted by the prior constructor compiler: casts into a
+scalar field, another record pointer, an interior byte and a dynamic offset.
+Finding the constructor argument underneath a store does not establish that
+the destination is its operations field. The shared C++ source analysis now
+requires a constant direct field address, complete pointer storage and the
+table's declared record identity and size. Both explicit and inferred selection
+refuse those inputs. Unique extracted constructors and table publications can
+be selected without supplied names; ambiguous choices refuse. These are source
+association checks, not ownership, initialization or lifetime proofs. The valid
+Linux projection and constructor bitcode and object remain byte-identical.

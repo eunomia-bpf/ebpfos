@@ -1,0 +1,9 @@
+raw,stage,rc,scope
+results/pp-publication-host-20261017-01/compiler-01,compiler build,1,missing self-contained LLVM Module/Dwarf includes; exact failing sources and repeated diagnostic retained
+results/pp-publication-host-20261017-01/compiler-02,compiler build,0,both final product tools and previous constructor tool built; source/tool snapshots retained
+results/pp-publication-controls-20261017-01,initial publication controls,0,14 rows; inferred refusals and 64 host behavior comparisons; explicit refusal/projection coverage added in02
+results/pp-publication-controls-20261017-02,final publication controls,0,"25 rows; both product passes, explicit refusals, prior acceptances, inferred/explicit bytes and64 behavior comparisons"
+results/pp-publication-regression-20261017-01,explicit projection regression,0,"11 rows, including64 source behavior comparisons"
+results/pp-publication-owner-20261017-01,source owner regression,0,"13 rows, metadata/IR/byte parity and64 source behavior comparisons"
+results/pp-publication-image-20261017-01,focused native image,0,automatic constructor/table selection; original constructor and projection bytes retained; real KVM reported separately
+"results/pp-publication-kvm-20261017-01/{native,compiled}",paired real KVM,0,"4vCPU/2GiB each; two BusyBox groups; 96 splits,48 aliases,48 COW checks per guest;272 RT bindings restore"
