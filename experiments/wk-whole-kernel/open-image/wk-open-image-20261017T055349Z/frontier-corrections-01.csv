@@ -240,3 +240,19 @@ pt_buffer_reset_markers,669,native-boundary,native-boundary: outside original fu
 intel_pt_interrupt,691,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_aux_output_begin;perf_aux_output_end;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head
 cpu_emergency_stop_pt,693,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_event_stop
 zhaoxin_event_sysfs_show,704,native-boundary,native-boundary: outside original function lacks a checked native binding,x86_event_sysfs_show
+load_trampoline_pgtable,713,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
+do_early_exception,719,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__early_make_pgtable;early_fixup_exception
+x86_64_start_reservations,725,native-boundary,native-boundary: outside original function lacks a checked native binding,copy_bootdata;start_kernel;x86_early_init_platform_quirks
+reserve_bios_regions,727,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__memblock_reserve
+strict_sas_size,749,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+__initstub__kmod_signal__431_228_init_sigframe_sizeearly,750,native-boundary,native-boundary: outside original function lacks a checked native binding,init_sigframe_size
+exc_divide_error,761,native-boundary,native-boundary: outside original function lacks a checked native binding,do_error_trap;irqentry_enter;irqentry_exit;uprobe_get_trap_addr
+do_error_trap,762,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,atomic_notifier_call_chain;do_trap
+do_trap,763,"native-boundary: native inline get_current in do_trap: refused frame: non-scalar, computational or multi-bl",native-boundary: outside original function lacks a checked native binding,die;fixup_vdso_exception;show_signal
+exc_overflow,765,native-boundary,native-boundary: outside original function lacks a checked native binding,do_error_trap;irqentry_enter;irqentry_exit
+exc_invalid_op,767,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_bug;handle_invalid_op;irqentry_enter;irqentry_exit
+handle_invalid_op,768,"native-boundary: native inline get_current in handle_invalid_op: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,do_error_trap
+exc_coproc_segment_overrun,769,native-boundary,native-boundary: outside original function lacks a checked native binding,do_error_trap;irqentry_enter;irqentry_exit
+exc_invalid_tss,770,native-boundary,native-boundary: outside original function lacks a checked native binding,do_error_trap;irqentry_enter;irqentry_exit
+exc_segment_not_present,771,native-boundary,native-boundary: outside original function lacks a checked native binding,do_error_trap;irqentry_enter;irqentry_exit
+exc_stack_segment,772,native-boundary,native-boundary: outside original function lacks a checked native binding,do_error_trap;irqentry_enter;irqentry_exit

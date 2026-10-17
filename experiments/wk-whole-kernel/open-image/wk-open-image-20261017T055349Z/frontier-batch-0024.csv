@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+709,event_show.770,1,admitted,0,,,,
+710,zhaoxin_pmu_disable_fixed,1,admitted,0,,,,
+711,zhaoxin_pmu_enable_fixed,1,admitted,0,,,,
+712,__initstub__kmod_init__358_223_do_init_real_modeearly,1,admitted,0,,,,
+713,load_trampoline_pgtable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+714,reserve_real_mode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+715,init_real_mode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+716,setup_real_mode,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+717,set_real_mode_permissions,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+718,__early_make_pgtable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+719,do_early_exception,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+720,clear_bss,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+721,x86_64_start_kernel,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+722,clear_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+723,__native_tlb_flush_global,1,admitted,0,,,,
+724,copy_bootdata,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+725,x86_64_start_reservations,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+726,early_setup_idt,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+727,reserve_bios_regions,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+728,x86_early_init_platform_quirks,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,7,7,U
+729,x86_pnpbios_disabled,1,admitted,0,,,,
+730,start_thread,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+731,set_personality_ia32,1,admitted,0,,,,
+732,__show_regs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+733,release_thread,1,admitted,0,,,,
+734,current_save_fsgs,1,admitted,0,,,,
+735,__rdgsbase_inactive,0,not_compiled,,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,,P
+736,x86_fsgsbase_read_task,1,admitted,0,,,,
+737,x86_gsbase_read_cpu_inactive,1,admitted,0,,,,
+738,x86_gsbase_write_cpu_inactive,1,rejected,-13,btf_prototype: arg## scalar exceeds declared maximum #,18,18,V
+739,__wrgsbase_inactive,0,not_compiled,,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,,P
+740,x86_fsbase_read_task,1,admitted,0,,,,
+741,x86_gsbase_read_task,1,admitted,0,,,,
+742,x86_fsbase_write_task,1,admitted,0,,,,
+743,x86_gsbase_write_task,1,admitted,0,,,,
+744,__switch_to,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+745,__do_trace_x86_fpu_regs_deactivated,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+746,load_gs_index,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+747,set_personality_64bit,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,18,18,V
+748,do_arch_prctl_64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+749,strict_sas_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+750,__initstub__kmod_signal__431_228_init_sigframe_sizeearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+751,init_sigframe_size,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+752,get_sigframe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+753,get_sigframe_size,1,admitted,0,,,,
+754,arch_do_signal_or_restart,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
+755,signal_fault,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+756,sigaltstack_size_valid,1,admitted,0,,,,
+757,x64_setup_rt_frame,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+758,__x64_sys_rt_sigreturn,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+759,is_valid_bugaddr,1,admitted,0,,,,
+760,decode_bug,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+761,exc_divide_error,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+762,do_error_trap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+763,do_trap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+764,show_signal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+765,exc_overflow,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+766,handle_bug,1,admitted,0,,,,
+767,exc_invalid_op,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+768,handle_invalid_op,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+769,exc_coproc_segment_overrun,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+770,exc_invalid_tss,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+771,exc_segment_not_present,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+772,exc_stack_segment,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
