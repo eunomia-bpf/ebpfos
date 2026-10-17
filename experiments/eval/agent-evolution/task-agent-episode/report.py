@@ -97,7 +97,9 @@ Both boots use CLOCK_MONOTONIC and actual TSC before/after, 4 CPUs/2 GiB, the sa
    data=json.loads(gzip.decompress(file.read_bytes()));records=data if name=='reader-controls'else data['removed']
    if name=='reader-controls':assert all(r['rejected']for r in records)
    base.reuse.write(out/(name+'.csv'),records)
-   with(out/'analysis.md').open('a')as f:f.write('\n['+name+' readback]('+name+'.csv) retains host-only validation or post-push allocated-file retirement;neither adds KVM execution.\n')
+   with(out/'analysis.md').open('a')as f:
+    if name=='reader-controls':f.write('\nThe [host reader control](reader-controls.csv) removes the actual first-copy cold charge; extraction refuses it. This adds no KVM execution.\n')
+    else:f.write('\nAfter result commit `'+data['result_commit']+'` was pushed, all '+str(data['archives_compared'])+' archived build members matched. The completed owned build and older regime full raw were removed after confirming their analysis/CSV were pushed. [Allocated-file retirements](retirement.csv) are not exclusive physical bytes freed. The latest shortcircuit/episode full raws, six frozen replay inputs and active census remain.\n')
  return counts
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))

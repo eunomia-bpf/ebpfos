@@ -23,4 +23,6 @@ Ordinary-call cost and switching effects stay separate from workload benefit. [S
 
 Both boots use CLOCK_MONOTONIC and actual TSC before/after, 4 CPUs/2 GiB, the same retained 4ef3acb80f74 image and one controller binary. Native mmap continues to own permissions,locking and lifetime validation. No new kernel,verifier,JIT,KOperation or budget. The inherited 2048-subprogram ceiling versus upstream 256 and million-instruction limit remain unchanged. Raw:`results/wk-task-agent-episode-20261017T121409Z/`:compressed tables/serial,real verifier/JIT exports,commands and prepared/source/guest-launch input archives. No canonical IR/BTF/image copied. Replay:`run.py --prepare`,then`--state STATE --arm forward` and`--arm reverse`;read with`report.py --raw RAW --out OUT`.
 
-[reader-controls readback](reader-controls.csv) retains host-only validation or post-push allocated-file retirement;neither adds KVM execution.
+The [host reader control](reader-controls.csv) removes the actual first-copy cold charge; extraction refuses it. This adds no KVM execution.
+
+After result commit `2695b63ae` was pushed, all 44 archived build members matched. The completed owned build and older regime full raw were removed after confirming their analysis/CSV were pushed. [Allocated-file retirements](retirement.csv) are not exclusive physical bytes freed. The latest shortcircuit/episode full raws, six frozen replay inputs and active census remain.
