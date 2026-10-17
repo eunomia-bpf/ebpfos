@@ -136,7 +136,10 @@ def launch(state,revision,evidence):
     packed(raw/'setup.json.gz',next_state)
     argv=['python3','-P',str(parent),'--build',str(build),'--raw',str(raw),'--output',str(output),
         '--kernel-build',str(image_view),'--native-set',definition,'--definition-json',str(raw/'candidate-definition.json.gz'),
-        '--module-source-reader',state['source_reader'],'--revision',revision,'--jobs',str(compile_jobs),'--load-jobs',str(load_jobs),'--scheduler-only','--previous-output',state['output']]
+        '--revision',revision,'--jobs',str(compile_jobs),'--load-jobs',str(load_jobs),'--scheduler-only','--previous-output',state['output']]
+    source_reader=state.get('source_reader')
+    if source_reader and Path(source_reader).is_file():
+        argv += ['--module-source-reader',source_reader]
     with (build/'controller.log').open('ab') as log:
         process=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
     next_state['pid']=process.pid

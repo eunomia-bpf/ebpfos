@@ -107,6 +107,8 @@ class FollowupPublication(unittest.TestCase):
                  patch.object(module,'submit'):
                 current=module.launch(state,'committed fixture',{})
             new_raw=Path(current['raw']);setup=Path(current['output'])/'setup.md'
+            launched=json.loads(gzip.decompress((new_raw/'controller-launch.json.gz').read_bytes()))
+            self.assertNotIn('--module-source-reader',launched['argv'])
             self.assertFalse((new_raw/'registry.json.gz').is_symlink())
             self.assertFalse((new_raw/'registry.serial.log.gz').exists())
             evidence=json.loads(gzip.decompress((new_raw/'registration-evidence.json.gz').read_bytes()))

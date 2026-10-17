@@ -1,0 +1,16 @@
+metric,value
+current_prepared_definitions,21046
+historical_prepared_definitions,18498
+common_definitions,18123
+source_and_unit_fields_compared,36246
+mismatching_fields,0
+older_only_definitions,375
+current_only_definitions,2923
+unknown_current_units,2
+initial_lazy_only_mismatching_fields,36246
+focused_host_test_cases,5
+followup_host_tests,17
+new_compiler_lowering_calls,0
+new_kvm_calls,0
+new_admissions,0
+new_links,0

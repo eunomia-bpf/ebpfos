@@ -426,6 +426,7 @@ def build_all(build, run, jobs):
         ('bpf-codegen', TOOLS/'whole_kernel/bpf_codegen.cpp', 'all', False, False),
         ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo mc mcparser x86', False, False),
         ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
+        ('source-reader', TOOLS/'whole_kernel/source_ownership.cpp', 'core irreader bitreader support', False, False),
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
         ('field-tool', TOOLS/'idioms/field_write_table.cpp', 'core irreader analysis', False, False),
         ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),

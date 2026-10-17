@@ -429,8 +429,8 @@ def measure(args):
             with args.module_members.open() as stream:
                 units={row['unit'] for row in csv.DictReader(stream) if row['module']==args.module_name}
             rc,text=runner.cached_command('module/source-ownership',[
-                args.module_source_reader,prepared],raw/'module-source-ownership.log.gz',
-                {'reader':args.module_source_reader,'unit':prepared},{},timeout=600)
+                args.module_source_reader or build/'source-reader',prepared],raw/'module-source-ownership.log.gz',
+                {'reader':args.module_source_reader or build/'source-reader','unit':prepared},{},timeout=600)
             if rc:raise RuntimeError('module source ownership: '+text[-2000:])
             described=[json.loads(line) for line in text.splitlines() if line.strip()]
             described={row['function']:row for row in described if row['kind']=='function'}

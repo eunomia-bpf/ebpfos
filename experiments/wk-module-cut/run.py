@@ -376,8 +376,9 @@ def publish(args,completed):
 
 def main():
     ap=argparse.ArgumentParser()
-    for name in ['build','raw','output','kernel-build','native-set','definition-json','module-source-reader']:
+    for name in ['build','raw','output','kernel-build','native-set','definition-json']:
         ap.add_argument('--'+name,type=Path,required=True)
+    ap.add_argument('--module-source-reader',type=Path,help='optional external ownership reader; default is the frozen compiler tool')
     ap.add_argument('--revision',required=True)
     ap.add_argument('--jobs',type=int,default=2,help='host compilation workers; guest configuration and verifier limits stay fixed')
     ap.add_argument('--load-jobs',type=int,default=4,help='host load-object preparation workers')
@@ -410,7 +411,8 @@ def main():
                     time.sleep(2)
                 if not (arm/'result.json.gz').exists():raise RuntimeError('adopted module arm stopped without completed result: '+module)
             else:
-                argv=[sys.executable,'-P',str(controller),'--build',str(work),'--raw',str(arm),'--kernel-build',str(image),'--native-set',str(definition),'--definition-json',str(metadata),'--revision',a.revision,'--jobs',str(a.jobs),'--load-jobs',str(a.load_jobs),'--module-members',str(a.members),'--module-name',module,'--original-inventory','/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv','--module-source-reader',str(a.module_source_reader)]
+                argv=[sys.executable,'-P',str(controller),'--build',str(work),'--raw',str(arm),'--kernel-build',str(image),'--native-set',str(definition),'--definition-json',str(metadata),'--revision',a.revision,'--jobs',str(a.jobs),'--load-jobs',str(a.load_jobs),'--module-members',str(a.members),'--module-name',module,'--original-inventory','/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv']
+                if a.module_source_reader:argv += ['--module-source-reader',str(a.module_source_reader)]
                 if a.inventory_reader:argv += ['--inventory-reader',str(a.inventory_reader)]
                 packed(arm/'command.json.gz',dict(argv=argv))
                 with (work/'controller.log').open('ab') as log:p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
