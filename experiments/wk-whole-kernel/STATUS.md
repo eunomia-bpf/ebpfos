@@ -4,8 +4,8 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,555/20,965** | ≥190 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
-| Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Whole image | **2,555/20,965** | ≥190 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
+| Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
 | VFS core fs/*.c | **166/1,684** | ≥15 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **153/1,012** | ≥133 witnessed (any wave) | Unmeasured |
 
