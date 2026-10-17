@@ -1,0 +1,8 @@
+case,capacity,expected,passed
+current354,354,354,True
+duplicate names,354,354,True
+native refusals,354,354,True
+successive281and73,354,354,True
+empty,0,0,True
+automatic cross-snapshot union,2,2,True
+relative dependency resolution,1,1,True

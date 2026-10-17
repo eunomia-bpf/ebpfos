@@ -1,0 +1,4 @@
+arm,image_sha256,registrations,registration_errors,replacement_errors
+native,744cbbde93f4aa23e68960e77de5e4b9da82794db8e2233d842b375da2724942,8517,0,0
+compiled,744cbbde93f4aa23e68960e77de5e4b9da82794db8e2233d842b375da2724942,8517,0,0
+failure,744cbbde93f4aa23e68960e77de5e4b9da82794db8e2233d842b375da2724942,8517,0,0

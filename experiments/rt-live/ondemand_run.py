@@ -4,18 +4,44 @@ import argparse,gzip,json
 from pathlib import Path
 from component_run import guest,packed
 
+def build_runtime(snapshots, inputs, work, out):
+ from entry_build import build
+ specification=json.loads(inputs.read_text())
+ arguments={name:(inputs.parent/Path(specification[name])).resolve()
+            for name in ['sdk','libbpf','authority','authority_load']}
+ if 'source' in specification:
+  arguments['source']=(inputs.parent/Path(specification['source'])).resolve()
+ selection=work/'runtime-selection.json.gz'
+ packed(selection,json.dumps([row for rows in snapshots for row in rows
+                              if row['status']=='emitted']).encode())
+ runtime=work/'runtime-build'
+ capacity=build(selection,work=runtime,out=out/'runtime-build',
+                independent=True,**arguments)
+ packed(out/'runtime-build.json.gz',json.dumps(dict(capacity=capacity,
+        inputs={name:str(path)for name,path in arguments.items()})).encode())
+ return runtime/'controller',runtime/'function_entries.bpf.o'
+
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- for name in ['work','out','native-image','image','controller','manager','scheduler-load']:
+ for name in ['work','out','native-image','image','scheduler-load']:
   p.add_argument('--'+name,type=Path,required=True)
+ for name in ['controller','manager','build-inputs']:
+  p.add_argument('--'+name,type=Path)
  p.add_argument('--snapshot',type=Path,action='append',required=True)
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
- a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ a=p.parse_args()
+ if bool(a.build_inputs)==bool(a.controller or a.manager) or (not a.build_inputs and not(a.controller and a.manager)):
+  p.error('provide --build-inputs or both --controller and --manager')
+ w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ raw_snapshots=[]
+ for path in a.snapshot:
+  data=path.read_bytes();raw_snapshots.append(json.loads(gzip.decompress(data)if path.suffix=='.gz'else data))
+ if a.build_inputs:
+  a.controller,a.manager=build_runtime(raw_snapshots,a.build_inputs.resolve(),w,o)
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
  seen={};snapshots=[];counts=[];attempts=set()
- for path in a.snapshot:
-  data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+ for rows in raw_snapshots:
   for row in rows:
    if row['status']!='emitted':continue
    for key,suffix in [('object','.o'),('fields','.tsv'),('next_object','.o'),('next_fields','.tsv')]:

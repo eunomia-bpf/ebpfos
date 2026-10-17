@@ -197,6 +197,16 @@ set rather than carrying a smaller historical transport capacity forward.
 The [273-entry single-journal run](single-journal-analysis.md) publishes the
 complete ready set at one publication point, with no source-call change.
 
+`ondemand_run.py --build-inputs BUILD_INPUTS.json` builds these two endpoints
+from all supplied ready snapshots before launching the guests. The JSON names
+the common build dependencies `sdk`, `libbpf`, `authority` and
+`authority_load`, plus an optional `source` directory; relative paths resolve
+beside the JSON file. Distinct emitted names across snapshots determine the
+capacity, so later arrivals and duplicate observations need no manual size.
+This replaces the explicit `--controller`/`--manager` pair for that run.
+The [354-entry runtime build](cohort-capacity-analysis.md) checks the resulting
+single-journal publication and rollback against separate native Linux.
+
 `cohort_inputs.py --cohort MANIFEST_OR_ZIP SOURCE_BTF AUTHORITY_TSV` accepts
 multiple retained WK cohorts. It uses the existing image and field relocation
 tools to produce one manifest and authority table in the execution image's
