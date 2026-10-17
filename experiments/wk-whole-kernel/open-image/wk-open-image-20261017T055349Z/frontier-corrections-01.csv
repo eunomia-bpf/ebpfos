@@ -4391,3 +4391,14 @@ pnp_activate_dev,17543,native-boundary,native-boundary: outside original functio
 pnp_assign_resources,17545,"native-boundary: native inline get_current in pnp_assign_resources: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,_dev_printk;dbg_pnp_show_resources;pnp_add_dma_resource;pnp_add_io_resource;pnp_add_irq_resource;pnp_add_mem_resource;pnp_check_dma;pnp_check_irq;pnp_check_mem;pnp_check_port;pnp_clean_resource_table
 pnp_init_resources,17546,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_free_resources
 dbg_pnp_show_resources,17550,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+options_show,17554,"native-boundary: native inline variable__ffs in options_show: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,pnp_printf
+pnp_get_resource_value,17558,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
+pnp_fixup_device,17559,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_dev_printk;compare_pnp_id
+quirk_awe32_resources,17560,native-boundary,native-boundary: outside original function lacks a checked native binding,quirk_awe32_add_ports
+system_pnp_probe,17568,native-boundary,native-boundary: outside original function lacks a checked native binding,reserve_range
+pnpacpi_get_resources,17571,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk;pnpacpi_parse_allocated_resource
+__initstub__kmod_pnp__298_314_pnpacpi_init5,17574,native-boundary,native-boundary: outside original function lacks a checked native binding,pnpacpi_init
+pnpacpi_add_device_handler,17576,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pnpacpi_add_device
+pnpacpi_add_device,17577,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ispnpidacpi;pnp_add_device;pnp_add_id;pnp_alloc_dev;pnp_free_resources;pnpacpi_parse_allocated_resource;pnpacpi_parse_resource_option_data
+pnpacpi_parse_irq_option,17585,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_register_irq_resource
+pnpacpi_parse_dma_option,17586,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_flags;pnp_register_dma_resource

@@ -1,0 +1,8 @@
+function,id,previous_cause,current_cause,recorded_boundary_targets
+pnpacpi_parse_port_option,17587,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_register_port_resource
+pnpacpi_parse_mem24_option,17588,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_register_mem_resource
+pnpacpi_parse_mem32_option,17589,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_register_mem_resource
+pnpacpi_parse_fixed_mem32_option,17590,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_register_mem_resource
+pnpacpi_parse_ext_address_option,17592,native-boundary,native-boundary: outside original function lacks a checked native binding,pnp_register_mem_resource;pnp_register_port_resource
+__tty_hangup,17601,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__tty_fasync;check_tty_count;redirected_tty_write;tty_ldisc_hangup;tty_signal_session_leader;tty_write
+tty_kref_put,17606,"native-boundary: native inline arch_atomic_fetch_add in tty_kref_put: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,release_one_tty

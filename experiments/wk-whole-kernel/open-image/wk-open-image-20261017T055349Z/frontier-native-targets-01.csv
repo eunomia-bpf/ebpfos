@@ -23,11 +23,11 @@ kernfs_remove_by_name_ns,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
+_dev_printk,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
-_dev_printk,14,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 acpi_handle_printk,13,P
@@ -89,6 +89,7 @@ put_mnt_ns,8,P
 rb_event_length,8,P
 rcu_barrier,8,P
 rw_verify_area,8,P
+simple_strtoull,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
@@ -112,7 +113,6 @@ perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 send_pcc_cmd,7,P
-simple_strtoull,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
@@ -276,6 +276,7 @@ check_ids,4,P
 check_mem_access,4,P
 chmod_common,4,P
 clockevents_config,4,P
+compare_pnp_id,4,P
 compute_scc_callchain,4,P
 cpc_read,4,P
 cpuidle_get_driver,4,P
@@ -320,6 +321,7 @@ perf_swevent_cancel_hrtimer,4,P
 perf_swevent_start_hrtimer,4,P
 pgdat_balanced,4,P
 pnp_build_option,4,P
+pnp_register_mem_resource,4,P
 ramfs_get_inode,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
@@ -452,7 +454,6 @@ chown_common,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
-compare_pnp_id,3,P
 copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
 cp_old_stat,3,P
@@ -540,6 +541,7 @@ perf_event_read,3,P
 perf_exclude_event,3,P
 perf_output_sample,3,P
 perf_pmu_register,3,P
+pnp_free_resources,3,P
 poll_select_set_timeout,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
@@ -1243,11 +1245,13 @@ pid_open,2,P
 pid_write,2,P
 pipe_double_lock,2,P
 place_entity,2,P
+pnp_add_id,2,P
 pnp_clean_resource_table,2,P
 pnp_device_detach,2,P
 pnp_disable_dev,2,P
-pnp_free_resources,2,P
+pnp_register_port_resource,2,P
 pnp_start_dev,2,P
+pnpacpi_parse_allocated_resource,2,P
 poll_select_finish,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
@@ -1681,6 +1685,7 @@ __trace_early_add_event_dirs,1,P
 __trace_eprobe_create,1,P
 __trace_uprobe_create,1,P
 __tracing_open,1,P
+__tty_fasync,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
 __vfs_removexattr_locked,1,P
@@ -2207,6 +2212,7 @@ check_scalar_ids,1,P
 check_stack_access_within_bounds,1,P
 check_stack_range_initialized,1,P
 check_system_tsc_reliable,1,P
+check_tty_count,1,P
 check_vma_flags,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
@@ -2371,6 +2377,7 @@ dma_direct_mmap,1,P
 dma_direct_need_sync,1,P
 dma_direct_sync_sg_for_cpu,1,P
 dma_direct_sync_sg_for_device,1,P
+dma_flags,1,P
 dma_mmap_pages,1,P
 dma_pool_create_node,1,P
 dmam_match,1,P
@@ -2814,6 +2821,7 @@ is_flex_arr,1,P
 is_live_before,1,P
 is_ptr_cast_function,1,P
 is_trap_insn,1,P
+ispnpidacpi,1,P
 iter_folioq_get_pages,1,P
 iter_xarray_get_pages,1,P
 jhash,1,P
@@ -3125,11 +3133,12 @@ pmd_set_huge,1,P
 pmu_dev_release,1,P
 pnc_latency_data,1,P
 pnp_activate_dev,1,P
+pnp_add_device,1,P
 pnp_add_dma_resource,1,P
-pnp_add_id,1,P
 pnp_add_io_resource,1,P
 pnp_add_irq_resource,1,P
 pnp_add_mem_resource,1,P
+pnp_alloc_dev,1,P
 pnp_auto_config_dev,1,P
 pnp_check_dma,1,P
 pnp_check_irq,1,P
@@ -3139,9 +3148,15 @@ pnp_device_attach,1,P
 pnp_device_probe,1,P
 pnp_fixup_device,1,P
 pnp_free_options,1,P
+pnp_printf,1,P
+pnp_register_dma_resource,1,P
+pnp_register_irq_resource,1,P
 pnp_release_device,1,P
 pnp_stop_dev,1,P
 pnp_test_handler,1,P
+pnpacpi_add_device,1,P
+pnpacpi_init,1,P
+pnpacpi_parse_resource_option_data,1,P
 poison_endbr,1,P
 pollwake,1,P
 pool_mayday_timeout,1,P
@@ -3204,6 +3219,7 @@ purge_vmap_node,1,P
 push_insn,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
+quirk_awe32_add_ports,1,P
 ramfs_fill_super,1,P
 range_it_insert,1,P
 range_within,1,P
@@ -3243,6 +3259,7 @@ read_pages,1,P
 reboot_ksysfs_init,1,P
 rebuild_hashes,1,P
 receive_fd,1,P
+redirected_tty_write,1,P
 refcount_dec_and_mutex_lock,1,P
 refcount_inc_not_zero.15179,1,P
 regex_match_end,1,P
@@ -3259,6 +3276,7 @@ regs_exact,1,P
 regsafe,1,P
 release_callchain_buffers_rcu,1,P
 release_lock_state,1,P
+release_one_tty,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
 remove_one,1,P
@@ -3266,6 +3284,7 @@ removexattr,1,P
 replace_fd,1,P
 reserve_bp_slot,1,P
 reserve_mem_find_by_name_nolock,1,P
+reserve_range,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
@@ -3571,6 +3590,9 @@ try_to_migrate_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 tty_ioctl,1,P
+tty_ldisc_hangup,1,P
+tty_signal_session_leader,1,P
+tty_write,1,P
 uid_cache_init,1,P
 umount_check,1,P
 umwait_cpu_offline,1,P
