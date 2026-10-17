@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13641,alloc_vfsmnt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13642,setup_mnt,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13643,path_is_under,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+13644,path_is_mountpoint,1,rejected,-22,ownership: # must be referenced or trusted,45,U
+13645,__lookup_mnt,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",45,V
+13646,mount_subtree,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in mount_subtree: refused frame: non-scalar, computational o",,V
+13647,alloc_mnt_ns,1,rejected,-22,ownership: # must be referenced or trusted,31,U
+13648,mntput_no_expire,1,rejected,-13,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",25,V
+13649,mnt_add_to_ns,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,63,U
+13650,put_mnt_ns,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+13651,umount_tree,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,25,U
+13652,namespace_unlock,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,17,V
+13653,free_mnt_ns,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13654,mnt_ns_release_rcu,0,not_compiled,,native-boundary,,V
+13655,mnt_ns_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,20,V
+13656,__umount_mnt,1,rejected,-13,other: pointer store: destination is not writable,14,V
+13657,maybe_free_mountpoint,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+13658,mntput_no_expire_slowpath,0,not_compiled,,native-boundary: native inline __preempt_count_dec_and_test in mntput_no_expire_slowpath: refused frame: in,,V
+13659,mnt_get_count,1,admitted,0,,,
+13660,__cleanup_mnt,0,not_compiled,,native-boundary,,V
+13661,cleanup_mnt,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13662,mnt_get_writers,1,admitted,0,,,
+13663,delayed_free_vfsmnt,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+13664,free_vfsmnt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13665,delayed_mntput,0,not_compiled,,native-boundary,,V
+13666,mntns_get,1,rejected,-13,other: pointer store: destination is not writable,20,V
+13667,mntns_put,0,not_compiled,,native-boundary,,V
+13668,mntns_install,0,not_compiled,,"native-boundary: native inline get_current in mntns_install: refused frame: non-scalar, computational or mu",,V
+13669,mntns_owner,1,admitted,0,,,
+13670,mntput,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13671,mntget,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",6,V
+13672,mnt_want_write_file,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,V
+13673,mnt_get_write_access_file,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+13674,mnt_get_write_access,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13675,mnt_want_write,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",28,V
+13676,mnt_set_expiry,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+13677,mnt_put_write_access,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,V
+13678,mnt_drop_write_file,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+13679,mnt_drop_write,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",31,V
+13680,may_umount_tree,1,rejected,-22,ownership: # must be referenced or trusted,21,U
+13681,may_umount,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13682,mark_mounts_for_expiry,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+13683,kern_unmount_array,1,admitted,-13,,,
+13684,kern_unmount,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,9,U
+13685,kern_mount,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",11,V
+13686,fc_mount_longterm,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,9,U
+13687,clone_private_mount,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,V
+13688,check_for_nsfs_mounts,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,V
+13689,__has_locked_children,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+13690,clone_mnt,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,V
+13691,mnt_ns_loop,1,admitted,0,,,
+13692,__mnt_is_readonly,1,admitted,0,,,
+13693,__initstub__kmod_namespace__543_6532_init_fs_namespace_sysctls5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+13694,mnt_release_group_id,1,admitted,0,,,
+13695,mnt_put_write_access_file,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,V
+13696,sb_prepare_remount_readonly,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+13697,__legitimize_mnt,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13698,lookup_mnt,1,rejected,-22,ownership: # must be referenced or trusted,38,U
+13699,__is_local_mountpoint,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,V
+13700,mnt_set_mountpoint,1,rejected,-13,other: pointer store: stored value is untrusted or expired,12,V
+13701,mnt_change_mountpoint,1,rejected,-13,other: pointer store: destination is not writable,13,V
+13702,make_visible,1,rejected,-13,other: pointer store: destination is not writable,12,V
+13703,mnt_make_shortterm,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,5,U
+13704,mnt_clone_internal,1,rejected,-22,ownership: # must be referenced or trusted,15,U
