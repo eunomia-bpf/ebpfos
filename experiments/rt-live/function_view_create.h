@@ -5,7 +5,9 @@
 /* Construct and bind an object while the selected view is stable. Every
  * constructor and updater for this process uses the same owner. A constructor
  * therefore sees either the completed update or its restored old selection;
- * it cannot retain a view from an update which later refuses.
+ * it cannot retain a view from an update which later refuses. Pending selector
+ * recovery refuses with EOWNERDEAD before construct runs; the owner must first
+ * complete rt_function_view_recover.
  *
  * construct returns its normal result and errno. It owns partial-construction
  * cleanup and publishes the object only when construction succeeds. It must

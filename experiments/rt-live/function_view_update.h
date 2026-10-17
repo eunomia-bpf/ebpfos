@@ -9,22 +9,29 @@
 /* One owner per selected slot in a process's private descriptor table, after
  * rt_function_view_enter and before creating threads. All cooperating writers
  * use this owner. Object constructors can share it with function_view_create.h.
- * Do not close/replace its selected slot outside this API or
- * fork/exec during an update. Ordinary calls never take this mutex.
+ * Do not close/replace its selected slot or owned recovery descriptor outside
+ * this API, or fork/exec during an update or pending recovery. Ordinary calls
+ * never take this mutex.
  *
  * apply runs with the new selection and serializes any existing-object update
  * using that object's own locking. It returns a nonnegative result, or -1 and
  * errno without changing the old object bindings. On failure the old selector
- * is restored. New objects keep the operations they acquired at creation; this
+ * is restored. If restoration fails, the owner retains the old view and blocks
+ * constructors/updates with EOWNERDEAD until rt_function_view_recover succeeds.
+ * The failed update reports the restore errno; apply_error and restore_error
+ * preserve both failures. New objects keep the operations acquired at creation; this
  * is not an atomic switch of arbitrary objects or suspended kernel stacks.
  * The callback must not throw. Cancellation is deferred until after unlock.
  */
 struct rt_function_view_process {
  pthread_mutex_t update_lock;
  int selected;
+ /* Cold recovery state owned by this API, protected by update_lock. */
+ int recovery_fd, recovery_flags, apply_error, restore_error;
 };
-#define RT_FUNCTION_VIEW_PROCESS_INITIALIZER(fd) { PTHREAD_MUTEX_INITIALIZER, fd }
-static inline int rt_function_view_lock(struct rt_function_view_process *process,
+#define RT_FUNCTION_VIEW_RECOVERY 1
+#define RT_FUNCTION_VIEW_PROCESS_INITIALIZER(fd) { PTHREAD_MUTEX_INITIALIZER, fd, -1, 0, 0, 0 }
+static inline int rt_function_view_lock_owner(struct rt_function_view_process *process,
  int *previous_cancel)
 {
  int error=pthread_setcancelstate(PTHREAD_CANCEL_DISABLE,previous_cancel);
@@ -41,6 +48,41 @@ static inline void rt_function_view_unlock(struct rt_function_view_process *proc
  pthread_setcancelstate(previous_cancel,0);
  errno=error;
 }
+static inline int rt_function_view_lock(struct rt_function_view_process *process,
+ int *previous_cancel)
+{
+ if(rt_function_view_lock_owner(process,previous_cancel))return -1;
+ if(process->recovery_fd>=0){
+  errno=EOWNERDEAD;
+  rt_function_view_unlock(process,*previous_cancel);
+  return -1;
+ }
+ return 0;
+}
+/* Retry only the pending selector restoration, under the same owner. Resource
+ * or syscall restrictions may need to be repaired first. A refusal retains
+ * the backup for another attempt; success restores the original flags and
+ * releases it. This does not reapply the callback or undo its external effects.
+ * With no pending restoration, recovery is an idempotent no-op. */
+static inline int rt_function_view_recover(struct rt_function_view_process *process)
+{
+ int previous_cancel,result=0;
+ if(rt_function_view_lock_owner(process,&previous_cancel))return -1;
+ if(process->recovery_fd>=0){
+  if(syscall(SYS_dup3,process->recovery_fd,process->selected,
+     (process->recovery_flags&FD_CLOEXEC)?O_CLOEXEC:0)<0){
+   process->restore_error=errno;
+   result=-1;
+  }else{
+   close(process->recovery_fd);
+   process->recovery_fd=-1;
+   process->recovery_flags=0;
+   process->restore_error=0;
+  }
+ }
+ rt_function_view_unlock(process,previous_cancel);
+ return result;
+}
 /* prepare runs under the same writer lock as apply. It may inspect selected
  * and must return a newly owned descriptor, or -1 with errno, without changing
  * the selector or object bindings. The update closes its returned descriptor.
@@ -52,6 +94,7 @@ static inline int rt_function_view_update_prepared(struct rt_function_view_proce
 {
  int previous_cancel, error, saved=-1, incoming=-1, flags, result=-1;
  if(rt_function_view_lock(process,&previous_cancel))return -1;
+ process->apply_error=process->restore_error=0;
  flags=fcntl(process->selected,F_GETFD);
  if(flags<0)goto done;
  /* Pin the source before allocating the backup: a closed source number must
@@ -64,7 +107,14 @@ static inline int rt_function_view_update_prepared(struct rt_function_view_proce
  result=apply(argument);
  if(result<0){
   error=errno;
-  if(syscall(SYS_dup3,saved,process->selected,(flags&FD_CLOEXEC)?O_CLOEXEC:0)<0)goto done;
+  process->apply_error=error;
+  if(syscall(SYS_dup3,saved,process->selected,(flags&FD_CLOEXEC)?O_CLOEXEC:0)<0){
+   process->restore_error=errno;
+   process->recovery_fd=saved;
+   process->recovery_flags=flags;
+   saved=-1;
+   goto done;
+  }
   errno=error;
  }
 done:

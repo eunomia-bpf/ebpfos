@@ -27,3 +27,9 @@ The old formal/admission implementation was removed on October 1. [Design Safety
 ## Notice it early
 
 Build a witness that orders rollback, new acquire and complete explicitly. Inspect the trace and action coverage, rather than inferring the transition from an earlier witness’s name.
+
+## Runtime recurrence: selector restoration can itself refuse (2026-10-17)
+
+The [RT process-view recovery run](../../experiments/pp-process-versions/selector-recovery-analysis.md) exercises the same acquisition boundary with real Linux syscalls. Lowering soft RLIMIT_NOFILE while an update callback refuses causes the subsequent dup3 restoration to fail with EBADF. The old owner closes its saved view anyway and releases serialization: eight new constructors per separate native/compiled KVM guest capture the rejected version and execute both of its methods. Calling the update a rollback did not establish restored-source acquisition.
+
+The repaired owner retains the saved descriptor and both callback/restore errors, refuses constructors and further preparations with EOWNERDEAD, and retries restoration under the same mutex. Each fixed guest passes eight failed retries without losing its backup, eight successful recoveries after the caller repairs the limit, and sixteen idempotent recovery checks. Existing bound methods work while pending; fresh constructors bind the old methods only after actual restoration. This bounded runtime evidence complements rather than replaces the historical finite-model scope. The source owner grows48→64 bytes and requires rebuilding clients; no live-owner migration or general lifetime proof is claimed. Recovery restores selector/flags, not arbitrary callback effects. The existing safety invariant in AGENTS.md remains the rule location.

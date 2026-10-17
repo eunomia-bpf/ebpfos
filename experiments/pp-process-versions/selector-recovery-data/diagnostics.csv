@@ -1,0 +1,2 @@
+stage,rc,cause,correction,scope
+initial C client compile,1,kernel UAPI __user spelling in userspace C include set,use the C clients actual system-header build flags; C++ keeps its original kernel/libbpf includes,host compile setup; no annotation or guest changes

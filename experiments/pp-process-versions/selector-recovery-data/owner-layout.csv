@@ -1,0 +1,3 @@
+stage,owner_bytes,selected_offset,live_owner_migration_tested,scope
+before,48,40,False,rebuild source users; existing owner memory is not upgraded
+after,64,40,False,rebuild source users; existing owner memory is not upgraded

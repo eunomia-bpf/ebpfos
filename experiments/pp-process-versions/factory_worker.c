@@ -5,6 +5,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <sys/syscall.h>
+#include <sys/resource.h>
 #include <linux/capability.h>
 #include <dirent.h>
 #include <sched.h>
@@ -191,7 +192,7 @@ static int refuse_with_waiter(void *argument)
  CHECK(!pthread_mutex_unlock(&waiter->lock));
  errno=error;return result;
 }
-static void rollback_policy(int file,unsigned version,unsigned program,unsigned flags,unsigned role)
+static void check_policy(int file,unsigned version,unsigned program,unsigned flags,unsigned role,const char *tag)
 {
  char path[80],line[256];snprintf(path,sizeof(path),"/proc/thread-self/fdinfo/%d",file);
  FILE *input=fopen(path,"r");CHECK(input);unsigned generation=0,split=~0U,remap=~0U;
@@ -201,7 +202,7 @@ static void rollback_policy(int file,unsigned version,unsigned program,unsigned 
   sscanf(line,"policy_remap_program: %u",&remap);
  }
  CHECK(!fclose(input)&&generation==version&&split==program&&remap==program);
- printf("factory-rollback-object,%u,%u,%u,%u,%u,%u,%u\n",group,phase,flags,role,version,split,remap);
+ printf("%s-object,%u,%u,%u,%u,%u,%u,%u\n",tag,group,phase,flags,role,version,split,remap);
  for(unsigned shared=0;shared<2;shared++){
   /* Align the mapping so the split request is deliberately off the policy's
    * 64 KiB boundary. The remap uses a separate complete VMA. */
@@ -217,7 +218,7 @@ static void rollback_policy(int file,unsigned version,unsigned program,unsigned 
   int actual=rc==0?0:rc==-1?-error:1;CHECK(actual==wanted);
   if(!actual)CHECK(!mprotect(p+4096,4096,PROT_READ|PROT_WRITE));
   CHECK(!munmap(p,131072));
-  printf("factory-rollback-policy,%u,%u,%u,%u,%u,%u,%u,split,%d,1\n",group,phase,flags,role,version,program,shared,actual);
+  printf("%s-policy,%u,%u,%u,%u,%u,%u,%u,split,%d,1\n",tag,group,phase,flags,role,version,program,shared,actual);
   p=mmap(NULL,65536,PROT_READ|PROT_WRITE,shared?MAP_SHARED:MAP_PRIVATE,file,0);CHECK(p!=MAP_FAILED&&p[0]=='Z');
   unsigned byte=16384+256*group+8*phase+2*flags+role;CHECK(!p[byte]);p[byte]=0xd0+group;
   void *target=mmap(NULL,65536,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(target!=MAP_FAILED);
@@ -227,8 +228,68 @@ static void rollback_policy(int file,unsigned version,unsigned program,unsigned 
   unsigned char *live=actual?p:moved,present[16];
   errno=0;CHECK(mincore(actual?target:p,65536,present)==-1&&errno==ENOMEM);
   CHECK(live[0]=='Z'&&live[byte]==0xd0+group);live[byte]=0;CHECK(!munmap(live,65536));
-  printf("factory-rollback-policy,%u,%u,%u,%u,%u,%u,%u,remap,%d,1\n",group,phase,flags,role,version,program,shared,actual);
+  printf("%s-policy,%u,%u,%u,%u,%u,%u,%u,remap,%d,1\n",tag,group,phase,flags,role,version,program,shared,actual);
  }
+}
+static void rollback_policy(int file,unsigned version,unsigned program,unsigned flags,unsigned role)
+{check_policy(file,version,program,flags,role,"factory-rollback");}
+struct restore_fault {struct rlimit limit;int entered;};
+static int refuse_with_lower_limit(void *argument)
+{
+ struct restore_fault *fault=argument;
+ /* An existing selected slot survives a lower soft limit, but Linux refuses
+  * dup3 back into that slot. No descriptor is closed behind the owner. */
+ CHECK(!setrlimit(RLIMIT_NOFILE,&fault->limit));
+ errno=ECANCELED;return -1;
+}
+static int counted_constructor(void *argument)
+{struct restore_fault *fault=argument;fault->entered++;return construct(&source);}
+static int counted_prepare(int selected,void *argument)
+{(void)selected;struct restore_fault *fault=argument;fault->entered++;errno=EINVAL;return -1;}
+static void restore_faults(int existing,int incoming,unsigned version,unsigned program)
+{
+ struct rlimit original;CHECK(!getrlimit(RLIMIT_NOFILE,&original)&&original.rlim_cur>PP_PROCESS_VIEW_FD);
+ int original_flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD);CHECK(original_flags>=0);
+ for(unsigned flags=0;flags<2;flags++){
+  CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,flags));unsigned count=fd_count();char before[2048],after[2048];
+  selector_snapshot(before,sizeof(before));
+  struct restore_fault fault={.limit=original};fault.limit.rlim_cur=PP_PROCESS_VIEW_FD;
+#ifndef RT_FUNCTION_VIEW_RECOVERY
+  int external=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,200);CHECK(external>=0);
+#endif
+  errno=0;int result=rt_function_view_update(&owner,incoming,refuse_with_lower_limit,&fault),error=errno;
+  CHECK(result==-1&&error==EBADF);selector_snapshot(after,sizeof(after));CHECK(strcmp(before,after));
+#ifdef RT_FUNCTION_VIEW_RECOVERY
+  CHECK(owner.recovery_fd>=0&&owner.apply_error==ECANCELED&&owner.restore_error==EBADF);
+  CHECK(fd_count()==count+1);int backup=owner.recovery_fd;
+  errno=0;CHECK(rt_function_view_create(&owner,counted_constructor,&fault)==-1&&errno==EOWNERDEAD&&!fault.entered);
+  errno=0;CHECK(rt_function_view_update_prepared(&owner,counted_prepare,&fault,unchanged,NULL)==-1&&errno==EOWNERDEAD&&!fault.entered);
+  check_policy(existing,version,program,flags,0,"factory-pending");
+  errno=0;CHECK(rt_function_view_recover(&owner)==-1&&errno==EBADF&&owner.recovery_fd==backup);
+  CHECK(fd_count()==count+1&&fcntl(backup,F_GETFD)==FD_CLOEXEC);
+  CHECK(!setrlimit(RLIMIT_NOFILE,&original)&&!rt_function_view_recover(&owner));
+  CHECK(owner.recovery_fd==-1&&owner.restore_error==0&&fd_count()==count);
+  selector_snapshot(after,sizeof(after));CHECK(!strcmp(before,after)&&fcntl(PP_PROCESS_VIEW_FD,F_GETFD)==(int)flags);
+  int fresh=rt_function_view_create(&owner,counted_constructor,&fault);CHECK(fresh>=0&&fault.entered==1);
+  CHECK(!rt_function_view_recover(&owner)&&fcntl(fresh,F_GETFD)>=0);
+  check_policy(existing,version,program,flags,0,"factory-recovery");
+  check_policy(fresh,version,program,flags,1,"factory-recovery");
+  CHECK(!close(fresh)&&fd_count()==count&&!rt_function_view_recover(&owner));
+  printf("factory-restore-fault,%u,%u,%u,%d,%d,%d,1,1,1,1,1\n",group,phase,flags,result,error,ECANCELED);
+#else
+  /* Diagnostic with the exact pre-fix header: the rejected selection escapes
+   * to a successful real constructor. Restore externally only after recording
+   * both wrong methods; this is not credited as a successful rollback. */
+  int wrong=rt_function_view_create(&owner,counted_constructor,&fault);CHECK(wrong>=0&&fault.entered==1);
+  unsigned generation=0,wrong_program=description(wrong,memory_id,&generation);CHECK(generation==3-version);
+  CHECK(!setrlimit(RLIMIT_NOFILE,&original));
+  check_policy(wrong,generation,wrong_program,flags,0,"factory-exposed");CHECK(!close(wrong));
+  CHECK(syscall(SYS_dup3,external,PP_PROCESS_VIEW_FD,flags?O_CLOEXEC:0)==PP_PROCESS_VIEW_FD&&!close(external));
+  selector_snapshot(after,sizeof(after));CHECK(!strcmp(before,after)&&fd_count()==count);
+  printf("factory-restore-exposed,%u,%u,%u,%d,%d,%u,%u,1\n",group,phase,flags,result,error,version,generation);
+#endif
+ }
+ CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,original_flags));
 }
 static void rollback_updates(int existing,unsigned version,unsigned program)
 {
@@ -334,6 +395,8 @@ int main(int argc,char **argv)
  mapping(0,first,group+1);
 #ifdef PP_MEMORY_COMPONENT
  rollback_updates(first,group+1,programs[0]);
+ restore_faults(first,next,group+1,programs[0]);
+ int previous=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,0);CHECK(previous>=0);
 #endif
  observe(1);token(output,'r',1);token(input,'g',0);
  phase=1;CHECK(rt_function_view_update(&owner,next,unchanged,NULL)==0);close(next);
@@ -341,6 +404,7 @@ int main(int argc,char **argv)
  mapping(2,second,2-group);
 #ifdef PP_MEMORY_COMPONENT
  rollback_updates(second,2-group,programs[2]);CHECK(!close(missing_view));
+ restore_faults(second,previous,2-group,programs[2]);CHECK(!close(previous));
 #endif
  observe(3);
  struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);

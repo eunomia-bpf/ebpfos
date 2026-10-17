@@ -1,0 +1,5 @@
+stage,arm,cases,rejected_version_captures,blocked_constructors,blocked_preparations,failed_recovery_attempts,successful_API_recoveries,idempotent_recoveries,total_splits,total_remaps,unchanged_regression_splits,unchanged_regression_remaps,new_timing_samples
+before,native,8,8,0,0,0,0,0,144,112,128,96,0
+before,compiled,8,8,0,0,0,0,0,144,112,128,96,0
+after,native,8,0,8,8,8,8,16,176,144,128,96,0
+after,compiled,8,0,8,8,8,8,16,176,144,128,96,0

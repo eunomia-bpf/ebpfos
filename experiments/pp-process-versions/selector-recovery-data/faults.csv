@@ -1,0 +1,33 @@
+stage,arm,group,phase,flags,update_result,restore_error,apply_error_retained,wrong_constructor_version,constructor_entered_before_recovery,constructor_and_update_EOWNERDEAD_checked,failed_recovery_retains_backup,restored_selector_and_flags,final_fd_count_unchanged,restoration
+before,native,0,0,0,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,native,0,0,1,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,native,1,0,0,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,native,1,0,1,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,native,0,1,0,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,native,0,1,1,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,native,1,1,0,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,native,1,1,1,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,compiled,0,0,0,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,compiled,1,0,0,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,compiled,0,0,1,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,compiled,1,0,1,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,compiled,0,1,0,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,compiled,0,1,1,-1,9,,1,1,0,0,1,1,external diagnostic repair
+before,compiled,1,1,0,-1,9,,2,1,0,0,1,1,external diagnostic repair
+before,compiled,1,1,1,-1,9,,2,1,0,0,1,1,external diagnostic repair
+after,native,0,0,0,-1,9,125,,0,1,1,1,1,API recovery
+after,native,0,0,1,-1,9,125,,0,1,1,1,1,API recovery
+after,native,1,0,0,-1,9,125,,0,1,1,1,1,API recovery
+after,native,1,0,1,-1,9,125,,0,1,1,1,1,API recovery
+after,native,0,1,0,-1,9,125,,0,1,1,1,1,API recovery
+after,native,0,1,1,-1,9,125,,0,1,1,1,1,API recovery
+after,native,1,1,0,-1,9,125,,0,1,1,1,1,API recovery
+after,native,1,1,1,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,0,0,0,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,0,0,1,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,1,0,0,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,1,0,1,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,0,1,0,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,0,1,1,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,1,1,0,-1,9,125,,0,1,1,1,1,API recovery
+after,compiled,1,1,1,-1,9,125,,0,1,1,1,1,API recovery
