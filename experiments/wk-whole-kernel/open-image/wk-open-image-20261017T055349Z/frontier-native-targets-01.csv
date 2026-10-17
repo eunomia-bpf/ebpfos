@@ -76,6 +76,7 @@ rcu_barrier,8,P
 rw_verify_area,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
+__bitmap_weight,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 bpf_async_cancel_and_free,7,P
@@ -135,7 +136,6 @@ update_curr_dl,6,P
 vm_stat_account,6,P
 __bdi_set_max_ratio,5,P
 __bitmap_clear,5,P
-__bitmap_weight,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -316,7 +316,9 @@ __die_header,3,P
 __e820__range_update,3,P
 __early_ioremap,3,P
 __fd_array_map_delete_elem,3,P
+__find_nth_bit,3,P
 __ftrace_hash_move,3,P
+__get_random_u32_below,3,P
 __graph_entry,3,P
 __kernel_physical_mapping_init,3,P
 __kernfs_remove,3,P
@@ -565,7 +567,6 @@ __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __drain_all_pages,2,P
 __e820__mapped_all,2,P
-__find_nth_bit,2,P
 __find_resource_space,2,P
 __fprop_add_percpu_max,2,P
 __free_ftrace_hash_rcu,2,P
@@ -578,7 +579,6 @@ __futex_pivot_hash,2,P
 __futex_wait,2,P
 __g_next,2,P
 __get_old_timespec32,2,P
-__get_random_u32_below,2,P
 __hrtimer_get_next_event,2,P
 __htab_lru_percpu_map_update_elem,2,P
 __init_extra_mapping,2,P
@@ -746,6 +746,7 @@ cmt_get_event_constraints,2,P
 copy_from_bpfptr,2,P
 copy_page_to_iter_nofault,2,P
 copy_remote_vm_str,2,P
+copy_to_user_nofault,2,P
 cp_statx,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
@@ -955,6 +956,8 @@ kernfs_name_compare,2,P
 kernfs_name_hash,2,P
 kernfs_next_descendant_post,2,P
 kernfs_unlink_open_file,2,P
+kfifo_copy_to_user,2,P
+kfifo_out_copy_r,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
 kobj_ns_drop,2,P
@@ -1393,6 +1396,7 @@ __kmem_cache_shrink,1,P
 __kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
 __memblock_alloc_or_panic,1,P
+__memcpy_flushcache,1,P
 __mod_node_page_state,1,P
 __oom_reap_task_mm,1,P
 __p4_pmu_enable_event,1,P
@@ -1801,11 +1805,13 @@ construct_ioapic_table,1,P
 context_equiv,1,P
 copy_array,1,P
 copy_bootdata,1,P
+copy_compat_iovec_from_user,1,P
 copy_from_bpfptr.9709,1,P
+copy_iovec_from_user,1,P
 copy_map_value,1,P
 copy_mnt_idmap,1,P
 copy_siginfo_from_user,1,P
-copy_to_user_nofault,1,P
+copy_user_flushcache,1,P
 copy_vma,1,P
 core_sys_select,1,P
 cppc_get_reg_val,1,P
@@ -2023,6 +2029,7 @@ existing_page_cb,1,P
 exit_mmap,1,P
 fasync_insert_entry,1,P
 fault_in_kernel_space,1,P
+fault_in_safe_writeable,1,P
 fault_in_writeable,1,P
 fetch_kfunc_meta,1,P
 ffh_cstate_init,1,P
@@ -2362,6 +2369,7 @@ kernfs_test_super,1,P
 kernfs_unlink_sibling,1,P
 kernfs_xattr_get,1,P
 kernfs_xattr_set,1,P
+kfifo_copy_from_user,1,P
 kfree_link,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P

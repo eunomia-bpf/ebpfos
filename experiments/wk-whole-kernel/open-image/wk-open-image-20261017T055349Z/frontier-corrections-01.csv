@@ -3760,3 +3760,14 @@ iov_iter_extract_folioq_pages,15234,native-boundary,native-boundary: outside ori
 iov_iter_extract_xarray_pages,15235,native-boundary: native inline __preempt_count_add in iov_iter_extract_xarray_pages: refused frame: non-sca,native-boundary: outside original function lacks a checked native binding,__xas_next;want_pages_array
 iov_iter_extract_bvecs,15236,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,iov_iter_extract_pages
 iov_iter_alignment,15239,native-boundary,native-boundary: outside original function lacks a checked native binding,iov_iter_alignment_iovec
+iovec_from_user,15246,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,copy_compat_iovec_from_user;copy_iovec_from_user
+fault_in_iov_iter_writeable,15247,native-boundary,native-boundary: outside original function lacks a checked native binding,fault_in_safe_writeable
+copy_page_to_iter_nofault,15250,"native-boundary: native inline __preempt_count_add in copy_page_to_iter_nofault: refused frame: non-scalar,",native-boundary: outside original function lacks a checked native binding,copy_to_user_nofault
+_copy_from_iter_flushcache,15259,native-boundary: native inline __preempt_count_add in _copy_from_iter_flushcache: refused frame: non-scalar,native-boundary: outside original function lacks a checked native binding,__memcpy_flushcache;copy_user_flushcache
+find_random_bit,15266,"native-boundary: native inline variable__ffs in find_random_bit: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,__bitmap_weight;__find_nth_bit;__get_random_u32_below
+memweight,15287,"native-boundary: native inline __arch_hweight32 in memweight: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,__bitmap_weight
+__kfifo_to_user_r,15288,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_copy_to_user
+__kfifo_to_user,15290,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_copy_to_user
+__kfifo_out_r,15292,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_out_copy_r
+__kfifo_out_peek_r,15294,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_out_copy_r
+__kfifo_from_user_r,15304,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_copy_from_user
