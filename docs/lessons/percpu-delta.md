@@ -10,7 +10,11 @@ offset-table/template bindings, and leave all ordinary pointer checks intact.
 Paired KVM admits update_rq_clock and cpu_util as complete programs;
 update_group_capacity retains its earlier write-destination refusal. This is
 two admissions, not an in-place link claim. Retained raw WK logs and both
-actual KVM arms distinguish the source match from its later obligations.
+actual KVM arms distinguish the source match from its later obligations. The subsequent
+[RT entry check](../../experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md)
+links update_rq_clock in place, raising scheduler239→240/827; both normal
+and forced-failure arms restore all343 native entries. cpu_util remains
+at its separate register-entry ABI refusal, despite complete admission.
 
 ## What happened
 

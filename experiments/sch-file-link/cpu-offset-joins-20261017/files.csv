@@ -1,5 +1,5 @@
 source_file,linked_in_place,total
-kernel/sched/core.c,92,331
+kernel/sched/core.c,93,331
 kernel/sched/fair.c,27,87
 kernel/sched/rt.c,5,42
 kernel/sched/deadline.c,17,76

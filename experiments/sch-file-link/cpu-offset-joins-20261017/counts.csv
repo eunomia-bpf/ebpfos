@@ -1,5 +1,5 @@
 metric,value
-scheduler_linked_in_place,239
+scheduler_linked_in_place,240
 scheduler_total,827
 retained_core_fair_units_read,290
 matched_source_roots,3
@@ -7,12 +7,16 @@ new_cpu_selections,5
 paired_complete_graphs,6
 actual_loader_attempts,6
 log_retries,0
-KVM_boots,1
+admission_KVM_boots,1
 KVM_CPUs,4
 KVM_memory_MB,4096
 new_complete_graph_admissions,2
-newly_linked_in_place,0
+newly_linked_in_place,1
 positive_index_cases,6
 refused_index_cases,6
 host_index_pairs,768
 legacy_source_functions,9
+entry_KVM_boots,3
+all_functions_linked_together,343
+entry_byte_observations,7168
+canonical_BusyBox_members,134

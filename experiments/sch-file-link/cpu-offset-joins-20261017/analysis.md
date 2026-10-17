@@ -1,11 +1,13 @@
 # Source CPU selections through offset PHIs
 
-**Scheduler linked in place:239/827, unchanged at this rule checkpoint.**
-Core92/331, fair27/87, rt5/42, deadline17/76;
+**Scheduler linked in place now:240/827 (+1).** The subsequent
+[normal switch and forced-rollback checks](entry-analysis.md) link
+`update_rq_clock`. Core93/331, fair27/87, rt5/42, deadline17/76;
 [all23 file ratios](files.csv). Two complete programs newly admit:
 `update_rq_clock` and `cpu_util`. Their [stable source/object/authority triples](provider-handoff.csv)
-are retained for RT entry preparation. Admission here does not claim a native
-entry switch, original caller execution or per-call cost.
+are retained for RT entry preparation. The paired admission check below was the earlier239-function checkpoint;
+its two admissions alone claimed no entry switch. The follow-up records
+one actual entry link. Individual execution counts and per-call costs remain unmeasured.
 
 This work reads the retained compiled/unlinked `core.c` and `fair.c` units
 directly, without waiting for another WK census. [Cause-first groups and owners](core-fair-classes.csv)
@@ -85,5 +87,6 @@ IR/ELF/authority, controls and actual KVM output are under
 `results/sch-cpu-offset-joins-20261017-14/`. [Counts](counts.csv) and the
 [checked input archive](archives.csv) retain the small extracts. The same
 admission image is retained in `results/sch-callee-closure-20261016-08/image.zip`.
-Owned scratch remains in use for the immediate RT entry preparation; no prior
-provider or borrowed build is removed.
+The subsequent entry preparation and execution inputs are retained separately;
+[entry results](entry-analysis.md) track publication and owned scratch retirement.
+No prior provider or borrowed build is removed.
