@@ -1,0 +1,8 @@
+path,regular_files,allocated_bytes,removed
+.build/wk-whole-kernel/20261017T015712Z,51,223657984,False
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261017T014628Z,2041,1100210176,False
+results/wk-sched-compiler-refresh-20261017T014628Z/sched/compile,4024,16482304,False
+results/wk-sched-compiler-refresh-20261017T014628Z/sched/objects,200,18276352,False
+results/wk-sched-compiler-refresh-20261017T014628Z/sched/units,200,51167232,False
+results/wk-sched-compiler-refresh-20261017T014628Z/sched/extraction,1,8192,False
+results/wk-sched-compiler-refresh-20261017T014628Z/sched/build,40,163840,False
