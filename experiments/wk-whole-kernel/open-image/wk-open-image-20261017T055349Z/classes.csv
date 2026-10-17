@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,857,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,507,U
-native-boundary,488,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",340,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,274,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,868,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,510,U
+native-boundary,491,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",342,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,296,V
 ownership: # must be referenced or trusted,274,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,262,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,267,V
 other: pointer store: destination is not writable,91,V
 unresolved_symbol: unresolved extern or call binding,81,P
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",80,V
 pointer_provenance: # invalid mem access 'scalar',80,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),74,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),76,V
 other: # cannot write into rdonly_untrusted_mem,37,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
 other: # type=scalar expected=fp,30,V
