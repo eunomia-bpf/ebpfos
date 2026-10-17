@@ -1,6 +1,6 @@
 # Published own-body first stops
 
-**10,304 measured /5,625 compiled /2,669 own-body admitted /2,634 complete loads admitted;10,661 pending of20,965.**
+**10,368 measured /5,625 compiled /2,669 own-body admitted /2,634 complete loads admitted;10,597 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
