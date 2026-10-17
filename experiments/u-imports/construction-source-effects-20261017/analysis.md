@@ -135,3 +135,12 @@ regular archive members matched; its pushed SHA was checked again and the
 inventory fsynced before removal. Zero U build trees remain. Current compressed
 compiler/source/paired metadata and fresh KVM evidence remain, with the unchanged
 older32-name source handoff. [Inventory](retirement.csv).
+
+The later [normal-return batch](../field-return-control-20261017/analysis.md)
+retired this already-pushed raw root after checking its complete13 output
+hashes against the later before tables. The current before tables retain that
+metadata exactly. This raw archive and its private-construction KVM transcripts
+are now gone; the committed analysis/CSVs retain the historical observations.
+The unchanged32-name source/authority/differential-summary packet moved to
+`results/u-field-return-control-20261017/previous-live-handoff/`; the later
+report records its exact hashes. No historical execution is newly repeated.

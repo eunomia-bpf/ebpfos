@@ -123,3 +123,10 @@ and differential summary are retained under `previous-live-handoff/`;
 [hashes](retained-handoff.csv), with no new historical execution credit.
 Retire owned scratch and preceding already-pushed raw only after publication,
 with an inventory persisted before deletion.
+
+After29f55e320 reached origin/main, removed the member-checked owned build and
+preceding already-pushed constructor raw root: **3,865 files/226,366,535 logical
+bytes** (235,044,864 allocated). The pushed archive SHA was checked again,
+and inventory persisted before either deletion. Zero U build trees remain;
+current compressed source/tools/metadata/native KVM evidence and the unchanged
+32-name source handoff remain. [Retirement inventory](retirement.csv).
