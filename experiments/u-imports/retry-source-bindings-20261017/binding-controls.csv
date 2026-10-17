@@ -1,0 +1,16 @@
+case,refused,expected,passed
+fixed,False,emitted,True
+before-weak,False,emitted,True
+root-weak,True,unbound_suspended_source_definition,True
+root-linkonce,True,unbound_suspended_source_definition,True
+root-available_externally,True,unbound_suspended_source_definition,True
+middle-weak,True,unbound_suspended_source_definition,True
+middle-linkonce,True,unbound_suspended_source_definition,True
+middle-available_externally,True,unbound_suspended_source_definition,True
+child-weak,True,unbound_suspended_source_definition,True
+child-linkonce,True,unbound_suspended_source_definition,True
+child-available_externally,True,unbound_suspended_source_definition,True
+child-weak_odr,False,emitted,True
+child-linkonce_odr,False,emitted,True
+existing-step-weak,True,unbound_returning_implementation_definition,True
+existing-step-available_externally,True,unbound_returning_implementation_definition,True

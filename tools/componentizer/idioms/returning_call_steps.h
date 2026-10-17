@@ -4,6 +4,7 @@
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/InstIterator.h"
 #include "image_nonnull_arguments.h"
+#include "source_normal_returns.h"
 
 namespace ebpfos::returning_steps {
 struct Child {
@@ -46,7 +47,10 @@ inline bool localMemoryUses(llvm::Value &pointer,
     if (auto *call = dyn_cast<CallBase>(user); call && call->isArgOperand(&operand)) {
       auto *callee = call->getCalledFunction();
       unsigned index = call->getArgOperandNo(&operand);
-      if (callee && !callee->isDeclaration() && index < callee->arg_size() &&
+      if (callee && sourceRetainedDefinition(*callee) &&
+          call->getFunctionType() == callee->getFunctionType() &&
+          call->getCallingConv() == callee->getCallingConv() &&
+          index < callee->arg_size() &&
           callee->hasParamAttribute(index, Attribute::NoCapture) &&
           (!callee->getParamAlign(index) || callee->getParamAlign(index)->value() <= 8) &&
           localMemoryUses(*callee->getArg(index), active)) continue;
@@ -69,6 +73,9 @@ inline Calls lowerCalls(llvm::Function &parent, llvm::Argument &record,
         call && children.count(dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()))) {
       auto *source = cast<Function>(call->getCalledOperand()->stripPointerCasts());
       auto *ordinary = dyn_cast<CallInst>(call);
+      if (!sourceRetainedDefinition(*source)) {
+        result.error = "unbound_suspended_source_definition"; return result;
+      }
       if (call->getFunctionType() != source->getFunctionType()) {
         result.error = "suspended_call_prototype_mismatch"; return result;
       }

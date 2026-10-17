@@ -200,8 +200,22 @@ int main(int argc, char **argv) {
   requested.insert(root);
   DenseMap<Function *, ebpfos::returning_steps::Child> children;
   std::function<void(Function *)> visit = [&](Function *source) {
+    // A selected weak/available-externally body need not be the definition
+    // reached by the original call. Cloning it would bypass native symbol
+    // resolution and can report completion with another definition's result.
+    if (!ebpfos::sourceRetainedDefinition(*source))
+      report_fatal_error("unbound_suspended_source_definition");
     if (children.count(source)) return;
+    if (!active.insert(source).second) report_fatal_error("recursive_suspended_calls");
+    // Reusing a parent does not discharge its selected children's binding
+    // obligations. Inspect the same source closure before either path.
+    for (Instruction &inst : instructions(source))
+      if (auto *call = dyn_cast<CallBase>(&inst))
+        if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()); requested.contains(callee))
+          visit(callee);
     if (Function *existing = module->getFunction((source->getName() + ".step").str())) {
+      if (!ebpfos::sourceRetainedDefinition(*existing))
+        report_fatal_error("unbound_returning_implementation_definition");
       auto *description = existing->getMetadata("ebpfos.returning-steps");
       if (!description || description->getNumOperands() != 4 ||
           cast<MDString>(description->getOperand(0))->getString() != source->getName() ||
@@ -219,13 +233,8 @@ int main(int argc, char **argv) {
       for (unsigned i = 0; i < source->arg_size(); ++i)
         if (existing->getArg(i)->getType() != source->getArg(i)->getType())
           report_fatal_error("unsupported_existing_argument_type");
-      children[source] = {existing, plan}; return;
+      children[source] = {existing, plan}; active.erase(source); return;
     }
-    if (!active.insert(source).second) report_fatal_error("recursive_suspended_calls");
-    for (Instruction &inst : instructions(source))
-      if (auto *call = dyn_cast<CallBase>(&inst))
-        if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()); requested.contains(callee))
-          visit(callee);
     children[source] = emit(source, children, source == root);
     active.erase(source);
   };

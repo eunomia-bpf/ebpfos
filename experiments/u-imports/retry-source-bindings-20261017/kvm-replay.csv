@@ -1,0 +1,3 @@
+arm,completed,pending,entries,result_differences,own_kernel_entries_replaced
+native,2048,,,0,0
+bpf,2048,12688,18832,0,0

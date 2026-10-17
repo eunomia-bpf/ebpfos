@@ -1,5 +1,16 @@
 # Bounded lowering truncated valid Linux I/O
 
+The October17 [returning-source binding repair/CSVs](../../experiments/u-imports/retry-source-bindings-20261017/analysis.md)
+adds a separate completion counterexample:cloning a weak callee bypassed the
+native linker's selected definition. All100 native KVM controls completed
+with a different result. A retained parent alone is insufficient when reuse
+skips its child graph;the first repair's negative control exposed that path.
+Require retained source and forwarding definitions throughout the selected
+graph before emission or reuse. The final2,048 native/BPF fixture pairs match
+and valid BPF bytes remain exact,but real fault/exhaustion/cleanup acceptance
+and new kernel replacements remain0. The compiler rule stays in the existing
+[constant-loop-counts idiom](../idioms/constant-loop-counts.md).
+
 The October17 [loop pointer-origin repair/CSVs](../../experiments/u-imports/loop-pointer-origins-20261017/analysis.md)
 separates the first list-head iteration from later loaded nodes without
 substituting pointers or weakening their stores. LLVM peeling requires

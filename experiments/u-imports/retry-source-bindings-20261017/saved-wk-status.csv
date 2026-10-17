@@ -1,0 +1,4 @@
+function,id,compiled,own_admitted,first_stop,remaining,scope
+pcpu_chunk_refresh_hint,11706,False,False,native-boundary,pcpu_block_update,saved WK readback; no fresh whole-image load
+pcpu_next_md_free_region,11707,True,True,admitted,pcpu_next_md_free_region.bounded.group1,saved WK readback; no fresh whole-image load
+_find_next_bit,15269,True,True,admitted,"__ebpfos_read_64_a8,__ebpfos_read_64_a8.1",saved WK readback; no fresh whole-image load

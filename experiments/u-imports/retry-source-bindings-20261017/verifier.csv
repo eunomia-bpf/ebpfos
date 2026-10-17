@@ -1,0 +1,2 @@
+program,processed,limit,total_states,peak_states,admitted,bpf_cpu,kernel
+three finite returning fixtures,518,1000000,52,52,True,v3,L1 typed-store image; inherited subprogram cap 2048 vs upstream 256

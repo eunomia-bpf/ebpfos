@@ -417,6 +417,16 @@ their callers intact. [Scoped Linux steps and separate-native
 control](../../experiments/u-imports/returning-steps-20261012.md) records those
 limits and the next WK measurement obligation. No verifier budget changes.
 
+[Retained source bindings](../../experiments/u-imports/retry-source-bindings-20261017/analysis.md)
+are required throughout this selected call graph. Cloning a weak definition
+can bypass native symbol resolution and report completion with the wrong
+result. Inspect selected children before both parent emission and reuse;
+existing generated implementations need the same retained definition.
+Local-storage relocation must also inspect retained forwarding definitions
+with the actual call prototype and calling convention. Equivalent ODR bodies
+remain supported. This is a compile-time semantic obligation,not a runtime
+check or a stronger memory contract.
+
 Within selected implementations, `returning_call_steps.h` translates ordinary
 calls to child initialization, polling and result reconstruction. Each call
 site has disjoint child storage. The parent saves the suspended-call phase
