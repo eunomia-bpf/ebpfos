@@ -1,0 +1,5 @@
+archive,triplets,compressed_bytes
+results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz,128,446202
+results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz,128,576183
+results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz,128,507042
+results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz,16,172387

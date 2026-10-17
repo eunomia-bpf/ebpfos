@@ -1,0 +1,342 @@
+function,admitted,own_body_verdict,instruction,normalized_cause,owner,evidence_load_id,evidence_archive
+____fput,False,rejected,9,ownership: # must be referenced or trusted,U,12861,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+___free_pages,True,admitted,,admitted,,12432,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+___slab_alloc,False,rejected,56,pointer_provenance: # invalid mem access 'scalar',V,12612,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+___task_rq_lock,False,rejected,52,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,4296,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__accumulate_pelt_segments,False,rejected,20,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",V,4603,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+__alloc_frozen_pages_noprof,False,rejected,136,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12405,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__anon_vma_prepare,False,rejected,29,ownership: # must be referenced or trusted,U,12191,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__cleanup_sighand,False,rejected,26,ownership: # must be referenced or trusted,U,2735,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__d_alloc,True,admitted,,admitted,,13340,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__d_free,False,rejected,15,ownership: # must be referenced or trusted,U,13300,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__d_instantiate,False,rejected,52,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,13323,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__d_lookup_unhash,False,rejected,23,pointer_provenance: # pointer arithmetic with >>= operator prohibited,V,13330,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__default_send_IPI_dest_field,False,rejected,22,pointer_provenance: # invalid mem access 'scalar',V,2081,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__dentry_kill,False,rejected,79,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13295,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__dequeue_entity,False,rejected,50,other: pointer store: stored value is untrusted or expired,V,4480,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__dequeue_signal,False,rejected,79,memory_bounds: access beyond BTF type bounds,V,3188,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__do_pipe_flags,False,rejected,18,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,13071,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__do_wait,False,rejected,111,other: # is ptr_hlist_node invalid negative access: off=-#,V,2933,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__enqueue_entity,False,rejected,376,btf_prototype: arg## fixed memory cannot erase typed write authority,V,4481,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__fput,False,rejected,20,pointer_provenance: # invalid mem access 'scalar',V,12863,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__fput_deferred,False,rejected,12,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12859,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__free_frozen_pages,False,rejected,30,pointer_provenance: # #-bit pointer arithmetic prohibited,V,12436,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__free_slab,False,rejected,14,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,12607,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__fs_parse,False,rejected,31,other: # type=scalar expected=fp,V,14277,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__get_file_rcu,False,rejected,15,memory_alignment: misaligned access off (#; #)+# size #,V,13544,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__get_pfnblock_flags_mask,False,rejected,28,pointer_provenance: # invalid mem access 'scalar',V,12419,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__get_user_pages,False,rejected,102,other: variable scalar_or_null access var_off=(#; #) disallowed,V,11851,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__handle_irq_event_percpu,False,rejected,18,ownership: # must be referenced or trusted,U,5344,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__hrtimer_get_next_event,False,rejected,35,btf_metadata: pointer store: stored value is not a BTF pointer,V,6331,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__hrtimer_setup,False,rejected,19,pointer_provenance: # invalid mem access '<symbol>',V,6345,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__i8042_command,False,rejected,51,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,19179,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kernel_read,False,rejected,35,pointer_provenance: # invalid mem access 'scalar',V,12820,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kmalloc_cache_node_noprof,False,rejected,39,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,12638,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kmalloc_cache_noprof,False,rejected,36,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,12637,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kmalloc_node_noprof,False,rejected,76,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,12635,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kmalloc_node_track_caller_noprof,False,rejected,78,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,12615,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kmalloc_noprof,False,rejected,72,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,12634,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kmem_cache_free_bulk,False,rejected,25,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12629,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__kvmalloc_node_noprof,False,rejected,109,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,12597,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__legitimize_path,False,rejected,19,ownership: # must be referenced or trusted,U,13105,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__local_bh_enable_ip,True,admitted,,admitted,,2986,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__lookup_mnt,False,rejected,45,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",V,13599,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__lookup_slow,False,rejected,31,ownership: # must be referenced or trusted,U,13121,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__mark_inode_dirty,False,rejected,192,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,14076,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__mmdrop,True,admitted,,admitted,,2706,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__note_gp_changes,True,admitted,,admitted,,5809,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__ns_ref_active_get,False,rejected,11,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,3926,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__ns_ref_active_put,False,rejected,12,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,3925,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__page_cache_release,False,rejected,26,other: # type=scalar expected=fp,V,11142,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__ps2_command,False,rejected,28,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,19218,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__ptrace_may_access,False,rejected,86,ownership: # must be referenced or trusted,U,3121,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__put_anon_vma,False,rejected,14,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,12192,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__put_cred,False,rejected,24,ownership: # must be referenced or trusted,U,3980,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__put_unused_fd,False,rejected,36,other: # cannot write into rdonly_untrusted_mem,V,13535,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__remove_hrtimer,False,rejected,46,other: pointer store: destination is not writable,V,6328,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__resched_curr,False,rejected,37,ownership: # must be referenced or trusted,U,4309,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__sched_balance_update_blocked_averages,False,rejected,43,ownership: # must be referenced or trusted,U,4496,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__sched_fork,True,admitted,,admitted,,4386,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__send_signal_locked,False,rejected,806,ownership: # must be referenced or trusted,U,3165,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__set_current_blocked,False,rejected,19,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3154,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__set_task_blocked,True,admitted,,admitted,,3155,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__set_task_comm,False,rejected,22,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,13019,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__sigqueue_free,False,rejected,14,ownership: # must be referenced or trusted,U,3172,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__split_vma,False,rejected,74,other: kernel function mas_preallocate args## pointer type UNKNOWN  is not supported,V,12361,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__start_dirop,False,rejected,39,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,13155,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__sysvec_apic_timer_interrupt,False,rejected,18,other: pointer store: stored value is untrusted or expired,V,2012,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__sysvec_call_function_single,True,admitted,,admitted,,1902,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__task_pid_nr_ns,False,rejected,42,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,3546,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__tlb_gather_mmu,False,rejected,49,memory_alignment: misaligned access off (#; #)+# size #,V,12102,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__tlb_remove_folio_pages_size,False,rejected,17,pointer_provenance: # bitwise operator |= on pointer prohibited,V,12091,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__traverse_mounts,False,rejected,77,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13114,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__try_to_del_timer_sync,False,rejected,33,btf_prototype: arg## fixed memory cannot erase typed write authority,V,6286,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__uart_start,False,rejected,12,pointer_provenance: # invalid mem access 'scalar',V,18105,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__update_load_avg_blocked_se,False,rejected,55,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",V,4619,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__update_load_avg_cfs_rq,False,rejected,90,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",V,4622,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__update_load_avg_se,False,rejected,88,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",V,4621,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__vm_enough_memory,False,rejected,119,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,11474,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__vm_munmap,False,rejected,47,ownership: # must be referenced or trusted,U,12391,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__vma_start_write,False,rejected,32,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,11896,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__vmap_pages_range_noflush,False,rejected,41,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,12254,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__vmf_anon_prepare,False,rejected,19,ownership: # must be referenced or trusted,U,11961,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__wake_up_bit,False,rejected,36,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,4755,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_arch_prctl,True,admitted,,admitted,,1315,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_clone,False,rejected,44,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,2759,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_close,False,rejected,18,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,V,12798,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_dup2,False,rejected,35,ownership: # must be referenced or trusted,U,13575,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_execve,False,rejected,13,other: # type=scalar expected=fp,V,13034,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_exit_group,True,admitted,,admitted,,2930,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_getppid,False,rejected,24,ownership: # must be referenced or trusted,U,3292,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_mmap,True,admitted,,admitted,,1067,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_mount,False,rejected,19,other: # type=scalar expected=fp,V,13704,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_newfstatat,False,rejected,39,other: # type=scalar expected=fp,V,12991,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_openat,False,rejected,15,other: # type=scalar expected=fp,V,12795,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_rseq,True,admitted,,admitted,,3894,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_sendfile64,False,rejected,40,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,12855,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__x64_sys_symlink,False,rejected,12,other: # type=scalar expected=fp,V,13230,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+__zone_watermark_ok,True,admitted,,admitted,,12410,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_read_lock,True,admitted,,admitted,,5049,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_read_unlock,True,admitted,,admitted,,5044,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_lock,True,admitted,,admitted,,5040,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_lock_irq,True,admitted,,admitted,,5038,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_lock_irqsave,True,admitted,,admitted,,5037,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_trylock,True,admitted,,admitted,,5036,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_unlock,True,admitted,,admitted,,5034,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_unlock_irq,True,admitted,,admitted,,5032,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_spin_unlock_irqrestore,True,admitted,,admitted,,5031,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_write_lock_irq,True,admitted,,admitted,,5028,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+_raw_write_unlock_irq,True,admitted,,admitted,,5022,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+account_process_tick,True,admitted,,admitted,,4679,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+account_system_time,True,admitted,,admitted,,4675,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+acct_arg_size,False,rejected,26,ownership: # must be referenced or trusted,U,13008,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+activate_task,False,rejected,28,ownership: # must be referenced or trusted,U,4303,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+add_interrupt_randomness,False,rejected,34,btf_prototype: arg## fixed memory cannot erase typed write authority,V,18379,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+add_wait_queue,False,rejected,73,other: pointer store: destination is not writable,V,4820,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_bprm,False,rejected,27,ownership: # must be referenced or trusted,U,13027,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_empty_file,False,rejected,39,ownership: # must be referenced or trusted,U,12874,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_fd,False,rejected,24,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13532,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_from_pcs,False,rejected,27,pointer_provenance: # invalid mem access 'scalar',V,12611,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_inode,False,rejected,39,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,13422,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_new_pud,False,rejected,39,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,12121,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_pid,False,rejected,66,ownership: # must be referenced or trusted,U,3557,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+alloc_pipe_info,False,rejected,16,other: pointer store: destination is not writable,V,13055,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+anon_pipe_read,False,rejected,28,other: # cannot write into rdonly_untrusted_mem,V,13059,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+anon_pipe_write,False,rejected,27,other: # cannot write into rdonly_untrusted_mem,V,13060,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+anon_vma_clone,False,rejected,52,ownership: # must be referenced or trusted,U,12193,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+anon_vma_fork,False,rejected,32,ownership: # must be referenced or trusted,U,12194,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+anon_vma_interval_tree_insert,False,rejected,27,memory_bounds: access beyond BTF type bounds,V,11810,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+anon_vma_interval_tree_remove,False,rejected,46,other: pointer store: stored value is untrusted or expired,V,11812,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+apic_ack_edge,False,rejected,9,pointer_provenance: # invalid mem access 'scalar',V,2134,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+apic_ack_irq,True,admitted,,admitted,,2142,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+arch_align_stack,True,admitted,,admitted,,1312,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+arch_cpu_idle_exit,True,admitted,,admitted,,4550,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+arch_do_signal_or_restart,False,rejected,19,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,750,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+arch_pick_mmap_layout,True,admitted,,admitted,,2466,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+arch_scale_freq_tick,True,admitted,,admitted,,1648,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+arch_setup_new_exec,True,admitted,,admitted,,1296,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+arch_uprobe_clear_state,False,rejected,30,other: # cannot write into rdonly_untrusted_mem,V,2293,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+atime_needs_update,True,admitted,,admitted,,13410,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+attach_entity_load_avg,False,rejected,96,memory_bounds: access beyond BTF type bounds,V,4484,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+autoremove_wake_function,False,rejected,18,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,4798,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+avg_vruntime,True,admitted,,admitted,,4442,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+begin_new_exec,False,rejected,37,memory_bounds: access beyond BTF type bounds,V,13014,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+blake2s_update,False,rejected,122,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",V,15410,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+bprm_execve,False,rejected,16,other: pointer store: destination is not writable,V,13031,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+bprm_stack_limits,True,admitted,,admitted,,13029,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+calc_global_load,True,admitted,,admitted,,4877,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+calc_global_load_tick,True,admitted,,admitted,,4878,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+calc_wheel_index,True,admitted,,admitted,,6294,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+calculate_sigpending,False,rejected,8,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3191,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+call_function_single_prep_ipi,False,rejected,19,other: pointer store: destination is not writable,V,4377,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+call_rcu,False,rejected,16,btf_metadata: pointer store: stored value is not a BTF pointer,V,5802,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+can_vma_merge_left,True,admitted,,admitted,,12347,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+can_vma_merge_right,True,admitted,,admitted,,12348,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+cap_mmap_addr,False,rejected,21,ownership: # must be referenced or trusted,U,15054,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+cap_task_prctl,False,rejected,78,ownership: # must be referenced or trusted,U,15052,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+chacha_block_generic,True,admitted,,admitted,,15419,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+chacha_permute,True,admitted,,admitted,,15418,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+change_protection,False,rejected,120,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,12107,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+check_brk_limits,False,rejected,16,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,12052,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+check_vma_flags,True,admitted,,admitted,,11853,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+choose_idle_cpu,True,admitted,,admitted,,4493,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+chrdev_open,False,rejected,94,ownership: # must be referenced or trusted,U,12966,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+clear_inode,True,admitted,,admitted,,13437,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+clockevents_program_event,True,admitted,,admitted,,6559,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+commit_creds,False,rejected,19,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,3985,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+commit_merge,False,rejected,37,other: pointer store: destination is not writable,V,12350,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_creds,False,rejected,32,other: pointer store: destination is not writable,V,3989,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_files,False,rejected,29,other: pointer store: destination is not writable,V,2740,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_from_kernel_nofault_allowed,True,admitted,,admitted,,2537,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_fs,False,rejected,22,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,2741,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_fs_struct,False,rejected,11,ownership: # must be referenced or trusted,U,14197,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_mm,False,rejected,36,other: pointer store: destination is not writable,V,2744,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_namespaces,False,rejected,61,other: pointer store: destination is not writable,V,3897,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_oom_score_adj,False,rejected,34,other: pointer store: destination is not writable,V,2747,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_page_range,False,rejected,117,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,11989,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_sighand,False,rejected,32,other: pointer store: destination is not writable,V,2742,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_signal,False,rejected,17,ownership: # must be referenced or trusted,U,2743,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+copy_string_kernel,False,rejected,20,other: # type=scalar expected=fp,V,13012,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+count_mounts,True,admitted,,admitted,,13674,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+cpu_util,False,rejected,45,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,4495,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+cputime_adjust,False,rejected,18,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,4530,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+create_init_stack_vma,False,rejected,200,"other: # is ptr___btf_global_storage_6266 invalid variable offset: off=#, var_off=(#; #)",V,12395,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+create_pipe_files,False,rejected,17,ownership: # must be referenced or trusted,U,13057,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+crng_make_state,False,rejected,39,other: kernel function __ebpfos_native_abi_extract_entropy args## pointer type UNKNOWN  is not su,V,18372,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+current_save_fsgs,True,admitted,,admitted,,734,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+current_time,True,admitted,,admitted,,13410,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_add,False,rejected,45,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,13365,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_alloc,False,rejected,12,btf_prototype: arg## fixed memory cannot erase typed write authority,V,13360,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_alloc_parallel,False,rejected,18,btf_prototype: arg## fixed memory cannot erase typed write authority,V,13357,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_find_any_alias,False,rejected,8,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,13339,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_flags_for_inode,True,admitted,,admitted,,13324,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_instantiate,False,rejected,40,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,13322,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_invalidate,False,rejected,10,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,13350,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_lookup,False,rejected,35,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,13348,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_lru_add,True,admitted,,admitted,,13318,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_lru_del,True,admitted,,admitted,,13296,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_make_persistent,False,rejected,39,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,13346,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_op_flags,True,admitted,,admitted,,13311,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_path,False,rejected,19,offset_bounds: value -# makes mem pointer be out of bounds,V,14187,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_same_name,False,rejected,25,pointer_provenance: # invalid mem access 'scalar',V,13332,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+d_set_mounted,False,rejected,24,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13374,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+deactivate_super,True,admitted,,admitted,,12925,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+default_send_IPI_single_phys,True,admitted,,admitted,,2082,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+delayed_put_pid,False,rejected,9,ownership: # must be referenced or trusted,U,3555,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+delayed_put_task_struct,False,rejected,31,other: arg1 expected pointer to func,V,2919,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+delayed_uprobe_remove,False,rejected,42,memory_bounds: access beyond BTF type bounds,V,10727,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dentry_free,False,rejected,16,memory_alignment: misaligned access off (#; #)+# size #,V,13294,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dentry_needs_remove_privs,False,rejected,36,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,13431,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dentry_unlink_inode,False,rejected,32,other: # cannot write into rdonly_untrusted_mem,V,13298,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dequeue_entities,False,rejected,254,ownership: # must be referenced or trusted,U,4490,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dequeue_signal,False,rejected,32,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,3187,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dequeue_task_fair,True,admitted,,admitted,,4452,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+destroy_inode,False,rejected,42,other: pointer store: destination is not writable,V,13439,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+detach_if_pending,False,rejected,51,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",V,6288,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+detach_task_ctx_data,False,rejected,28,other: pointer store: destination is not writable,V,10411,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+devtmpfs_get_tree,False,rejected,25,ownership: # must be referenced or trusted,U,19103,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+devtmpfs_init_fs_context,True,admitted,,admitted,,19107,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+direct_file_splice_eof,False,rejected,8,pointer_provenance: # invalid mem access 'scalar',V,14131,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+direct_splice_actor,False,rejected,12,pointer_provenance: # invalid mem access 'scalar',V,14137,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+disassociate_ctty,False,rejected,92,ownership: # must be referenced or trusted,U,17793,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dl_server_start,False,rejected,33,ownership: # must be referenced or trusted,U,4687,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+dl_server_update_idle,False,rejected,24,ownership: # must be referenced or trusted,U,4685,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+do_close_on_exec,False,rejected,32,other: # cannot write into rdonly_untrusted_mem,V,13562,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_dec_rlimit_put_ucounts,False,rejected,22,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",V,4088,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_dup2,False,rejected,247,other: # cannot write into rdonly_untrusted_mem,V,13571,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_file_open,False,rejected,75,btf_metadata: pointer store: stored value is not a BTF pointer,V,13211,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_group_exit,False,rejected,24,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,2929,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_mmap,False,rejected,180,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12056,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_mprotect_pkey,False,rejected,53,ownership: # must be referenced or trusted,U,12114,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_notify_parent,False,rejected,25,ownership: # must be referenced or trusted,U,3216,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_output_char,False,rejected,35,"other: # is ptr___btf_global_storage_13508 invalid variable offset: off=#, var_off=(#; #)",V,17649,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_prlimit,False,rejected,70,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3313,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_sendfile,False,rejected,31,pointer_provenance: # invalid mem access 'scalar',V,12854,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_sigaction,False,rejected,33,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3253,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_sigaltstack,False,rejected,68,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3255,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_splice_read,False,rejected,37,pointer_provenance: # invalid mem access 'scalar',V,14125,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_truncate,True,admitted,,admitted,,12741,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+do_vmi_align_munmap,False,rejected,99,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12357,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+down_read,False,rejected,36,pointer_provenance: # invalid mem access '<symbol>',V,5006,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+down_read_killable,False,rejected,36,pointer_provenance: # invalid mem access '<symbol>',V,5003,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+down_read_trylock,False,rejected,63,pointer_provenance: # bitwise operator |= on pointer prohibited,V,5002,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+down_write,True,admitted,,admitted,,5001,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+down_write_killable,True,admitted,,admitted,,4996,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+downgrade_write,False,rejected,36,pointer_provenance: # invalid mem access '<symbol>',V,4994,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+dput,True,admitted,,admitted,,13315,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+dput_to_list,True,admitted,,admitted,,13370,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+dup_mm_exe_file,False,rejected,82,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,2720,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+dup_mmap,False,rejected,162,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,12087,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+dup_user_cpus_ptr,False,rejected,25,ownership: # must be referenced or trusted,U,4370,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+end_creating_path,False,rejected,17,ownership: # must be referenced or trusted,U,13190,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+end_dirop,False,rejected,16,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13133,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+enqueue_task_fair,False,rejected,79,ownership: # must be referenced or trusted,U,4451,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+enqueue_timer,False,rejected,31,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",V,6295,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+entity_lag,True,admitted,,admitted,,4479,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+evict,False,rejected,53,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13436,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exact_lock,True,admitted,,admitted,,12954,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exact_match,True,admitted,,admitted,,12953,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exec_mmap,False,rejected,34,ownership: # must be referenced or trusted,U,13016,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exec_task_namespaces,False,rejected,33,ownership: # must be referenced or trusted,U,3905,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_files,False,rejected,32,ownership: # must be referenced or trusted,U,13558,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_fs,False,rejected,16,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,14202,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_mmap,False,rejected,81,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12073,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_robust_list,False,rejected,71,other: # type=scalar expected=fp,V,6636,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_signals,False,rejected,34,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3229,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_tasks_rcu_finish,False,rejected,17,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,5720,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+exit_tasks_rcu_start,False,rejected,36,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,5719,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+expand_downwards,False,rejected,55,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",V,12389,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+expand_files,False,rejected,58,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,13537,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+f_dupfd,False,rejected,43,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,13578,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fast_mix,True,admitted,,admitted,,18380,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fault_in_kernel_space,True,admitted,,admitted,,2418,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fc_mount,False,rejected,19,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13593,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fd_install,False,rejected,50,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,13533,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fdget,False,rejected,37,pointer_provenance: # invalid mem access 'scalar',V,13550,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fdget_pos,False,rejected,12,pointer_provenance: # invalid mem access 'scalar',V,13566,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fdget_raw,False,rejected,36,ownership: # must be referenced or trusted,U,13564,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+file_close_fd,False,rejected,15,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13561,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+file_close_fd_locked,False,rejected,23,other: # cannot write into rdonly_untrusted_mem,V,13552,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+file_f_owner_release,False,rejected,7,pointer_provenance: # invalid mem access 'scalar',V,13249,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+file_init_path,False,rejected,66,pointer_provenance: # invalid mem access 'scalar',V,12870,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+file_tty_write,False,rejected,9,pointer_provenance: # invalid mem access 'scalar',V,17571,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+filemap_get_entry,False,rejected,42,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,10844,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+filemap_map_pages,False,rejected,67,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,10868,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+filename_lookup,False,rejected,80,btf_metadata: pointer store: stored value is not a BTF pointer,V,13126,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+filename_symlinkat,False,rejected,23,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,13228,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finalize_exec,False,rejected,21,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,13011,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+find_extend_vma_locked,False,rejected,37,pointer_provenance: # invalid mem access '<symbol>',V,12065,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+find_filesystem,False,rejected,38,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,13581,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+find_mergeable_anon_vma,False,rejected,41,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12377,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+find_task_by_pid_ns,False,rejected,18,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,3565,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finish_dput,False,rejected,115,btf_prototype: arg## fixed memory cannot erase typed write authority,V,13317,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finish_fault,False,rejected,37,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,11965,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finish_rcuwait,True,admitted,,admitted,,5701,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finish_swait,False,rejected,33,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,4804,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finish_task_switch,False,rejected,147,ownership: # must be referenced or trusted,U,4329,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+finish_wait,False,rejected,33,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,4789,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+flush_sigqueue,False,rejected,18,other: pointer store: destination is not writable,V,3186,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+flush_sigqueue_mask,False,rejected,25,pointer_provenance: # invalid mem access 'scalar',V,3166,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+flush_smp_call_function_queue,True,admitted,,admitted,,6729,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+flush_thread,False,rejected,9,ownership: # must be referenced or trusted,U,1292,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+flush_tlb_batched_pending,True,admitted,,admitted,,12202,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+flush_tlb_one_user,True,admitted,,admitted,,2517,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folio_activate,False,rejected,21,btf_prototype: arg## fixed memory cannot erase typed write authority,V,11144,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folio_add_file_rmap_ptes,False,rejected,56,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,12213,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folio_add_lru_vma,False,rejected,107,ownership: # must be referenced or trusted,U,11163,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folio_add_new_anon_rmap,False,rejected,90,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,12212,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folio_mark_accessed,False,rejected,66,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",V,11143,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folio_remove_rmap_ptes,False,rejected,70,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,12216,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+folios_put_refs,False,rejected,46,other: pointer store: destination is not writable,V,11141,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fpregs_mark_activate,False,rejected,15,memory_bounds: access beyond BTF type bounds,V,1359,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fpstate_reset,True,admitted,,admitted,,1350,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fpu_clone,False,rejected,18,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1351,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fpu_flush_thread,False,rejected,9,memory_bounds: access beyond BTF type bounds,V,1360,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fput,False,rejected,48,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12858,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fput_close,False,rejected,58,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12881,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+fput_close_sync,False,rejected,58,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,12880,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_bprm,False,rejected,20,other: pointer store: destination is not writable,V,13032,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_frozen_page_commit,False,rejected,59,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,12441,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_fs_struct,False,rejected,20,ownership: # must be referenced or trusted,U,14198,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_inode_nonrcu,False,rejected,33,ownership: # must be referenced or trusted,U,13472,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_pgtables,False,rejected,52,ownership: # must be referenced or trusted,U,11987,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_pid,False,rejected,14,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,3554,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_slab,False,rejected,18,global_linkage: callback function not static,V,12605,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_tail_page_prepare,False,rejected,24,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,12439,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_uid,False,rejected,13,ownership: # must be referenced or trusted,U,3134,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+free_unref_folios,False,rejected,40,pointer_provenance: # #-bit pointer arithmetic prohibited,V,12479,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+futex_cleanup,True,admitted,,admitted,,6633,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+futex_cleanup_begin,True,admitted,,admitted,,6633,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+futex_exec_release,True,admitted,,admitted,,6633,results/wk-busybox-open-scope-20261016T235158Z/kvm/2.tar.gz
+init_dl_entity,False,rejected,18,other: arg1 expected pointer to func,V,4699,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+is_mergeable_anon_vma,True,admitted,,admitted,,12347,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+ktime_expiry_to_cycles,True,admitted,,admitted,,6559,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+ktime_get_coarse_real_ts64_mg,True,admitted,,admitted,,13410,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+place_entity,True,admitted,,admitted,,4510,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+post_init_entity_util_avg,True,admitted,,admitted,,4450,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+rcu_accelerate_cbs,True,admitted,,admitted,,5809,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+rcu_segcblist_accelerate,False,rejected,204,btf_metadata: pointer store: stored value is not a BTF pointer,V,5809,results/wk-busybox-open-scope-20261016T235158Z/kvm/0.tar.gz
+sched_use_asym_prio,True,admitted,,admitted,,4499,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+timestamp_truncate,True,admitted,,admitted,,13410,results/wk-busybox-open-scope-20261016T235158Z/kvm/1.tar.gz
+update_deadline,True,admitted,,admitted,,4477,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz
+vruntime_eligible,True,admitted,,admitted,,4444,results/wk-busybox-open-scope-20261016T235158Z/kvm/cached.tar.gz

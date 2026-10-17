@@ -1,0 +1,56 @@
+normalized_cause,functions,owners
+ownership: # must be referenced or trusted,52,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,V
+pointer_provenance: # invalid mem access 'scalar',19,V
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",17,V
+other: pointer store: destination is not writable,17,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,9,U
+other: # type=scalar expected=fp,9,V
+other: # cannot write into rdonly_untrusted_mem,8,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,7,V
+memory_bounds: access beyond BTF type bounds,7,V
+"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",6,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,6,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,6,V
+btf_metadata: pointer store: stored value is not a BTF pointer,5,V
+pointer_provenance: # invalid mem access '<symbol>',5,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),4,V
+"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",4,V
+memory_alignment: misaligned access off (#; #)+# size #,3,V
+"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",3,V
+other: pointer store: stored value is untrusted or expired,3,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",2,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,2,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
+"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",2,V
+"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",2,V
+"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",2,V
+other: arg1 expected pointer to func,2,V
+pointer_provenance: # #-bit pointer arithmetic prohibited,2,V
+pointer_provenance: # bitwise operator |= on pointer prohibited,2,V
+global_linkage: callback function not static,1,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1,V
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,V
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
+offset_bounds: value -# makes mem pointer be out of bounds,1,V
+"other: # is ptr___btf_global_storage_13508 invalid variable offset: off=#, var_off=(#; #)",1,V
+"other: # is ptr___btf_global_storage_6266 invalid variable offset: off=#, var_off=(#; #)",1,V
+"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",1,V
+"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",1,V
+"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",1,V
+other: # is ptr_hlist_node invalid negative access: off=-#,1,V
+"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",1,V
+"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",1,V
+other: kernel function __ebpfos_native_abi_extract_entropy args## pointer type UNKNOWN  is not su,1,V
+other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function mas_preallocate args## pointer type UNKNOWN  is not supported,1,V
+other: variable scalar_or_null access var_off=(#; #) disallowed,1,V
+"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V
+pointer_provenance: # pointer arithmetic with >>= operator prohibited,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),1,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),1,V
+inline assembly,0,no named rejection in this partial set
+unimplemented opcode,0,no named rejection in this partial set
+dependency not compiled,0,no named rejection in this partial set

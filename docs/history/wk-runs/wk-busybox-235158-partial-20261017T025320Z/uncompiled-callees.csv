@@ -1,0 +1,63 @@
+callee,functions,state,compiler_cause,owner,examples
+console_trylock,900,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['____fput', '___free_pages', '___slab_alloc']"
+console_unlock,900,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['____fput', '___free_pages', '___slab_alloc']"
+do_oops_enter_exit,900,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['____fput', '___free_pages', '___slab_alloc']"
+nbcon_get_cpu_emergency_nesting,900,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['____fput', '___free_pages', '___slab_alloc']"
+kernfs_free_rcu,10,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kernfs_dop_revalidate']"
+stashed_dentry_prune,10,not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,"['__resched_curr', '__smp_call_single_queue', 'attach_recursive_mnt']"
+___d_drop,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__ebpfos_callback_191,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__ebpfos_callback_192,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__filename_parentat,9,not compiled,codegen: unsupported argument ABI,V,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__flush_smp_call_function_queue,9,not compiled,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__pmd_alloc,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__pud_alloc,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+__vmalloc_node_range_noprof,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+alloc_vfsmnt,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+copy_process,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+copy_splice_read,9,not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+do_idle,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+do_pagemap_cmd,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+environ_read,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+filename_create,9,not compiled,codegen: unsupported argument ABI,V,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+find_vmap_area,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+flush_tlb_mm_range,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+free_pages,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+free_percpu,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+kernel_clone,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+kernel_fpu_begin_mask,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+kfree,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+kmem_cache_free,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+mm_get_unmapped_area_vmflags,9,not compiled,codegen: unsupported argument ABI,V,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+mounts_poll,9,not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+native_kick_ap,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+native_smp_prepare_cpus,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+pagemap_read,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+path_mount,9,not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+pcpu_alloc_noprof,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+proc_pid_cmdline_read,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+proc_pid_instantiate,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+proc_pid_readlink,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+proc_pid_wchan,9,not compiled,codegen: BPF stack limit exceeded,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+proc_single_show,9,not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+proc_task_readdir,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+procfs_procmap_ioctl,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+simple_read_from_buffer,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+switch_mm_irqs_off,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+tsc_verify_tsc_adjust,9,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['__resched_curr', '__smp_call_single_queue', 'kick_process']"
+alps_process_packet_ss4_v2,4,not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,"['ps2pp_detect', 'psmouse_apply_defaults', 'psmouse_try_protocol']"
+alps_process_packet_v7,4,not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,"['ps2pp_detect', 'psmouse_apply_defaults', 'psmouse_try_protocol']"
+synaptics_init_ps2,4,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,"['ps2pp_detect', 'psmouse_apply_defaults', 'psmouse_try_protocol']"
+pipe_poll,3,not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,"['create_pipe_files', 'do_sendfile', 'shmem_get_inode']"
+__create_xol_area,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['uprobe_copy_process']
+__ebpfos_callback_43,1,not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,['unwind_deferred_task_exit']
+blake2s_compress_avx512,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['blake2s_compress']
+blake2s_compress_ssse3,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['blake2s_compress']
+devkmsg_poll,1,not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,['memory_open']
+devkmsg_read,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['memory_open']
+random_ioctl,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['memory_open']
+random_poll,1,not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,['memory_open']
+read_zero,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['memory_open']
+shmem_rename2,1,not compiled,codegen: unsupported argument ABI,V,['shmem_get_inode']
+vdso_fault,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['map_vdso']
+vvar_fault,1,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,['map_vdso']

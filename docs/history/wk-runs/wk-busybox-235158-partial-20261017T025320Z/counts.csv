@@ -1,0 +1,13 @@
+metric,value
+roots,1012
+compiled_roots,929
+available_load_triplets,400
+named_roots,341
+own_admitted_lower_bound,86
+named_rejected_provisional,255
+closure_complete,pending
+newly_admitted_partial,0
+advanced_phase_partial,3
+regressed_partial,0
+full_cohort_complete,False
+new_links,0

@@ -1,0 +1,342 @@
+function,movement,previous_phase,previous_cause,previous_instruction,previous_function,current_phase,current_cause,current_instruction,current_function
+____fput,unchanged first stop,own_body,ownership: # must be referenced or trusted,9,____fput,own_body,ownership: # must be referenced or trusted,9,____fput
+___free_pages,unchanged first stop,admitted,admitted,,___free_pages,admitted,admitted,,___free_pages
+___slab_alloc,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',56,___slab_alloc,own_body,pointer_provenance: # invalid mem access 'scalar',56,___slab_alloc
+___task_rq_lock,unchanged first stop,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,___task_rq_lock,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,___task_rq_lock
+__accumulate_pelt_segments,unchanged first stop,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",20,__accumulate_pelt_segments,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",20,__accumulate_pelt_segments
+__alloc_frozen_pages_noprof,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,136,__alloc_frozen_pages_noprof,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,136,__alloc_frozen_pages_noprof
+__anon_vma_prepare,unchanged first stop,own_body,ownership: # must be referenced or trusted,29,__anon_vma_prepare,own_body,ownership: # must be referenced or trusted,29,__anon_vma_prepare
+__cleanup_sighand,unchanged first stop,own_body,ownership: # must be referenced or trusted,26,__cleanup_sighand,own_body,ownership: # must be referenced or trusted,26,__cleanup_sighand
+__d_alloc,unchanged first stop,admitted,admitted,,__d_alloc,admitted,admitted,,__d_alloc
+__d_free,unchanged first stop,own_body,ownership: # must be referenced or trusted,15,__d_free,own_body,ownership: # must be referenced or trusted,15,__d_free
+__d_instantiate,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,52,__d_instantiate,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,52,__d_instantiate
+__d_lookup_unhash,unchanged first stop,own_body,pointer_provenance: # pointer arithmetic with >>= operator prohibited,23,__d_lookup_unhash,own_body,pointer_provenance: # pointer arithmetic with >>= operator prohibited,23,__d_lookup_unhash
+__default_send_IPI_dest_field,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',22,__default_send_IPI_dest_field,own_body,pointer_provenance: # invalid mem access 'scalar',22,__default_send_IPI_dest_field
+__dentry_kill,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",79,__dentry_kill,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",79,__dentry_kill
+__dequeue_entity,unchanged first stop,own_body,other: pointer store: stored value is untrusted or expired,50,__dequeue_entity,own_body,other: pointer store: stored value is untrusted or expired,50,__dequeue_entity
+__dequeue_signal,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,79,__dequeue_signal,own_body,memory_bounds: access beyond BTF type bounds,79,__dequeue_signal
+__do_pipe_flags,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,__do_pipe_flags,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,__do_pipe_flags
+__do_wait,unchanged first stop,own_body,other: # is ptr_hlist_node invalid negative access: off=-#,111,__do_wait,own_body,other: # is ptr_hlist_node invalid negative access: off=-#,111,__do_wait
+__enqueue_entity,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,376,__enqueue_entity,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,376,__enqueue_entity
+__fput,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',20,__fput,own_body,pointer_provenance: # invalid mem access 'scalar',20,__fput
+__fput_deferred,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,__fput_deferred,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,__fput_deferred
+__free_frozen_pages,unchanged first stop,own_body,pointer_provenance: # #-bit pointer arithmetic prohibited,30,__free_frozen_pages,own_body,pointer_provenance: # #-bit pointer arithmetic prohibited,30,__free_frozen_pages
+__free_slab,unchanged first stop,own_body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",14,__free_slab,own_body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",14,__free_slab
+__fs_parse,unchanged first stop,own_body,other: # type=scalar expected=fp,31,__fs_parse,own_body,other: # type=scalar expected=fp,31,__fs_parse
+__get_file_rcu,unchanged first stop,own_body,memory_alignment: misaligned access off (#; #)+# size #,15,__get_file_rcu,own_body,memory_alignment: misaligned access off (#; #)+# size #,15,__get_file_rcu
+__get_pfnblock_flags_mask,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',28,__get_pfnblock_flags_mask,own_body,pointer_provenance: # invalid mem access 'scalar',28,__get_pfnblock_flags_mask
+__get_user_pages,unchanged first stop,own_body,other: variable scalar_or_null access var_off=(#; #) disallowed,102,__get_user_pages,own_body,other: variable scalar_or_null access var_off=(#; #) disallowed,102,__get_user_pages
+__handle_irq_event_percpu,unchanged first stop,own_body,ownership: # must be referenced or trusted,18,__handle_irq_event_percpu,own_body,ownership: # must be referenced or trusted,18,__handle_irq_event_percpu
+__hrtimer_get_next_event,unchanged first stop,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,35,__hrtimer_get_next_event,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,35,__hrtimer_get_next_event
+__hrtimer_setup,unchanged first stop,own_body,pointer_provenance: # invalid mem access '<symbol>',19,__hrtimer_setup,own_body,pointer_provenance: # invalid mem access '<symbol>',19,__hrtimer_setup
+__i8042_command,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,51,__i8042_command,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,51,__i8042_command
+__kernel_read,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',35,__kernel_read,own_body,pointer_provenance: # invalid mem access 'scalar',35,__kernel_read
+__kmalloc_cache_node_noprof,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,39,__kmalloc_cache_node_noprof,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,39,__kmalloc_cache_node_noprof
+__kmalloc_cache_noprof,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,__kmalloc_cache_noprof,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,__kmalloc_cache_noprof
+__kmalloc_node_noprof,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,76,__kmalloc_node_noprof,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,76,__kmalloc_node_noprof
+__kmalloc_node_track_caller_noprof,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,78,__kmalloc_node_track_caller_noprof,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,78,__kmalloc_node_track_caller_noprof
+__kmalloc_noprof,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,72,__kmalloc_noprof,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,72,__kmalloc_noprof
+__kmem_cache_free_bulk,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,__kmem_cache_free_bulk,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,__kmem_cache_free_bulk
+__kvmalloc_node_noprof,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,109,__kvmalloc_node_noprof,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,109,__kvmalloc_node_noprof
+__legitimize_path,unchanged first stop,own_body,ownership: # must be referenced or trusted,19,__legitimize_path,own_body,ownership: # must be referenced or trusted,19,__legitimize_path
+__local_bh_enable_ip,unchanged first stop,admitted,admitted,,__local_bh_enable_ip,admitted,admitted,,__local_bh_enable_ip
+__lookup_mnt,unchanged first stop,own_body,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",45,__lookup_mnt,own_body,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",45,__lookup_mnt
+__lookup_slow,unchanged first stop,own_body,ownership: # must be referenced or trusted,31,__lookup_slow,own_body,ownership: # must be referenced or trusted,31,__lookup_slow
+__mark_inode_dirty,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",192,__mark_inode_dirty,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",192,__mark_inode_dirty
+__mmdrop,unchanged first stop,admitted,admitted,,__mmdrop,admitted,admitted,,__mmdrop
+__note_gp_changes,unchanged first stop,admitted,admitted,,__note_gp_changes,admitted,admitted,,__note_gp_changes
+__ns_ref_active_get,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,__ns_ref_active_get,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,__ns_ref_active_get
+__ns_ref_active_put,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,__ns_ref_active_put,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,__ns_ref_active_put
+__page_cache_release,unchanged first stop,own_body,other: # type=scalar expected=fp,26,__page_cache_release,own_body,other: # type=scalar expected=fp,26,__page_cache_release
+__ps2_command,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",28,__ps2_command,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",28,__ps2_command
+__ptrace_may_access,unchanged first stop,own_body,ownership: # must be referenced or trusted,86,__ptrace_may_access,own_body,ownership: # must be referenced or trusted,86,__ptrace_may_access
+__put_anon_vma,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",14,__put_anon_vma,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",14,__put_anon_vma
+__put_cred,unchanged first stop,own_body,ownership: # must be referenced or trusted,24,__put_cred,own_body,ownership: # must be referenced or trusted,24,__put_cred
+__put_unused_fd,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,36,__put_unused_fd,own_body,other: # cannot write into rdonly_untrusted_mem,36,__put_unused_fd
+__remove_hrtimer,unchanged first stop,own_body,other: pointer store: destination is not writable,46,__remove_hrtimer,own_body,other: pointer store: destination is not writable,46,__remove_hrtimer
+__resched_curr,unchanged first stop,own_body,ownership: # must be referenced or trusted,37,__resched_curr,own_body,ownership: # must be referenced or trusted,37,__resched_curr
+__sched_balance_update_blocked_averages,unchanged first stop,own_body,ownership: # must be referenced or trusted,43,__sched_balance_update_blocked_averages,own_body,ownership: # must be referenced or trusted,43,__sched_balance_update_blocked_averages
+__sched_fork,unchanged first stop,admitted,admitted,,__sched_fork,admitted,admitted,,__sched_fork
+__send_signal_locked,unchanged first stop,own_body,ownership: # must be referenced or trusted,806,__send_signal_locked,own_body,ownership: # must be referenced or trusted,806,__send_signal_locked
+__set_current_blocked,unchanged first stop,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",19,__set_current_blocked,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",19,__set_current_blocked
+__set_task_blocked,unchanged first stop,admitted,admitted,,__set_task_blocked,admitted,admitted,,__set_task_blocked
+__set_task_comm,unchanged first stop,own_body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",22,__set_task_comm,own_body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",22,__set_task_comm
+__sigqueue_free,unchanged first stop,own_body,ownership: # must be referenced or trusted,14,__sigqueue_free,own_body,ownership: # must be referenced or trusted,14,__sigqueue_free
+__split_vma,unchanged first stop,own_body,other: kernel function mas_preallocate args## pointer type UNKNOWN  is not supported,74,__split_vma,own_body,other: kernel function mas_preallocate args## pointer type UNKNOWN  is not supported,74,__split_vma
+__start_dirop,unchanged first stop,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),39,__start_dirop,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),39,__start_dirop
+__sysvec_apic_timer_interrupt,unchanged first stop,own_body,other: pointer store: stored value is untrusted or expired,18,__sysvec_apic_timer_interrupt,own_body,other: pointer store: stored value is untrusted or expired,18,__sysvec_apic_timer_interrupt
+__sysvec_call_function_single,unchanged first stop,admitted,admitted,,__sysvec_call_function_single,admitted,admitted,,__sysvec_call_function_single
+__task_pid_nr_ns,unchanged first stop,own_body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",42,__task_pid_nr_ns,own_body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",42,__task_pid_nr_ns
+__tlb_gather_mmu,unchanged first stop,own_body,memory_alignment: misaligned access off (#; #)+# size #,49,__tlb_gather_mmu,own_body,memory_alignment: misaligned access off (#; #)+# size #,49,__tlb_gather_mmu
+__tlb_remove_folio_pages_size,unchanged first stop,own_body,pointer_provenance: # bitwise operator |= on pointer prohibited,17,__tlb_remove_folio_pages_size,own_body,pointer_provenance: # bitwise operator |= on pointer prohibited,17,__tlb_remove_folio_pages_size
+__traverse_mounts,unchanged first stop,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",77,__traverse_mounts,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",77,__traverse_mounts
+__try_to_del_timer_sync,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,33,__try_to_del_timer_sync,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,33,__try_to_del_timer_sync
+__uart_start,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',12,__uart_start,own_body,pointer_provenance: # invalid mem access 'scalar',12,__uart_start
+__update_load_avg_blocked_se,unchanged first stop,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",55,__update_load_avg_blocked_se,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",55,__update_load_avg_blocked_se
+__update_load_avg_cfs_rq,unchanged first stop,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",90,__update_load_avg_cfs_rq,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",90,__update_load_avg_cfs_rq
+__update_load_avg_se,unchanged first stop,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",88,__update_load_avg_se,own_body,"other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #)",88,__update_load_avg_se
+__vm_enough_memory,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,119,__vm_enough_memory,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,119,__vm_enough_memory
+__vm_munmap,unchanged first stop,own_body,ownership: # must be referenced or trusted,47,__vm_munmap,own_body,ownership: # must be referenced or trusted,47,__vm_munmap
+__vma_start_write,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,__vma_start_write,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,__vma_start_write
+__vmap_pages_range_noflush,unchanged first stop,own_body,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",41,__vmap_pages_range_noflush,own_body,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",41,__vmap_pages_range_noflush
+__vmf_anon_prepare,unchanged first stop,own_body,ownership: # must be referenced or trusted,19,__vmf_anon_prepare,own_body,ownership: # must be referenced or trusted,19,__vmf_anon_prepare
+__wake_up_bit,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,__wake_up_bit,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,__wake_up_bit
+__x64_sys_arch_prctl,unchanged first stop,admitted,admitted,,__x64_sys_arch_prctl,admitted,admitted,,__x64_sys_arch_prctl
+__x64_sys_clone,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,__x64_sys_clone,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,__x64_sys_clone
+__x64_sys_close,unchanged first stop,own_body,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,18,__x64_sys_close,own_body,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,18,__x64_sys_close
+__x64_sys_dup2,unchanged first stop,own_body,ownership: # must be referenced or trusted,35,__x64_sys_dup2,own_body,ownership: # must be referenced or trusted,35,__x64_sys_dup2
+__x64_sys_execve,unchanged first stop,own_body,other: # type=scalar expected=fp,13,__x64_sys_execve,own_body,other: # type=scalar expected=fp,13,__x64_sys_execve
+__x64_sys_exit_group,unchanged first stop,admitted,admitted,,__x64_sys_exit_group,admitted,admitted,,__x64_sys_exit_group
+__x64_sys_getppid,unchanged first stop,own_body,ownership: # must be referenced or trusted,24,__x64_sys_getppid,own_body,ownership: # must be referenced or trusted,24,__x64_sys_getppid
+__x64_sys_mmap,unchanged first stop,admitted,admitted,,__x64_sys_mmap,admitted,admitted,,__x64_sys_mmap
+__x64_sys_mount,unchanged first stop,own_body,other: # type=scalar expected=fp,19,__x64_sys_mount,own_body,other: # type=scalar expected=fp,19,__x64_sys_mount
+__x64_sys_newfstatat,unchanged first stop,own_body,other: # type=scalar expected=fp,39,__x64_sys_newfstatat,own_body,other: # type=scalar expected=fp,39,__x64_sys_newfstatat
+__x64_sys_openat,unchanged first stop,own_body,other: # type=scalar expected=fp,15,__x64_sys_openat,own_body,other: # type=scalar expected=fp,15,__x64_sys_openat
+__x64_sys_rseq,unchanged first stop,admitted,admitted,,__x64_sys_rseq,admitted,admitted,,__x64_sys_rseq
+__x64_sys_sendfile64,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,__x64_sys_sendfile64,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,__x64_sys_sendfile64
+__x64_sys_symlink,unchanged first stop,own_body,other: # type=scalar expected=fp,12,__x64_sys_symlink,own_body,other: # type=scalar expected=fp,12,__x64_sys_symlink
+__zone_watermark_ok,unchanged first stop,admitted,admitted,,__zone_watermark_ok,admitted,admitted,,__zone_watermark_ok
+_raw_read_lock,unchanged first stop,admitted,admitted,,_raw_read_lock,admitted,admitted,,_raw_read_lock
+_raw_read_unlock,unchanged first stop,admitted,admitted,,_raw_read_unlock,admitted,admitted,,_raw_read_unlock
+_raw_spin_lock,unchanged first stop,admitted,admitted,,_raw_spin_lock,admitted,admitted,,_raw_spin_lock
+_raw_spin_lock_irq,unchanged first stop,admitted,admitted,,_raw_spin_lock_irq,admitted,admitted,,_raw_spin_lock_irq
+_raw_spin_lock_irqsave,unchanged first stop,admitted,admitted,,_raw_spin_lock_irqsave,admitted,admitted,,_raw_spin_lock_irqsave
+_raw_spin_trylock,unchanged first stop,admitted,admitted,,_raw_spin_trylock,admitted,admitted,,_raw_spin_trylock
+_raw_spin_unlock,unchanged first stop,admitted,admitted,,_raw_spin_unlock,admitted,admitted,,_raw_spin_unlock
+_raw_spin_unlock_irq,unchanged first stop,admitted,admitted,,_raw_spin_unlock_irq,admitted,admitted,,_raw_spin_unlock_irq
+_raw_spin_unlock_irqrestore,unchanged first stop,admitted,admitted,,_raw_spin_unlock_irqrestore,admitted,admitted,,_raw_spin_unlock_irqrestore
+_raw_write_lock_irq,unchanged first stop,admitted,admitted,,_raw_write_lock_irq,admitted,admitted,,_raw_write_lock_irq
+_raw_write_unlock_irq,unchanged first stop,admitted,admitted,,_raw_write_unlock_irq,admitted,admitted,,_raw_write_unlock_irq
+account_process_tick,unchanged first stop,admitted,admitted,,account_process_tick,admitted,admitted,,account_process_tick
+account_system_time,unchanged first stop,admitted,admitted,,account_system_time,admitted,admitted,,account_system_time
+acct_arg_size,unchanged first stop,own_body,ownership: # must be referenced or trusted,26,acct_arg_size,own_body,ownership: # must be referenced or trusted,26,acct_arg_size
+activate_task,unchanged first stop,own_body,ownership: # must be referenced or trusted,28,activate_task,own_body,ownership: # must be referenced or trusted,28,activate_task
+add_interrupt_randomness,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,34,add_interrupt_randomness,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,34,add_interrupt_randomness
+add_wait_queue,position changed; direction unestablished,own_body,other: pointer store: destination is not writable,48,add_wait_queue,own_body,other: pointer store: destination is not writable,73,add_wait_queue
+alloc_bprm,unchanged first stop,own_body,ownership: # must be referenced or trusted,27,alloc_bprm,own_body,ownership: # must be referenced or trusted,27,alloc_bprm
+alloc_empty_file,unchanged first stop,own_body,ownership: # must be referenced or trusted,39,alloc_empty_file,own_body,ownership: # must be referenced or trusted,39,alloc_empty_file
+alloc_fd,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,alloc_fd,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,alloc_fd
+alloc_from_pcs,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',27,alloc_from_pcs,own_body,pointer_provenance: # invalid mem access 'scalar',27,alloc_from_pcs
+alloc_inode,unchanged first stop,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),39,alloc_inode,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),39,alloc_inode
+alloc_new_pud,unchanged first stop,own_body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",39,alloc_new_pud,own_body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",39,alloc_new_pud
+alloc_pid,unchanged first stop,own_body,ownership: # must be referenced or trusted,66,alloc_pid,own_body,ownership: # must be referenced or trusted,66,alloc_pid
+alloc_pipe_info,unchanged first stop,own_body,other: pointer store: destination is not writable,16,alloc_pipe_info,own_body,other: pointer store: destination is not writable,16,alloc_pipe_info
+anon_pipe_read,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,28,anon_pipe_read,own_body,other: # cannot write into rdonly_untrusted_mem,28,anon_pipe_read
+anon_pipe_write,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,27,anon_pipe_write,own_body,other: # cannot write into rdonly_untrusted_mem,27,anon_pipe_write
+anon_vma_clone,unchanged first stop,own_body,ownership: # must be referenced or trusted,52,anon_vma_clone,own_body,ownership: # must be referenced or trusted,52,anon_vma_clone
+anon_vma_fork,unchanged first stop,own_body,ownership: # must be referenced or trusted,32,anon_vma_fork,own_body,ownership: # must be referenced or trusted,32,anon_vma_fork
+anon_vma_interval_tree_insert,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,27,anon_vma_interval_tree_insert,own_body,memory_bounds: access beyond BTF type bounds,27,anon_vma_interval_tree_insert
+anon_vma_interval_tree_remove,unchanged first stop,own_body,other: pointer store: stored value is untrusted or expired,46,anon_vma_interval_tree_remove,own_body,other: pointer store: stored value is untrusted or expired,46,anon_vma_interval_tree_remove
+apic_ack_edge,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',9,apic_ack_edge,own_body,pointer_provenance: # invalid mem access 'scalar',9,apic_ack_edge
+apic_ack_irq,unchanged first stop,admitted,admitted,,apic_ack_irq,admitted,admitted,,apic_ack_irq
+arch_align_stack,unchanged first stop,admitted,admitted,,arch_align_stack,admitted,admitted,,arch_align_stack
+arch_cpu_idle_exit,unchanged first stop,admitted,admitted,,arch_cpu_idle_exit,admitted,admitted,,arch_cpu_idle_exit
+arch_do_signal_or_restart,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,arch_do_signal_or_restart,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,arch_do_signal_or_restart
+arch_pick_mmap_layout,unchanged first stop,admitted,admitted,,arch_pick_mmap_layout,admitted,admitted,,arch_pick_mmap_layout
+arch_scale_freq_tick,unchanged first stop,admitted,admitted,,arch_scale_freq_tick,admitted,admitted,,arch_scale_freq_tick
+arch_setup_new_exec,unchanged first stop,admitted,admitted,,arch_setup_new_exec,admitted,admitted,,arch_setup_new_exec
+arch_uprobe_clear_state,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,30,arch_uprobe_clear_state,own_body,other: # cannot write into rdonly_untrusted_mem,30,arch_uprobe_clear_state
+atime_needs_update,unchanged first stop,admitted,admitted,,atime_needs_update,admitted,admitted,,atime_needs_update
+attach_entity_load_avg,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,96,attach_entity_load_avg,own_body,memory_bounds: access beyond BTF type bounds,96,attach_entity_load_avg
+autoremove_wake_function,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,autoremove_wake_function,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,autoremove_wake_function
+avg_vruntime,unchanged first stop,admitted,admitted,,avg_vruntime,admitted,admitted,,avg_vruntime
+begin_new_exec,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,37,begin_new_exec,own_body,memory_bounds: access beyond BTF type bounds,37,begin_new_exec
+blake2s_update,unchanged first stop,own_body,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",122,blake2s_update,own_body,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",122,blake2s_update
+bprm_execve,unchanged first stop,own_body,other: pointer store: destination is not writable,16,bprm_execve,own_body,other: pointer store: destination is not writable,16,bprm_execve
+bprm_stack_limits,unchanged first stop,admitted,admitted,,bprm_stack_limits,admitted,admitted,,bprm_stack_limits
+calc_global_load,unchanged first stop,admitted,admitted,,calc_global_load,admitted,admitted,,calc_global_load
+calc_global_load_tick,unchanged first stop,admitted,admitted,,calc_global_load_tick,admitted,admitted,,calc_global_load_tick
+calc_wheel_index,unchanged first stop,admitted,admitted,,calc_wheel_index,admitted,admitted,,calc_wheel_index
+calculate_sigpending,unchanged first stop,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",8,calculate_sigpending,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",8,calculate_sigpending
+call_function_single_prep_ipi,unchanged first stop,own_body,other: pointer store: destination is not writable,19,call_function_single_prep_ipi,own_body,other: pointer store: destination is not writable,19,call_function_single_prep_ipi
+call_rcu,unchanged first stop,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,16,call_rcu,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,16,call_rcu
+can_vma_merge_left,unchanged first stop,admitted,admitted,,can_vma_merge_left,admitted,admitted,,can_vma_merge_left
+can_vma_merge_right,unchanged first stop,admitted,admitted,,can_vma_merge_right,admitted,admitted,,can_vma_merge_right
+cap_mmap_addr,unchanged first stop,own_body,ownership: # must be referenced or trusted,21,cap_mmap_addr,own_body,ownership: # must be referenced or trusted,21,cap_mmap_addr
+cap_task_prctl,unchanged first stop,own_body,ownership: # must be referenced or trusted,78,cap_task_prctl,own_body,ownership: # must be referenced or trusted,78,cap_task_prctl
+chacha_block_generic,unchanged first stop,admitted,admitted,,chacha_block_generic,admitted,admitted,,chacha_block_generic
+chacha_permute,unchanged first stop,admitted,admitted,,chacha_permute,admitted,admitted,,chacha_permute
+change_protection,unchanged first stop,own_body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",120,change_protection,own_body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",120,change_protection
+check_brk_limits,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg0,16,check_brk_limits,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg0,16,check_brk_limits
+check_vma_flags,unchanged first stop,admitted,admitted,,check_vma_flags,admitted,admitted,,check_vma_flags
+choose_idle_cpu,unchanged first stop,admitted,admitted,,choose_idle_cpu,admitted,admitted,,choose_idle_cpu
+chrdev_open,unchanged first stop,own_body,ownership: # must be referenced or trusted,94,chrdev_open,own_body,ownership: # must be referenced or trusted,94,chrdev_open
+clear_inode,unchanged first stop,admitted,admitted,,clear_inode,admitted,admitted,,clear_inode
+clockevents_program_event,unchanged first stop,admitted,admitted,,clockevents_program_event,admitted,admitted,,clockevents_program_event
+commit_creds,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,commit_creds,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,commit_creds
+commit_merge,unchanged first stop,own_body,other: pointer store: destination is not writable,37,commit_merge,own_body,other: pointer store: destination is not writable,37,commit_merge
+copy_creds,unchanged first stop,own_body,other: pointer store: destination is not writable,32,copy_creds,own_body,other: pointer store: destination is not writable,32,copy_creds
+copy_files,unchanged first stop,own_body,other: pointer store: destination is not writable,29,copy_files,own_body,other: pointer store: destination is not writable,29,copy_files
+copy_from_kernel_nofault_allowed,unchanged first stop,admitted,admitted,,copy_from_kernel_nofault_allowed,admitted,admitted,,copy_from_kernel_nofault_allowed
+copy_fs,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",22,copy_fs,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",22,copy_fs
+copy_fs_struct,unchanged first stop,own_body,ownership: # must be referenced or trusted,11,copy_fs_struct,own_body,ownership: # must be referenced or trusted,11,copy_fs_struct
+copy_mm,unchanged first stop,own_body,other: pointer store: destination is not writable,36,copy_mm,own_body,other: pointer store: destination is not writable,36,copy_mm
+copy_namespaces,unchanged first stop,own_body,other: pointer store: destination is not writable,61,copy_namespaces,own_body,other: pointer store: destination is not writable,61,copy_namespaces
+copy_oom_score_adj,unchanged first stop,own_body,other: pointer store: destination is not writable,34,copy_oom_score_adj,own_body,other: pointer store: destination is not writable,34,copy_oom_score_adj
+copy_page_range,unchanged first stop,own_body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",117,copy_page_range,own_body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",117,copy_page_range
+copy_sighand,unchanged first stop,own_body,other: pointer store: destination is not writable,32,copy_sighand,own_body,other: pointer store: destination is not writable,32,copy_sighand
+copy_signal,unchanged first stop,own_body,ownership: # must be referenced or trusted,17,copy_signal,own_body,ownership: # must be referenced or trusted,17,copy_signal
+copy_string_kernel,unchanged first stop,own_body,other: # type=scalar expected=fp,20,copy_string_kernel,own_body,other: # type=scalar expected=fp,20,copy_string_kernel
+count_mounts,unchanged first stop,admitted,admitted,,count_mounts,admitted,admitted,,count_mounts
+cpu_util,unchanged first stop,own_body,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,45,cpu_util,own_body,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,45,cpu_util
+cputime_adjust,unchanged first stop,own_body,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",18,cputime_adjust,own_body,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",18,cputime_adjust
+create_init_stack_vma,unchanged first stop,own_body,"other: # is ptr___btf_global_storage_6266 invalid variable offset: off=#, var_off=(#; #)",200,create_init_stack_vma,own_body,"other: # is ptr___btf_global_storage_6266 invalid variable offset: off=#, var_off=(#; #)",200,create_init_stack_vma
+create_pipe_files,unchanged first stop,own_body,ownership: # must be referenced or trusted,17,create_pipe_files,own_body,ownership: # must be referenced or trusted,17,create_pipe_files
+crng_make_state,unchanged first stop,own_body,other: kernel function __ebpfos_native_abi_extract_entropy args## pointer type UNKNOWN  is not su,39,crng_make_state,own_body,other: kernel function __ebpfos_native_abi_extract_entropy args## pointer type UNKNOWN  is not su,39,crng_make_state
+current_save_fsgs,unchanged first stop,admitted,admitted,,current_save_fsgs,admitted,admitted,,current_save_fsgs
+current_time,unchanged first stop,admitted,admitted,,current_time,admitted,admitted,,current_time
+d_add,unchanged first stop,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),45,d_add,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),45,d_add
+d_alloc,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,12,d_alloc,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,12,d_alloc
+d_alloc_parallel,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,18,d_alloc_parallel,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,18,d_alloc_parallel
+d_find_any_alias,unchanged first stop,own_body,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",8,d_find_any_alias,own_body,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",8,d_find_any_alias
+d_flags_for_inode,unchanged first stop,admitted,admitted,,d_flags_for_inode,admitted,admitted,,d_flags_for_inode
+d_instantiate,unchanged first stop,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),40,d_instantiate,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),40,d_instantiate
+d_invalidate,unchanged first stop,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),10,d_invalidate,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),10,d_invalidate
+d_lookup,unchanged first stop,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,d_lookup,own_body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,d_lookup
+d_lru_add,unchanged first stop,admitted,admitted,,d_lru_add,admitted,admitted,,d_lru_add
+d_lru_del,unchanged first stop,admitted,admitted,,d_lru_del,admitted,admitted,,d_lru_del
+d_make_persistent,unchanged first stop,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),39,d_make_persistent,own_body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),39,d_make_persistent
+d_op_flags,unchanged first stop,admitted,admitted,,d_op_flags,admitted,admitted,,d_op_flags
+d_path,unchanged first stop,own_body,offset_bounds: value -# makes mem pointer be out of bounds,19,d_path,own_body,offset_bounds: value -# makes mem pointer be out of bounds,19,d_path
+d_same_name,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',25,d_same_name,own_body,pointer_provenance: # invalid mem access 'scalar',25,d_same_name
+d_set_mounted,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,d_set_mounted,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,d_set_mounted
+deactivate_super,unchanged first stop,admitted,admitted,,deactivate_super,admitted,admitted,,deactivate_super
+default_send_IPI_single_phys,unchanged first stop,admitted,admitted,,default_send_IPI_single_phys,admitted,admitted,,default_send_IPI_single_phys
+delayed_put_pid,unchanged first stop,own_body,ownership: # must be referenced or trusted,9,delayed_put_pid,own_body,ownership: # must be referenced or trusted,9,delayed_put_pid
+delayed_put_task_struct,advanced phase,load_or_dependency,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2,delayed_put_task_struct,own_body,other: arg1 expected pointer to func,31,delayed_put_task_struct
+delayed_uprobe_remove,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,42,delayed_uprobe_remove,own_body,memory_bounds: access beyond BTF type bounds,42,delayed_uprobe_remove
+dentry_free,unchanged first stop,own_body,memory_alignment: misaligned access off (#; #)+# size #,16,dentry_free,own_body,memory_alignment: misaligned access off (#; #)+# size #,16,dentry_free
+dentry_needs_remove_privs,unchanged first stop,own_body,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",36,dentry_needs_remove_privs,own_body,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",36,dentry_needs_remove_privs
+dentry_unlink_inode,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,32,dentry_unlink_inode,own_body,other: # cannot write into rdonly_untrusted_mem,32,dentry_unlink_inode
+dequeue_entities,advanced phase,load_or_dependency,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,dequeue_entities,own_body,ownership: # must be referenced or trusted,254,dequeue_entities
+dequeue_signal,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,32,dequeue_signal,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,32,dequeue_signal
+dequeue_task_fair,unchanged first stop,admitted,admitted,,dequeue_task_fair,admitted,admitted,,dequeue_task_fair
+destroy_inode,unchanged first stop,own_body,other: pointer store: destination is not writable,42,destroy_inode,own_body,other: pointer store: destination is not writable,42,destroy_inode
+detach_if_pending,unchanged first stop,own_body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",51,detach_if_pending,own_body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",51,detach_if_pending
+detach_task_ctx_data,unchanged first stop,own_body,other: pointer store: destination is not writable,28,detach_task_ctx_data,own_body,other: pointer store: destination is not writable,28,detach_task_ctx_data
+devtmpfs_get_tree,unchanged first stop,own_body,ownership: # must be referenced or trusted,25,devtmpfs_get_tree,own_body,ownership: # must be referenced or trusted,25,devtmpfs_get_tree
+devtmpfs_init_fs_context,unchanged first stop,admitted,admitted,,devtmpfs_init_fs_context,admitted,admitted,,devtmpfs_init_fs_context
+direct_file_splice_eof,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',8,direct_file_splice_eof,own_body,pointer_provenance: # invalid mem access 'scalar',8,direct_file_splice_eof
+direct_splice_actor,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',12,direct_splice_actor,own_body,pointer_provenance: # invalid mem access 'scalar',12,direct_splice_actor
+disassociate_ctty,unchanged first stop,own_body,ownership: # must be referenced or trusted,92,disassociate_ctty,own_body,ownership: # must be referenced or trusted,92,disassociate_ctty
+dl_server_start,unchanged first stop,own_body,ownership: # must be referenced or trusted,33,dl_server_start,own_body,ownership: # must be referenced or trusted,33,dl_server_start
+dl_server_update_idle,unchanged first stop,own_body,ownership: # must be referenced or trusted,24,dl_server_update_idle,own_body,ownership: # must be referenced or trusted,24,dl_server_update_idle
+do_close_on_exec,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,32,do_close_on_exec,own_body,other: # cannot write into rdonly_untrusted_mem,32,do_close_on_exec
+do_dec_rlimit_put_ucounts,unchanged first stop,own_body,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",22,do_dec_rlimit_put_ucounts,own_body,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",22,do_dec_rlimit_put_ucounts
+do_dup2,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,247,do_dup2,own_body,other: # cannot write into rdonly_untrusted_mem,247,do_dup2
+do_file_open,unchanged first stop,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,75,do_file_open,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,75,do_file_open
+do_group_exit,unchanged first stop,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,do_group_exit,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,do_group_exit
+do_mmap,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,180,do_mmap,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,180,do_mmap
+do_mprotect_pkey,unchanged first stop,own_body,ownership: # must be referenced or trusted,53,do_mprotect_pkey,own_body,ownership: # must be referenced or trusted,53,do_mprotect_pkey
+do_notify_parent,unchanged first stop,own_body,ownership: # must be referenced or trusted,25,do_notify_parent,own_body,ownership: # must be referenced or trusted,25,do_notify_parent
+do_output_char,unchanged first stop,own_body,"other: # is ptr___btf_global_storage_13508 invalid variable offset: off=#, var_off=(#; #)",35,do_output_char,own_body,"other: # is ptr___btf_global_storage_13508 invalid variable offset: off=#, var_off=(#; #)",35,do_output_char
+do_prlimit,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",70,do_prlimit,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",70,do_prlimit
+do_sendfile,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',31,do_sendfile,own_body,pointer_provenance: # invalid mem access 'scalar',31,do_sendfile
+do_sigaction,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,do_sigaction,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,do_sigaction
+do_sigaltstack,unchanged first stop,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",68,do_sigaltstack,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",68,do_sigaltstack
+do_splice_read,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',37,do_splice_read,own_body,pointer_provenance: # invalid mem access 'scalar',37,do_splice_read
+do_truncate,unchanged first stop,admitted,admitted,,do_truncate,admitted,admitted,,do_truncate
+do_vmi_align_munmap,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,99,do_vmi_align_munmap,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,99,do_vmi_align_munmap
+down_read,unchanged first stop,own_body,pointer_provenance: # invalid mem access '<symbol>',36,down_read,own_body,pointer_provenance: # invalid mem access '<symbol>',36,down_read
+down_read_killable,unchanged first stop,own_body,pointer_provenance: # invalid mem access '<symbol>',36,down_read_killable,own_body,pointer_provenance: # invalid mem access '<symbol>',36,down_read_killable
+down_read_trylock,unchanged first stop,own_body,pointer_provenance: # bitwise operator |= on pointer prohibited,63,down_read_trylock,own_body,pointer_provenance: # bitwise operator |= on pointer prohibited,63,down_read_trylock
+down_write,unchanged first stop,admitted,admitted,,down_write,admitted,admitted,,down_write
+down_write_killable,unchanged first stop,admitted,admitted,,down_write_killable,admitted,admitted,,down_write_killable
+downgrade_write,unchanged first stop,own_body,pointer_provenance: # invalid mem access '<symbol>',36,downgrade_write,own_body,pointer_provenance: # invalid mem access '<symbol>',36,downgrade_write
+dput,unchanged first stop,admitted,admitted,,dput,admitted,admitted,,dput
+dput_to_list,unchanged first stop,admitted,admitted,,dput_to_list,admitted,admitted,,dput_to_list
+dup_mm_exe_file,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,82,dup_mm_exe_file,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,82,dup_mm_exe_file
+dup_mmap,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,162,dup_mmap,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,162,dup_mmap
+dup_user_cpus_ptr,unchanged first stop,own_body,ownership: # must be referenced or trusted,25,dup_user_cpus_ptr,own_body,ownership: # must be referenced or trusted,25,dup_user_cpus_ptr
+end_creating_path,unchanged first stop,own_body,ownership: # must be referenced or trusted,17,end_creating_path,own_body,ownership: # must be referenced or trusted,17,end_creating_path
+end_dirop,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",16,end_dirop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",16,end_dirop
+enqueue_task_fair,unchanged first stop,own_body,ownership: # must be referenced or trusted,79,enqueue_task_fair,own_body,ownership: # must be referenced or trusted,79,enqueue_task_fair
+enqueue_timer,unchanged first stop,own_body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",31,enqueue_timer,own_body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",31,enqueue_timer
+entity_lag,unchanged first stop,admitted,admitted,,entity_lag,admitted,admitted,,entity_lag
+evict,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",53,evict,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",53,evict
+exact_lock,unchanged first stop,admitted,admitted,,exact_lock,admitted,admitted,,exact_lock
+exact_match,unchanged first stop,admitted,admitted,,exact_match,admitted,admitted,,exact_match
+exec_mmap,advanced phase,load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,15,exec_mmap,own_body,ownership: # must be referenced or trusted,34,exec_mmap
+exec_task_namespaces,unchanged first stop,own_body,ownership: # must be referenced or trusted,33,exec_task_namespaces,own_body,ownership: # must be referenced or trusted,33,exec_task_namespaces
+exit_files,unchanged first stop,own_body,ownership: # must be referenced or trusted,32,exit_files,own_body,ownership: # must be referenced or trusted,32,exit_files
+exit_fs,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",16,exit_fs,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",16,exit_fs
+exit_mmap,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,exit_mmap,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,exit_mmap
+exit_robust_list,unchanged first stop,own_body,other: # type=scalar expected=fp,71,exit_robust_list,own_body,other: # type=scalar expected=fp,71,exit_robust_list
+exit_signals,unchanged first stop,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",34,exit_signals,own_body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",34,exit_signals
+exit_tasks_rcu_finish,unchanged first stop,own_body,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,exit_tasks_rcu_finish,own_body,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,exit_tasks_rcu_finish
+exit_tasks_rcu_start,unchanged first stop,own_body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,36,exit_tasks_rcu_start,own_body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,36,exit_tasks_rcu_start
+expand_downwards,unchanged first stop,own_body,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",55,expand_downwards,own_body,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",55,expand_downwards
+expand_files,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,expand_files,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,expand_files
+f_dupfd,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,f_dupfd,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,f_dupfd
+fast_mix,unchanged first stop,admitted,admitted,,fast_mix,admitted,admitted,,fast_mix
+fault_in_kernel_space,unchanged first stop,admitted,admitted,,fault_in_kernel_space,admitted,admitted,,fault_in_kernel_space
+fc_mount,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19,fc_mount,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19,fc_mount
+fd_install,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,fd_install,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,fd_install
+fdget,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',37,fdget,own_body,pointer_provenance: # invalid mem access 'scalar',37,fdget
+fdget_pos,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',12,fdget_pos,own_body,pointer_provenance: # invalid mem access 'scalar',12,fdget_pos
+fdget_raw,unchanged first stop,own_body,ownership: # must be referenced or trusted,36,fdget_raw,own_body,ownership: # must be referenced or trusted,36,fdget_raw
+file_close_fd,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",15,file_close_fd,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",15,file_close_fd
+file_close_fd_locked,unchanged first stop,own_body,other: # cannot write into rdonly_untrusted_mem,23,file_close_fd_locked,own_body,other: # cannot write into rdonly_untrusted_mem,23,file_close_fd_locked
+file_f_owner_release,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',7,file_f_owner_release,own_body,pointer_provenance: # invalid mem access 'scalar',7,file_f_owner_release
+file_init_path,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',66,file_init_path,own_body,pointer_provenance: # invalid mem access 'scalar',66,file_init_path
+file_tty_write,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',9,file_tty_write,own_body,pointer_provenance: # invalid mem access 'scalar',9,file_tty_write
+filemap_get_entry,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,filemap_get_entry,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,filemap_get_entry
+filemap_map_pages,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,filemap_map_pages,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,filemap_map_pages
+filename_lookup,unchanged first stop,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,80,filename_lookup,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,80,filename_lookup
+filename_symlinkat,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,filename_symlinkat,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,filename_symlinkat
+finalize_exec,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",21,finalize_exec,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",21,finalize_exec
+find_extend_vma_locked,unchanged first stop,own_body,pointer_provenance: # invalid mem access '<symbol>',37,find_extend_vma_locked,own_body,pointer_provenance: # invalid mem access '<symbol>',37,find_extend_vma_locked
+find_filesystem,unchanged first stop,own_body,return_abi: At subprogram exit the register # is not a scalar value (ptr_),38,find_filesystem,own_body,return_abi: At subprogram exit the register # is not a scalar value (ptr_),38,find_filesystem
+find_mergeable_anon_vma,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,find_mergeable_anon_vma,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,find_mergeable_anon_vma
+find_task_by_pid_ns,unchanged first stop,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,find_task_by_pid_ns,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,find_task_by_pid_ns
+finish_dput,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,115,finish_dput,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,115,finish_dput
+finish_fault,unchanged first stop,own_body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",37,finish_fault,own_body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",37,finish_fault
+finish_rcuwait,unchanged first stop,admitted,admitted,,finish_rcuwait,admitted,admitted,,finish_rcuwait
+finish_swait,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,finish_swait,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,finish_swait
+finish_task_switch,changed stop; direction unestablished,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,139,finish_task_switch,own_body,ownership: # must be referenced or trusted,147,finish_task_switch
+finish_wait,unchanged first stop,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,finish_wait,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,finish_wait
+flush_sigqueue,unchanged first stop,own_body,other: pointer store: destination is not writable,18,flush_sigqueue,own_body,other: pointer store: destination is not writable,18,flush_sigqueue
+flush_sigqueue_mask,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',25,flush_sigqueue_mask,own_body,pointer_provenance: # invalid mem access 'scalar',25,flush_sigqueue_mask
+flush_smp_call_function_queue,unchanged first stop,admitted,admitted,,flush_smp_call_function_queue,admitted,admitted,,flush_smp_call_function_queue
+flush_thread,unchanged first stop,own_body,ownership: # must be referenced or trusted,9,flush_thread,own_body,ownership: # must be referenced or trusted,9,flush_thread
+flush_tlb_batched_pending,unchanged first stop,admitted,admitted,,flush_tlb_batched_pending,admitted,admitted,,flush_tlb_batched_pending
+flush_tlb_one_user,unchanged first stop,admitted,admitted,,flush_tlb_one_user,admitted,admitted,,flush_tlb_one_user
+folio_activate,unchanged first stop,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,21,folio_activate,own_body,btf_prototype: arg## fixed memory cannot erase typed write authority,21,folio_activate
+folio_add_file_rmap_ptes,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,56,folio_add_file_rmap_ptes,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,56,folio_add_file_rmap_ptes
+folio_add_lru_vma,unchanged first stop,own_body,ownership: # must be referenced or trusted,107,folio_add_lru_vma,own_body,ownership: # must be referenced or trusted,107,folio_add_lru_vma
+folio_add_new_anon_rmap,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,90,folio_add_new_anon_rmap,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,90,folio_add_new_anon_rmap
+folio_mark_accessed,unchanged first stop,own_body,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",66,folio_mark_accessed,own_body,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",66,folio_mark_accessed
+folio_remove_rmap_ptes,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,70,folio_remove_rmap_ptes,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,70,folio_remove_rmap_ptes
+folios_put_refs,unchanged first stop,own_body,other: pointer store: destination is not writable,46,folios_put_refs,own_body,other: pointer store: destination is not writable,46,folios_put_refs
+fpregs_mark_activate,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,15,fpregs_mark_activate,own_body,memory_bounds: access beyond BTF type bounds,15,fpregs_mark_activate
+fpstate_reset,unchanged first stop,admitted,admitted,,fpstate_reset,admitted,admitted,,fpstate_reset
+fpu_clone,unchanged first stop,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,18,fpu_clone,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,18,fpu_clone
+fpu_flush_thread,unchanged first stop,own_body,memory_bounds: access beyond BTF type bounds,9,fpu_flush_thread,own_body,memory_bounds: access beyond BTF type bounds,9,fpu_flush_thread
+fput,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,fput,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,fput
+fput_close,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,fput_close,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,fput_close
+fput_close_sync,unchanged first stop,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,fput_close_sync,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,fput_close_sync
+free_bprm,unchanged first stop,own_body,other: pointer store: destination is not writable,20,free_bprm,own_body,other: pointer store: destination is not writable,20,free_bprm
+free_frozen_page_commit,unchanged first stop,own_body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,59,free_frozen_page_commit,own_body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,59,free_frozen_page_commit
+free_fs_struct,unchanged first stop,own_body,ownership: # must be referenced or trusted,20,free_fs_struct,own_body,ownership: # must be referenced or trusted,20,free_fs_struct
+free_inode_nonrcu,unchanged first stop,own_body,ownership: # must be referenced or trusted,33,free_inode_nonrcu,own_body,ownership: # must be referenced or trusted,33,free_inode_nonrcu
+free_pgtables,unchanged first stop,own_body,ownership: # must be referenced or trusted,52,free_pgtables,own_body,ownership: # must be referenced or trusted,52,free_pgtables
+free_pid,unchanged first stop,own_body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",14,free_pid,own_body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",14,free_pid
+free_slab,unchanged first stop,own_body,global_linkage: callback function not static,18,free_slab,own_body,global_linkage: callback function not static,18,free_slab
+free_tail_page_prepare,unchanged first stop,own_body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,24,free_tail_page_prepare,own_body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,24,free_tail_page_prepare
+free_uid,unchanged first stop,own_body,ownership: # must be referenced or trusted,13,free_uid,own_body,ownership: # must be referenced or trusted,13,free_uid
+free_unref_folios,unchanged first stop,own_body,pointer_provenance: # #-bit pointer arithmetic prohibited,40,free_unref_folios,own_body,pointer_provenance: # #-bit pointer arithmetic prohibited,40,free_unref_folios
+futex_cleanup,unchanged first stop,admitted,admitted,,futex_cleanup,admitted,admitted,,futex_cleanup
+futex_cleanup_begin,unchanged first stop,admitted,admitted,,futex_cleanup_begin,admitted,admitted,,futex_cleanup_begin
+futex_exec_release,unchanged first stop,admitted,admitted,,futex_exec_release,admitted,admitted,,futex_exec_release
+init_dl_entity,unchanged first stop,own_body,other: arg1 expected pointer to func,18,init_dl_entity,own_body,other: arg1 expected pointer to func,18,init_dl_entity
+is_mergeable_anon_vma,unchanged first stop,admitted,admitted,,is_mergeable_anon_vma,admitted,admitted,,is_mergeable_anon_vma
+ktime_expiry_to_cycles,unchanged first stop,admitted,admitted,,ktime_expiry_to_cycles,admitted,admitted,,ktime_expiry_to_cycles
+ktime_get_coarse_real_ts64_mg,unchanged first stop,admitted,admitted,,ktime_get_coarse_real_ts64_mg,admitted,admitted,,ktime_get_coarse_real_ts64_mg
+place_entity,unchanged first stop,admitted,admitted,,place_entity,admitted,admitted,,place_entity
+post_init_entity_util_avg,unchanged first stop,admitted,admitted,,post_init_entity_util_avg,admitted,admitted,,post_init_entity_util_avg
+rcu_accelerate_cbs,unchanged first stop,admitted,admitted,,rcu_accelerate_cbs,admitted,admitted,,rcu_accelerate_cbs
+rcu_segcblist_accelerate,position changed; direction unestablished,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,123,rcu_segcblist_accelerate,own_body,btf_metadata: pointer store: stored value is not a BTF pointer,204,rcu_segcblist_accelerate
+sched_use_asym_prio,unchanged first stop,admitted,admitted,,sched_use_asym_prio,admitted,admitted,,sched_use_asym_prio
+timestamp_truncate,unchanged first stop,admitted,admitted,,timestamp_truncate,admitted,admitted,,timestamp_truncate
+update_deadline,unchanged first stop,admitted,admitted,,update_deadline,admitted,admitted,,update_deadline
+vruntime_eligible,unchanged first stop,admitted,admitted,,vruntime_eligible,admitted,admitted,,vruntime_eligible
