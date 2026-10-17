@@ -1,0 +1,7 @@
+metric,value
+selected,1012
+emitted_objects_observed,467
+attempt_directories_observed,519
+completed_scoped_verdict_table,False
+new_kvm_calls,0
+new_admission_credit,0
