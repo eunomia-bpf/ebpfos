@@ -17,3 +17,15 @@ Raw evidence is `results/u-stored-bounds-20261017/`:compressed compiler commands
 PoC#1 remains open at alias/initializer/lifetime/replacement closure before a real field family can justify a read. PoC#3 remains open for a live retry/nofault closure with exhaustion,faults,suspension,nested calls and cleanup. These atomic transfer bounds do not claim that experiment. The allocator and zone/ring hubs were not rerun:pcpu_next_md_free_region last has own admission with incomplete callee closure;pcpu_chunk_refresh_hint last stops on an unbounded pointer offset. The saved storage group includes185 layout stops whose preceding rule already removes181 in its own paired run;retired initialization-only allocations and unproved captures retain their refusal. No stale first stop or metadata count is credited as an in-place gain.
 
 After dd9b720ee was pushed,retired the owned build and preceding published opaque-writer raw root: **6,010 files/258,963,307 logical bytes**. All5,976 regular/hard-link members and6 symlinks had matched the archive;its published SHA was rechecked and the inventory fsynced before deletion. Zero U build directories remain. Current paired source/tools/metadata remain compressed;the preceding32-name live source cohort,field-authority packet and completed differential summary remain unchanged under `results/u-stored-bounds-20261017/previous-live-handoff/`.[Inventory](retirement.csv),[retained handoff](retained-handoff.csv).
+
+After the next [assembly value-effect step](../assembly-value-effects-20261017/analysis.md)
+was pushed, this step's raw root `results/u-stored-bounds-20261017/` was retired:
+27 files/41,393,977 logical bytes. Its analysis and extracts were already pushed.
+The older raw build archive and host/failed transcripts are no longer retained.
+All11 published after-table hashes match the next step's independently frozen
+before tool/source metadata; those complete before outputs remain compressed.
+The32-name live source/authority handoff and completed differential summary are
+unchanged at `results/u-assembly-writers-20261017/previous-live-handoff/`.
+[Inventory](../assembly-value-effects-20261017/retirement.csv),
+[locations and hashes](../assembly-value-effects-20261017/retained-handoff.csv).
+No additional execution or admission is claimed.

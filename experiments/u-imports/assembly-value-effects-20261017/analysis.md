@@ -101,3 +101,13 @@ live source/authority handoff and differential summary are retained unchanged
 under `previous-live-handoff/`; those historical summaries are not new runs.
 After push, retire this owned build and the preceding published raw root only
 with a persisted inventory, retaining the current compressed evidence.
+
+After2fc2676d2 reached origin/main, removed the owned build and preceding
+published stored-value raw root: **5,910 files/279,230,388 logical bytes**.
+Every5,883 regular archive members matched; the pushed archive SHA was rechecked
+and the inventory was fsynced before deletion. Zero U build trees remain.
+Current compressed source/tools/paired metadata and the unchanged32-name source
+handoff remain retained. The preceding raw archive and its older host/failed
+transcripts are no longer present; all11 preceding after-table hashes match this
+step's retained before output. [Inventory](retirement.csv),
+[retained handoff](retained-handoff.csv).
