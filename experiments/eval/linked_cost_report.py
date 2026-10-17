@@ -9,10 +9,17 @@ import json
 import math
 from pathlib import Path
 import statistics
+import tarfile
 
 
 def text(path):
-    return gzip.decompress(path.read_bytes()).decode()
+    if path.is_file():
+        return gzip.decompress(path.read_bytes()).decode()
+    # Guest collection keeps this exact uncompressed member in its existing
+    # output archive after the materialized per-file gzip views are retired.
+    archive = path.parent.parent / (path.parent.name + '-output.tar.gz')
+    with tarfile.open(archive, 'r:gz') as source:
+        return source.extractfile('./' + path.name.removesuffix('.gz')).read().decode()
 
 
 def rows(path):

@@ -39,3 +39,5 @@ Costs of other scheduler functions, VFS functions and the full BusyBox trace rem
 After the analysis/extracts were pushed and the executed-tools archive matched, removed this finished build and frozen runner with no open file users. [Removal](retirement.csv). Allocated totals include hardlinks and do not claim physical freed space. Compressed runtime evidence andcanonical artifacts remain.
 
 The existing collector’s completed05:18UTC sweep reports189,993,873,408 allocated bytes against200,000,000,000,bounded=true;the live watcher continues. [Collector extract](collector.csv). This timestamped storage result is separate from the KVM timing measurements.
+
+After the analysis and extracts were pushed, all eight materialized guest-output folders were checked byte-for-byte against their existing compressed output archives and retired. [Raw retirement](raw-retirement.csv). The updated reader reproduces every generic report CSV and all counts directly from those retained archives; no guest reruns or canonical copies are needed. Commands, serial logs, complete per-guest output archives and executed tools remain. Allocated totals are not physical-space claims.
