@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,devpts_new_index,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,devpts_new_index,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,devpts_new_index,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,devpts_new_index,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,devpts_new_index,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,kernfs_activate_one,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,kernfs_activate_one,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,kernfs_activate_one,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,kernfs_activate_one,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,kernfs_activate_one,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,utf8_to_utf32,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,utf8_to_utf32,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,utf8_to_utf32,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,utf8_to_utf32,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,utf8_to_utf32,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,bad_chained_irq,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bad_chained_irq,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bad_chained_irq,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bad_chained_irq,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bad_chained_irq,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

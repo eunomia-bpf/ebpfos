@@ -5,6 +5,25 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_resident_derived_view_keeps_real_routing_and_complete_release(self):
+        root=coverage.ROOT/'experiments/rt-live/task-derive-data'
+        functions,metrics=coverage.checked_derived_task_component(root)
+        self.assertEqual((len(functions),metrics['explicit_base_calls'],metrics['new_root_calls'],metrics['compiled_graphs_retired']),(11,22,1,21))
+        self.assertEqual(metrics['timing_samples'],0)
+        read=coverage.rows
+        for mutation in ['wrong-target','leaked-descriptor','unretired-graph','unobserved-new-root']:
+            def changed(path):
+                data=read(path)
+                if mutation=='wrong-target'and path.name=='derived-bindings.csv':data[0]['target']='1'
+                if mutation=='leaked-descriptor'and path.name=='controls.csv':data[0]['fd_after']=str(int(data[0]['fd_before'])+1)
+                if mutation=='unretired-graph'and path.name=='leases.csv':
+                    next(r for r in data if r['stage']=='both-restored-tasks-live')['live']='1'
+                if mutation=='unobserved-new-root'and path.name=='derived-bindings.csv':
+                    next(r for r in data if r['observed_new_root_calls'].isdigit())['observed_new_root_calls']='0'
+                return data
+            with self.subTest(mutation=mutation),patch.object(coverage,'rows',side_effect=changed):
+                with self.assertRaises(AssertionError):coverage.checked_derived_task_component(root)
+
     def test_scoped_price_does_not_price_unmeasured_modules_or_observers(self):
         directory=coverage.ROOT/'experiments/wk-whole-kernel/sched-call-cost'
         actual=coverage.scoped_call_cost('Target kernel/sched',directory)

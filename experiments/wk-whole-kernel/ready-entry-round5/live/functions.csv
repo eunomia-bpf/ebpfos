@@ -1,0 +1,3 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+fs/devpts,devpts_new_index,1,18446744072098939092,18446744072098940192,18446744071583936964,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs/kernfs,kernfs_activate_one,1,18446744072098941388,18446744072098941816,18446744071581865876,True,False,False,False,2,False,136,not measured,,,1,0,,not measured

@@ -4,6 +4,13 @@ import importlib.util,unittest
 from pathlib import Path
 s=importlib.util.spec_from_file_location('entry_report',Path(__file__).with_name('report.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class Attribution(unittest.TestCase):
+ def test_saved_scalar_stop_keeps_the_rejected_root_and_pc(self):
+  r,_=m.load_stop('irq_finalize_oneshot',"Validating irq_finalize_oneshot() func#1...\n27: (79) r1 = *(u64 *)(r1 +120)\nR1 invalid mem access 'scalar'\nprocessed 26 insns (limit 1000000)\n",False)
+  self.assertEqual((r['own'],r['instruction'],r['owner']),('rejected','27','U/V'))
+  self.assertEqual(r['cause'],"pointer_provenance: # invalid mem access 'scalar'")
+ def test_registration_refusal_before_body_has_no_instruction(self):
+  r,_=m.load_stop('rcu_all_qs','kfunc btf_id 41185 is not registered as a KOperation\nprocessed 0 insns (limit 1000000)\n',False)
+  self.assertEqual((r['own'],r['instruction'],r['owner']),('not checked','','P'))
  def test_replacement_result_refusal_does_not_check_the_root(self):
   r,_=m.load_stop('umount_check','replacement requires a scalar or void result\nprocessed 0 insns (limit 1000000)\n',False);self.assertEqual((r['own'],r['instruction'],r['owner']),('not checked','','P/RT'))
  def test_attachment_before_zero_is_not_a_rejected_body(self):

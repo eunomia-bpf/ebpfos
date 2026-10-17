@@ -1,0 +1,3 @@
+function,object_member,fields_member,ir_member
+devpts_new_index,build/prepare/7/component/component.o,build/prepare/7/component/fields.tsv,build/prepare/7/component/component-final.bc
+kernfs_activate_one,build/prepare/18/component/component.o,build/prepare/18/component/fields.tsv,build/prepare/18/component/component-final.bc

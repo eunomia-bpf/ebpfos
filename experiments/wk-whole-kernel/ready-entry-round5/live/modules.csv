@@ -1,0 +1,3 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+fs/devpts,0,1,1,0,0,0,0
+fs/kernfs,0,1,1,0,0,0,0

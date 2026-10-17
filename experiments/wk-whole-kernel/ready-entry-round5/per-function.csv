@@ -1,0 +1,34 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+bad_chained_irq,kernel-src/kernel/irq/chip.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+__ktime_get_real_seconds,kernel-src/kernel/time/timekeeping.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+ct_idle_enter,kernel-src/kernel/context_tracking.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+ct_kernel_enter_state,kernel-src/kernel/context_tracking.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+ct_kernel_exit_state,kernel-src/kernel/context_tracking.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+devm_irq_desc_release,kernel-src/kernel/irq/devres.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+devm_irq_match,kernel-src/kernel/irq/devres.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+devpts_new_index,kernel-src/fs/devpts/inode.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+hrtimers_resume_local,kernel-src/kernel/time/hrtimer.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: poison_control,
+irq_default_primary_handler,kernel-src/kernel/irq/manage.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+irq_finalize_oneshot,kernel-src/kernel/irq/manage.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,pointer_provenance: # invalid mem access 'scalar',27
+irq_forced_secondary_handler,kernel-src/kernel/irq/manage.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+irq_forced_thread_fn,kernel-src/kernel/irq/manage.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+irq_nested_primary_handler,kernel-src/kernel/irq/manage.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+irq_work_claim,kernel-src/kernel/irq_work.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+irq_work_run,kernel-src/kernel/irq_work.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+irq_work_sync,kernel-src/kernel/irq_work.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+irq_work_tick,kernel-src/kernel/irq_work.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+no_action,kernel-src/kernel/irq/handle.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+kernfs_activate_one,kernel-src/fs/kernfs/dir.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+ns_to_kernel_old_timeval,kernel-src/kernel/time/time.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: native_omits_used_formal,
+ns_to_timespec64,kernel-src/kernel/time/time.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: native_omits_used_formal,
+rcu_all_qs,kernel-src/kernel/rcu/tree_plugin.h,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+rcu_is_watching,kernel-src/kernel/rcu/tree.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+rcu_momentary_eqs,kernel-src/kernel/rcu/tree.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: poison_control,
+rcu_read_unlock_strict,kernel-src/kernel/rcu/tree_plugin.h,False,False,1,1,1,True,not checked,rejected,unestablished,False,attachment: native function refuses tracing replacement,
+rcu_segcblist_get_seglen,kernel-src/kernel/rcu/rcu_segcblist.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,pointer_provenance: memory pointer minus unbounded scalar,13
+rcu_softirq_qs,kernel-src/kernel/rcu/tree.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: poison_control,
+rcutree_report_cpu_dead,kernel-src/kernel/rcu/tree.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: poison_control,
+set_tracefs_inode_owner,kernel-src/fs/tracefs/inode.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+stop_machine_yield,kernel-src/kernel/stop_machine.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+tracefs_drop_inode,kernel-src/fs/tracefs/inode.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+utf8_to_utf32,kernel-src/fs/nls/nls_base.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",20

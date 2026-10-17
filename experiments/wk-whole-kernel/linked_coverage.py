@@ -140,6 +140,62 @@ def checked_sleeping_task_component(path):
     assert set(hits)==names
     return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),explicit_compiled_calls=sum(hits.values()),compiled_graph_checks=checks,primary_guests=len(arms))
 
+def checked_derived_task_component(path):
+    """Resident graph composition: preserve target, routing and retirement evidence."""
+    arms={r['arm']:r for r in rows(path/'arms.csv')}
+    assert set(arms)=={'original','compiled'}
+    assert all(r['controller_rc']==r['errors']==r['timing_samples']=='0'for r in arms.values())
+    functional=rows(path/'functional.csv');busy=rows(path/'busybox.csv')
+    for arm,summary in arms.items():
+        ff=[r for r in functional if r['arm']==arm]
+        assert len(ff)==int(summary['functional_rows'])>0
+        assert all(r['pass']in TRUE and r['result']==r['expected']for r in ff)
+        bb=[r for r in busy if r['arm']==arm]
+        assert len(bb)==int(summary['BusyBox_blocks'])>0
+        assert all(int(r['iterations'])>0 and r['native_equal']in TRUE for r in bb)
+        assert summary['alias_bytes']=='AB'
+    admissions=rows(path/'admission.csv');bound={(r['version'],r['function']):r for r in admissions}
+    assert len(bound)==len(admissions)==21
+    assert all(r['arm']=='compiled'and r['load_rc']=='0'and all(int(r[k])>0 for k in ['compiled_id','native_id','target'])for r in admissions)
+    unchanged=rows(path/'unchanged-targets.csv')
+    base={(r['version'],r['function'])for r in unchanged}
+    assert len(base)==len(unchanged)==20 and all(r['byte_identical']in TRUE for r in unchanged)
+    assert base<=set(bound)
+    routing=rows(path/'base-routing.csv');hits=Counter();pid={}
+    assert len(routing)==20 and {(r['group'],r['function'])for r in routing}==base
+    for r in routing:
+        assert r['passed']in TRUE and int(r['observed'])==int(r['expected'])>0
+        assert int(r['pid'])>0
+        assert pid.setdefault(r['group'],r['pid'])==r['pid']
+        hits[r['function']]+=int(r['observed'])
+    assert len(set(pid.values()))==2
+    bindings=rows(path/'derived-bindings.csv');names={r['function']for r in bindings}
+    assert len(names)==len(bindings)==11
+    for r in bindings:
+        a=bound[r['version'],r['function']]
+        assert r['actual_fdinfo_target']in TRUE and all(r[k]==a[k]for k in ['compiled_id','native_id','target'])
+        if r['observed_new_root_calls'].isdigit():hits[r['function']]+=int(r['observed_new_root_calls'])
+    added=set(bound)-base;assert len(added)==1
+    assert all(int(r['observed_new_root_calls'])>0 for r in bindings if(r['version'],r['function'])in added)
+    assert set(hits)==names
+    controls=rows(path/'controls.csv');assert len(controls)==4
+    assert all(r['pass']in TRUE and r['result']==r['expected']and int(r['result'])<0 and r['fd_before']==r['fd_after']for r in controls)
+    sleeping=rows(path/'sleeping.csv')
+    for r in sleeping:
+        assert r['sleeping_pause']in TRUE and (r['bpf_stack']in TRUE)==(r['arm']=='compiled')
+    assert sum(r['arm']=='compiled'for r in sleeping)==int(arms['compiled']['BPF_stack_witnesses'])==5
+    leases=rows(path/'leases.csv');assert len(leases)==int(arms['compiled']['graph_checks'])
+    graphs={(r['version'],r['function']):r['program_id']for r in leases}
+    assert set(graphs)==set(bound)and len(set(graphs.values()))==21
+    assert all(r['pass']in TRUE and r['expected_live']==r['live']and r['program_id']==graphs[r['version'],r['function']]for r in leases)
+    final=[r for r in leases if r['stage']=='both-restored-tasks-live']
+    assert len(final)==int(arms['compiled']['final_graphs_retired'])==21 and all(r['live']=='0'for r in final)
+    for summary in rows(path/'lifetime-counts.csv'):
+        stage=[r for r in leases if r['stage']==summary['stage']]
+        assert sum(r['live']=='1'for r in stage)==int(summary['live'])
+        assert sum(r['live']=='0'for r in stage)==int(summary['retired'])
+    return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=11,explicit_base_calls=sum(int(r['observed'])for r in routing),new_root_calls=sum(int(r['observed_new_root_calls'])for r in bindings if r['observed_new_root_calls'].isdigit()),compiled_graph_checks=len(leases),compiled_graphs_retired=len(final),primary_guests=2,timing_samples=0)
+
 def checked_split_cohort(path,raw_root,normalized):
     """Read the runtime's per-arm export format, including actual x86 entry words."""
     links=rows(path/'compiled-linked.csv');names={r['function']for r in links}
@@ -306,6 +362,10 @@ def collect():
         ff,mm=checked_sleeping_task_component(component)
         run=re.search(r'`(results/rt-task-[^`]+)`',analysis.read_text());assert run,analysis
         add('RT-'+component.name.removesuffix('-data'),'RT',entry,analysis,run[1].rstrip('/'),ff,mm,[r['function']for r in ff])
+    derived=ROOT/'experiments/rt-live/task-derive-data'
+    if(derived/'derived-bindings.csv').exists():
+        ff,mm=checked_derived_task_component(derived)
+        add('RT-task-derive','RT',derived/'derived-bindings.csv',ROOT/'experiments/rt-live/task-derive-analysis.md','results/rt-task-derive-20261017-01',ff,mm,[r['function']for r in ff])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(

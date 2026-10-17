@@ -1,0 +1,53 @@
+function,arm,copy,own_body_verdict,cause,owner,instruction,processed,new_KVM_calls
+bad_chained_irq,compiled,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+bad_chained_irq,compiled,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+devm_irq_desc_release,compiled,first,not checked,btf_prototype: reference size unknown,V,4,3,0
+devm_irq_desc_release,compiled,second,not checked,btf_prototype: reference size unknown,V,4,3,0
+devm_irq_match,compiled,first,not checked,btf_prototype: reference size unknown,V,6,4,0
+devm_irq_match,compiled,second,not checked,btf_prototype: reference size unknown,V,6,4,0
+irq_default_primary_handler,compiled,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_default_primary_handler,compiled,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_finalize_oneshot,compiled,first,rejected,pointer_provenance: # invalid mem access 'scalar',U/V,27,26,0
+irq_finalize_oneshot,compiled,second,rejected,pointer_provenance: # invalid mem access 'scalar',U/V,27,26,0
+irq_forced_secondary_handler,compiled,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_forced_secondary_handler,compiled,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_forced_thread_fn,compiled,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_forced_thread_fn,compiled,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_nested_primary_handler,compiled,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_nested_primary_handler,compiled,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+no_action,compiled,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+no_action,compiled,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+rcu_all_qs,compiled,first,not checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,0
+rcu_all_qs,compiled,second,not checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,0
+rcu_read_unlock_strict,compiled,first,not checked,attachment: native function refuses tracing replacement,RT/P,,0,0
+rcu_read_unlock_strict,compiled,second,not checked,attachment: native function refuses tracing replacement,RT/P,,0,0
+rcu_segcblist_get_seglen,compiled,first,rejected,pointer_provenance: memory pointer minus unbounded scalar,V,13,12,0
+rcu_segcblist_get_seglen,compiled,second,rejected,pointer_provenance: memory pointer minus unbounded scalar,V,13,12,0
+utf8_to_utf32,compiled,first,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",U/V,20,18,0
+utf8_to_utf32,compiled,second,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",U/V,20,18,0
+bad_chained_irq,failure,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+bad_chained_irq,failure,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+devm_irq_desc_release,failure,first,not checked,btf_prototype: reference size unknown,V,4,3,0
+devm_irq_desc_release,failure,second,not checked,btf_prototype: reference size unknown,V,4,3,0
+devm_irq_match,failure,first,not checked,btf_prototype: reference size unknown,V,6,4,0
+devm_irq_match,failure,second,not checked,btf_prototype: reference size unknown,V,6,4,0
+irq_default_primary_handler,failure,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_default_primary_handler,failure,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_finalize_oneshot,failure,first,rejected,pointer_provenance: # invalid mem access 'scalar',U/V,27,26,0
+irq_finalize_oneshot,failure,second,rejected,pointer_provenance: # invalid mem access 'scalar',U/V,27,26,0
+irq_forced_secondary_handler,failure,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_forced_secondary_handler,failure,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_forced_thread_fn,failure,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_forced_thread_fn,failure,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_nested_primary_handler,failure,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+irq_nested_primary_handler,failure,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+no_action,failure,first,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+no_action,failure,second,not checked,native_entry: replacement result ABI is not scalar or void,P/RT,,0,0
+rcu_all_qs,failure,first,not checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,0
+rcu_all_qs,failure,second,not checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,0
+rcu_read_unlock_strict,failure,first,not checked,attachment: native function refuses tracing replacement,RT/P,,0,0
+rcu_read_unlock_strict,failure,second,not checked,attachment: native function refuses tracing replacement,RT/P,,0,0
+rcu_segcblist_get_seglen,failure,first,rejected,pointer_provenance: memory pointer minus unbounded scalar,V,13,12,0
+rcu_segcblist_get_seglen,failure,second,rejected,pointer_provenance: memory pointer minus unbounded scalar,V,13,12,0
+utf8_to_utf32,failure,first,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",U/V,20,18,0
+utf8_to_utf32,failure,second,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",U/V,20,18,0

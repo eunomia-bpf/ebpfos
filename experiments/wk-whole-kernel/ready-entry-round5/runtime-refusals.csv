@@ -1,0 +1,32 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+bad_chained_irq,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+devm_irq_desc_release,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+devm_irq_match,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+irq_default_primary_handler,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+irq_finalize_oneshot,actual entry load,pointer_provenance: # invalid mem access 'scalar',U/V,27,26,irq_finalize_oneshot,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+irq_forced_secondary_handler,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+irq_forced_thread_fn,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+irq_nested_primary_handler,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+no_action,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+rcu_all_qs,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+rcu_read_unlock_strict,actual entry load,attachment: native function refuses tracing replacement,RT/P,,0,,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+rcu_segcblist_get_seglen,actual entry load,pointer_provenance: memory pointer minus unbounded scalar,V,13,12,rcu_segcblist_get_seglen,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+utf8_to_utf32,actual entry load,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",U/V,20,18,utf8_to_utf32,results/wk-ready-entry-round5-20261017T205536Z/runtime/compiled
+__ktime_get_real_seconds,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+ct_idle_enter,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+ct_kernel_enter_state,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+ct_kernel_exit_state,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+hrtimers_resume_local,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+irq_work_claim,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+irq_work_run,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+irq_work_sync,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+irq_work_tick,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+ns_to_kernel_old_timeval,cold preparation,native_entry: native_omits_used_formal,P/RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+ns_to_timespec64,cold preparation,native_entry: native_omits_used_formal,P/RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+rcu_is_watching,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+rcu_momentary_eqs,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+rcu_softirq_qs,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+rcutree_report_cpu_dead,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+set_tracefs_inode_owner,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+stop_machine_yield,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare
+tracefs_drop_inode,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round5-20261017T205536Z/prepare

@@ -1,0 +1,32 @@
+scope,table,comparison,passed,new_KVM_calls
+strict827 scheduler,per-function-03.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-08.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-subprogram-01.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-07.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-05.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-06.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-02.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-04.csv,byte-equal runtime extract,True,0
+strict827 scheduler,P-scope-join.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-10.csv,byte-equal runtime extract,True,0
+strict827 scheduler,summary.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-11.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-09.csv,byte-equal runtime extract,True,0
+strict827 scheduler,per-function-01.csv,byte-equal runtime extract,True,0
+strict827 scheduler,kinds.csv,byte-equal runtime extract,True,0
+entry-round3,busybox-first-stop-delta.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,per-subprogram.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,headline-delta.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,runtime-loads.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,first-stops.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,blocking-callees.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,classes.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,per-function.csv,byte-equal runtime extract using its published reader,True,0
+entry-round3,runtime-refusals.csv,byte-equal runtime extract using its published reader,True,0
+cold entry diagnostic,cold-functions.csv,byte-equal runtime extract,True,0
+cold entry diagnostic,cold-checks.csv,byte-equal runtime extract,True,0
+cold entry diagnostic,cold-classes.csv,byte-equal runtime extract,True,0
+cold entry diagnostic,cold-blocking-callees.csv,byte-equal runtime extract,True,0
+cold entry diagnostic,cold-per-subprogram.csv,byte-equal runtime extract,True,0
+results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/replay-inputs.zip,419,retained compressed archive CRC readback,True,0
+results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-replay-inputs.zip,51,retained compressed archive CRC readback,True,0

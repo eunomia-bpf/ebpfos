@@ -1,0 +1,17 @@
+metric,value
+selected,33
+offered,15
+entry_own,"{'not checked': 10, 'admitted': 2, 'rejected': 3}"
+complete_entry_loads,2
+linked,2
+new_vs_captured_union,2
+KVM_boots,3
+load_logs,60
+all_eBPF_closure_complete,unestablished
+new_whole,2
+new_scheduler,0
+new_BusyBox,0
+new_VFS,0
+positive_sampled_functions,1
+entry_byte_checks,20
+replay_members,435

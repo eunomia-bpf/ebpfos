@@ -1,0 +1,15 @@
+cause,functions,owner
+native_entry: no entry trace site,10,RT
+native_entry: replacement result ABI is not scalar or void,6,P/RT
+native_entry: poison_control,4,U
+btf_prototype: reference size unknown,2,V
+native_entry: argument contract unavailable,2,P/V
+native_entry: native_omits_used_formal,2,P/RT
+attachment: native function refuses tracing replacement,1,RT/P
+koperation_registration: kfunc btf_id # is not registered as a KOperation,1,P
+pointer_provenance: # invalid mem access 'scalar',1,U/V
+"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,U/V
+pointer_provenance: memory pointer minus unbounded scalar,1,V
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

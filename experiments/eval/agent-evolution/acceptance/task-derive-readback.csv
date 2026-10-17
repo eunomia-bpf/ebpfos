@@ -1,0 +1,9 @@
+check,records,passed,new_KVM_calls
+admission CSV matches actual retained guest output,21,True,0
+observed CSV matches actual retained guest output,109,True,0
+leases CSV matches actual retained guest output,125,True,0
+sleeping CSV matches actual retained guest output,8,True,0
+cold controls match actual guest output,4,True,0
+20 base PID/export counts match actual counters,20,True,0
+all derived targets match actual fdinfo addresses,11,True,0
+new munmap entry matches actual post-derive counter,1,True,0

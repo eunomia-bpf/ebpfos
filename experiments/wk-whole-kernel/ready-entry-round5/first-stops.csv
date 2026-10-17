@@ -1,0 +1,32 @@
+function,stage,cause,owner,instruction,diagnostic
+bad_chained_irq,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+__ktime_get_real_seconds,cold preparation,native_entry: no entry trace site,RT,,{}
+ct_idle_enter,cold preparation,native_entry: no entry trace site,RT,,{}
+ct_kernel_enter_state,cold preparation,native_entry: no entry trace site,RT,,{}
+ct_kernel_exit_state,cold preparation,native_entry: no entry trace site,RT,,{}
+devm_irq_desc_release,actual entry load,btf_prototype: reference size unknown,V,4,see actual copy/arm load logs
+devm_irq_match,actual entry load,btf_prototype: reference size unknown,V,6,see actual copy/arm load logs
+hrtimers_resume_local,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""hrtimers_resume_local"", ""function"": ""hrtimers_resume_local"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""hrtimers_resume_local"", ""function"": ""hrtimers_resume_local"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""hrtimers_resume_local"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+irq_default_primary_handler,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+irq_finalize_oneshot,actual entry load,pointer_provenance: # invalid mem access 'scalar',U/V,27,see actual copy/arm load logs
+irq_forced_secondary_handler,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+irq_forced_thread_fn,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+irq_nested_primary_handler,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+irq_work_claim,cold preparation,native_entry: no entry trace site,RT,,{}
+irq_work_run,cold preparation,native_entry: no entry trace site,RT,,{}
+irq_work_sync,cold preparation,native_entry: no entry trace site,RT,,{}
+irq_work_tick,cold preparation,native_entry: no entry trace site,RT,,{}
+no_action,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+ns_to_kernel_old_timeval,cold preparation,native_entry: native_omits_used_formal,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""ns_to_kernel_old_timeval"", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}], ""function"": ""ns_to_kernel_old_timeval"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+ns_to_timespec64,cold preparation,native_entry: native_omits_used_formal,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""ns_to_timespec64"", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}], ""function"": ""ns_to_timespec64"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+rcu_all_qs,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+rcu_is_watching,cold preparation,native_entry: no entry trace site,RT,,{}
+rcu_momentary_eqs,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""rcu_momentary_eqs"", ""function"": ""rcu_momentary_eqs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcu_momentary_eqs"", ""function"": ""rcu_momentary_eqs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcu_momentary_eqs"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+rcu_read_unlock_strict,actual entry load,attachment: native function refuses tracing replacement,RT/P,,see actual copy/arm load logs
+rcu_segcblist_get_seglen,actual entry load,pointer_provenance: memory pointer minus unbounded scalar,V,13,see actual copy/arm load logs
+rcu_softirq_qs,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""rcu_softirq_qs"", ""function"": ""rcu_softirq_qs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcu_softirq_qs"", ""function"": ""rcu_softirq_qs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcu_softirq_qs"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+rcutree_report_cpu_dead,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""rcutree_report_cpu_dead"", ""function"": ""rcutree_report_cpu_dead"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcutree_report_cpu_dead"", ""function"": ""rcutree_report_cpu_dead"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcutree_report_cpu_dead"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+set_tracefs_inode_owner,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+stop_machine_yield,cold preparation,native_entry: no entry trace site,RT,,{}
+tracefs_drop_inode,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+utf8_to_utf32,actual entry load,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",U/V,20,see actual copy/arm load logs

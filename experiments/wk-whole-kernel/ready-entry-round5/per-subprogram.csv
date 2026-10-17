@@ -1,0 +1,16 @@
+function,body,verdict,basis,instruction
+bad_chained_irq,bad_chained_irq,not checked,no independent root check before load refusal,
+devm_irq_desc_release,devm_irq_desc_release,not checked,no independent root check before load refusal,
+devm_irq_match,devm_irq_match,not checked,no independent root check before load refusal,
+devpts_new_index,devpts_new_index,admitted,complete real-body load admitted,
+irq_default_primary_handler,irq_default_primary_handler,not checked,no independent root check before load refusal,
+irq_finalize_oneshot,irq_finalize_oneshot,rejected,explicit rejected root check,27
+irq_forced_secondary_handler,irq_forced_secondary_handler,not checked,no independent root check before load refusal,
+irq_forced_thread_fn,irq_forced_thread_fn,not checked,no independent root check before load refusal,
+irq_nested_primary_handler,irq_nested_primary_handler,not checked,no independent root check before load refusal,
+no_action,no_action,not checked,no independent root check before load refusal,
+kernfs_activate_one,kernfs_activate_one,admitted,complete real-body load admitted,
+rcu_all_qs,rcu_all_qs,not checked,no independent root check before load refusal,
+rcu_read_unlock_strict,rcu_read_unlock_strict,not checked,no independent root check before load refusal,
+rcu_segcblist_get_seglen,rcu_segcblist_get_seglen,rejected,explicit rejected root check,13
+utf8_to_utf32,utf8_to_utf32,rejected,explicit rejected root check,20

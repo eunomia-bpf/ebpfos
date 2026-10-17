@@ -2,8 +2,11 @@
 """Separate actual body checks, load refusals and cold-entry obligations."""
 from pathlib import Path
 from collections import Counter
-import argparse,csv,gzip,io,json,re
+import argparse,csv,gzip,io,json,re,sys
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+from verifier_diagnostics import verifier_failure,classify
+from report import cause as normalized_cause
 def rows(path):
  data=path.read_bytes();return list(csv.DictReader(io.StringIO((gzip.decompress(data)if path.suffix=='.gz'else data).decode())))
 def write(out,name,data,columns=None):
@@ -32,7 +35,11 @@ def load_stop(name,text,accepted):
   elif 'reference type('in text and 'size cannot be determined'in text:cause,owner='btf_prototype: reference size unknown','V'
   elif 'must point to scalar, or struct with scalar'in text:cause,owner='btf_prototype: native argument pointee restriction','V'
   elif 'math between mem pointer and register with unbounded min value is not allowed'in text:cause,owner='pointer_provenance: memory pointer minus unbounded scalar','V'
-  else:raise ValueError('unattributed actual load refusal: '+name+' '+text[-350:])
+  else:
+   message,actual_pc=verifier_failure(text);category=classify(message)
+   cause=normalized_cause(dict(compiled=True,verification='rejected',compiler_stage='',verifier_class=category,verifier_message=message))
+   owner={'koperation_registration':'P','native_catalog':'P','program_context':'P/RT/U','pointer_provenance':'U/V','memory_bounds':'U/V','offset_bounds':'U/V','verifier_limit':'U/V','btf_metadata':'U/V'}.get(category,'WK triage')
+   pc=str(actual_pc)if actual_pc is not None else''
  return dict(own=own,cause=cause,owner=owner,instruction=pc if not accepted else'',processed=int(processed[1]),limit=int(processed[2]),stop_subprogram=body),safe
 
 def report(raw,out):

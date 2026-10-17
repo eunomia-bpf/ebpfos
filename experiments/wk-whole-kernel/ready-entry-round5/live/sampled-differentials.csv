@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,devpts_new_index,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,devpts_new_index,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,devpts_new_index,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,devpts_new_index,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernfs_activate_one,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernfs_activate_one,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernfs_activate_one,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernfs_activate_one,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,utf8_to_utf32,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,utf8_to_utf32,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,utf8_to_utf32,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,utf8_to_utf32,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bad_chained_irq,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bad_chained_irq,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bad_chained_irq,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bad_chained_irq,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
