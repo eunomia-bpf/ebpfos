@@ -2742,3 +2742,18 @@ verify_opcode,10781,native-boundary,native-boundary: outside original function l
 free_ret_instance,10799,native-boundary,native-boundary: outside original function lacks a checked native binding,hprobe_finalize;ri_free
 alloc_utask,10803,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ri_timer
 handle_syscall_uprobe,10814,"native-boundary: native inline get_current in handle_syscall_uprobe: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,arch_uprobe_ignore;find_active_uprobe_rcu;handler_chain
+ct_idle_exit,10824,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ct_kernel_enter
+ct_kernel_enter,10825,native-boundary,native-boundary: outside original function lacks a checked native binding,ct_kernel_enter_state
+ct_kernel_exit,10828,"native-boundary: native inline get_current in ct_kernel_exit: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,ct_kernel_exit_state
+ct_nmi_exit,10830,native-boundary,native-boundary: outside original function lacks a checked native binding,ct_kernel_exit_state
+ct_nmi_enter,10831,native-boundary,native-boundary: outside original function lacks a checked native binding,ct_kernel_enter_state
+ct_irq_enter,10832,native-boundary,native-boundary: outside original function lacks a checked native binding,ct_nmi_enter
+ct_irq_exit,10833,native-boundary,native-boundary: outside original function lacks a checked native binding,ct_nmi_exit
+ct_irq_enter_irqson,10834,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ct_irq_enter
+ct_irq_exit_irqson,10835,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ct_irq_exit
+devm_memunmap,10838,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_memremap_match;devm_memremap_release;devres_remove;memunmap
+devm_memremap_release,10839,native-boundary,native-boundary: outside original function lacks a checked native binding,memunmap
+devm_memremap,10841,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_memremap_release
+filemap_add_folio,10881,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__folio_batch_add_and_move;lru_add
+folio_wait_bit_common,10882,"native-boundary: native inline get_current in folio_wait_bit_common: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,wake_page_function
+__filemap_add_folio,10886,"native-boundary: native inline arch_atomic_add in __filemap_add_folio: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,workingset_update_node;xas_nomem
