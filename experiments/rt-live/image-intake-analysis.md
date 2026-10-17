@@ -1201,3 +1201,5 @@ canonical references stay exact. This global batch's completed scratch retires
 after its own evidence push;two reusable RT roots stay below3GiB.
 
 Raw:`results/rt-image-intake-20261017-01/batch-22/{native,compiled,failure}/`.
+
+After `c72edcb48` was pushed, [retirement](image-intake-data/batch-22/retirement.csv) removed 37,815 completed files/212,193,280 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,017 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-22/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
