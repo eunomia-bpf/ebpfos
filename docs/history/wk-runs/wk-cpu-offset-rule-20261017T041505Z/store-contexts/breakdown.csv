@@ -1,0 +1,7 @@
+normalized_cause,source_kind,functions
+btf_metadata: pointer store: stored value is not a BTF pointer,function token,7
+btf_metadata: pointer store: stored value is not a BTF pointer,bounded memory,1
+btf_metadata: pointer store: stored value is not a BTF pointer,scalar,1
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,scalar,1
+other: pointer store: destination is not writable,scalar,6
+other: pointer store: destination is not writable,immediate,1

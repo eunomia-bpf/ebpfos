@@ -1,0 +1,4 @@
+normalized_cause,functions,owners,next_obligation
+btf_metadata: pointer store: stored value is not a BTF pointer,9,P / SC (7 function tokens;1 scalar callback formal); U / V (1 bounded data pointer),"native callback representation, checked C ABI and lifetime; nominal data publication"
+other: pointer store: destination is not writable,7,U / V,actual destination trust and lifetime
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U,aggregate-copy source footprint and BTF access width
