@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+6150,irqentry_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6151,raw_irqentry_exit_cond_resched,1,admitted,0,,,,
+6152,irqentry_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6153,tick_nohz_user_enter_prepare.6673,1,admitted,0,,,,
+6154,resume_user_mode_work,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,0,V
+6155,arch_exit_to_user_mode_prepare.6674,1,not_checked,-22,other: # type=scalar expected=fp,,3,V
+6156,irqentry_exit_to_kernel_mode_preempt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6157,irqentry_nmi_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6158,irqentry_nmi_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6159,trace_raw_output_sys_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6160,trace_raw_output_sys_enter,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6161,trace_event_raw_event_sys_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+6162,perf_trace_sys_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+6163,trace_event_raw_event_sys_enter,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+6164,perf_trace_sys_enter,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+6165,__traceiter_sys_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+6166,__probestub_sys_exit,1,admitted,0,,,,
+6167,__traceiter_sys_enter,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+6168,__probestub_sys_enter,1,admitted,0,,,,
+6169,__bpf_trace_sys_exit,1,admitted,0,,,,
+6170,__bpf_trace_sys_enter,1,admitted,0,,,,
+6171,__initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly,1,admitted,0,,,,
+6172,__initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly,1,admitted,0,,,,
+6173,trace_syscall_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6174,__do_trace_sys_enter,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+6175,trace_syscall_exit,1,admitted,0,,,,
+6176,__do_trace_sys_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+6177,syscall_user_dispatch,0,not_compiled,,codegen: only small returns supported,,,V
+6178,trigger_sigsys,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+6179,set_syscall_user_dispatch,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+6180,task_set_syscall_user_dispatch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6181,syscall_user_dispatch_get_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6182,syscall_user_dispatch_set_config,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+6183,unwind_user,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,81,81,V
+6184,unwind_user_next_common,1,admitted,0,,,,
+6185,unwind_user_faultable,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+6186,unwind_deferred_task_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6187,process_unwind_deferred,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+6188,unwind_deferred_request,1,admitted,0,,,,
+6189,unwind_deferred_cancel,1,rejected,-13,other: pointer store: destination is not writable,28,28,V
+6190,unwind_deferred_init,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',11,11,V
+6191,unwind_task_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,13,V
+6192,unwind_deferred_task_work,1,admitted,0,,,,
+6193,unwind_task_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6194,stack_trace_snprint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6195,stack_trace_save_tsk,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6196,stack_trace_consume_entry_nosched,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+6197,stack_trace_save,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6198,stack_trace_consume_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+6199,stack_trace_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6200,filter_irq_stacks,1,admitted,0,,,,
+6201,stack_trace_save_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6202,stack_trace_save_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6203,timespec64_to_jiffies,1,admitted,0,,,,
+6204,timespec64_add_safe,1,admitted,0,,,,
+6205,set_normalized_timespec64,1,admitted,0,,,,
+6206,put_timespec64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6207,put_old_timespec32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6208,put_old_itimerspec32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6209,put_itimerspec64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6210,nsecs_to_jiffies,1,admitted,0,,,,
+6211,nsecs_to_jiffies64,1,admitted,0,,,,
+6212,ns_to_timespec64,1,admitted,0,,,,
+6213,ns_to_kernel_old_timeval,1,admitted,0,,,,

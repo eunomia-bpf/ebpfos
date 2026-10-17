@@ -37,6 +37,7 @@ nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
 register_syscore,5,P
+task_work_cancel_match,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
@@ -56,6 +57,7 @@ perf_aux_output_begin,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 remove_proc_subtree,4,P
+task_work_match,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 walk_res_desc,4,P
@@ -74,6 +76,7 @@ _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
+arch_stack_walk,3,P
 assign_vector_locked,3,P
 clear_irq_vector,3,P
 copy_uabi_to_xstate,3,P
@@ -115,13 +118,13 @@ ring_buffer_record_off,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 simple_strtoull,3,P
+stack_trace_consume_entry,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
-task_work_cancel_match,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
@@ -192,6 +195,10 @@ cpuhp_smt_disable,2,P
 cpuhp_smt_enable,2,P
 cr4_update_pce,2,P
 create_percpu_irqaction,2,P
+ct_irq_enter,2,P
+ct_irq_exit,2,P
+ct_nmi_enter,2,P
+ct_nmi_exit,2,P
 data_push_tail,2,P
 dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
@@ -317,7 +324,6 @@ swiotlb_map,2,P
 task_blocks_on_rt_mutex,2,P
 task_rq_unlock,2,P
 task_set_jobctl_pending,2,P
-task_work_match,2,P
 tasklet_action_common,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
@@ -388,6 +394,7 @@ __do_trace_pm_qos_update_flags,1,P
 __do_trace_pm_qos_update_request,1,P
 __do_trace_pm_qos_update_target,1,P
 __do_trace_swiotlb_bounced,1,P
+__do_trace_sys_enter,1,P
 __do_trace_tasklet_entry,1,P
 __do_trace_tasklet_exit,1,P
 __do_trace_vector_alloc,1,P
@@ -467,9 +474,11 @@ arch_bp_generic_fields,1,P
 arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
+arch_exit_to_user_mode_prepare.6674,1,P
 arch_ptrace,1,P
 arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
+arch_stack_walk_user,1,P
 arch_task_cache_init,1,P
 assign_managed_vector,1,P
 async_schedule_node_domain,1,P
@@ -542,10 +551,6 @@ cpus_share_numa,1,P
 cpus_share_smt,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
-ct_irq_enter,1,P
-ct_irq_exit,1,P
-ct_nmi_enter,1,P
-ct_nmi_exit,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 data_alloc,1,P
@@ -743,6 +748,7 @@ irq_matrix_reserve_managed,1,P
 irq_redirect_work,1,P
 irq_set_msi_desc_off,1,P
 irq_sysfs_init,1,P
+irqentry_exit_to_kernel_mode_preempt,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 is_errata93,1,P
@@ -870,6 +876,7 @@ ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
+raw_irqentry_exit_cond_resched,1,P
 rcu_barrier_callback,1,P
 rcu_barrier_handler,1,P
 rcu_barrier_tasks_generic_cb,1,P
@@ -896,6 +903,7 @@ receive_fd,1,P
 register_pidns_sysctls,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
+resume_user_mode_work,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_mutex_handle_deadlock,1,P
@@ -959,6 +967,7 @@ srcu_delay_timer,1,P
 srcu_expedite_current_cb,1,P
 srcu_invoke_callbacks,1,P
 srcu_irq_work,1,P
+stack_trace_consume_entry_nosched,1,P
 start_kernel,1,P
 start_poll_synchronize_rcu_expedited,1,P
 start_sync_check_timer,1,P
@@ -985,6 +994,7 @@ tell_cpu_to_push,1,P
 text_poke_memset,1,P
 thread_stack_free_rcu,1,P
 tick_nohz_user_enter_prepare,1,P
+tick_nohz_user_enter_prepare.6673,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
 trace_initcall_finish_cb,1,P
