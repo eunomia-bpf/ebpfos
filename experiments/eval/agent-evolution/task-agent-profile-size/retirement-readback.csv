@@ -1,0 +1,2 @@
+current_existing_csvs_identical,retained_preflight_generated_csvs_identical,acceptance_generated_csvs_identical,acceptance_host_controls,deleted_build_absent,deleted_older_cold_horizon_raw_absent,new_KVM_calls
+34,32,9,7,True,True,0

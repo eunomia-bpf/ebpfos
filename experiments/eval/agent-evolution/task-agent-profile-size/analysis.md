@@ -34,3 +34,7 @@ All2004 checks pass over2967744 completed units including profiles;all12 loaded 
 [reader-controls host record](reader-controls.csv) adds no KVM execution.
 
 [default-reader-readback host record](default-reader-readback.csv) adds no KVM execution.
+
+[retirement host record](retirement.csv) adds no KVM execution.
+
+[retirement-readback host record](retirement-readback.csv) adds no KVM execution.
