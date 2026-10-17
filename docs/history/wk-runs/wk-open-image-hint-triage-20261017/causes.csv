@@ -1,17 +1,17 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,661,U,661,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',324,U,324,0
+hint-able,1,ownership: # must be referenced or trusted,668,U,668,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',327,U,327,0
 hint-able,3,other: pointer store: destination is not writable,177,U,177,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,137,V,137,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",89,V,89,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,82,U,82,0
-hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",73,V,0,73
+hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",74,V,0,74
 hint-able,8,other: # cannot write into rdonly_untrusted_mem,68,U,68,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",64,U,64,0
 hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,52,U,52,0
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
-hint-able,12,pointer_provenance: # invalid mem access '<symbol>',33,V,33,0
-hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,26,V,26,0
+hint-able,12,pointer_provenance: # invalid mem access '<symbol>',34,V,34,0
+hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,27,V,27,0
 hint-able,14,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,V,17,0
 hint-able,15,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V,16,0
 hint-able,16,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,13,V,13,0
@@ -39,27 +39,27 @@ hint-able,37,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, 
 hint-able,38,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,39,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],646,P,0,646
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],455,P,455,0
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],457,P,457,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",140,U,140,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,114,P,0,114
 not hint-able,5,other: # type=scalar expected=fp,104,SC,67,37
-not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],99,P,99,0
+not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],100,P,100,0
 not hint-able,7,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",93,V,0,93
 not hint-able,8,memory_bounds: access beyond BTF type bounds,92,U,92,0
-not hint-able,9,btf_prototype: arg## fixed memory cannot erase typed write authority,65,P,1,64
+not hint-able,9,btf_prototype: arg## fixed memory cannot erase typed write authority,67,P,1,66
 not hint-able,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],49,P,0,49
 not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,49,P,49,0
 not hint-able,12,ownership: Unreleased reference id=# alloc_insn=#,48,U,48,0
-not hint-able,13,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,43,U,43,0
+not hint-able,13,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,44,U,44,0
 not hint-able,14,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],29,P,29,0
 not hint-able,15,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),28,V,28,0
 not hint-able,16,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V,25,0
 not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,24,U,24,0
 not hint-able,18,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FWD],17,P,0,17
 not hint-able,19,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,16,P,16,0
-not hint-able,20,pointer_provenance: # bitwise operator &= on pointer prohibited,15,U,15,0
-not hint-able,21,other: arg# expected pointer to func,14,SC,14,0
-not hint-able,22,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,14,U,14,0
+not hint-able,20,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,15,U,15,0
+not hint-able,21,pointer_provenance: # bitwise operator &= on pointer prohibited,15,U,15,0
+not hint-able,22,other: arg# expected pointer to func,14,SC,14,0
 not hint-able,23,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),14,V,14,0
 not hint-able,24,native_argument: kernel function <symbol> args## pointer type INT char is not supported,11,P,11,0
 not hint-able,25,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,11,P,11,0
@@ -107,8 +107,8 @@ not hint-able,66,pointer_provenance: # pointer arithmetic with >>= operator proh
 not hint-able,67,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
 not hint-able,68,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,69,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),211,V,0,211
-unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],150,V,150,0
+unknown,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),218,V,0,218
+unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],153,V,153,0
 unknown,3,other: pointer store: stored value is untrusted or expired,28,U,28,0
 unknown,4,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,23,V,23,0
 unknown,5,other: # is not a scalar,17,V,5,12
