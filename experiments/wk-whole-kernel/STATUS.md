@@ -28,7 +28,7 @@ Target **kernel/sched (827 originals)**: **814 compiled / 310 own-body admitted 
 | `ownership: # must be referenced or trusted` | 18 | U / V |
 | `memory_write_authority: write into map forbidden, value_size=# off=# size=#` | 17 | U / V |
 | `other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)` | 17 | U / V |
-| Dependency not compiled | 0 | P/U/V/SC |
+| Dependency not compiled | 0 named; 6 unchecked | P/U/V/SC |
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
