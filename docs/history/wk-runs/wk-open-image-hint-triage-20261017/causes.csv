@@ -1,6 +1,6 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,740,U,740,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',356,U,356,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',357,U,357,0
 hint-able,3,other: pointer store: destination is not writable,186,U,186,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,150,V,150,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",116,V,116,0
@@ -8,7 +8,7 @@ hint-able,6,field_authority: pointer store: field authority missing for func## t
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",82,U,82,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V,0,79
 hint-able,9,other: # cannot write into rdonly_untrusted_mem,77,U,77,0
-hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,57,U,57,0
+hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,58,U,58,0
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',37,V,37,0
 hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,27,V,27,0
@@ -41,7 +41,7 @@ hint-able,39,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,
 hint-able,40,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,41,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,42,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],722,P,0,722
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],724,P,0,724
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],493,P,493,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,U,145,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,117,P,0,117
