@@ -730,3 +730,5 @@ Cleanup already pushed in `0224cd747`:230 completed lease-test files /
 canonical references and four exact replay archives stayed hash-identical,and
 seven functional tables reproduced byte-for-byte. Batch17 completed scratch
 retires only after this evidence is pushed. Two reusable RT roots stay below3GiB.
+
+After `e69c2094c` was pushed, [retirement](image-intake-data/batch-17/retirement.csv) removed 38,660 completed files / 232,026,112 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,918 canonical 2,305-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-17/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.
