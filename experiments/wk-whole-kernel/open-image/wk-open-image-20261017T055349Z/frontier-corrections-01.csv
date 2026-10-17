@@ -3909,3 +3909,25 @@ ZSTD_initDStream_usingDict,15686,native-boundary,native-boundary: outside origin
 ZSTD_DCtx_refDDict,15689,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ZSTD_DDictHashSet_emplaceDDict
 ZSTD_DDictHashSet_emplaceDDict,15690,native-boundary,native-boundary: outside original function lacks a checked native binding,xxh64
 ZSTD_initDStream_usingDDict,15691,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_refDDict
+ZSTD_estimateDStreamSize_fromFrame,15701,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+ZSTD_decompressContinueStream,15703,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decompressContinue
+ZSTD_decompressStream_simpleArgs,15704,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decompressStream
+ZSTD_decodeLiteralsBlock_wrapper,15706,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decodeLiteralsBlock
+ZSTD_decodeLiteralsBlock,15707,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X1_DCtx_wksp;HUF_decompress1X_usingDTable;HUF_decompress4X_hufOnly_wksp;HUF_decompress4X_usingDTable
+ZSTD_execSequenceEnd,15717,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_safecopy
+ZSTD_execSequenceEndSplitLitBuffer,15720,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_safecopy;ZSTD_safecopyDstBeforeSrc
+ZSTD_decompressBlock_deprecated,15724,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decompressBlock_internal
+ZSTD_decompressBlock,15725,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decompressBlock_deprecated
+FSE_getErrorName,15728,native-boundary,native-boundary: outside original function lacks a checked native binding,ERR_getErrorString
+HUF_getErrorName,15730,native-boundary,native-boundary: outside original function lacks a checked native binding,ERR_getErrorString
+FSE_readNCount_bmi2,15731,native-boundary,native-boundary: outside original function lacks a checked native binding,FSE_readNCount_body_bmi2
+FSE_readNCount_body_bmi2,15732,native-boundary,native-boundary: outside original function lacks a checked native binding,FSE_readNCount_bmi2
+FSE_readNCount,15733,native-boundary,native-boundary: outside original function lacks a checked native binding,FSE_readNCount_bmi2
+FSE_buildDTable_wksp,15738,native-boundary,native-boundary: outside original function lacks a checked native binding,FSE_buildDTable_internal
+ZSTD_getErrorName,15747,native-boundary,native-boundary: outside original function lacks a checked native binding,ERR_getErrorString
+ZSTD_getErrorString,15749,native-boundary,native-boundary: outside original function lacks a checked native binding,ERR_getErrorString
+xz_dec_run,15750,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,crc32_validate;dec_vli;index_update;xz_dec_bcj_run;xz_dec_lzma2_reset;xz_dec_lzma2_run
+xz_dec_init,15755,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xz_dec_lzma2_create
+xz_dec_end,15756,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xz_dec_lzma2_end
+xz_dec_lzma2_run,15757,native-boundary,native-boundary: outside original function lacks a checked native binding,lzma_main
+lzma_main,15758,native-boundary,native-boundary: outside original function lacks a checked native binding,dict_repeat;lzma_len

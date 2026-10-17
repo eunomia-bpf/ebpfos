@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+15696,ZSTD_DCtx_setParameter,1,admitted,0,,,,
+15697,ZSTD_DCtx_getParameter,1,admitted,0,,,,
+15698,ZSTD_sizeof_DStream,1,admitted,0,,,,
+15699,ZSTD_decodingBufferSize_min,1,admitted,0,,,,
+15700,ZSTD_estimateDStreamSize,1,admitted,0,,,,
+15701,ZSTD_estimateDStreamSize_fromFrame,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15702,ZSTD_decompressStream,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15703,ZSTD_decompressContinueStream,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15704,ZSTD_decompressStream_simpleArgs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15705,ZSTD_getcBlockSize,1,admitted,0,,,,
+15706,ZSTD_decodeLiteralsBlock_wrapper,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15707,ZSTD_decodeLiteralsBlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15708,ZSTD_buildFSETable,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15709,ZSTD_buildFSETable_body_bmi2,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15710,ZSTD_decodeSeqHeaders,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15711,ZSTD_buildSeqTable,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15712,ZSTD_decompressBlock_internal,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15713,ZSTD_decompressSequencesSplitLitBuffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15714,ZSTD_decompressSequences,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15715,ZSTD_decompressSequences_bmi2,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15716,ZSTD_initFseState,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15717,ZSTD_execSequenceEnd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15718,ZSTD_safecopy,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,21,21,V
+15719,ZSTD_decompressSequencesSplitLitBuffer_bmi2,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15720,ZSTD_execSequenceEndSplitLitBuffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15721,ZSTD_safecopyDstBeforeSrc,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,15,15,V
+15722,ZSTD_decompressSequencesLong_bmi2,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15723,ZSTD_checkContinuity,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+15724,ZSTD_decompressBlock_deprecated,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15725,ZSTD_decompressBlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15726,FSE_versionNumber,1,admitted,0,,,,
+15727,FSE_isError,1,admitted,0,,,,
+15728,FSE_getErrorName,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15729,HUF_isError,1,admitted,0,,,,
+15730,HUF_getErrorName,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15731,FSE_readNCount_bmi2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15732,FSE_readNCount_body_bmi2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15733,FSE_readNCount,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15734,HUF_readStats,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+15735,HUF_readStats_wksp,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15736,HUF_readStats_body_bmi2,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15737,ERR_getErrorString,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),177,177,V
+15738,FSE_buildDTable_wksp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15739,FSE_buildDTable_internal,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+15740,FSE_decompress_wksp_bmi2,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15741,FSE_decompress_wksp_body_bmi2,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15742,FSE_initDState,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15743,BIT_initDStream.16695,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+15744,ZSTD_versionNumber,1,admitted,0,,,,
+15745,ZSTD_versionString,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),4,4,V
+15746,ZSTD_isError,1,admitted,0,,,,
+15747,ZSTD_getErrorName,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15748,ZSTD_getErrorCode,1,admitted,0,,,,
+15749,ZSTD_getErrorString,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15750,xz_dec_run,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15751,dec_vli,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,78,78,U
+15752,crc32_validate,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,49,49,U
+15753,index_update,1,admitted,-13,,,147,
+15754,xz_dec_reset,1,rejected,-13,memory_bounds: access beyond the end of member crc32 (mend:#) in struct xz_dec_hash with off # size #,14,14,V
+15755,xz_dec_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15756,xz_dec_end,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15757,xz_dec_lzma2_run,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15758,lzma_main,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15759,dict_repeat,1,admitted,-13,,,118,
