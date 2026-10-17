@@ -410,3 +410,8 @@ WK's [registered-frame readback/CSVs](../history/wk-runs/wk-sched-linked-gap-202
 
 
 The [eight string-interface handoff/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/string-contract-handoff.md) keeps native instruction/relocation equality separate from runtime cost and original admission. All8 additional __str interfaces retain original instruction counts and0 extra forwarders,but active coherent8459 guests have not registered them and four affected scheduler callers have not been measured with them. Family16,384 output pairs and17 controls cannot supply those missing caller/registration results or zero per-call nanoseconds.
+
+
+## A favorable zero-hit control and another image,October17
+
+The [EV36 WK call-span readback/CSVs](../history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/prior-image-call-readback.md) recomputes60 cells/122880 retained samples and20 original/native comparisons:previous-direction medians40/30ns,next30/30ns. These observed spans use earlier image1f andone memory entry,not current RT image9fee/338 functions. Tracing,warmed fields,rough10ns steps and31 excluded context switches prevent a complete-call-path or interrupted-latency bound. The ordinary locked4-worker control has0 target calls but a0.5740x revised/original workload ratio;the favorable time cannot be credited to replaced code. Keep that control alongside positive unlocked observations,anddo not infer compiler speed from changed-policy false returns. Compressed commands,actual samples andreader checks remain under `results/wk-sched-compiler-refresh-20261016T234507Z/sched/prior-image-call-readback/`.

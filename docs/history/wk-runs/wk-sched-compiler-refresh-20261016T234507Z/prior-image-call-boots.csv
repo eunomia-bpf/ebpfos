@@ -1,0 +1,9 @@
+group,arm,image_sha256,KVM,cpus,memory_MiB,fixed_jobs,selected_installed_entries,entry_checks,clock_before,clock_after
+observed/repeat-00,native-observed,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,0,0,tsc,tsc
+observed/repeat-00,policy-observed,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,1,10,tsc,tsc
+observed/repeat-01,native-observed,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,0,0,tsc,tsc
+observed/repeat-01,policy-observed,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,1,10,tsc,tsc
+ordinary/repeat-00,native-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,0,0,tsc,tsc
+ordinary/repeat-00,policy-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,1,10,tsc,tsc
+ordinary/repeat-01,native-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,0,0,tsc,tsc
+ordinary/repeat-01,policy-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,True,4,2048,10,1,10,tsc,tsc
