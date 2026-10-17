@@ -1,9 +1,9 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,734,U,734,0
+hint-able,1,ownership: # must be referenced or trusted,740,U,740,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',356,U,356,0
-hint-able,3,other: pointer store: destination is not writable,185,U,185,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,149,V,149,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",112,V,112,0
+hint-able,3,other: pointer store: destination is not writable,186,U,186,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,150,V,150,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",116,V,116,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,98,U,98,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",82,U,82,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V,0,79
@@ -41,7 +41,7 @@ hint-able,39,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,
 hint-able,40,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,41,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,42,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],720,P,0,720
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],722,P,0,722
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],493,P,493,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,U,145,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,117,P,0,117
@@ -51,7 +51,7 @@ not hint-able,7,memory_bounds: access beyond BTF type bounds,101,U,101,0
 not hint-able,8,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",95,V,0,95
 not hint-able,9,btf_prototype: arg## fixed memory cannot erase typed write authority,80,P,2,78
 not hint-able,10,ownership: Unreleased reference id=# alloc_insn=#,64,U,64,0
-not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,55,P,55,0
+not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,56,P,56,0
 not hint-able,12,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,54,U,54,0
 not hint-able,13,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],53,P,0,53
 not hint-able,14,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],36,P,36,0
