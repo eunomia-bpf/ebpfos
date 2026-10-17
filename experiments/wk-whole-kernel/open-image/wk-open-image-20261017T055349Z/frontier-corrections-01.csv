@@ -819,3 +819,5 @@ __kthread_cancel_work_sync,3695,"native-boundary: {""native_entries"":#,""native
 __initstub__kmod_kthread__604_956_kthreads_initearly,3701,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,kthreads_online_cpu
 kthreadd,3714,"native-boundary: native inline get_current in kthreadd: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,kthread
+deactivate_nsproxy,3908,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,nsproxy_ns_active_put;put_mnt_ns
+create_new_namespaces,3910,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,put_mnt_ns
