@@ -1,0 +1,4 @@
+path,action,regular_files,allocated_file_bytes,compressed_bytes_written,pushed_analysis
+.build/wk-image-registration-20261017T170822Z,remove pushed owned build/raw,192,20000768,0,experiments/wk-whole-kernel/image-registration/analysis.md
+results/wk-ordinary-imports-20261017T160739Z,remove pushed owned build/raw,288,15048704,0,experiments/wk-whole-kernel/ordinary-imports/analysis.md
+results/wk-image-registration-20261017T170822Z,compress final load artifacts and raw metadata; remove plain files,7,688128,327700,experiments/wk-whole-kernel/image-registration/analysis.md

@@ -1,0 +1,7 @@
+check,actual,passed
+diagnostic CSVs reproduce after retirement,8,True
+materialized verified files match compressed final inputs,3,True
+normalized real entry bytes survive retirement,10,True
+canonical linked-name ledger after raw retirement,2394,True
+owned build and old raw removed; no plain load artifacts,0,True
+new compiler/KVM calls in post-retirement readback,0,True
