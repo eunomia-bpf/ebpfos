@@ -444,3 +444,11 @@ Coordinator plan:
 ---
 
 2026-10-17, repository organization: “repo 里面的内容也需要整理”.
+
+> 验证器啥情况了? — 我们是不是提供 hint 可以让很多通过验证? — 去做, 分析好还差啥
+
+Coordinator: WK classifies every compiled function that does not verify (about 4,500 in the open-boundary census) into three groups:
+- Failures a field hint can remove: a missing NULL, bound, trust or write-authority fact.
+- Failures a hint cannot remove: ABI, indirect calls, code shape, loops, verifier limits, missing bindings.
+- Unknown.
+For each group WK reports the size, the top causes and the owner, plus an estimate of the ceiling: how many functions would verify if every hint-able fact held. The result goes into one short analysis with a CSV.
