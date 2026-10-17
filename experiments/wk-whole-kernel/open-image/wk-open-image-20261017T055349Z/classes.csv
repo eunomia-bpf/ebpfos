@@ -1,11 +1,11 @@
 cause,functions,owner
-native-boundary,1757,V
+native-boundary,1760,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1633,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1372,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1294,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,796,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1375,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1347,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,797,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,794,V
-ownership: # must be referenced or trusted,740,U
+ownership: # must be referenced or trusted,743,U
 pointer_provenance: # invalid mem access 'scalar',357,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V
 other: pointer store: destination is not writable,186,V
@@ -13,7 +13,7 @@ codegen: unsupported argument ABI,163,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
 unresolved_symbol: unresolved extern or call binding,117,P
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",116,V
-other: # type=scalar expected=fp,115,V
+other: # type=scalar expected=fp,116,V
 memory_bounds: access beyond BTF type bounds,101,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,98,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",95,V

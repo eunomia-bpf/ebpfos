@@ -20,7 +20,7 @@ Per-process: **11-export derived view /two process groups** ([RT](../rt-live/tas
 
 [Application evolution](../eval/application-evolution/analysis.md):3 already-linked targets,14 KVM boots,720+4 correct jobs. Mmap:2/2 priced rounds reject;SQLite revised/near-native1.113/1.002,0 eligible hints. Pipe/exec original+specialized bodies verify,but4 task publications refuse(non-syscall exports). Pair cost(native/original/revised):4.165 /4.066–4.292 /4.966–5.201µs;self-selection12.271–15.020µs,global pause unmeasured. New names0. Prior [native sort fault](../eval/task-applications/analysis.md) remains failed. Separate [RT SQLite policies](../rt-live/policy-conflict/analysis.md):5.58%/6.35% pair gain versus best measured global choice.
 
-Open-boundary whole image: **3,782 own admitted /9,203 compiled /16,576 completed of20,965**;4,389 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,782 own admitted /9,208 compiled /16,640 completed of20,965**;4,325 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
