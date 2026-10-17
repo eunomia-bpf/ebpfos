@@ -27,6 +27,12 @@ No group is claimed complete. Earlier ordinary-memory benefit and its resource
 counterexample keep their own image/workload scopes. All 16 CSVs are at most
 496,313 bytes. [Runner](linked_coverage_run.py), [reader](linked_coverage_report.py).
 The five RQs remain unchanged; no scheduler policy or whole-image batch.
+
+Result commit `26cd69517` is pushed. Cleanup byte-compares all 2,086 archived
+component/tool files before removing 2 owned guest trees (2,090 regular files,
+270,206,392 logical bytes). Raw data and borrowed inputs remain. After removal, the
+reader reproduces all 16 result CSVs and the summary exactly. [Cleanup
+extract](linked-coverage-cleanup.csv).
 <!-- linked-coverage-end -->
 
 <!-- catalog-state-begin -->
