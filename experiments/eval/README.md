@@ -1,5 +1,34 @@
 # Evaluation, 2026-10-17
 
+<!-- linked-coverage-begin -->
+The current RT handoff now has execution counts: 339 entries install together,
+and 147 record calls in fixed workload windows, including 86 outside the
+scheduler and 115 canonical BusyBox members. Two KVM boots pass 64 fixed
+jobs, 1,583 controller checks and 678 entry-byte observations; complete fixed
+outputs match native. No new timing study or changed-policy benefit is claimed.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | 147 fixed-window/153 all-phase entries; 55 of 57 entries new to EV record fixed-window hits | [Scope/losses](coverage/linked-coverage-analysis.md), [all entries/zeros](coverage/linked-coverage-functions.csv), [20 groups](coverage/linked-coverage-modules.csv) |
+| Overhead | Both boots use counters; command outcomes and root sizes retained, no cost estimate | [Scope](overhead/linked-coverage-analysis.md), [jobs](overhead/linked-coverage-jobs.csv), [loaded bodies](safety/linked-coverage-admissions.csv) |
+| Switching | One 339-entry journal, 12 loaded selections, all native entries restored | [Bounded result](switching/linked-coverage-analysis.md), [request outcomes](switching/linked-coverage-requests.csv), [entry observations](safety/linked-coverage-entries.csv) |
+| Safety | 678 healthy loads; two retained pcpu log-shortage retries; bare scalar probe, stale and failure restoration controls | [Scope](safety/linked-coverage-analysis.md), [attempts](safety/linked-coverage-attempts.csv), [checks](safety/linked-coverage-checks.csv) |
+| Usefulness | 100 non-scheduler entries installed, 86 observed in fixed windows; unchanged bodies here | [No new policy claim](usefulness/linked-coverage-analysis.md), [ordinary-code inventory](usefulness/linked-coverage-ordinary.csv) |
+
+Raw: `results/ev-eval-20261017-38/`. The context8459 image differs from the
+catalog image used for EV35–37. RT supplied all existing artifacts and fresh
+entry locations; EV measures execution, without credit for new links. Counter
+programs report 91 native/122 compiled recursion skips, all on three already
+observed lock functions. They skip observations, not ordinary source work;
+counts remain lower bounds and include background/instrumentation activity.
+[Per-program losses](coverage/linked-coverage-observer-loss.csv). The five tty
+entries execute only outside fixed windows; truncate_setsize remains zero.
+No group is claimed complete. Earlier ordinary-memory benefit and its resource
+counterexample keep their own image/workload scopes. All 16 CSVs are at most
+496,313 bytes. [Runner](linked_coverage_run.py), [reader](linked_coverage_report.py).
+The five RQs remain unchanged; no scheduler policy or whole-image batch.
+<!-- linked-coverage-end -->
+
 <!-- catalog-state-begin -->
 The existing ordinary-memory proposal now has a current-image resource and
 state-recovery control. Eight KVM boots pass 64 fixed jobs, 407 controller

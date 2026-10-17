@@ -67,3 +67,18 @@ protocol accounts for every skipped or deferred request.
 [work enqueue versus source requests](px1-work-enqueue-not-request.md),
 [rollback lost pending work](px1-rollback-pending-work.md),
 [execution context](execution-context.md).
+
+## Removable entry counters also skip observations, October 17
+
+The [EV339-entry coverage run/CSVs](../../experiments/eval/coverage/linked-coverage-analysis.md)
+records 147 compiled entries in fixed windows and 153 across all phases, with
+213 observer recursion misses: 91 native and 122 compiled, all on three
+already observed lock functions. A one-program-per-object counter and the
+same successful attachment/watch order join each miss count to its function
+and version without assuming sequential program IDs. Misses have no phase
+breakdown; call counts are lower bounds and include measurement-induced
+locking/background activity. The guard here belongs to removable tracing,
+not the ordinary direct source binding: missing observations do not establish
+lost kernel operations. It remains enabled; no verifier or entry rule is
+weakened to improve a measurement count. Two KVM boots pass 64 fixed jobs and
+678 entry observations. Raw: `results/ev-eval-20261017-38/`.

@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Count execution of RT's complete published handoff under fixed workloads.
+
+No Linux source is compiled or searched here. All replacement objects and
+authority tables are the already linked RT artifacts. Automatic controller
+timestamps remain raw; this experiment adds no timing study.
+"""
+import argparse
+import csv
+import gzip
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tarfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'experiments/rt-live'))
+from component_run import guest, packed
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ['handoff', 'foundation-run', 'image', 'sdk', 'work', 'out']:
+        p.add_argument('--' + name, type=Path, required=True)
+    a = p.parse_args()
+    work, out = a.work.resolve(), a.out.resolve()
+    inputs, source = work / 'inputs', work / 'source'
+    inputs.mkdir(parents=True)
+    source.mkdir()
+    out.mkdir(parents=True, exist_ok=True)
+    rows = json.loads(gzip.decompress((a.handoff / 'current-functions.json.gz').read_bytes()))
+    packed(out / 'host-manifest.json.gz', json.dumps(rows, indent=2).encode())
+    functions = []
+    with zipfile.ZipFile(a.handoff / 'inputs.zip') as z:
+        for name in ['experiments/rt-live/ondemand_switch.cpp',
+                     'experiments/rt-live/function_entries.h',
+                     'experiments/rt-live/function_entries.bpf.c',
+                     'experiments/rt-live/workload.sh', 'tools/componentizer/idioms/field_authority.h']:
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(z.read('source/' + name))
+        for index, row in enumerate(rows):
+            item = dict(row)
+            for key, filename in [('object', 'component.o'), ('fields', 'fields.tsv')]:
+                name = 'artifact-' + str(index) + '-' + filename
+                (inputs / name).write_bytes(z.read('canonical-triples/' + row['function'] + '/' + filename))
+                item[key] = '/' + name
+            functions.append(item)
+    with zipfile.ZipFile(a.handoff / 'controller-build-inputs.zip') as z:
+        for name in ['field_authority.o', 'field_authority_load.o', 'libbpf.a']:
+            member = next(n for n in z.namelist() if n.endswith('/' + name))
+            (inputs / name).write_bytes(z.read(member))
+    with tarfile.open(a.foundation_run / 'executed-tools.tar.gz', 'r|gz') as t:
+        for m in t:
+            if m.isfile() and m.name == 'inputs/scheduler-load':
+                (inputs / 'scheduler-load').write_bytes(t.extractfile(m).read())
+    own = ['controller.cpp', 'bench.c', 'invalid.bpf.c', 'coverage/hits.bpf.c']
+    own += [str(p.relative_to(ROOT / 'experiments/eval'))
+            for p in sorted((ROOT / 'experiments/eval').rglob('*.h'))]
+    for name in own:
+        path = source / 'experiments/eval' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((ROOT / 'experiments/eval' / name).read_bytes())
+    (source / 'experiments/rt-live/function_entries_observe.h').write_bytes(
+        (ROOT / 'experiments/rt-live/function_entries_observe.h').read_bytes())
+    (inputs / 'functions.json').write_text(json.dumps(functions, indent=2))
+    (inputs / 'workload').write_bytes((source / 'experiments/rt-live/workload.sh').read_bytes())
+    sdk = a.sdk.resolve()
+    includes = ['-I' + str(sdk / d) for d in ['include/uapi', 'tools/include', 'tools/lib']]
+    defines = ['-DRT_ENTRY_CAPACITY=' + str(len(rows)), '-DRT_INDEPENDENT_OBJECTS']
+    llvm = shlex.split(subprocess.check_output(['llvm-config-18', '--link-static', '--ldflags',
+                                               '--system-libs', '--libs', 'support'], text=True))
+    builds = [('controller', ['clang++-18', '-static', '-O2', '-std=c++17', *defines, *includes,
+                              '-I/usr/lib/llvm-18/include', source / 'experiments/eval/controller.cpp',
+                              inputs / 'field_authority.o', inputs / 'field_authority_load.o',
+                              inputs / 'libbpf.a', *llvm, '-lelf', '-lz', '-lzstd']),
+              ('bench', ['gcc', '-static', '-O2', '-Wall', '-Wextra', source / 'experiments/eval/bench.c'])]
+    for label, path in [('manager.o', 'experiments/rt-live/function_entries.bpf.c'),
+                        ('invalid.o', 'experiments/eval/invalid.bpf.c'),
+                        ('hits.o', 'experiments/eval/coverage/hits.bpf.c')]:
+        builds.append((label, ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *defines,
+                               *includes, '-I/usr/include/x86_64-linux-gnu', '-c', source / path]))
+    dependencies = set()
+    for label, argv in builds:
+        argv += ['-MD', '-MF', work / (label + '.d'), '-o', inputs / label]
+        argv = list(map(str, argv))
+        r = subprocess.run(argv, capture_output=True)
+        packed(out / (label + '-build.log.gz'), json.dumps(dict(argv=argv, rc=r.returncode)).encode()
+               + b'\n' + r.stdout + r.stderr)
+        r.check_returncode()
+        dependencies.update(Path(x).resolve() for x in shlex.split(
+            (work / (label + '.d')).read_text().replace('\\\n', ' ').split(':', 1)[1]))
+    with tarfile.open(out / 'built-source.tar.gz', 'w:gz') as t:
+        for path in sorted(dependencies | {Path(__file__).resolve(),
+                                            ROOT / 'experiments/rt-live/component_run.py',
+                                            ROOT / 'tools/kvm_guest.py'}):
+            t.add(path, arcname=str(path).lstrip('/'), recursive=False)
+    canonical = {r['function'] for r in csv.DictReader((ROOT / 'docs/history/wk-runs/'
+                 'wk-20261013T184705Z-busybox-worklist/paths-01.csv').open())}
+    packed(out / 'cohort-labels.csv.gz', ('function,module,canonical_BusyBox_member\n' + ''.join(
+        r['function'] + ',' + r['module'] + ',' + str(int(r['function'] in canonical)) + '\n'
+        for r in rows)).encode())
+    packed(out / 'compiler-versions.txt.gz', subprocess.check_output(['clang++-18', '--version'])
+           + subprocess.check_output(['gcc', '--version']))
+    packed(out / 'method.json.gz', json.dumps(dict(argv=sys.argv, installed_functions=len(rows),
+           versions='unchanged already linked artifacts in two independent loaded copies',
+           observation='all selected entries, per fixed workload windows; includes background events',
+           new_policy=False, new_timing_study=False, capacity=len(rows)), indent=2).encode())
+    files = {p.name: p for p in inputs.iterdir() if p.is_file()
+             and p.name not in ['field_authority.o', 'field_authority_load.o', 'libbpf.a']}
+    for arm in ['native-counted', 'compiled-counted']:
+        mode = arm.split('-')[0]
+        launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
+                  'RT_CPU_HOTPLUG=1 EV_PROGRESS=1 EV_JOB_COUNTS=1 '
+                  '/bin/busybox taskset -c 0 /controller /functions.json /manager.o /hits.o '
+                  + mode + ' counted > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
+        packed(out / (arm + '-launch.sh.gz'), launch.encode())
+        guest(work / 'runs' / arm, out, a.image.resolve(), files, launch, arm)
+        base = out / arm
+        rc = int(gzip.decompress((base / 'controller.rc.gz').read_bytes()))
+        if rc:
+            raise RuntimeError('Controller rc=' + str(rc) + '; retain ' + str(base))
+        summary = json.loads(gzip.decompress((base / 'summary.json.gz').read_bytes()))
+        print(json.dumps(dict(arm=arm, controller_rc=rc, **summary)), flush=True)
+        if summary['errors']:
+            raise RuntimeError('Retain failed guest: ' + str(base))
+
+
+if __name__ == '__main__':
+    main()

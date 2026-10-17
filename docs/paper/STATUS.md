@@ -8,7 +8,23 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest resource/state control (2026-10-17): eight KVM boots pass 64 fixed
+Latest execution coverage (2026-10-17): the current RT context image installs
+339 functions in one journal. Two KVM boots pass 64 fixed jobs/1,583 checks/
+678 entry observations with native-equal fixed output. Counters record 147
+fixed-window entries, including 86 non-scheduler functions and 115 canonical
+BusyBox members; 153 entries have hits in any phase. Installed canonical
+membership is 130/1,012. Of 57 functions new to EV's prior cohort, 55 record
+fixed-window hits. The 20 directory groups are not complete subsystems; fixed
+historical denominators remain explicit. Observer recursion skips total 213
+(91 native/122 compiled), all on three already observed lock functions:
+counts are lower bounds, not exact application call multiplicities. No new
+cost estimate, timing study or changed-policy benefit is claimed. Five
+analyses/16 CSVs: `experiments/eval/*/linked-coverage-*`; raw
+`results/ev-eval-20261017-38/`. Earlier ordinary-memory benefit and resource
+limits retain their different-image scope; no scheduler policy or whole-image
+batch. RT's pre-existing 339 links are not credited as new EV links.
+
+Prior resource/state control (2026-10-17): eight KVM boots pass 64 fixed
 jobs/407 controller checks/48 COW children/1,152 child page writes; all eight
 arenas are freed and fixed outputs match. The existing full-C ordinary-memory
 proposal retains 33/45 arena/total VMAs versus 17/29 for native and unchanged
