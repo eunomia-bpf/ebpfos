@@ -9,7 +9,7 @@ from kvm_guest import GuestProcess
 def packed(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -50,17 +50,23 @@ echo RT_COMPONENT_COMPLETE
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
-        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
+        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);start=time.monotonic();serial_offset=0
         try:
             while process.poll() is None and time.monotonic()-start<timeout_seconds:
                 with serial.open('rb') as source:
+                    if on_serial:
+                        source.seek(serial_offset);new=source.read();serial_offset=source.tell()
                     source.seek(max(0,serial.stat().st_size-8192));tail=source.read()
+                if on_serial and new:on_serial(process,new)
                 if b'RT_COMPONENT_COMPLETE' in tail:break
                 if b'Oops:' in tail or b'Kernel panic' in tail:break
                 time.sleep(.5)
             process.shutdown(grace=5)
         finally:
             if process.poll() is None:process.kill();process.wait(timeout=10)
+            if process.stdin:process.stdin.close()
+            # Callback failure must retain the real guest transcript as well.
+            packed(out/(label+'-serial.log.gz'),serial.read_bytes())
     body=serial.read_bytes();packed(out/(label+'-serial.log.gz'),body)
     if b'RT_COMPONENT_COMPLETE' not in body:raise RuntimeError(label+' guest incomplete')
     data=base64.b64decode(b''.join(body.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[1].split(b'RT_COMPONENT_RESULTS_END',1)[0].split()),validate=True)

@@ -4,8 +4,8 @@ from pathlib import Path
 import argparse,gzip,importlib.util,json
 ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('regime',ROOT/'experiments/eval/agent-evolution/task-agent-regime/report.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
-def extract(raw,out):
- counts=base.extract(raw,out,emit_analysis=False);episodes=[];comparisons=[];components=[];native_matches=[];publication=[];cold_total=retirement_total=0
+def extract(raw,out,live_proposal=False):
+ counts=base.extract(raw,out,emit_analysis=False,live_proposal=live_proposal);episodes=[];comparisons=[];components=[];native_matches=[];publication=[];cold_total=retirement_total=0
  for arm in ['forward','reverse']:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['matched_episodes']and s['short_circuit']
   ee=base.reuse.rows(f/'episodes.csv.gz');ss=base.reuse.rows(f/'samples.csv.gz');ww=base.reuse.rows(f/'windows.csv.gz');rr=base.reuse.rows(f/'requests.csv.gz');dd=base.reuse.rows(f/'decisions.csv.gz')

@@ -1,0 +1,7 @@
+stage,rc,wall_ns,scope
+controller-build,0,4840645473,Host build/readback only; no KVM result in this preparation
+composer-build,0,6595987947,Host build/readback only; no KVM result in this preparation
+host-toolchain,0,30302416,Host build/readback only; no KVM result in this preparation
+raw-control-disassembly,0,,Host build/readback only; no KVM result in this preparation
+first-readback-attempt,1,,Preparation CSV is not emitted by result reader; no source/result failure
+previous-reader-byte-readback,0,,36 generated CSV byte-identical; preparation CSV preserved separately

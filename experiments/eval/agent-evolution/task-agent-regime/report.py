@@ -6,12 +6,12 @@ ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('reuse',ROOT/'experiments/eval/agent-evolution/task-agent-reuse/report.py');reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
 def distribution(values):
  v=sorted(values);return dict(samples=len(v),minimum_ns=v[0],median_ns=statistics.median(v),maximum_ns=v[-1])
-def extract(raw,out,arms=('forward','reverse'),emit_analysis=True):
+def extract(raw,out,arms=('forward','reverse'),emit_analysis=True,live_proposal=False):
  out.mkdir(parents=True,exist_ok=True);tables={};models=[];comparisons=[];summaries=[];latencies=[];exports=[];attempts=[];total_checks=units=calls=0
  with tarfile.open(raw/'prepared-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,tarfile.open(ROOT/'results/wk-task-agent-20261017T100419Z/prepared-inputs.tar.gz')as base:
-  for name in ['v0.o','v1.o','task-manager.o','fields.tsv','policy-native.o']:assert prepared.extractfile(name).read()==base.extractfile(name).read(),name
+  for name in ['v0.o','task-manager.o','fields.tsv','policy-native.o']+([]if live_proposal else['v1.o']):assert prepared.extractfile(name).read()==base.extractfile(name).read(),name
   for arm in arms:
-   for name in ['controller','v0.o','v1.o','task-manager.o','fields.tsv']:assert prepared.extractfile(name).read()==guests.extractfile(f'guest/{arm}-guest/fs/{name}').read(),(arm,name)
+   for name in ['controller','v0.o','task-manager.o','fields.tsv']+([]if live_proposal else['v1.o']):assert prepared.extractfile(name).read()==guests.extractfile(f'guest/{arm}-guest/fs/{name}').read(),(arm,name)
  for arm in arms:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==s['errors']==0 and bool(s['reverse'])==arm.endswith('reverse')and s['selected_pid']!=s['control_pid']and s['clock']=='CLOCK_MONOTONIC'
   for when in ['before','after']:assert gzip.decompress((f/f'clock-{when}.gz').read_bytes()).strip()==b'tsc'
@@ -70,7 +70,7 @@ def extract(raw,out,arms=('forward','reverse'),emit_analysis=True):
   total_checks+=len(cc);units+=sum(int(r['completed'])for r in ss);calls+=sum(int(r['mmap_calls'])for r in ss)
   summaries.append(dict(arm=arm,initial_keeps=sum(r['keep']for r in arm_models if r['client']=='L'),initial_refusals=sum(not r['keep']for r in arm_models if r['client']=='L'),post_deployment_rollbacks=sum(r['post_deployment_rollback']for r in arm_models),monitor_keeps=sum(r['keep']for r in arm_models if r['client']=='N'),qualification_ns=sum(r['qualification_ns']for r in arm_models),cold_load_ns=int(s['cold_end_ns'])-int(s['cold_begin_ns']),checks=len(cc),loaded=len(aa),released=len(release)))
   for phase in sorted({r['phase']for r in rr}):latencies.append(dict(arm=arm,phase=phase,**distribution([int(r['wall_ns'])for r in rr if r['phase']==phase]),scope='Selection API only; not call overhead or machine-wide pause'))
-  attempts.append(dict(stage='KVM',arm=arm,rc=0,new_source_compositions=0,image_sha256=command['image_sha256'],clock='CLOCK_MONOTONIC',actual_before='tsc',actual_after='tsc'))
+  attempts.append(dict(stage='KVM',arm=arm,rc=0,new_source_compositions=int(live_proposal),image_sha256=command['image_sha256'],clock='CLOCK_MONOTONIC',actual_before='tsc',actual_after='tsc'))
  for name,records in tables.items():reuse.write(out/(name+'.csv'),records)
  build=json.loads(gzip.decompress((raw/'controller-build.json.gz').read_bytes()));assert build['rc']==0;attempts.insert(0,dict(stage='host-controller-build',arm='both',rc=0,new_source_compositions=0))
  counts=dict(kvm_boots=len(arms),checks=total_checks,failed_checks=0,allocation_units=units,mmap_calls=calls,loaded_bodies=len(tables['admissions']),released_graphs=len(tables['releases']),initial_keeps=sum(r['keep']for r in models if r['client']=='L'),post_deployment_rollbacks=sum(r['post_deployment_rollback']for r in models),monitor_keeps=sum(r['keep']for r in models if r['client']=='N'),kept_loops_not_repaying_initial_qualification=sum(r['initial_keep']and not r['observed_gain_exceeds_initial_qualification']for r in comparisons),new_component_demonstrations=0,new_whole_image_credit=0)
