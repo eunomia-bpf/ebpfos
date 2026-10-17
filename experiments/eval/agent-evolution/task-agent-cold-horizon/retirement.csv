@@ -1,0 +1,3 @@
+path,regular_files,allocated_bytes,pushed_analysis
+.build/wk-whole-kernel/wk-task-agent-cold-horizon-20261017T143328Z,138,86761472,experiments/eval/agent-evolution/task-agent-cold-horizon/analysis.md
+results/wk-task-agent-transport-20261017T135240Z,444,44859392,experiments/eval/agent-evolution/task-agent-transport/analysis.md

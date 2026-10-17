@@ -1,0 +1,2 @@
+current_existing_csvs_identical,retained_demand_generated_csvs_identical,deleted_build_absent,deleted_older_transport_raw_absent,new_KVM_calls
+47,42,True,True,0
