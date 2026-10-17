@@ -1,0 +1,17 @@
+path,regular_files,unique_allocated_file_bytes,published_evidence
+.build/rt-whole-scheduler-20261016-01/pointee-logic,3100,580227072,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/baseline.json.gz,1,16384,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/before,268,1097728,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/before-command.json.gz,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/candidates.json.gz,1,16384,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/collect-command.json.gz,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/command.json,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/kvm,5975,37343232,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/kvm-command.json.gz,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/offered.json.gz,1,16384,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/offers.json.gz,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/prepare,268,1097728,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/prepare-command.json.gz,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/prepared.json.gz,1,16384,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/source-identity.json.gz,1,4096,f2949f63dcf82f416120cb505eaf8b3156dbd604
+results/rt-pointee-logic-20261017-01/static-code,40,1921024,f2949f63dcf82f416120cb505eaf8b3156dbd604

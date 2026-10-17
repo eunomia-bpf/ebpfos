@@ -110,3 +110,14 @@ sets, checked logs, runtime source/binaries, source identity and static code.
 retain the unchanged shared compiler/provider/SDK/image inputs. The raw guest
 outputs are retired only after this analysis and its CSVs push; the canonical364
 manifest, all referenced triples/images and checked archives remain.
+
+After `f2949f63d` and its scoped CSVs were pushed, RT removed only its completed
+pointee-logic build leaf, three guest outputs, preparation/code trees and raw packages:
+16 paths, 9662 regular files,
+621780992 unique allocated file bytes. No live process
+referenced those paths. Deep raw citations above now name retired output;
+committed extracts retain observations. All1094 current364 artifact/image
+references, its manifest and7 retained archives remain hash-identical; all7
+archives pass CRC. Canonical364 triples and all older referenced artifacts,
+actual images and archives remain, with two reusable RT build roots.
+[Removal inventory](pointee-logic-data/retirement.csv).
