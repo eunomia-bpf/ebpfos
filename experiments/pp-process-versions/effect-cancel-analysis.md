@@ -113,3 +113,5 @@ owner only by the new cancellation-lifetime comment.
 [unchanged originals](effect-cancel-data/retained-artifacts.csv).
 Completed raw and rebuildable scratch retire after this analysis and the
 extracts are pushed; two reusable RT build roots remain.
+
+After `2707bd9e0` was pushed, [retirement](effect-cancel-data/retirement.csv) removed 4,727 completed files / 589,332,480 allocated file bytes across four owned build/raw paths. The raw directories cited above are now historical. [Compact execution receipts](effect-cancel-data/retained-observations.csv), exact source/executable replay, the shared PP bundle and all 6,576 current whole-image artifact references remain hash-identical. [Readback](effect-cancel-data/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT build roots remain, with the bounded arrival batch still active.
