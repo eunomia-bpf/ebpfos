@@ -2581,3 +2581,4 @@ ebpfos_fops_route_llseek,10234,"native-boundary: native inline arch_atomic_inc i
 ebpfos_fops_route_iter,10236,"native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_iter: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,ebpfos_component_gate_enter;ebpfos_component_gate_exit;ebpfos_effect_wait_ref_wait;ebpfos_fops_route_invoke
 ebpfos_fops_route_attach,10238,native-boundary,native-boundary: outside original function lacks a checked native binding,ebpfos_fops_route_attach_flags
 ebpfos_fops_route_linux_entries,10239,native-boundary,native-boundary: outside original function lacks a checked native binding,ebpfos_fops_route_release
+__initstub__kmod_koperation__581_1791_ebpfos_kprog_register7,10302,native-boundary,native-boundary: outside original function lacks a checked native binding,ebpfos_kprog_register

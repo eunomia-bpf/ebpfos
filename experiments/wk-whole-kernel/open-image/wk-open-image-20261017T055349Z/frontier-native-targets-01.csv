@@ -1494,6 +1494,7 @@ ebpfos_fops_route_attach_flags,1,P
 ebpfos_fops_route_call,1,P
 ebpfos_fops_route_release,1,P
 ebpfos_init,1,P
+ebpfos_kprog_register,1,P
 ebpfos_native_arg_alignment,1,P
 ebpfos_step_calls_native,1,P
 ebpfos_step_pointer_clear,1,P
