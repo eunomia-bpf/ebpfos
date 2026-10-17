@@ -14,7 +14,7 @@
 
 Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**. The ordinary memory predicate's candidate is kept under a4-VMA budget and rolled back under budget2. [Five questions/KVM data](../eval/agent-evolution/analysis.md). [Four-boot reversed-order control](../eval/agent-evolution/order-control/analysis.md):both compiled schedules keep;594 checks pass. [Pressure controls](../eval/agent-evolution/pressure/analysis.md):8,832 pairs complete;extra8 VMAs triggers rollback. The9fee-image route adds a typed TGID selector;general routing and per-call cost remain open.
 
-[Scoped predicate call spans](../eval/agent-evolution/call-spans/analysis.md):native30ns;plain/routed-original30–40ns medians by input state,260,000 accepted calls. Tracing remains;binding-only cost unresolved.
+[PoC8 matched data](../eval/agent-evolution/matched/analysis.md):ordinary `mprotect` native/unchanged/proposed1.660/1.710/1.140µs;hot-switch/native-restore medians1.75/163.6ms;20k-pair workload48.64/51.10/17.99ms. Call,API pause and workload scopes stay separate;predicate-only cost unresolved.
 
 Open-boundary whole image: **867 own admitted /1,501 compiled /2,816 completed of20,965**;18,149 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 

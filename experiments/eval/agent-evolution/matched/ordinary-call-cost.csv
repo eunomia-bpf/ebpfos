@@ -1,0 +1,4 @@
+form,map_limit,total_maps_before,range_before,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+native,65530,17,3,124,1540,1660.0,2270,4971,one ordinary mprotect RW syscall; same CLOCK_MONOTONIC reader; requested permissions/content and recorded mapping state matched; not predicate-only price
+unchanged-compiled,65530,17,3,93,1600,1710,2260,2820,one ordinary mprotect RW syscall; same CLOCK_MONOTONIC reader; requested permissions/content and recorded mapping state matched; not predicate-only price
+changed-compiled,65530,17,3,93,1040,1140,2100,28381,one ordinary mprotect RW syscall; same CLOCK_MONOTONIC reader; requested permissions/content and recorded mapping state matched; not predicate-only price

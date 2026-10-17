@@ -1,0 +1,25 @@
+arm,form,metric,pairs_per_window,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+native,native,workload_ns,20000,12,39811929,47793796.5,176131243,176131243,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,native,setup_ns,20000,12,4560,11820.0,43471,43471,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,native,teardown_ns,20000,12,3960,8475.0,34061,34061,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,native,measured_lifecycle_ns,20000,12,39824030,47824517.0,176156543,176156543,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,unchanged-compiled,workload_ns,20000,9,39552923,59911593,151046329,151046329,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,unchanged-compiled,setup_ns,20000,9,4660,7910,18781,18781,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,unchanged-compiled,teardown_ns,20000,9,4110,9860,10831,10831,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,unchanged-compiled,measured_lifecycle_ns,20000,9,39564163,59930043,151062230,151062230,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,changed-compiled,workload_ns,20000,9,39449671,47295730,64134955,64134955,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,changed-compiled,setup_ns,20000,9,4830,8070,21831,21831,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,changed-compiled,teardown_ns,20000,9,3830,4570,11861,11861,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+native,changed-compiled,measured_lifecycle_ns,20000,9,39461571,47304910,64151217,64151217,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,native,workload_ns,20000,12,42007250,48638219.0,117363811,117363811,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,native,setup_ns,20000,12,4751,10100.0,15971,15971,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,native,teardown_ns,20000,12,4260,5630.0,9130,9130,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,native,measured_lifecycle_ns,20000,12,42020350,48654714.0,117377961,117377961,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,unchanged-compiled,workload_ns,20000,9,41701805,51100139,189880009,189880009,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,unchanged-compiled,setup_ns,20000,9,4780,12550,182453,182453,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,unchanged-compiled,teardown_ns,20000,9,4670,6800,9360,9360,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,unchanged-compiled,measured_lifecycle_ns,20000,9,41711305,51246631,189898389,189898389,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,changed-compiled,workload_ns,20000,9,16906814,17987904,18178158,18178158,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,changed-compiled,setup_ns,20000,9,4941,7341,10920,10920,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,changed-compiled,teardown_ns,20000,9,4450,5350,8520,8520,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time
+compiled,changed-compiled,measured_lifecycle_ns,20000,9,16923154,17998195,18193158,18193158,same requested protection-pair workload; changed VMA work is real policy effect; lifecycle sum excludes input-reading/check/report time

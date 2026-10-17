@@ -1,0 +1,7 @@
+copy,form,function,btf_id,address,jit_offset,jit_bytes
+0,original,is_mergeable_anon_vma,35,18446744072098939376,57,1268
+0,proposed,is_mergeable_anon_vma,35,18446744072098941224,57,1268
+1,original,is_mergeable_anon_vma,35,18446744072098944240,57,1268
+1,proposed,is_mergeable_anon_vma,35,18446744072098946340,57,1268
+2,original,is_mergeable_anon_vma,35,18446744072098949284,57,1268
+2,proposed,is_mergeable_anon_vma,35,18446744072098951400,57,1268

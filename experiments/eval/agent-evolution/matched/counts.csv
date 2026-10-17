@@ -1,0 +1,17 @@
+metric,value
+kvm_boots,2
+component_functions,1
+resident_compiled_bodies,6
+samples,680
+fresh_syscalls,620
+steady_protection_pairs,1200000
+content_comparisons,2040
+check_rows,4798
+failed_checks,0
+entry_byte_checks,9
+matched_fresh_calls,310
+unmatched_fresh_calls,0
+matched_input_keys,1
+publication_intervals,9
+new_whole_image_linked_credit,0
+isolated_predicate_or_binding_cost,False

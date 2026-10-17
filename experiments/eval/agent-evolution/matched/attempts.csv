@@ -1,0 +1,3 @@
+arm,controller_rc,clock,actual_clock_before,actual_clock_after
+native,0,CLOCK_MONOTONIC,tsc,tsc
+compiled,0,CLOCK_MONOTONIC,tsc,tsc

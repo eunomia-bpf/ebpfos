@@ -1,0 +1,4 @@
+operation,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+cold-link,3,1219903,1361076,1855944,1855944,synchronous selected-caller API latency; map transport/drain/patch included; no whole-machine or concurrent-client pause bound
+hot-switch,3,1584540,1754413,2057299,2057299,synchronous selected-caller API latency; map transport/drain/patch included; no whole-machine or concurrent-client pause bound
+restore-native,3,26797818,163589490,224286957,224286957,synchronous selected-caller API latency; map transport/drain/patch included; no whole-machine or concurrent-client pause bound

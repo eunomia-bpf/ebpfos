@@ -1,0 +1,11 @@
+form,copy,map_limit,total_maps_before,range_before,samples,minimum_ns,median_ns,p95_ns,maximum_ns
+native,-1,65530,17,3,31,1580,1720,2410,2641
+native,0,65530,17,3,31,1550,1630,1940,2220
+native,1,65530,17,3,31,1540,1650,3130,3910
+native,2,65530,17,3,31,1590,1660,2690,4971
+unchanged-compiled,0,65530,17,3,31,1600,1680,2310,2820
+unchanged-compiled,1,65530,17,3,31,1610,1700,2220,2630
+unchanged-compiled,2,65530,17,3,31,1610,1760,2260,2620
+changed-compiled,0,65530,17,3,31,1040,1130,2100,4150
+changed-compiled,1,65530,17,3,31,1040,1120,1590,2650
+changed-compiled,2,65530,17,3,31,1050,1140,3660,28381
