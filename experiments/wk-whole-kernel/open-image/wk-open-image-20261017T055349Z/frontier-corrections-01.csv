@@ -159,3 +159,29 @@ perf_ibs_start,306,"native-boundary: {""native_entries"":#,""native_bodies"":#,"
 perf_ibs_stop,307,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_ibs_event_update
 perf_ibs_nmi_handler,314,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_ibs_handle_irq;perf_sample_event_took
 perf_ibs_pmu_init,317,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_pmu_register
+__initstub__kmod_msr__421_243_msr_init6,329,native-boundary,native-boundary: outside original function lacks a checked native binding,msr_init
+msr_event_add,332,native-boundary,native-boundary: outside original function lacks a checked native binding,msr_event_start
+msr_event_del,333,native-boundary,native-boundary: outside original function lacks a checked native binding,msr_event_update
+msr_event_stop,335,native-boundary,native-boundary: outside original function lacks a checked native binding,msr_event_update
+intel_pmu_topdown_event_update,343,native-boundary,native-boundary: outside original function lacks a checked native binding,x86_perf_event_update
+__initstub__kmod_core__521_8606_fixup_ht_bug4,344,native-boundary,native-boundary: outside original function lacks a checked native binding,fixup_ht_bug
+intel_pmu_late_setup,347,"native-boundary: native inline variable__ffs in intel_pmu_late_setup: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,intel_pmu_pebs_late_setup
+intel_event_sysfs_show,350,native-boundary,native-boundary: outside original function lacks a checked native binding,x86_event_sysfs_show
+intel_cpuc_finish,352,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,free_excl_cntrs
+intel_pmu_nhm_enable_all,354,native-boundary: native inline __wrmsrq in intel_pmu_nhm_enable_all: refused frame: inline frame is incompl,native-boundary: outside original function lacks a checked native binding,__intel_pmu_enable_all;__x86_pmu_enable_event.422
+glp_get_event_constraints,357,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_get_event_constraints
+tnt_get_event_constraints,358,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_get_event_constraints
+cmt_get_event_constraints,360,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_get_event_constraints
+intel_pmu_enable_acr,361,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_config_acr
+hsw_hw_config,364,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_hw_config
+hsw_get_event_constraints,365,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_get_event_constraints
+tfa_get_event_constraints,369,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_get_event_constraints
+intel_tfa_pmu_enable_all,370,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__intel_pmu_enable_all;intel_set_tfa
+intel_tfa_commit_scheduling,371,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_set_tfa
+icl_get_event_constraints,372,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_get_event_constraints
+glc_get_event_constraints,375,native-boundary,native-boundary: outside original function lacks a checked native binding,icl_get_event_constraints
+adl_get_event_constraints,377,native-boundary,native-boundary: outside original function lacks a checked native binding,glc_get_event_constraints;tnt_get_event_constraints
+adl_hw_config,378,native-boundary,native-boundary: outside original function lacks a checked native binding,hsw_hw_config;intel_pmu_hw_config
+mtl_get_event_constraints,380,native-boundary,native-boundary: outside original function lacks a checked native binding,cmt_get_event_constraints;glc_get_event_constraints
+arl_h_get_event_constraints,381,native-boundary,native-boundary: outside original function lacks a checked native binding,cmt_get_event_constraints;mtl_get_event_constraints
+arl_h_hw_config,382,native-boundary,native-boundary: outside original function lacks a checked native binding,adl_hw_config;intel_pmu_hw_config
