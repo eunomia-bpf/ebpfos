@@ -37,6 +37,7 @@ bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
 kstrtobool,10,P
 trace_create_file,10,P
+xa_load,10,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 console_unlock,9,P
@@ -81,7 +82,6 @@ perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
-xa_load,7,P
 __bpf_get_stack,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
@@ -108,6 +108,7 @@ update_curr_dl,6,P
 __apply_to_page_range,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
+__folio_batch_add_and_move,5,P
 __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
@@ -132,6 +133,7 @@ ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
+lru_add,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 perf_event_update_time,5,P
@@ -311,6 +313,7 @@ ct_irq_exit,3,P
 ct_nmi_enter,3,P
 ct_nmi_exit,3,P
 do_no_restart_syscall,3,P
+do_page_cache_ra,3,P
 dynptr_type_str,3,P
 ebpfos_admission_burn_locked,3,P
 ebpfos_admission_put,3,P
@@ -348,6 +351,7 @@ lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
+page_cache_ra_order,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
 perf_event_create_kernel_counter,3,P
@@ -684,6 +688,7 @@ find_lock_later_rq,2,P
 find_prev_entry,2,P
 find_user,2,P
 folio_clear_dirty_for_io,2,P
+force_page_cache_ra,2,P
 fpstate_reset,2,P
 free_all,2,P
 free_filter_list_tasks,2,P
@@ -717,6 +722,7 @@ futex_ref_is_dead,2,P
 futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
+generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_callchain_buffers,2,P
 get_microcode_blob,2,P
@@ -768,6 +774,8 @@ kthread_flush_work_fn,2,P
 kvmemdup_bpfptr_noprof,2,P
 lock_device_hotplug,2,P
 lock_vma_under_rcu,2,P
+lru_activate,2,P
+lru_move_tail,2,P
 make_file_dynptr,2,P
 match_records,2,P
 math_error,2,P
@@ -1033,6 +1041,10 @@ __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
 __do_trace_mm_filemap_fault,1,P
 __do_trace_mm_filemap_get_pages,1,P
+__do_trace_page_cache_async_ra,1,P
+__do_trace_page_cache_ra_order,1,P
+__do_trace_page_cache_ra_unbounded,1,P
+__do_trace_page_cache_sync_ra,1,P
 __do_trace_page_fault_kernel,1,P
 __do_trace_page_fault_user,1,P
 __do_trace_pm_qos_add_request,1,P
@@ -1068,7 +1080,6 @@ __early_make_pgtable,1,P
 __early_set_events,1,P
 __emulate_vsyscall,1,P
 __find_event_file,1,P
-__folio_batch_add_and_move,1,P
 __folio_end_writeback,1,P
 __folio_mark_dirty,1,P
 __folio_start_writeback,1,P
@@ -1684,7 +1695,6 @@ folio_redirty_for_writepage,1,P
 folio_rotate_reclaimable,1,P
 folio_unmap_invalidate,1,P
 force_exit_sig,1,P
-force_page_cache_ra,1,P
 fprop_new_period,1,P
 fpu__exception_code,1,P
 fpu__init_system_early_generic,1,P
@@ -1738,7 +1748,6 @@ futex_wait_restart,1,P
 futex_wait_setup,1,P
 futex_wake_op,1,P
 fwspec_to_domain,1,P
-generic_fadvise,1,P
 generic_file_direct_write,1,P
 generic_file_mmap_prepare,1,P
 get_boottime_timespec,1,P
@@ -1906,6 +1915,7 @@ ksize,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
+ksys_readahead,1,P
 ksys_setsid,1,P
 ksysfs_init,1,P
 kthread,1,P
@@ -1941,7 +1951,9 @@ log_buf_len_update,1,P
 logfc,1,P
 lookup_or_create_module_kobject,1,P
 loop_flag_is_zero,1,P
-lru_add,1,P
+lru_deactivate,1,P
+lru_deactivate_file,1,P
+lru_lazyfree,1,P
 map_check_btf,1,P
 map_create,1,P
 map_delete_elem,1,P
@@ -1992,7 +2004,9 @@ ntp_clear,1,P
 oom_init,1,P
 oops_enter,1,P
 ops_equal,1,P
-page_cache_ra_order,1,P
+page_cache_next_miss,1,P
+page_cache_prev_miss,1,P
+page_cache_ra_unbounded,1,P
 page_writeback_cpu_online,1,P
 page_writeback_init,1,P
 pagefault_out_of_memory,1,P
@@ -2152,6 +2166,7 @@ rcu_tasks_postscan,1,P
 rcu_tasks_pregp_step,1,P
 rcu_work_rcufn,1,P
 read_cr0,1,P
+read_pages,1,P
 reboot_ksysfs_init,1,P
 rebuild_hashes,1,P
 receive_fd,1,P
