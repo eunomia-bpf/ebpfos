@@ -31,7 +31,7 @@ Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 clos
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
 | Native argument pointee restriction | 88 | P / V |
-| Admitted; no checked link receipt | 86 | RT |
+| Admitted; no checked link receipt | 84 | RT |
 | Reference size unknown (not checked) | 57 | P / V |
 | Must be referenced/trusted | 34 | U / V |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 19 | U / V |

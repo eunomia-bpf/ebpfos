@@ -7,7 +7,7 @@ The complete827-function [strict cut](../analysis.md) records814 compiled/366 ow
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 88 | P / V |
-| runtime: admitted body; no current coherent link receipt | 86 | RT |
+| runtime: admitted body; no current coherent link receipt | 84 | RT |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 57 | P / V |
 | ownership: # must be referenced or trusted | 34 | U / V |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 19 | U / V |
