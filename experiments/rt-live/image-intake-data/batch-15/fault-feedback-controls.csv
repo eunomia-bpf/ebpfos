@@ -1,0 +1,8 @@
+case,attributed,index_entries,passed
+compiled actual KVM serial,1,1,1
+failure actual KVM serial,1,1,1
+native fault with BPF only in stack,0,1,1
+unknown fault symbol,0,1,1
+missing object,0,1,1
+no kernel fault,0,1,1
+different versions without JIT-object receipt,0,1,1

@@ -3,6 +3,7 @@
 import argparse,csv,gzip,hashlib,json,subprocess
 from pathlib import Path
 from component_run import guest,packed
+from fault_feedback import record_fault
 
 def build_runtime(snapshots, inputs, work, out):
  from entry_build import build
@@ -73,6 +74,8 @@ def main():
   q=subprocess.run(argv,capture_output=True);packed(o/'sample-build.json.gz',json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)
   if q.returncode:raise RuntimeError(q.stderr.decode())
   files['sample-observer.o']=observer
+ # Keep host objects for fault attribution before transport rewrites paths.
+ feedback_snapshots=[[dict(row)for row in rows]for rows in raw_snapshots]
  seen={};snapshots=[];counts=[];attempts=set()
  for rows in raw_snapshots:
   for row in rows:
@@ -96,7 +99,13 @@ def main():
   launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+(' --sample-plan=/sample-plan.json --sample-observer=/sample-observer.o'if a.sample_size else'')+' --batch-size='+str(a.batch_size)+' > /output/controller.log 2>&1\nrc=$?\n'
   if arm!='native':launch+='kill "$feeder" 2>/dev/null\nwait "$feeder" 2>/dev/null\n'
   launch+='echo $rc > /output/controller.rc\n';packed(o/(arm+'-launch.sh.gz'),launch.encode())
-  guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
+  try:
+   guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
+  except RuntimeError:
+   feedback=record_fault(o/(arm+'-serial.log.gz'),feedback_snapshots,a.runtime_failures)
+   packed(o/(arm+'-fault-feedback.json.gz'),json.dumps(feedback).encode())
+   # A failed guest is still a failed guest: no rollback or live-link credit.
+   raise
   rc=int(gzip.decompress((o/arm/'controller.rc.gz').read_bytes()));s=json.loads(gzip.decompress((o/arm/'summary.json.gz').read_bytes()));print(json.dumps(dict(arm=arm,rc=rc,**s)),flush=True)
   if rc:raise RuntimeError(arm+' linker failed; retain raw diagnostics')
 if __name__=='__main__':main()
