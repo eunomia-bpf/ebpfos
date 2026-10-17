@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+8328,__bpf_prog_free,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+8329,bpf_prog_jit_attempt_done,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,V
+8330,__bpf_prog_map_compatible,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,V
+8331,bpf_patch_insn_single,0,not_compiled,,native-boundary,,V
+8332,bpf_adj_branches,0,not_compiled,,native-boundary,,V
+8333,bpf_prog_realloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,V
+8334,bpf_adj_delta_to_imm,1,admitted,0,,,
+8335,bpf_prog_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8336,bpf_prog_free_deferred,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,80,V
+8337,__bpf_free_used_maps,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',38,V
+8338,bpf_prog_alloc,0,not_compiled,,"native-boundary: native inline variable__ffs in bpf_prog_alloc: refused frame: non-scalar, computational or",,V
+8339,bpf_prog_alloc_no_stats,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8340,__initstub__kmod_core__565_3442_bpf_global_ma_init7,0,not_compiled,,native-boundary,,V
+8341,__initstub__kmod_core__548_1103_bpf_jit_charge_init0,0,not_compiled,,native-boundary,,V
+8342,bpf_jit_alloc_exec_limit,1,admitted,0,,,
+8343,__bpf_call_base,1,admitted,0,,,
+8344,bpf_internal_load_pointer_neg_helper,1,admitted,0,,,
+8345,bpf_prog_fill_jited_linfo,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',79,V
+8346,bpf_prog_calc_tag,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,72,V
+8347,bpf_remove_insns,0,not_compiled,,native-boundary,,V
+8348,bpf_prog_kallsyms_del_all,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',46,V
+8349,bpf_ksym_del,1,rejected,-22,ownership: # must be referenced or trusted,7,U
+8350,bpf_prog_kallsyms_del,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+8351,bpf_ksym_add,1,rejected,-22,ownership: # must be referenced or trusted,7,U
+8352,bpf_prog_kallsyms_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+8353,bpf_address_lookup,1,rejected,-22,other: kernel function sized_strscpy args## pointer type INT char is not supported,40,V
+8354,bpf_ksym_find,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
+8355,is_bpf_text_address,1,admitted,0,,,
+8356,bpf_prog_ksym_find,1,rejected,-13,memory_bounds: access beyond BTF type bounds,11,V
+8357,bpf_has_frame_pointer,1,admitted,0,,,
+8358,search_bpf_extables,0,not_compiled,,"native-boundary: native inline __preempt_count_add in search_bpf_extables: refused frame: non-scalar, compu",,V
+8359,bpf_get_kallsym,1,rejected,-22,other: kernel function sized_strscpy args## pointer type INT char is not supported,114,V
+8360,bpf_jit_add_poke_descriptor,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,V
+8361,bpf_jit_fill_hole_with_zero,1,not_checked,-22,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,,V
+8362,bpf_prog_pack_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+8363,bpf_jit_alloc_exec,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),8,V
+8364,bpf_jit_free_exec,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+8365,bpf_prog_pack_free,0,not_compiled,,"native-boundary: native inline get_current in bpf_prog_pack_free: refused frame: non-scalar, computational ",,V
+8366,bpf_jit_charge_modmem,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+8367,bpf_jit_uncharge_modmem,1,admitted,0,,,
+8368,bpf_jit_binary_alloc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8369,bpf_jit_binary_free,1,rejected,-22,other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,8,V
+8370,bpf_jit_binary_pack_alloc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8371,bpf_jit_binary_pack_finalize,1,rejected,-22,other: kernel function text_poke_copy args## pointer type UNKNOWN  is not supported,15,V
+8372,bpf_jit_binary_pack_free,1,rejected,-22,other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,12,V
+8373,bpf_jit_binary_pack_hdr,1,admitted,0,,,
+8374,bpf_jit_get_func_addr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8375,bpf_jit_supports_far_kfunc_call,1,admitted,0,,,
+8376,bpf_jit_get_prog_name,1,admitted,0,,,
+8377,bpf_jit_prog_release_other,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+8378,bpf_insn_is_indirect_target,1,admitted,0,,,
+8379,bpf_opcode_in_insntable,1,admitted,0,,,
+8380,bpf_prog_map_compatible,0,not_compiled,,native-boundary,,V
+8381,bpf_prog_array_alloc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8382,bpf_prog_array_free,1,rejected,-22,other: arg1 expected pointer to func,16,V
+8383,bpf_prog_array_free_sleepable,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8384,__bpf_prog_array_free_sleepable_cb,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,V
+8385,bpf_prog_array_length,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8386,__bpf_prog_ret1,1,admitted,0,,,
+8387,bpf_prog_array_is_empty,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8388,bpf_prog_array_copy_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8389,bpf_prog_array_delete_safe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8390,bpf_prog_array_delete_safe_at,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+8391,bpf_prog_array_update_at,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U

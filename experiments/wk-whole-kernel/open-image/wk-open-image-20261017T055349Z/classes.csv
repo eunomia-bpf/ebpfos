@@ -1,17 +1,17 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1070,P
-native-boundary,711,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,631,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",565,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,375,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,375,V
-ownership: # must be referenced or trusted,353,U
-pointer_provenance: # invalid mem access 'scalar',135,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1072,P
+native-boundary,717,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,638,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",571,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,378,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,376,V
+ownership: # must be referenced or trusted,356,U
+pointer_provenance: # invalid mem access 'scalar',143,V
 other: pointer store: destination is not writable,110,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),108,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",106,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",107,V
 unresolved_symbol: unresolved extern or call binding,94,P
-memory_bounds: access beyond BTF type bounds,58,V
+memory_bounds: access beyond BTF type bounds,59,V
 other: # type=scalar expected=fp,53,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",45,V
 other: # cannot write into rdonly_untrusted_mem,45,V
@@ -23,8 +23,8 @@ btf_metadata: pointer store: stored value is not a BTF pointer,36,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,32,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,28,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",27,V
+other: # is ptr_<type> invalid negative access: off=-#,25,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
-other: # is ptr_<type> invalid negative access: off=-#,24,V
 other: pointer store: stored value is untrusted or expired,21,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
@@ -38,10 +38,10 @@ codegen: BPF stack limit exceeded,12,U
 assembly: pointer exchange requires source alignment and typed pointer storage,11,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V
 verifier_limit: The sequence of # jumps is too complex.,11,U
+other: arg1 expected pointer to func,10,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,V
 btf_metadata: pointer store: incompatible BTF pointee,9,V
 other: # is not a scalar,9,V
-other: arg1 expected pointer to func,9,V
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,9,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",8,V
 memory_alignment: misaligned access off (#; #)+# size #,7,V
@@ -58,6 +58,7 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
+other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
@@ -73,6 +74,7 @@ other: math between trusted_ptr_ pointer and # is not allowed,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3,V
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
@@ -93,14 +95,13 @@ other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_b
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
-other: kernel function sized_strscpy args## pointer type INT char is not supported,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
+other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
-return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
 verifier_limit: BPF program is too large. Processed # insn,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
@@ -171,6 +172,7 @@ native-boundary: native inline __preempt_count_add in fred_sysvec_reschedule_ipi
 "native-boundary: native inline __preempt_count_add in rto_push_irq_work_func: refused frame: non-scalar, co",1,V
 "native-boundary: native inline __preempt_count_add in sched_setaffinity: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in sched_tick: refused frame: non-scalar, computational ",1,V
+"native-boundary: native inline __preempt_count_add in search_bpf_extables: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline __preempt_count_add in select_task_rq_dl: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in select_task_rq_rt: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in set_tsc_mode: refused frame: non-scalar, computationa",1,V
@@ -281,6 +283,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in bad_area_access_error: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in bpf_probe_read_compat: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in bpf_probe_write_user: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in bpf_prog_pack_free: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in bpf_tracing_func_proto: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in cache_mod: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in call_usermodehelper_exec_work: refused frame: non-scalar, com",1,V
@@ -498,6 +501,7 @@ native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused
 "native-boundary: native inline variable__ffs in _cpu_down: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in amd_detect_prefcore: refused frame: non-scalar, computation",1,V
+"native-boundary: native inline variable__ffs in bpf_prog_alloc: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline variable__ffs in can_migrate_task: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline variable__ffs in clear_ftrace_pids: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in cpuhp_report_idle_dead: refused frame: non-scalar, computat",1,V
@@ -565,14 +569,16 @@ other: kernel function __get_file_rcu args## pointer type PTR  is not supported,
 other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
+other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,1,V
 other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function strstr args## pointer type INT char is not supported,1,V
+other: kernel function text_poke_copy args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function trace_seq_puts args## pointer type INT char is not supported,1,V
-other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: same insn cannot be used with different pointers,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
