@@ -1,0 +1,3 @@
+The continuity controller builds with clang++-18 against the existing frozen RT SDK. The six original/proposal bodies, field authority and manager are reused; no canonical IR, BTF or image is copied. [Build extract](preparation.csv). This is host preparation, not execution evidence. The observer forks before any compiled view exists, pins CPU1, and maps only the last backing page; the selected CPU0 workload maps the preceding seven pages and writes page0.
+
+Raw: `results/wk-task-switch-continuity-20261017T122436Z/controller-build.json.gz`, `prepared-inputs.tar.gz`, `controller-source.tar.gz` and `plan.json.gz`. The actual KVM measurements and their limits are reported in the subsequent analysis.
