@@ -145,3 +145,12 @@ paths. [Archives](packet-registers-data/archives.csv), [tools](packet-registers-
 [selector build inputs](packet-registers-data/selector-build-inputs.csv).
 No whole-image batch,new KOperation,verifier/JIT change,code cache or budget
 increase is part of this step.
+
+After feature `bc7e1addb` and its analysis/extracts reached origin/main,
+removed the completed packet-registers scratch:2,766 files/380,984,605
+logical bytes. Inventory preceded deletion; all342 canonical triples, four
+original failed preparations, new reusable selector,573 archived build inputs
+and48 unchanged compiler/SDK tools passed readback. All343 offered triples,
+342 durable canonical triples, three raw KVM boots, exact controls, actual
+image/runtime/selector and complete code readbacks remain. Two RT build roots
+remain. [Retirement](packet-registers-data/retirement.csv).
