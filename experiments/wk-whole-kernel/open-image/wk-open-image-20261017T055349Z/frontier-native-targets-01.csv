@@ -138,6 +138,7 @@ ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
+mas_prev,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 percpu_counter_destroy_many,5,P
@@ -219,7 +220,6 @@ intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
-mas_prev,4,P
 nbcon_kthreads_wake,4,P
 pcpu_block_update,4,P
 perf_aux_output_begin,4,P
@@ -247,6 +247,7 @@ umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 update_last_data_if_empty,4,P
 verifier_remove_insns,4,P
+vm_stat_account,4,P
 walk_res_desc,4,P
 zap_vma_range,4,P
 __add_hash_entry,3,P
@@ -422,7 +423,6 @@ trace_pid_start,3,P
 trace_user_fault_destroy,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
-vm_stat_account,3,P
 vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
@@ -788,6 +788,7 @@ instance_hash,2,P
 intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
+invalid_mkclean_vma,2,P
 irq_domain_fix_revmap,2,P
 irq_domain_free_irqs,2,P
 irq_matrix_remove_managed,2,P
@@ -828,6 +829,7 @@ mmdrop_async_fn,2,P
 mmput_async,2,P
 modify_user_hw_breakpoint_check,2,P
 move_iter,2,P
+move_vma,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
 msr_event_update,2,P
@@ -841,6 +843,7 @@ out_of_line_wait_on_bit,2,P
 page_cache_async_ra,2,P
 page_cache_sync_ra,2,P
 page_fault_oops,2,P
+page_vma_mkclean_one,2,P
 parse_omr_data_source,2,P
 pcpu_chunk_depopulated,2,P
 pcpu_depopulate_chunk,2,P
@@ -934,6 +937,7 @@ sg_free_table,2,P
 show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
+shrink_vma,2,P
 simple_strtol,2,P
 siphash_1u64,2,P
 smp_call_function,2,P
@@ -996,9 +1000,14 @@ validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
 visit_groups_merge,2,P
 vma_wants_writenotify,2,P
+vrm_calc_charge,2,P
+vrm_set_new_addr,2,P
+vrm_stat_account,2,P
+vrm_uncharge,2,P
 wait_for_common_io,2,P
 wake_q_add_safe,2,P
 wakeup_preempt_dl,2,P
+walk_kernel_page_table_range_lockless,2,P
 walk_zones_in_node,2,P
 warn_bad_vsyscall,2,P
 widen_imprecise_scalars,2,P
@@ -1517,6 +1526,7 @@ check_ebpfos_component_ctx_range,1,P
 check_flush_dependency,1,P
 check_mem_size_reg,1,P
 check_move_unevictable_folios,1,P
+check_prep_vma,1,P
 check_resource_leak,1,P
 check_scalar_ids,1,P
 check_stack_access_within_bounds,1,P
@@ -1553,6 +1563,7 @@ copy_from_bpfptr.9709,1,P
 copy_map_value,1,P
 copy_siginfo_from_user,1,P
 copy_to_user_nofault,1,P
+copy_vma,1,P
 cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
@@ -1657,6 +1668,7 @@ do_sync_core,1,P
 do_sync_mmap_readahead,1,P
 do_syslog,1,P
 do_user_addr_fault,1,P
+dontunmap_complete,1,P
 down_trylock,1,P
 down_write_trylock,1,P
 drain_dead_softirq_workfn,1,P
@@ -2063,6 +2075,7 @@ map_lookup_and_delete_elem,1,P
 map_lookup_elem,1,P
 map_range,1,P
 map_update_elem,1,P
+mapping_wrprotect_range_one,1,P
 mark_ptr_or_null_reg,1,P
 mark_reg_stack_read,1,P
 mask_and_ack_8259A,1,P
@@ -2092,6 +2105,8 @@ mmap_init,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
 mp_unmap_irq,1,P
+mremap_at,1,P
+mremap_to,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
@@ -2118,6 +2133,7 @@ ops_equal,1,P
 page_cache_next_miss,1,P
 page_cache_prev_miss,1,P
 page_cache_ra_unbounded,1,P
+page_mkclean_one,1,P
 page_writeback_cpu_online,1,P
 page_writeback_init,1,P
 pagefault_out_of_memory,1,P
@@ -2585,6 +2601,7 @@ vfs_parse_monolithic_sep,1,P
 vm_flags_set,1,P
 vm_insert_pages,1,P
 vma_end_read,1,P
+vma_merge_extend,1,P
 vma_needs_dirty_tracking,1,P
 vma_set_page_prot,1,P
 vma_state_init,1,P
@@ -2600,6 +2617,7 @@ wake_oom_reaper,1,P
 wake_page_function,1,P
 wake_up_all_idle_cpus,1,P
 wake_up_if_idle,1,P
+walk_page_range_vma_unsafe,1,P
 wb_update_bandwidth_workfn,1,P
 wb_workfn,1,P
 work_for_cpu_fn,1,P

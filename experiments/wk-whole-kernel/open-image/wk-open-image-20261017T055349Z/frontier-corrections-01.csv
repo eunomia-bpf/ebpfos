@@ -3012,3 +3012,16 @@ __x64_sys_mprotect,12157,native-boundary,native-boundary: outside original funct
 do_mprotect_pkey,12158,"native-boundary: native inline get_current in do_mprotect_pkey: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,mas_prev
 __x64_sys_pkey_mprotect,12159,native-boundary,native-boundary: outside original function lacks a checked native binding,do_mprotect_pkey
 __x64_sys_pkey_alloc,12160,"native-boundary: native inline get_current in __x64_sys_pkey_alloc: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,arch_set_user_pkey_access
+__x64_sys_mremap,12169,"native-boundary: native inline get_current in __x64_sys_mremap: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,check_prep_vma;mremap_at;mremap_to
+mremap_to,12171,"native-boundary: native inline get_current in mremap_to: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,move_vma;shrink_vma;vrm_set_new_addr
+mremap_at,12172,"native-boundary: native inline get_current in mremap_at: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,move_vma;shrink_vma;vma_merge_extend;vrm_calc_charge;vrm_set_new_addr;vrm_stat_account;vrm_uncharge
+vrm_stat_account,12176,"native-boundary: native inline get_current in vrm_stat_account: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,vm_stat_account
+move_vma,12178,"native-boundary: native inline get_current in move_vma: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,copy_vma;dontunmap_complete;mas_prev;vrm_calc_charge;vrm_stat_account;vrm_uncharge
+walk_kernel_page_table_range,12188,native-boundary,native-boundary: outside original function lacks a checked native binding,walk_kernel_page_table_range_lockless
+walk_page_range_debug,12190,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,walk_kernel_page_table_range_lockless
+walk_page_range_vma,12192,native-boundary,native-boundary: outside original function lacks a checked native binding,walk_page_range_vma_unsafe
+mapping_wrprotect_range,12225,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,invalid_mkclean_vma;mapping_wrprotect_range_one
+mapping_wrprotect_range_one,12226,native-boundary,native-boundary: outside original function lacks a checked native binding,page_vma_mkclean_one
+folio_mkclean,12230,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,invalid_mkclean_vma;page_mkclean_one
+page_mkclean_one,12231,native-boundary,native-boundary: outside original function lacks a checked native binding,page_vma_mkclean_one
