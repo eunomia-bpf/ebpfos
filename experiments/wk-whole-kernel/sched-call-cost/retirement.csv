@@ -1,0 +1,3 @@
+path,regular_files,allocated_regular_file_bytes,evidence_pushed_before_removal,removed
+.build/wk-sched-call-cost-20261017T175049Z,60,7798784,cc047fafe,True
+results/wk-image-registration-20261017T170822Z,230,10784768,cc047fafe,True

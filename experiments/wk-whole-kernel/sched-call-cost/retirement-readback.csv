@@ -1,0 +1,11 @@
+check,name,records,passed,new_KVM_calls
+runtime CSV reproduces after retirement,arms,5,True,0
+runtime CSV reproduces after retirement,trials,775,True,0
+runtime CSV reproduces after retirement,phases,25,True,0
+runtime CSV reproduces after retirement,contrasts,8,True,0
+runtime CSV reproduces after retirement,switches,25,True,0
+runtime CSV reproduces after retirement,entry-bytes,80,True,0
+runtime CSV reproduces after retirement,execution-counts,8,True,0
+runtime CSV reproduces after retirement,loads,10,True,0
+runtime CSV reproduces after retirement,scope,1,True,0
+compressed replay readback,replay-inputs.zip,40,True,0
