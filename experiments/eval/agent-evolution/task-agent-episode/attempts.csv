@@ -1,0 +1,4 @@
+stage,arm,rc,new_source_compositions,image_sha256,clock,actual_before,actual_after
+host-controller-build,both,0,0,,,,
+KVM,forward,0,0,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,reverse,0,0,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc

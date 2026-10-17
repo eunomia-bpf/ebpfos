@@ -1,0 +1,8 @@
+arm,phase,samples,minimum_ns,median_ns,maximum_ns,scope
+forward,initial-keep,2,12330,12995.0,13660,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+forward,initial-rollback,1,11811,11811,11811,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+forward,monitor-rollback,3,12261,13541,13840,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+forward,restore-native,3,11191,14401,15670,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+reverse,initial-keep,3,12130,14661,15740,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+reverse,monitor-rollback,3,12631,13691,13710,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+reverse,restore-native,3,12250,12810,14380,Synchronous selection API; not ordinary-call cost or a machine-wide pause

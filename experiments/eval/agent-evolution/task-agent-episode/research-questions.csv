@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same original/proposal bodies admit and release; no new original name,admissions.csv;exports.csv;releases.csv,No whole-image credit
+overhead,Complete agent episode plus cold load and retirement compared to matched native work,episode-comparisons.csv;cost-components.csv,Host composition/startup/common setup excluded
+switching,Both input regimes execute on chosen task; measured restoration precedes native-after,requests.csv;episodes.csv;publication-cost.csv,No machine-wide pause bound
+safety,Same logical work completes; controls stay native; data/addresses/VMA restoration checked,checks.csv;samples.csv;native-work-matches.csv,Finite execution; native memory owner retained
+usefulness,Keep/refuse/monitor/rollback costs remain in actual episode comparison,models.csv;episode-totals.csv,Fixed scalar proposal and scripted input shift; future profit unproved
