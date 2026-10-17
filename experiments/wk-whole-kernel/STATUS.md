@@ -2,14 +2,14 @@
 
 <!-- WK REAL ENTRY -->
 
-| Scope | Linked in place | Running at real entry | Per-call cost against native |
+| Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,230/20,965** | 16 observed (any wave) | Unmeasured |
-| Target kernel/sched | **268/827** | 4 observed (any wave) | Unmeasured |
-| VFS core fs/*.c | **97/1,684** | 0 observed (any wave) | Unmeasured |
-| BusyBox paths | **142/1,012** | 15 observed (any wave) | Unmeasured |
+| Whole image | **2,291/20,965** | ≥160 witnessed (any wave) | Unmeasured |
+| Target kernel/sched | **271/827** | ≥66 witnessed (any wave) | Unmeasured |
+| VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **142/1,012** | ≥124 witnessed (any wave) | Unmeasured |
 
-[RT2230 accepted cohort](../rt-live/image-intake-analysis.md):+20/0 withdrawals;both arms restore all,0 errors.16 observed names;13,522 recursion misses. Instrumented Δ0..821ns has only2 native samples at the upper row,not binding cost. New20 individually unobserved. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+[One named union](linked-coverage/analysis.md):RT2,256 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,256,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook function loops**. [Reuse-order mmap agent](../eval/agent-evolution/task-agent-reuse-order/analysis.md):2 KVM/1,062 checks/12 releases;six short tasks skip qualification,4/6 long tasks keep. Forward/reverse sequence savings1.384/1.747s include cold load/final retirement;first losses1.029/0.941s retained. Copy indices0/2 change decisions with position;prior calibration creation excluded. Older predicate uses a9fee TGID routing;mmap uses4ef task entries. [RT task views](../rt-live/task-views-analysis.md):2 groups/3 exports;interior routing open.
@@ -18,11 +18,11 @@ Per-process plus agent evolution: **2 bounded no-hook function loops**. [Reuse-o
 
 [Horizon-aware agent](../eval/agent-evolution/horizon/analysis.md):6/18 kept;short episodes lose14.6–98.2ms despite faster loops,long episodes save175.6–275.1ms. Charging one pilot/copy leaves7.0–164.1ms descriptive savings;preloaded admission excluded. All1,544 checks pass. [Dense continuity](../eval/agent-evolution/switch-continuity-dense/analysis.md):all36 requests retain worker progress;maximum cold/hot/restore gaps0.211/0.214/0.380ms,API restore median220.5ms. Larger1.120ms pre-request tail retained;no machine-wide bound.
 
-Open-boundary whole image: **1,792 own admitted /3,549 compiled /6,016 completed of20,965**;14,949 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **1,811 own admitted /3,582 compiled /6,080 completed of20,965**;14,885 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest links:+0 logic/0 wrappers. **390 compiled/unlinked:229 rejected /75 not checked /86 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **390 compiled/unlinked:229 rejected /75 not checked /86 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|

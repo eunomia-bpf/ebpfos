@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6022,__traceiter_dma_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6023,__probestub_dma_alloc,1,admitted,0,,,
+6024,__bpf_trace_dma_unmap_sg,1,admitted,0,,,
+6025,__bpf_trace_dma_unmap,1,admitted,0,,,
+6026,__bpf_trace_dma_sync_single,1,admitted,0,,,
+6027,__bpf_trace_dma_sync_sg,1,admitted,0,,,
+6028,__bpf_trace_dma_map_sg_err,1,admitted,0,,,
+6029,__bpf_trace_dma_map_sg,1,admitted,0,,,
+6030,__bpf_trace_dma_map,1,admitted,0,,,
+6031,__bpf_trace_dma_free_sgt,1,admitted,0,,,
+6032,__bpf_trace_dma_free_class,1,admitted,0,,,
+6033,__bpf_trace_dma_alloc_class,1,admitted,0,,,
+6034,__bpf_trace_dma_alloc_sgt,1,admitted,0,,,
+6035,dmam_free_coherent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6036,dmam_release,0,not_compiled,,native-boundary,,V
+6037,dmam_match,1,admitted,0,,,
+6038,dma_free_attrs,0,not_compiled,,native-boundary,,V
+6039,__do_trace_dma_free,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6040,dmam_alloc_attrs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6041,dma_alloc_attrs,0,not_compiled,,codegen: unsupported argument ABI,,V
+6042,__do_trace_dma_alloc,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6043,dma_vunmap_noncontiguous,1,admitted,0,,,
+6044,dma_vmap_noncontiguous,1,admitted,0,,,
+6045,dma_unmap_sg_attrs,0,not_compiled,,native-boundary,,V
+6046,__do_trace_dma_unmap_sg,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6047,dma_unmap_resource,0,not_compiled,,native-boundary,,V
+6048,dma_unmap_phys,0,not_compiled,,native-boundary,,V
+6049,__do_trace_dma_unmap_phys,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6050,dma_unmap_page_attrs,0,not_compiled,,native-boundary,,V
+6051,dma_set_mask,0,not_compiled,,native-boundary,,V
+6052,dma_set_coherent_mask,0,not_compiled,,native-boundary,,V
+6053,dma_pci_p2pdma_supported,1,admitted,0,,,
+6054,dma_opt_mapping_size,0,not_compiled,,native-boundary,,V
+6055,dma_need_unmap,1,admitted,0,,,
+6056,dma_mmap_pages,0,not_compiled,,native-boundary,,V
+6057,dma_mmap_noncontiguous,0,not_compiled,,native-boundary,,V
+6058,dma_mmap_attrs,0,not_compiled,,native-boundary,,V
+6059,dma_max_mapping_size,0,not_compiled,,native-boundary,,V
+6060,dma_map_sgtable,0,not_compiled,,native-boundary,,V
+6061,__dma_map_sg_attrs,0,not_compiled,,native-boundary,,V
+6062,__do_trace_dma_map_sg,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6063,__do_trace_dma_map_sg_err,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6064,dma_map_sg_attrs,0,not_compiled,,native-boundary,,V
+6065,dma_map_resource,0,not_compiled,,native-boundary,,V
+6066,dma_map_phys,0,not_compiled,,native-boundary,,V
+6067,__do_trace_dma_map_phys,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6068,dma_map_page_attrs,0,not_compiled,,native-boundary,,V
+6069,dma_get_sgtable_attrs,0,not_compiled,,native-boundary,,V
+6070,dma_get_required_mask,0,not_compiled,,native-boundary,,V
+6071,dma_get_merge_boundary,1,admitted,0,,,
+6072,dma_free_pages,0,not_compiled,,"native-boundary: native inline fls64 in dma_free_pages: refused frame: non-scalar, computational or multi-b",,V
+6073,__do_trace_dma_free_pages,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6074,dma_free_noncontiguous,0,not_compiled,,"native-boundary: native inline fls64 in dma_free_noncontiguous: refused frame: non-scalar, computational or",,V
+6075,__do_trace_dma_free_sgt,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6076,dma_can_mmap,1,admitted,0,,,
+6077,dma_alloc_pages,0,not_compiled,,codegen: unsupported argument ABI,,V
+6078,__do_trace_dma_alloc_pages,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6079,dma_alloc_noncontiguous,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6080,__do_trace_dma_alloc_sgt,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6081,__do_trace_dma_alloc_sgt_err,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6082,dma_addressing_limited,0,not_compiled,,native-boundary,,V
+6083,__dma_sync_single_for_device,0,not_compiled,,native-boundary,,V
+6084,__do_trace_dma_sync_single_for_device,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6085,__dma_sync_single_for_cpu,0,not_compiled,,native-boundary,,V
