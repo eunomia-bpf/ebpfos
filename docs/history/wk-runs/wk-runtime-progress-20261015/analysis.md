@@ -1,4 +1,14 @@
-# Current coherent RT2145 switch
+# Current accepted RT2155 cohort
+
+The corrected [RT batch10](../../../../experiments/rt-live/image-intake-analysis.md) links **2,155/20,965** canonical originals together:268/827 scheduler,97/1,684 canonical VFS-core and142/1,012 BusyBox. [Named deltas](linked2155-delta.csv):18 additions/8 withdrawals versus WK's prior2,145;15 additions/8 withdrawals versus RT's intervening2,148. Scheduler membership is unchanged:0 logic gains/0 trace-forwarding gains. The physical2,164 peak of batch09 remains diagnostic after [unresolved native text variants](../../../../experiments/rt-live/text-variants-analysis.md) are conservatively retained native. The review does not demonstrate nine wrong outcomes on the measured CPU;its XFD feature was absent. Physical patching alone is not current accepted replacement coverage.
+
+[Independent receipt counts](linked2155-counts.csv) reproduce all138,838 entry-byte checks,including134,528 nonzero direct targets. Both switched arms restore2,155 with0 controller errors. Normal has2 final-cohort native-equal workload blocks;failure has0 and an uncredited426-byte tail. Batch10 contributes two corrected KVM arms;the completed batch09 native arm is explicitly reused by RT,not a third new boot. This readback performs0 compiler and0 KVM calls.
+
+Positive compiled-arm counters identify16 functions across waves:4 scheduler/0 VFS/15 BusyBox;15 have instrumented timings. Every named hit sum matches batch10's compiled-only counter receipts;native and failure counters are not added. These are lower bounds,with10,488 compiled observer-recursion misses. Instrumented median deltas run0..45210.5ns. The upper row is `update_curr_fair` generation2,with only2 compiled/2 native samples;it is neither isolated binding cost nor a general slowdown estimate. Per-call binding cost remains unmeasured. The fifteen new bindings were not selected by the historical sampler and retain unknown individual cost/differential cells.
+
+[Current scope rows](scopes.csv) use named canonical sets,including generated tracing members of the requested VFS cut;submitted source labels alone do not define those cuts. Raw execution remains RT's `results/rt-image-intake-20261017-01/batch-10/{compiled,failure}/` plus explicitly reused `batch-09/kvm/native/`. WK's compressed reader/receipt are `results/wk-open-image-20261017T055349Z/runtime2155-reader.py.gz` and `runtime2155-readback.json.gz`;no canonical IR/BTF/image is copied. Earlier measurements below keep their original cohorts and timing scopes.
+
+# Earlier coherent RT2145 switch
 
 The completed [RT three-arm KVM result](../../../../experiments/rt-live/image-intake-analysis.md) links2,145 canonical originals together:268 scheduler,97 canonical VFS-core members and142 canonical BusyBox names. The five additions versus2140 are scheduler logic: `sched_cgroup_fork`, `task_sched_runtime`, `ttwu_do_activate`, `wait_task_inactive`, `wake_up_new_task`;0 trace-forwarders. [Current scope extract](scopes.csv), [independent receipt counts](linked2145-counts.csv).
 

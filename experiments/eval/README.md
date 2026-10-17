@@ -6,7 +6,7 @@
 
 [PoC8 matched cost/usefulness](agent-evolution/matched/analysis.md): same monotonic reader,three resident original/proposal pairs,310 matched within-guest fresh calls. Ordinary syscall medians are1.660/1.710/1.140µs native/unchanged/proposed;hot-switch/native-restoration API medians1.75/163.6ms remain separate from steady workload and lifecycle costs. Both boots pass4798 checks. Restoration and the changed call tail remain gaps;no isolated binding price or new component credit.
 
-Current [chosen-process agent-evolution loop](agent-evolution/analysis.md): one ordinary memory predicate without an extension hook, two live processes, a measured keep decision and a resource-budget rollback. Three evaluation boots (native oracle, paired candidate, resource control) retain960,000 mprotect pairs and48 COW checks, plus three earlier diagnostics. This experimental TGID router adds a helper/typed load/branch;general process routing and isolated per-call cost remain open. Whole-image in-place count remains2,145 in its separate RT cohort. [Five research questions](agent-evolution/research-questions.csv). Coverage epochs now run at most twice daily.
+Current [chosen-process agent-evolution loop](agent-evolution/analysis.md): one ordinary memory predicate without an extension hook, two live processes, a measured keep decision and a resource-budget rollback. Three evaluation boots (native oracle, paired candidate, resource control) retain960,000 mprotect pairs and48 COW checks, plus three earlier diagnostics. This experimental TGID router adds a helper/typed load/branch;general process routing and isolated per-call cost remain open. Whole-image in-place count is2,155 in the corrected separate RT cohort;the earlier2,164 physical peak is diagnostic after native-text withdrawals. [Five research questions](agent-evolution/research-questions.csv). Coverage epochs now run at most twice daily.
 
 The [four-boot order control](agent-evolution/order-control/analysis.md) repeats the bounded keep decision in both original-first and candidate-first order:128 windows/2,560,000 protection pairs/128 COW checks/594 passing checks. Control timings remain visible;no per-call cost or new whole-image replacement credit is inferred.
 
@@ -14,7 +14,7 @@ The [held-process pressure follow-up](agent-evolution/pressure/analysis.md) comp
 
 The [real-entry call-span study](agent-evolution/call-spans/analysis.md) measures260,000 calls/8,448 retained samples: native30ns and both compiled forms30–40ns median by input state. Three resident copies/form and unobserved controls remain separate;tracing cost and rounded timing prevent an isolated binding/selector price. The initial native-observer switch refusals are retained.
 
-Current [2,140-function coherent runtime readback](linked2140/analysis.md) observes15 sampled real entries across waves and retains per-call-cost and policy-usefulness gaps explicitly. Both switched KVM arms restore2,140;all125,218 entry-byte checks match. The earlier339-function crypto-policy experiment separately completes all five research questions. [Current counts/scopes](linked2140/counts.csv).
+Historical [2,140-function coherent runtime readback](linked2140/analysis.md) observes15 sampled real entries across waves and retains per-call-cost and policy-usefulness gaps explicitly. Both switched KVM arms restore2,140;all125,218 entry-byte checks match. The earlier339-function crypto-policy experiment separately completes all five research questions. [Current counts/scopes](linked2140/counts.csv).
 
 # Evaluation, 2026-10-17
 
