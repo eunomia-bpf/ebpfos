@@ -2730,3 +2730,15 @@ dbg_release_bp_slot,10755,native-boundary,native-boundary: outside original func
 register_perf_hw_breakpoint,10756,native-boundary,native-boundary: outside original function lacks a checked native binding,hw_breakpoint_parse;release_bp_slot;reserve_bp_slot
 init_hw_breakpoint,10758,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_pmu_register
 hw_breakpoint_event_init,10759,native-boundary,native-boundary: outside original function lacks a checked native binding,bp_perf_event_destroy;register_perf_hw_breakpoint
+hw_breakpoint_add,10760,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,arch_install_hw_breakpoint
+hw_breakpoint_del,10761,native-boundary,native-boundary: outside original function lacks a checked native binding,arch_uninstall_hw_breakpoint
+bp_perf_event_destroy,10764,native-boundary,native-boundary: outside original function lacks a checked native binding,release_bp_slot
+put_uprobe,10768,"native-boundary: native inline arch_atomic_fetch_add in put_uprobe: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,uprobe_free_deferred
+uprobe_free_deferred,10769,"native-boundary: native inline get_current in uprobe_free_deferred: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,uprobe_free_srcu
+uprobe_free_srcu,10771,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,uprobe_free_rcu_tasks_trace
+install_breakpoint,10773,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,is_trap_insn
+is_trap_insn,10775,native-boundary,native-boundary: outside original function lacks a checked native binding,is_swbp_insn
+verify_opcode,10781,native-boundary,native-boundary: outside original function lacks a checked native binding,is_swbp_insn
+free_ret_instance,10799,native-boundary,native-boundary: outside original function lacks a checked native binding,hprobe_finalize;ri_free
+alloc_utask,10803,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ri_timer
+handle_syscall_uprobe,10814,"native-boundary: native inline get_current in handle_syscall_uprobe: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,arch_uprobe_ignore;find_active_uprobe_rcu;handler_chain
