@@ -1332,3 +1332,12 @@ g_start,7016,"native-boundary: native inline get_current in g_start: refused fra
 g_next,7018,native-boundary,native-boundary: outside original function lacks a checked native binding,__g_next
 ftrace_lookup_symbols,7027,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ftrace_location;kallsyms_callback;kallsyms_on_each_symbol
 kallsyms_callback,7028,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ftrace_location
+ring_buffer_read_page,7066,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rb_event_length
+rb_advance_reader,7069,"native-boundary: native inline arch_atomic_inc in rb_advance_reader: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,rb_event_length
+rb_iter_head_event,7084,native-boundary,native-boundary: outside original function lacks a checked native binding,rb_event_length
+ring_buffer_free,7089,"native-boundary: native inline variable__ffs in ring_buffer_free: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,__cpuhp_state_remove_instance;rb_free_cpu_buffer
+ring_buffer_event_length,7091,native-boundary,native-boundary: outside original function lacks a checked native binding,rb_event_length
+ring_buffer_discard_commit,7098,"native-boundary: native inline arch_atomic_inc in ring_buffer_discard_commit: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,rb_event_length
+__ring_buffer_alloc,7104,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_buffer
+rb_flush_buffer_cb,7108,native-boundary,native-boundary: outside original function lacks a checked native binding,ring_buffer_record_off
+rb_validate_buffer,7110,native-boundary,native-boundary: outside original function lacks a checked native binding,rb_event_length

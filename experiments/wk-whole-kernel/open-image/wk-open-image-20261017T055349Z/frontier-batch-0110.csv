@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7047,ring_buffer_subbuf_order_get,1,admitted,0,,,,
+7048,ring_buffer_size,1,admitted,0,,,,
+7049,ring_buffer_resize,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,21,V
+7050,rb_update_pages,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+7051,__migrate_enable,1,admitted,0,,,,
+7052,rb_set_head_page,1,rejected,-13,other: pointer store: destination is not writable,72,72,V
+7053,ring_buffer_reset_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,23,V
+7054,reset_disabled_cpu_buffer,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+7055,rb_update_meta_page,1,rejected,-13,other: pointer store: destination is not writable,12,12,V
+7056,ring_buffer_reset,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,156,156,V
+7057,ring_buffer_record_on,1,admitted,0,,,,
+7058,ring_buffer_record_off,1,admitted,0,,,,
+7059,ring_buffer_record_enable_cpu,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,V
+7060,ring_buffer_record_enable,1,admitted,0,,,,
+7061,ring_buffer_record_disable_cpu,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,V
+7062,ring_buffer_record_disable,1,admitted,0,,,,
+7063,ring_buffer_read_start,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,19,V
+7064,rb_iter_reset,1,rejected,-13,other: pointer store: destination is not writable,23,23,V
+7065,ring_buffer_read_page_data,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,7,V
+7066,ring_buffer_read_page,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7067,rb_get_reader_page,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),521,521,V
+7068,rb_event_length,1,admitted,0,,,,
+7069,rb_advance_reader,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7070,ring_buffer_read_finish,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+7071,ring_buffer_read_events_cpu,1,admitted,0,,,,
+7072,ring_buffer_peek,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',23,23,V
+7073,rb_buffer_peek,1,rejected,-13,other: pointer store: destination is not writable,143,143,V
+7074,ring_buffer_overruns,1,admitted,0,,,,
+7075,ring_buffer_overrun_cpu,1,admitted,0,,,,
+7076,ring_buffer_oldest_event_ts,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,15,V
+7077,ring_buffer_normalize_time_stamp,1,admitted,0,,,,
+7078,ring_buffer_max_event_size,1,admitted,0,,,,
+7079,ring_buffer_lock_reserve,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,33,V
+7080,ring_buffer_iter_reset,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+7081,ring_buffer_iter_peek,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+7082,ring_buffer_iter_empty,1,admitted,0,,,,
+7083,rb_inc_iter,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+7084,rb_iter_head_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7085,rb_advance_iter,1,admitted,0,,,,
+7086,ring_buffer_iter_dropped,1,admitted,0,,,,
+7087,ring_buffer_iter_advance,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+7088,ring_buffer_free_read_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7089,ring_buffer_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7090,rb_free_cpu_buffer,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+7091,ring_buffer_event_length,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7092,ring_buffer_event_data,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),18,18,V
+7093,ring_buffer_entries_cpu,1,admitted,0,,,,
+7094,ring_buffer_entries,1,admitted,0,,,,
+7095,ring_buffer_empty_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",14,14,V
+7096,ring_buffer_empty,1,rejected,-13,other: # type=scalar expected=fp,89,89,V
+7097,ring_buffer_dropped_events_cpu,1,admitted,0,,,,
+7098,ring_buffer_discard_commit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7099,ring_buffer_consume,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,42,V
+7100,ring_buffer_commit_overrun_cpu,1,admitted,0,,,,
+7101,ring_buffer_change_overwrite,1,admitted,0,,,,
+7102,ring_buffer_bytes_cpu,1,admitted,0,,,,
+7103,ring_buffer_alloc_read_page,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,15,V
+7104,__ring_buffer_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7105,alloc_buffer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7106,rb_wake_up_waiters,1,rejected,-13,memory_bounds: access beyond BTF type bounds,14,14,V
+7107,rb_allocate_cpu_buffer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7108,rb_flush_buffer_cb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7109,update_pages_handler,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+7110,rb_validate_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
