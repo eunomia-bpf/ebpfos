@@ -45,6 +45,8 @@ htab_map_hash,9,P
 perf_iterate_sb,9,P
 swiotlb_bounce,9,P
 __btf_type_int_is_regular,8,P
+__flush_work,8,P
+__folio_batch_add_and_move,8,P
 __htab_map_lookup_and_delete_batch,8,P
 alloc_ftrace_hash,8,P
 bpf_map_put_with_uref,8,P
@@ -59,7 +61,6 @@ perf_event_pid,8,P
 perf_event_tid,8,P
 rb_event_length,8,P
 tnum_strn,8,P
-__flush_work,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
@@ -108,7 +109,6 @@ update_curr_dl,6,P
 __apply_to_page_range,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
-__folio_batch_add_and_move,5,P
 __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
@@ -152,6 +152,7 @@ unit_free,5,P
 unit_free_rcu,5,P
 verbose_linfo,5,P
 vruntime_eligible,5,P
+workingset_update_node,5,P
 __accumulate_pelt_segments,4,P
 __bpf_call_base,4,P
 __bpf_lru_node_move,4,P
@@ -344,6 +345,7 @@ htab_map_update_elem_in_place,3,P
 init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
 internal_add_timer,3,P
+invalidate_inode_pages2_range,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
 longest_prefix_match,3,P
@@ -411,7 +413,6 @@ unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
-workingset_update_node,3,P
 x86_event_sysfs_show,3,P
 x86_match_cpu,3,P
 x86_perf_event_update,3,P
@@ -688,6 +689,7 @@ find_lock_later_rq,2,P
 find_prev_entry,2,P
 find_user,2,P
 folio_clear_dirty_for_io,2,P
+folio_mkclean,2,P
 force_page_cache_ra,2,P
 fpstate_reset,2,P
 free_all,2,P
@@ -753,7 +755,6 @@ instance_hash,2,P
 intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
-invalidate_inode_pages2_range,2,P
 irq_domain_fix_revmap,2,P
 irq_domain_free_irqs,2,P
 irq_matrix_remove_managed,2,P
@@ -775,6 +776,9 @@ kvmemdup_bpfptr_noprof,2,P
 lock_device_hotplug,2,P
 lock_vma_under_rcu,2,P
 lru_activate,2,P
+lru_deactivate,2,P
+lru_deactivate_file,2,P
+lru_lazyfree,2,P
 lru_move_tail,2,P
 make_file_dynptr,2,P
 match_records,2,P
@@ -1576,6 +1580,7 @@ do_user_addr_fault,1,P
 down_trylock,1,P
 down_write_trylock,1,P
 drain_dead_softirq_workfn,1,P
+drain_local_pages,1,P
 drain_mem_cache,1,P
 driver_init,1,P
 dyn_event_create,1,P
@@ -1690,7 +1695,8 @@ fmt_reg_mask,1,P
 folio_end_dropbehind,1,P
 folio_end_writeback,1,P
 folio_end_writeback_no_dropbehind,1,P
-folio_mkclean,1,P
+folio_lock_anon_vma_read,1,P
+folio_not_mapped,1,P
 folio_redirty_for_writepage,1,P
 folio_rotate_reclaimable,1,P
 folio_unmap_invalidate,1,P
@@ -1951,9 +1957,7 @@ log_buf_len_update,1,P
 logfc,1,P
 lookup_or_create_module_kobject,1,P
 loop_flag_is_zero,1,P
-lru_deactivate,1,P
-lru_deactivate_file,1,P
-lru_lazyfree,1,P
+lru_add_drain_per_cpu,1,P
 map_check_btf,1,P
 map_create,1,P
 map_delete_elem,1,P
@@ -2413,6 +2417,7 @@ tracing_time_stamp_mode_show,1,P
 tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
 trigger_data_free_init,1,P
+try_to_unmap_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 tty_ioctl,1,P
