@@ -1,0 +1,9 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+print_dl_rq,6,rbx,12,12,0,14,False,False
+print_dl_rq,7,r13,10,10,0,12,False,False
+print_dl_rq,8,r14,4,4,0,8,False,False
+print_dl_rq,9,r15,0,0,0,0,False,False
+print_rt_rq,6,rbx,4,4,0,8,False,False
+print_rt_rq,7,r13,3,3,0,5,False,False
+print_rt_rq,8,r14,5,5,0,7,False,False
+print_rt_rq,9,r15,0,0,0,0,False,False

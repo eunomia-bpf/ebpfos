@@ -10,8 +10,9 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--snapshot',type=Path,action='append',required=True)
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
+ p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
- files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':Path(__file__).with_name('workload.sh')}
+ files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
  seen={};snapshots=[];counts=[];attempts=set()
  for path in a.snapshot:
   data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)

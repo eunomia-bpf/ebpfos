@@ -1,0 +1,4 @@
+stage,result,linked,reason,resolution
+old-image host relink,7,0,first stop: missing native entry __ebpfos_native_list_1_2_01_none_bi_seq_vprintf,use coherent8517 boundary image with retained RT L1 and48 reservations
+debugfs-disabled native KVM diagnostic,1,0,CONFIG_DEBUG_FS disabled; sysfs rejects creating missing debug mountpoint,ordinary BusyBox switch/rollback run; individual debug-function execution unmeasured
+sysrq-disabled native KVM diagnostic,1,0,CONFIG_MAGIC_SYSRQ disabled; /proc/sysrq-trigger absent,ordinary BusyBox switch/rollback run; individual debug-function execution unmeasured

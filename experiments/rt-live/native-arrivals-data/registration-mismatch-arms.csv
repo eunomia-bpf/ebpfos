@@ -1,0 +1,4 @@
+arm,actual_registered_count,definition_entries,linked_in_place,kernel_sched,load_failures,rolled_back,errors,timing_samples
+native,8459,8517,0,0,0,0,0,0
+compiled,8459,8517,352,249,2,352,0,0
+failure,8459,8517,352,249,2,352,0,0

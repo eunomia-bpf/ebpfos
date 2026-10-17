@@ -998,3 +998,13 @@ The same run confirms the retained-image builder requires a fresh output directo
 The October17 [RT entry-slot integration/CSVs](../../experiments/rt-live/entry-slots-analysis.md) finds the borrowed WK bootstrap-source tree retired after the native aggregate was built. Resume only boot/resolver scaffolding from the pinned kernel source,retain the native IR/38 machine inputs andexact prior contract headers,andregenerate the L1 initializer selector from its actual object. The scoped source intake also requires WK221501's exact77147199 binding ELF;the older archive's2c41 producer is a real mismatch. Private runtime VAR IDs move when new L1 constants precede them:compare exact nominal records andfreshly relocate all343 graphs/authorities rather than assuming ordinal identity. The corrected KVM links/restores352;failed source/metadata diagnostics remain retained.
 
 The [scheduler native-entry intake/CSVs](../../experiments/p-asm-files/scheduler-native-entry-20261017/analysis.md) finds that WK's `build/kernel-globals.so.gz` is a JSON build receipt, not the plugin ELF. Its recorded output had retired; rebuild from a complete frozen source closure. Retaining only native_set headers also misses `../btf_image.h`; the complete compiler snapshot resolves it. Both host failures remain diagnostic records, without admission credit.
+
+
+RT native-arrival integration (2026-10-17) also requires matching machine and
+registration objects: a newer native IR and 8,517-entry declaration paired
+with the old compiled `native_set.o` boots successfully but KVM reports only
+8,459 live registrations. Both new scheduler roots then stop at the first
+missing typed `seq_vprintf` call. Rebuilding with the matching registration,
+inline and machine object set restores both admissions without relaxing
+checks; all 352 previous entries remain in the resulting 354-entry cohort.
+[Actual mismatch and corrected KVM evidence](../../experiments/rt-live/native-arrivals-analysis.md).

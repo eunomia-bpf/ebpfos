@@ -1,0 +1,4 @@
+function,caller,address,bytes,instruction
+print_dl_rq,sysrq_sched_debug_show,0xffffffff81272e92,e8f9040000,call   ffffffff81273390 <print_dl_rq>
+print_dl_rq,print_dl_stats,0xffffffff812732fb,e990000000,jmp    ffffffff81273390 <print_dl_rq>
+print_rt_rq,print_rt_stats,0xffffffff812732c4,e8e7010000,call   ffffffff812734b0 <print_rt_rq>
