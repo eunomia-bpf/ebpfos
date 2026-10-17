@@ -32,3 +32,5 @@ The separate binary probe boot witnesses 960 compiled mmap and 960 compiled munm
 The first offline byte-control attempt used a temporary raw path outside the repository and stopped in an intermediate analysis path formatter before reaching its intended assertion. A temporary subtree under the owned build repairs the control harness;genuine raw and all KVM outcomes are unchanged. [Attempts](reader-attempts.csv) retain both host attempts.
 
 Offline controls falsify arrived bytes or remove the first cold charge; both refuse extraction. [Controls](reader-controls.csv) add no KVM result.
+
+After result commit `59485b754` was pushed, 115 archived build members matched. The completed owned build and older call-cost full raw were removed after pushed analysis/CSV readback. [Retirements](retirement.csv) record allocated file bytes, not net physical reclamation. Latest live-proposal/transport full raws, six frozen inputs and the active census remain.
