@@ -244,3 +244,7 @@ init_stat,14342,223,unknown,not hint-able,"arg#2 pointer type STRUCT path must p
 init_dup,14350,224,unknown,unknown,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0224/kvm/0.tar.gz::./14350.verifier
 pidfs_evict_inode,14406,224,unknown,unknown,"arg#0 pointer type STRUCT pid must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0224/kvm/0.tar.gz::./14406.verifier
 load_elf_phdrs,14458,225,unknown,unknown,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0225/kvm/0.tar.gz::./14458.verifier
+pid_maps_open,14473,226,unknown,unknown,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0226/kvm/0.tar.gz::./14473.verifier
+m_stop.15455,14477,226,unknown,unknown,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0226/kvm/0.tar.gz::./14477.verifier
+m_next.15456,14478,226,unknown,unknown,"arg#0 pointer type STRUCT seq_file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0226/kvm/0.tar.gz::./14478.verifier
+pid_smaps_open,14487,226,unknown,unknown,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0226/kvm/0.tar.gz::./14487.verifier
