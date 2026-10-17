@@ -1,0 +1,16 @@
+path,files,allocated_bytes
+.build/rt-whole-scheduler-20261016-01/image-intake/open39,35,6647808
+.build/rt-whole-scheduler-20261016-01/image-intake/open39-prepare,311,9596928
+.build/rt-whole-scheduler-20261016-01/image-intake/open39-checked,303,9400320
+.build/rt-whole-scheduler-20261016-01/image-intake/batch-09,27,8867840
+.build/rt-whole-scheduler-20261016-01/image-intake/batch-10,16,17383424
+.build/rt-whole-scheduler-20261016-01/review,2,53248
+results/rt-image-intake-20261017-01/open39-prepare,906,3710976
+results/rt-image-intake-20261017-01/open39-checked,939,3846144
+results/rt-image-intake-20261017-01/text-variants,2201,9031680
+results/rt-image-intake-20261017-01/batch-09/kvm,34806,170262528
+results/rt-image-intake-20261017-01/batch-10/compiled,17321,84656128
+results/rt-image-intake-20261017-01/batch-10/failure,17321,84393984
+results/rt-image-intake-20261017-01/batch-10/kvm,0,0
+results/rt-image-intake-20261017-01/batch-09/code,129,532480
+results/rt-image-intake-20261017-01/batch-10/code,121,499712
