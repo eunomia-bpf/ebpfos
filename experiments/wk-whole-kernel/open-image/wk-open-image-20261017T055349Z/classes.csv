@@ -1,25 +1,25 @@
 cause,functions,owner
-native-boundary,1379,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1354,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1037,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1004,V
+native-boundary,1382,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1358,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1040,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1014,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,637,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,616,V
-ownership: # must be referenced or trusted,508,U
-pointer_provenance: # invalid mem access 'scalar',262,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),173,V
-other: pointer store: destination is not writable,140,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,620,V
+ownership: # must be referenced or trusted,517,U
+pointer_provenance: # invalid mem access 'scalar',265,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),175,V
+other: pointer store: destination is not writable,141,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",136,V
-unresolved_symbol: unresolved extern or call binding,111,P
+unresolved_symbol: unresolved extern or call binding,112,P
 codegen: unsupported argument ABI,103,V
-memory_bounds: access beyond BTF type bounds,83,V
-other: # type=scalar expected=fp,79,V
+memory_bounds: access beyond BTF type bounds,84,V
+other: # type=scalar expected=fp,84,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",70,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,63,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",62,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",61,V
 other: # cannot write into rdonly_untrusted_mem,57,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,51,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,52,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",51,V
 ownership: Unreleased reference id=# alloc_insn=#,46,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,46,V
@@ -47,7 +47,7 @@ verifier_limit: The sequence of # jumps is too complex.,15,U
 other: # is not a scalar,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 native-reconcile: unresolved compiler packet ABI at native boundary,13,V
-offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,11,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,12,V
 other: arg1 expected pointer to func,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,10,V
@@ -89,6 +89,7 @@ call_structure: recursive call,3,SC
 codegen: only small returns supported,3,V
 "native-boundary: {""native_constant_formals"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",3,V
+"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",3,V
 no_diagnostic,3,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
@@ -109,7 +110,6 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,V
 instruction: last insn is not an exit or jmp,2,U
 "native-boundary: native inline get_current in s_start.#: refused frame: non-scalar, computational or multi-",2,V
-"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 other: arg2 expected pointer to func,2,V

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13001,cdev_alloc,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+13002,cdev_dynamic_release,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13003,alloc_chrdev_region,0,not_compiled,,native-boundary,,V
+13004,__unregister_chrdev,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13005,__register_chrdev,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13006,chrdev_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13007,cdev_put,1,admitted,0,,,
+13008,cd_forget,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+13009,chrdev_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13010,base_probe,1,admitted,0,,,
+13011,chrdev_open,1,rejected,-22,ownership: # must be referenced or trusted,31,U
+13012,vfs_getattr_nosec,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,V
+13013,generic_fillattr,1,admitted,0,,,
+13014,fill_mg_cmtime,0,not_compiled,,"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",,V
+13015,__do_trace_fill_mg_cmtime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,73,V
+13016,vfs_getattr,1,admitted,0,,,
+13017,inode_sub_bytes,1,admitted,0,,,
+13018,inode_set_bytes,1,admitted,0,,,
+13019,inode_get_bytes,1,admitted,0,,,
+13020,inode_add_bytes,1,admitted,0,,,
+13021,generic_fill_statx_attr,1,admitted,0,,,
+13022,generic_fill_statx_atomic_writes,1,admitted,0,,,
+13023,__inode_sub_bytes,1,admitted,0,,,
+13024,__inode_add_bytes,1,admitted,0,,,
+13025,vfs_fstat,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,V
+13026,vfs_fstatat,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13027,vfs_statx,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+13028,vfs_statx_path,1,admitted,0,,,
+13029,__x64_sys_stat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13030,cp_old_stat,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13031,__x64_sys_lstat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13032,__x64_sys_fstat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13033,__x64_sys_newstat,1,rejected,-13,other: # type=scalar expected=fp,38,V
+13034,cp_new_stat,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13035,__x64_sys_newlstat,1,rejected,-13,other: # type=scalar expected=fp,38,V
+13036,__x64_sys_newfstatat,1,rejected,-13,other: # type=scalar expected=fp,39,V
+13037,__x64_sys_newfstat,1,rejected,-13,other: # type=scalar expected=fp,41,V
+13038,__x64_sys_readlinkat,0,not_compiled,,native-boundary,,V
+13039,do_readlinkat,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13040,__x64_sys_readlink,0,not_compiled,,native-boundary,,V
+13041,do_statx,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13042,cp_statx,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13043,do_statx_fd,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13044,__x64_sys_statx,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13045,would_dump,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+13046,unregister_binfmt,1,rejected,-13,other: pointer store: destination is not writable,15,V
+13047,setup_new_exec,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+13048,setup_arg_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13049,set_binfmt,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+13050,remove_arg_zero,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,22,V
+13051,get_arg_page,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+13052,put_arg_page,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+13053,acct_arg_size,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+13054,open_exec,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13055,do_open_execat,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13056,finalize_exec,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13057,copy_string_kernel,1,rejected,-13,other: # type=scalar expected=fp,20,V
+13058,bprm_change_interp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+13059,begin_new_exec,1,rejected,-13,memory_bounds: access beyond BTF type bounds,37,V
+13060,__do_trace_sched_prepare_exec,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+13061,exec_mmap,1,rejected,-22,ownership: # must be referenced or trusted,34,U
+13062,unshare_sighand,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+13063,set_dumpable,1,admitted,0,,,
+13064,__set_task_comm,1,admitted,-22,,,
