@@ -3437,3 +3437,8 @@ pseudo_fs_get_tree,13954,"native-boundary: {""native_entries"":#,""native_bodies
 generic_fh_to_parent,13957,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__d_obtain_alias
 generic_fh_to_dentry,13958,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__d_obtain_alias
 empty_dir_llseek,13971,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size
+write_inode_now,14107,native-boundary,native-boundary: outside original function lacks a checked native binding,writeback_single_inode
+sync_inode_metadata,14133,native-boundary,native-boundary: outside original function lacks a checked native binding,writeback_single_inode
+__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6,14135,native-boundary,native-boundary: outside original function lacks a checked native binding,start_dirtytime_writeback
+sb_mark_inode_writeback,14141,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_sb_mark_inode_writeback
+sb_clear_inode_writeback,14143,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_sb_clear_inode_writeback
