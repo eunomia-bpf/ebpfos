@@ -17,7 +17,7 @@ def write(path,items,fields):
  if path.stat().st_size>1000000:raise ValueError('extract exceeds 1 MB')
 
 
-def report(run,out):
+def report(run,out,quiet=False):
  plan=json.loads(gzip.decompress((run/'sample-plan.json.gz').read_bytes()));metadata={r['function']:r for r in plan}
  cells=defaultdict(list);exclusions=[];events=defaultdict(lambda:defaultdict(set));attachments=[];misses=[]
  for arm in ['native','compiled','failure']:
@@ -45,7 +45,32 @@ def report(run,out):
      native=events.get(('native',name,'0'),{});actual=events.get((arm,name,version),{});common=set(native)&set(actual);comparable=[k for k in common if len(native[k])==1];different=[k for k in comparable if actual[k]!=native[k]]
      diffs.append(dict(arm=arm,function=name,version=version,scalar_eligible=metadata[name]['scalar_differential'],native_inputs=len(native),compiled_inputs=len(actual),common_inputs=len(common),deterministic_native_inputs=len(comparable),mismatching_inputs=len(different),scope='observed equal scalar inputs only; no state/effect proof'))
  write(out/'sampled-costs.csv',summary,list(summary[0]));write(out/'sampled-differentials.csv',diffs,list(diffs[0]));write(out/'sampled-exclusions.csv',exclusions,['arm','function','version','cpu','entries','total','omitted','unpaired','migrated','switched','entry_lost']);write(out/'sampled-attachments.csv',attachments,['arm','function','version','slot','rc']);write(out/'sampled-misses.csv',misses,['arm','program_id','recursion_misses'])
- print(json.dumps(dict(samples=sum(len(v)for v in cells.values()),sampled_functions=sum(bool(cells.get(('compiled',n,'1'),[])or cells.get(('compiled',n,'2'),[]))for n in metadata),mismatching_observed_inputs=sum(r['mismatching_inputs']for r in diffs))),flush=True)
+ # Join actual observations into the per-function report. Unsampled entries
+ # keep an explicit unknown; a bounded scalar match is never an effect proof.
+ function_file=out/'functions.csv'
+ if function_file.exists():
+  functions=rows(function_file)
+  for part in rows(out/'functions-parts.csv'):
+   if part['file']!=function_file.name:functions+=rows(out/part['file'])
+  costs={(r['function'],r['version']):r for r in summary if r['arm']=='compiled'and r['samples']};observed=defaultdict(int)
+  for r in exclusions:
+   if r['arm']=='compiled':observed[r['function']]+=int(r['entries'])
+  for row in functions:
+   name=row['function'];checks=[r for r in diffs if r['arm']=='compiled'and r['function']==name]
+   matched=sum(r['deterministic_native_inputs']for r in checks);mismatches=sum(r['mismatching_inputs']for r in checks)
+   row['per_function_differential']='failed_observed_scalar'if mismatches else'passed_observed_scalar'if matched else'not measured'
+   row['observed_scalar_input_comparisons']=matched
+   if name in observed:row['execution_hits']=observed[name]
+   version=str(row.get('jit_version','1'));cost=costs.get((name,version))
+   if cost is None:cost=next((costs[name,v]for v in ['2','1']if(name,v)in costs),None)
+   row['per_call_median_ns']=cost['median_ns']if cost else'';row['per_call_tail_ns']=cost['p99_ns']if cost else''
+   row['sampled_program_copy']=cost['version']if cost else''
+   row['per_call_scope']='instrumented unpaired body/callee span; binding overhead not isolated'if cost else'not measured'
+  from ondemand_collect import write as bounded_write
+  bounded_write(function_file,functions)
+ result=dict(samples=sum(len(v)for v in cells.values()),sampled_functions=sum(bool(cells.get(('compiled',n,'1'),[])or cells.get(('compiled',n,'2'),[]))for n in metadata),mismatching_observed_inputs=sum(r['mismatching_inputs']for r in diffs))
+ if not quiet:print(json.dumps(result),flush=True)
+ return result
 
 
 def main():

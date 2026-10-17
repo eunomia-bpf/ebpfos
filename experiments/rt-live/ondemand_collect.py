@@ -22,6 +22,13 @@ def records(path):
 
 def write(path, rows, columns=None):
     columns = columns or list(rows[0])
+    index = path.with_name(path.stem + '-parts.csv')
+    if index.exists():
+        for part in records(index):
+            target = path.with_name(part['file'])
+            if target != path:
+                target.unlink(missing_ok=True)
+        index.unlink()
     with path.open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=columns,
                                 lineterminator='\n')
@@ -419,6 +426,10 @@ def main():
     assert current.keys() == links.keys()
     (args.run / 'current-functions.json.gz').write_bytes(
         gzip.compress(json.dumps(list(current.values())).encode(), mtime=0))
+    plan = kvm / 'sample-plan.json.gz'
+    if plan.exists() and json.loads(read(plan)):
+        from ondemand_samples import report
+        report(kvm, args.out, quiet=True)
     print(json.dumps(dict(linked=total, new=sorted(new), updated=sorted(updated), modules=modules,
         BusyBox=len(links.keys() & members), entry_checks=len(patches), workload=workload)))
 
