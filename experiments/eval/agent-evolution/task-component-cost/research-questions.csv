@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Both existing exports admit and release; no new original name,admissions.csv;exports.csv;observed-entry.csv,Checked native boundary; not an all-eBPF memory closure
+overhead,Both ordinary syscall clocks have matching arguments/data/VMA/CPU strata and native shams,pooled.csv;contrasts.csv;input-matches.csv,Existing dispatch substrate in both arms; isolated binding price unmeasured
+switching,Real two-export view selection and final release checked,selection-latency.csv;releases.csv,API time; no sampled machine pause
+safety,Every allocation/data/resource/CPU check passes; separate probes enter both actual exports,checks.csv;observed-entry.csv,Finite warmed file mappings; native memory owner
+usefulness,Already aligned inputs suppress retry benefit; earlier charged agent episodes remain separate,input-matches.csv;../task-agent-component/episode-comparisons.csv,No fresh keep decision or general workload benefit inferred

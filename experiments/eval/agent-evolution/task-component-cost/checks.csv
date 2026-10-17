@@ -1,0 +1,96 @@
+arm,check,actual,expected,passed,occurrences
+active-forward,pin CPU0,0,0,1,1
+active-forward,two-export component admits,0,0,1,1
+active-forward,seed unmap,0,0,1,1
+active-forward,select actual task version,0,0,1,12
+active-forward,proposal leaves argument unchanged,1,1,1,1116
+active-forward,exact address,1,1,1,1116
+active-forward,mmap errno,0,0,1,1116
+active-forward,content preserved,0,0,1,1116
+active-forward,munmap succeeds,0,0,1,1116
+active-forward,VMA restored,12,12,1,1116
+active-forward,one VMA added,13,13,1,1116
+active-forward,CPU before,0,0,1,1116
+active-forward,CPU after,0,0,1,1116
+active-forward,clock advances,1,1,1,1116
+active-forward,unmap CPU before,0,0,1,1116
+active-forward,unmap CPU after,0,0,1,1116
+active-forward,unmap clock advances,1,1,1,1116
+active-forward,restore native,0,0,1,1
+active-forward,graph released,1,1,1,12
+sham-forward,pin CPU0,0,0,1,1
+sham-forward,two-export component admits,0,0,1,1
+sham-forward,seed unmap,0,0,1,1
+sham-forward,select actual task version,0,0,1,12
+sham-forward,proposal leaves argument unchanged,1,1,1,1116
+sham-forward,exact address,1,1,1,1116
+sham-forward,mmap errno,0,0,1,1116
+sham-forward,content preserved,0,0,1,1116
+sham-forward,munmap succeeds,0,0,1,1116
+sham-forward,VMA restored,12,12,1,1116
+sham-forward,one VMA added,13,13,1,1116
+sham-forward,CPU before,0,0,1,1116
+sham-forward,CPU after,0,0,1,1116
+sham-forward,clock advances,1,1,1,1116
+sham-forward,unmap CPU before,0,0,1,1116
+sham-forward,unmap CPU after,0,0,1,1116
+sham-forward,unmap clock advances,1,1,1,1116
+sham-forward,restore native,0,0,1,1
+sham-forward,graph released,1,1,1,12
+sham-reverse,pin CPU0,0,0,1,1
+sham-reverse,two-export component admits,0,0,1,1
+sham-reverse,seed unmap,0,0,1,1
+sham-reverse,select actual task version,0,0,1,12
+sham-reverse,proposal leaves argument unchanged,1,1,1,1116
+sham-reverse,exact address,1,1,1,1116
+sham-reverse,mmap errno,0,0,1,1116
+sham-reverse,content preserved,0,0,1,1116
+sham-reverse,munmap succeeds,0,0,1,1116
+sham-reverse,VMA restored,12,12,1,1116
+sham-reverse,one VMA added,13,13,1,1116
+sham-reverse,CPU before,0,0,1,1116
+sham-reverse,CPU after,0,0,1,1116
+sham-reverse,clock advances,1,1,1,1116
+sham-reverse,unmap CPU before,0,0,1,1116
+sham-reverse,unmap CPU after,0,0,1,1116
+sham-reverse,unmap clock advances,1,1,1,1116
+sham-reverse,restore native,0,0,1,1
+sham-reverse,graph released,1,1,1,12
+active-reverse,pin CPU0,0,0,1,1
+active-reverse,two-export component admits,0,0,1,1
+active-reverse,seed unmap,0,0,1,1
+active-reverse,select actual task version,0,0,1,12
+active-reverse,proposal leaves argument unchanged,1,1,1,1116
+active-reverse,exact address,1,1,1,1116
+active-reverse,mmap errno,0,0,1,1116
+active-reverse,content preserved,0,0,1,1116
+active-reverse,munmap succeeds,0,0,1,1116
+active-reverse,VMA restored,12,12,1,1116
+active-reverse,one VMA added,13,13,1,1116
+active-reverse,CPU before,0,0,1,1116
+active-reverse,CPU after,0,0,1,1116
+active-reverse,clock advances,1,1,1,1116
+active-reverse,unmap CPU before,0,0,1,1116
+active-reverse,unmap CPU after,0,0,1,1116
+active-reverse,unmap clock advances,1,1,1,1116
+active-reverse,restore native,0,0,1,1
+active-reverse,graph released,1,1,1,12
+observed-forward,pin CPU0,0,0,1,1
+observed-forward,two-export component admits,0,0,1,1
+observed-forward,seed unmap,0,0,1,1
+observed-forward,select actual task version,0,0,1,12
+observed-forward,proposal leaves argument unchanged,1,1,1,36
+observed-forward,exact address,1,1,1,36
+observed-forward,mmap errno,0,0,1,36
+observed-forward,content preserved,0,0,1,36
+observed-forward,munmap succeeds,0,0,1,36
+observed-forward,VMA restored,24,24,1,36
+observed-forward,one VMA added,25,25,1,36
+observed-forward,CPU before,0,0,1,36
+observed-forward,CPU after,0,0,1,36
+observed-forward,clock advances,1,1,1,36
+observed-forward,unmap CPU before,0,0,1,36
+observed-forward,unmap CPU after,0,0,1,36
+observed-forward,unmap clock advances,1,1,1,36
+observed-forward,restore native,0,0,1,1
+observed-forward,graph released,1,1,1,12

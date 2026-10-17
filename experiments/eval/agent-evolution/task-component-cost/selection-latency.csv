@@ -1,0 +1,12 @@
+arm,version,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+active-forward,-1,6,3680,4025.0,7000,7000,Synchronous selection API; not ordinary-call cost or machine-wide pause
+active-forward,0,3,3870,4040,4270,4270,Synchronous selection API; not ordinary-call cost or machine-wide pause
+active-forward,1,3,3770,4130,4190,4190,Synchronous selection API; not ordinary-call cost or machine-wide pause
+sham-forward,-1,12,3440,3795.0,10400,10400,Synchronous selection API; not ordinary-call cost or machine-wide pause
+sham-reverse,-1,12,3870,4070.0,29411,29411,Synchronous selection API; not ordinary-call cost or machine-wide pause
+active-reverse,-1,6,3770,3845.0,5550,5550,Synchronous selection API; not ordinary-call cost or machine-wide pause
+active-reverse,0,3,3990,4021,4230,4230,Synchronous selection API; not ordinary-call cost or machine-wide pause
+active-reverse,1,3,4060,4170,4190,4190,Synchronous selection API; not ordinary-call cost or machine-wide pause
+observed-forward,-1,6,3090,3400.0,17230,17230,Synchronous selection API; not ordinary-call cost or machine-wide pause
+observed-forward,0,3,3160,4160,4820,4820,Synchronous selection API; not ordinary-call cost or machine-wide pause
+observed-forward,1,3,3420,3820,3820,3820,Synchronous selection API; not ordinary-call cost or machine-wide pause

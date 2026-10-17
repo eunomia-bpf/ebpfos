@@ -1,0 +1,17 @@
+arm,function,label_version,strata,minimum_delta_ns,median_delta_ns,maximum_delta_ns
+active-forward,__x64_sys_mmap,0,9,-300.5,60.0,345.0
+active-forward,__x64_sys_mmap,1,9,-290.5,-80.0,550.0
+active-forward,__x64_sys_munmap,0,9,-75747.0,-75.0,28920.5
+active-forward,__x64_sys_munmap,1,9,-75747.0,-42676.0,119613.0
+sham-forward,__x64_sys_mmap,0,9,-485.5,-5.0,80.0
+sham-forward,__x64_sys_mmap,1,9,-505.5,1.0,445.0
+sham-forward,__x64_sys_munmap,0,9,-141228.5,-5.0,84061.5
+sham-forward,__x64_sys_munmap,1,9,-141178.5,-15.0,184169.0
+sham-reverse,__x64_sys_mmap,0,9,-580.0,-5.0,590.0
+sham-reverse,__x64_sys_mmap,1,9,-660.0,-10.0,660.0
+sham-reverse,__x64_sys_munmap,0,9,-114757.5,-160.0,249611.0
+sham-reverse,__x64_sys_munmap,1,9,-114767.5,-19.0,247906.0
+active-reverse,__x64_sys_mmap,0,9,-200.0,65.0,480.0
+active-reverse,__x64_sys_mmap,1,9,-220.0,55.0,595.0
+active-reverse,__x64_sys_munmap,0,9,-75517.5,-160.0,145925.0
+active-reverse,__x64_sys_munmap,1,9,-75547.5,-30.0,53362.0

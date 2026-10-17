@@ -1,0 +1,17 @@
+metric,value
+checks,58640
+mappings,4500
+loaded_bodies,60
+released_graphs,60
+primary_mappings,4464
+primary_selected_compiled_mappings,1116
+observed_mappings,36
+kvm_boots,5
+primary_boots,4
+observed_boots,1
+failed_checks,0
+primary_syscall_timings,8928
+observed_compiled_mmap_calls,18
+observed_compiled_munmap_calls,18
+new_whole_image_credit,0
+new_agent_decisions,0
