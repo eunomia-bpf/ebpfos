@@ -1,3 +1,4 @@
 path,bytes,sha256,members,CRC_readback
 results/rt-task-derive-20261017-01/inputs.zip,28500154,ca09399d781322f173b3ce5b938b7387ee1771115dc4fbf5fa78f2a6782e71ca,122,passed
 results/rt-task-derive-20261017-01/outputs.zip,249345,f77e194ce689f274f92b48a8da004de1ddac39f20c5c0a8b3fddee2e6bce09f0,352,passed
+results/rt-task-derive-20261017-01/cold-replay.zip,11314,f995452da2f9134c5c5c47a06ea0a09cf0c0b17d26943f1ab0c99724f9a762fe,5,passed

@@ -2,3 +2,6 @@ path,files,allocated_bytes,after_push,removed
 .build/rt-whole-scheduler-20261016-01/task-derive,114,54042624,16dbf159ca29e8e1c93a73788994892c4d4278f4,1
 results/rt-task-derive-20261017-01/kvm,340,1495040,16dbf159ca29e8e1c93a73788994892c4d4278f4,1
 results/rt-task-derive-20261017-01/code,4,16384,16dbf159ca29e8e1c93a73788994892c4d4278f4,1
+results/rt-task-derive-20261017-01/initial-demo,1,7065600,16dbf159ca29e8e1c93a73788994892c4d4278f4,1
+results/rt-task-derive-20261017-01/bootstrap-demo,1,7065600,16dbf159ca29e8e1c93a73788994892c4d4278f4,1
+results/rt-task-derive-20261017-01/bootstrap-task-manager.o,1,12288,16dbf159ca29e8e1c93a73788994892c4d4278f4,1
