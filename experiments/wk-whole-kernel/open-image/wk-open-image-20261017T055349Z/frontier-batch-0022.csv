@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+581,intel_pmu_lbr_reset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+582,lbr_from_signext_quirk_wr,1,admitted,0,,,,
+583,intel_pmu_lbr_restore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+584,intel_pmu_lbr_save,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+585,intel_pmu_lbr_sched_task,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+586,native_read_msr.580,1,admitted,0,,,,
+587,intel_pmu_lbr_add,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+588,release_lbr_buffers,1,admitted,0,,,,
+589,reserve_lbr_buffers,1,admitted,0,,,,
+590,intel_pmu_lbr_del,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+591,intel_pmu_lbr_enable_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+592,intel_pmu_lbr_disable_all,1,admitted,0,,,,
+593,intel_pmu_lbr_read_32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+594,intel_pmu_lbr_read_64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+595,intel_pmu_lbr_save_brstack,1,rejected,-22,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,167,167,V
+596,intel_pmu_lbr_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+597,intel_pmu_lbr_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+598,intel_pmu_setup_lbr_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+599,intel_pmu_store_pebs_lbrs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+600,intel_pmu_store_lbr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+601,intel_pmu_lbr_init_core,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+602,intel_pmu_lbr_init_nhm,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+603,intel_pmu_lbr_init_snb,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+604,intel_pmu_lbr_init_hsw,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+605,intel_pmu_lbr_init_skl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+606,intel_pmu_lbr_init_atom,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+607,intel_pmu_lbr_init_slm,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+608,intel_pmu_lbr_init_knl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+609,intel_pmu_lbr_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+610,intel_pmu_arch_lbr_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+611,intel_pmu_arch_lbr_reset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+612,intel_pmu_arch_lbr_xsaves,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+613,intel_pmu_arch_lbr_xrstors,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+614,intel_pmu_arch_lbr_read_xsave,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+615,intel_pmu_arch_lbr_save,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+616,intel_pmu_arch_lbr_restore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+617,intel_pmu_arch_lbr_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+618,x86_perf_get_lbr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+619,p4_pmu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+620,p4_pmu_handle_irq,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+621,p4_pmu_disable_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+622,p4_pmu_enable_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+623,p4_pmu_enable_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+624,p4_pmu_disable_event,1,admitted,0,,,,
+625,p4_pmu_set_period,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+626,p4_hw_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+627,p4_pmu_schedule_events,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",121,121,V
+628,p4_pmu_event_map,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,13,13,V
+629,ht_show,1,admitted,0,,,,
+630,escr_show,1,admitted,0,,,,
+631,cccr_show,1,admitted,0,,,,
+632,__p4_pmu_enable_event,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,33,V
+633,p6_pmu_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+634,p6_pmu_rdpmc_quirk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+635,p6_pmu_disable_all,1,admitted,0,,,,
+636,p6_pmu_enable_all,1,admitted,0,,,,
+637,p6_pmu_enable_event,1,admitted,0,,,,
+638,p6_pmu_disable_event,1,admitted,0,,,,
+639,p6_pmu_event_map,1,admitted,0,,,,
+640,cmask_show.655,1,admitted,0,,,,
+641,inv_show.658,1,admitted,0,,,,
+642,pc_show.661,1,admitted,0,,,,
+643,edge_show.664,1,admitted,0,,,,
+644,umask_show.667,1,admitted,0,,,,

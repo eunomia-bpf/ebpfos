@@ -223,3 +223,7 @@ setup_arch_pebs_sample_data,559,"native-boundary: native inline __arch_hweight32
 setup_pebs_time,563,native-boundary,native-boundary: outside original function lacks a checked native binding,native_sched_clock_from_tsc
 __setup_pebs_counter_group,564,"native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,intel_perf_event_update_pmc
 knc_pmu_handle_irq,568,"native-boundary: native inline variable__ffs in knc_pmu_handle_irq: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,intel_pmu_save_and_restart;knc_pmu_disable_all;knc_pmu_enable_all;perf_event_print_debug
+intel_pmu_lbr_filter,597,"native-boundary: native inline variable__ffs in intel_pmu_lbr_filter: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,get_branch_type
+intel_pmu_arch_lbr_read,617,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_store_lbr
+p4_pmu_enable_event,623,native-boundary,native-boundary: outside original function lacks a checked native binding,__p4_pmu_enable_event
+p4_hw_config,626,"native-boundary: native inline __preempt_count_add in p4_hw_config: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,x86_setup_perfctr

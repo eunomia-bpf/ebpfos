@@ -14,6 +14,7 @@ cpudl_set,3,P
 cpupri_find_fitness,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
+get_branch_type,3,P
 get_push_task,3,P
 init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
@@ -49,7 +50,6 @@ fair_server_pick_task,2,P
 find_get_task,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
-get_branch_type,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
 intel_pmu_lbr_disable_all,2,P
@@ -79,6 +79,7 @@ __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
 __emulate_vsyscall,1,P
 __getparam_dl,1,P
+__p4_pmu_enable_event,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __update_load_avg_cfs_rq,1,P
@@ -152,6 +153,7 @@ intel_pmu_pebs_late_setup,1,P
 intel_pmu_pebs_sched_task,1,P
 intel_pmu_save_and_restart,1,P
 intel_pmu_save_and_restart_reload,1,P
+intel_pmu_store_lbr,1,P
 intel_pmu_store_pebs_lbrs,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
@@ -219,4 +221,5 @@ x86_perf_event_set_period,1,P
 x86_pmu_disable_all,1,P
 x86_pmu_hw_config,1,P
 x86_release_hardware,1,P
+x86_setup_perfctr,1,P
 yield_task_fair,1,P
