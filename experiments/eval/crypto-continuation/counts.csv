@@ -1,0 +1,17 @@
+metric,value
+completed_primary_guests,4
+planned_primary_guests,8
+diagnostic_guests,1
+fixed_jobs,40
+healthy_loads,2034
+entry_checks,4086
+commands,39
+cases,234
+measured_crypto_pairs,958464
+COW_checks,468
+access_faults,702
+authentication_refusals,234
+allocations_freed,78
+actual_active_faulty_refusals,18
+counted_guests,0
+readback_KVM_calls,0
