@@ -29,6 +29,7 @@ __text_poke,4,P
 apic_update_irq_cfg,4,P
 do_trap,4,P
 intel_pmu_disable_bts,4,P
+kill_pid_info_type,4,P
 kstrtobool,4,P
 perf_aux_output_begin,4,P
 register_syscore,4,P
@@ -68,6 +69,7 @@ pt_config_stop,3,P
 pt_read_offset,3,P
 pt_update_head,3,P
 ptrace_access_vm,3,P
+ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 requeue_task_rt,3,P
@@ -84,6 +86,7 @@ __bad_area_nosemaphore,2,P
 __bitmap_weight,2,P
 __bpf_arch_text_poke,2,P
 __bts_event_start,2,P
+__copy_siginfo_from_user,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
@@ -108,6 +111,7 @@ bts_buffer_reset,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
 cea_map_percpu_pages,2,P
+check_kill_permission,2,P
 chip_data_update,2,P
 cleanup,2,P
 clear_local_APIC,2,P
@@ -126,6 +130,8 @@ devres_remove,2,P
 do_idle,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
+do_send_specific,2,P
+do_tkill,2,P
 e820__end_ram_pfn,2,P
 e820__update_table,2,P
 emit_insn_suffix_SIB,2,P
@@ -153,6 +159,7 @@ irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
 kernelmode_fixup_or_oops,2,P
+kill_proc_info,2,P
 lock_device_hotplug,2,P
 math_error,2,P
 memblock_free,2,P
@@ -173,16 +180,19 @@ pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
 place_entity,2,P
 populate_extra_pmd,2,P
+post_copy_siginfo_from_user,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
 pt_event_stop,2,P
 pt_handle_status,2,P
 pt_topa_entry_for_page,2,P
+ptrace_do_notify,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
 rdmsr_safe_on_cpu,2,P
+recalc_sigpending_tsk,2,P
 release_resource,2,P
 reserve_irq_vector_locked,2,P
 resource_is_exclusive,2,P
@@ -194,6 +204,7 @@ simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
 sysfs_add_file_to_group,2,P
 task_rq_unlock,2,P
+task_set_jobctl_pending,2,P
 tasklet_action_common,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
@@ -309,7 +320,6 @@ calc_global_load_tick,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
 cap_validate_magic,1,P
-check_kill_permission,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
@@ -326,6 +336,7 @@ cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 construct_ioapic_table,1,P
 copy_bootdata,1,P
+copy_siginfo_from_user,1,P
 cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
@@ -367,6 +378,7 @@ do_int3,1,P
 do_int3_user,1,P
 do_kern_addr_fault,1,P
 do_oops_enter_exit,1,P
+do_pidfd_send_signal,1,P
 do_sigbus,1,P
 do_sync_core,1,P
 do_user_addr_fault,1,P
@@ -499,7 +511,6 @@ irq_matrix_reserve_managed,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 is_errata93,1,P
-kill_pid_info_type,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
@@ -589,7 +600,6 @@ ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
 read_cr0,1,P
-recalc_sigpending_tsk,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
 ring_buffer_record_off,1,P
@@ -624,6 +634,7 @@ setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 setup_pebs_time,1,P
 should_flush_tlb,1,P
+sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
 simple_strtoull,1,P
@@ -650,7 +661,6 @@ sysfs_emit_at,1,P
 takeover_tasklets,1,P
 task_clear_jobctl_trapping,1,P
 task_contending,1,P
-task_set_jobctl_pending,1,P
 task_work_cancel_match,1,P
 task_work_match,1,P
 tasklet_action,1,P
