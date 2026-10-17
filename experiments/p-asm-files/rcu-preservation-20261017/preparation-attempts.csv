@@ -1,0 +1,5 @@
+attempt,outcome,evidence,detail
+system-pahole,refused option,family.log.gz,system pahole does not implement --btf_features; canonical encoder is1.31
+initial-preservation,withdrawn,family-wide/,separately callable helpers cannot promise future-version preservation
+implicit-cleanup-option-disabled,failed control,family-verified/,CFG omitted cleanup; source_rcu_cleanup_direct was incorrectly marked protected
+complete,39 controls passed,family-complete/,enable CFG implicit destructors and treat cleanup as unknown context effects

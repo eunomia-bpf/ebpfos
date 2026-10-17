@@ -1,0 +1,40 @@
+control,passed
+compiled-out inline fault marker survives,True
+compiled-out sleep marker survives,True
+conditional diagnostic is not unconditional sleepability,True
+exact RCU warning predicate survives configuration,True
+conditional RCU predicate stays unresolved,True
+inferred,True
+source call chain propagates duty,True
+native construction retains complete requirements without a caller census,True
+omitted caller census does not invent compiled callers,True
+source RCU duty propagates without granting pointer kinds,True
+locally satisfied RCU obligations do not become entry duties,True
+known inline helpers compose without clearing the outer scope,True
+separately callable helpers retain their independent replacement boundary,True
+"opaque,writing,unbalanced,recursive and weak helpers grant no preservation",True
+implicit C cleanup calls grant no preservation,True
+cleanup on the caller path invalidates local protection,True
+implicit C cleanup propagates its source context duty,True
+legacy source,True
+legacy local scopes cannot erase entry duties,True
+protected nested calls retain the outer scope,True
+merge requires every predecessor to hold RCU,True
+unmatched scopes,True
+unmatched scope identities grant no local protection,True
+empty scopes,True
+empty scope identities grant no protection,True
+conflicting scopes,True
+conflicting scope identities grant no protection,True
+effect selection retains other classes without applying candidates,True
+unknown effect selection emits no partial registry,True
+pointee tags remain C string literals,True
+locking assertion remains an unmodeled obligation,True
+repeat,True
+registry repeat is exact,True
+wrong source,True
+only stock sleepability and RCU-protection bits change,True
+RCU pointer-kind acceptance is never added,True
+relinked old metadata retains every previously required context,True
+flag repeat changes nothing,True
+unresolved contract writes no partial flags,True

@@ -1,0 +1,16 @@
+metric,value
+unique_source_definitions_with_summary_changes,154
+unique_scheduler_originals_with_cleanup_edges,91
+native_scheduler_bodies_in_cut,821
+unique_inline_helper_source_sites_preserved,1
+retained_native_bindings,8521
+retained_context_reference_requirements,191
+native_registration_flag_changes,0
+host_controls,39
+KVM_pairs,28672
+KVM_differences,0
+scheduler_linked_in_place_retained,9
+new_original_admissions,0
+headline_gain,0
+whole_image_BPF_batches,0
+timing_studies,0

@@ -84,6 +84,7 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::vector<MacroAlias> macroAliases;
   std::vector<MacroAlias> rcuAliases;
   std::map<const FunctionDecl *,int> rcuEffects;
+  ebpfos::native_set::SourceRcuPreservation rcuPreservation;
   unsigned macroIndex=0;
   int rcuEffect(const FunctionDecl *callee) {
     auto *definition=callee->getDefinition();if(!definition)return 0;
@@ -258,6 +259,13 @@ public:
     }
     return true;
   }
+  bool VisitVarDecl(VarDecl *variable) {
+    // Clang represents an implicit C cleanup as an attribute/CFG element,
+    // not a CallExpr. It still executes and must carry the callee's duties.
+    if(auto *cleanup=variable->getAttr<CleanupAttr>())
+      calls.insert(symbol(cleanup->getFunctionDecl()));
+    return true;
+  }
   bool TraverseFunctionDecl(FunctionDecl *f) {
     if(!f->doesThisDeclarationHaveABody() || !f->getIdentifier())return true;
     auto &sm=compiler.getSourceManager();auto *body=f->getBody();
@@ -267,7 +275,11 @@ public:
     bool hasScope=false;
     for(auto &alias:rcuAliases)hasScope |= calls.count(alias.source);
     auto rcu=hasScope?ebpfos::native_set::sourceRcuCalls(f,
-        [&](const FunctionDecl *callee){return rcuEffect(callee);}):ebpfos::native_set::SourceRcuCalls{};
+        [&](const FunctionDecl *callee){
+          int effect=rcuEffect(callee);if(effect)return effect;
+          return rcuPreservation.preserves(callee,
+              [&](const FunctionDecl *target){return rcuEffect(target);})?2:0;
+        }):ebpfos::native_set::SourceRcuCalls{};
     auto locallyProtected=[&](SourceLocation location) {
       bool found=false;
       for(auto &[statement,protectedHere]:rcu.protection) {

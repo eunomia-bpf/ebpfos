@@ -1,0 +1,4 @@
+function,before_local_scope,after_local_scope
+source_rcu_pure_forward,0,1
+source_rcu_balanced_helper,0,1
+source_rcu_cleanup_direct,1,0

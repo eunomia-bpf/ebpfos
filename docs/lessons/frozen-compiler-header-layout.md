@@ -1040,3 +1040,6 @@ The [WK image-registration replay](../../experiments/wk-whole-kernel/image-regis
 
 
 The same WK replay then found the preceding callee-closure archive lacked `tools/kvm_guest.py`:its member-byte readback had verified only the files selected for that archive. The first launcher failed with ModuleNotFoundError before QEMU. Restore the exact transport helper from the preceding ordinary-imports archive and include it in the new complete source closure. Evidence:`results/wk-image-registration-20261017T170822Z/runtime-initial-transport-error.json.gz` and the [image-registration replay readback](../../experiments/wk-whole-kernel/image-registration/replay-readback.csv);the corrected three KVM arms retain the unchanged operation refusal and checked control binding. An archive member readback alone does not establish launch-dependency completeness.
+
+
+The [October17 source-context replay/attempts](../../experiments/p-asm-files/rcu-preservation-20261017/analysis.md) repeats encoder drift:system /usr/bin/pahole returns64 for the existing --btf_features option. The recorded canonical native-encoder/pahole is1.31;using that borrowed binary completes all39 source controls. Retain the refused argv/output and avoid treating this host preparation failure as a verifier verdict.

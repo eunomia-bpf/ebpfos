@@ -1,0 +1,6 @@
+unit,function,callee,before_protected,after_protected,total_sites
+core,folio_lruvec_lock_irqsave,_raw_spin_lock_irqsave,0,1,1
+fair,folio_lruvec_lock_irqsave,_raw_spin_lock_irqsave,0,1,1
+build_policy,folio_lruvec_lock_irqsave,_raw_spin_lock_irqsave,0,1,1
+build_utility,folio_lruvec_lock_irqsave,_raw_spin_lock_irqsave,0,1,1
+pid,folio_lruvec_lock_irqsave,_raw_spin_lock_irqsave,0,1,1
