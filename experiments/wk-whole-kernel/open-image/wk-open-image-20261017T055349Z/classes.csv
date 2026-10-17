@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,766,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,767,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,500,U
-native-boundary,431,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",304,V
-ownership: # must be referenced or trusted,229,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,216,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,216,V
+native-boundary,432,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",306,V
+ownership: # must be referenced or trusted,234,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,222,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,218,V
+other: pointer store: destination is not writable,83,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",79,V
-other: pointer store: destination is not writable,69,V
-pointer_provenance: # invalid mem access 'scalar',57,V
+pointer_provenance: # invalid mem access 'scalar',77,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),56,V
 unresolved_symbol: unresolved extern or call binding,55,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U
 other: # type=scalar expected=fp,28,V
 codegen: unsupported argument ABI,26,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",26,V
-other: # cannot write into rdonly_untrusted_mem,24,V
+other: # cannot write into rdonly_untrusted_mem,26,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",23,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,22,V
@@ -67,6 +67,7 @@ native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 no_diagnostic,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 other: # pointer |= pointer prohibited,2,V
+"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 other: arg2 expected pointer to func,2,V
 other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
@@ -311,6 +312,7 @@ native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused
 "native-boundary: native inline variable__ffs in intel_pmu_late_setup: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline variable__ffs in intel_pmu_lbr_filter: refused frame: non-scalar, computatio",1,V
 native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_drain: refused frame: non-sc,1,V
+"native-boundary: native inline variable__ffs in irq_can_handle_pm: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in knc_pmu_handle_irq: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in paranoid_xstate_size_valid: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in per_cpu_count_show: refused frame: non-scalar, computationa",1,V

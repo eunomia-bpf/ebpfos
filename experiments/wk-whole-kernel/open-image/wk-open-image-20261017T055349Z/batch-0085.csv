@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+5446,clear_irq_resend,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,14,V
+5447,irq_resend_init,1,admitted,0,,,
+5448,check_irq_resend,1,rejected,-22,ownership: # must be referenced or trusted,84,U
+5449,resend_irqs,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,16,V
+5450,irq_set_irq_type,1,admitted,0,,,
+5451,irq_set_handler_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5452,irq_set_chip_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5453,irq_set_chip_and_handler_name,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5454,irq_set_chip,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+5455,__irq_set_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5456,__irq_do_set_handler,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5457,irq_activate_and_startup,1,admitted,0,,,
+5458,irq_startup,1,rejected,-13,other: pointer store: destination is not writable,34,V
+5459,irq_enable,1,rejected,-13,other: pointer store: destination is not writable,53,V
+5460,__irq_startup,1,rejected,-13,other: pointer store: destination is not writable,27,V
+5461,bad_chained_irq,1,admitted,0,,,
+5462,irq_set_chained_handler_and_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5463,irq_modify_status,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+5464,irq_get_irq_data,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+5465,irq_chip_unmask_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5466,irq_chip_startup_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+5467,irq_chip_shutdown_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5468,irq_chip_set_wake_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+5469,irq_chip_set_vcpu_affinity_parent,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5470,irq_chip_set_type_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+5471,irq_chip_set_parent_state,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+5472,irq_chip_set_affinity_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+5473,irq_chip_retrigger_hierarchy,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+5474,irq_chip_request_resources_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+5475,irq_chip_release_resources_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5476,irq_chip_redirect_set_affinity,1,rejected,-13,other: pointer store: destination is not writable,56,V
+5477,irq_chip_pre_redirect_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5478,irq_chip_mask_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5479,irq_chip_mask_ack_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5480,irq_chip_get_parent_state,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,V
+5481,irq_chip_eoi_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5482,irq_chip_enable_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5483,irq_chip_disable_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5484,irq_chip_ack_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5485,handle_untracked_irq,1,rejected,-13,other: pointer store: destination is not writable,33,V
+5486,irq_can_handle_pm,0,not_compiled,,"native-boundary: native inline variable__ffs in irq_can_handle_pm: refused frame: non-scalar, computational",,V
+5487,handle_edge_irq,1,rejected,-13,other: pointer store: destination is not writable,161,V
+5488,handle_simple_irq,1,rejected,-13,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",47,V
+5489,handle_nested_irq,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+5490,handle_level_irq,1,rejected,-13,other: pointer store: destination is not writable,33,V
+5491,handle_fasteoi_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5492,__do_trace_irq_handler_entry.5838,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,V
+5493,__do_trace_irq_handler_exit.5839,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+5494,handle_fasteoi_irq,1,rejected,-13,other: pointer store: destination is not writable,246,V
+5495,irq_set_msi_desc_off,1,admitted,0,,,
+5496,irq_set_msi_desc,0,not_compiled,,native-boundary,,V
+5497,irq_startup_managed,1,rejected,-13,other: pointer store: destination is not writable,11,V
+5498,irq_activate,1,admitted,0,,,
+5499,irq_shutdown,1,rejected,-13,other: pointer store: destination is not writable,41,V
+5500,__irq_disable,1,rejected,-13,other: pointer store: destination is not writable,60,V
+5501,irq_shutdown_and_deactivate,1,admitted,0,,,
+5502,irq_disable,1,admitted,0,,,
+5503,irq_percpu_enable,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+5504,irq_percpu_disable,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+5505,mask_irq,1,rejected,-13,other: pointer store: destination is not writable,34,V
+5506,unmask_irq,1,rejected,-13,other: pointer store: destination is not writable,34,V
+5507,unmask_threaded_irq,1,rejected,-13,other: pointer store: destination is not writable,52,V
+5508,handle_percpu_irq,1,rejected,-13,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",13,V
+5509,handle_percpu_devid_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
