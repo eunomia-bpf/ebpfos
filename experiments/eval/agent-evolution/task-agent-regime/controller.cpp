@@ -3,7 +3,7 @@
 #include "../task-agent/controller.cpp"
 #undef WK_AGENT_CONTROLLER_LIBRARY
 
-static int regime(bool reverse){
+static int regime(bool reverse,bool short_circuit=false){
  alarm(180);int errors=0;
  std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),windows("/output/windows.csv"),requests("/output/requests.csv"),admissions("/output/admissions.csv"),trials("/output/trials.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv");
  checks<<"check,actual,expected,passed\n";
@@ -40,6 +40,9 @@ static int regime(bool reverse){
   for(int round=0;round<3;++round){auto prefix=std::string(mode=='L'?"initial":"monitor")+std::to_string(round);select(copy,0,prefix+"-before");auto before=window(copy,prefix+"-before",mode,0,4096);select(copy,1,prefix+"-proposal");auto proposal=window(copy,prefix+"-proposal",mode,1,4096);select(copy,0,prefix+"-after");auto after=window(copy,prefix+"-after",mode,0,4096);
    auto minimum=std::min(before.ns,after.ns);bool fast=proposal.ns*100<minimum*95,less=proposal.mmap_calls<before.mmap_calls&&proposal.mmap_calls<after.mmap_calls;timing=timing&&fast;fewer=fewer&&less;saving=std::min(saving,minimum>proposal.ns?minimum-proposal.ns:0);
    trials<<copy<<','<<mode<<','<<round<<','<<before.ns<<','<<proposal.ns<<','<<after.ns<<','<<before.mmap_calls<<','<<proposal.mmap_calls<<','<<after.mmap_calls<<','<<fast<<','<<less<<','<<(fast&&less)<<'\n';trials.flush();
+   // Qualification requires a conjunction, so no later trial can repair a
+   // failed term. This stops measurement, never the component's useful work.
+   if(short_circuit&&(!fast||!less))break;
   }
   auto decision_time=stamp();uint64_t cold=(position==0&&mode=='L')?cold_end-cold_begin:0,qualification=decision_time-begin+cold;bool fits=agent_cost_fits(qualification,saving,4096,remaining),keep=!errors&&timing&&fewer&&fits;
   decisions<<position<<','<<copy<<','<<mode<<','<<was_kept<<','<<timing<<','<<fewer<<','<<saving<<','<<remaining<<','<<begin<<','<<decision_time<<','<<cold<<','<<qualification<<','<<fits<<','<<keep<<'\n';decisions.flush();select(copy,keep?1:0,mode=='L'?(keep?"initial-keep":"initial-rollback"):(keep?"monitor-keep":"monitor-rollback"));return keep;
@@ -55,6 +58,6 @@ static int regime(bool reverse){
  }
  check("final native selection",rt_task_view_select(manager.object,-1),0);Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held process",waitpid(control,&status,0),control);check("held process exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);
  for(auto&pair:views)for(int view:pair)::close(view);close(manager);for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"short_circuit\":"<<short_circuit<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
 }
-int main(int argc,char**argv){if(argc!=2||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse")))return 2;return regime(!strcmp(argv[1],"reverse"));}
+int main(int argc,char**argv){if((argc!=2&&argc!=3)||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))||(argc==3&&strcmp(argv[2],"early")))return 2;return regime(!strcmp(argv[1],"reverse"),argc==3);}

@@ -6,21 +6,21 @@ ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('reuse',ROOT/'experiments/eval/agent-evolution/task-agent-reuse/report.py');reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
 def distribution(values):
  v=sorted(values);return dict(samples=len(v),minimum_ns=v[0],median_ns=statistics.median(v),maximum_ns=v[-1])
-def extract(raw,out):
+def extract(raw,out,arms=('forward','reverse'),emit_analysis=True):
  out.mkdir(parents=True,exist_ok=True);tables={};models=[];comparisons=[];summaries=[];latencies=[];exports=[];attempts=[];total_checks=units=calls=0
  with tarfile.open(raw/'prepared-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,tarfile.open(ROOT/'results/wk-task-agent-20261017T100419Z/prepared-inputs.tar.gz')as base:
   for name in ['v0.o','v1.o','task-manager.o','fields.tsv','policy-native.o']:assert prepared.extractfile(name).read()==base.extractfile(name).read(),name
-  for arm in ['forward','reverse']:
+  for arm in arms:
    for name in ['controller','v0.o','v1.o','task-manager.o','fields.tsv']:assert prepared.extractfile(name).read()==guests.extractfile(f'guest/{arm}-guest/fs/{name}').read(),(arm,name)
- for arm in ['forward','reverse']:
-  f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==s['errors']==0 and bool(s['reverse'])==(arm=='reverse')and s['selected_pid']!=s['control_pid']and s['clock']=='CLOCK_MONOTONIC'
+ for arm in arms:
+  f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==s['errors']==0 and bool(s['reverse'])==arm.endswith('reverse')and s['selected_pid']!=s['control_pid']and s['clock']=='CLOCK_MONOTONIC'
   for when in ['before','after']:assert gzip.decompress((f/f'clock-{when}.gz').read_bytes()).strip()==b'tsc'
   command=json.loads(gzip.decompress((raw/f'{arm}-command.json.gz').read_bytes()));assert command['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
   data={name:reuse.rows(f/(name+'.csv.gz'))for name in ['checks','samples','windows','requests','admissions','trials','decisions','releases']}
   for name,rows in data.items():tables.setdefault(name,[]).extend(dict(arm=arm,**r)for r in rows)
   cc,ss,ww,rr,aa,tt,dd,release=[data[k]for k in ['checks','samples','windows','requests','admissions','trials','decisions','releases']]
   assert all(r['passed']=='1'and r['actual']==r['expected']for r in cc)
-  assert len(ss)==156 and len(ww)==78 and len(rr)==66 and len(tt)==18 and len(dd)==len(aa)==len(release)==6
+  assert len(ss)==2*len(ww)and len(ww)==3*len(tt)+24 and len(rr)==3*len(tt)+12 and len(dd)==len(aa)==len(release)==6
   assert len({r['target']for r in aa})==6 and all(r['load_rc']=='0'and int(r['view_fd'])>0 for r in aa)and all(r['released']=='1'for r in release)and {r['program_id']for r in aa}=={r['program_id']for r in release}
   for row in ss:
    actor=int(row['actor']);assert int(row['pid'])==s['control_pid'if actor else'selected_pid']and row['completed']==row['units']and row['errors']=='0'and row['maps_before']==row['maps_after']and int(row['maps_before'])>0 and int(row['duration_ns'])>0
@@ -31,20 +31,24 @@ def extract(raw,out):
    matching=[r for r in ss if r['copy']==row['copy']and r['phase']==row['phase']and r['actor']=='0'];assert len(matching)==1
    match=matching[0];assert all(match[k]==row[k]for k in ['client','version','units'])and int(row['wall_ns'])==int(row['end_ns'])-int(row['begin_ns'])>int(match['duration_ns'])
   for row in rr:assert row['rc']=='0'and int(row['wall_ns'])==int(row['end_ns'])-int(row['begin_ns'])>0
-  order=['2','1','0']if arm=='reverse'else['0','1','2'];assert [r['copy']for r in dd if r['client']=='L']==order
+  order=['2','1','0']if arm.endswith('reverse')else['0','1','2'];assert [r['copy']for r in dd if r['client']=='L']==order
   arm_models=[]
   for position,copy in enumerate(order):
    window={r['phase']:r for r in ww if r['copy']==copy};sample={r['phase']:r for r in ss if r['copy']==copy and r['actor']=='0'};previous=False
    for client in ['L','N']:
     prefix='initial'if client=='L'else'monitor';decision=next(r for r in dd if r['copy']==copy and r['client']==client);timing=fewer=True;saving=[]
-    for round in range(3):
+    selected_trials=[r for r in tt if r['copy']==copy and r['client']==client];rounds=len(selected_trials);assert 1<=rounds<=3 and [int(r['round'])for r in selected_trials]==list(range(rounds))
+    for round in range(rounds):
      trial=next(r for r in tt if r['copy']==copy and r['client']==client and int(r['round'])==round)
      before,proposal,after=[sample[f'{prefix}{round}-{suffix}']for suffix in ['before','proposal','after']];assert [r['version']for r in [before,proposal,after]]==['0','1','0']and all(r['units']=='4096'and r['client']==client for r in [before,proposal,after])
      b,p,a=[int(r['duration_ns'])for r in [before,proposal,after]];bc,pc,ac=[int(r['mmap_calls'])for r in [before,proposal,after]];fast=p*100<min(b,a)*95;less=pc<bc and pc<ac;timing&=fast;fewer&=less;saving.append(max(0,min(b,a)-p))
      assert [int(trial[k])for k in ['original_before_ns','proposal_ns','original_after_ns','original_before_calls','proposal_calls','original_after_calls']]==[b,p,a,bc,pc,ac]and bool(int(trial['timing_pass']))==fast and bool(int(trial['fewer_calls']))==less and bool(int(trial['passing']))==(fast and less)
+     if s.get('short_circuit',False)and round+1<rounds:assert fast and less
+    if s.get('short_circuit',False):assert rounds==3 or not(timing and fewer)
+    else:assert rounds==3
     begin=int(decision['qualification_begin_ns']);end=int(decision['decision_ns']);cold=int(decision['cold_charge_ns']);qualified=int(decision['qualification_ns']);remaining=1048576 if client=='L'else 65536
     assert cold==(int(s['cold_end_ns'])-int(s['cold_begin_ns'])if position==0 and client=='L'else 0)and qualified==end-begin+cold>0
-    assert begin<int(window[prefix+'0-before']['begin_ns'])<int(window[prefix+'2-after']['end_ns'])<end
+    assert begin<int(window[prefix+'0-before']['begin_ns'])<int(window[prefix+str(rounds-1)+'-after']['end_ns'])<end
     gain=min(saving);fits=gain*remaining>qualified*4096;keep=timing and fewer and fits
     assert int(decision['position'])==position and bool(int(decision['was_kept']))==previous and bool(int(decision['timing_pass']))==timing and bool(int(decision['fewer_calls']))==fewer and int(decision['minimum_saving_per4096_ns'])==gain and int(decision['remaining_units'])==remaining and bool(int(decision['cost_fits']))==fits and bool(int(decision['keep']))==keep
     publication=next(r for r in rr if r['copy']==copy and r['phase']==prefix+('-keep'if keep else'-rollback'));assert int(publication['version'])==int(keep)and int(publication['begin_ns'])>end
@@ -64,8 +68,9 @@ def extract(raw,out):
   attempts.append(dict(stage='KVM',arm=arm,rc=0,new_source_compositions=0,image_sha256=command['image_sha256'],clock='CLOCK_MONOTONIC',actual_before='tsc',actual_after='tsc'))
  for name,records in tables.items():reuse.write(out/(name+'.csv'),records)
  build=json.loads(gzip.decompress((raw/'controller-build.json.gz').read_bytes()));assert build['rc']==0;attempts.insert(0,dict(stage='host-controller-build',arm='both',rc=0,new_source_compositions=0))
- counts=dict(kvm_boots=2,checks=total_checks,failed_checks=0,allocation_units=units,mmap_calls=calls,loaded_bodies=12,released_graphs=12,initial_keeps=sum(r['keep']for r in models if r['client']=='L'),post_deployment_rollbacks=sum(r['post_deployment_rollback']for r in models),monitor_keeps=sum(r['keep']for r in models if r['client']=='N'),kept_loops_not_repaying_initial_qualification=sum(r['initial_keep']and not r['observed_gain_exceeds_initial_qualification']for r in comparisons),new_component_demonstrations=0,new_whole_image_credit=0)
+ counts=dict(kvm_boots=len(arms),checks=total_checks,failed_checks=0,allocation_units=units,mmap_calls=calls,loaded_bodies=6*len(arms),released_graphs=6*len(arms),initial_keeps=sum(r['keep']for r in models if r['client']=='L'),post_deployment_rollbacks=sum(r['post_deployment_rollback']for r in models),monitor_keeps=sum(r['keep']for r in models if r['client']=='N'),kept_loops_not_repaying_initial_qualification=sum(r['initial_keep']and not r['observed_gain_exceeds_initial_qualification']for r in comparisons),new_component_demonstrations=0,new_whole_image_credit=0)
  for name,records in [('models',models),('legacy-comparisons',comparisons),('summary',summaries),('selection-latency',latencies),('exports',exports),('attempts',attempts),('counts',[dict(metric=k,value=v)for k,v in counts.items()])]:reuse.write(out/(name+'.csv'),records)
+ if not emit_analysis:return counts
  reuse.write(out/'research-questions.csv',[dict(question=q,result=r,evidence=e,limit=l)for q,r,e,l in [('coverage','Twelve original/proposal graph instances re-admit; no new names','admissions.csv;exports.csv','Retained source objects and checked native callees'),('overhead','Legacy deployment/native loops and all actual qualification/cold costs retained','legacy-comparisons.csv;models.csv','Not net agent-lifetime profit; no isolated binding cost'),('switching','Retained view spans actual input change; fresh monitor restores original; graphs release','windows.csv;requests.csv;releases.csv','Two held tasks; no asynchronous shared-state composition'),('safety','Data/alignment/call/resource checks and original raw-hint behavior after restore','checks.csv;samples.csv','Native state owner retained; finite executed inputs'),('usefulness','Prior keep may become an actual post-deployment rollback when no fewer calls remain','models.csv;trials.csv','Scripted workload transition and fixed scalar template; future decisions unproved')]])
  table='\n'.join(f"| {r['arm']} | {r['initial_keeps']} | {r['initial_refusals']} | {r['post_deployment_rollbacks']} | {r['monitor_keeps']} | {r['qualification_ns']/1e9:.3f} |"for r in summaries)
  adverse=[r for r in comparisons if r['initial_keep']and not r['observed_gain_exceeds_initial_qualification']]
