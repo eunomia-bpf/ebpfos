@@ -1,0 +1,12 @@
+function,status,stage,reason
+__pick_first_entity,emitted,,
+__pick_last_entity,emitted,,
+__pick_root_entity,emitted,,
+pick_earliest_pushable_dl_task,emitted,,
+pick_next_pushable_dl_task,emitted,,
+pick_next_pushable_task,emitted,,
+pick_task_rt,emitted,,
+pick_task_stop,emitted,,
+sched_set_normal,native,emit,emit: 1
+sched_setattr,native,emit,emit: 1
+sched_setattr_nocheck,native,emit,emit: 1

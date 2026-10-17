@@ -1,0 +1,12 @@
+function,reason,source_offer,prior_linked
+__pick_first_entity,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+__pick_last_entity,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+__pick_root_entity,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+pick_earliest_pushable_dl_task,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+pick_next_pushable_dl_task,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+pick_next_pushable_task,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+pick_task_rt,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+pick_task_stop,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+sched_set_normal,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+sched_setattr,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0
+sched_setattr_nocheck,admitted; earlier emitted; no checked link,experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z,0

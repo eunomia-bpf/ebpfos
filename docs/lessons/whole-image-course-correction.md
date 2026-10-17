@@ -27,3 +27,6 @@ At review, ask whether the image table is running, which largest cluster changed
 ## Related lessons
 
 [scope before core](scope-before-core.md), [two pipelines](two-pipelines.md), [zero gain probes](zero-gain-probes.md).
+
+
+The [October17 PoC8 route review](../../experiments/eval/agent-evolution/acceptance/route-review.csv) stops additional native-profile variants:matched costs and counterexamples were measured,but unresolved native closure/binding/pause scopes and0 new linked names leave acceptance open. Instead,WK selects11 actual scheduler logic admissions with earlier emitted preparation and no checked link receipt;fresh ordinary runtime preparation emits8 and refuses3. [Named candidates/preparation](../../experiments/wk-whole-kernel/ready-scheduler/analysis.md) keep this application tied to the measured compiled/unlinked gap. Preparation is not a new admission,link or execution;the following runtime must supply the actual headline delta. Raw:`results/wk-ready-scheduler-20261017T153719Z/`.
