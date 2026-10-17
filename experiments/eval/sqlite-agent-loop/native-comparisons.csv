@@ -1,0 +1,13 @@
+arm,baseline,proposal_batch_ns,baseline_batch_ns,ratio,bootstrap_low,bootstrap_high,scope
+scan-forward,native_before_ns,36812989,39878738,0.9231232191951511,0.9084046499950618,0.9352060277850295,whole SQLite request batch; not syscall or binding cost
+scan-forward,native_after_ns,36812989,39895788,0.9227287101084455,0.9131020290899559,0.9359129704038859,whole SQLite request batch; not syscall or binding cost
+scan-forward,unchanged_ns,36812989,40062132,0.9188974016659922,0.9136659957479387,0.929004073550441,whole SQLite request batch; not syscall or binding cost
+scan-reverse,native_before_ns,35775907,38331174,0.9333371057197466,0.9248101311823738,0.9455824027112066,whole SQLite request batch; not syscall or binding cost
+scan-reverse,native_after_ns,35775907,38620090,0.9263548324201213,0.9163534301302773,0.9366832366117996,whole SQLite request batch; not syscall or binding cost
+scan-reverse,unchanged_ns,35775907,38218440,0.936090196250815,0.9295171446562183,0.9483295045897581,whole SQLite request batch; not syscall or binding cost
+lookup-forward,native_before_ns,195289958,8471313,23.053092005926356,22.47790075554772,23.573349715666897,whole SQLite request batch; not syscall or binding cost
+lookup-forward,native_after_ns,195289958,7825148,24.95671110629473,24.169715411974387,25.321737015292715,whole SQLite request batch; not syscall or binding cost
+lookup-forward,unchanged_ns,195289958,8509744,22.94898154398064,22.17054026561626,23.605027928829344,whole SQLite request batch; not syscall or binding cost
+lookup-reverse,native_before_ns,206566955,9026926,22.883421776139517,22.06493085921195,24.10939190738749,whole SQLite request batch; not syscall or binding cost
+lookup-reverse,native_after_ns,206566955,8805330,23.459308736867328,22.4879583083906,24.10510787081973,whole SQLite request batch; not syscall or binding cost
+lookup-reverse,unchanged_ns,206566955,8917173,23.16507204693685,22.478960872543237,24.083041171965558,whole SQLite request batch; not syscall or binding cost

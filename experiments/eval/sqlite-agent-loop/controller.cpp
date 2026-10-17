@@ -73,6 +73,10 @@ int main(int argc,char **argv){
  // Execute the complete predeclared remaining workload after the decision.
  for(unsigned n=0;n<future;++n)if(!work("future",n,0,keep?1:-1,true))return 10;
  for(auto &c:channels)if(!send_token(c.command[1],'F'))return 11;for(pid_t child:children){int status=0;if(waitpid(child,&status,0)!=child||!WIFEXITED(status)||WEXITSTATUS(status))++errors;}
+#ifdef WK_SQLITE_POLICY_INPUTS
+ std::ofstream inputs("/output/policy-inputs.csv");inputs<<"version,pid,slot,calls,read_errors,readonly_shared_maps\n";
+ for(auto &p:component.programs)if(p.observer){int map=bpf_object__find_map_fd_by_name(p.observer,"inputs");if(map<0)return 12;struct Key{unsigned pid,slot;}key{},next{};struct Observations{unsigned long long calls,read_errors,readonly_shared_maps;}value{};bool first=true;while(!bpf_map_get_next_key(map,first?nullptr:&key,&next)){key=next;first=false;if(!bpf_map_lookup_elem(map,&key,&value))inputs<<p.version<<','<<key.pid<<','<<key.slot<<','<<value.calls<<','<<value.read_errors<<','<<value.readonly_shared_maps<<'\n';}}
+#endif
  for(unsigned v=0;v<2;++v)component.detach(v);component.close_producers();std::ofstream released("/output/released.csv");released<<"version,function,program_id,live\n";for(auto &p:component.programs){int live=-1;for(unsigned n=0;n<5000;++n){live=component.alive(p);if(!live)break;usleep(1000);}released<<p.version<<','<<p.function<<','<<p.id<<','<<live<<'\n';errors+=live!=0;}
  close(manager);std::ofstream("/output/summary.csv")<<"errors,compiled,counted,subject,blocks,future_batches,graphs,round_ns\n"<<errors<<','<<compiled<<','<<counted<<','<<subject<<','<<blocks<<','<<future<<','<<component.programs.size()<<','<<app_time()-round_begin<<'\n';return errors?1:0;
 }

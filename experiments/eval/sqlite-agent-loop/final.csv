@@ -3,7 +3,15 @@ scan-native,0,0,40,0
 scan-native,1,0,220,0
 scan-forward,0,0,15211,0
 scan-forward,1,0,260,0
+scan-reverse,0,0,1758729,0
+scan-reverse,1,0,230,0
+scan-counted,0,0,8920,0
+scan-counted,1,0,250,0
 lookup-native,0,0,240,0
 lookup-native,1,0,30,0
 lookup-forward,0,0,22760,0
 lookup-forward,1,0,40,0
+lookup-reverse,0,0,19251,0
+lookup-reverse,1,0,30,0
+lookup-counted,0,0,21781,0
+lookup-counted,1,0,260,0

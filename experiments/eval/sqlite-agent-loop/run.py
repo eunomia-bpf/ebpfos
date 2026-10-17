@@ -20,7 +20,7 @@ def archive(raw):
   for p in sorted(BUILD.rglob('*')):
    if p.is_file()and not p.is_symlink()and 'guests'not in p.relative_to(BUILD).parts and p.name!='shared.db':z.write(p,str(p.relative_to(BUILD)))
   for p in HERE.glob('*'):
-   if p.suffix in ['.py','.cpp']:z.write(p,'published-source/'+str(p.relative_to(ROOT)))
+   if p.suffix in ['.py','.cpp','.c']:z.write(p,'published-source/'+str(p.relative_to(ROOT)))
 def prepare():
  if STATE.exists()or BUILD.exists():raise RuntimeError('Preserve earlier attempt')
  raw=ROOT/'results'/('wk-sqlite-agent-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'));raw.mkdir();BUILD.mkdir()
@@ -61,15 +61,31 @@ def run(subject,arm):
  if(raw/'kvm'/label).exists():raise RuntimeError('Preserve actual attempt')
  sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
  names=['controller','v0.o','v1.o','task-components.json','task-manager.o','observer.o','fields.tsv','shared.db','ld-linux-x86-64.so.2']+[p.name for p in BUILD.glob('lib*')if p.is_file()]
- files={n:BUILD/n for n in names};mode='native'if arm=='native'else'counted'if arm=='counted'else'compiled';order='reverse'if arm=='reverse'else'forward'
+ files={n:BUILD/n for n in names};mode='native'if arm=='native'else'counted'if arm.endswith('counted')else'compiled';order='reverse'if arm=='reverse'else'forward'
+ if arm=='input-counted':files['controller']=BUILD/'controller-inputs';files['observer.o']=BUILD/'observer-inputs.o'
  launch=f'/bin/busybox sha256sum /shared.db > /output/database-before\n/ld-linux-x86-64.so.2 --library-path / /controller {mode} {order} {subject} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n/bin/busybox sha256sum /shared.db > /output/database-after\n'
  packed(raw/(label+'-launch.sh.gz'),launch.encode());begin=time.monotonic_ns()
  guest(BUILD/'guests'/label,raw/'kvm',IMAGE,files,launch,label,retire_staging=True,timeout_seconds=600)
  p=raw/'kvm'/label/'controller.rc.gz';rc=int(gzip.decompress(p.read_bytes()))if p.exists()else None
  packed(raw/(label+'-attempt.json.gz'),json.dumps(dict(subject=subject,arm=arm,controller_rc=rc,host_guest_wall_ns=time.monotonic_ns()-begin)).encode());print(label,'rc',rc,flush=True)
  if rc:raise SystemExit(1)
+def prepare_inputs():
+ s=json.loads(STATE.read_text());raw=Path(s['raw']);old=(BUILD/'controller').read_bytes()
+ if(raw/'pricing-controller.zip').exists():raise RuntimeError('Preserve previous diagnostic preparation')
+ with zipfile.ZipFile(raw/'pricing-controller.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
+  for n in ['controller','controller.cpp']:z.write(BUILD/n,n)
+ (BUILD/'controller.cpp').write_bytes((HERE/'controller.cpp').read_bytes())
+ argv=json.loads(gzip.decompress((raw/'controller-build.json.gz').read_bytes()).decode().split('\n',1)[0])['argv']
+ check=[str(BUILD/'controller-check')if x==str(BUILD/'controller')else x for x in argv];command(raw,'pricing-byte-check-build',check)
+ assert(BUILD/'controller-check').read_bytes()==old,'pricing controller changed; preserve and investigate'
+ counted=[str(BUILD/'controller-inputs')if x==str(BUILD/'controller')else x for x in argv];counted.insert(1,'-DWK_SQLITE_POLICY_INPUTS');command(raw,'input-controller-build',counted)
+ sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
+ (BUILD/'observe.bpf.c').write_bytes((HERE/'observe.bpf.c').read_bytes())
+ command(raw,'input-observer-build',['clang-18','-target','bpf','-mcpu=v4','-O2','-g',*['-I'+str(sdk/'kernel-source'/n)for n in ['include/uapi','tools/include','tools/lib']],'-I/usr/include/x86_64-linux-gnu','-c',BUILD/'observe.bpf.c','-o',BUILD/'observer-inputs.o'])
+ archive(raw);table('diagnostic-controls',[dict(check='pricing controller byte-identical after conditional observer addition',passed=True,bytes=len(old),new_KVM_calls=0)])
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--subject',choices=['scan','lookup']);p.add_argument('--arm',choices=['native','forward','reverse','counted']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--prepare-inputs',action='store_true');p.add_argument('--subject',choices=['scan','lookup']);p.add_argument('--arm',choices=['native','forward','reverse','counted','input-counted']);a=p.parse_args()
  if a.prepare:prepare()
+ elif a.prepare_inputs:prepare_inputs()
  elif a.subject and a.arm:run(a.subject,a.arm)
  else:p.error('choose preparation or subject/arm')

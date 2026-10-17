@@ -1,5 +1,13 @@
 arm,version,function,compiled,own_body_admitted,complete_load_admitted,all_eBPF_closure,basis
 scan-forward,0,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
 scan-forward,1,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+scan-reverse,0,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+scan-reverse,1,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+scan-counted,0,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+scan-counted,1,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
 lookup-forward,0,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
 lookup-forward,1,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+lookup-reverse,0,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+lookup-reverse,1,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+lookup-counted,0,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load
+lookup-counted,1,__x64_sys_mmap,1,1,1,not measured; checked native mapping boundary,named safe global body and complete load

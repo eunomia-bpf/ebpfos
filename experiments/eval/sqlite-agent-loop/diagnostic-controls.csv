@@ -1,0 +1,2 @@
+check,passed,bytes,new_KVM_calls
+pricing controller byte-identical after conditional observer addition,True,3454152,0

@@ -1,3 +1,7 @@
 arm,result,elapsed_ns
 scan-forward,0,788344985
+scan-reverse,0,1453930047
+scan-counted,0,966248348
 lookup-forward,0,1200203491
+lookup-reverse,0,2024745714
+lookup-counted,0,1871077792

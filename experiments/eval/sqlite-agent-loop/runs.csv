@@ -1,5 +1,9 @@
 arm,controller_rc,errors,compiled,counted,subject,blocks,future_batches,graphs,round_ns
 scan-native,0,0,0,0,0,32,256,0,18094390516
 scan-forward,0,0,1,0,0,32,256,2,18032514860
+scan-reverse,0,0,1,0,0,32,256,2,21332425901
+scan-counted,0,0,1,1,0,2,2,2,2489105977
 lookup-native,0,0,0,0,1,32,256,0,16217776513
 lookup-forward,0,0,1,0,1,32,256,2,24731046410
+lookup-reverse,0,0,1,0,1,32,256,2,28444218286
+lookup-counted,0,0,1,1,1,2,2,2,4026978222
