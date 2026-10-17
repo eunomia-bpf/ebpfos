@@ -29,6 +29,12 @@ U-mixed-storage-calls-20261017,decoded_nonzero_targets,8
 U-mixed-storage-calls-20261017,normal_restored,1
 U-mixed-storage-calls-20261017,failure_restored,1
 U-mixed-storage-calls-20261017,positive_compiled_calls,768
+U-ownership-class-20261017,functions,4
+U-ownership-class-20261017,entry_byte_checks,40
+U-ownership-class-20261017,decoded_nonzero_targets,32
+U-ownership-class-20261017,normal_restored,4
+U-ownership-class-20261017,failure_restored,4
+U-ownership-class-20261017,positive_compiled_calls,0
 U-sized-object-contracts-20261017,functions,3
 U-sized-object-contracts-20261017,entry_byte_checks,30
 U-sized-object-contracts-20261017,decoded_nonzero_targets,24

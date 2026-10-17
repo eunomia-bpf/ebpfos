@@ -40,6 +40,7 @@ addition,_raw_write_unlock,False,False,False,RT-batch-33,former RT2230 headline
 addition,_raw_write_unlock_bh,False,False,False,RT-batch-33,former RT2230 headline
 addition,_raw_write_unlock_irqrestore,False,False,False,RT-batch-33,former RT2230 headline
 addition,account_pipe_buffers,False,True,False,WK-ready-entry-round4,former RT2230 headline
+addition,acpi_register_gsi,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,acr_is_visible,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
 addition,activate_task,True,False,True,RT-batch-33;U-sized-object-contracts-20261017,former RT2230 headline
 addition,add_wait_queue,True,False,True,U-loop-pointer-origins-20261017,former RT2230 headline
@@ -48,6 +49,7 @@ addition,amd_branches_is_visible,False,False,False,RT-batch-33;U-field-storage-l
 addition,amd_pmu_limit_period,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_v2_enable_event,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
+addition,arch_cpuhp_kick_ap_alive,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,arch_perf_update_userpage,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-33,former RT2230 headline
 addition,bpf_cpumask_weight,False,False,False,RT-batch-33,former RT2230 headline
@@ -127,6 +129,7 @@ addition,get_unused_fd_flags,False,True,False,RT-batch-33,former RT2230 headline
 addition,gfp_pfmemalloc_allowed,False,False,False,RT-batch-33;WK-ready-entry-round3,former RT2230 headline
 addition,gup_fast_folio_allowed,False,False,False,RT-batch-33;WK-ready-entry-round2,former RT2230 headline
 addition,gup_signal_pending,False,False,False,RT-batch-33;WK-ready-entry-round2,former RT2230 headline
+addition,handle_irq_desc,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,hrtimers_prepare_cpu,False,False,False,RT-batch-33,former RT2230 headline
 addition,hw_breakpoint_is_used,False,False,False,RT-batch-33,former RT2230 headline
 addition,ihold,False,True,False,WK-ready-entry-round4,former RT2230 headline
@@ -240,6 +243,7 @@ addition,rcutorture_gather_gp_seqs,False,False,False,RT-batch-33,former RT2230 h
 addition,rcutorture_get_gp_data,False,False,False,RT-batch-33,former RT2230 headline
 addition,rcutree_dead_cpu,False,False,False,RT-batch-33,former RT2230 headline
 addition,rcutree_dying_cpu,False,False,False,RT-batch-33,former RT2230 headline
+addition,read_persistent_clock64,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,schedule_timeout_idle,False,False,False,RT-batch-33,former RT2230 headline
 addition,schedule_timeout_interruptible,False,False,False,RT-batch-33,former RT2230 headline
 addition,schedule_timeout_killable,False,False,False,RT-batch-33,former RT2230 headline

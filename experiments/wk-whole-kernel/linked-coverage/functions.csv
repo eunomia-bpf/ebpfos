@@ -695,6 +695,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 16925,acpi_ps_set_name,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/psutils.c,False,False,False,False,RT-batch-33
 16779,acpi_read,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwxface.c,False,False,False,False,RT-batch-33
 15977,acpi_reduced_hardware,drivers/acpi,kernel-src/drivers/acpi/utils.c,False,False,False,False,RT-batch-33
+1798,acpi_register_gsi,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,U-ownership-class-20261017
 1799,acpi_register_gsi_pic,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,RT-batch-33
 1797,acpi_register_ioapic,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,RT-batch-33
 15916,acpi_resources_are_enforced,drivers/acpi,kernel-src/drivers/acpi/osl.c,False,False,False,False,RT-batch-33
@@ -771,6 +772,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4557,arch_cpu_idle_exit,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,True,True,RT-batch-33;SCH-cpu-offset-joins;WK-EV364
 4571,arch_cpu_idle_prepare,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,False,True,RT-batch-33;SCH-cpu-offset-joins;WK-EV364
 1010,arch_cpu_is_hotpluggable,arch/x86/kernel,kernel-src/arch/x86/kernel/setup.c,False,False,False,False,RT-batch-33
+1921,arch_cpuhp_kick_ap_alive,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,U-ownership-class-20261017
 1923,arch_cpuhp_sync_state_poll,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-33
 2234,arch_dynirq_lower_bound,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-33
 925,arch_irq_stat,arch/x86/kernel,kernel-src/arch/x86/kernel/irq.c,False,False,False,False,RT-batch-33
@@ -1448,6 +1450,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18868,group_open_release,drivers/base,kernel-src/drivers/base/devres.c,False,False,False,False,RT-batch-33
 11899,gup_fast_folio_allowed,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-33;WK-ready-entry-round2
 11887,gup_signal_pending,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-33;WK-ready-entry-round2
+5344,handle_irq_desc,kernel/irq,kernel-src/kernel/irq/irqdesc.c,False,False,False,False,U-ownership-class-20261017
 14546,has_pid_permissions,fs/proc,kernel-src/fs/proc/base.c,False,False,True,True,RT-batch-33;SCH-cpu-offset-joins;WK-EV364
 19971,has_target_index,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-batch-33
 19890,have_governor_per_policy,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-batch-33
@@ -2078,6 +2081,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5910,rcutree_dead_cpu,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,False,False,RT-batch-33
 5911,rcutree_dying_cpu,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,False,False,RT-batch-33
 18392,read_iter_null,drivers/char,kernel-src/drivers/char/mem.c,False,False,False,False,RT-batch-33
+1280,read_persistent_clock64,arch/x86/kernel,kernel-src/arch/x86/kernel/rtc.c,False,False,False,False,U-ownership-class-20261017
 3164,recalc_sigpending_tsk,kernel,kernel-src/kernel/signal.c,False,False,True,True,RT-batch-33;SCH-cpu-offset-joins;WK-EV364
 11558,refresh_vm_stats,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-33
 1369,regset_fpregs_active,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/regset.c,False,False,False,False,RT-batch-33
