@@ -81,3 +81,11 @@ relative SDK headers, static libraries, loader and scripts. Canonical selected
 triples and image remain at the paths in `inputs.csv`; the retained selection
 is `current-functions.json.gz`. Published raw and the owned step build retire
 only after this analysis and CSVs are pushed.
+
+After `74a9739eb` and its extracts were pushed, RT retired the owned step
+build and guest/code outputs: 4 paths, 7945 regular files,
+355037184 unique allocated file bytes. Deep raw citations now name
+retired output; the committed extracts preserve observations. All 1067 retained
+input hashes remain exact, the source/runtime ZIP passes CRC checks, and the
+354-name selection plus canonical image/function triples stay retained.
+Two reusable RT build roots remain. [Inventory](cohort-capacity-data/retirement.csv).

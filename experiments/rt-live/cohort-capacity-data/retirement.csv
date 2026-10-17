@@ -1,0 +1,5 @@
+path,regular_files,unique_allocated_file_bytes,published_evidence
+.build/rt-whole-scheduler-20261016-01/cohort-capacity,2183,319111168,74a9739eb6a04166648aab231e727f017ab4e16f
+results/rt-cohort-capacity-20261017-01/kvm,5759,35913728,74a9739eb6a04166648aab231e727f017ab4e16f
+results/rt-cohort-capacity-20261017-01/code,2,8192,74a9739eb6a04166648aab231e727f017ab4e16f
+results/rt-cohort-capacity-20261017-01/collection.log.gz,1,4096,74a9739eb6a04166648aab231e727f017ab4e16f
