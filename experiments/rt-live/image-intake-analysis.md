@@ -1438,3 +1438,5 @@ Previous cleanup `e54998d7c` removed 40,610 pushed files/258,977,792 allocated
 bytes and retained 7,128 canonical references. This step's own duplicate raw
 and build leaves retire after its analysis/CSV push; at most two RT build
 roots remain, each below3GiB.
+
+After `47b358f22` was pushed, [retirement](image-intake-data/batch-24/retirement.csv) removed 38,933 completed files/227,135,488 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,149 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-24/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
