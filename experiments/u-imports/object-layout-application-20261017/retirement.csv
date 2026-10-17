@@ -1,0 +1,13 @@
+metric,value
+archive_commit,94b4c36f08fe896cb8f5a00f314847efd2d3702b
+archive_sha256,4aea87ccbfcf935f2c96e416d9742afefc5233c8d14aaf4d0639f94282b6484f
+live_files_verified,12305
+live_symlinks_verified,9
+duplicate_files_verified,744
+duplicate_bytes,31519095
+duplicate_allocated_bytes,33792000
+owned_logical_bytes,843011521
+owned_allocated_bytes,876396544
+remaining_U_builds,[]
+own_build_removed,True
+raw_verifier_KVM_retained,True
