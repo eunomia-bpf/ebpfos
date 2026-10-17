@@ -1,10 +1,10 @@
 cause,functions,owner
 native-boundary,1429,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1397,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1399,P
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1101,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1074,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,699,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,675,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,703,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,702,V
 ownership: # must be referenced or trusted,622,U
 pointer_provenance: # invalid mem access 'scalar',301,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),203,V
