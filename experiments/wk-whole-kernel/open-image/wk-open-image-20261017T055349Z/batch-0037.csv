@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+1544,spectre_bhi_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1545,rfds_parse_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,V
+1546,retbleed_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1547,nossb_parse_cmdline,1,admitted,0,,,
+1548,nospectre_v2_parse_cmdline,1,admitted,0,,,
+1549,nospectre_v1_cmdline,1,admitted,0,,,
+1550,mmio_stale_data_parse_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,V
+1551,mds_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,V
+1552,l1tf_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,V
+1553,l1d_flush_parse_cmdline,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1554,its_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1555,gds_parse_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,V
+1556,spec_ctrl_current,1,admitted,0,,,
+1557,update_spec_ctrl_cond,1,admitted,0,,,
+1558,x86_virt_spec_ctrl,1,admitted,0,,,
+1559,update_srbds_msr,1,admitted,0,,,
+1560,gds_ucode_mitigated,1,admitted,0,,,
+1561,update_gds_msr,1,admitted,0,,,
+1562,unpriv_ebpf_notify,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1563,bpf_arch_ibpb,0,not_compiled,,native-boundary,,V
+1564,__bpf_arch_ibpb,1,admitted,0,,,
+1565,arch_prctl_spec_ctrl_set,0,not_compiled,,"native-boundary: native inline get_current in arch_prctl_spec_ctrl_set: refused frame: non-scalar, computat",,V
+1566,arch_prctl_spec_ctrl_get,1,admitted,0,,,
+1567,x86_spec_ctrl_setup_ap,1,admitted,0,,,
+1568,update_spec_ctrl,1,admitted,0,,,
+1569,x86_amd_ssb_disable,1,admitted,0,,,
+1570,cpu_bugs_smt_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1571,update_stibp_msr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1572,cpu_select_mitigations,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1573,cpu_print_attack_vectors,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1574,spectre_v2_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1575,retbleed_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1576,spectre_v2_user_select_mitigation,1,admitted,0,,,
+1577,ssb_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1578,taa_select_mitigation,1,admitted,0,,,
+1579,mmio_select_mitigation,1,admitted,0,,,
+1580,rfds_select_mitigation,1,admitted,0,,,
+1581,srbds_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1582,l1d_flush_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1583,srso_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1584,gds_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1585,its_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1586,tsa_select_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1587,spectre_v2_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1588,retbleed_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1589,its_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1590,spectre_v2_user_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1591,mds_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1592,taa_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1593,mmio_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1594,rfds_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1595,srso_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1596,vmscape_update_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1597,spectre_v2_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1598,retbleed_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1599,spectre_v2_user_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1600,ssb_apply_mitigation,1,admitted,0,,,
+1601,l1tf_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1602,mds_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1603,taa_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1604,mmio_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1605,rfds_apply_mitigation,1,admitted,0,,,
+1606,srso_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1607,gds_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P

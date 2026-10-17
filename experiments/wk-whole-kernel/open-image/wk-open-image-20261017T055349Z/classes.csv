@@ -1,9 +1,9 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,327,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,278,P
-native-boundary,207,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,328,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,313,P
+native-boundary,208,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,135,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",110,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",111,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,102,V
 ownership: # must be referenced or trusted,55,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",24,V
@@ -17,6 +17,7 @@ other: # is ptr_<type> invalid negative access: off=-#,11,V
 other: # type=scalar expected=fp,11,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),11,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",10,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,V
 pointer_provenance: # invalid mem access 'scalar',10,V
 other: # cannot write into rdonly_untrusted_mem,8,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,V
@@ -25,7 +26,6 @@ btf_metadata: pointer store: stored value is not a BTF pointer,6,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,6,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",5,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,4,P
@@ -98,6 +98,7 @@ native-boundary: native inline __wrmsrq in speculation_ctrl_update: refused fram
 "native-boundary: native inline get_current in __emulate_vsyscall: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in __sched_setscheduler: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",1,V
+"native-boundary: native inline get_current in arch_prctl_spec_ctrl_set: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in default_idle_call: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in do_syscall_64: refused frame: non-scalar, computational or mu",1,V
