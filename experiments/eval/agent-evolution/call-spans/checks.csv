@@ -1,0 +1,689 @@
+arm,check,actual,expected,passed
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,real body admits,0,0,1
+plain-corrected,compiled observer attaches,0,0,1
+plain-corrected,open actual compiled entry,0,0,1
+plain-corrected,read original entry,0,0,1
+plain-corrected,link actual compiled entry,0,0,1
+plain-corrected,actual entry points to JIT,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,restore original entry,0,0,1
+plain-corrected,native entry bytes restored,1,1,1
+plain-corrected,release entry journal,0,0,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,real body admits,0,0,1
+plain-corrected,compiled observer attaches,0,0,1
+plain-corrected,open actual compiled entry,0,0,1
+plain-corrected,read original entry,0,0,1
+plain-corrected,link actual compiled entry,0,0,1
+plain-corrected,actual entry points to JIT,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,restore original entry,0,0,1
+plain-corrected,native entry bytes restored,1,1,1
+plain-corrected,release entry journal,0,0,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,real body admits,0,0,1
+plain-corrected,compiled observer attaches,0,0,1
+plain-corrected,open actual compiled entry,0,0,1
+plain-corrected,read original entry,0,0,1
+plain-corrected,link actual compiled entry,0,0,1
+plain-corrected,actual entry points to JIT,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,restore original entry,0,0,1
+plain-corrected,native entry bytes restored,1,1,1
+plain-corrected,release entry journal,0,0,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,real body admits,0,0,1
+plain-corrected,compiled observer attaches,0,0,1
+plain-corrected,open actual compiled entry,0,0,1
+plain-corrected,read original entry,0,0,1
+plain-corrected,link actual compiled entry,0,0,1
+plain-corrected,actual entry points to JIT,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,restore original entry,0,0,1
+plain-corrected,native entry bytes restored,1,1,1
+plain-corrected,release entry journal,0,0,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,real body admits,0,0,1
+plain-corrected,compiled observer attaches,0,0,1
+plain-corrected,open actual compiled entry,0,0,1
+plain-corrected,read original entry,0,0,1
+plain-corrected,link actual compiled entry,0,0,1
+plain-corrected,actual entry points to JIT,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,restore original entry,0,0,1
+plain-corrected,native entry bytes restored,1,1,1
+plain-corrected,release entry journal,0,0,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,real body admits,0,0,1
+plain-corrected,compiled observer attaches,0,0,1
+plain-corrected,open actual compiled entry,0,0,1
+plain-corrected,read original entry,0,0,1
+plain-corrected,link actual compiled entry,0,0,1
+plain-corrected,actual entry points to JIT,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,restore original entry,0,0,1
+plain-corrected,native entry bytes restored,1,1,1
+plain-corrected,release entry journal,0,0,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,ordinary pair and content,0,0,1
+plain-corrected,original behavior retained,1,1,1
+plain-corrected,arena released,0,0,1
+observed,native observer attaches,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,real body admits,0,0,1
+observed,compiled observer attaches,0,0,1
+observed,open actual compiled entry,0,0,1
+observed,read original entry,0,0,1
+observed,link actual compiled entry,-22,0,0
+observed,actual entry points to JIT,0,1,0
+observed,restore original entry,0,0,1
+observed,native entry bytes restored,1,1,1
+observed,release entry journal,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,real body admits,0,0,1
+observed,compiled observer attaches,0,0,1
+observed,open actual compiled entry,0,0,1
+observed,read original entry,0,0,1
+observed,link actual compiled entry,-22,0,0
+observed,actual entry points to JIT,0,1,0
+observed,restore original entry,0,0,1
+observed,native entry bytes restored,1,1,1
+observed,release entry journal,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,real body admits,0,0,1
+observed,compiled observer attaches,0,0,1
+observed,open actual compiled entry,0,0,1
+observed,read original entry,0,0,1
+observed,link actual compiled entry,-22,0,0
+observed,actual entry points to JIT,0,1,0
+observed,restore original entry,0,0,1
+observed,native entry bytes restored,1,1,1
+observed,release entry journal,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,real body admits,0,0,1
+observed,compiled observer attaches,0,0,1
+observed,open actual compiled entry,0,0,1
+observed,read original entry,0,0,1
+observed,link actual compiled entry,-22,0,0
+observed,actual entry points to JIT,0,1,0
+observed,restore original entry,0,0,1
+observed,native entry bytes restored,1,1,1
+observed,release entry journal,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,real body admits,0,0,1
+observed,compiled observer attaches,0,0,1
+observed,open actual compiled entry,0,0,1
+observed,read original entry,0,0,1
+observed,link actual compiled entry,-22,0,0
+observed,actual entry points to JIT,0,1,0
+observed,restore original entry,0,0,1
+observed,native entry bytes restored,1,1,1
+observed,release entry journal,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,real body admits,0,0,1
+observed,compiled observer attaches,0,0,1
+observed,open actual compiled entry,0,0,1
+observed,read original entry,0,0,1
+observed,link actual compiled entry,-22,0,0
+observed,actual entry points to JIT,0,1,0
+observed,restore original entry,0,0,1
+observed,native entry bytes restored,1,1,1
+observed,release entry journal,0,0,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,ordinary pair and content,0,0,1
+observed,original behavior retained,1,1,1
+observed,arena released,0,0,1
+observed-detached,native observer attaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,real body admits,0,0,1
+observed-detached,compiled observer attaches,0,0,1
+observed-detached,open actual compiled entry,0,0,1
+observed-detached,read original entry,0,0,1
+observed-detached,link actual compiled entry,0,0,1
+observed-detached,actual entry points to JIT,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,restore original entry,0,0,1
+observed-detached,native entry bytes restored,1,1,1
+observed-detached,release entry journal,0,0,1
+observed-detached,native observer reattaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,real body admits,0,0,1
+observed-detached,compiled observer attaches,0,0,1
+observed-detached,open actual compiled entry,0,0,1
+observed-detached,read original entry,0,0,1
+observed-detached,link actual compiled entry,0,0,1
+observed-detached,actual entry points to JIT,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,restore original entry,0,0,1
+observed-detached,native entry bytes restored,1,1,1
+observed-detached,release entry journal,0,0,1
+observed-detached,native observer reattaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,real body admits,0,0,1
+observed-detached,compiled observer attaches,0,0,1
+observed-detached,open actual compiled entry,0,0,1
+observed-detached,read original entry,0,0,1
+observed-detached,link actual compiled entry,0,0,1
+observed-detached,actual entry points to JIT,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,restore original entry,0,0,1
+observed-detached,native entry bytes restored,1,1,1
+observed-detached,release entry journal,0,0,1
+observed-detached,native observer reattaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,real body admits,0,0,1
+observed-detached,compiled observer attaches,0,0,1
+observed-detached,open actual compiled entry,0,0,1
+observed-detached,read original entry,0,0,1
+observed-detached,link actual compiled entry,0,0,1
+observed-detached,actual entry points to JIT,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,restore original entry,0,0,1
+observed-detached,native entry bytes restored,1,1,1
+observed-detached,release entry journal,0,0,1
+observed-detached,native observer reattaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,real body admits,0,0,1
+observed-detached,compiled observer attaches,0,0,1
+observed-detached,open actual compiled entry,0,0,1
+observed-detached,read original entry,0,0,1
+observed-detached,link actual compiled entry,0,0,1
+observed-detached,actual entry points to JIT,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,restore original entry,0,0,1
+observed-detached,native entry bytes restored,1,1,1
+observed-detached,release entry journal,0,0,1
+observed-detached,native observer reattaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,real body admits,0,0,1
+observed-detached,compiled observer attaches,0,0,1
+observed-detached,open actual compiled entry,0,0,1
+observed-detached,read original entry,0,0,1
+observed-detached,link actual compiled entry,0,0,1
+observed-detached,actual entry points to JIT,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,restore original entry,0,0,1
+observed-detached,native entry bytes restored,1,1,1
+observed-detached,release entry journal,0,0,1
+observed-detached,native observer reattaches,0,0,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,ordinary pair and content,0,0,1
+observed-detached,original behavior retained,1,1,1
+observed-detached,arena released,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,real body admits,0,0,1
+plain-final,compiled observer attaches,0,0,1
+plain-final,open actual compiled entry,0,0,1
+plain-final,read original entry,0,0,1
+plain-final,link actual compiled entry,0,0,1
+plain-final,actual entry points to JIT,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,restore original entry,0,0,1
+plain-final,native entry bytes restored,1,1,1
+plain-final,release entry journal,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,real body admits,0,0,1
+plain-final,compiled observer attaches,0,0,1
+plain-final,open actual compiled entry,0,0,1
+plain-final,read original entry,0,0,1
+plain-final,link actual compiled entry,0,0,1
+plain-final,actual entry points to JIT,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,restore original entry,0,0,1
+plain-final,native entry bytes restored,1,1,1
+plain-final,release entry journal,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,real body admits,0,0,1
+plain-final,compiled observer attaches,0,0,1
+plain-final,open actual compiled entry,0,0,1
+plain-final,read original entry,0,0,1
+plain-final,link actual compiled entry,0,0,1
+plain-final,actual entry points to JIT,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,restore original entry,0,0,1
+plain-final,native entry bytes restored,1,1,1
+plain-final,release entry journal,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,real body admits,0,0,1
+plain-final,compiled observer attaches,0,0,1
+plain-final,open actual compiled entry,0,0,1
+plain-final,read original entry,0,0,1
+plain-final,link actual compiled entry,0,0,1
+plain-final,actual entry points to JIT,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,restore original entry,0,0,1
+plain-final,native entry bytes restored,1,1,1
+plain-final,release entry journal,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,real body admits,0,0,1
+plain-final,compiled observer attaches,0,0,1
+plain-final,open actual compiled entry,0,0,1
+plain-final,read original entry,0,0,1
+plain-final,link actual compiled entry,0,0,1
+plain-final,actual entry points to JIT,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,restore original entry,0,0,1
+plain-final,native entry bytes restored,1,1,1
+plain-final,release entry journal,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,real body admits,0,0,1
+plain-final,compiled observer attaches,0,0,1
+plain-final,open actual compiled entry,0,0,1
+plain-final,read original entry,0,0,1
+plain-final,link actual compiled entry,0,0,1
+plain-final,actual entry points to JIT,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,restore original entry,0,0,1
+plain-final,native entry bytes restored,1,1,1
+plain-final,release entry journal,0,0,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,ordinary pair and content,0,0,1
+plain-final,original behavior retained,1,1,1
+plain-final,arena released,0,0,1

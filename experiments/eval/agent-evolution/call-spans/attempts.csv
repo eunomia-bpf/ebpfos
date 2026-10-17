@@ -1,0 +1,5 @@
+arm,primary,controller_rc,errors,role
+plain-corrected,False,0,0,earlier unobserved diagnostic
+observed,False,10,12,native-probe coexistence refusal
+observed-detached,True,0,0,primary
+plain-final,True,0,0,primary

@@ -1552,3 +1552,5 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Narrow source words can carry wider target register state](lessons/narrow-loop-register-state.md) — Backedge zero-extension preserves the proved source word width through BPF instruction selection; the scalar control admits while xattr retains its jump-limit stop.
 - [Importing native bodies must preserve LLVM definition users](lessons/native-import-definition-users.md) — Global preparation retains alias definitions and removes replaced internal declarations; use traversal preserves checked call sites without repeated image scans.
 - [Cached build logs keep the producer's source paths](lessons/cached-build-log-origin-paths.md) — Replayed argv can name another snapshot with identical contents; replace its actual source operand rather than an assumed current path.
+
+The [native observer/direct-entry coexistence lesson](lessons/observer-occupies-direct-entry.md) retains the October17 WK switch refusals and unchanged-image lifecycle repair;the call-span analysis and adjacent CSVs preserve all failed and corrected attempts.

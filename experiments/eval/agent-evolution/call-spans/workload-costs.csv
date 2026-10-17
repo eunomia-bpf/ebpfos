@@ -1,0 +1,7 @@
+arm,form,windows,pairs,median_ns_per_pair,minimum_ns_per_pair,maximum_ns_per_pair,scope
+plain-final,native,35,70000,2080.51,1976.6475,7217.114,whole syscall pair; serial guest/cohort and probe disturbance; no call-count division or subtraction
+plain-final,plain-compiled,15,30000,2078.41,2003.2235,2280.815,whole syscall pair; serial guest/cohort and probe disturbance; no call-count division or subtraction
+plain-final,routed-original,15,30000,2128.3965,2022.2435,2644.134,whole syscall pair; serial guest/cohort and probe disturbance; no call-count division or subtraction
+observed-detached,native,35,70000,2833.412,2680.8035,4069.1565,whole syscall pair; serial guest/cohort and probe disturbance; no call-count division or subtraction
+observed-detached,plain-compiled,15,30000,2960.91,2785.966,3275.9775,whole syscall pair; serial guest/cohort and probe disturbance; no call-count division or subtraction
+observed-detached,routed-original,15,30000,3020.9365,2766.3605,3427.5215,whole syscall pair; serial guest/cohort and probe disturbance; no call-count division or subtraction

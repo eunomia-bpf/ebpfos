@@ -4,6 +4,8 @@ The [four-boot order control](agent-evolution/order-control/analysis.md) repeats
 
 The [held-process pressure follow-up](agent-evolution/pressure/analysis.md) completes8,832 protection pairs at three guest mapping limits. Its stricter resource objective keeps the bounded proposal in two cases and rolls it back when it adds8 VMAs;ordinary calls repair the same mappings and the unselected process retains original behavior. This adds availability evidence,not a speed claim or new component credit.
 
+The [real-entry call-span study](agent-evolution/call-spans/analysis.md) measures260,000 calls/8,448 retained samples: native30ns and both compiled forms30–40ns median by input state. Three resident copies/form and unobserved controls remain separate;tracing cost and rounded timing prevent an isolated binding/selector price. The initial native-observer switch refusals are retained.
+
 Current [2,140-function coherent runtime readback](linked2140/analysis.md) observes15 sampled real entries across waves and retains per-call-cost and policy-usefulness gaps explicitly. Both switched KVM arms restore2,140;all125,218 entry-byte checks match. The earlier339-function crypto-policy experiment separately completes all five research questions. [Current counts/scopes](linked2140/counts.csv).
 
 # Evaluation, 2026-10-17

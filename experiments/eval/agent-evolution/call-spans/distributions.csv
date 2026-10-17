@@ -1,0 +1,7 @@
+form,state,relation,merge_next,returned_true,retained_samples,observed_calls,retained_median_ns,retained_p95_ns,retained_p99_ns,native_retained_median_ns,scope
+native,13,3,0,1,2304,70000,30.0,30,40,30.0,unweighted retained reservoirs; input-state/CPU/window strata remain in strata.csv; probes and checked body/callee work included
+native,15,3,1,1,2304,70000,30.0,30,40,30.0,unweighted retained reservoirs; input-state/CPU/window strata remain in strata.csv; probes and checked body/callee work included
+plain-compiled,13,3,0,1,960,30000,40.0,60,70,30.0,unweighted retained reservoirs; input-state/CPU/window strata remain in strata.csv; probes and checked body/callee work included
+plain-compiled,15,3,1,1,960,30000,30.0,40,40,30.0,unweighted retained reservoirs; input-state/CPU/window strata remain in strata.csv; probes and checked body/callee work included
+routed-original,13,3,0,1,960,30000,40.0,50,50,30.0,unweighted retained reservoirs; input-state/CPU/window strata remain in strata.csv; probes and checked body/callee work included
+routed-original,15,3,1,1,960,30000,30.0,40,50,30.0,unweighted retained reservoirs; input-state/CPU/window strata remain in strata.csv; probes and checked body/callee work included
