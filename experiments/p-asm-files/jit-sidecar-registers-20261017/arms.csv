@@ -1,0 +1,10 @@
+kind,arm,rc,active_together,errors,expected_failure,evidence
+scheduler,before-compiled,0,8,0,False,results/p-jit-sidecar-20261017/scheduler-kvm/before-compiled
+scheduler,native,0,0,0,False,results/p-jit-sidecar-20261017/scheduler-kvm/native
+scheduler,compiled,0,8,0,False,results/p-jit-sidecar-20261017/scheduler-kvm/compiled
+scheduler,failure,1,8,2,True,results/p-jit-sidecar-20261017/scheduler-kvm/failure
+family,before,1,0,,True,results/p-jit-sidecar-20261017/family-kvm/before
+family,before-sleepable,1,0,,True,results/p-jit-sidecar-20261017/family-kvm/before-sleepable
+family,before-jit,1,0,,True,results/p-jit-sidecar-20261017/family-kvm/before-jit
+family,before-final,0,0,0,False,results/p-jit-sidecar-20261017/family-kvm/before-final
+family,after,0,0,0,False,results/p-jit-sidecar-20261017/family-kvm/after

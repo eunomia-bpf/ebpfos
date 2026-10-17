@@ -1,0 +1,10 @@
+function,before_instructions,after_instructions,removed_instructions,before_bytes,after_bytes,removed_registers,remaining_operations_identical
+__sched_clock_gtod_offset,51,49,2,192,188,%r15,True
+__wk_load_component,35,35,0,186,186,,False
+cond_tick_broadcast_enter,24,22,2,88,84,%r14,True
+cond_tick_broadcast_exit,24,22,2,88,84,%r14,True
+cpu_util_cfs,11,11,0,34,34,,True
+cpu_util_cfs_boost,11,11,0,37,37,,True
+effective_cpu_util,114,114,0,411,411,,True
+sched_cpu_util,78,76,2,265,261,%r15,True
+sugov_get_util,49,47,2,161,157,%r15,True
