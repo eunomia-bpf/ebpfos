@@ -1,5 +1,5 @@
 path,files,logical_bytes,allocated_file_bytes,state
-results/wk-20261015T143402Z,324,382437330,383610880,planned after pushed analysis and CSV
-.build/wk-whole-kernel/20261016T054519Z,47,220832612,220930048,planned after pushed analysis and CSV
-results/wk-20261017T015610Z,4,1612,16384,planned after pushed analysis and CSV
-.build/wk-whole-kernel/20261017T015610Z,1,2147,4096,planned after pushed analysis and CSV
+results/wk-20261015T143402Z,324,382437330,383610880,removed after464aa9242 analysis/extract push
+.build/wk-whole-kernel/20261016T054519Z,47,220832612,220930048,removed after464aa9242 analysis/extract push
+results/wk-20261017T015610Z,4,1612,16384,removed after464aa9242 analysis/extract push
+.build/wk-whole-kernel/20261017T015610Z,1,2147,4096,removed after464aa9242 analysis/extract push
