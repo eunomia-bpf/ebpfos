@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-arithmetic-20261011.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/boot-selected-dispatch/analysis.md](../../../experiments/proto/boot-selected-dispatch/analysis.md):
+From [experiments/proto/archive/dispatch/boot-selected-dispatch/analysis.md](../../../experiments/proto/archive/dispatch/boot-selected-dispatch/analysis.md):
 
 > The third requested question is already measured in U's
 > original-layout GS arithmetic.

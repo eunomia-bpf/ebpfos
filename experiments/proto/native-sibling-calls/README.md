@@ -6,7 +6,7 @@ in the native baseline used by the closed-target dispatch prototype?
 **Setup.** One real KVM guest, one vCPU, `-cpu host` (AMD EPYC 7R12), stock
 canonical Linux image at `/workspaces/canonical/20261006-2d3e88d9f/image.bzImage`
 (source `2d3e88d9f`, guest reports 7.1.8). Clang 18.1.3 builds the unchanged
-[XOR fixture](../closed-dispatch/work.c) twice at `-O2`, with and without
+[XOR fixture](../archive/dispatch/closed-dispatch/work.c) twice at `-O2`, with and without
 `-fno-optimize-sibling-calls`. The dispatcher calls one target directly or
 selects uniformly from 2, 8 or 64 native function pointers. Target bodies
 remain out of line. Disassembly confirms a jump versus push/call/pop/return;

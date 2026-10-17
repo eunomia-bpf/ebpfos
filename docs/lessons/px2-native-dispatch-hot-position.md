@@ -1,22 +1,22 @@
 # Different branch directions did not establish a relative dispatch penalty
 
-Linked code showed different branch directions for two equally dominant native targets, but the measured change in relative dispatch cost remained inconclusive. Reading a penalty from disassembly would turn an observed path into an unsupported timing claim; reading the inconclusive contrast as equality would make the opposite error. [Analysis](../../experiments/proto/native-dispatch-hot-position/README.md).
+Linked code showed different branch directions for two equally dominant native targets, but the measured change in relative dispatch cost remained inconclusive. Reading a penalty from disassembly would turn an observed path into an unsupported timing claim; reading the inconclusive contrast as equality would make the opposite error. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md).
 
 ## What happened
 
-The 2026-10-10 [publication fb0a629d](https://github.com/eunomia-bpf/ebpfos/commit/fb0a629d3c0c3b42d1509d0285461f4ad7925518), [analysis](../../experiments/proto/native-dispatch-hot-position/README.md),
-[summary](../../experiments/proto/native-dispatch-hot-position/results.csv),
-[target-position contrasts](../../experiments/proto/native-dispatch-hot-position/position.csv),
-[dispatch pairs](../../experiments/proto/native-dispatch-hot-position/dispatch.csv),
-[absolute identity pairs](../../experiments/proto/native-dispatch-hot-position/identity.csv),
-[warmup](../../experiments/proto/native-dispatch-hot-position/warmup.csv),
-[sharing](../../experiments/proto/native-dispatch-hot-position/sharing.csv),
-[all samples](../../experiments/proto/native-dispatch-hot-position/samples.csv),
-[inputs](../../experiments/proto/native-dispatch-hot-position/inputs.csv),
-[orders](../../experiments/proto/native-dispatch-hot-position/permutations.csv),
-[functions](../../experiments/proto/native-dispatch-hot-position/functions.csv),
-[execution](../../experiments/proto/native-dispatch-hot-position/execution.csv)
-and [attempts](../../experiments/proto/native-dispatch-hot-position/attempts.csv)
+The 2026-10-10 [publication fb0a629d](https://github.com/eunomia-bpf/ebpfos/commit/fb0a629d3c0c3b42d1509d0285461f4ad7925518), [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md),
+[summary](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/results.csv),
+[target-position contrasts](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/position.csv),
+[dispatch pairs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/dispatch.csv),
+[absolute identity pairs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/identity.csv),
+[warmup](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/warmup.csv),
+[sharing](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/sharing.csv),
+[all samples](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/samples.csv),
+[inputs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/inputs.csv),
+[orders](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/permutations.csv),
+[functions](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/functions.csv),
+[execution](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/execution.csv)
+and [attempts](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/attempts.csv)
 record a host build diagnostic followed by one-vCPU/4-GiB KVM, unchanged
 canonical Linux 7.1.8 #10, native Clang 18.1.3 O2/static x86 code.
 Raw: `results/proto-native-dispatch-hot-position-20261010/` and
@@ -88,13 +88,13 @@ Inspecting branch paths is cheap and identifies a concrete control; it cannot pr
 
 ## Decision and rule location
 
-Retain every contrast and report that this control did not establish a consistent relative change. The [analysis](../../experiments/proto/native-dispatch-hot-position/README.md) records the decision; [Design P2–P4/P6/P9](../design.md) owns semantics and
+Retain every contrast and report that this control did not establish a consistent relative change. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md) records the decision; [Design P2–P4/P6/P9](../design.md) owns semantics and
 performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product or
 kernel change and no new product check.
 
 ## Notice it early
 
-Separate the path inferred from disassembly, measured absolute costs, and paired relative contrast. Check all cells rather than choosing a positive median, and define an equivalence bound before claiming equal cost. The [position contrasts](../../experiments/proto/native-dispatch-hot-position/position.csv) and [absolute identity pairs](../../experiments/proto/native-dispatch-hot-position/identity.csv) make those different conclusions visible.
+Separate the path inferred from disassembly, measured absolute costs, and paired relative contrast. Check all cells rather than choosing a positive median, and define an equivalence bound before claiming equal cost. The [position contrasts](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/position.csv) and [absolute identity pairs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/identity.csv) make those different conclusions visible.
 
 ## Related lessons
 

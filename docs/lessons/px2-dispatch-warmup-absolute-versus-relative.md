@@ -1,12 +1,12 @@
 # Absolute warmup cost did not establish a relative dispatch-hint change
 
-More expensive execution after a different history does not by itself establish a changed relative benefit for one dispatch form. The relative question needs its own matched within-trial difference. [Actual warmup and contrast protocol](../../experiments/proto/bpf-dispatch-warmup/README.md).
+More expensive execution after a different history does not by itself establish a changed relative benefit for one dispatch form. The relative question needs its own matched within-trial difference. [Actual warmup and contrast protocol](../../experiments/proto/archive/dispatch/bpf-dispatch-warmup/README.md).
 
 ## What happened
 
-On 2026-10-10 [dc9412cf](https://github.com/eunomia-bpf/ebpfos/commit/dc9412cf8ecbb35318d7c2829e306f1c4b328bb4) publishes the following one-vCPU/4-GiB KVM control, canonical Linux 7.1.8 #10, ordinary Clang/LLVM 18.1.3 BPF v3 and unchanged stock limits. [Identity, original samples and comparisons](../../experiments/proto/bpf-dispatch-warmup/README.md).
+On 2026-10-10 [dc9412cf](https://github.com/eunomia-bpf/ebpfos/commit/dc9412cf8ecbb35318d7c2829e306f1c4b328bb4) publishes the following one-vCPU/4-GiB KVM control, canonical Linux 7.1.8 #10, ordinary Clang/LLVM 18.1.3 BPF v3 and unchanged stock limits. [Identity, original samples and comparisons](../../experiments/proto/archive/dispatch/bpf-dispatch-warmup/README.md).
 
-The [PX2 dispatch warmup prototype](../../experiments/proto/bpf-dispatch-warmup/README.md)
+The [PX2 dispatch warmup prototype](../../experiments/proto/archive/dispatch/bpf-dispatch-warmup/README.md)
 compared identical timed records after replayed and different warmup orders,
 using the same six loaded BPF programs and machine addresses for both
 histories. Ordinary Clang 18.1.3/LLVM 18 BPF v3 and unchanged canonical Linux
@@ -55,7 +55,7 @@ hint-cost-change median is 0.480.
 
 ## Options and trade-offs
 
-Comparing absolute fresh/replayed medians is easy and answers the absolute-history question. Matched differences of hint and guard inside each trial preserve the relative question and common-baseline cancellation, with small reporting effort. Separately subtracting summary medians loses that pairing. Resetting hardware state or adding affinity/frequency controls would need another experiment, and cannot retroactively identify this run's mechanism. Selecting a universal hint from these medians or removing rare targets would lack measured support or change Linux behavior. Stock admission and all reachable targets remain intact; no new product or runtime optimization is installed. [Design P3/P4/P6/Measurement](../design.md), [measured scope](../../experiments/proto/bpf-dispatch-warmup/README.md).
+Comparing absolute fresh/replayed medians is easy and answers the absolute-history question. Matched differences of hint and guard inside each trial preserve the relative question and common-baseline cancellation, with small reporting effort. Separately subtracting summary medians loses that pairing. Resetting hardware state or adding affinity/frequency controls would need another experiment, and cannot retroactively identify this run's mechanism. Selecting a universal hint from these medians or removing rare targets would lack measured support or change Linux behavior. Stock admission and all reachable targets remain intact; no new product or runtime optimization is installed. [Design P3/P4/P6/Measurement](../design.md), [measured scope](../../experiments/proto/archive/dispatch/bpf-dispatch-warmup/README.md).
 
 The same programs retained inline/shared 636/480 slots. Tree/guard/hint JIT
 sizes were 3,778/3,778/3,774 inline and 2,741/2,741/2,737 shared. Proof work
@@ -87,7 +87,7 @@ execution and semantic rules; this adds no product rule.
 
 ## Notice it early
 
-Hold timed records and JIT addresses fixed when changing the immediately preceding orders. Compute each relative difference within trial before summarizing; keep “fresh” limited to the observed warmups, and preserve negative adjusted samples. These are the recorded controls, not a prediction-state reset or equality proof. [Primary protocol](../../experiments/proto/bpf-dispatch-warmup/README.md).
+Hold timed records and JIT addresses fixed when changing the immediately preceding orders. Compute each relative difference within trial before summarizing; keep “fresh” limited to the observed warmups, and preserve negative adjusted samples. These are the recorded controls, not a prediction-state reset or equality proof. [Primary protocol](../../experiments/proto/archive/dispatch/bpf-dispatch-warmup/README.md).
 
 ## Related lessons
 

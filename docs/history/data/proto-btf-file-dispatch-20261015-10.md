@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-btf-file-dispatch-20261015-10`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/btf-checked-file-dispatch/README.md](../../../experiments/proto/btf-checked-file-dispatch/README.md):
+From [experiments/proto/archive/dispatch/btf-checked-file-dispatch/README.md](../../../experiments/proto/archive/dispatch/btf-checked-file-dispatch/README.md):
 
 > Short analysis, measurements,
 > all comparisons, source sites,
@@ -12,9 +12,9 @@ From [experiments/proto/btf-checked-file-dispatch/README.md](../../../experiment
 > Raw: `results/proto-btf-file-dispatch-20261015-01/` through `-10/`, compressed.
 >
 > ```sh
-> python3 experiments/proto/btf-checked-file-dispatch/run.py \
+> python3 experiments/proto/archive/dispatch/btf-checked-file-dispatch/run.py \
 >   --guard-raw results/proto-btf-file-dispatch-20261015-10 --out results/<fresh>
-> python3 experiments/proto/btf-checked-file-dispatch/report.py --raw results/<fresh>
+> python3 experiments/proto/archive/dispatch/btf-checked-file-dispatch/report.py --raw results/<fresh>
 > ```
 
 Recorded command/input/tool observations:

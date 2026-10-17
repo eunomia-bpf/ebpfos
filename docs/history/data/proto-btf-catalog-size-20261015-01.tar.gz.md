@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-btf-catalog-size-20261015-01.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/btf-dispatch-catalog-size/README.md](../../../experiments/proto/btf-dispatch-catalog-size/README.md):
+From [experiments/proto/archive/dispatch/btf-dispatch-catalog-size/README.md](../../../experiments/proto/archive/dispatch/btf-dispatch-catalog-size/README.md):
 
 > Short analysis, measurements,
 > construction, accepted functions,

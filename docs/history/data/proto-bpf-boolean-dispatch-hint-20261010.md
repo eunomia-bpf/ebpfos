@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-boolean-dispatch-hint-20261010`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bpf-boolean-dispatch-hint/README.md](../../../experiments/proto/bpf-boolean-dispatch-hint/README.md):
+From [experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/README.md](../../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/README.md):
 
 > Raw: results/proto-bpf-boolean-dispatch-hint-20261010/,
 > **3,894,539 bytes in 123 compressed files**: seven sources used for the run,

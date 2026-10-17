@@ -2,7 +2,7 @@
 
 **Question:** With the same requested length of 1–256 records, does a
 constant-bounded loop with an early exit change stock verifier work versus
-the runtime countdown from the [batch-size prototype](../bpf-dispatch-batch-size/README.md)?
+the runtime countdown from the [batch-size prototype](../archive/dispatch/bpf-dispatch-batch-size/README.md)?
 
 **Setup:** Two ordinary C source forms use
 `records = (data.records_minus_one & 255) + 1`:

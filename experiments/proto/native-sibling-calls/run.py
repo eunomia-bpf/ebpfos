@@ -46,7 +46,7 @@ def main():
             argv = ['clang-18', '-O2', '-g', f'-DTARGETS={targets}', f'-DMODE={mode}']
             if kind == 'call':
                 argv += ['-fno-optimize-sibling-calls']
-            invoke(argv + defines + ['-c', HERE.parent / 'closed-dispatch/work.c',
+            invoke(argv + defines + ['-c', HERE / '../archive/dispatch/closed-dispatch/work.c',
                                      '-o', obj], symbol + '-compile')
             disassembly = invoke(['llvm-objdump-18', '-dr', obj], symbol + '-disassembly')
             body = disassembly.split(f'<{symbol}>:', 1)[1]

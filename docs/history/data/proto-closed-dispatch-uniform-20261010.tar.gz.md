@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-closed-dispatch-uniform-20261010.tar.gz`
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/closed-dispatch/README.md](../../../experiments/proto/closed-dispatch/README.md):
+From [experiments/proto/archive/dispatch/closed-dispatch/README.md](../../../experiments/proto/archive/dispatch/closed-dispatch/README.md):
 
 > Raw: `results/proto-closed-dispatch-uniform-20261010/`, compressed result table,
 > per-fixture KVM archives/serial, individual timing samples, native disassembly,

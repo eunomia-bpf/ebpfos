@@ -24,7 +24,7 @@ Use returns whose repeated sum crosses 2^64, including values differing only in 
 
 ## A complete input interval hid the selected dispatch target, 2026-10-11
 
-The [fixed-selector dispatch prototype](../../experiments/proto/boot-selected-dispatch/analysis.md)
+The [fixed-selector dispatch prototype](../../experiments/proto/archive/dispatch/boot-selected-dispatch/analysis.md)
 retains `results/proto-boot-selected-dispatch-20261011-01/`: XOR with constants
 1–8 gives the same aggregate result over inputs 0–4095 for every target.
 Every native/JIT sum comparison passes, but it cannot detect choosing another

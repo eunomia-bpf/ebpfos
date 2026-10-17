@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-dispatch-batch-size-20261010`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bpf-dispatch-batch-size/README.md](../../../experiments/proto/bpf-dispatch-batch-size/README.md):
+From [experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md](../../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md):
 
 > Raw: results/proto-bpf-dispatch-batch-size-20261010/,
 > **4,532,191 bytes in 127 compressed files**, including seven executed sources,

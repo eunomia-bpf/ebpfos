@@ -1,20 +1,20 @@
 # A native dispatch option changed both code shape and warmup sensitivity
 
-A compiler flag that replaces a jump table with conditional branches also changes the entry's frame and register allocation. Pricing dispatch from one replayed workload can attribute a whole-entry difference to one instruction choice and miss sensitivity to recent execution history; this native control demonstrates both limits without measuring compiled Linux or BPF. [Analysis](../../experiments/proto/native-dispatch-warmup/README.md).
+A compiler flag that replaces a jump table with conditional branches also changes the entry's frame and register allocation. Pricing dispatch from one replayed workload can attribute a whole-entry difference to one instruction choice and miss sensitivity to recent execution history; this native control demonstrates both limits without measuring compiled Linux or BPF. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-warmup/README.md).
 
 ## What happened
 
-The 2026-10-10 [publication a80ad047](https://github.com/eunomia-bpf/ebpfos/commit/a80ad047a04a882fc626dc2130cc8a67cc103530), [prototype analysis](../../experiments/proto/native-dispatch-warmup/README.md),
-[timing summary](../../experiments/proto/native-dispatch-warmup/results.csv),
-[warmup pairs](../../experiments/proto/native-dispatch-warmup/warmup.csv),
-[dispatch pairs](../../experiments/proto/native-dispatch-warmup/dispatch.csv),
-[sharing pairs](../../experiments/proto/native-dispatch-warmup/sharing.csv),
-[four-window contrasts](../../experiments/proto/native-dispatch-warmup/contrasts.csv),
-[all samples](../../experiments/proto/native-dispatch-warmup/samples.csv),
-[functions](../../experiments/proto/native-dispatch-warmup/functions.csv),
-[records](../../experiments/proto/native-dispatch-warmup/inputs.csv),
-[permutations](../../experiments/proto/native-dispatch-warmup/permutations.csv)
-and [execution](../../experiments/proto/native-dispatch-warmup/execution.csv)
+The 2026-10-10 [publication a80ad047](https://github.com/eunomia-bpf/ebpfos/commit/a80ad047a04a882fc626dc2130cc8a67cc103530), [prototype analysis](../../experiments/proto/archive/dispatch/native-dispatch-warmup/README.md),
+[timing summary](../../experiments/proto/archive/dispatch/native-dispatch-warmup/results.csv),
+[warmup pairs](../../experiments/proto/archive/dispatch/native-dispatch-warmup/warmup.csv),
+[dispatch pairs](../../experiments/proto/archive/dispatch/native-dispatch-warmup/dispatch.csv),
+[sharing pairs](../../experiments/proto/archive/dispatch/native-dispatch-warmup/sharing.csv),
+[four-window contrasts](../../experiments/proto/archive/dispatch/native-dispatch-warmup/contrasts.csv),
+[all samples](../../experiments/proto/archive/dispatch/native-dispatch-warmup/samples.csv),
+[functions](../../experiments/proto/archive/dispatch/native-dispatch-warmup/functions.csv),
+[records](../../experiments/proto/archive/dispatch/native-dispatch-warmup/inputs.csv),
+[permutations](../../experiments/proto/archive/dispatch/native-dispatch-warmup/permutations.csv)
+and [execution](../../experiments/proto/archive/dispatch/native-dispatch-warmup/execution.csv)
 record one-vCPU/4-GiB KVM on unchanged canonical Linux 7.1.8 #10, native
 user-space Clang 18.1.3 O2/static x86 code. Raw:
 `results/proto-native-dispatch-warmup-20261010/`. No BPF program loads or
@@ -90,12 +90,12 @@ Recompiling the complete caller and callee is inexpensive but mixes dispatch wit
 
 ## Decision and rule location
 
-Keep the result as a native control, report complete entry differences and both histories, and defer a product dispatch choice. The [analysis](../../experiments/proto/native-dispatch-warmup/README.md) records the scope. [Design P2–P4/P6/P9](../design.md) owns semantics/performance;
+Keep the result as a native control, report complete entry differences and both histories, and defer a product dispatch choice. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-warmup/README.md) records the scope. [Design P2–P4/P6/P9](../design.md) owns semantics/performance;
 [AGENTS.md](../../AGENTS.md) owns evidence scope. No product or kernel change.
 
 ## Notice it early
 
-Inspect linked entry code, call targets, frames and common callee addresses before naming a timing difference after a branch instruction. Pair the same records across histories and retain zero-work samples, negative adjusted values and reversals. Here the [functions](../../experiments/proto/native-dispatch-warmup/functions.csv) and [contrasts](../../experiments/proto/native-dispatch-warmup/contrasts.csv) expose those limits before extrapolation.
+Inspect linked entry code, call targets, frames and common callee addresses before naming a timing difference after a branch instruction. Pair the same records across histories and retain zero-work samples, negative adjusted values and reversals. Here the [functions](../../experiments/proto/archive/dispatch/native-dispatch-warmup/functions.csv) and [contrasts](../../experiments/proto/archive/dispatch/native-dispatch-warmup/contrasts.csv) expose those limits before extrapolation.
 
 ## Related lessons
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-btf-file-dispatch-20261015-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/btf-checked-file-dispatch/README.md](../../../experiments/proto/btf-checked-file-dispatch/README.md):
+From [experiments/proto/archive/dispatch/btf-checked-file-dispatch/README.md](../../../experiments/proto/archive/dispatch/btf-checked-file-dispatch/README.md):
 
 > Short analysis, measurements,
 > all comparisons, source sites,

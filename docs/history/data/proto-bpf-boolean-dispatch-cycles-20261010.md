@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-boolean-dispatch-cycles-20261010`. R
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bpf-boolean-dispatch-cycles/README.md](../../../experiments/proto/bpf-boolean-dispatch-cycles/README.md):
+From [experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md](../../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md):
 
 > Raw: results/proto-bpf-boolean-dispatch-cycles-20261010/,
 > **4,527,426 bytes in 153 compressed files**: seven executed sources,

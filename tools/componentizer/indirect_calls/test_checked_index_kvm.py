@@ -27,7 +27,7 @@ def main():
     here = Path(__file__).resolve().parent
     snapshot = here.parents[2]
     root = args.repository.resolve() if args.repository else snapshot
-    fixture = snapshot/'experiments/proto/btf-checked-file-dispatch'
+    fixture = snapshot/'experiments/proto/archive/dispatch/btf-checked-file-dispatch'
     native = root/'.build/kvm-test-kernel-x86_64'
     out, work = args.out.resolve(), args.build.resolve()
     out.mkdir(exist_ok=False)

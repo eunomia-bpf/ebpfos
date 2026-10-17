@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-boot-selected-dispatch-20261011-02.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/boot-selected-dispatch/README.md](../../../experiments/proto/boot-selected-dispatch/README.md):
+From [experiments/proto/archive/dispatch/boot-selected-dispatch/README.md](../../../experiments/proto/archive/dispatch/boot-selected-dispatch/README.md):
 
 > Analysis, summary, per-selector timing,
 > all samples, admissions, native.

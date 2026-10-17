@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-native-dispatch-probability-20261010`. R
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-dispatch-probability/README.md](../../../experiments/proto/native-dispatch-probability/README.md):
+From [experiments/proto/archive/dispatch/native-dispatch-probability/README.md](../../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md):
 
 > Raw: results/proto-native-dispatch-probability-20261010/,
 > **2,827,748 bytes in 62 compressed files**, including six timed-fixture sources,

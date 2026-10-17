@@ -456,20 +456,20 @@ xsaveopt-restore-format,Native boundary and ABI,N,experiments/proto/xsaveopt-res
 xsaveopt-virtual-aliases,Native boundary and ABI,N,experiments/proto/xsaveopt-virtual-aliases,experiments/proto/xsaveopt-virtual-aliases
 xsetbv-feature-dependencies,Native boundary and ABI,N,experiments/proto/xsetbv-feature-dependencies,experiments/proto/xsetbv-feature-dependencies
 zone-order-call-boundary,Native boundary and ABI,N,experiments/proto/zone-order-call-boundary,experiments/proto/zone-order-call-boundary
-boot-selected-dispatch,Indirect dispatch,N,experiments/proto/boot-selected-dispatch,experiments/proto/boot-selected-dispatch
-bpf-boolean-dispatch-cycles,Indirect dispatch,N,experiments/proto/bpf-boolean-dispatch-cycles,experiments/proto/bpf-boolean-dispatch-cycles
-bpf-boolean-dispatch-hint,Indirect dispatch,N,experiments/proto/bpf-boolean-dispatch-hint,experiments/proto/bpf-boolean-dispatch-hint
-bpf-dispatch-batch-size,Indirect dispatch,N,experiments/proto/bpf-dispatch-batch-size,experiments/proto/bpf-dispatch-batch-size
-bpf-dispatch-warmup,Indirect dispatch,N,experiments/proto/bpf-dispatch-warmup,experiments/proto/bpf-dispatch-warmup
-btf-checked-file-dispatch,Indirect dispatch,N,experiments/proto/btf-checked-file-dispatch,experiments/proto/btf-checked-file-dispatch
-btf-dispatch-catalog-size,Indirect dispatch,N,experiments/proto/btf-dispatch-catalog-size,experiments/proto/btf-dispatch-catalog-size
-btf-indexed-file-dispatch,Indirect dispatch,N,experiments/proto/btf-indexed-file-dispatch,experiments/proto/btf-indexed-file-dispatch
-closed-dispatch,Indirect dispatch,N,experiments/proto/closed-dispatch,experiments/proto/closed-dispatch
-native-dispatch-boolean-hint,Indirect dispatch,N,experiments/proto/native-dispatch-boolean-hint,experiments/proto/native-dispatch-boolean-hint
-native-dispatch-hot-position,Indirect dispatch,N,experiments/proto/native-dispatch-hot-position,experiments/proto/native-dispatch-hot-position
-native-dispatch-probability,Indirect dispatch,N,experiments/proto/native-dispatch-probability,experiments/proto/native-dispatch-probability
-native-dispatch-skew,Indirect dispatch,N,experiments/proto/native-dispatch-skew,experiments/proto/native-dispatch-skew
-native-dispatch-warmup,Indirect dispatch,N,experiments/proto/native-dispatch-warmup,experiments/proto/native-dispatch-warmup
+boot-selected-dispatch,Indirect dispatch,N,experiments/proto/boot-selected-dispatch,experiments/proto/archive/dispatch/boot-selected-dispatch
+bpf-boolean-dispatch-cycles,Indirect dispatch,N,experiments/proto/bpf-boolean-dispatch-cycles,experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles
+bpf-boolean-dispatch-hint,Indirect dispatch,N,experiments/proto/bpf-boolean-dispatch-hint,experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint
+bpf-dispatch-batch-size,Indirect dispatch,N,experiments/proto/bpf-dispatch-batch-size,experiments/proto/archive/dispatch/bpf-dispatch-batch-size
+bpf-dispatch-warmup,Indirect dispatch,N,experiments/proto/bpf-dispatch-warmup,experiments/proto/archive/dispatch/bpf-dispatch-warmup
+btf-checked-file-dispatch,Indirect dispatch,N,experiments/proto/btf-checked-file-dispatch,experiments/proto/archive/dispatch/btf-checked-file-dispatch
+btf-dispatch-catalog-size,Indirect dispatch,N,experiments/proto/btf-dispatch-catalog-size,experiments/proto/archive/dispatch/btf-dispatch-catalog-size
+btf-indexed-file-dispatch,Indirect dispatch,N,experiments/proto/btf-indexed-file-dispatch,experiments/proto/archive/dispatch/btf-indexed-file-dispatch
+closed-dispatch,Indirect dispatch,N,experiments/proto/closed-dispatch,experiments/proto/archive/dispatch/closed-dispatch
+native-dispatch-boolean-hint,Indirect dispatch,N,experiments/proto/native-dispatch-boolean-hint,experiments/proto/archive/dispatch/native-dispatch-boolean-hint
+native-dispatch-hot-position,Indirect dispatch,N,experiments/proto/native-dispatch-hot-position,experiments/proto/archive/dispatch/native-dispatch-hot-position
+native-dispatch-probability,Indirect dispatch,N,experiments/proto/native-dispatch-probability,experiments/proto/archive/dispatch/native-dispatch-probability
+native-dispatch-skew,Indirect dispatch,N,experiments/proto/native-dispatch-skew,experiments/proto/archive/dispatch/native-dispatch-skew
+native-dispatch-warmup,Indirect dispatch,N,experiments/proto/native-dispatch-warmup,experiments/proto/archive/dispatch/native-dispatch-warmup
 active-helper-close,Runtime switching and linking,N,experiments/proto/active-helper-close,experiments/proto/active-helper-close
 active-helper-rebind,Runtime switching and linking,N,experiments/proto/active-helper-rebind,experiments/proto/active-helper-rebind
 compiled-entry-drain,Runtime switching and linking,N,experiments/proto/compiled-entry-drain,experiments/proto/compiled-entry-drain

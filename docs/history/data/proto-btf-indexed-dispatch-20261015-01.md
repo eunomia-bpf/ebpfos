@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-btf-indexed-dispatch-20261015-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/btf-indexed-file-dispatch/README.md](../../../experiments/proto/btf-indexed-file-dispatch/README.md):
+From [experiments/proto/archive/dispatch/btf-indexed-file-dispatch/README.md](../../../experiments/proto/archive/dispatch/btf-indexed-file-dispatch/README.md):
 
 > Only permanently live core native targets are indexed here. Module unloading,
 > new compiled ABI entries, BTF/type-version changes, index replacement and
@@ -21,8 +21,8 @@ From [experiments/proto/btf-indexed-file-dispatch/README.md](../../../experiment
 > `results/proto-btf-indexed-dispatch-20261015-01/`.
 >
 > ```sh
-> python3 experiments/proto/btf-indexed-file-dispatch/run.py --out results/<fresh>
-> python3 experiments/proto/btf-indexed-file-dispatch/report.py --raw results/<fresh>
+> python3 experiments/proto/archive/dispatch/btf-indexed-file-dispatch/run.py --out results/<fresh>
+> python3 experiments/proto/archive/dispatch/btf-indexed-file-dispatch/report.py --raw results/<fresh>
 > ```
 
 Recorded command/input/tool observations:

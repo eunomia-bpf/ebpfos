@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-native-dispatch-skew-20261010`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-dispatch-skew/README.md](../../../experiments/proto/native-dispatch-skew/README.md):
+From [experiments/proto/archive/dispatch/native-dispatch-skew/README.md](../../../experiments/proto/archive/dispatch/native-dispatch-skew/README.md):
 
 > **Data/raw:** samples.csv (4,848 rows), inputs.csv
 > (1,536), permutations.csv (303), results.csv

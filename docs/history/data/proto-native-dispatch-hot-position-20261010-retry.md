@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-native-dispatch-hot-position-20261010-re
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-dispatch-hot-position/README.md](../../../experiments/proto/native-dispatch-hot-position/README.md):
+From [experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md](../../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md):
 
 > Initial diagnostic raw:
 > results/proto-native-dispatch-hot-position-20261010/,

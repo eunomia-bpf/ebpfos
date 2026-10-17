@@ -1,12 +1,12 @@
 # Smaller BPF dispatch favored the hinted target only in a short warmed control
 
-A smaller JIT entry and less verifier work do not define a generally faster dispatch policy. A retained target likelihood changed warmed short-work costs when the actual dominant target changed, while long work and identical-code controls left attribution limited. [Paired timing control](../../experiments/proto/bpf-boolean-dispatch-cycles/README.md).
+A smaller JIT entry and less verifier work do not define a generally faster dispatch policy. A retained target likelihood changed warmed short-work costs when the actual dominant target changed, while long work and identical-code controls left attribution limited. [Paired timing control](../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md).
 
 ## What happened
 
-On 2026-10-10 [6ac2839a](https://github.com/eunomia-bpf/ebpfos/commit/6ac2839afe7fe09071e8d9196f6a743ecd1b4179) publishes this one-vCPU/4-GiB KVM control. The canonical Linux 7.1.8 #10 image is read in place; no whole-image batch is run. [Exact setup and data](../../experiments/proto/bpf-boolean-dispatch-cycles/README.md).
+On 2026-10-10 [6ac2839a](https://github.com/eunomia-bpf/ebpfos/commit/6ac2839afe7fe09071e8d9196f6a743ecd1b4179) publishes this one-vCPU/4-GiB KVM control. The canonical Linux 7.1.8 #10 image is read in place; no whole-image batch is run. [Exact setup and data](../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md).
 
-The [PX2 BPF Boolean dispatch timing prototype](../../experiments/proto/bpf-boolean-dispatch-cycles/README.md)
+The [PX2 BPF Boolean dispatch timing prototype](../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md)
 followed the equal-instruction-count code/proof control with actual cycles in
 one KVM guest. All six programs admitted through the unchanged Linux 7.1.8
 verifier/JIT; Clang 18.1.3 and the ordinary LLVM 18 BPF v3 backend compiled
@@ -72,11 +72,11 @@ behavior remained mixed and an identical-code control moved. These results
 justify another small history control, not a compiler dispatch policy,
 branch price, Linux-function speed claim, stock-budget change or WK gain.
 
-The paired distributions establish an observed workload-dependent cost, not its precise hardware cause. Body duration, linked sites, distinct JIT copies and immediate execution history all remain in scope; common baselines cancel algebraically without making separate windows identical. [Identical-code and outlier controls](../../experiments/proto/bpf-boolean-dispatch-cycles/README.md).
+The paired distributions establish an observed workload-dependent cost, not its precise hardware cause. Body duration, linked sites, distinct JIT copies and immediate execution history all remain in scope; common baselines cancel algebraically without making separate windows identical. [Identical-code and outlier controls](../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md).
 
 ## Options and trade-offs
 
-Keeping complete switch dispatch is simple and preserves every target. A retained hint also preserves paths, but needs representative target/body/history measurements before selecting it for performance; this fixture provides no universal policy. Profile-guided specialization costs profiling and assumption management, and cannot delete possible source paths merely because their frequency is low. Testing fresh histories would resolve another measurement question at guest effort, not authorize a compiler transformation. Changing verifier budgets or hiding rare paths is no faithful remedy. [Design Compilation/P4/P6/Measurement](../design.md), [measured limits](../../experiments/proto/bpf-boolean-dispatch-cycles/README.md).
+Keeping complete switch dispatch is simple and preserves every target. A retained hint also preserves paths, but needs representative target/body/history measurements before selecting it for performance; this fixture provides no universal policy. Profile-guided specialization costs profiling and assumption management, and cannot delete possible source paths merely because their frequency is low. Testing fresh histories would resolve another measurement question at guest effort, not authorize a compiler transformation. Changing verifier budgets or hiding rare paths is no faithful remedy. [Design Compilation/P4/P6/Measurement](../design.md), [measured limits](../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md).
 
 ## Decision and rule location
 
@@ -90,7 +90,7 @@ and [design P4/P6](../design.md); this adds no product rule.
 
 ## Notice it early
 
-Retain code/proof counters beside actual cycles, change the dominant target without changing counts/seeds, and include an identical-unlinked-code control. State whether every sequence was immediately replayed, preserve negative adjusted samples/outliers, and keep syscall/tracing glue separate from native-call timing. The [19 extracts](../../experiments/proto/bpf-boolean-dispatch-cycles/README.md) retain those scopes and all 101 pairs per cell.
+Retain code/proof counters beside actual cycles, change the dominant target without changing counts/seeds, and include an identical-unlinked-code control. State whether every sequence was immediately replayed, preserve negative adjusted samples/outliers, and keep syscall/tracing glue separate from native-call timing. The [19 extracts](../../experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md) retain those scopes and all 101 pairs per cell.
 
 ## Related lessons
 

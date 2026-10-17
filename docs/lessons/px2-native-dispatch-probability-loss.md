@@ -1,24 +1,24 @@
 # A numeric-switch probability hint disappeared before native code generation
 
-A source probability hint is not a retained profile or a changed instruction sequence. Here the hint disappeared during optimization, yet two timing sites with identical unlinked text still produced some negative paired contrasts. Attributing those differences to a shortcut would price an optimization that did not appear. [Analysis](../../experiments/proto/native-dispatch-probability/README.md).
+A source probability hint is not a retained profile or a changed instruction sequence. Here the hint disappeared during optimization, yet two timing sites with identical unlinked text still produced some negative paired contrasts. Attributing those differences to a shortcut would price an optimization that did not appear. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md).
 
 ## What happened
 
-The 2026-10-10 [publication 15d4d364](https://github.com/eunomia-bpf/ebpfos/commit/15d4d3643a5851fcc23d2484314ebb80ca0f8cc6), [prototype analysis](../../experiments/proto/native-dispatch-probability/README.md),
-[timing summary](../../experiments/proto/native-dispatch-probability/results.csv),
-[paired source variants](../../experiments/proto/native-dispatch-probability/dispatch.csv),
-[mismatch contrasts](../../experiments/proto/native-dispatch-probability/mismatch.csv),
-[identity pairs](../../experiments/proto/native-dispatch-probability/identity.csv),
-[warmup](../../experiments/proto/native-dispatch-probability/warmup.csv),
-[sharing](../../experiments/proto/native-dispatch-probability/sharing.csv),
-[all samples](../../experiments/proto/native-dispatch-probability/samples.csv),
-[inputs](../../experiments/proto/native-dispatch-probability/inputs.csv),
-[orders](../../experiments/proto/native-dispatch-probability/permutations.csv),
-[functions](../../experiments/proto/native-dispatch-probability/functions.csv),
-[optimized IR](../../experiments/proto/native-dispatch-probability/ir.csv),
-[initial IR](../../experiments/proto/native-dispatch-probability/frontend.csv),
-[text/relocations](../../experiments/proto/native-dispatch-probability/code.csv) and
-[execution](../../experiments/proto/native-dispatch-probability/execution.csv)
+The 2026-10-10 [publication 15d4d364](https://github.com/eunomia-bpf/ebpfos/commit/15d4d3643a5851fcc23d2484314ebb80ca0f8cc6), [prototype analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md),
+[timing summary](../../experiments/proto/archive/dispatch/native-dispatch-probability/results.csv),
+[paired source variants](../../experiments/proto/archive/dispatch/native-dispatch-probability/dispatch.csv),
+[mismatch contrasts](../../experiments/proto/archive/dispatch/native-dispatch-probability/mismatch.csv),
+[identity pairs](../../experiments/proto/archive/dispatch/native-dispatch-probability/identity.csv),
+[warmup](../../experiments/proto/archive/dispatch/native-dispatch-probability/warmup.csv),
+[sharing](../../experiments/proto/archive/dispatch/native-dispatch-probability/sharing.csv),
+[all samples](../../experiments/proto/archive/dispatch/native-dispatch-probability/samples.csv),
+[inputs](../../experiments/proto/archive/dispatch/native-dispatch-probability/inputs.csv),
+[orders](../../experiments/proto/archive/dispatch/native-dispatch-probability/permutations.csv),
+[functions](../../experiments/proto/archive/dispatch/native-dispatch-probability/functions.csv),
+[optimized IR](../../experiments/proto/archive/dispatch/native-dispatch-probability/ir.csv),
+[initial IR](../../experiments/proto/archive/dispatch/native-dispatch-probability/frontend.csv),
+[text/relocations](../../experiments/proto/archive/dispatch/native-dispatch-probability/code.csv) and
+[execution](../../experiments/proto/archive/dispatch/native-dispatch-probability/execution.csv)
 record one-vCPU/4-GiB KVM, unchanged canonical Linux 7.1.8 #10,
 native user-space Clang 18.1.3 O2/static x86 code.
 Raw: `results/proto-native-dispatch-probability-20261010/`. Initial/optimized IR
@@ -94,13 +94,13 @@ Adding a numeric hint is cheap but requires checking whether profile metadata an
 
 ## Decision and rule location
 
-Report discarded metadata and unchanged unlinked code rather than a hint benefit, keeping every paired site/window contrast. The [analysis](../../experiments/proto/native-dispatch-probability/README.md) owns this control's scope; [Design P2–P4/P6/P9](../design.md) owns semantics and performance;
+Report discarded metadata and unchanged unlinked code rather than a hint benefit, keeping every paired site/window contrast. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md) owns this control's scope; [Design P2–P4/P6/P9](../design.md) owns semantics and performance;
 [AGENTS.md](../../AGENTS.md) owns evidence scope. No product/kernel change or
 new product gate.
 
 ## Notice it early
 
-Read initial IR, optimized weights, unlinked text/relocations and actual linked sites before naming a measured difference after a hint. Keep zero-work controls and mismatched source expectations: both can expose a claimed mechanism absent from the code. The [frontend](../../experiments/proto/native-dispatch-probability/frontend.csv), [optimized IR](../../experiments/proto/native-dispatch-probability/ir.csv) and [code](../../experiments/proto/native-dispatch-probability/code.csv) record those stages. A later site comparison cannot recover a discarded profile.
+Read initial IR, optimized weights, unlinked text/relocations and actual linked sites before naming a measured difference after a hint. Keep zero-work controls and mismatched source expectations: both can expose a claimed mechanism absent from the code. The [frontend](../../experiments/proto/archive/dispatch/native-dispatch-probability/frontend.csv), [optimized IR](../../experiments/proto/archive/dispatch/native-dispatch-probability/ir.csv) and [code](../../experiments/proto/archive/dispatch/native-dispatch-probability/code.csv) record those stages. A later site comparison cannot recover a discarded profile.
 
 ## Related lessons
 

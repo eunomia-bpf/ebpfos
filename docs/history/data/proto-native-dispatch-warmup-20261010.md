@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-native-dispatch-warmup-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-dispatch-warmup/README.md](../../../experiments/proto/native-dispatch-warmup/README.md):
+From [experiments/proto/archive/dispatch/native-dispatch-warmup/README.md](../../../experiments/proto/archive/dispatch/native-dispatch-warmup/README.md):
 
 > **Data/raw:** results.csv (24 rows), warmup.csv
 > (12), dispatch.csv (12), sharing.csv (12),
