@@ -167,6 +167,7 @@ amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
 apic_needs_pit,1,P
+apic_smt_update,1,P
 append_e820_table,1,P
 apply_alternatives,1,P
 arch_bp_generic_fields,1,P
@@ -192,6 +193,11 @@ cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 copy_bootdata,1,P
+cpu_detect,1,P
+cpu_detect_cache_sizes,1,P
+cpu_init_topology,1,P
+cpu_parse_early_param,1,P
+cpu_set_bug_bits,1,P
 cpudl_find,1,P
 cpufreq_register_notifier,1,P
 cpufreq_register_tsc_scaling,1,P
@@ -228,6 +234,7 @@ fpu__init_system_early_generic,1,P
 fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
 free_excl_cntrs,1,P
+get_cpu_address_sizes,1,P
 get_data_src,1,P
 get_option,1,P
 get_params,1,P
@@ -250,6 +257,7 @@ init_hw_perf_events,1,P
 init_idle,1,P
 init_rmdir,1,P
 init_rt_rq,1,P
+init_scattered_cpuid_features,1,P
 init_sched_dl_class,1,P
 init_sched_fair_class,1,P
 init_sched_rt_class,1,P
@@ -389,6 +397,7 @@ write_cr0,1,P
 write_ok_or_segv,1,P
 x64_sys_call,1,P
 x86_early_init_platform_quirks,1,P
+x86_match_cpu,1,P
 x86_perf_event_set_period,1,P
 x86_pmu_disable_all,1,P
 x86_pmu_hw_config,1,P
