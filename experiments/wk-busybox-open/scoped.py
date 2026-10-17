@@ -53,12 +53,20 @@ def packed(path,value):
 
 def compiled_checkpoint(raw):
     """Keep the actual stopped compilation, before preparation rewrites tables."""
-    names=['identity.json.gz','per-function.jsonl.gz','source-functions.tsv.gz','cache-metrics.json.gz']
+    names=['identity.json.gz','per-function.jsonl.gz','source-functions.tsv.gz']
     data={name:(raw/name).read_bytes() for name in names}
+    # A lost host can leave real compiler outputs without reaching Cache.close.
+    # Accounting is optional; identities, rows, edges and actual bodies are not.
+    metrics=raw/'cache-metrics.json.gz'
+    if metrics.is_file():data[metrics.name]=metrics.read_bytes()
     saved=raw/'preparation-recovery'/'compiled-checkpoint';saved.mkdir(parents=True,exist_ok=True)
     for name,value in data.items():
         target=saved/name
         if not target.exists():target.write_bytes(value)
+    packed(saved/'accounting-status.json.gz',dict(
+        prior_cache_accounting_available='cache-metrics.json.gz' in data,
+        scope='Previous accounting restored' if 'cache-metrics.json.gz' in data
+              else 'Resumed controller only; interrupted-attempt cache counts unavailable'))
     return data
 
 
@@ -379,7 +387,7 @@ def measure(args):
                          baseline_symbols,module_mode=module_mode or whole_open)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
-    if resumed is not None:
+    if resumed is not None and 'cache-metrics.json.gz' in resumed:
         runner.CACHE.restore_accounting(json.loads(gzip.decompress(resumed['cache-metrics.json.gz'])))
     runner.CACHE.context=dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
         ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),

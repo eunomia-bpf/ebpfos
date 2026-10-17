@@ -1,0 +1,2 @@
+scope,prior_interrupted_attempt_operations,reason,new_KVM_calls
+Resumed controller only,unavailable,Host disappeared before final Cache.close snapshot,0

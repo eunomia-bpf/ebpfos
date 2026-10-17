@@ -89,7 +89,12 @@ class SerializedRerun(unittest.TestCase):
             for kind,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
                 (raw/kind).mkdir()
                 for i in (0,1):(raw/kind/(str(i)+suffix)).write_bytes(gzip.compress(b'actual retained artifact'))
-            restored,graph=scoped.restore_compiled_checkpoint(data,identity,inventory,{'root'},raw)
+            for name,body in data.items():(raw/name).write_bytes(body)
+            saved=scoped.compiled_checkpoint(raw)
+            self.assertEqual(saved,data)
+            accounting=json.loads(gzip.decompress((raw/'preparation-recovery/compiled-checkpoint/accounting-status.json.gz').read_bytes()))
+            self.assertFalse(accounting['prior_cache_accounting_available'])
+            restored,graph=scoped.restore_compiled_checkpoint(saved,identity,inventory,{'root'},raw)
             self.assertEqual(list(restored.values()),rows)
             self.assertEqual(graph[0]['callees'],'callee,failed')
             self.assertFalse(restored[2]['compiled'])

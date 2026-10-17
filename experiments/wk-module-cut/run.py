@@ -389,6 +389,8 @@ def main():
     scope.add_argument('--vfs-only',action='store_true',help='measure only the VFS core hedge, without repeating scheduler compilation')
     ap.add_argument('--previous-output',type=Path)
     ap.add_argument('--keep-target-status',action='store_true',help='publish an older parallel VFS arm without replacing the newer scheduler headline')
+    ap.add_argument('--resume-preparation',action='store_true',help='restore same-input real compiled bodies after an interrupted host; retain unavailable old cache accounting')
+    ap.add_argument('--preparation-runner',type=Path,help='host preparation source used for an explicit same-input resume')
     a=ap.parse_args()
     global MODULES
     if a.scheduler_only:MODULES=MODULES[:1]
@@ -414,6 +416,8 @@ def main():
                 argv=[sys.executable,'-P',str(controller),'--build',str(work),'--raw',str(arm),'--kernel-build',str(image),'--native-set',str(definition),'--definition-json',str(metadata),'--revision',a.revision,'--jobs',str(a.jobs),'--load-jobs',str(a.load_jobs),'--module-members',str(a.members),'--module-name',module,'--original-inventory','/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv']
                 if a.module_source_reader:argv += ['--module-source-reader',str(a.module_source_reader)]
                 if a.inventory_reader:argv += ['--inventory-reader',str(a.inventory_reader)]
+                if a.resume_preparation:argv += ['--resume-preparation']
+                if a.preparation_runner:argv += ['--preparation-runner',str(a.preparation_runner)]
                 packed(arm/'command.json.gz',dict(argv=argv))
                 with (work/'controller.log').open('ab') as log:p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
                 packed(arm/'process.json.gz',dict(pid=p.pid,argv=argv))

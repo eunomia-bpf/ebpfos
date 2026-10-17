@@ -1,0 +1,2 @@
+observed_utc,missing_controller_pid,last_reported_preparations,retained_load_objects,retained_compiled_bodies,final_cache_metrics_available,dmesg,per_pid_cause,new_KVM_calls
+2026-10-17T19:51:47.704672+00:00,3450340,500,578,814,False,Operation not permitted,unknown; cumulative counters have no matching per-PID event,0
