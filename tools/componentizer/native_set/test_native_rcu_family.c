@@ -91,8 +91,10 @@ static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire
 }
 int main(int argc,char **argv)
 {
- if(argc<3 || argc>5)return 2;int after=!strcmp(argv[2],"after"),native_release=argc>=4;
- if(argc==5)source_object=argv[4];
+ if(argc<3 || argc>6)return 2;int after=!strcmp(argv[2],"after"),native_release=argc>=4;
+ int preempt=argc==6 && !strcmp(argv[5],"--preempt");
+ if(argc==6 && !preempt)return 2;
+ if(argc>=5)source_object=argv[4];
  struct btf *types=btf__load_vmlinux_btf();if(libbpf_get_error(types))return 2;
  int function=btf__find_by_name_kind(types,"find_task_by_vpid",BTF_KIND_FUNC);
  int lock=btf__find_by_name_kind(types,"bpf_rcu_read_lock",BTF_KIND_FUNC);
@@ -106,8 +108,8 @@ int main(int argc,char **argv)
  if(!offset || offset>32767)return 2;
  char path[512];snprintf(path,sizeof(path),"%s/contexts.csv",argv[1]);FILE *out=fopen(path,"w");if(!out)return 2;
  fputs("context,expected_admission,admitted,load_only\n",out);int valid[3]={-1,-1,-1},failures=0;
- const char *names[]={"outside_rcu","inside_rcu","acquire_after_unlock","reference_after_unlock","nested_outer_rcu","relock_expired_pointer","release_borrow","release_twice","release_interior","leaked_reference"};
- for(unsigned mode=0;mode<(native_release?10:6);mode++) {
+ const char *names[]={"outside_rcu","inside_rcu","acquire_after_unlock","reference_after_unlock","nested_outer_rcu","relock_expired_pointer","release_borrow","release_twice","release_interior","leaked_reference","leaked_preempt","unmatched_preempt_enable","nested_preempt_leak","sleep_inside_preempt"};
+ for(unsigned mode=0;mode<(preempt?14:native_release?10:6);mode++) {
   int fd=load(function,lock,unlock,acquire,release,offset,mode,argv[1]);
   int expected=native_release?(mode==1 || mode==4 || (mode==3 && after)):(!after || mode==1 || mode==3 || mode==4);
   fprintf(out,"%s,%d,%d,%d\n",names[mode],expected,fd>=0,mode!=1 && mode!=3 && mode!=4);

@@ -1,0 +1,71 @@
+suite,control,passed
+macro-controls-final,complete macro expansion has a configured identity,1
+macro-controls-final,"extra statements,nonlocal returns and caller frames defer",1
+macro-controls-final,generic macro aliases use actual registered stock targets,1
+macro-controls-final,nested macros become explicit stock scopes,1
+macro-controls-final,stock declarations retain the ordinary kfunc section,1
+macro-controls-final,changed expansion stays original,1
+macro-controls-final,unrelated later header does not change an earlier macro definition,1
+macro-controls-final,actual expansion still checks late relevant changes,1
+macro-controls-final,caller automatic state is never moved into a new function,1
+macro-controls-final,absent selection preserves original operations,1
+macro-controls-final,defined stock target retains the original expansion,1
+macro-controls-final,unmatched semantics retain the complete expansion,1
+macro-controls-final,lowering repeats exactly,1
+scope-host-config,frontend handles builtin placeholders and static-assert diagnostics,1
+scope-host-config,only exact scope source shapes qualify,1
+scope-host-config,two generic stock aliases without opcode/name cases,1
+scope-host-config,unregistered alternative is not a target,1
+scope-host-config,translation-unit local state and function addresses retain their source identity,1
+scope-host-config,conflicting configured inventories defer instead of first-writer choice,1
+scope-host-config,existing native choice remains authoritative,1
+scope-host-config,ambiguous stock wrappers defer,1
+scope-host-config,native wrapper source mismatch defers,1
+scope-host-config,unchanged header with different expanded inline dependency stays original,1
+scope-host-config,different kernel configuration defers even if direct body tokens match,1
+scope-host-config,resolved enum semantics survive unchanged function tokens,1
+scope-host-config,resolved layout semantics survive unchanged function tokens,1
+scope-host-config,resolved typedef semantics survive unchanged function tokens,1
+scope-host-config,LLVM checksum alone cannot authorize a configured source binding,1
+scope-host-config,legacy inventory remains nonauthorizing until regenerated,1
+scope-host-config,nested source scopes remain explicit stock calls,1
+scope-host-config,ordinary stock kfunc declarations carry their source prototype,1
+scope-host-config,no native preparation selection changes no calls,1
+scope-host-config,same prototype with a different source definition is not rebound,1
+scope-host-config,address-taken primitive retains its source identity,1
+scope-host-config,defined stock symbol cannot turn a wrapper into recursion,1
+scope-host-config,lowering repeats exactly,1
+context-host-config,compiled-out inline fault marker survives,1
+context-host-config,compiled-out sleep marker survives,1
+context-host-config,conditional diagnostic is not unconditional sleepability,1
+context-host-config,exact RCU warning predicate survives configuration,1
+context-host-config,conditional RCU predicate stays unresolved,1
+context-host-config,inferred,1
+context-host-config,source call chain propagates duty,1
+context-host-config,source RCU duty propagates without granting pointer kinds,1
+context-host-config,locally satisfied RCU obligations do not become entry duties,1
+context-host-config,effect selection retains other classes without applying candidates,1
+context-host-config,unknown effect selection emits no partial registry,1
+context-host-config,pointee tags remain C string literals,1
+context-host-config,locking assertion remains an unmodeled obligation,1
+context-host-config,repeat,1
+context-host-config,registry repeat is exact,1
+context-host-config,wrong source,1
+context-host-config,only stock sleepability and RCU-protection bits change,1
+context-host-config,RCU pointer-kind acceptance is never added,1
+context-host-config,relinked old metadata retains every previously required context,1
+context-host-config,flag repeat changes nothing,1
+context-host-config,unresolved contract writes no partial flags,1
+reference-host-config,only exact forwarding release inherits,1
+reference-host-config,equal pointer types do not merge reference domains,1
+reference-host-config,stock_extra refuses,1
+reference-host-config,stock_shifted refuses,1
+reference-host-config,stock_tagged refuses,1
+reference-host-config,stock_reserved refuses,1
+reference-host-config,stock_effects refuses,1
+reference-host-config,stock_wrongtype refuses,1
+reference-host-config,stock_unregistered refuses,1
+reference-host-config,only release and inherited sleepability bits change,1
+reference-host-config,native release is an ownership requirement,1
+reference-host-config,repeat preserves registry and complete requirements,1
+reference-host-config,repeat changes no image byte,1

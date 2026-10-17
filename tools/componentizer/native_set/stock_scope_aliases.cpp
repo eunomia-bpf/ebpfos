@@ -61,6 +61,7 @@ int main(int argc,char **argv) {
     refused.push_back(json::Object{{"stock_function",name->str()},{"source_function",source->str()},{"reason",reason}});continue;
    }
    candidates[{source->str(),digest->str(),*line}].emplace(name->str()+":"+configured->str(),json::Object{
+    {"source_kind",forward->getString("kind").value_or("function").str()},
     {"source_function",source->str()},{"source_md5",digest->str()},{"source_line",*line},
     {"source_file",path->str()},{"source_body_sha256",configured->str()},{"stock_function",name->str()},{"stock_btf_id",ids[0]},
     {"stock_flags",flags.at(ids[0])}});

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Harvest positive source effects even when configured diagnostic macros are
-// compiled out. This plugin changes no Linux declaration or executable body.
+// Harvest positive source effects even when diagnostics are compiled out.
+// Selected exact macro scopes retain their original bodies until the LLVM
+// importer can bind an existing stock operation; unselected builds stay intact.
 #include "configured_source.h"
 #include "clang/AST/Attr.h"
 #include "clang/AST/RecursiveASTVisitor.h"
@@ -19,16 +20,21 @@
 using namespace clang;
 namespace {
 struct Event {SourceLocation location;std::string macro,effect;};
-struct State {std::vector<Event> events;std::string output;};
+struct MacroScope {std::string name;SourceLocation use,definition;const MacroInfo *info;};
+struct State {std::vector<Event> events;std::vector<MacroScope> macros;std::string output;};
 class Macros:public PPCallbacks {
   std::shared_ptr<State> state;
   CompilerInstance &compiler;
 public:
   Macros(std::shared_ptr<State> s,CompilerInstance &c):state(std::move(s)),compiler(c){}
-  void MacroExpands(const Token &token,const MacroDefinition &,SourceRange,
+  void MacroExpands(const Token &token,const MacroDefinition &definition,SourceRange,
                     const MacroArgs *arguments) override {
     if(!token.getIdentifierInfo())return;
     llvm::StringRef name=token.getIdentifierInfo()->getName(),effect;
+    auto *macro=definition.getMacroInfo();
+    if(token.getLocation().isFileID() && macro && macro->isFunctionLike() &&
+        !macro->isVariadic() && !macro->getNumParams())
+      state->macros.push_back({name.str(),token.getLocation(),macro->getDefinitionLoc(),macro});
     if(name=="might_sleep" || name=="might_fault")effect="may_sleep";
     else if(name=="might_sleep_if")effect="conditional_may_sleep";
     else if(name=="lockdep_assert_in_rcu_read_lock" ||
@@ -73,6 +79,9 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::map<unsigned,std::string> fileHashes;
   ebpfos::native_set::ConfiguredSource configured;
   std::set<std::string> configuredNames;
+  struct MacroAlias {std::string source,target,digest,body;unsigned line;};
+  std::vector<MacroAlias> macroAliases;
+  unsigned macroIndex=0;
   static std::string symbol(FunctionDecl *f) {
     if(auto *label=f->getAttr<AsmLabelAttr>())return label->getLabel().str();
     return f->getNameAsString();
@@ -85,6 +94,70 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
       llvm::SmallString<32> text;llvm::MD5::stringifyResult(result,text);value=text.str().str();
     }
     return value;
+  }
+  const MacroScope *macroScope(Stmt *statement) {
+    if(!isa<DoStmt>(statement) && !isa<CompoundStmt>(statement) && !isa<GCCAsmStmt>(statement))return nullptr;
+    auto &sm=compiler.getSourceManager();
+    if(!statement->getBeginLoc().isMacroID() || !statement->getEndLoc().isMacroID())return nullptr;
+    auto begin=sm.getExpansionLoc(statement->getBeginLoc()),end=sm.getExpansionLoc(statement->getEndLoc());
+    if(begin!=end)return nullptr;
+    for(auto &macro:state->macros)if(macro.use==begin)return &macro;
+    return nullptr;
+  }
+  llvm::json::Value forwardingMacro(FunctionDecl *wrapper) {
+    auto *body=dyn_cast<CompoundStmt>(wrapper->getBody());
+    if(!wrapper->getReturnType()->isVoidType() || wrapper->getNumParams() ||
+        wrapper->isVariadic() || !body || body->size()!=1)return nullptr;
+    auto *statement=*body->body_begin();auto *macro=macroScope(statement);if(!macro)return nullptr;
+    auto identity=configured.body(wrapper,statement,configured.macroConfiguration(macro->info));if(identity.empty())return nullptr;
+    auto &sm=compiler.getSourceManager();auto where=sm.getSpellingLoc(macro->definition);
+    return llvm::json::Object{{"kind","macro"},{"function",macro->name},{"file",sm.getFilename(where).str()},
+      {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)},{"configured_body_sha256",identity}};
+  }
+  void retainMacros(FunctionDecl *owner,Stmt *&statement) {
+    if(!statement)return;
+    if(auto *macro=macroScope(statement)) {
+      for(auto &alias:macroAliases) {
+        auto &sm=compiler.getSourceManager();auto where=sm.getSpellingLoc(macro->definition);
+        if(alias.source!=macro->name || alias.line!=sm.getSpellingLineNumber(where) || alias.digest!=digest(where))continue;
+        auto identity=configured.body(owner,statement,configured.macroConfiguration(macro->info));
+        if(alias.body!=identity) {
+          llvm::errs()<<"stock-source-macro: defer "<<alias.source<<" in "<<owner->getName()<<" configured="<<identity<<'\n';
+          continue;
+        }
+        auto &context=compiler.getASTContext();auto *unit=context.getTranslationUnitDecl();
+        std::string name;
+        do{name="__ebpfos_source_macro_scope_"+std::to_string(macroIndex++);}
+        while(!unit->lookup(DeclarationName(&context.Idents.get(name))).empty());
+        auto type=context.getFunctionType(context.VoidTy,{},FunctionProtoType::ExtProtoInfo());
+        auto location=statement->getBeginLoc();
+        auto *function=FunctionDecl::Create(context,unit,location,location,&context.Idents.get(name),type,
+          context.getTrivialTypeSourceInfo(type),SC_Static,false,true,true,ConstexprSpecKind::Unspecified);
+        // Retain the actual expansion in an inline C function. The LLVM
+        // importer can still leave it intact if the stock target is defined,
+        // incompatible or otherwise unavailable in this translation unit.
+        struct Locals:RecursiveASTVisitor<Locals> {
+          FunctionDecl *owner;Locals(FunctionDecl *f):owner(f){}
+          bool VisitVarDecl(VarDecl *variable){if(variable->hasLocalStorage())variable->setDeclContext(owner);return true;}
+        } locals(function);locals.TraverseStmt(statement);
+        function->setBody(CompoundStmt::Create(context,{statement},FPOptionsOverride(),location,statement->getEndLoc()));
+        function->addAttr(AlwaysInlineAttr::CreateImplicit(context));
+        function->addAttr(BTFDeclTagAttr::CreateImplicit(context,"ebpfos.source.macro:"+alias.source+":"+alias.digest+":"+std::to_string(alias.line)));
+        function->addAttr(BTFDeclTagAttr::CreateImplicit(context,"ebpfos.source.body.sha256:"+alias.body));
+        unit->addDecl(function);
+        // Adding an AST declaration alone does not notify Clang's codegen
+        // consumer: it otherwise emits an unresolved external declaration.
+        compiler.getASTConsumer().HandleTopLevelDecl(DeclGroupRef(function));
+        llvm::errs()<<"stock-source-macro: retain "<<alias.source<<" in "<<owner->getName()<<'\n';
+        auto *reference=DeclRefExpr::Create(context,NestedNameSpecifierLoc(),SourceLocation(),function,false,location,type,VK_LValue);
+        auto *pointer=ImplicitCastExpr::Create(context,context.getPointerType(type),CK_FunctionToPointerDecay,reference,nullptr,VK_PRValue,FPOptionsOverride());
+        statement=CallExpr::Create(context,pointer,{},context.VoidTy,VK_PRValue,location,FPOptionsOverride());
+        return;
+      }
+      // Never substitute an interior fragment of an unmatched macro scope.
+      return;
+    }
+    for(auto child=statement->child_begin();child!=statement->child_end();++child)retainMacros(owner,*child);
   }
   // The stock wrapper and source primitive have identical C interfaces.
   // Initially support the complete void/no-argument scope family only;
@@ -99,7 +172,7 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
         callee->getStorageClass()!=SC_Static || !callee->hasBody() ||
         !callee->isInlineSpecified() || callee->isVariadic() ||
         callee->getNumParams() || call->getNumArgs() ||
-        !compiler.getASTContext().hasSameType(wrapper->getType(),callee->getType()))return nullptr;
+        !compiler.getASTContext().hasSameType(wrapper->getType(),callee->getType()))return forwardingMacro(wrapper);
     auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(callee->getLocation());
     return llvm::json::Object{{"function",symbol(callee)},{"file",sm.getFilename(where).str()},
       {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)},
@@ -111,7 +184,13 @@ public:
       auto bytes=llvm::MemoryBuffer::getFile(path);if(!bytes)llvm::report_fatal_error("missing stock source scopes");
       auto parsed=llvm::json::parse((*bytes)->getBuffer());auto *object=parsed?parsed->getAsObject():nullptr;
       auto *aliases=object?object->getArray("aliases"):nullptr;if(!aliases)llvm::report_fatal_error("invalid stock source scopes");
-      for(auto &value:*aliases)if(auto *row=value.getAsObject())if(auto name=row->getString("source_function"))configuredNames.insert(name->str());
+      for(auto &value:*aliases)if(auto *row=value.getAsObject())if(auto name=row->getString("source_function")) {
+        if(row->getString("source_kind")=="macro") {
+          auto target=row->getString("stock_function"),digest=row->getString("source_md5"),body=row->getString("source_body_sha256");auto line=row->getInteger("source_line");
+          if(!target || !digest || !body || !line)llvm::report_fatal_error("invalid stock macro scope");
+          macroAliases.push_back({name->str(),target->str(),digest->str(),body->str(),unsigned(*line)});
+        } else configuredNames.insert(name->str());
+      }
     }
   }
   bool HandleTopLevelDecl(DeclGroupRef declarations)override {
@@ -126,6 +205,18 @@ public:
       }
     } identities(*this);
     for(auto *declaration:declarations)identities.TraverseDecl(declaration);
+    struct Macros:RecursiveASTVisitor<Macros> {
+      Consumer &owner;Macros(Consumer &o):owner(o){}
+      bool VisitFunctionDecl(FunctionDecl *function) {
+        for(auto *tag:function->specific_attrs<BTFDeclTagAttr>())
+          if(tag->getBTFDeclTag().starts_with("ebpfos.source.macro:"))return true;
+        if(function->doesThisDeclarationHaveABody()) {
+          auto *body=function->getBody();owner.retainMacros(function,body);function->setBody(body);
+        }
+        return true;
+      }
+    } macros(*this);
+    if(!macroAliases.empty())for(auto *declaration:declarations)macros.TraverseDecl(declaration);
     return true;
   }
   bool VisitCallExpr(CallExpr *call) {

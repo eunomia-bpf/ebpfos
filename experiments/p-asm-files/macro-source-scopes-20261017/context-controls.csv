@@ -1,0 +1,29 @@
+arm,mode,context,expected_admission,admitted,executed,stage,verdict,diagnostic
+before,0,outside_rcu,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,1,inside_rcu,1,0,0,loader,rejected,native assembly thunk call relocation failed
+before,2,acquire_after_unlock,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,3,reference_after_unlock,1,0,0,loader,rejected,native assembly thunk call relocation failed
+before,4,nested_outer_rcu,1,0,0,loader,rejected,native assembly thunk call relocation failed
+before,5,relock_expired_pointer,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,6,release_borrow,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,7,release_twice,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,8,release_interior,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,9,leaked_reference,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,10,leaked_preempt,0,1,0,verifier,admitted,fd=6 errno=22
+before,11,unmatched_preempt_enable,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,12,nested_preempt_leak,0,0,0,loader,rejected,native assembly thunk call relocation failed
+before,13,sleep_inside_preempt,0,0,0,loader,rejected,native assembly thunk call relocation failed
+after,0,outside_rcu,0,0,0,verifier,rejected,kernel func find_task_by_vpid requires RCU critical section protection
+after,1,inside_rcu,1,1,1,verifier,admitted,fd=6 errno=22
+after,2,acquire_after_unlock,0,0,0,verifier,rejected,R1 must be a rcu pointer
+after,3,reference_after_unlock,1,1,1,verifier,admitted,fd=7 errno=22
+after,4,nested_outer_rcu,1,1,1,verifier,admitted,fd=8 errno=22
+after,5,relock_expired_pointer,0,0,0,verifier,rejected,R1 must be a rcu pointer
+after,6,release_borrow,0,0,0,verifier,rejected,R1 must be referenced or trusted
+after,7,release_twice,0,0,0,verifier,rejected,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+after,8,release_interior,0,0,0,verifier,rejected,R1 must have zero offset when passed to release func or trusted arg to kfunc
+after,9,leaked_reference,0,0,0,verifier,rejected,BPF_EXIT instruction in main prog would lead to reference leak
+after,10,leaked_preempt,0,0,0,verifier,rejected,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+after,11,unmatched_preempt_enable,0,0,0,verifier,rejected,unmatched attempt to enable preemption (kernel function bpf_preempt_enable)
+after,12,nested_preempt_leak,0,0,0,verifier,rejected,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+after,13,sleep_inside_preempt,0,0,0,verifier,rejected,kernel func put_timespec64 is sleepable within non-preemptible region

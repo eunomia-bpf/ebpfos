@@ -1,0 +1,23 @@
+mode,instruction_address,bytes,instruction,target,function
+0,ffffffffa00000cc,e8 ef 8c 20 e1,direct call,0xffffffff81208dc0,bpf_preempt_disable
+0,ffffffffa00000d1,e8 0a 8f 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+0,ffffffffa00000d9,e8 22 42 32 e1,direct call,0xffffffff81324300,find_task_by_vpid
+0,ffffffffa00000eb,e8 10 8f 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+0,ffffffffa00000f0,e8 eb 8c 20 e1,direct call,0xffffffff81208de0,bpf_preempt_enable
+1,ffffffffa000023e,e8 7d 8b 20 e1,direct call,0xffffffff81208dc0,bpf_preempt_disable
+1,ffffffffa0000243,e8 98 8d 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+1,ffffffffa000024b,e8 b0 40 32 e1,direct call,0xffffffff81324300,find_task_by_vpid
+1,ffffffffa0000255,e8 a6 8d 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+1,ffffffffa0000261,e8 8a 92 20 e1,direct call,0xffffffff812094f0,bpf_task_acquire
+1,ffffffffa0000269,e8 92 8d 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+1,ffffffffa000027f,e8 1c 1a 22 e1,direct call,0xffffffff81221ca0,put_task_struct_rcu_user
+1,ffffffffa0000284,e8 57 8b 20 e1,direct call,0xffffffff81208de0,bpf_preempt_enable
+2,ffffffffa0000132,e8 89 8c 20 e1,direct call,0xffffffff81208dc0,bpf_preempt_disable
+2,ffffffffa0000137,e8 84 8c 20 e1,direct call,0xffffffff81208dc0,bpf_preempt_disable
+2,ffffffffa000013c,e8 9f 8e 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+2,ffffffffa0000141,e8 9a 8e 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+2,ffffffffa0000149,e8 b2 41 32 e1,direct call,0xffffffff81324300,find_task_by_vpid
+2,ffffffffa0000151,e8 aa 8e 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+2,ffffffffa0000164,e8 97 8e 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+2,ffffffffa0000169,e8 72 8c 20 e1,direct call,0xffffffff81208de0,bpf_preempt_enable
+2,ffffffffa000016e,e8 6d 8c 20 e1,direct call,0xffffffff81208de0,bpf_preempt_enable

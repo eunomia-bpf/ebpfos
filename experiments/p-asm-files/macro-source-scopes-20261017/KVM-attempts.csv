@@ -1,0 +1,4 @@
+guest,before_rc,after_rc,scheduler_controller_rc,phase
+macro-scopes,1,1,0,diagnostic
+macro-scopes-scoped,1,0,0,diagnostic
+macro-scopes-final,1,0,0,final
