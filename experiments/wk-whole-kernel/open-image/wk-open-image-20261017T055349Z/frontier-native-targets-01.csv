@@ -1,8 +1,9 @@
 callee,measured_roots_refused,owner
 irqentry_enter,16,P
 irqentry_exit,16,P
-on_each_cpu_cond_mask,14,P
+on_each_cpu_cond_mask,15,P
 delta_to_ns_safe,13,P
+trace_seq_printf,13,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
@@ -29,7 +30,6 @@ double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 register_syscore,6,P
-trace_seq_printf,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -48,6 +48,7 @@ nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
 simple_read_from_buffer,5,P
 task_work_cancel_match,5,P
+trace_create_file,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
@@ -74,9 +75,10 @@ rcu_segcblist_advance,4,P
 remove_proc_subtree,4,P
 stack_trace_consume_entry,4,P
 task_work_match,4,P
-trace_create_file,4,P
+tracing_reset_online_cpus,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
+update_last_data_if_empty,4,P
 walk_res_desc,4,P
 __add_hash_entry,3,P
 __copy_xstate_to_uabi_buf,3,P
@@ -161,7 +163,7 @@ sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
-update_last_data_if_empty,3,P
+trace_user_fault_destroy,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
@@ -318,6 +320,7 @@ futex_wake_mark,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
+get_total_entries_cpu,2,P
 glc_get_event_constraints,2,P
 handle_bad_irq,2,P
 handle_edge_irq,2,P
@@ -402,6 +405,7 @@ reserve_irq_vector_locked,2,P
 reset_direct,2,P
 resource_is_exclusive,2,P
 ring_buffer_empty,2,P
+ring_buffer_event_time_stamp,2,P
 ring_buffer_free_read_page,2,P
 ring_buffer_overruns,2,P
 ring_buffer_wait,2,P
@@ -430,9 +434,7 @@ trace_ignore_this_task,2,P
 trace_pid_list_free,2,P
 trace_pid_start,2,P
 trace_poll,2,P
-trace_user_fault_destroy,2,P
 tracing_iter_reset,2,P
-tracing_reset_online_cpus,2,P
 tracing_resize_ring_buffer,2,P
 try_one_irq,2,P
 tsc_enable_sched_clock,2,P
@@ -441,6 +443,7 @@ unregister_console_locked,2,P
 unregister_sysctl_table,2,P
 update_iter,2,P
 update_spec_ctrl_cond,2,P
+user_buffer_init,2,P
 user_buffer_put,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
@@ -716,6 +719,7 @@ devm_workqueue_release,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
 disable_percpu_irq,1,P
+disable_trace_buffered_event,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -765,7 +769,9 @@ emit_mov_imm64,1,P
 emit_stx,1,P
 emulate_vsyscall_pf,1,P
 enable_IO_APIC,1,P
+enable_instances,1,P
 enable_percpu_irq,1,P
+enable_trace_buffered_event,1,P
 enqueue_pushable_dl_task,1,P
 event_trace_add_tracer,1,P
 event_trace_del_tracer,1,P
@@ -832,7 +838,7 @@ get_setup_data_total_num,1,P
 get_si_code,1,P
 get_timespec64,1,P
 get_topology_cpu_type,1,P
-get_total_entries_cpu,1,P
+get_total_entries,1,P
 get_xsave_compacted_size,1,P
 getreg,1,P
 group_cpus_evenly,1,P
@@ -1052,6 +1058,7 @@ prepare_to_wait_exclusive,1,P
 print_ICs,1,P
 print_local_APIC,1,P
 print_s5_reset_status_mmio,1,P
+print_trace_header,1,P
 printk_kthreads_check_locked,1,P
 printk_late_init,1,P
 printk_set_kthreads_ready,1,P
@@ -1235,16 +1242,21 @@ trace_eval_init,1,P
 trace_event_enable_cmd_record,1,P
 trace_event_enable_tgid_record,1,P
 trace_event_follow_fork,1,P
+trace_event_init,1,P
 trace_get_user,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
+trace_nop_print,1,P
 trace_page_fault_kernel,1,P
 trace_page_fault_user,1,P
 trace_pid_write,1,P
 trace_printk_start_stop_comm,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
+trace_seq_bitmask,1,P
+trace_seq_bitmask_list,1,P
+trace_seq_hex_dump,1,P
 trace_seq_to_user,1,P
 trace_set_options,1,P
 trace_syscall_enter,1,P
@@ -1255,6 +1267,7 @@ tracer_init_tracefs,1,P
 tracing_clock_show,1,P
 tracing_nsecs_read,1,P
 tracing_open_generic_tr,1,P
+tracing_reset_all_online_cpus_unlocked,1,P
 tracing_reset_cpu,1,P
 tracing_set_clock,1,P
 tracing_set_cpumask,1,P
@@ -1279,7 +1292,6 @@ uprobe_clear_state,1,P
 uprobe_get_trap_addr,1,P
 uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
-user_buffer_init,1,P
 user_namespace_sysctl_init,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
