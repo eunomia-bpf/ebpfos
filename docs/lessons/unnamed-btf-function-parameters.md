@@ -23,6 +23,13 @@ rejects its callee's FUNC_PROTO argument. All source bodies and field-authority
 tables remain exact. Scheduler linked in place stays240/827. A valid function
 address supplies no data-pointer store authority, callback lifetime or global
 argument contract. Raw records are in `results/sch-callback-linkage-20261017-15/`.
+Review then reproduces a missing manifest-export guard: the first rule
+protected command-line entries only. Protect the existing manifest exports
+too, without requiring an export list or treating another component's export
+as this component's entry. Eleven compiler controls pass after correction.
+Two replay attempts still differ from the tested ELF; the first omits the
+native type-image environment, but restoring it does not finish reproduction.
+Both failures remain raw; the correction has no new KVM or admission claim.
 
 ## Synchronous loop callbacks, 2026-10-13
 

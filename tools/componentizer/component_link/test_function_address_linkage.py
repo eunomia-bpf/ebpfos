@@ -8,7 +8,7 @@ def main():
  def run(label,args):
   cmd=list(map(str,args));r=subprocess.run(cmd,capture_output=True);(out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=cmd,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr));assert r.returncode==0,(label,r.stderr.decode());return r.stdout.decode()
  common='typedef unsigned long word; __attribute__((noinline)) word callback(word x){return x*7+3;}\n'
- cases=[('address',common+'void *root(word x){return x?(void*)callback:0;}\n',True,False,False),('direct-and-address',common+'void *root(word x){return callback(x)?(void*)callback:0;}\n',True,False,False),('direct-only',common+'word root(word x){return callback(x);}\n',False,False,False),('retention-only',common+'word root(word x){return x+5;}\n',False,False,True),('public-address-target',common+'void *root(word x){return x?(void*)callback:0;}\n',False,True,False),('native-target',common+'void *root(word x){return x?(void*)callback:0;}\n',False,False,False),('self-address',common+'void *root(word x){return x?(void*)root:0;}\n',False,False,False)]
+ cases=[('address',common+'void *root(word x){return x?(void*)callback:0;}\n',True,False,False),('direct-and-address',common+'void *root(word x){return callback(x)?(void*)callback:0;}\n',True,False,False),('direct-only',common+'word root(word x){return callback(x);}\n',False,False,False),('retention-only',common+'word root(word x){return x+5;}\n',False,False,True),('public-address-target',common+'void *root(word x){return x?(void*)callback:0;}\n',False,True,False),('native-target',common+'void *root(word x){return x?(void*)callback:0;}\n',False,False,False),('self-address',common+'void *root(word x){return x?(void*)root:0;}\n',False,False,False),('manifest-export-target',common+'void *root(word x){return x?(void*)callback:0;}\n',False,False,False),('manifest-private-target',common+'void *root(word x){return x?(void*)callback:0;}\n',True,False,False),('manifest-no-exports',common+'void *root(word x){return x?(void*)callback:0;}\n',True,False,False),('manifest-other-owner',common+'void *root(word x){return x?(void*)callback:0;}\n',True,False,False)]
  for label,source,local,export,retained in cases:
   d=out/label;d.mkdir(exist_ok=True);(d/'source.c').write_text(source);target='x86_64-unknown-linux-gnu'if label=='native-target'else'bpf';run(label+'-compile',['clang-18','-target',target,'-O1','-g','-fno-inline','-emit-llvm','-c',d/'source.c','-o',d/'source.bc'])
   text=run(label+'-source-ir',['llvm-dis-18',d/'source.bc','-o','-'])
@@ -16,6 +16,13 @@ def main():
    text+='\n@llvm.used = appending global [1 x ptr] [ptr @callback], section "llvm.metadata"\n';(d/'retained.ll').write_text(text);run(label+'-retain',['llvm-as-18',d/'retained.ll','-o',d/'source.bc'])
   (d/'members').write_text('root\ncallback\n');cmd=[a.tool.resolve(),'--input',d/'source.bc','--members',d/'members','--entry','root','--out',d/'after.bc','--graph',d/'graph.tsv']
   if export:cmd+=['--entry','callback']
+  if label.startswith('manifest-'):
+   component=dict(id='selected',member_functions=['root','callback'],imports=[])
+   if label!='manifest-no-exports':component['exports']=[dict(symbol='root')]+([dict(symbol='callback')]if label=='manifest-export-target'else[])
+   components=[component]
+   if label=='manifest-other-owner':components.append(dict(id='other',member_functions=['callback'],imports=[],exports=[dict(symbol='callback')]))
+   (d/'manifest.json').write_text(json.dumps(dict(components=components)))
+   cmd+=['--manifest',d/'manifest.json','--component','selected']
   run(label+'-link',cmd);after=run(label+'-after-ir',['llvm-dis-18',d/'after.bc','-o','-'])
   line=next(x for x in after.splitlines()if x.startswith('define ')and'@callback('in x);assert ('internal 'in line)==local,(label,line)
   root=next(x for x in after.splitlines()if x.startswith('define ')and'@root('in x);assert 'internal 'not in root

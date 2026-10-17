@@ -1,2 +1,3 @@
 path,bytes,members,sha256,full_CRC_readback
 results/sch-callback-linkage-20261017-15/inputs.zip,239718234,2346,a1f010c0f23e66094d2405bd5c4eef9aac06f6112d5397d63a4ca045edff7b23,passed
+results/sch-callback-linkage-20261017-15/manifest-inputs.zip,38336838,1132,05484a8697ca3a171814e7854e424b7cef560f416e5a3ae94b02544aa927a748,passed

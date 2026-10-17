@@ -21,13 +21,14 @@ Individual compilation makes each root global for independent checking.
 When that root becomes another entry's address target, stock
 `BPF_PSEUDO_FUNC` requires `BTF_FUNC_STATIC`. The C++ linker now internalizes
 **defined non-entry BPF functions with actual address uses**; the existing
-finalizer gives their BTF the same locality. Explicit entries, direct-only
-callees and native-target compilations keep their interfaces. Retention-only
+finalizer gives their BTF the same locality. Explicit entries, manifest-declared exports, direct-only callees and
+native-target compilations keep their interfaces. Retention-only
 and casted direct calls do not trigger it. Actual caller/callback contexts
 still check the original bodies; linkage adds no target-set, trust, lifetime,
 code-pointer storage or callback-argument contract.
 
-Two real4-CPU/4GiB KVM boots load twenty complete paired graphs, with twenty
+Rule version `13f7ef044` has two real4-CPU/4GiB KVM boots loading twenty
+complete paired graphs, with twenty
 actual attempts and no retries. All ten baselines reproduce the linkage
 failure; all ten corrected graphs advance:
 
@@ -52,6 +53,19 @@ self-addresses, ELF linkage and repeat stability. Seven existing data-alias
 controls and four bounded host return comparisons also pass.
 [Controls](controls.csv), [existing controls](legacy-controls.csv). These are
 compiler diagnostics, not scheduler differentials or semantic proofs.
+
+Review caught an omitted manifest-export guard: the retained failing control
+shows a declared export incorrectly becoming internal. The correction uses
+the existing manifest export owners, with no new refusal. All eleven
+[expanded compiler controls](manifest-controls.csv) pass, including empty
+export lists and exports belonging to another component. **This correction
+has no KVM result.** Two host reproduction attempts stop on a differing
+fair_server_init ELF; [actual mismatching hashes](manifest-object-recheck.csv).
+The first omits EBPFOS_TYPE_BTF; restoring that input still does not reproduce
+the tested bytes. The difference remains undiagnosed. The earlier ten-root
+KVM verdicts are evidence for the original rule, not this failed replay.
+Raw failed controls, replay objects, commands and both source/binary versions
+are retained. U takes over reproduction and any subsequent KVM admission.
 
 Both linkers use the same frozen current C++/header tree except this rule;
 companion tools are frozen SCH14 binaries, not a latest-main full compiler

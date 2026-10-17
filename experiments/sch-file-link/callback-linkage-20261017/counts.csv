@@ -15,3 +15,8 @@ log_retries,0
 linkage_controls,7
 legacy_alias_controls,7
 legacy_host_return_pairs,4
+manifest_guard_controls,11
+exact_ELF_rechecks,0
+manifest_correction_new_KVM_loads,0
+manifest_replay_attempts,2
+manifest_replay_matched_objects,0

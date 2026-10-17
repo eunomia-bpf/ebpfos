@@ -498,6 +498,10 @@ public:
     for (const auto &value : *found->second->getArray("member_functions")) names.insert(value.getAsString()->str());
     return true;
   }
+  bool exportsSymbol(StringRef ident, StringRef symbol) const {
+    auto found = exportOwners.find(symbol.str());
+    return found != exportOwners.end() && found->second.count(ident.str());
+  }
   bool exports(StringRef ident, std::set<std::string> &names) const {
     auto found = components.find(ident.str());
     if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
@@ -878,6 +882,7 @@ int main(int argc, char **argv) {
     // call uses: neither emits a BPF function-address value.
     if (Triple(module->getTargetTriple()).isBPF() &&
         !entries.count(function.getName().str()) &&
+        !plan.exportsSymbol(Component, function.getName()) &&
         function.hasAddressTaken(nullptr, false, true, true, true)) {
       local = true;
       outs() << "static_function_address " << function.getName() << '\n';

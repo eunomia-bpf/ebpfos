@@ -61,8 +61,8 @@ does not establish independently loaded cross-object calls or code retirement.
 For BPF components, a defined non-entry function whose address is used stays
 static: stock function-address loads require `BTF_FUNC_STATIC`. This applies
 when joining separately compiled units that made their own roots global for
-independent admission. Explicit entries remain global, as do ordinary direct
-callees and native-target compilations. Retention tables and casted direct
+independent admission. Explicit entries and manifest-declared exports remain
+global, as do ordinary direct callees and native-target compilations. Retention tables and casted direct
 calls do not count as address uses. The original body and source write
 metadata remain; the verifier checks actual caller/callback contexts.
 This supplies neither a storable code-pointer capability nor a native callback
