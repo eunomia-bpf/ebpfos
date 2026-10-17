@@ -1,6 +1,6 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,743,U,743,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',357,U,357,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',358,U,358,0
 hint-able,3,other: pointer store: destination is not writable,186,U,186,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,150,V,150,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",116,V,116,0
@@ -8,7 +8,7 @@ hint-able,6,field_authority: pointer store: field authority missing for func## t
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",82,U,82,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V,0,79
 hint-able,9,other: # cannot write into rdonly_untrusted_mem,77,U,77,0
-hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,58,U,58,0
+hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,59,U,59,0
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',37,V,37,0
 hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,27,V,27,0
@@ -122,8 +122,8 @@ unknown,6,btf_metadata: pointer store: incompatible BTF pointee,16,U,16,0
 unknown,7,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V,13,0
 unknown,8,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V,9,0
 unknown,9,no_diagnostic,7,V,7,0
-unknown,10,pointer_provenance: # #-bit pointer arithmetic prohibited,3,V,3,0
-unknown,11,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNION],2,V,2,0
+unknown,10,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNION],3,V,3,0
+unknown,11,pointer_provenance: # #-bit pointer arithmetic prohibited,3,V,3,0
 unknown,12,other: type_id=# offset=# size=#,2,V,0,2
 unknown,13,native_argument: kernel function <symbol> args## expected pointer to STRUCT file but # has a pointer to STR,1,V,1,0
 unknown,14,native_argument: kernel function <symbol> args## expected pointer to STRUCT hrtimer but # has a pointer to ,1,V,1,0
