@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+773,exc_alignment_check,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+774,handle_stack_overflow,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+775,always_true,1,admitted,0,,,
+776,exc_double_fault,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+777,exc_bounds,0,not_compiled,,native-boundary,,V
+778,cond_local_irq_enable,1,not_checked,-22,other: # type=scalar expected=fp,,V
+779,cond_local_irq_disable,1,not_checked,-22,other: # type=scalar expected=fp,,V
+780,exc_general_protection,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+781,fixup_iopl_exception,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+782,gp_user_force_sig_segv,0,not_compiled,,"native-boundary: native inline get_current in gp_user_force_sig_segv: refused frame: non-scalar, computatio",,V
+783,gp_try_fixup_and_notify,0,not_compiled,,"native-boundary: native inline get_current in gp_try_fixup_and_notify: refused frame: non-scalar, computati",,V
+784,get_kernel_gp_address,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,V
+785,exc_int3,0,not_compiled,,"native-boundary: native inline get_current in exc_int3: refused frame: non-scalar, computational or multi-b",,V
+786,do_int3_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+787,tick_nohz_user_enter_prepare.841,1,admitted,0,,,
+788,arch_exit_to_user_mode_prepare.842,1,not_checked,-22,other: # type=scalar expected=fp,,V
+789,do_int3,0,not_compiled,,native-boundary,,V
+790,sync_regs,1,not_checked,-22,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,,U
+791,fixup_bad_iret,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+793,exc_debug,0,not_compiled,,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,P
+794,exc_debug_kernel,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+795,test_ti_thread_flag,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+796,native_read_msr.844,1,not_checked,-22,other: # is not a scalar,,V
+797,wrmsrq,1,not_checked,-22,other: # is not a scalar,,V
+798,notify_debug,0,not_compiled,,native-boundary,,V
+799,noist_exc_debug,0,not_compiled,,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,P
+800,exc_debug_user,0,not_compiled,,"native-boundary: native inline get_current in exc_debug_user: refused frame: non-scalar, computational or m",,V
+801,clear_ti_thread_flag,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+802,get_si_code,1,admitted,0,,,
+803,exc_coprocessor_error,0,not_compiled,,native-boundary,,V
+804,math_error,0,not_compiled,,"native-boundary: native inline get_current in math_error: refused frame: non-scalar, computational or multi",,V
+805,exc_simd_coprocessor_error,0,not_compiled,,native-boundary,,V
+806,exc_spurious_interrupt_bug,0,not_compiled,,native-boundary,,V
+807,exc_device_not_available,0,not_compiled,,native-boundary,,V
+808,read_cr0,1,admitted,0,,,
+809,handle_xfd_event,1,admitted,0,,,
+810,write_cr0,1,admitted,0,,,
+811,trap_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+812,load_current_idt,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+813,idt_setup_early_traps,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+814,idt_setup_from_table,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+815,idt_setup_traps,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+816,idt_setup_early_pf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+817,idt_setup_apic_and_irq_gates,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+818,idt_setup_early_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+819,idt_invalidate,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+820,idt_install_sysvec,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+821,trace_raw_output_x86_irq_vector,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+822,trace_raw_output_vector_mod,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+823,trace_raw_output_vector_teardown,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+824,trace_raw_output_vector_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+825,trace_raw_output_vector_reserve,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+826,trace_raw_output_vector_free_moved,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+827,trace_raw_output_vector_activate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+828,trace_raw_output_vector_config,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+829,trace_raw_output_vector_alloc_managed,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+830,trace_raw_output_vector_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+831,trace_event_raw_event_x86_irq_vector,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+832,perf_trace_x86_irq_vector,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+833,trace_event_raw_event_vector_teardown,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+834,perf_trace_vector_teardown,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+835,trace_event_raw_event_vector_setup,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+836,perf_trace_vector_setup,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+837,trace_event_raw_event_vector_reserve,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V

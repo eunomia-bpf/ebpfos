@@ -14,7 +14,7 @@
 
 Per-process plus agent evolution on code without a hook: **combined demonstration pending**. Earlier global memory-policy evolution and per-process VMA-callback studies are separate. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md).
 
-Open-boundary whole image: **521 own admitted /925 compiled /1,600 completed of20,965**;19,365 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **527 own admitted /952 compiled /1,664 completed of20,965**;19,301 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 
