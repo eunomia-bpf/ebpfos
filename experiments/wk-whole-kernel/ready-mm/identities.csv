@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+execution-image,results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+execution-BTF,results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+frozen-compiler-imports,.build/wk-ready-mm-20261017T172339Z/compiled-imports,200640,0435a7a77571908c9568a71edfbf0c2f89905ca4d85448dc0629f7b483d00c2f
+runtime-controller,.build/wk-ready-mm-20261017T172339Z/runtime/runtime-build/controller,6941248,89928081719f85f625327abeeca2b39859099ef45db357c942b5ad9645dbdcfe

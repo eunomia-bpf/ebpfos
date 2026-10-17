@@ -1,0 +1,10 @@
+function,source,new_vs_captured_union,scheduler,canonical_BusyBox_member,source_run
+lru_add_drain_all,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+lru_add_drain_per_cpu,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+lru_cache_disable,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+mapping_evict_folio,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+shmem_mapping,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+shmem_truncate_range,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+vma_is_anon_shmem,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+vma_is_shmem,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime
+zone_reclaimable_pages,kernel-src/mm/,True,0,0,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/runtime

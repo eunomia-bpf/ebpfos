@@ -1,0 +1,8 @@
+cause,functions,owner
+native_entry: logical_argument_layout,2,P/RT
+native_entry: argument contract unavailable,1,P/RT
+native_entry: missing_source_or_native_entry,1,P/RT
+verifier_limit: jump sequence too complex,1,U
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

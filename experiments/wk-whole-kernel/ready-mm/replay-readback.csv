@@ -1,0 +1,6 @@
+check,actual,passed
+all archived members read back,552,True
+diagnostic CSVs reproduce,9,True
+verified artifact files materialize exactly,27,True
+actual direct entry bytes checked,90,True
+new compiler/KVM calls in readback,0,True

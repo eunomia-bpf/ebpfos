@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,lruvec_lru_size,first,-7,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/kvm/compiled/lruvec_lru_size-first.verifier.gz,lruvec_lru_size,34,if r0 s> 0x0 goto pc+1,,The sequence of 8193 jumps is too complex.,68281,1000000
+compiled,lruvec_lru_size,second,-7,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/kvm/compiled/lruvec_lru_size-second.verifier.gz,lruvec_lru_size,34,if r0 s> 0x0 goto pc+1,,The sequence of 8193 jumps is too complex.,68281,1000000
+failure,lruvec_lru_size,first,-7,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/kvm/failure/lruvec_lru_size-first.verifier.gz,lruvec_lru_size,34,if r0 s> 0x0 goto pc+1,,The sequence of 8193 jumps is too complex.,68281,1000000
+failure,lruvec_lru_size,second,-7,/workspaces/repository/results/wk-ready-mm-20261017T172339Z/kvm/failure/lruvec_lru_size-second.verifier.gz,lruvec_lru_size,34,if r0 s> 0x0 goto pc+1,,The sequence of 8193 jumps is too complex.,68281,1000000

@@ -1,0 +1,12 @@
+function,body,verdict,basis,instruction
+lru_add_drain_all,lru_add_drain_all,admitted,whole load succeeds with actual global bodies,
+lru_add_drain_per_cpu,lru_add_drain_per_cpu,admitted,whole load succeeds with actual global bodies,
+lru_cache_disable,lru_cache_disable,admitted,whole load succeeds with actual global bodies,
+lruvec_lru_size,lruvec_lru_size,rejected,explicit checked path reaches jump-sequence limit,34
+mapping_evict_folio,mapping_evict_folio,admitted,whole load succeeds with actual global bodies,
+shmem_mapping,shmem_mapping,admitted,whole load succeeds with actual global bodies,
+shmem_truncate_range,shmem_truncate_range,admitted,whole load succeeds with actual global bodies,
+vma_is_anon_shmem,vma_is_anon_shmem,admitted,whole load succeeds with actual global bodies,
+vma_is_shmem,vma_is_shmem,admitted,whole load succeeds with actual global bodies,
+zone_reclaimable_pages,zone_reclaimable_pages,admitted,whole load succeeds with actual global bodies,
+zone_reclaimable_pages,__ebpfos_read_8_a1,admitted,explicit safe-body verifier message,

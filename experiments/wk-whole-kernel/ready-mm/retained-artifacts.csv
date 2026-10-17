@@ -1,0 +1,10 @@
+function,object_member,fields_member,ir_member
+lru_add_drain_all,build/prepare/7/component/component.o,build/prepare/7/component/fields.tsv,build/prepare/7/component/component-final.bc
+lru_add_drain_per_cpu,build/prepare/8/component/component.o,build/prepare/8/component/fields.tsv,build/prepare/8/component/component-final.bc
+lru_cache_disable,build/prepare/9/component/component.o,build/prepare/9/component/fields.tsv,build/prepare/9/component/component-final.bc
+mapping_evict_folio,build/prepare/11/component/component.o,build/prepare/11/component/fields.tsv,build/prepare/11/component/component-final.bc
+shmem_mapping,build/prepare/16/component/component.o,build/prepare/16/component/fields.tsv,build/prepare/16/component/component-final.bc
+shmem_truncate_range,build/prepare/17/component/component.o,build/prepare/17/component/fields.tsv,build/prepare/17/component/component-final.bc
+vma_is_anon_shmem,build/prepare/19/component/component.o,build/prepare/19/component/fields.tsv,build/prepare/19/component/component-final.bc
+vma_is_shmem,build/prepare/20/component/component.o,build/prepare/20/component/fields.tsv,build/prepare/20/component/component-final.bc
+zone_reclaimable_pages,build/prepare/21/component/component.o,build/prepare/21/component/fields.tsv,build/prepare/21/component/component-final.bc
