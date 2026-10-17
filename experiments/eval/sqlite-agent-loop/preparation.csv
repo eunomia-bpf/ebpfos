@@ -1,0 +1,2 @@
+function,compiler_controls,blocks,remaining_batches,scan_requests_per_batch,indexed_requests_per_batch,guest_runs,raw
+__x64_sys_mmap,19,32,256,8,100,0,results/wk-sqlite-agent-20261017T231554Z

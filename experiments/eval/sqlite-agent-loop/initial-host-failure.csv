@@ -1,0 +1,2 @@
+stage,rc,cause,KVM_calls,repair
+host controller build,1,archived application source predates explicit client-library guard,0,committed RT_SQLITE_CLIENT_LIBRARY form from exact source revision
