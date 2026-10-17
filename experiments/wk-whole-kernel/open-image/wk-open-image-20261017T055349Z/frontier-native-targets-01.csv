@@ -59,6 +59,8 @@ __get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
 __wake_up_klogd,8,P
+acpi_dev_for_one_check,8,P
+acpi_evaluate_integer,8,P
 alloc_ftrace_hash,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
@@ -89,6 +91,7 @@ btf_show_name,7,P
 btf_show_start_type,7,P
 btf_type_show,7,P
 check_and_cancel_fields,7,P
+device_for_each_child,7,P
 do_error_trap,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
@@ -151,7 +154,6 @@ __trace_stack,5,P
 __update_prog_stats,5,P
 __xas_next,5,P
 acpi_dev_pm_explicit_set,5,P
-acpi_evaluate_integer,5,P
 add_ftrace_hash_entry_direct,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -362,7 +364,8 @@ __wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
-acpi_dev_for_one_check,3,P
+acpi_bus_private_data_handler,3,P
+acpi_device_set_power,3,P
 acpi_table_parse_entries_array,3,P
 acpi_table_print_madt_entry,3,P
 alloc_buffer,3,P
@@ -415,7 +418,6 @@ ct_irq_enter,3,P
 ct_irq_exit,3,P
 ct_nmi_enter,3,P
 ct_nmi_exit,3,P
-device_for_each_child,3,P
 dname_to_vma_addr,3,P
 do_faccessat,3,P
 do_fchmodat,3,P
@@ -682,7 +684,8 @@ _parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
 acpi_dev_match_cb,2,P
 acpi_device_get_power,2,P
-acpi_device_set_power,2,P
+acpi_handle_printk,2,P
+acpi_hotplug_schedule,2,P
 acpi_irq,2,P
 acpi_locate_initial_tables,2,P
 acpi_object_path,2,P
@@ -800,6 +803,7 @@ check_helper_mem_access,2,P
 check_kill_permission,2,P
 check_map_access,2,P
 check_multiple_madt,2,P
+check_one_child,2,P
 check_ram_in_range_map,2,P
 check_timeout,2,P
 chip_data_update,2,P
@@ -1211,6 +1215,7 @@ sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
+strcasecmp,2,P
 strncasecmp,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
@@ -1572,8 +1577,10 @@ _perf_event_refresh,1,P
 account_event,1,P
 account_guest_time,1,P
 account_system_time,1,P
+acpi_attach_data,1,P
 acpi_bus_init_power,1,P
 acpi_check_resource_conflict,1,P
+acpi_detach_data,1,P
 acpi_dev_get_next_match_dev,1,P
 acpi_device_hotplug,1,P
 acpi_device_update_power,1,P
@@ -1588,9 +1595,8 @@ acpi_get_object_info,1,P
 acpi_get_sleep_type_data,1,P
 acpi_get_table_header,1,P
 acpi_get_type,1,P
-acpi_handle_printk,1,P
-acpi_hotplug_schedule,1,P
 acpi_hotplug_work_fn,1,P
+acpi_init,1,P
 acpi_install_interface_handler,1,P
 acpi_nvs_register,1,P
 acpi_os_map_generic_address,1,P
@@ -1606,6 +1612,9 @@ acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_request_region,1,P
 acpi_reserve_initial_tables,1,P
 acpi_reserve_resources,1,P
+acpi_sb_notify,1,P
+acpi_scan_table_notify,1,P
+acpi_sysfs_table_handler,1,P
 add_first_hash,1,P
 add_kfunc_in_insns,1,P
 add_next_hash,1,P
@@ -1881,6 +1890,7 @@ btf_vmlinux_init,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
+bus_for_each_dev,1,P
 bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
@@ -2021,6 +2031,7 @@ destroy_session,1,P
 destroy_super_rcu,1,P
 detect_art,1,P
 device_create,1,P
+device_for_each_child_reverse,1,P
 devkmsg_emit,1,P
 devm_arch_io_free_memtype_wc_release,1,P
 devm_arch_phys_ac_add_release,1,P
@@ -2215,6 +2226,7 @@ finalize_log,1,P
 find_active_uprobe_rcu,1,P
 find_blobs_in_containers,1,P
 find_bpffs_btf_enums,1,P
+find_child_checks,1,P
 find_event_field,1,P
 find_fetch_type,1,P
 find_first_fitting_seq,1,P
@@ -2314,6 +2326,7 @@ generic_file_mmap_prepare,1,P
 generic_file_rw_checks,1,P
 generic_llseek_cookie,1,P
 generic_remap_check_len,1,P
+get_acpi_device,1,P
 get_boottime_timespec,1,P
 get_cmdline,1,P
 get_cpu_address_sizes,1,P
@@ -2617,6 +2630,7 @@ mapping_wrprotect_range_one,1,P
 mark_ptr_or_null_reg,1,P
 mark_reg_stack_read,1,P
 mask_and_ack_8259A,1,P
+match_any,1,P
 match_id,1,P
 match_token,1,P
 may_linkat,1,P
@@ -3100,7 +3114,6 @@ statmount_mnt_idmap,1,P
 stop_machine_from_inactive_cpu,1,P
 stop_machine_yield,1,P
 stpcpy,1,P
-strcasecmp,1,P
 strcpy,1,P
 strict_work_handler,1,P
 string_unescape,1,P

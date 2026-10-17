@@ -4024,3 +4024,21 @@ acpi_device_fix_up_power,16074,native-boundary,native-boundary: outside original
 acpi_bus_update_power,16075,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_device_update_power
 acpi_bus_set_power,16076,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_device_set_power
 acpi_dev_power_up_children_with_adr,16079,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_dev_for_one_check;acpi_power_up_if_adr_present;device_for_each_child
+acpi_power_up_if_adr_present,16080,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_device_set_power
+acpi_dev_power_state_for_wake,16081,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer
+acpi_of_match_device,16087,native-boundary,native-boundary: outside original function lacks a checked native binding,strcasecmp
+acpi_dev_for_each_child,16096,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_dev_for_one_check;device_for_each_child
+acpi_bus_get_status_handle,16105,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer
+acpi_bus_get_private_data,16107,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_bus_private_data_handler
+acpi_bus_for_each_dev,16108,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bus_for_each_dev
+acpi_bus_detach_private_data,16109,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_bus_private_data_handler;acpi_detach_data
+acpi_bus_attach_private_data,16110,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_attach_data;acpi_bus_private_data_handler
+__initstub__kmod_acpi__449_1534_acpi_init4,16111,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_init
+acpi_setup_sb_notify_handler,16115,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_sb_notify
+acpi_bus_table_handler,16119,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_scan_table_notify;acpi_sysfs_table_handler
+acpi_bus_notify,16121,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_handle_printk;acpi_hotplug_schedule;get_acpi_device
+acpi_dev_for_each_child_reverse,16124,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_dev_for_one_check;device_for_each_child_reverse
+acpi_find_child_device,16130,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_dev_for_one_check;check_one_child;device_for_each_child
+check_one_child,16131,native-boundary,native-boundary: outside original function lacks a checked native binding,find_child_checks
+find_child_checks,16132,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_dev_for_one_check;acpi_evaluate_integer;device_for_each_child;match_any
+acpi_find_child_by_adr,16134,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_dev_for_one_check;check_one_child;device_for_each_child
