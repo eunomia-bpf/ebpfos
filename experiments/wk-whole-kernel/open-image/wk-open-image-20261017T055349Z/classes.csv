@@ -1,14 +1,14 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,300,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,241,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,306,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,248,P
 native-boundary,189,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,119,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",100,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,95,V
-ownership: # must be referenced or trusted,52,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,126,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",101,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,99,V
+ownership: # must be referenced or trusted,53,U
 other: pointer store: destination is not writable,22,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,V
-unresolved_symbol: unresolved extern or call binding,15,P
+unresolved_symbol: unresolved extern or call binding,16,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,14,U
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),12,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
@@ -19,11 +19,11 @@ pointer_provenance: # invalid mem access 'scalar',10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
 memory_bounds: access beyond BTF type bounds,8,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",7,V
+other: pointer store: stored value is untrusted or expired,7,V
 btf_metadata: pointer store: stored value is not a BTF pointer,6,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
 other: # cannot write into rdonly_untrusted_mem,6,V
-other: pointer store: stored value is untrusted or expired,6,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,5,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",5,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
@@ -47,7 +47,9 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
 verifier_limit: The sequence of # jumps is too complex.,2,U
+assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
+assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 btf_prototype: arg## scalar exceeds declared maximum #,1,V
 codegen: BPF stack limit exceeded,1,U
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
@@ -67,12 +69,16 @@ native-boundary: native inline __outb in init_8259A: refused frame: inline frame
 "native-boundary: native inline __preempt_count_add in sched_tick: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline __preempt_count_add in select_task_rq_dl: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in select_task_rq_rt: refused frame: non-scalar, computa",1,V
+"native-boundary: native inline __preempt_count_add in set_tsc_mode: refused frame: non-scalar, computationa",1,V
+native-boundary: native inline __preempt_count_add in speculation_ctrl_update_current: refused frame: non-s,1,V
 native-boundary: native inline __rdmsr in pt_event_start: refused frame: intermediate inline value escapes ,1,V
 native-boundary: native inline __rdmsr in pt_pmu_hw_init: refused frame: inline frame is incomplete or has ,1,V
 native-boundary: native inline __rdmsr in x86_pmu_amd_ibs_dying_cpu: refused frame: intermediate inline val,1,V
+native-boundary: native inline __wrmsrq in __switch_to_xtra: refused frame: inline instruction graph differ,1,P
 native-boundary: native inline __wrmsrq in amd_pmu_v2_enable_all: refused frame: inline instruction operand,1,P
 native-boundary: native inline __wrmsrq in intel_pmu_nhm_enable_all: refused frame: inline frame is incompl,1,V
 native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refused frame: inline instructi,1,U
+native-boundary: native inline __wrmsrq in speculation_ctrl_update: refused frame: inline instruction opera,1,P
 "native-boundary: native inline arch_atomic_dec in hw_perf_event_destroy: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline arch_atomic_dec in rq_offline_dl: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline arch_atomic_fetch_add in __x64_sys_sched_setattr: refused frame: non-scalar,",1,V
@@ -103,6 +109,7 @@ native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refu
 "native-boundary: native inline get_current in out_of_line_wait_on_bit_timeout: refused frame: non-scalar, c",1,V
 "native-boundary: native inline get_current in partition_sched_domains: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in play_idle_precise: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in ptrace_report_syscall_exit.#: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in ptrace_report_syscall_exit: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in sched_init_smp: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in sugov_exit: refused frame: non-scalar, computational or multi",1,V
