@@ -1,17 +1,17 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,108,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,114,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,94,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,86,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,66,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,64,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",47,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",48,V
 ownership: # must be referenced or trusted,43,U
-native-boundary,38,V
-other: pointer store: destination is not writable,20,V
+native-boundary,42,V
+other: pointer store: destination is not writable,21,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 other: # is ptr_<type> invalid negative access: off=-#,10,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),9,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),9,V
 pointer_provenance: # invalid mem access 'scalar',7,V
 memory_bounds: access beyond BTF type bounds,6,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V
@@ -21,16 +21,18 @@ btf_metadata: pointer store: stored value is not a BTF pointer,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,4,V
 other: # cannot write into rdonly_untrusted_mem,3,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
 other: arg1 expected pointer to func,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,2,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
+unresolved_symbol: unresolved extern or call binding,2,P
 btf_metadata: pointer store: incompatible BTF pointee,1,V
 codegen: unsupported argument ABI,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
@@ -48,6 +50,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 "native-boundary: native inline __preempt_count_add in sched_tick: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline __preempt_count_add in select_task_rq_dl: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in select_task_rq_rt: refused frame: non-scalar, computa",1,V
+native-boundary: native inline __wrmsrq in amd_pmu_v2_enable_all: refused frame: inline instruction operand,1,P
 "native-boundary: native inline arch_atomic_dec in hw_perf_event_destroy: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline arch_atomic_dec in rq_offline_dl: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline arch_atomic_fetch_add in __x64_sys_sched_setattr: refused frame: non-scalar,",1,V
@@ -63,6 +66,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in default_idle_call: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in do_syscall_64: refused frame: non-scalar, computational or mu",1,V
+"native-boundary: native inline get_current in get_branch_type: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in out_of_line_wait_on_bit: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in out_of_line_wait_on_bit_lock: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in out_of_line_wait_on_bit_timeout: refused frame: non-scalar, c",1,V
@@ -72,6 +76,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 "native-boundary: native inline get_current in sched_init_smp: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in sugov_exit: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline get_current in yield: refused frame: non-scalar, computational or multi-bloc",1,V
+"native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in can_migrate_task: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline variable__ffs in dequeue_rt_stack: refused frame: non-scalar, computational ",1,U
@@ -100,7 +105,5 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V
-unresolved_symbol: unresolved extern or call binding,1,P
 verifier_limit: BPF program is too large. Processed # insn,1,U
 verifier_limit: The sequence of # jumps is too complex.,1,U

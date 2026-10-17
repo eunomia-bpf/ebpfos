@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+197,x86_pmu_max_precise,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+198,get_attr_rdpmc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+199,set_attr_rdpmc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+200,hw_perf_lbr_event_destroy,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+201,x86_del_exclusive,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+202,x86_add_exclusive,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+203,x86_setup_perfctr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+204,x86_pmu_extra_regs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+205,x86_pmu_hw_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+206,x86_pmu_disable_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+207,perf_guest_get_msrs,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+208,x86_pmu_enable_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+209,__x86_pmu_enable_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+210,is_x86_event,1,admitted,0,,,
+211,x86_get_pmu,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),13,V
+212,x86_schedule_events,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+213,x86_perf_rdpmc_index,1,admitted,0,,,
+214,x86_pmu_enable_event,0,not_compiled,,native-boundary,,V
+215,perf_event_print_debug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+216,native_read_msr,1,admitted,0,,,
+217,x86_pmu_handle_irq,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+218,perf_events_lapic_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+219,events_ht_sysfs_show,0,not_compiled,,native-boundary,,V
+220,x86_event_sysfs_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+221,perf_clear_dirty_counters,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+222,perf_check_microcode,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+223,arch_perf_update_userpage,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+224,perf_callchain_kernel,1,rejected,-13,other: pointer store: destination is not writable,48,V
+225,perf_callchain_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+226,perf_arch_instruction_pointer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+227,perf_arch_guest_misc_flags,1,admitted,0,,,
+228,perf_arch_misc_flags,1,admitted,0,,,
+229,perf_get_x86_pmu_capability,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+230,perf_get_hw_event_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+231,perf_msr_probe,0,not_compiled,,"native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",,V
+232,not_visible,1,admitted,0,,,
+233,branch_type,0,not_compiled,,native-boundary,,V
+234,get_branch_type,0,not_compiled,,"native-boundary: native inline get_current in get_branch_type: refused frame: non-scalar, computational or ",,V
+235,decode_branch_type,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+236,branch_type_fused,0,not_compiled,,native-boundary,,V
+237,common_branch_type,1,admitted,0,,,
+238,amd_pmu_test_overflow_topbit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+239,amd_pmu_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+240,amd_core_pmu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+241,amd_pmu_v2_enable_all,0,not_compiled,,native-boundary: native inline __wrmsrq in amd_pmu_v2_enable_all: refused frame: inline instruction operand,,P
+242,amd_pmu_v2_disable_all,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+243,amd_pmu_v2_enable_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+244,amd_pmu_v2_handle_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+245,amd_pmu_test_overflow_status,1,admitted,0,,,
+246,amd_get_event_constraints_f15h,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),127,V
+247,amd_get_event_constraints_f17h,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+248,amd_put_event_constraints_f17h,1,admitted,0,,,
+249,amd_pmu_v2_snapshot_branch_stack,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+250,amd_get_event_constraints_f19h,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+251,amd_pmu_brs_sched_task,1,admitted,0,,,
+252,amd_pmu_limit_period,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+253,amd_brs_hw_config,1,admitted,0,,,
+254,amd_brs_reset,1,admitted,0,,,
+255,amd_pmu_brs_add,1,admitted,0,,,
+256,amd_pmu_brs_del,1,admitted,0,,,
+257,amd_branches_is_visible,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+258,branches_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+259,amd_pmu_check_overflow,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+260,amd_pmu_wait_on_overflow,1,admitted,0,,,
