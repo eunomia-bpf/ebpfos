@@ -27,6 +27,9 @@ Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-compl
 | Invalid scalar memory access | 22 | U/V |
 | Map write forbidden | 20 | U/V |
 | Pointer-store destination not writable | 16 | U/V |
+| Dependency not compiled | 0 | P/U/V/SC |
+| Inline assembly | 0 | P |
+| Unimplemented opcode | 0 | U |
 
 [Every class/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked249/verifier-stops.md). Pointee77 includes8 logic/69 instrumentation;trust31 is logic. Extent67 means4 named/63 unchecked;entry42 is a linking obligation. Complete [cause-first frontier](scheduler-frontier.md) retains dependency-not-compiled6,assembly0,opcode0. Uncompiled `wake_q_add` blocks536/564 overlapping roots(U/V);`do_idle`2(U),`housekeeping_setup`2(P). Eight new unlinked own admissions have actual CPU symbolic-source refusals(P/U),**0 new links**;[716 real providers](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md).
 
