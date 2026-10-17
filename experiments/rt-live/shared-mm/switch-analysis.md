@@ -92,3 +92,5 @@ final extractor and six complete guest observations. Both pass full CRC
 readback. Shared SDK,execution images and earlier source replay archives
 remain inputs. Completed scratch and raw copies retire after this analysis
 and CSVs are pushed;two RT build roots stay below3GiB.
+
+After `1e3fad54b` was pushed,[retirement](switch-data/retirement.csv) removed 381 completed files /9,302,016 allocated bytes across three owned build/raw paths. Raw directory citations above are historical. All7,005 baseline/repair/active-arrival canonical references,three manifests,both image pairs and both exact archives remain hash-identical. The compact observations reproduce21 functional CSVs byte-for-byte. [Readback](switch-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB while the bounded arrival run continues.

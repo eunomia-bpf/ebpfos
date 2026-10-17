@@ -1,0 +1,5 @@
+check,count,result
+"canonical baseline,repair and active arrival references",7005,hash-identical
+functional CSV replay from compact six-guest observations,21,byte-identical
+exact input and observation archives,2,CRC and SHA256 passed
+RT roots,2,retained;each below3GiB
