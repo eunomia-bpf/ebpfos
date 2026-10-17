@@ -1,0 +1,68 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+12425,vma_wants_writenotify,0,not_compiled,,native-boundary,,V
+12426,mm_take_all_locks,0,not_compiled,,"native-boundary: native inline get_current in mm_take_all_locks: refused frame: non-scalar, computational o",,V
+12427,mm_drop_all_locks,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+12428,mmap_region,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+12429,__mmap_complete,0,not_compiled,,"native-boundary: native inline get_current in __mmap_complete: refused frame: non-scalar, computational or ",,V
+12430,do_brk_flags,0,not_compiled,,"native-boundary: native inline get_current in do_brk_flags: refused frame: non-scalar, computational or mul",,V
+12431,unmapped_area,0,not_compiled,,"native-boundary: native inline get_current in unmapped_area: refused frame: non-scalar, computational or mu",,V
+12432,unmapped_area_topdown,0,not_compiled,,"native-boundary: native inline get_current in unmapped_area_topdown: refused frame: non-scalar, computation",,V
+12433,expand_downwards,0,not_compiled,,"native-boundary: native inline get_current in expand_downwards: refused frame: non-scalar, computational or",,V
+12434,vma_iter_store_overwrite,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12435,__vm_munmap,1,rejected,-22,ownership: # must be referenced or trusted,47,U
+12436,insert_vm_struct,1,rejected,-22,ownership: # must be referenced or trusted,55,U
+12437,vma_mmu_pagesize,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+12438,relocate_vma_down,0,not_compiled,,"native-boundary: {""native_constant_formals"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",,V
+12439,create_init_stack_vma,1,admitted,0,,,
+12440,do_mseal,0,not_compiled,,"native-boundary: native inline get_current in do_mseal: refused frame: non-scalar, computational or multi-b",,V
+12441,mseal_apply,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+12442,__x64_sys_mseal,1,admitted,0,,,
+12443,split_page,1,admitted,-13,,,
+12444,nr_free_buffer_pages,0,not_compiled,,native-boundary,,V
+12445,nr_free_zone_pages,1,rejected,-13,other: cannot access ptr member prev with moff # in struct list_head with off # size #,66,V
+12446,is_free_buddy_page,1,admitted,0,,,
+12447,get_zeroed_page_noprof,1,admitted,0,,,
+12448,get_free_pages_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,12,V
+12449,__alloc_frozen_pages_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,136,V
+12450,get_page_from_freelist,0,not_compiled,,"native-boundary: native inline __preempt_count_add in get_page_from_freelist: refused frame: non-scalar, co",,V
+12451,__alloc_pages_slowpath,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12452,__do_trace_mm_page_alloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,V
+12453,__alloc_pages_cpuset_fallback,1,not_checked,-22,other: # is not a scalar,,V
+12454,warn_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12455,__zone_watermark_ok,1,admitted,0,,,
+12456,__do_trace_reclaim_retry_zone,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,V
+12457,unreserve_highatomic_pageblock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12458,move_freepages_block,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12459,__move_freepages_block,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',38,V
+12460,__set_pfnblock_flags_mask,1,not_checked,-22,other: # type=scalar expected=fp,,V
+12461,__drain_all_pages,0,not_compiled,,"native-boundary: native inline variable__ffs in __drain_all_pages: refused frame: non-scalar, computational",,V
+12462,drain_pages_zone,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,V
+12463,free_pcppages_bulk,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+12464,__get_pfnblock_flags_mask,1,not_checked,-22,other: # type=scalar expected=fp,,V
+12465,__free_one_page,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,76,U
+12466,__rmqueue_pcplist,1,rejected,-13,other: pointer store: destination is not writable,644,V
+12467,__do_trace_mm_page_alloc_zone_locked,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12468,try_to_claim_block,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12469,__do_trace_mm_page_alloc_extfrag,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,V
+12470,check_new_page_bad,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",26,V
+12471,reserve_highatomic_pageblock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12472,prep_new_page,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12473,kernel_init_pages,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,22,V
+12474,prep_compound_page,1,rejected,-13,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",52,V
+12475,bad_page,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12476,free_reserved_page,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,V
+12477,___free_pages,1,admitted,-22,,,
+12478,setup_per_zone_lowmem_reserve,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,104,V
+12479,calculate_totalreserve_pages,1,admitted,0,,,
+12480,__do_trace_mm_calculate_totalreserve_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+12481,__free_frozen_pages,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __free_frozen_pages: refused frame: non-scalar, compu",,V
+12482,__free_pages_ok,1,rejected,-13,pointer_provenance: # #-bit pointer arithmetic prohibited,80,V
+12483,__do_trace_mm_page_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,V
+12484,free_tail_page_prepare,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,24,V
+12485,free_page_is_bad,1,rejected,-22,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,11,V
+12486,free_frozen_page_commit,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,59,V
+12487,free_one_page,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12488,add_page_to_zone_llist,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
