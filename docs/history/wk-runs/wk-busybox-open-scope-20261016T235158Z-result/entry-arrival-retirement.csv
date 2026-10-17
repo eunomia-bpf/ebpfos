@@ -1,0 +1,2 @@
+path,regular_files,allocated_file_bytes,analysis_and_CSVs_pushed,compressed_emitted_object_matches,open_readers,removed
+.build/wk-whole-kernel/vma-arrival-235158,67,12328960,True,True,0,True
