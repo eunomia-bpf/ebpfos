@@ -29,3 +29,6 @@ Following the immediate through the call's actual arguments and resolved IR cost
 Write the unit and lifetime beside each value. Trace assignments in execution order and locate the exact loop scope before counting rows or changing cleanup.
 
 Write down which register is the pointer base, which is the scalar offset and which argument each value supplies. Map an immediate back to its actual object before inferring a type or range; confirm the failing operation and its branch in emitted instructions and IR. [Trace-based correction](https://github.com/eunomia-bpf/ebpfos/blob/2c22453f63897fbbb1d607c30f1ec3fa21e32bfe/docs/tmp/20260906-v49-blocker-review.md).
+
+
+The [98-root control setup/CSV](../history/wk-runs/wk-cpu-offset-rule-20261017T041505Z/analysis.md) reuseda Popen variable forits analysisPath afterlaunch,andthenfailed while recording `.pid`. The child wasalreadyrunning:recoverits actualPID fromthe CSV writtenbeforethe failure andcheckits command,insteadofreexecuting setup andduplicating thecontrol. Onlybookkeepingwasrepaired;no compiler/KVM failure oradditionalprocesswasclaimed. The retained initialreader showsthe exactorder.
