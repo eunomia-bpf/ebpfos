@@ -3805,3 +3805,35 @@ _kstrtoull,15421,native-boundary,native-boundary: outside original function lack
 _parse_integer,15423,native-boundary,native-boundary: outside original function lacks a checked native binding,_parse_integer_limit
 kstrtou16_from_user,15430,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrtou16
 kstrtos8_from_user,15432,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrtos8
+kstrtoll,15434,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_kstrtoull
+kstrtos16_from_user,15435,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrtos16
+kstrtobool_from_user,15441,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrtobool
+lcm_not_zero,15447,native-boundary,native-boundary: outside original function lacks a checked native binding,gcd
+lcm,15448,native-boundary,native-boundary: outside original function lacks a checked native binding,gcd
+intlog10,15450,native-boundary,native-boundary: outside original function lacks a checked native binding,intlog2
+blake2s_compress,15459,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
+__initstub__kmod_blake2s__173_155_blake2s_mod_init4,15463,native-boundary,native-boundary: outside original function lacks a checked native binding,blake2s_mod_init
+hchacha_block_generic,15465,native-boundary,native-boundary: outside original function lacks a checked native binding,chacha_permute
+chacha_block_generic,15467,native-boundary,native-boundary: outside original function lacks a checked native binding,chacha_permute
+sha256_final,15476,native-boundary,native-boundary: outside original function lacks a checked native binding,__sha256_final
+sha256,15477,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__sha256_final
+sha224_final,15479,native-boundary,native-boundary: outside original function lacks a checked native binding,__sha256_final
+sha224,15480,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__sha256_final
+hmac_sha256_usingrawkey,15481,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__hmac_sha256_final;__hmac_sha256_preparekey
+__hmac_sha256_preparekey,15482,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sha224
+__hmac_sha256_final,15483,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__sha256_final
+hmac_sha256_preparekey,15484,native-boundary,native-boundary: outside original function lacks a checked native binding,__hmac_sha256_preparekey
+hmac_sha256_init_usingrawkey,15485,native-boundary,native-boundary: outside original function lacks a checked native binding,__hmac_sha256_preparekey
+hmac_sha256_final,15486,native-boundary,native-boundary: outside original function lacks a checked native binding,__hmac_sha256_final
+hmac_sha256,15487,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__hmac_sha256_final
+hmac_sha224_usingrawkey,15488,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__hmac_sha256_final;__hmac_sha256_preparekey
+hmac_sha224_preparekey,15489,native-boundary,native-boundary: outside original function lacks a checked native binding,__hmac_sha256_preparekey
+hmac_sha224_init_usingrawkey,15490,native-boundary,native-boundary: outside original function lacks a checked native binding,__hmac_sha256_preparekey
+hmac_sha224_final,15491,native-boundary,native-boundary: outside original function lacks a checked native binding,__hmac_sha256_final
+hmac_sha224,15492,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__hmac_sha256_final
+__initstub__kmod_libsha256__206_504_sha256_mod_init4,15493,native-boundary,native-boundary: outside original function lacks a checked native binding,sha256_mod_init
+sha256_mod_init,15494,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sha256_blocks_avx;sha256_blocks_avx2;sha256_blocks_ni;sha256_blocks_phe;sha256_blocks_ssse3
+sha256_blocks_ni,15495,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
+sha256_blocks_avx2,15497,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
+sha256_blocks_avx,15498,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
+sha256_blocks_ssse3,15499,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable

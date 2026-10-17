@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+15434,kstrtoll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15435,kstrtos16_from_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15436,kstrtos16,1,admitted,0,,,,
+15437,kstrtoll_from_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+15438,kstrtol_from_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+15439,kstrtoint_from_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+15440,kstrtoint,1,admitted,0,,,,
+15441,kstrtobool_from_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15442,kstrtobool,1,admitted,0,,,,
+15443,_kstrtoul,1,admitted,0,,,,
+15444,_kstrtol,1,admitted,0,,,,
+15445,iter_div_u64_rem,1,admitted,0,,,,
+15446,gcd,1,admitted,0,,,,
+15447,lcm_not_zero,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15448,lcm,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15449,intlog2,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",27,27,V
+15450,intlog10,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15451,int_pow,1,rejected,-7,verifier_limit: BPF program is too large. Processed # insn,71,71,U
+15452,int_sqrt,1,admitted,0,,,,
+15453,reciprocal_value_adv,1,admitted,0,,,,
+15454,reciprocal_value,1,admitted,0,,,,
+15455,crc32c,1,admitted,-13,,,116,
+15456,crc32_le,1,admitted,-13,,,116,
+15457,crc32_be,1,admitted,-13,,,117,
+15458,blake2s_update,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",122,122,V
+15459,blake2s_compress,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15462,blake2s_final,1,not_checked,-22,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,,,V
+15463,__initstub__kmod_blake2s__173_155_blake2s_mod_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15464,blake2s_mod_init,1,admitted,0,,,,
+15465,hchacha_block_generic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15466,chacha_permute,1,admitted,0,,,,
+15467,chacha_block_generic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15468,sha256_mod_exit,1,admitted,0,,,,
+15469,sha256_blocks_generic,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,1197,1197,U
+15470,sha256_init,1,admitted,0,,,,
+15471,sha256_finup_2x_is_optimized,1,admitted,0,,,,
+15472,sha256_finup_2x,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15473,sha256_finup_2x_sequential,0,not_compiled,,codegen: unsupported argument ABI,,,V
+15474,__sha256_update,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,82,82,U
+15475,__sha256_final,1,admitted,-22,,,111,
+15476,sha256_final,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15477,sha256,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15478,sha224_init,1,admitted,0,,,,
+15479,sha224_final,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15480,sha224,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15481,hmac_sha256_usingrawkey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15482,__hmac_sha256_preparekey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15483,__hmac_sha256_final,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15484,hmac_sha256_preparekey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15485,hmac_sha256_init_usingrawkey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15486,hmac_sha256_final,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15487,hmac_sha256,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15488,hmac_sha224_usingrawkey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15489,hmac_sha224_preparekey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15490,hmac_sha224_init_usingrawkey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15491,hmac_sha224_final,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15492,hmac_sha224,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15493,__initstub__kmod_libsha256__206_504_sha256_mod_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15494,sha256_mod_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15495,sha256_blocks_ni,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15496,sha256_blocks_phe,0,not_compiled,,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,,,P
+15497,sha256_blocks_avx2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15498,sha256_blocks_avx,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15499,sha256_blocks_ssse3,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
