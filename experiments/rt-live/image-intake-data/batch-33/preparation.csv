@@ -1,0 +1,24 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_balance_dirty_pages,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_balance_dirty_pages"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_balance_dirty_pages"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_balance_dirty_pages"", ""native_arguments"": 9, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1,fs,native,emit,native-entry: outside_live_core_text,{}
+__initstub__kmod_binfmt_script__300_156_init_script_binfmt1,fs,native,emit,native-entry: outside_live_core_text,{}
+is_current_namespace,fs,emitted,,,{}
+is_empty_dir_inode,fs,emitted,,,{}
+m_start,fs,emitted,,,{}
+maximum_alignment,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+mmap_write_unlock.15495,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mmap_write_unlock.15495"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""mmap_write_unlock.15495"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+may_use_mount,fs,native,emit,native-entry: no_entry_trace_site,{}
+mnt_get_count,fs,emitted,,,{}
+mnt_get_writers,fs,emitted,,,{}
+mnt_may_suid,fs,emitted,,,{}
+mnt_ns_loop,fs,emitted,,,{}
+mnt_release_group_id,fs,emitted,,,{}
+our_mnt,fs,emitted,,,{}
+pidfd_pid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pidfd_pid"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""pidfd_pid"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""pidfd_pid"", ""native_arguments"": 1, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+pidfs_prepare_pid,fs,emitted,,,{}
+proc_ns_file,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""proc_ns_file"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""proc_ns_file"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""proc_ns_file"", ""native_arguments"": 1, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+pidfs_put_data,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+simple_setattr,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""simple_setattr"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""simple_setattr"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+seq_put_decimal_ull,fs,emitted,,,{}
+sync_lazytime,fs,emitted,,,{}
+sync_filesystem,fs,emitted,,,{}

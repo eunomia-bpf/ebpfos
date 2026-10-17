@@ -1,0 +1,20 @@
+function,caller,address,bytes,instruction
+mnt_get_count,mntput_no_expire_slowpath,0xffffffff8124d6b6,e815020000,call   ffffffff8124d8d0 <mnt_get_count>
+mnt_get_writers,cleanup_mnt,0xffffffff8124db7f,e8fc000000,call   ffffffff8124dc80 <mnt_get_writers>
+sync_lazytime,iput,0xffffffff8124ed2d,e80e010000,call   ffffffff8124ee40 <sync_lazytime>
+sync_lazytime,__writeback_single_inode,0xffffffff812532cd,e86ebbffff,call   ffffffff8124ee40 <sync_lazytime>
+sync_filesystem,generic_shutdown_super,0xffffffff814b42cb,e8d07f0100,call   ffffffff814cc2a0 <sync_filesystem>
+sync_filesystem,freeze_super,0xffffffff814b4754,e8477b0100,call   ffffffff814cc2a0 <sync_filesystem>
+mnt_get_count,may_umount_tree,0xffffffff814bfbc4,e807ddd8ff,call   ffffffff8124d8d0 <mnt_get_count>
+mnt_get_writers,sb_prepare_remount_readonly,0xffffffff814c0093,e8e8dbd8ff,call   ffffffff8124dc80 <mnt_get_writers>
+mnt_get_count,path_umount,0xffffffff814c037c,e84fd5d8ff,call   ffffffff8124d8d0 <mnt_get_count>
+mnt_ns_loop,path_mount,0xffffffff814c0e0e,e8dd8f0f00,call   ffffffff815b9df0 <mnt_ns_loop>
+mnt_get_writers,path_mount,0xffffffff814c0f39,e842cdd8ff,call   ffffffff8124dc80 <mnt_get_writers>
+mnt_get_count,propagate_mount_busy,0xffffffff814ca782,e84931d8ff,call   ffffffff8124d8d0 <mnt_get_count>
+mnt_get_count,propagate_mount_busy,0xffffffff814ca841,e88a30d8ff,call   ffffffff8124d8d0 <mnt_get_count>
+sync_lazytime,vfs_fsync_range,0xffffffff814cc247,e8f42bd8ff,call   ffffffff8124ee40 <sync_lazytime>
+sync_filesystem,__x64_sys_syncfs,0xffffffff814cc3df,e8bcfeffff,call   ffffffff814cc2a0 <sync_filesystem>
+sync_filesystem,proc_reconfigure,0xffffffff814d36ae,e8ed8bffff,call   ffffffff814cc2a0 <sync_filesystem>
+sync_filesystem,tracefs_reconfigure,0xffffffff814dc32f,e86cfffeff,call   ffffffff814cc2a0 <sync_filesystem>
+mnt_get_writers,do_mount_setattr,0xffffffff815b916a,e8114bc9ff,call   ffffffff8124dc80 <mnt_get_writers>
+mnt_ns_loop,check_for_nsfs_mounts,0xffffffff815b9daf,e83c000000,call   ffffffff815b9df0 <mnt_ns_loop>

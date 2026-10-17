@@ -1,0 +1,5 @@
+arm,function,variant,load_rc,processed,reason
+compiled,m_start,first,-22,0,replacement requires a scalar or void result
+compiled,m_start,second,-22,0,replacement requires a scalar or void result
+failure,m_start,first,-22,0,replacement requires a scalar or void result
+failure,m_start,second,-22,0,replacement requires a scalar or void result

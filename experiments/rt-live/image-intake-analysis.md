@@ -2312,3 +2312,83 @@ removed41,036 files/257,056,768 allocated bytes;current owned duplicates retire
 after this analysis and extracts are pushed. Two reusable RT build roots stay.
 
 After `3c9559759` was pushed, [retirement](image-intake-data/batch-32/retirement.csv) removed 40,121 completed files/243,650,560 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,369 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all three execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-32/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch33: twelve filesystem arrivals and live task composition
+
+**2,462 entries linked together (+12);2,417 outside project `kernel/ebpfos`,
+L1 remains45;kernel/sched272,canonical BusyBox149/1,012 (+1).** The bounded
+23-offer cut through WK batch225 emits13 originals. Twelve bind with every
+preceding2,450 resident;`m_start` keeps its native body after the entry-load
+interface refuses a pointer result. New BusyBox-path member `sync_lazytime`
+records780 actual compiled calls;the other eleven arrivals have sampled zero,
+and old residents are unsampled. [Functions](image-intake-data/batch-33/functions.csv),
+[scopes](image-intake-data/batch-33/coverage-scopes.csv),
+[observations](image-intake-data/batch-33/observed-arrivals.csv).
+
+Separate native,normal and forced-failure four-CPU/2GiB KVM boots return0/errors0.
+Both switched arms install/restore all2,462 through21 quiescent journals each.
+All185,240 entry-byte checks match. Normal339 complete BusyBox blocks and
+forced349 equal native's two oracle blocks;normal includes two complete final
+cohort blocks. The forced409-byte partial tail is excluded. Every complete
+block checks384 successful scheduler yields. All three arms reach ECHILD
+before restoration/release. [Arms](image-intake-data/batch-33/arms.csv),
+[workload](image-intake-data/batch-33/workload.csv),
+[yields](image-intake-data/batch-33/workload-yields.csv),
+[drain](image-intake-data/batch-33/workload-retirement.csv),
+[journals](image-intake-data/batch-33/journals-parts.csv),
+[entry-byte checks](image-intake-data/batch-33/entry-byte-parts.csv).
+
+The one entry-load refusal occurs in both O0/O2 copies in both switched guests:
+`m_start`,EINVAL,`replacement requires a scalar or void result`,processed0.
+This is an entry-interface refusal,not reversal of WK's own-body admission.
+Ten host refusals remain:one nine-register entry,two init-text entries,two
+emitted native argument-contract refusals,two source-prototype layouts,one
+missing source/native entry,one absent trace site and one logical argument
+layout. No per-function workaround or verifier relaxation. [Preparation](image-intake-data/batch-33/preparation.csv),
+[classes/owners](image-intake-data/batch-33/blocked-classes.csv),
+[exact entry failures](image-intake-data/batch-33/entry-load-refusals.csv).
+Both switched arms report one load failure/zero cold failures.
+
+All61 observer attachments pass and all reported recursion misses are0.
+There are no new timing samples or eligible scalar differentials. Per-function
+state/effect differentials and median/tail costs remain unknown;whole-workload
+equality is narrower evidence. [Attachments](image-intake-data/batch-33/sampled-attachments.csv),
+[misses](image-intake-data/batch-33/sampled-misses.csv),
+[costs](image-intake-data/batch-33/sampled-costs.csv),
+[differentials](image-intake-data/batch-33/sampled-differentials.csv).
+
+Historical named union2,482→2,494(+12) is separate from2,462 active together.
+Post-run readback checks all7,350 preceding canonical references against prior
+pushed Batch32 goldens;it is not an invented pre-run capture. Twelve new roots
+retain5,937 decoded instruction rows and19 aligned native caller edges. This
+uses the previously verified unused-complete-object ABI audit binary,with its
+exact earlier compiler/header closure retained;no new compiler,verifier,JIT,
+budget or KOperation rule is introduced in this source cut.
+[Readback](image-intake-data/batch-33/baseline-readback.csv),
+[compiler identity](image-intake-data/batch-33/compiler-source-reference.csv),
+[static counts](image-intake-data/batch-33/code-counts.csv),
+[instructions](image-intake-data/batch-33/instructions.csv),
+[callers](image-intake-data/batch-33/native-callers.csv).
+
+The per-process step was separately pushed as16dbf159c:
+[live task derivation](task-derive-analysis.md). Verified cold BPF merges a
+base view plus sparse updates into11 actual syscall exports,without reloading
+20 resident target graphs. Two native/compiled KVM guests pass114 functional
+rows/eight BusyBox blocks/125 graph observations;one peer stays asleep while
+the other selects its derived view. Four failures preserve source frames and
+FD counts;source views retire independently and all21 target IDs disappear
+before task exit. Actual new task-view munmap executes once,but already belongs
+to this common cohort,so it adds no global name. No target hot instruction is
+added by composition;existing task-table load/indirect dispatch remains and
+per-call costs are unknown. PoCs5/6 remain unaccepted:two stateful algorithms,
+queued two-layout effect inverses and worker/IRQ closure remain open. The fixed
+21:26 UTC deadline is still future at this report;no acceptance or expired-time
+claim. Runtime358 and the separate task image retain distinct identities.
+
+Raw:`results/rt-image-intake-20261017-01/batch-33/` and its sibling
+`open-next37-prepare/`. [Replay](image-intake-data/batch-33/input-archives.csv)
+retains exact units,authorities,tools,controllers,all three output tarballs and
+commands. [Images](image-intake-data/batch-33/images.csv). Prior live-derivation
+cleanup removed461 files/69,697,536 allocated bytes,with7,412 canonical refs
+unchanged. Current owned builds/raw retire after this evidence push;two RT
+build roots stay. No whole-image compiler/admission batch ran.

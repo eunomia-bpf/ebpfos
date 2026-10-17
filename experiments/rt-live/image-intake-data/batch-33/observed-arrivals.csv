@@ -1,0 +1,13 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+is_current_namespace,fs,0,not measured,not measured
+is_empty_dir_inode,fs,0,not measured,not measured
+mnt_get_count,fs,0,not measured,not measured
+mnt_get_writers,fs,0,not measured,not measured
+mnt_may_suid,fs,0,not measured,not measured
+mnt_ns_loop,fs,0,not measured,not measured
+mnt_release_group_id,fs,0,not measured,not measured
+our_mnt,fs,0,not measured,not measured
+pidfs_prepare_pid,fs,0,not measured,not measured
+seq_put_decimal_ull,fs,0,not measured,not measured
+sync_filesystem,fs,0,not measured,not measured
+sync_lazytime,fs,780,not measured,not measured
