@@ -1,0 +1,6 @@
+metric,value
+identity_compiler_tools,36
+archived_elf_files,40
+archived_elf_bytes,28858984
+compressed_archive_bytes,12714559
+canonical_ir_btf_images_copied,0

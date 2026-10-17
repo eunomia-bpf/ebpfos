@@ -1,0 +1,3 @@
+# Actual open-image compiler tools
+
+The active055349 frozen compiler has completed whole-source preparation and started the first per-root batch. Its actual top-level compiler/loader/transport ELF artifacts are retained in `results/wk-open-image-20261017T055349Z/executed-tools.tar.gz`; every archive member matches its build bytes, and every compiler hash already recorded in identity.json.gz matches. This preserves the actual executed tools before eventual build retirement, including the emitter and loader. Adjacent CSV records counts/sizes. Source pin d3897b148; input IR/BTF/images stay borrowed. No root KVM/admission/entry-execution result is claimed by this host readback.
