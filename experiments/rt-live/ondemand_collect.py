@@ -151,6 +151,7 @@ def main():
     oracle = None
     arms, workload, patches, journals, progress, receipts = [], [], [], [], [], []
     refusals = []
+    compiled_module_samples = Counter()
     snapshots_file = kvm / 'snapshots.json.gz'
     snapshots = json.loads(read(snapshots_file)) if snapshots_file.exists() else []
     offered = {(r['function'], r['object'], r['fields'],
@@ -163,6 +164,10 @@ def main():
         assert summary['errors'] == 0
         sampled = records(folder / 'sampled-spans.csv.gz') if (folder / 'sampled-spans.csv.gz').exists() else []
         assert summary['new_timing_samples'] == sum(bool(r['ns']) for r in sampled)
+        if arm == 'compiled':
+            compiled_module_samples.update(
+                links.get(r['function'], {}).get('module')
+                for r in sampled if r['ns'])
         assert summary['workload_ok'] == (arm != 'failure')
         loads = records(folder / 'functions.csv.gz')
         for load in loads:
@@ -342,9 +347,7 @@ def main():
         retained_first=sum(links[name]['module'] == m for name in retained),
         retained_second=sum(links[name]['module'] == m for name in retained_second),
         updated=sum(links[name]['module'] == m for name in updated),
-        new_timing_samples=sum(bool(r['ns']) and links.get(r['function'], {}).get('module') == m
-                              for r in records(kvm / 'compiled/sampled-spans.csv.gz'))
-            if (kvm / 'compiled/sampled-spans.csv.gz').exists() else 0)
+        new_timing_samples=compiled_module_samples[m])
         for m, n in sorted(modules.items())])
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
     outcomes = []

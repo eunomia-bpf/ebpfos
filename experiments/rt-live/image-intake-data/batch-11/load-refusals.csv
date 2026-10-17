@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,ap_starting,first,-2,results/rt-image-intake-20261017-01/batch-11/kvm/compiled/ap_starting-first.verifier.gz,,,,,kfunc btf_id 41183 is not registered as a KOperation,0,1000000
+compiled,ap_starting,second,-2,results/rt-image-intake-20261017-01/batch-11/kvm/compiled/ap_starting-second.verifier.gz,,,,,kfunc btf_id 41183 is not registered as a KOperation,0,1000000
+failure,ap_starting,first,-2,results/rt-image-intake-20261017-01/batch-11/kvm/failure/ap_starting-first.verifier.gz,,,,,kfunc btf_id 41183 is not registered as a KOperation,0,1000000
+failure,ap_starting,second,-2,results/rt-image-intake-20261017-01/batch-11/kvm/failure/ap_starting-second.verifier.gz,,,,,kfunc btf_id 41183 is not registered as a KOperation,0,1000000

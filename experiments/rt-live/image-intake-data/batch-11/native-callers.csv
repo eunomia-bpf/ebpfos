@@ -1,0 +1,6 @@
+function,caller,address,bytes,instruction
+play_dead_common,native_play_dead,0xffffffff8121292d,e89e000000,call   ffffffff812129d0 <play_dead_common>
+ap_calibrate_delay,start_secondary,0xffffffff8127d10c,e85f090000,call   ffffffff8127da70 <ap_calibrate_delay>
+match_smt,set_cpu_sibling_map,0xffffffff812816a0,e85b360300,call   ffffffff812b4d00 <match_smt>
+match_smt,set_cpu_sibling_map,0xffffffff81281742,e8b9350300,call   ffffffff812b4d00 <match_smt>
+acpi_processor_power_init_bm_check,acpi_processor_get_power_info,0xffffffff81596d01,e8dac7e4ff,call   ffffffff813e34e0 <acpi_processor_power_init_bm_check>

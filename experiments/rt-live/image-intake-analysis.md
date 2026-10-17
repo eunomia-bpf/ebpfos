@@ -93,3 +93,89 @@ Automatic observations retain367,686 spans across15 timed functions (normal168,6
 Raw execution paths are `results/rt-image-intake-20261017-01/batch-09/kvm/` and `batch-10/{compiled,failure}/`; batch10's `kvm/` view links the actual exports and reused native arm. All guest launch staging retired after checked export. Two reusable RT build roots stay below3GiB each. Completed raw and preparation duplicates retire after these analyses/extracts are pushed; final canonical2,155 triples and replay inputs remain.
 
 After `0ae2b3f15` and corrected evidence `11dc37f79` were pushed, [retirement](image-intake-data/batch-10/retirement.csv) removed74,438 completed files /408,883,200 allocated bytes across15 owned paths: both arrival preparations, runtime build scratch, all pre-review/corrected guest exports and class-check raw. Canonical2,155 object/field/IR references were checked before and after. All source/class replay ZIPs remain, and the separate [exact executable archive](image-intake-data/batch-10/executables-archive.csv) retains the actual guest transport binaries and launch recipes. No active process referenced retired paths. Raw paths above are now historical; two RT roots remain107MiB/704MiB. Inventory bytes are allocated-file counts, not a claim about net shared filesystem reclamation.
+
+**Arrival batch11: whole image linked in place2,177 together (+22)** across74
+source modules, with kernel/sched268 and canonical BusyBox142/1,012. One bounded
+cut takes32 fresh completed WK offers, prepares23, and actually loads/links22
+at the next switch points. This is runtime intake, not another image-wide
+compiler/admission batch. All2,155 preceding accepted bindings remain.
+[Per-function results](image-intake-data/batch-11/functions.csv),
+[module counts](image-intake-data/batch-11/modules.csv),
+[actual preparation](image-intake-data/batch-11/preparation.csv).
+
+Three constant bodies refuse the existing generic native-text check:
+`acpi_processor_init_invariance_cppc`, `ap_init_aperfmperf`, and
+`bp_init_aperfmperf` contain unresolved native alternatives. They stay native;
+they are not fabricated failed CPU differentials. Three other inputs refuse
+native-boundary preparation and three have init-only native entries. Of the23
+emitted arrivals, `ap_starting` refuses actual replacement loading before
+instruction analysis: `kfunc btf_id 41183 is not registered as a KOperation`.
+Both copies in both switched arms retain that exact stop,0 processed and the
+unchanged1,000,000 limit. No new KOperation, registration bypass, verifier rule,
+JIT or budget change is made. [Load failures](image-intake-data/batch-11/load-refusals.csv),
+[candidates](image-intake-data/batch-11/candidates.csv).
+
+A fresh original-native KVM guest is the oracle. The normal and forced-failure
+KVM guests both activate and restore all2,177, in18 journals, with139,148 matching
+direct-E9 entry-byte observations and zero runtime errors. Both run concurrently
+on the shared host. Native has two complete BusyBox blocks; normal231 and
+forced226 complete blocks have byte-equal bodies. Normal has two final-cohort
+blocks. Forced failure has no final-cohort block; its220-byte incomplete tail
+is retained without credit. [Arms](image-intake-data/batch-11/arms.csv),
+[workload](image-intake-data/batch-11/workload.csv),
+[journals](image-intake-data/batch-11/journals.csv),
+[entry-check parts](image-intake-data/batch-11/entry-byte-parts.csv).
+
+Automatic sampling retains375,811 body/callee spans: native52,127,
+normal173,158, forced150,526, across15 sampled functions. Normal median deltas
+range0..995ns; the upper `update_curr_fair` generation2 row has only three
+compiled/two native samples. These instrumented, unpaired state-dependent
+spans do not isolate binding cost or establish near-native overhead. There
+are520 common scalar observations for `fault_in_kernel_space`, zero mismatches;
+individual differentials for the other2,176 functions and general state/effect
+equivalence remain unmeasured. The22 new entries are outside the historical
+sampler's selected set: their hits and individual call costs remain unknown.
+[All costs and tails](image-intake-data/batch-11/sampled-costs.csv),
+[bounded scalar comparisons](image-intake-data/batch-11/sampled-differentials.csv).
+
+Actual JIT/native/caller dumps retain3,259 instructions for22 new roots and
+five aligned native callers. They preserve the existing direct binding shape;
+no new instruction is placed on their ordinary call paths by this step.
+[Dump extracts](image-intake-data/batch-11/instructions.csv).
+
+RT also removes one generic cold-report bottleneck: the collector reparsed the
+entire normal sampled-span CSV separately for every source module. It now
+counts those same samples during its existing checked arm pass and uses that
+counter for module rows. This changes no refusal, admission or execution check.
+Both collectors process the same real KVM receipts; **all97 emitted CSVs are
+byte-identical**, and their full result JSON agrees. No timing speedup is
+inferred. [Paired extract hashes](image-intake-data/batch-11/collector-equivalence.csv),
+[before/after source replay](image-intake-data/batch-11/collector-archive.csv).
+This minimal shared-code piece is built directly in RT; it does not wait on
+another lane.
+
+The current manifest is
+`results/rt-image-intake-20261017-01/batch-11/current-functions.json.gz`.
+Raw is `batch-11/{native,compiled,failure}/`, with a `kvm/` view of the actual
+exports. [Arrival replay](image-intake-data/batch-11/input-archive.csv) retains
+exact units/authority, final triples, structured failures and frozen runtime
+sources. [Exact executables](image-intake-data/batch-11/executables-archive.csv)
+retain actual controllers/managers/observer, workload, scheduler stimulus,
+sample plans and commands. Both original execution images are unchanged;
+retained Linux7.1.8/L1 extensions and inherited2,048-subprogram ceiling are
+not relabeled upstream-stock whole-image admission. TSC is checked in every
+completed guest.
+
+A separate evidence-transport diagnostic under
+`results/rt-export-check-20261017-01/` tries QEMU's faster ISA-UART clock while
+exporting a deterministic1MiB payload. Only QEMU monitor text appears; no
+complete guest/payload receipt is observed. The owned probe is terminated and
+**no transport change is adopted**. This is neither a successful KVM workload
+nor an established kernel failure. [Actual attempt](image-intake-data/batch-11/transport-control.csv)
+and [compact input/command/serial archive](image-intake-data/batch-11/transport-archive.csv)
+retain the negative result. Ordinary batch11 exports use the unchanged path.
+
+Guest launch staging is retired after checked export. Two RT build roots remain
+under3GiB each; completed raw/build duplicates retire only after this analysis
+and extracts are pushed. Canonical current2177 triples, exact replay archives
+and active per-process inputs remain.

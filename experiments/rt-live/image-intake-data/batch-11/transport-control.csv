@@ -1,0 +1,2 @@
+run,control,input_bytes,input_sha256,serial_bytes,complete,kernel_execution,result
+results/rt-export-check-20261017-01,QEMU isa-serial baudbase1843200,1048576,5585ce2e05c6ef86b2e6b0ee1091c2875f3a94a74a226a93da584f2fad181bca,134,0,unobserved,owned probe terminated after no completion;no transport change adopted
