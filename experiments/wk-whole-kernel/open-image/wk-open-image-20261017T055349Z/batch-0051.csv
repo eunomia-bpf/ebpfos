@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+2443,__bad_area_nosemaphore,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2444,dump_pagetable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2445,show_ldttss,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2446,spurious_kernel_fault,0,not_compiled,,native-boundary,,V
+2447,spurious_kernel_fault_check,1,admitted,0,,,
+2448,__do_trace_page_fault_kernel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+2449,__do_trace_page_fault_user,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+2450,iounmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2451,ioremap_wt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2452,__ioremap_caller,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2453,__ioremap_collect_map_flags,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,V
+2454,first_valid_pfn,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',54,V
+2455,ioremap_wc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2456,ioremap_uc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2457,ioremap_prot,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2458,ioremap_encrypted,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2459,ioremap_cache,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2460,ioremap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2461,ioremap_change_attr,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,49,V
+2462,arch_memremap_wb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2463,xlate_dev_mem_ptr,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",15,V
+2464,unxlate_dev_mem_ptr,0,not_compiled,,native-boundary,,V
+2465,is_early_ioremap_ptep,1,admitted,0,,,
+2466,early_ioremap_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2467,early_ioremap_pmd,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',23,V
+2468,__early_set_fixmap,0,not_compiled,,native-boundary,,V
+2469,ex_get_fixup_type,1,admitted,0,,,
+2470,fixup_exception,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2471,ex_handler_msr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2472,early_fixup_exception,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2473,task_size_32bit,1,admitted,0,,,
+2474,task_size_64bit,1,admitted,0,,,
+2475,arch_mmap_rnd,1,admitted,0,,,
+2476,arch_pick_mmap_layout,1,admitted,0,,,
+2477,get_mmap_base,1,admitted,0,,,
+2478,mmap_address_hint_valid,1,admitted,0,,,
+2479,valid_phys_addr_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2480,valid_mmap_phys_addr_range,1,admitted,0,,,
+2481,pfn_modify_allowed,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',55,V
+2482,pte_alloc_one,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,25,V
+2483,___pte_free_tlb,1,rejected,-22,other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,10,V
+2484,___pmd_free_tlb,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2485,___pud_free_tlb,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2486,___p4d_free_tlb,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2487,pgd_page_get_mm,1,admitted,0,,,
+2488,pgd_alloc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2489,pgd_free,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2490,ptep_set_access_flags,1,admitted,0,,,
+2491,ptep_test_and_clear_young,1,admitted,0,,,
+2492,pmdp_test_and_clear_young,1,admitted,0,,,
+2493,ptep_clear_flush_young,1,admitted,0,,,
+2494,reserve_top_address,1,admitted,0,,,
+2495,__native_set_fixmap,1,admitted,0,,,
+2496,native_set_fixmap,1,admitted,0,,,
+2497,p4d_set_huge,1,admitted,0,,,
+2498,p4d_clear_huge,1,admitted,0,,,
+2499,pud_set_huge,1,admitted,0,,,
+2500,pmd_set_huge,1,admitted,0,,,
+2501,pud_clear_huge,1,admitted,0,,,
+2502,pmd_clear_huge,1,admitted,0,,,
+2503,pud_free_pmd_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2504,pmd_free_pte_page,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,V
+2505,pte_mkwrite,1,admitted,0,,,
+2506,pmd_mkwrite,1,admitted,0,,,

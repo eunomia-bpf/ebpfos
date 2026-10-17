@@ -16,7 +16,7 @@ Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selec
 
 [PoC8 matched data](../eval/agent-evolution/matched/analysis.md):ordinary `mprotect` native/unchanged/proposed1.660/1.710/1.140µs;hot-switch/native-restore medians1.75/163.6ms;20k-pair workload48.64/51.10/17.99ms. [Dense continuity](../eval/agent-evolution/switch-continuity-dense/analysis.md):all36 requests retain worker progress;maximum cold/hot/restore gaps0.211/0.214/0.380ms,API restore median220.5ms. Larger1.120ms pre-request tail retained;no machine-wide bound. Predicate-only cost remains open.
 
-Open-boundary whole image: **984 own admitted /1,732 compiled /3,264 completed of20,965**;17,701 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **1,010 own admitted /1,769 compiled /3,328 completed of20,965**;17,637 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest links:+5 logic/0 wrappers. **390 compiled/unlinked:229 rejected /75 not checked /86 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 

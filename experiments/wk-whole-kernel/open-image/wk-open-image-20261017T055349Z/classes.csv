@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,517,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,402,U
-native-boundary,288,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,532,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,411,U
+native-boundary,291,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",156,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,147,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,149,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,109,V
 ownership: # must be referenced or trusted,73,U
 unresolved_symbol: unresolved extern or call binding,46,P
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",41,V
+pointer_provenance: # invalid mem access 'scalar',27,V
 other: pointer store: destination is not writable,25,V
-pointer_provenance: # invalid mem access 'scalar',22,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),16,V
@@ -37,6 +37,7 @@ pointer_provenance: # invalid mem access '<symbol>',4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 other: arg1 expected pointer to func,3,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 verifier_limit: The sequence of # jumps is too complex.,3,U
@@ -53,7 +54,6 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 other: arg2 expected pointer to func,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
@@ -211,10 +211,13 @@ other: kernel function free_percpu args## pointer type UNKNOWN  is not supported
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: pointer store: immediate is not a nullable null pointer,1,V
+"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
