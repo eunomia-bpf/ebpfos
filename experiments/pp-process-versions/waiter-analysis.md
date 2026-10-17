@@ -89,3 +89,8 @@ payloads and both owned/transferred build paths retired. All nine guest tables
 reproduced before deletion; the input bundle and source archive remain at the
 result root. Deep raw citations above are now historical. See RT's
 [retirement analysis and receipt](../rt-live/published-raw-retirement-20261017.md).
+
+The outer historical `factory_run.py` wrapper also accepts and forwards the
+explicit VMA header. Its missing-header diagnostic is checked before reading
+retired image paths; this is a host argument check, with no new guest or timing
+run. [Argument controls](waiter-data/replay-controls.csv).

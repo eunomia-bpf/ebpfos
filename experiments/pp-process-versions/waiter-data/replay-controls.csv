@@ -1,0 +1,5 @@
+control,returncode,scope,guest_started,passed
+factory-required,2,host argument parsing only,0,1
+timing-scope,2,host argument parsing only,0,1
+types-required,2,host argument parsing only,0,1
+factory-wrapper-guard,2,host argument parsing only,0,1

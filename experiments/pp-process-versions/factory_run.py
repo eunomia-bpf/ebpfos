@@ -17,7 +17,10 @@ def main():
     for name in ['work', 'out', 'image-run', 'baseline-image-run', 'baseline-run']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--memory-component', action='store_true')
+    p.add_argument('--vma-types', type=Path, help='retained VMA type header (gzip) for the selected image')
     a = p.parse_args()
+    if a.memory_component and not a.vma_types:
+        p.error('--memory-component requires --vma-types')
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -61,7 +64,7 @@ def main():
                    '--runtime', a.baseline_run, '--field-policy', work/'field.o', '--shared-export', work/'shared-export.o',
                    '--fork-views', '--factory-views']
         if a.memory_component:
-            command.append('--memory-component')
+            command += ['--memory-component', '--vma-types', a.vma_types.resolve()]
         subprocess.run(list(map(str, command)), check=True)
         for name in ['fork-inputs.json', 'factory-inputs.json']:
             pack(name, json.dumps(vars(a), default=str, indent=2).encode())
