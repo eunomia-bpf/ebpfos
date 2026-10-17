@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+2635,phys_mem_access_prot_allowed,1,admitted,0,,,
+2636,pfnmap_setup_cachemode,1,admitted,0,,,
+2637,pfnmap_track,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2638,pfnmap_untrack,0,not_compiled,,native-boundary,,V
+2639,setup_init_pkru,1,admitted,0,,,
+2640,__initstub__kmod_pkeys__345_183_create_init_pkru_value7,1,admitted,0,,,
+2641,__execute_only_pkey,0,not_compiled,,"native-boundary: native inline variable__ffs in __execute_only_pkey: refused frame: non-scalar, computation",,V
+2642,__arch_override_mprotect_pkey,1,admitted,0,,,
+2643,bpf_arch_text_invalidate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2644,bpf_arch_text_poke,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2645,__bpf_arch_text_poke,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2646,ex_handler_bpf,1,admitted,0,,,
+2647,arch_alloc_bpf_trampoline,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2648,jit_fill_hole,1,not_checked,-22,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,,V
+2649,arch_free_bpf_trampoline,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2650,arch_protect_bpf_trampoline,1,admitted,0,,,
+2651,arch_prepare_bpf_trampoline,0,not_compiled,,codegen: unsupported argument ABI,,V
+2652,__arch_prepare_bpf_trampoline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2653,emit_cfi,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+2654,emit_store_stack_imm64,0,not_compiled,,native-boundary,,V
+2655,save_args,0,not_compiled,,native-boundary,,V
+2656,emit_mov_imm64,0,not_compiled,,native-boundary,,V
+2657,invoke_bpf,0,not_compiled,,codegen: unsupported argument ABI,,V
+2658,invoke_bpf_prog,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2659,restore_regs,0,not_compiled,,native-boundary,,V
+2660,emit_align,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+2661,emit_ldx,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',182,V
+2662,emit_mov_imm32,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',145,V
+2663,emit_stx,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',220,V
+2664,bpf_arch_text_copy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2665,arch_bpf_trampoline_size,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+2666,arch_prepare_bpf_call,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2667,arch_prepare_bpf_dispatcher,0,not_compiled,,codegen: unsupported argument ABI,,V
+2668,cmp_ips,1,admitted,0,,,
+2669,emit_bpf_dispatcher,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2670,emit_indirect_jump,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2671,bpf_int_jit_compile,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2672,do_jit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2673,detect_insn_reg_usage,1,admitted,0,,,
+2674,emit_mov_reg,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',230,V
+2675,emit_insn_suffix_SIB,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+2676,emit_ldx_index,0,not_compiled,,native-boundary,,V
+2677,emit_stx_index,0,not_compiled,,native-boundary,,V
+2678,emit_atomic_rmw,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2679,emit_spectre_bhb_barrier,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2680,bpf_jit_supports_kfunc_call,1,admitted,0,,,
+2681,bpf_jit_supports_subprog_tailcalls,1,admitted,0,,,
+2682,bpf_jit_supports_percpu_insn,1,admitted,0,,,
+2683,bpf_jit_free,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2684,bpf_jit_supports_exceptions,1,admitted,0,,,
+2685,bpf_jit_supports_private_stack,1,admitted,0,,,
+2686,arch_bpf_stack_walk,1,admitted,0,,,
+2687,bpf_arch_poke_desc_update,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2688,bpf_jit_supports_arena,1,admitted,0,,,
+2689,bpf_jit_supports_insn,1,admitted,0,,,
+2690,bpf_jit_supports_ptr_xchg,1,admitted,0,,,
+2691,bpf_arch_uaddress_limit,1,admitted,0,,,
+2692,bpf_jit_supports_timed_may_goto,1,admitted,0,,,
+2693,bpf_jit_supports_fsession,1,admitted,0,,,
+2694,init_sev_config,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2695,trace_raw_output_task_rename,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2696,trace_raw_output_task_prctl_unknown,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2697,trace_raw_output_task_newtask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2698,trace_event_raw_event_task_rename,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V

@@ -1,22 +1,22 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,540,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,555,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,431,U
-native-boundary,304,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",166,V
+native-boundary,311,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",170,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,151,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,112,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,116,V
 ownership: # must be referenced or trusted,75,U
 unresolved_symbol: unresolved extern or call binding,46,P
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,V
-pointer_provenance: # invalid mem access 'scalar',28,V
+pointer_provenance: # invalid mem access 'scalar',32,V
 other: pointer store: destination is not writable,25,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,20,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),16,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",16,V
 other: # cannot write into rdonly_untrusted_mem,16,V
 memory_bounds: access beyond BTF type bounds,13,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",13,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
@@ -24,12 +24,12 @@ other: # type=scalar expected=fp,12,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,12,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 btf_metadata: pointer store: stored value is not a BTF pointer,9,V
+codegen: unsupported argument ABI,9,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,9,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,8,V
 other: pointer store: stored value is untrusted or expired,7,V
-codegen: unsupported argument ABI,6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
 other: # is not a scalar,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
@@ -38,6 +38,7 @@ ownership: Unreleased reference id=# alloc_insn=#,4,U
 pointer_provenance: # invalid mem access '<symbol>',4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
+codegen: BPF stack limit exceeded,3,U
 other: arg1 expected pointer to func,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,3,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),3,V
@@ -48,7 +49,6 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 assembly: typed CPU/context storage binding required,2,U
 btf_metadata: pointer store: incompatible BTF pointee,2,V
-codegen: BPF stack limit exceeded,2,U
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",2,V
@@ -175,6 +175,7 @@ native-boundary: native inline native_cpuid in parse_topology: refused frame: in
 native-boundary: native inline native_cpuid in populate_cache_leaves: refused frame: inline frame is incomp,1,V
 native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused frame: inline frame is inc,1,V
 "native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline variable__ffs in __execute_only_pkey: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in amd_detect_prefcore: refused frame: non-scalar, computation",1,V
@@ -214,6 +215,7 @@ other: kernel function kstrtoull args## pointer type INT unsigned long long is n
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
+other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: pointer store: immediate is not a nullable null pointer,1,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1,V
