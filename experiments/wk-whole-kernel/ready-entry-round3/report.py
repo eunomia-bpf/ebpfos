@@ -16,6 +16,8 @@ def write(out,name,data,columns=None):
 
 def cold_stop(row):
  d=json.loads(row['diagnostic']);deps=[x for r in d.get('refused',[])for x in r.get('dependencies',[])]
+ if row['stage']=='native-text-variants'and d.get('accepted')is False and d.get('refusal')=='constant_source_has_unresolved_native_text_variants':
+  return 'native_text: unresolved runtime text variants','P'
  if deps:
   status=deps[0]['status'];return 'native_entry: '+status,'U'if status=='poison_control'else'P/RT'
  if row['reason'].startswith('native-entry: emitted_native_contract_argument_'):return 'native_entry: argument contract unavailable','P/V'

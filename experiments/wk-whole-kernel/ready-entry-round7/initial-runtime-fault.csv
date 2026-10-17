@@ -1,0 +1,2 @@
+function,object,object_sha256,reason,fault_function,serial,source_admission_revoked,linked_credit,already_in_committed_fault_ledger,rollback_checked,new_link_credit
+will_become_orphaned_pgrp,/workspaces/repository/.build/wk-ready-entry-round7-20261017T213730Z/prepare/63/component/component.o,067e010461e9278e238e0c157403c2df68cda6f7d897d9b1980229942ecaff06,actual JIT execution fault,will_become_orphaned_pgrp,/workspaces/repository/results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled-serial.log.gz,False,0,True,False,0

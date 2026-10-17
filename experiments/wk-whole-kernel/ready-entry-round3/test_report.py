@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Controls for observed pre-body refusals, not synthetic kernel admissions."""
-import importlib.util,unittest
+import importlib.util,json,unittest
 from pathlib import Path
 s=importlib.util.spec_from_file_location('entry_report',Path(__file__).with_name('report.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class Attribution(unittest.TestCase):
+ def test_structured_text_variant_refusal_keeps_its_preload_scope(self):
+  row=dict(function='mm_free_global_asid',stage='native-text-variants',reason='native-text-variants: 1',diagnostic=json.dumps(dict(accepted=False,constant_source=True,refusal='constant_source_has_unresolved_native_text_variants')))
+  self.assertEqual(m.cold_stop(row),('native_text: unresolved runtime text variants','P'))
+  row['diagnostic']=json.dumps(dict(accepted=True,constant_source=True,refusal='constant_source_has_unresolved_native_text_variants'))
+  with self.assertRaises(ValueError):m.cold_stop(row)
  def test_saved_scalar_stop_keeps_the_rejected_root_and_pc(self):
   r,_=m.load_stop('irq_finalize_oneshot',"Validating irq_finalize_oneshot() func#1...\n27: (79) r1 = *(u64 *)(r1 +120)\nR1 invalid mem access 'scalar'\nprocessed 26 insns (limit 1000000)\n",False)
   self.assertEqual((r['own'],r['instruction'],r['owner']),('rejected','27','U/V'))

@@ -7,6 +7,15 @@ BASE=ROOT/'results/wk-ready-entry-round2-20261017T180225Z';IMAGE=ROOT/'results/r
 STATE=ROOT/'.build/wk-whole-kernel/ready-entry-round3-current.json'
 RUN_PREFIX=None
 def packed(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(v,mtime=0))
+def runtime_failure_index(raw,committed=None):
+ # Use the existing exact-object filter for observed execution failures.
+ # Its committed extract survives retirement of the producer's raw tree.
+ committed=committed or ROOT/'experiments/rt-live/image-intake-data/runtime-failures.csv'
+ path=raw/'runtime-failures.json.gz'
+ with committed.open()as source:rows=list(csv.DictReader(source))
+ if path.exists():rows.extend(json.loads(gzip.decompress(path.read_bytes())))
+ unique={(r['function'],r['object_sha256']):r for r in rows}
+ packed(path,json.dumps(list(unique.values())).encode());return path
 def command(raw,label,argv):
  argv=list(map(str,argv));q=subprocess.run(argv,cwd=ROOT,capture_output=True);packed(raw/(label+'.json.gz'),json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)
  if q.returncode:raise RuntimeError(q.stderr.decode(errors='replace')[-2000:])
@@ -74,7 +83,7 @@ def finish_preparation(s):
 def run(s):
  w=Path(s['build']);raw=Path(s['raw']);sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
  inputs=dict(sdk=str(sdk/'kernel-source'),libbpf=str(sdk/'libbpf/libbpf.a'),authority=str(sdk/'tools/field_authority.o'),authority_load=str(sdk/'tools/field_authority_load.o'),source=str(w/'source/experiments/rt-live'));(w/'runtime-inputs.json').write_text(json.dumps(inputs))
- argv=[sys.executable,w/'source/experiments/rt-live/ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',IMAGE/'bzImage','--image',IMAGE/'bzImage','--scheduler-load',sdk/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['offered']),'--sample-size','4','--sample-new','--count-only','--retire-staging']
+ argv=[sys.executable,w/'source/experiments/rt-live/ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',IMAGE/'bzImage','--image',IMAGE/'bzImage','--scheduler-load',sdk/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['offered']),'--sample-size','4','--sample-new','--count-only','--retire-staging','--runtime-failures',runtime_failure_index(raw)]
  command(raw,'runtime-result',argv);s['phase']='three KVM arms complete; collection pending';STATE.write_text(json.dumps(s))
 
 def collect(s):

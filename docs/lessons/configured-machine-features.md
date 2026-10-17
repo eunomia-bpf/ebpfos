@@ -39,3 +39,7 @@ Record actual guest features and selected alternatives. Preserve native illegal-
 ## Related lessons
 
 [nontext sections](nontext-sections.md), [assembly stack and vectors](assembly-stack-and-vectors.md), [measurement identity drift](measurement-identity-drift.md).
+
+## Constant source versus live alternative text (October17)
+
+The [seventh WK entry cut](../../experiments/wk-whole-kernel/ready-entry-round7/analysis.md) cold-refuses `emulate_vsyscall_gp` and `mm_free_global_asid` before loading. Their actual structured native-text reports say `constant_source_has_unresolved_native_text_variants`,with retained `.altinstructions` sites. The shared cause reader now attributes that real structured refusal to `native_text: unresolved runtime text variants`(P),rather than collapsing it into exit status1 or a verifier rejection. An accepted text report cannot supply that refusal. [Cold rows](../../experiments/wk-whole-kernel/ready-entry-round7/preparation.csv),raw `results/wk-ready-entry-round7-20261017T213730Z/prepare/`. The compiler's original refusal remains unchanged;site discovery and source own admission do not establish configured text equivalence.
