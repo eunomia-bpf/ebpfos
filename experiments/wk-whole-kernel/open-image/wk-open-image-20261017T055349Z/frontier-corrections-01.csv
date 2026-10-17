@@ -1236,3 +1236,20 @@ futex_wait_multiple,6705,"native-boundary: native inline get_current in futex_wa
 __futex_wait,6707,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,futex_do_wait;futex_unqueue;futex_wait_setup
 futex_wait,6708,"native-boundary: native inline get_current in futex_wait: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,__futex_wait;futex_setup_timer;futex_wait_restart
 futex_wait_restart,6709,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_no_restart_syscall;futex_wait
+nrcpus,6726,native-boundary,native-boundary: outside original function lacks a checked native binding,get_option
+maxcpus,6728,native-boundary,native-boundary: outside original function lacks a checked native binding,get_option
+wake_up_all_idle_cpus,6731,"native-boundary: native inline variable__ffs in wake_up_all_idle_cpus: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,wake_up_if_idle
+smp_call_on_cpu,6732,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_on_cpu_callback
+__smp_call_single_queue,6738,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_ipi_send_cpu.7212
+__do_trace_ipi_send_cpu.7212,6740,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,generic_smp_call_function_single_interrupt
+smp_call_function_many,6743,native-boundary,native-boundary: outside original function lacks a checked native binding,smp_call_function_many_cond
+__do_trace_ipi_send_cpumask,6746,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,generic_smp_call_function_single_interrupt
+smp_call_function_any,6747,"native-boundary: native inline __preempt_count_add in smp_call_function_any: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+smp_call_function,6748,"native-boundary: native inline __preempt_count_add in smp_call_function: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,smp_call_function_many_cond
+on_each_cpu_cond_mask,6749,"native-boundary: native inline __preempt_count_add in on_each_cpu_cond_mask: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,smp_call_function_many_cond
+kick_all_cpus_sync,6750,native-boundary,native-boundary: outside original function lacks a checked native binding,do_nothing;smp_call_function
+s_start,6770,native-boundary,native-boundary: outside original function lacks a checked native binding,update_iter
+s_next,6772,native-boundary,native-boundary: outside original function lacks a checked native binding,update_iter
+bpf_iter_ksym_seq_stop,6777,native-boundary,native-boundary: outside original function lacks a checked native binding,ksym_prog_seq_show
+bpf_iter_ksym_seq_show,6778,native-boundary,native-boundary: outside original function lacks a checked native binding,ksym_prog_seq_show
+ksym_prog_seq_show,6779,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_iter_run_prog

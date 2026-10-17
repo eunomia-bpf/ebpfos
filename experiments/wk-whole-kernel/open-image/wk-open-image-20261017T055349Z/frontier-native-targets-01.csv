@@ -6,15 +6,16 @@ _dev_printk,12,P
 on_each_cpu_cond_mask,12,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
+smp_call_function_single,11,P
 atomic_notifier_call_chain,10,P
 kstrtobool,10,P
-smp_call_function_single,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
 __nbcon_atomic_flush_pending,7,P
 __wake_up_klogd,7,P
 do_error_trap,7,P
+get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
 __flush_work,6,P
@@ -32,7 +33,6 @@ avg_vruntime,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
-get_option,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
@@ -130,6 +130,7 @@ ring_buffer_record_off,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 simple_strtoull,3,P
+smp_call_function_many_cond,3,P
 stack_trace_consume_entry,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
@@ -270,6 +271,7 @@ futex_ref_is_dead,2,P
 futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
+generic_smp_call_function_single_interrupt,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
@@ -293,6 +295,7 @@ is_swbp_insn,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
+ksym_prog_seq_show,2,P
 kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
 kthread_flush_work_fn,2,P
@@ -372,6 +375,7 @@ tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
 unregister_console_locked,2,P
 unregister_sysctl_table,2,P
+update_iter,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
@@ -422,6 +426,7 @@ __do_trace_dma_sync_single_for_device,1,P
 __do_trace_dma_unmap_phys,1,P
 __do_trace_dma_unmap_sg,1,P
 __do_trace_emulate_vsyscall,1,P
+__do_trace_ipi_send_cpu.7212,1,P
 __do_trace_irq_handler_entry.5838,1,P
 __do_trace_irq_handler_exit.5839,1,P
 __do_trace_irq_matrix_alloc,1,P
@@ -535,6 +540,7 @@ async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
+bpf_iter_run_prog,1,P
 bpf_prog_pack_alloc,1,P
 bpf_task_storage_free,1,P
 bts_event_start,1,P
@@ -654,6 +660,7 @@ do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
 do_kern_addr_fault,1,P
+do_nothing,1,P
 do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
 do_settimeofday64,1,P
@@ -1042,6 +1049,8 @@ sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
 simple_read_from_buffer,1,P
+smp_call_function,1,P
+smp_call_on_cpu_callback,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
 space_used,1,P
@@ -1130,6 +1139,7 @@ vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 wait_rcu_exp_gp,1,P
 wake_up_all_idle_cpus,1,P
+wake_up_if_idle,1,P
 work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 workqueue_softirq_dead,1,P
