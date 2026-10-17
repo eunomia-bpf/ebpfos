@@ -1,0 +1,9 @@
+function,WK_own_admitted,real_selected_units,selected_definitions_present,final_translation_rc,normalized_cause,owner,stage,new_KVM_loads,new_links,joined_IR_sha256
+__x64_sys_sched_setaffinity,True,110,110,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,5b7687303ada582520ec9eab141995daa167725f8cc51bb576bf687bda404af8
+__x64_sys_sched_yield,True,84,84,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,5f3d2499c8a457f8498451fadfd4677be9d0e5074721ca690100fe0deffde338
+migrate_enable,True,106,106,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,1ac743ac8ec7ce92f3643708fa7c12456438cd82a77de4500e10ad179d4826f8
+preempt_schedule,True,83,83,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,3f5212134494afca1c1400d8930653ba8cd815367bc5c104762cda7037cc6346
+preempt_schedule_common,True,82,82,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,413cabf07909bccf7f948e94ad1ec74cd6141e130b323f5b46b6dc8f7e970a6c
+preempt_schedule_notrace,True,82,82,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,481497e9eb63890ff6b9cf9b330004b9e5ffbc376e76dec288425825b1e6841d
+sched_cpu_wait_empty,True,84,84,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,683075975c66224958191da139849b6a61a8353991f6ec3cce3332f0b9426054
+yield,True,85,85,7,CPU root use needs symbolic source emission,P / U,host image linkage before codegen/load,0,0,deae0ed5701f77ffd0c85ea2aad7ba648a9b16a72912e13a3921395417fda330

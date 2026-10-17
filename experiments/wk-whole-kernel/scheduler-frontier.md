@@ -6,10 +6,10 @@
 
 | Lead | Class to take now | Class size | Required boundary |
 |---|---|---:|---|
-| P (including SC handoff) | Native argument pointee transport |79|77 named rejects/2 admitted roots with callee stops;69 instrumentation/10 logic |
+| P (including SC handoff) | Native argument pointee transport |77|77 named rejects;69 instrumentation/8 logic |
 | V | Reference type/extent at arguments |67|4 named rejects/63 unchecked;retain actual allocation/type/nullable extent |
 | P / RT (SC handoff) | Native entry argument/context transport |42|38 trace forwarders/4 logic;U/V retain the4 logic contracts |
-| U | Referenced/trusted pointer provenance and lifetime |33|33 logic;31 named rejects/2 runtime obligations;retain actual lifetime/authority |
+| U | Referenced/trusted pointer provenance and lifetime |32|32 logic;31 named rejects/1 runtime obligation;retain actual lifetime/authority |
 | U (SCH handoff) / P | Real-callee closure/provider joining |6|5 logic/1 init;actual callee repairs;no placeholders |
 
 SCH's generic callback-address linkage rule advances10 scoped logic roots (9 primary callback-linkage roots plus find_lowest_rq after the separate CPU rule). **Linked240→240,0 new own admissions/complete graphs.** Actual next cause-first classes:code-pointer storage9(SC/U/V),callback FUNC_PROTO extent1(SC/P/V). Independent readback checks20 complete named triplets,416 real provider definition occurrences,13 global→local target bindings and unchanged field tables. These scoped next stops do not replace the frozen572-function census. [Every root/PC/real provider/owner](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/callback-linkage-readback.md).
@@ -44,12 +44,12 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 
 | Normalized cause | Count | R/U/A | Owners |
 |---|---:|---:|---|
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 79 | 77/0/2 | P / V |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 77 | 77/0/0 | P / V |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 67 | 4/63/0 | P / V |
 | link: native entry argument contract | 42 | 0/0/42 | P / SC / RT; U / V |
-| ownership: # must be referenced or trusted | 33 | 31/0/2 | U / V |
-| btf_prototype: arg## fixed memory cannot erase typed write authority | 29 | 11/10/8 | U / V |
-| pointer_provenance: # invalid mem access 'scalar' | 23 | 22/0/1 | U / V |
+| ownership: # must be referenced or trusted | 32 | 31/0/1 | U / V |
+| btf_prototype: arg## fixed memory cannot erase typed write authority | 26 | 11/10/5 | U / V |
+| pointer_provenance: # invalid mem access 'scalar' | 22 | 22/0/0 | U / V |
 | memory_write_authority: write into map forbidden, value_size=# off=# size=# | 20 | 20/0/0 | U / V |
 | link: no native entry trace site | 18 | 0/0/18 | RT; SCH / RT |
 | other: pointer store: destination is not writable | 16 | 16/0/0 | U / V |
@@ -60,6 +60,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | btf_metadata: pointer store: stored value is not a BTF pointer | 10 | 8/0/2 | U / V |
 | link: outside live core text | 10 | 0/0/10 | RT |
 | global_linkage: callback function not static | 9 | 9/0/0 | U / V |
+| link: CPU root requires symbolic source emission | 8 | 0/0/8 | P / U |
 | link: replacement result requires scalar or void | 8 | 0/0/8 | P / V / RT |
 | other: # type=scalar expected=fp | 8 | 8/0/0 | U / V |
 | pointer_provenance: Possibly NULL pointer passed to trusted arg2 | 7 | 7/0/0 | V |
@@ -75,13 +76,13 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | memory_alignment: misaligned access off (#; #)+# size # | 4 | 4/0/0 | U / V |
 | other: # is ptr_housekeeping invalid variable offset: off=#, var_off=(#; #) | 4 | 4/0/0 | U / V |
 | other: # is ptr_list_head invalid negative access: off=-# | 4 | 3/0/1 | U / V |
-| other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_ | 4 | 3/0/1 | U / V |
 | memory_bounds: invalid access to memory, mem_size=# off=# size=# | 3 | 3/0/0 | U / V |
 | offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
 | offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
 | offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
 | other: # cannot write into rdonly_untrusted_mem | 3 | 3/0/0 | U / V |
 | other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #) | 3 | 3/0/0 | U / V |
+| other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_ | 3 | 3/0/0 | U / V |
 | other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | 3 | 0/3/0 | U / V |
 | other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_ | 3 | 3/0/0 | U / V |
 | other: arg1 expected pointer to func | 3 | 3/0/0 | U / V |
@@ -142,3 +143,5 @@ SC's complete56-function native-slot handoff covers56 ofthe116 own-admitted runt
 SCH's immutable-table rule clears the6 current PELT variable-storage-offset rejections in its paired final cohort:6 logic own admits/0 wrappers,1 complete graph,0 links. The5 other complete graphs still reject in real __do_trace_pelt_* providers atP/V scalar-only-pointee contracts. __accumulate_pelt_segments is an admitted provider buthas no native symbol in either actual admission orRT image;no entry is invented. Both intermediate/final cohorts check the same6 gains,not12. Six callback-address exports remain absent from the queued8471 catalog(P/SC source-only diagnosis). [Exact named logs/real bodies/provider/native-entry searches](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/immutable-tables-readback.md). Primary573 partition and812/306/81 stay frozen until a complete census.
 
 SCH a410488c8 supplies a scoped repair for2 ofthe4 arithmetic-offset-class logic functions:update_rq_clock andcpu_util newly admit complete real-callee graphs. Six before/after loads retain all named global checks;update_group_capacity keeps its earlier nonwritable destination stop.0 newlinks,0 wrappers. The completed573-class census remains unchanged pending its next matching measurement;these2 runtime intakes are separate from the active4dd snapshot. [Exact six receipts/provider hashes](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/cpu-joins-readback.md).
+
+WK directly prepares all8 newly admitted/unlinked roots with716 real provider occurrences;all8 host translations refuse symbolic CPU source emission(P/U),0 new KVM loads/links. Scheduler240→240. [Actual preparations/current-tool reproduction](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md).

@@ -44,3 +44,5 @@ producers. This prevents the demonstrated merge; the20 runtime preparations
 are unchanged and exercise no current CPU/storage-helper collision. Their10
 emitted offers all refuse in KVM; no Linux admission gain is attributed to the
 control or to fewer earlier-stop rows in a different WK census.
+
+The October17 [WK8-offer composition/CSVs](../history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md) observes both failures in real saved units:LLVM only-needed selection can leave an earlier supplied provider unimported when its use appears in a later input;linking all definitions then collides on generated CPU helpers. The existing compiled-unit C++ linker retains all716 selected definition occurrences with their private identities/contracts. All8 complete graphs still refuse CPU symbolic-source relocation before KVM,so this packaging repair adds0 links/admissions. Earlier attempts remain separately compressed under results/wk-sched-compiler-refresh-20261016T234507Z/sched/entry-arrival/.
