@@ -2310,3 +2310,5 @@ remain in CRC-read [replay archives](image-intake-data/batch-32/input-archives.c
 [Images](image-intake-data/batch-32/images.csv). Prior cleanup4dc367b56
 removed41,036 files/257,056,768 allocated bytes;current owned duplicates retire
 after this analysis and extracts are pushed. Two reusable RT build roots stay.
+
+After `3c9559759` was pushed, [retirement](image-intake-data/batch-32/retirement.csv) removed 40,121 completed files/243,650,560 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,369 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all three execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-32/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
