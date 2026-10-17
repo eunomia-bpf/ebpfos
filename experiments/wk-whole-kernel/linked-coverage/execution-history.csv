@@ -1,4 +1,5 @@
 function,execution_hits,source_id,source_run,function_table
+shmem_truncate_range,111,RT-batch-28,results/rt-image-intake-20261017-01/batch-28,experiments/rt-live/image-intake-data/batch-28/functions.csv
 vmstat_cpu_down_prep,3,RT-batch-27,results/rt-image-intake-20261017-01/batch-27,experiments/rt-live/image-intake-data/batch-27/functions.csv
 noop_dirty_folio,15075,RT-batch-26,results/rt-image-intake-20261017-01/batch-26,experiments/rt-live/image-intake-data/batch-26/functions.csv
 __try_to_del_timer_sync,329,RT-batch-23,results/rt-image-intake-20261017-01/batch-23,experiments/rt-live/image-intake-data/batch-23/functions.csv
