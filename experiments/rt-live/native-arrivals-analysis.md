@@ -120,3 +120,13 @@ and driver source. The final ELF/bzImage and current function triples remain
 canonical at `execution-image/` and `artifacts/`. Earlier retained canonical
 source archives are listed in the input recipes. Raw output retires only after
 this analysis and its small extracts are pushed.
+
+After evidence commit `c52ff7f42` was pushed, RT removed its
+`native-arrivals` build leaf and the published guest/code/diagnostic outputs: 41
+paths, 28086 regular files, 3058769920 unique allocated file bytes.
+These deep raw citations now name retired outputs; the committed CSVs retain
+their observations. All 1064 current artifact/image references stay hash-identical;
+all 4 exact source/input archives pass CRC checks, and native IR/aggregates
+pass gzip integrity checks. Canonical images, manifests, function triples and
+archives remain. Two reusable RT build roots remain.
+[Removal inventory](native-arrivals-data/retirement.csv).
