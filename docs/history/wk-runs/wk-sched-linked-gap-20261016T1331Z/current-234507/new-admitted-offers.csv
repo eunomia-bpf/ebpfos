@@ -1,0 +1,9 @@
+function,WK_own_body_admitted,WK_closure_complete,actual_failed_callee,actual_callee_cause,owner,linked_before,new_link_credit
+__x64_sys_sched_setaffinity,True,False,sched_setaffinity,pointer_provenance: # invalid mem access 'scalar',U / V,False,0
+__x64_sys_sched_yield,True,False,do_sched_yield,ownership: # must be referenced or trusted,U / V,False,0
+migrate_enable,True,False,___migrate_enable,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",U / V,False,0
+preempt_schedule,True,False,__schedule,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,False,0
+preempt_schedule_common,True,False,__schedule,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,False,0
+preempt_schedule_notrace,True,False,__schedule,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,False,0
+sched_cpu_wait_empty,True,False,__do_trace_sched_set_state_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,P / V,False,0
+yield,True,False,__do_trace_sched_set_state_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,P / V,False,0

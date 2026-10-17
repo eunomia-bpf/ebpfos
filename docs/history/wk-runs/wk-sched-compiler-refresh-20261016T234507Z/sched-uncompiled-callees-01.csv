@@ -1,0 +1,7 @@
+module,callee,functions,examples,state,compiler_cause,owner
+kernel/sched,wake_q_add,710,"['___migrate_enable', '___task_rq_lock', '__balance_callbacks']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+kernel/sched,do_idle,2,"['cpu_startup_entry', 'play_idle_precise']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+kernel/sched,housekeeping_setup,2,"['housekeeping_isolcpus_setup', 'housekeeping_nohz_full_setup']",not compiled,native-boundary: outside module function lacks a checked native binding,P
+kernel/sched,sched_clock_init_late,1,['__initstub__kmod_build_utility__808_247_sched_clock_init_late7'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+kernel/sched,sched_show_task,1,['show_state_filter'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+kernel/sched,sysrq_sched_debug_show,1,['show_state_filter'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U

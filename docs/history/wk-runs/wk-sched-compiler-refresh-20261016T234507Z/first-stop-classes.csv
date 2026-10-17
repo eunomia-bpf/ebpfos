@@ -1,0 +1,3 @@
+previous_phase,previous_cause,functions
+load_or_dependency,dependency not compiled,19
+compiler,codegen: BPF stack limit exceeded,1
