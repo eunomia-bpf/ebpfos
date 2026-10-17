@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Both original export names re-admit in each immutable component view; zero new names,admissions.csv;exports.csv,No coverage-epoch change or new no-hook component
+overhead,Charged guest episodes match all four useful native jobs,episode-comparisons.csv;cost-components.csv,Composition/startup/common CLONE_VM setup excluded; no isolated call price
+switching,Actual keep/refuse/monitor/rollback on one selected task while shared-mm control stays native,requests.csv;models.csv;samples.csv,Sequential task work; API latency is not a machine-wide pause
+safety,"Shared private marker, separate groups, byte/address/VMA/retry counts and graph release all checked",sharing.csv;checks.csv;releases.csv,Native mm owner retained; no concurrent VMA interleavings or general compatibility proof
+usefulness,"Retain every signed charged episode, including any refusal or forecast miss",episode-totals.csv;episode-comparisons.csv,Scripted input transition and retained scalar proposal; future profit unproved
