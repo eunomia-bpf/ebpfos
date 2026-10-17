@@ -1,0 +1,17 @@
+arm,phase,samples,minimum_ns,median_ns,maximum_ns,scope
+eager-forward,initial-keep,2,11121,12485.5,13850,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-forward,initial-rollback,1,10731,10731,10731,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-forward,monitor-rollback,3,11600,12980,16291,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-forward,restore-native,3,13700,13990,14480,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-forward,initial-keep,2,12080,12670.0,13260,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-forward,initial-rollback,1,12640,12640,12640,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-forward,monitor-rollback,3,11120,12651,14101,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-forward,restore-native,3,11361,13220,13330,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-reverse,initial-keep,2,14140,16675.5,19211,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-reverse,initial-rollback,1,13121,13121,13121,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-reverse,monitor-rollback,3,12200,13221,13760,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+demand-reverse,restore-native,3,13621,14660,15640,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-reverse,initial-keep,2,10430,12355.0,14280,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-reverse,initial-rollback,1,15050,15050,15050,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-reverse,monitor-rollback,3,10160,12070,13390,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+eager-reverse,restore-native,3,11380,13231,226824,Synchronous selection API; not ordinary-call cost or a machine-wide pause

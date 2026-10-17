@@ -1,0 +1,5 @@
+arm,initial_keeps,initial_refusals,post_deployment_rollbacks,monitor_keeps,qualification_ns,cold_load_ns,checks,loaded,released
+eager-forward,2,1,2,0,3294911978,2177039286,1386,12,12
+demand-forward,2,1,2,0,3272644798,1747732820,1392,12,12
+demand-reverse,2,1,2,0,3603106324,1779814600,1392,12,12
+eager-reverse,2,1,2,0,2979500251,1853502490,1386,12,12

@@ -1,0 +1,4 @@
+control,rejected,rejection_location,new_KVM_calls,scope
+wrong-arrived-body,True,experiments/eval/agent-evolution/task-agent-transport/report.py:34,0,Host extraction only; genuine raw untouched
+removed-first-cold-charge,True,experiments/eval/agent-evolution/task-agent-regime/report.py:50,0,Host extraction only; genuine raw untouched
+later-demand-load-outside-qualification,True,experiments/eval/agent-evolution/task-agent-demand/report.py:28,0,Host extraction only; genuine raw untouched

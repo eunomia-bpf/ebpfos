@@ -1,0 +1,12 @@
+arm,demand,position,copy,first_version,view_count,graphs_before,graphs_after,ready_views_before,ready_views_after,begin_ns,end_ns,admission_ns,charged_within,extra_charge_added_ns,scope
+eager-forward,False,0,-1,0,6,0,12,0,6,3755357380,4079346136,323988756,cold-first-copy,0,"Actual admission interval; already inside cold or qualification, never added twice"
+demand-forward,True,0,0,0,2,0,4,0,2,14755442330,14927749047,172306717,initial-qualification,0,"Actual admission interval; already inside cold or qualification, never added twice"
+demand-forward,True,1,1,2,2,4,8,2,4,44831835910,44906156845,74320935,initial-qualification,0,"Actual admission interval; already inside cold or qualification, never added twice"
+demand-forward,True,2,2,4,2,8,12,4,6,72714301547,72830799164,116497617,initial-qualification,0,"Actual admission interval; already inside cold or qualification, never added twice"
+demand-reverse,True,0,2,4,2,0,4,0,2,13862373354,14162464581,300091227,initial-qualification,0,"Actual admission interval; already inside cold or qualification, never added twice"
+demand-reverse,True,1,1,2,2,4,8,2,4,44995199536,45272955441,277755905,initial-qualification,0,"Actual admission interval; already inside cold or qualification, never added twice"
+demand-reverse,True,2,0,0,2,8,12,4,6,73053237242,73114911981,61674739,initial-qualification,0,"Actual admission interval; already inside cold or qualification, never added twice"
+eager-reverse,False,0,-1,0,6,0,12,0,6,3224180533,3517409274,293228741,cold-first-copy,0,"Actual admission interval; already inside cold or qualification, never added twice"
+observed,True,0,0,0,2,0,4,0,2,3164094212,3545376508,381282296,diagnostic-only,0,"Actual admission interval; already inside cold or qualification, never added twice"
+observed,True,1,1,2,2,4,8,2,4,3556854563,3616880264,60025701,diagnostic-only,0,"Actual admission interval; already inside cold or qualification, never added twice"
+observed,True,2,2,4,2,8,12,4,6,3621776628,3673338118,51561490,diagnostic-only,0,"Actual admission interval; already inside cold or qualification, never added twice"

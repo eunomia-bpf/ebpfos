@@ -1,0 +1,5 @@
+arm,episodes,initial_keeps,post_deployment_rollbacks,positive_signed_episodes,native_before_ns,native_after_ns,charged_agent_ns,sum_signed_saving_vs_faster_native_ns
+eager-forward,3,2,2,2,30239031400,28231128867,29946584204,-1715455337
+demand-forward,3,2,2,2,30073034767,29574581902,29651832739,-488616211
+demand-reverse,3,2,2,2,29634727117,29849002350,29999397095,-856116521
+eager-reverse,3,2,2,2,29153802081,28836249528,29007017667,-674935817

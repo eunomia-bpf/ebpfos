@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same two exports admit on demand and are witnessed at actual entry; no new names,admissions.csv;exports.csv;observed-entry.csv,No new coverage epoch or all-eBPF closure
+overhead,Only four required graphs load at each demand qualification; every interval remains inside charged episode,admission-placement.csv;cost-components.csv,Deferred verification is still real cost; no ordinary-call price inferred
+switching,Immutable views append at stable indices; chosen task selects only verified exports and later restores,requests.csv;admission-placement.csv;sharing.csv,No machine-wide pause bound or arbitrary shared-state compatibility
+safety,Repeated/outside ranges refuse; all real graph metadata and releases persist across batches,observed-checks.csv;observed-admissions.csv;observed-releases.csv,Cold API checks do not replace verifier; native memory owner and finite inputs
+usefulness,All signed eager/demand episodes and actual decisions retained,models.csv;episode-comparisons.csv;episode-totals.csv,Fixed template and sequential shared-host boots; no causal/future/lifetime profit

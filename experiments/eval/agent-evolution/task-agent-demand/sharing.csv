@@ -1,0 +1,6 @@
+arm,selected_pid,selected_pgid,control_pid,control_pgid,private_marker,clone_vm,worker_uses_libc
+eager-forward,55,55,56,56,56,1,0
+demand-forward,54,54,55,55,55,1,0
+demand-reverse,55,55,56,56,56,1,0
+eager-reverse,55,55,56,56,56,1,0
+observed,55,55,56,56,56,1,0

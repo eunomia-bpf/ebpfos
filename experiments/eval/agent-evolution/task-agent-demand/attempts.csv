@@ -1,0 +1,7 @@
+stage,arm,rc,new_source_compositions,image_sha256,clock,actual_before,actual_after
+host-controller-build,both,0,0,,,,
+KVM,eager-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,demand-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,demand-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,eager-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,observed,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
