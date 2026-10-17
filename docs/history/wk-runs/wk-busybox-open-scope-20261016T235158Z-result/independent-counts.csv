@@ -1,0 +1,15 @@
+metric,value
+roots_checked,1012
+closure_fixed_point_rounds,5
+all_closure_flags_match,True
+compiled,929
+own_body_admitted,188
+closure_complete,18
+compiled_delta,1
+own_body_delta,1
+closure_delta,0
+admission_losses,0
+verdict_reuses,16
+fresh_KVM_graphs,911
+exact_audited_triplets,927
+new_links,0
