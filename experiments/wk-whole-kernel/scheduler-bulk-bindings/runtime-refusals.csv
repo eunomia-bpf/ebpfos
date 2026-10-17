@@ -1,0 +1,7 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+__getparam_dl,actual unpublished entry check,entry_context: bare native entry closure unsupported,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-0
+balance_dl,actual unpublished entry check,entry_context: bare native entry closure unsupported,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-1
+balance_rt,actual unpublished entry check,entry_context: bare native entry closure unsupported,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-2
+get_params,actual unpublished entry check,entry_context: bare native entry closure unsupported,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-6
+get_prio_dl,actual unpublished entry check,entry_context: bare native entry closure unsupported,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-7
+place_entity,actual unpublished entry check,entry_context: bare native entry closure unsupported,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-9

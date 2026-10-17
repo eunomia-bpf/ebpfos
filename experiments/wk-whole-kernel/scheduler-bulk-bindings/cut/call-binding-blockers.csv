@@ -1,0 +1,4 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+kernel/sched,do_idle,2,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,cpu_startup_entry;play_idle_precise
+kernel/sched,housekeeping_setup,1,internal BPF linkage,False,native-boundary: outside original function lacks a checked native binding,housekeeping_isolcpus_setup
+kernel/sched,sysrq_sched_debug_show,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,show_state_filter

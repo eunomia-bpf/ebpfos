@@ -211,7 +211,7 @@ def publish(args,completed):
         source_inputs.append(dict(module=module,**source_summary))
         if module == 'kernel/sched':
             from module_inputs import publish as publish_whole_module_inputs
-            publish_whole_module_inputs(arm,out,args.members,module)
+            publish_whole_module_inputs(arm,out,args.members,module,measured_rows=all_rows)
         from terminal_authority import publish_counts as publish_terminal_authority
         publish_terminal_authority(arm,out,label+'-terminal-authority-counts.csv')
         externs={}

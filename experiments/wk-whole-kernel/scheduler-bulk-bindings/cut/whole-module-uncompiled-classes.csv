@@ -1,0 +1,4 @@
+cause,functions
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,9
+assembly: pointer exchange requires source alignment and typed pointer storage,2
+native-boundary: outside original function lacks a checked native binding,2

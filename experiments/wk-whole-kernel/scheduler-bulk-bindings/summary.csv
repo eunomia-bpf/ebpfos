@@ -1,0 +1,10 @@
+metric,value
+functions,827
+compiled,814
+own_body_admitted,366
+complete_load_admitted,268
+closure_complete,82
+actual_load_triplets,812
+per_subprogram_records,952
+new_link_credit,0
+real_entry_execution_measured,False

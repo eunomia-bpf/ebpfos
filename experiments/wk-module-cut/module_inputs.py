@@ -37,8 +37,8 @@ def capture(raw, rows, members):
                     closure_complete=compiled and bool(row.get('closure_complete')),
                     status='missing' if compiled else 'not_compiled',
                     ir_sha256='', compressed_bytes=0,
-                    cause=row.get('normalized_cause') or row.get('compiler_cause')
-                          or row.get('own_body_verdict', 'unmeasured'))
+                    cause=(row.get('normalized_cause') or row.get('compiler_cause')
+                           or row.get('own_body_verdict') or 'unmeasured').rstrip())
                 if compiled:
                     source = raw / member
                     data = source.read_bytes() if source.is_file() else None
@@ -76,16 +76,19 @@ def capture(raw, rows, members):
     return records, summary
 
 
-def publish(raw, output, member_file, module='kernel/sched'):
+def publish(raw, output, member_file, module='kernel/sched', measured_rows=None):
     """Publish the complete required set before generated units can retire."""
     from module_readiness import table_parts
     raw, output = Path(raw), Path(output)
     with Path(member_file).open() as stream:
         members = {row['function'] for row in csv.DictReader(stream) if row['module'] == module}
-    with gzip.open(raw / 'per-function.jsonl.gz', 'rt') as stream:
-        rows = [json.loads(line) for line in stream]
+    if measured_rows is None:
+        with gzip.open(raw / 'per-function.jsonl.gz', 'rt') as stream:
+            rows = [json.loads(line) for line in stream]
+    else:
+        rows = [dict(row) for row in measured_rows]
     causes = {}
-    for part in output.glob('functions-*.csv'):
+    for part in output.glob('functions-*.csv') if measured_rows is None else []:
         with part.open() as stream:
             causes.update({r['function']: r['cause'] for r in csv.DictReader(stream)})
     for row in rows:

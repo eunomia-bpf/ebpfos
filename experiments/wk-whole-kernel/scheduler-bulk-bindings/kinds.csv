@@ -1,0 +1,5 @@
+kind,functions,compiled,own_body_admitted,closure_complete,new_link_credit
+boot initstub wrappers,8,6,3,0,0
+scheduler logic and initialization,604,593,277,40,0
+trace-forwarding wrappers,42,42,42,0,0
+tracepoint/perf instrumentation,173,173,44,42,0

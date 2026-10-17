@@ -1,0 +1,114 @@
+function,P_before_compiled,P_after_compiled,P_after_own_body,WK_full_cut_compiled,WK_full_cut_own_body,WK_full_cut_closure_complete,WK_cause,WK_instruction,comparison
+__balance_push_cpu_stop,0,1,not_checked,True,not_checked,False,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,Different complete cut/preparation; not an isolated rule delta
+__getparam_dl,0,1,admitted,True,rejected,False,btf_prototype: arg## fixed memory cannot erase typed write authority,38,Different complete cut/preparation; not an isolated rule delta
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,0,0,not_compiled,True,not_checked,False,dependency not compiled,,Different complete cut/preparation; not an isolated rule delta
+__initstub__kmod_build_utility__844_641_sched_init_debug7,0,0,not_compiled,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+__sched_setaffinity,0,1,rejected,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,24,Different complete cut/preparation; not an isolated rule delta
+__sched_setscheduler,0,1,not_checked,True,rejected,False,ownership: # must be referenced or trusted,109,Different complete cut/preparation; not an isolated rule delta
+__schedule,0,1,not_checked,True,rejected,False,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",176,Different complete cut/preparation; not an isolated rule delta
+__set_cpus_allowed_ptr_locked,0,1,not_checked,True,rejected,False,other: pointer store: stored value is untrusted or expired,81,Different complete cut/preparation; not an isolated rule delta
+__update_load_avg_cfs_rq,0,0,not_compiled,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+__update_load_avg_se,0,0,not_compiled,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+__wait_on_bit_lock,0,1,not_checked,True,rejected,False,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",25,Different complete cut/preparation; not an isolated rule delta
+__x64_sys_sched_setaffinity,0,1,rejected,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+__x64_sys_sched_setattr,0,1,rejected,True,rejected,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),113,Different complete cut/preparation; not an isolated rule delta
+__x64_sys_sched_setparam,0,1,rejected,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+__x64_sys_sched_setscheduler,0,1,rejected,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+__x64_sys_sched_yield,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+account_process_tick,0,1,not_checked,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+account_system_time,0,1,not_checked,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+balance_dl,0,1,admitted,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',72,Different complete cut/preparation; not an isolated rule delta
+balance_rt,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+can_migrate_task,0,1,not_checked,True,not_checked,False,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,Different complete cut/preparation; not an isolated rule delta
+cpu_startup_entry,0,1,admitted,True,not_checked,False,unresolved_symbol: unresolved extern or call binding,,Different complete cut/preparation; not an isolated rule delta
+cpudl_clear,0,1,rejected,True,rejected,False,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,34,Different complete cut/preparation; not an isolated rule delta
+cpudl_heapify,0,1,rejected,True,rejected,False,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,Different complete cut/preparation; not an isolated rule delta
+cpudl_set,0,1,rejected,True,rejected,False,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,34,Different complete cut/preparation; not an isolated rule delta
+cpupri_find,0,0,not_compiled,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+cpuset_cpumask_can_shrink,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+default_idle_call,0,1,not_checked,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+dequeue_dl_entity,0,1,not_checked,True,rejected,False,other: # is ptr_<type> invalid negative access: off=-#,17,Different complete cut/preparation; not an isolated rule delta
+dequeue_entities,0,0,not_compiled,True,rejected,False,ownership: # must be referenced or trusted,254,Different complete cut/preparation; not an isolated rule delta
+dequeue_rt_stack,0,1,rejected,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',191,Different complete cut/preparation; not an isolated rule delta
+dequeue_task_dl,0,1,admitted,True,rejected,False,btf_prototype: arg## fixed memory cannot erase typed write authority,15,Different complete cut/preparation; not an isolated rule delta
+dequeue_task_rt,0,1,rejected,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',15,Different complete cut/preparation; not an isolated rule delta
+dl_clear_root_domain_cpu,0,1,rejected,True,rejected,False,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",10,Different complete cut/preparation; not an isolated rule delta
+dl_task_offline_migration,0,1,not_checked,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',1156,Different complete cut/preparation; not an isolated rule delta
+dl_task_timer,0,1,not_checked,True,rejected,False,other: # is ptr_<type> invalid negative access: off=-#,10,Different complete cut/preparation; not an isolated rule delta
+enqueue_dl_entity,0,0,not_compiled,True,rejected,False,other: # is ptr_<type> invalid negative access: off=-#,18,Different complete cut/preparation; not an isolated rule delta
+enqueue_task_fair,0,1,not_checked,True,rejected,False,ownership: # must be referenced or trusted,79,Different complete cut/preparation; not an isolated rule delta
+enqueue_task_rt,0,1,rejected,True,rejected,False,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,43,Different complete cut/preparation; not an isolated rule delta
+entity_eligible,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+fair_server_init,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,15,Different complete cut/preparation; not an isolated rule delta
+find_later_rq,0,1,not_checked,True,rejected,False,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",551,Different complete cut/preparation; not an isolated rule delta
+find_lock_later_rq,0,1,not_checked,True,not_checked,False,btf_prototype: arg## fixed memory cannot erase typed write authority,,Different complete cut/preparation; not an isolated rule delta
+find_lock_lowest_rq,0,1,not_checked,True,not_checked,False,btf_prototype: arg## fixed memory cannot erase typed write authority,,Different complete cut/preparation; not an isolated rule delta
+find_lowest_rq,0,0,not_compiled,True,rejected,False,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",51,Different complete cut/preparation; not an isolated rule delta
+get_params,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+get_prio_dl,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+housekeeping_init,0,0,not_compiled,False,not_compiled,False,native-boundary: outside original function lacks a checked native binding,,Different complete cut/preparation; not an isolated rule delta
+housekeeping_nohz_full_setup,0,0,not_compiled,True,not_checked,False,dependency not compiled,,Different complete cut/preparation; not an isolated rule delta
+init_dl_rq,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+init_rootdomain,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,13,Different complete cut/preparation; not an isolated rule delta
+migration_cpu_stop,0,1,not_checked,True,rejected,False,other: # type=scalar expected=fp,30,Different complete cut/preparation; not an isolated rule delta
+out_of_line_wait_on_bit,0,1,not_checked,True,rejected,False,other: variable ptr_ access var_off=(#; #) disallowed,74,Different complete cut/preparation; not an isolated rule delta
+out_of_line_wait_on_bit_lock,0,1,not_checked,True,rejected,False,other: variable ptr_ access var_off=(#; #) disallowed,74,Different complete cut/preparation; not an isolated rule delta
+out_of_line_wait_on_bit_timeout,0,1,not_checked,True,rejected,False,other: variable ptr_ access var_off=(#; #) disallowed,83,Different complete cut/preparation; not an isolated rule delta
+partition_sched_domains,0,1,not_checked,True,rejected,False,ownership: # must be referenced or trusted,45,Different complete cut/preparation; not an isolated rule delta
+pick_next_entity,0,1,rejected,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',25,Different complete cut/preparation; not an isolated rule delta
+place_entity,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+play_idle_precise,0,1,not_checked,True,not_checked,False,unresolved_symbol: unresolved extern or call binding,,Different complete cut/preparation; not an isolated rule delta
+preempt_schedule,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+prio_changed_dl,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,37,Different complete cut/preparation; not an isolated rule delta
+prio_changed_rt,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,41,Different complete cut/preparation; not an isolated rule delta
+pull_dl_task,0,1,not_checked,True,rejected,False,other: # is ptr_<type> invalid negative access: off=-#,462,Different complete cut/preparation; not an isolated rule delta
+pull_rt_task,0,1,not_checked,True,rejected,False,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",340,Different complete cut/preparation; not an isolated rule delta
+push_dl_task,0,1,not_checked,True,not_checked,False,btf_prototype: arg## fixed memory cannot erase typed write authority,,Different complete cut/preparation; not an isolated rule delta
+push_rt_task,0,1,not_checked,True,rejected,False,other: # is ptr_<type> invalid negative access: off=-#,352,Different complete cut/preparation; not an isolated rule delta
+put_prev_task_dl,0,1,not_checked,True,not_checked,False,btf_prototype: arg## fixed memory cannot erase typed write authority,,Different complete cut/preparation; not an isolated rule delta
+put_prev_task_rt,0,1,rejected,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',15,Different complete cut/preparation; not an isolated rule delta
+relax_compatible_cpus_allowed_ptr,0,1,rejected,True,rejected,False,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",15,Different complete cut/preparation; not an isolated rule delta
+requeue_delayed_entity,0,0,not_compiled,True,rejected,False,other: # is ptr_<type> invalid negative access: off=-#,9,Different complete cut/preparation; not an isolated rule delta
+reweight_task_fair,0,0,not_compiled,True,rejected,False,memory_bounds: access beyond BTF type bounds,3599,Different complete cut/preparation; not an isolated rule delta
+rq_offline_dl,0,1,rejected,True,rejected,False,memory_alignment: misaligned access off (#; #)+# size #,17,Different complete cut/preparation; not an isolated rule delta
+rq_online_dl,0,1,rejected,True,rejected,False,memory_alignment: misaligned access off (#; #)+# size #,30,Different complete cut/preparation; not an isolated rule delta
+rq_online_rt,0,1,rejected,True,rejected,False,memory_alignment: misaligned access off (#; #)+# size #,30,Different complete cut/preparation; not an isolated rule delta
+rto_push_irq_work_func,0,1,not_checked,True,not_checked,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,Different complete cut/preparation; not an isolated rule delta
+sched_dl_do_global,0,1,not_checked,True,rejected,False,other: pointer store: destination is not writable,180,Different complete cut/preparation; not an isolated rule delta
+sched_init,0,0,not_compiled,True,rejected,False,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,365,Different complete cut/preparation; not an isolated rule delta
+sched_init_smp,0,0,not_compiled,True,rejected,False,other: kernel function __do_once_start args## pointer type INT _Bool is not supported,12,Different complete cut/preparation; not an isolated rule delta
+sched_setaffinity,0,1,not_checked,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',17,Different complete cut/preparation; not an isolated rule delta
+sched_tick,0,1,not_checked,True,rejected,False,ownership: # must be referenced or trusted,77,Different complete cut/preparation; not an isolated rule delta
+select_task_rq,0,1,not_checked,True,rejected,False,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",173,Different complete cut/preparation; not an isolated rule delta
+select_task_rq_dl,0,1,not_checked,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+select_task_rq_rt,0,1,not_checked,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+set_cpus_allowed_dl,0,1,rejected,True,rejected,False,ownership: # must be referenced or trusted,49,Different complete cut/preparation; not an isolated rule delta
+set_cpus_allowed_fair,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+set_next_task_dl,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,52,Different complete cut/preparation; not an isolated rule delta
+set_next_task_rt,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,54,Different complete cut/preparation; not an isolated rule delta
+sugov_exit,0,1,rejected,True,rejected,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,Different complete cut/preparation; not an isolated rule delta
+sugov_get_util,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+sugov_update_shared,0,1,not_checked,True,not_checked,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,Different complete cut/preparation; not an isolated rule delta
+sugov_update_single_freq,0,1,not_checked,True,not_checked,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,Different complete cut/preparation; not an isolated rule delta
+sugov_update_single_perf,0,1,not_checked,True,not_checked,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,Different complete cut/preparation; not an isolated rule delta
+switched_from_dl,0,0,not_compiled,True,rejected,False,ownership: # must be referenced or trusted,61,Different complete cut/preparation; not an isolated rule delta
+switched_from_rt,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,31,Different complete cut/preparation; not an isolated rule delta
+switched_to_dl,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,71,Different complete cut/preparation; not an isolated rule delta
+switched_to_rt,0,0,not_compiled,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,47,Different complete cut/preparation; not an isolated rule delta
+task_tick_dl,0,1,admitted,True,rejected,False,btf_prototype: arg## fixed memory cannot erase typed write authority,14,Different complete cut/preparation; not an isolated rule delta
+task_tick_rt,0,0,not_compiled,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',17,Different complete cut/preparation; not an isolated rule delta
+tell_cpu_to_push,0,1,rejected,True,rejected,False,other: pointer store: destination is not writable,17,Different complete cut/preparation; not an isolated rule delta
+update_cfs_rq_load_avg,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+update_deadline,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+update_dl_rq_load_avg,0,0,not_compiled,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+update_rt_rq_load_avg,0,0,not_compiled,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+wait_for_completion_io,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+wait_for_completion_io_timeout,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+wakeup_preempt_fair,0,0,not_compiled,True,rejected,False,other: pointer store: destination is not writable,152,Different complete cut/preparation; not an isolated rule delta
+wakeup_preempt_rt,0,0,not_compiled,True,rejected,False,pointer_provenance: # invalid mem access 'scalar',168,Different complete cut/preparation; not an isolated rule delta
+yield,0,1,admitted,True,admitted,False,,,Different complete cut/preparation; not an isolated rule delta
+yield_task_dl,0,1,rejected,True,rejected,False,other: pointer store: destination is not writable,15,Different complete cut/preparation; not an isolated rule delta
+yield_task_fair,0,1,rejected,True,rejected,False,other: pointer store: destination is not writable,44,Different complete cut/preparation; not an isolated rule delta
+yield_task_rt,0,0,not_compiled,True,rejected,False,other: # type=scalar expected=fp,7,Different complete cut/preparation; not an isolated rule delta
+yield_to,0,1,not_checked,True,rejected,False,ownership: # must be referenced or trusted,73,Different complete cut/preparation; not an isolated rule delta
+yield_to_task_fair,0,1,rejected,True,rejected,False,btf_metadata: pointer store: stored value is not a BTF pointer,19,Different complete cut/preparation; not an isolated rule delta

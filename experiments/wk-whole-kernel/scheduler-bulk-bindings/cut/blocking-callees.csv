@@ -1,0 +1,644 @@
+module,callee,functions_blocked,compiled,cause,mechanism,owner
+kernel/sched,MP_bus_info,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,MP_ioapic_info,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,MP_lintsrc_info,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,MP_processor_info,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__SCT__apic_call_eoi,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_icr_read,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_icr_write,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_native_eoi,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_read,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_send_IPI,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_send_IPI_all,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_send_IPI_allbutself,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_send_IPI_mask_allbutself,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_wait_icr_idle,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_wakeup_secondary_cpu,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_wakeup_secondary_cpu_64,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__SCT__apic_call_write,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,___ratelimit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__apic_intr_mode_select,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_console,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_contention_begin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_contention_end,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_kfree,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_kmalloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_kmem_cache_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_ma_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_mmap_lock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_mmap_lock_acquire_returned,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_msr_trace_class,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_workqueue_activate_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__bpf_trace_workqueue_queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__clocksource_register_scale,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__clocksource_update_freq_scale,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__console_unlock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__const_udelay,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__die_body,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__die_header,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_console,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_contention_begin.5500,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_contention_end.5501,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_workqueue_activate_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__do_trace_workqueue_queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__down_trylock_console_sem,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__e820__range_add,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__early_ioremap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__early_set_fixmap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_bound_apic_call_send_IPI_mask,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_apic_call_send_IPI_self,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_console,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_contention_begin,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_contention_end,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_free_vmap_area_noflush,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_kfree,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_kmalloc,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_kmem_cache_free,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_ma_read,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_mmap_lock_acquire_returned,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_mmap_lock_released,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_mmap_lock_start_locking,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_purge_vmap_area_lazy,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_read_msr,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_workqueue_activate_work,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_bound_tp_func_workqueue_queue_work,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_callback_206,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_callback_25,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_cpu_native____perf_sw_event,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member__raw_spin_unlock,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member_prandom_u32_state,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_null_apic_call_send_IPI_mask,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_null_apic_call_send_IPI_self,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_read_32_a4,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_32_a4_volatile,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_32_a64,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_32_a8,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_32_a8_volatile,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a16,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a16_volatile,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a1_volatile,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a32,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a64,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a8,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a8.1,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_64_a8_volatile,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_8_a8,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_storage_native____ratelimit,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_storage_native___ebpfos_checked_destructive_status_p4965,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__flush_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ioapic_write_entry,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ioremap_caller,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__irq_resolve_mapping,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__irq_set_handler,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__kmalloc_cache_noprof,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__kmalloc_large_node_noprof,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__kmalloc_node_noprof,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__kmalloc_noprof,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__memblock_find_range_bottom_up,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__memblock_find_range_top_down,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__memblock_reserve,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__nbcon_atomic_flush_pending,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__nbcon_atomic_flush_pending_con,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__next_mem_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__next_mem_range_rev,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__percpu_down_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_console,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_contention_begin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_contention_end,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_kfree,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_kmalloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_kmem_cache_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_ma_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_mmap_lock_acquire_returned,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_mmap_lock_released,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_mmap_lock_start_locking,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_read_msr,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_workqueue_activate_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__probestub_workqueue_queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__rb_erase_color,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__rb_insert_augmented,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__register_nmi_handler,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__setup_APIC_LVTT,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__static_call_update,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__trace_trigger_soft_disabled,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_console,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_contention_begin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_contention_end,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_kfree,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_kmalloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_kmem_cache_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_ma_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_mmap_lock_acquire_returned,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_mmap_lock_released,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_mmap_lock_start_locking,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_read_msr,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_workqueue_activate_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__traceiter_workqueue_queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__up,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__vunmap_range_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__wake_up_klogd,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_find_first_and_bit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_find_next_bit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_find_next_zero_bit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_lock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_lock_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_lock_irqsave,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_trylock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_unlock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_unlock_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_spin_unlock_irqrestore,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_write_lock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,_raw_write_unlock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ack_bad,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ack_lapic_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,acpi_generic_reduced_hw_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,add_taint,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,address_val,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_bsp_setup,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_default_calc_apicid,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_install_driver,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_intr_mode_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_intr_mode_select,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_mem_wait_icr_idle,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_mem_wait_icr_idle_timeout,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_needs_pit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_read_boot_cpu_id,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_send_IPI_allbutself,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_set_fixmap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,apic_soft_disable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,append_e820_table,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,arch_exit_to_user_mode_prepare.6674,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,arch_static_call_transform,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,asm_exc_invalid_op,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_apic_timer_interrupt,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_call_function,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_call_function_single,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_error_interrupt,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_irq_work,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_reboot,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_reschedule_ipi,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_spurious_apic_interrupt,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_thermal,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,asm_sysvec_x86_platform_ipi,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,atomic_notifier_call_chain,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bcmp,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bitmap_list_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bitmap_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bool_x86_init_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bpf_trace_run1,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bpf_trace_run2,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bpf_trace_run3,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bpf_trace_run6,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,bust_spinlocks,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,calibrate_APIC_clock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,calibrate_by_pmtimer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,check_flush_dependency,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,check_for_real_bsp,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,check_physptr,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,check_pointer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,check_timer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,clear_local_APIC,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,clock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,clockevent_i8253_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,clockevents_config,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,clockevents_register_device,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,console_trylock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,console_unlock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,construct_default_ISA_mptable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,construct_default_ioirq_mptable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,construct_ioapic_table,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,copy_from_kernel_nofault,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,copy_from_kernel_nofault_allowed,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,cpcompare,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,cpus_read_lock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,cpus_read_unlock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ct_irq_enter,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ct_irq_exit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ct_kernel_enter_state,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ct_kernel_exit_state,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ct_nmi_enter,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ct_nmi_exit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,data_alloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,data_push_tail,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,date_str,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,debug_locks_off,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,decay_va_pool_node,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_cpu_present_to_apicid,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_get_nmi_reason,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_nmi_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_pointer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_send_IPI_all,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_send_IPI_allbutself,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_send_IPI_mask_allbutself_phys,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_send_IPI_mask_sequence_phys,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_send_IPI_self,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,default_send_IPI_single_phys,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,delay_loop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,delay_with_tsc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,delayed_work_timer_fn,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,dentry_name,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,desc_make_final,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,desc_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,desc_read_finalized_seq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,desc_update_last_finalized,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,device_node_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,die,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,disable_8259A_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,disable_smp,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,disconnect_bsp_APIC,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,dmi_setup,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,do_error_trap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,do_no_restart_syscall,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,do_oops_enter_exit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,do_trap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,down_read_trylock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,down_trylock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,drain_vmap_area_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,dump_stack_lvl,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,e820__memory_setup_default,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,e820__update_table,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,early_iounmap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,early_memremap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,early_memremap_pgprot_adjust,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enable_8259A_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enable_IO_APIC,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enable_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enc_cache_flush_required_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enc_kexec_begin_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enc_kexec_finish_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enc_status_change_finish_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enc_status_change_prepare_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,enc_tlb_flush_required_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,escaped_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,event_triggers_call,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,event_triggers_post_call,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,exc_invalid_op,711,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+kernel/sched,file_dentry_name,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,filter_match_preds,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,find_irq_entry,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,find_isa_irq_apic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,find_isa_irq_pin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,find_unlink_vmap_area,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,fixup_vdso_exception,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,flags_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,flush_tlb_one_user,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,format_flags,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,fourcc_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,free_vm_area,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,free_vmap_area_rb_augment_cb_rotate,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,fwnode_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,get_data,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,get_mpc_size,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,get_work_pool,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,handle_bug,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,handle_edge_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,handle_invalid_op,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,handle_level_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,has_ns_capability_noaudit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hex_dump_to_buffer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hex_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hex_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_cfg_working,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_clkevt_legacy_resume,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,hpet_clkevt_set_next_event,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,hpet_clkevt_set_state_oneshot,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,hpet_clkevt_set_state_periodic,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,hpet_clkevt_set_state_shutdown,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,hpet_counting,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_disable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_enable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_is_pc10_damaged,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_legacy_clockevent_register,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_resume_counter,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,hpet_time_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,i8259A_irq_pending,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,idt_setup_apic_and_irq_gates,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,init_8259A,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,init_ISA_irqs,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,init_bsp_APIC,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,init_real_mode,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ioapic_ack_level,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ioapic_ir_ack_level,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ioapic_irq_get_chip_state,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ioapic_read_entry,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ioapic_set_affinity,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ioapic_write_entry,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,iommu_init_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,iommu_shutdown_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,iounmap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip4_addr_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip4_addr_string_sa,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip4_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip6_addr_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip6_addr_string_sa,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip6_compressed_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip6_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ip_addr_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_chip_ack_parent,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_chip_retrigger_hierarchy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_domain_free_irqs_common,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_domain_get_irq_data,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_modify_status,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_set_chip,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_set_handler_data,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_work_claim,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irq_work_queue,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irqentry_enter,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irqentry_exit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,irqentry_exit_to_kernel_mode_preempt,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,is_ISA_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,is_private_mmio_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,kfree,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,kmem_cache_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_assign_system_vectors,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_cal_handler,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_init_clockevent,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_next_event,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_timer_broadcast,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_timer_set_oneshot,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_timer_set_periodic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_timer_shutdown,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,lapic_update_legacy_vectors,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,legacy_pic_int_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,legacy_pic_irq_pending_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,legacy_pic_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,legacy_pic_probe,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,legacy_pic_uint_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mac_address_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mach_get_cmos_time,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mach_reboot_fixups,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mach_set_cmos_time,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,machine_real_restart,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,make_8259A_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mask_8259A,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mask_8259A_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mask_and_ack_8259A,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mask_ioapic_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mask_lapic_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mc146818_get_time,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mc146818_set_time,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_add_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_alloc_range_nid,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_double_array,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_find_in_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_find_in_range_node,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_insert_region,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_isolate_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_merge_regions,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_phys_alloc_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_phys_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_remove_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_remove_region,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_setclr_flag,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memcmp,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mp_alloc_timer_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mp_irqdomain_activate,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mp_irqdomain_alloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mp_irqdomain_deactivate,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mp_irqdomain_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mpparse_find_mptable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mpparse_get_smp_config,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mpparse_parse_early_smp_config,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mpparse_parse_smp_config,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,mtree_load,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_apic_icr_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_apic_icr_write,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_apic_mem_eoi,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_apic_mem_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_apic_mem_write,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_calibrate_cpu_early,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_calibrate_tsc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_cpu_disable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_init_IRQ,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_io_apic_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_io_delay,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_kick_ap,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_machine_emergency_restart,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_machine_halt,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_machine_power_off,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_machine_restart,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_machine_shutdown,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_play_dead,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_restore_boot_irq_mode,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_sched_clock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_send_call_func_ipi,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_send_call_func_single_ipi,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_smp_cpus_done,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_smp_prepare_boot_cpu,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_smp_prepare_cpus,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_smp_send_reschedule,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,native_stop_other_cpus,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,nbcon_context_release,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,nbcon_context_try_acquire,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,nbcon_context_try_acquire_requested,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,nbcon_cpu_emergency_exit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,nbcon_get_cpu_emergency_nesting,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,nbcon_kthreads_wake,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,netdev_bits,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,noop_ret,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,noop_send_IPI_mask,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,noop_send_IPI_self,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,number,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,oops_begin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,oops_end,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,oops_enter,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,oops_exit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,paging_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_swevent_get_recursion_context,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_buf_alloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_console,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_contention_begin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_contention_end,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_kfree,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_kmalloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_kmem_cache_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_ma_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_mmap_lock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_mmap_lock_acquire_returned,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_msr_trace_class,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_workqueue_activate_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,perf_trace_workqueue_queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,physflat_acpi_madt_oem_check,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,physflat_get_apic_id,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,physflat_probe,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,pit_next_event,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,pit_set_oneshot,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,pit_set_periodic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,pit_shutdown,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,pit_timer_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,pointer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,prb_commit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,prb_next_reserve_seq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,prb_reserve,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,prb_reserve_in_last,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,print_hex_dump,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,print_vma_addr,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,printk_get_console_flush_type,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,printk_get_console_flush_type.5635,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,printk_sprint,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,probe_8259A,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,probe_roms,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,purge_vmap_node,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,put_dec,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,put_dec_full8,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,put_dec_trunc8,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,pwq_tryinc_nr_active,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,queue_work_on,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,queued_spin_lock_slowpath,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,queued_write_lock_slowpath,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,range_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,raw_irqentry_exit_cond_resched,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rb_erase,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rb_insert_color,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rcuwait_wake_up,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,read_hpet,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,reclaim_list_global,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,remove_vm_area,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,replace_pin_at_irq_node,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,request_resource,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,request_threaded_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,reserve_real_mode,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,reserve_standard_io_resources,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,resource_or_range,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,resource_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,restore_override_callbacks,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,restricted_pointer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,resume_user_mode_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,return_to_handler,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,rewind_stack_and_make_dead,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,ring_buffer_lock_reserve,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,ring_buffer_record_off,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,romchecksum,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,romsignature,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rtc_str,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rtc_time64_to_tm,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rtc_tm_to_time64,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,rtc_valid_tm,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,sched_clock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,set_real_mode_permissions,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,setup_IO_APIC,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,setup_IO_APIC_irqs,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,setup_boot_APIC_clock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,setup_default_timer_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,setup_real_mode,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,should_skip_region,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,show_signal,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,siphash_1u64,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_check_mpc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_dump_mptable,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_prepare_cpus_common,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_read_mpc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_reserve_memory,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_scan_config,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_set_init_udelay,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,smp_stop_nmi_callback,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,space_used,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,special_hex_number,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,start_secondary,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,startup_ioapic_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,strchr,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,strcpy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,string_escape_mem,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,string_nocheck,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,strlen,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,sync_Arb_IDs,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,tick_nohz_user_enter_prepare.6673,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,time64_str,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,time64_to_tm,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,time_and_date,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,time_str,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,timer_interrupt,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,timer_irq_works,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,timespec64_str,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,topo_register_apic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,topology_register_apic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,topology_reset_possible_cpus_up,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_buffer_commit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_buffer_lock_reserve,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_buffer_reserve,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_console,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_contention_begin,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_contention_end,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_free_vmap_area_noflush,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_kfree,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_kmalloc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_kmem_cache_free,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_ma_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_mmap_lock,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_mmap_lock_acquire_returned,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_msr_trace_class,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_purge_vmap_area_lazy,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_workqueue_activate_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_event_raw_event_workqueue_queue_work,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,trace_seq_putc,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,tsc_restore_sched_clock_state,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,tsc_save_sched_clock_state,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,unhandled_signal,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,unlock_ExtINT_logic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,unmask_8259A,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,unmask_8259A_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,unmask_ioapic_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,unmask_lapic_irq,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,up,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,up_read,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,update_static_calls,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,uuid_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,vmstat_update,711,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,vpanic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,vprintk_emit,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,vprintk_store,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,vsnprintf,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,wake_q_add,711,False,assembly: pointer exchange requires source alignment and typed pointer storage,typed globals / checked argument transport,U / V
+kernel/sched,widen_string,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,wq_barrier_func,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_64_probe_apic,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_cluster_flags,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_core_flags,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_default_get_root_pointer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_default_set_root_pointer,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_init_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_op_int_noop,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_sched_itmt_flags,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,x86_wallclock_init,711,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_read_32_a16,40,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_8_a1,28,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member__raw_spin_lock,18,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,11,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member___mutex_lock_slowpath,11,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_computation.cpu_attach_domain,8,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_computation.cpu_attach_domain.1,8,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_computation.print_cfs_rq,3,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_computation.print_cfs_rq.1,3,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_computation.sched_show_task,2,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__memblock_alloc_or_panic,2,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,do_idle,2,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,typed globals,U
+kernel/sched,housekeeping_setup,2,False,native-boundary: outside original function lacks a checked native binding,ABI adapters,P / V
+kernel/sched,memblock_alloc_internal,2,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,memblock_alloc_try_nid,2,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+kernel/sched,__ebpfos_native_member_cpu_stop_queue_work,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member_cpufreq_register_governor,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_native_member_finish_rcuwait,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_16_a4,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_read_8_a4,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_shift_count.perf_trace_sched_switch,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,__ebpfos_scalar_shift_count.trace_event_raw_event_sched_switch,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,cpupri_find.bounded.group2,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+kernel/sched,sched_clock_init_late,1,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,typed globals,U
+kernel/sched,sysrq_sched_debug_show,1,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,typed globals,U
+kernel/sched,wakeup_preempt_rt.bounded.group2,1,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
