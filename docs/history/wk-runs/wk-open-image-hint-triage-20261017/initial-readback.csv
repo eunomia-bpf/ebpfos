@@ -1,0 +1,5 @@
+through_batch,check,records,passed,new_KVM_calls
+220,All compiled/unverified originals and exact saved stop/own PC preserved,4635,True,0
+220,Partition equals compiled minus own-body admitted,4635,True,0
+220,No unseen downstream or exclusive-blocker proof invented,4635,True,0
+220,Every committed data CSV is at most one MB,13,True,0

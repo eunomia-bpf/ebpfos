@@ -1,0 +1,48 @@
+"""Host controls for observed stop scope and censored hint ceilings."""
+from pathlib import Path
+import csv,gzip,json,os,tempfile,unittest
+from unittest.mock import patch
+import hint_triage as triage
+
+class HintTriage(unittest.TestCase):
+ def test_field_facts_do_not_complete_opaque_bindings_or_revive_expired_values(self):
+  cases=[('R1 must be referenced or trusted','ownership','hint-able'),
+   ('pointer store: field authority missing for func#1 type=9 off=8 size=8','field_authority','hint-able'),
+   ('Possibly NULL pointer passed to trusted arg1','pointer_provenance','hint-able'),
+   ("arg#0 reference type('UNKNOWN ') size cannot be determined: -22",'btf_prototype','not hint-able'),
+   ('arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar','btf_prototype','not hint-able'),
+   ('arg#0 pointer type STRUCT file must point to scalar, or struct with scalar','btf_prototype','unknown'),
+   ('kernel function _raw_spin_lock args#0 expected pointer to STRUCT raw_spinlock but R1 has a scalar','lock_state','unknown'),
+   ('arg#0 fixed memory cannot erase typed write authority','btf_prototype','not hint-able'),
+   ('pointer store: stored value is untrusted or expired','other','unknown'),
+   ('R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)','other','not hint-able'),
+   ('access beyond struct list_head at off 584 size 8','memory_bounds','not hint-able'),
+   ('Caller passes invalid args into func#1','btf_prototype','unknown')]
+  for message,category,group in cases:
+   with self.subTest(message=message):self.assertEqual(triage.decision(message,category)['group'],group)
+ def test_symbol_and_argument_positions_do_not_split_one_failure_cause(self):
+  self.assertEqual(triage.normalized('Possibly NULL pointer passed to trusted arg1','pointer_provenance'),triage.normalized('Possibly NULL pointer passed to trusted arg4','pointer_provenance'))
+  self.assertEqual(triage.normalized('kernel function short args#0 pointer type UNKNOWN  is not supported','other'),triage.normalized('kernel function __ebpfos_native_unit_aaaaaaaa_an_extremely_long_symbol args#0 pointer type UNKNOWN  is not supported','other'))
+ def test_unchecked_body_keeps_driver_pc_and_real_load_stop(self):
+  row=dict(function='root',id=1,own_body_verdict='not_checked',verifier_message='nonterminal prototype warning',verifier_instruction=None,load_verifier_message="arg#0 reference type('UNKNOWN ') size cannot be determined: -22",load_verifier_class='btf_prototype',load_verifier_instruction=2)
+  got=triage.record(row,0,triage.ROOT/'results/fixture')
+  self.assertEqual(got['group'],'not hint-able');self.assertEqual(got['load_instruction'],2);self.assertIsNone(got['own_instruction']);self.assertEqual(got['only_this_group_proven'],'unmeasured')
+ def test_complete_partition_excludes_own_admitted_but_retains_failed_full_load(self):
+  with tempfile.TemporaryDirectory()as folder,patch.object(triage,'ROOT',Path(folder)):
+   root=Path(folder);raw=root/'results/fixture';arm=raw/'batches/0000';arm.mkdir(parents=True)
+   def pack(p,v):p.write_bytes(gzip.compress(json.dumps(v).encode()))
+   def row(n,own,rc,message):
+    return dict(id=n,function='fn'+str(n),compiled=True,compiler_stage='compiled',admitted=own=='admitted',own_body_verdict=own,rc=rc,verifier_message=message,verifier_class=triage.classify(message),load_verifier_message=message,load_verifier_class=triage.classify(message),verification='verifier_failure')
+   rows=[row(0,'rejected',-13,'R1 must be referenced or trusted'),row(1,'not_checked',-22,"arg#0 reference type('UNKNOWN ') size cannot be determined: -22"),row(2,'not_checked',-13,'Caller passes invalid args into func#1'),row(3,'admitted',-13,'The sequence of 8193 jumps is too complex.'),row(4,'admitted',0,'')]
+   counts=dict(total=20965,completed=5,pending=20960,compiled=5,own_body_admitted=2,complete_load_admitted=1)
+   pack(raw/'stream-publication.json.gz',dict(batch=0,counts=counts));pack(raw/'identity.json.gz',dict(git='host-fixture'));pack(arm/'audit.json.gz',dict(own_body_evidence_matches=True))
+   (arm/'per-function.jsonl.gz').write_bytes(gzip.compress(('\n'.join(map(json.dumps,rows))+'\n').encode()))
+   a=triage.render(raw,root/'out-a');self.assertEqual((a['unverified'],a['hint_able'],a['not_hint_able'],a['unknown'],a['hint_ceiling']),(3,1,1,1,1));self.assertEqual(a['own_admitted_but_full_load_refused'],1)
+   data=triage.csv_rows(root/'out-a/functions-01.csv');self.assertEqual({r['function']for r in data},{'fn0','fn1','fn2'});self.assertTrue(all(r['only_this_group_proven']=='unmeasured'for r in data))
+   old=Path.cwd()
+   try:
+    os.chdir(root);b=triage.render(Path('results/fixture'),root/'out-b')
+   finally:os.chdir(old)
+   self.assertEqual(a,b);self.assertEqual((root/'out-a/functions-01.csv').read_bytes(),(root/'out-b/functions-01.csv').read_bytes())
+
+if __name__=='__main__':unittest.main()
