@@ -103,7 +103,12 @@ static int request(Loaded &manager,rt_entry_request &r,std::ofstream &journal,co
  if(bpf_map_update_elem(map,&key,&r,BPF_ANY))return -1;
  LIBBPF_OPTS(bpf_test_run_opts,options);int rc=bpf_prog_test_run_opts(manager.fd,&options);
  if(!rc)rc=bpf_map_lookup_elem(map,&key,&r);
- journal<<label<<','<<rc<<','<<r.result<<','<<r.state<<','<<r.recovery<<','<<r.descriptor<<'\n';journal.flush();return rc?rc:r.result;
+ journal<<label<<','<<rc<<','<<r.result<<','<<r.state<<','<<r.recovery<<','<<r.descriptor<<'\n';journal.flush();
+ if(!rc&&!r.result&&(r.operation==1||r.operation==4)){
+  std::ofstream("/output/active-count.next")<<(r.state>0?r.count:0)<<'\n';
+  if(rename("/output/active-count.next","/output/active-count"))return -1;
+ }
+ return rc?rc:r.result;
 }
 static pid_t workload_child=-1;
 static bool workload_reaped=false;
@@ -118,7 +123,7 @@ int main(int argc,char **argv){
  // Observation is optional instrumentation, outside the direct binding.
  const char *observe_setting=std::getenv("RT_OBSERVE_CALLS");
  const bool observe_calls=observe_setting && !std::strcmp(observe_setting,"1");
- if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure"),prepare_only=!strcmp(argv[6],"prepare"),dump_only=!strcmp(argv[6],"dump");
+ if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure"),prepare_only=!strcmp(argv[6],"prepare"),dump_only=!strcmp(argv[6],"dump"),inspect_only=!strcmp(argv[6],"inspect");
  auto input=llvm::MemoryBuffer::getFile(argv[3]);if(!input)return 3;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed)return 3;
  auto *root=parsed->getAsObject();auto *cells=root?root->getArray("entries"):nullptr;if(!cells||cells->empty()||cells->size()>RT_ENTRY_CAPACITY)return 3;
  std::vector<std::string> names;for(auto &row:*cells){auto *o=row.getAsObject();if(!o||!o->getString("function"))return 3;names.push_back(o->getString("function")->str());}
@@ -145,11 +150,34 @@ int main(int argc,char **argv){
    if(id<=0){btf__free(running_types);return 6;}
    r.entries[i].native_function=id;r.entries[i].compiled_function=btf__find_by_name_kind(bpf_object__btf(first.object),names[i].c_str(),BTF_KIND_FUNC);}
   btf__free(running_types);
+  if(inspect_only){
+   // Report the existing cold contract for every requested export. These
+   // unpublished journals never switch an entry; the caller can submit the
+   // complete eligible selection through the normal atomic batch afterwards.
+   std::ofstream eligibility("/output/entry-eligibility.csv");
+   eligibility<<"function,cold_rc,state,descriptor,close_rc,closed\n";
+   const auto requested=r;
+   for(unsigned i=0;i<names.size();++i){
+    r=requested;r.count=1;r.entries[0]=requested.entries[i];r.operation=0;
+    int cold=request(manager,r,journal,"inspect-open");
+    int state=r.state,descriptor=r.descriptor,closed=-1;
+    if(!cold){
+     errors+=state!=0||descriptor<0;
+     r.operation=3;closed=request(manager,r,journal,"inspect-close");
+     errors+=closed!=0||r.state!=-1||r.descriptor!=-1;
+    }else errors+=state!=-1||descriptor!=-1;
+    eligibility<<names[i]<<','<<cold<<','<<state<<','<<descriptor<<','<<closed<<','
+               <<(!cold&&!closed&&r.state==-1&&r.descriptor==-1)<<'\n';
+    if(errors)break;
+   }
+   bpf_object__close(manager.object);bpf_object__close(second.object);bpf_object__close(first.object);
+   ebpfos_field_authority_close(f.authority);return errors?9:0;
+  }
   // Failed preparation must leave the entire original set untouched.
   auto last=r.count-1;auto saved=r.entries[last].compiled_function;r.entries[last].compiled_function=0;
   int bad=request(manager,r,journal,"invalid-function");if(bad>=0||r.state!=-1||r.descriptor>=0)return 7;r.entries[last].compiled_function=saved;
   // Publication is set-wide. A cold refusal leaves every native entry
-  // untouched; never turn it into per-entry probes or a smaller hidden set.
+  // untouched; eligibility reporting never publishes a smaller hidden set.
   if(request(manager,r,journal,"open")){
    fprintf(stderr,"component-open-refused count=%u; no entries published\n",r.count);
    return 8;
@@ -171,18 +199,33 @@ int main(int argc,char **argv){
   if(!native && !observe(argv[5],second.fd,names[i],RT_ENTRY_CAPACITY+i,samples,differential,bits))++observed;
  }
  std::ofstream values("/output/interval.csv");values<<"call,rc,seconds,nanoseconds\n";
- pid_t child=fork();workload_child=child;if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sh","-c","while [ ! -e /tmp/rt-stop ]; do /bin/busybox sh /workload || exit $?; done",(char*)nullptr);_exit(127);}
- bool failed=false;
+ pid_t child=fork();workload_child=child;if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sh","-c","while [ ! -e /output/rt-stop ]; do /bin/busybox sh /workload || exit $?; done",(char*)nullptr);_exit(127);}
+ bool failed=false,failure_requested=false,expected_failure=false;
+ std::ofstream entry_code("/output/entry-code.csv");entry_code<<"version,function,kind,rc,address,first,second\n";
+ auto snapshot=[&](unsigned version,bool include_jit){
+  for(auto &item:*cells){auto *row=item.getAsObject();auto name=row->getString("function")->str();
+   r.operation=5;r.probe_address=*row->getInteger("trace_address");
+   int rc=request(manager,r,journal,"entry-bytes");errors+=rc!=0;
+   entry_code<<version<<','<<name<<",native,"<<rc<<','<<r.probe_address<<','<<r.probe_first<<','<<r.probe_second<<'\n';
+   if(include_jit){r.probe_address=resolved[{version,name}];rc=request(manager,r,journal,"jit-bytes");errors+=rc!=0;
+    entry_code<<version<<','<<name<<",jit,"<<rc<<','<<r.probe_address<<','<<r.probe_first<<','<<r.probe_second<<'\n';}
+  }
+ };
+ if(!native)snapshot(0,false);
  auto cancel=[&](const char *label){if(!native){r.operation=4;errors+=request(manager,r,journal,label)!=0;}};
- auto phase=[&](){int status=workload(2000,values);if(status){errors+=status;failed=true;cancel("workload-failed-rollback");}};
+ auto phase=[&](){int status=workload(2000,values);if(status){
+  expected_failure=failure_requested&&workload_reaped&&WIFSIGNALED(workload_status)&&WTERMSIG(workload_status)==SIGTERM;
+  if(!expected_failure)errors+=status;failed=true;cancel("workload-failed-rollback");}};
  if(!native){r.operation=1;r.from=0;r.to=1;
   if(request(manager,r,journal,"native-to-first")){++errors;failed=true;cancel("activation-failed-rollback");}
   bpf_object__close(first.object);first.object=nullptr;bpf_object__close(second.object);second.object=nullptr;
  }
+ if(!failed&&!native)snapshot(1,true);
  if(!failed)phase();
  if(!failed && !native){r.operation=1;r.from=0;r.to=2;errors+=request(manager,r,journal,"stale-from")!=-116;
   r.from=1;r.to=2;if(request(manager,r,journal,"first-to-second")){++errors;failed=true;cancel("activation-failed-rollback");}}
- if(!failed && inject_failure)kill(-child,SIGTERM);
+ if(!failed&&!native)snapshot(2,true);
+ if(!failed && inject_failure){int rc=kill(-child,SIGTERM);errors+=rc!=0;failure_requested=!rc;}
  if(!failed)phase();
  if(!failed && !native){cancel("cancel-whole-set");r.operation=1;r.from=0;r.to=1;
   if(request(manager,r,journal,"reactivate-first")){++errors;failed=true;cancel("activation-failed-rollback");}}
@@ -217,25 +260,17 @@ int main(int argc,char **argv){
  // Inspect the unobserved direct entries through the stock nofault read
  // helper, not a second kernel text interface. Source observers are gone.
  if(!native && !failed){
-  std::ofstream code("/output/entry-code.csv");code<<"version,function,kind,rc,address,first,second\n";
   for(unsigned version: {1u,2u}){
    r.operation=1;r.from=version==1?0:1;r.to=version;
    errors+=request(manager,r,journal,"unobserved-switch")!=0;
-   for(unsigned i=0;i<names.size();++i){
-    for(auto &item:*cells){auto *row=item.getAsObject();if(row->getString("function")==names[i]){
-     r.operation=5;r.probe_address=*row->getInteger("trace_address");
-     int rc=request(manager,r,journal,"entry-bytes");
-     code<<version<<','<<names[i]<<",native,"<<rc<<','<<r.probe_address<<','<<r.probe_first<<','<<r.probe_second<<'\n';
-     r.probe_address=resolved[{version,names[i]}];rc=request(manager,r,journal,"jit-bytes");
-     code<<version<<','<<names[i]<<",jit,"<<rc<<','<<r.probe_address<<','<<r.probe_first<<','<<r.probe_second<<'\n';break;
-    }}
-   }
+   snapshot(version,true);
   }
   r.operation=1;r.from=2;r.to=0;errors+=request(manager,r,journal,"unobserved-rollback")!=0;
  }
- if(!native){r.operation=3;errors+=request(manager,r,journal,"close")!=0;}
- std::ofstream("/tmp/rt-stop")<<"stop\n";
- if(!workload_reaped){waitpid(child,&workload_status,0);workload_reaped=true;}errors+=workload_status!=0;
- std::ofstream("/output/summary.json")<<"{\"native\":"<<(native?"true":"false")<<",\"injected_failure\":"<<(inject_failure?"true":"false")<<",\"cells\":"<<names.size()<<",\"observers\":"<<observed<<",\"errors\":"<<errors<<"}\n";
+ if(!native){snapshot(0,false);r.operation=3;errors+=request(manager,r,journal,"close")!=0;}
+ std::ofstream("/output/rt-stop")<<"stop\n";
+ if(!workload_reaped){waitpid(child,&workload_status,0);workload_reaped=true;}errors+=workload_status!=0&&!expected_failure;
+ if(inject_failure)errors+=!expected_failure;
+ std::ofstream("/output/summary.json")<<"{\"native\":"<<(native?"true":"false")<<",\"injected_failure\":"<<(inject_failure?"true":"false")<<",\"cells\":"<<names.size()<<",\"observers\":"<<observed<<",\"expected_failure\":"<<(expected_failure?"true":"false")<<",\"errors\":"<<errors<<"}\n";
  if(manager.object)bpf_object__close(manager.object);if(first.object)bpf_object__close(first.object);if(second.object)bpf_object__close(second.object);if(f.authority)ebpfos_field_authority_close(f.authority);return errors?1:0;
 }

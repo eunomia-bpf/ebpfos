@@ -62,9 +62,11 @@ addition,context_equiv,False,False,False,RT-batch-30,former RT2230 headline
 addition,cpu_stop_park,False,False,False,RT-batch-30,former RT2230 headline
 addition,cpu_stop_should_run,False,False,False,RT-batch-30,former RT2230 headline
 addition,cpus_peek_for_pending_ipi,False,False,False,RT-batch-30,former RT2230 headline
+addition,cpuset_cpumask_can_shrink,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,create_init_stack_vma,False,False,True,RT-batch-30,former RT2230 headline
 addition,deactivate_task,True,False,False,RT-batch-30;U-sized-object-contracts-20261017,former RT2230 headline
 addition,default_is_visible,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
+addition,dequeue_task_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,dma_direct_free_pages,False,False,False,RT-batch-30,former RT2230 headline
 addition,do_sched_yield,True,False,False,RT-batch-30;U-mixed-storage-calls-20261017,former RT2230 headline
 addition,down_write_trylock,False,False,False,RT-batch-30,former RT2230 headline
@@ -180,6 +182,7 @@ addition,start_poll_synchronize_rcu,False,False,False,RT-batch-30,former RT2230 
 addition,start_poll_synchronize_rcu_full,False,False,False,RT-batch-30,former RT2230 headline
 addition,swiotlb_dev_init,False,False,False,RT-batch-30,former RT2230 headline
 addition,sync_hw_clock,False,False,False,RT-batch-30,former RT2230 headline
+addition,task_tick_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,td_is_visible,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,teardown_percpu_nmi,False,False,False,RT-batch-30,former RT2230 headline
 addition,timer_delete_sync,False,False,False,RT-batch-30,former RT2230 headline
@@ -188,6 +191,7 @@ addition,timer_shutdown_sync,False,False,False,RT-batch-30,former RT2230 headlin
 addition,trace_syscall_exit,False,False,False,RT-batch-30,former RT2230 headline
 addition,unregister_hw_breakpoint,False,False,False,RT-batch-30,former RT2230 headline
 addition,unwind_deferred_task_work,False,False,False,RT-batch-30,former RT2230 headline
+addition,update_cfs_rq_load_avg,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,update_vsyscall_tz,False,False,False,RT-batch-30,former RT2230 headline
 addition,uprobe_get_trampoline_vaddr,False,False,False,RT-batch-30,former RT2230 headline
 addition,uprobe_get_trap_addr,False,False,False,RT-batch-30,former RT2230 headline
@@ -198,6 +202,8 @@ addition,vma_is_anon_shmem,False,False,False,RT-batch-30;WK-ready-mm,former RT22
 addition,vma_is_shmem,False,False,False,RT-batch-30;WK-ready-mm,former RT2230 headline
 addition,vma_is_stack_for_current,False,False,False,RT-batch-30,former RT2230 headline
 addition,vmstat_cpu_down_prep,False,False,False,RT-batch-30,former RT2230 headline
+addition,wait_for_completion_io,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
+addition,wait_for_completion_io_timeout,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,watchdog_check_skew_remote,False,False,False,RT-batch-30,former RT2230 headline
 addition,x86_perf_get_lbr,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_dead_cpu,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
@@ -206,5 +212,6 @@ addition,x86_pmu_dying_cpu,False,False,False,RT-batch-30;U-field-storage-layout-
 addition,x86_pmu_max_precise,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_prepare_cpu,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_starting_cpu,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
+addition,yield,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,zhaoxin_pmu_enable_all,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,zone_reclaimable_pages,False,False,False,RT-batch-30;WK-ready-mm,former RT2230 headline

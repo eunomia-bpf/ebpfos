@@ -1,0 +1,5 @@
+# Controller reports cannot depend on workload-created directories
+
+The [October17 cold-entry run and CSVs](../../experiments/p-asm-files/cold-entry-selection-20261017/analysis.md) exposed a controller stall after a successful switch. Its activation marker used `/tmp` before the workload created that directory. The failed write triggered successful rollback; the stop-file write also failed, leaving the controller waiting for its running child. The watchdog journal records switch/rollback success and the parent in `do_wait`; sampled guest CPUs still ran userspace. This was not a demonstrated kernel deadlock.
+
+The controller now keeps activation and stop files under its existing output directory. Native, compiled and requested-SIGTERM arms finish with zero errors; both switched arms restore the original entry bytes. The interrupted attempts remain in compressed raw. Failure reporting needs its own established output path, independent of the workload's setup; a successful kernel journal and a failed userspace report are separate outcomes.

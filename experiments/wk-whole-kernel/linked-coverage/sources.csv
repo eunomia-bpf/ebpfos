@@ -10,6 +10,7 @@ WK-image-registration,WK,results/wk-image-registration-20261017T170822Z,experime
 WK-ready-entry-round2,WK,results/wk-ready-entry-round2-20261017T180225Z,experiments/wk-whole-kernel/ready-entry-round2/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round2/analysis.md,5,4,1,0,0,0,0
 WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
+P-cold-entry-selection-20261017,P,results/p-cold-entry-selection-20261017,experiments/p-asm-files/cold-entry-selection-20261017/live/functions.csv,experiments/p-asm-files/cold-entry-selection-20261017/analysis.md,12,5,7,12,0,1,0
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0
 SCH-cpu-offset-joins,SCH,results/sch-cpu-offset-joins-20261017-14,experiments/sch-file-link/cpu-offset-joins-20261017/entry-data/functions.csv,experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md,343,343,0,240,13,134,0
 WK-EV364,WK/EV,results/wk-linked364-20261017T050549Z,experiments/eval/linked364/coverage/linked-coverage-functions.csv,experiments/eval/linked364/analysis.md,364,364,0,261,13,134,0

@@ -1,0 +1,15 @@
+metric,value
+requested_entries,18
+cold_eligible,12
+cold_refused,6
+component_bodies,19
+checked_functions_per_copy,25
+linked_together,12
+new_original_admissions,0
+unaccounted_in_previous_headline,7
+retained_previous_nine_lost,0
+entry_byte_checks,192
+controller_errors,0
+individual_hits_measured,0
+timing_studies,0
+whole_image_BPF_batches,0

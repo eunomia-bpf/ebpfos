@@ -1,0 +1,11 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Check every cold contract; switch the complete eligible set in one journal | New admission0; **12 scheduler entries active together;headline +7 scheduler,+0 BusyBox** | KVM:112 complete native-equal workload blocks;192 entry/JIT/restoration byte checks;errors0 |
+
+The same19-body component loads both copies (25 checked functions each). All18 prepared sites receive existing cold checks:12 pass and their unpublished journals close;6 return EOPNOTSUPP and remain withheld. All12 switch together,two generations,one rollback journal. No per-function implementation or reduced compilation closure. [Every verdict](eligibility.csv), [named links](live/functions.csv), [arms](live/arms.csv), [bytes](live/entry-bytes.csv).
+
+Compiled completes48 blocks with all12 active plus one across rollback;native48;forced failure15 before the requested child's actual SIGTERM. All complete outputs match. Both switched arms restore every original16-byte entry word;relative jumps match actual JIT exports,and JIT memory matches loaded bytes. Observers are off;individual hits and call cost remain unmeasured. This cohort is scoped;the canonical name union is not jointly resident. [Workload](live/workload.csv), [headline](headline.csv), [journal](journals.csv). Eight existing collector controls pass.
+
+A real controller setup bug used /tmp before the workload created it,then failed to stop its child after successful rollback. Reports/stop files now use the existing output directory. [Interrupted attempts](attempts.csv) and [lesson](../../../docs/lessons/controller-report-path-before-workload.md) retain evidence. PoCs#2/#4 remain **unaccepted** for full mixed locking/lifetimes and a real closed compiled callback family. Six cold restrictions retain;no cause is guessed. The bulk ABI catalog rule is already global;WK alone runs the whole-image compiler batch. No new kernel/verifier/JIT/budget change,KOperation or timing study.
+
+Raw: `results/p-cold-entry-selection-20261017/`. [Identities](identities.csv):LLVM18.1.3,L1 Linux7.1.8,inherited2048-subprogram cap unchanged. After7ecf3f32 evidence push,retired10,433 own files/1,214,967,808 allocated bytes;all41 usable thin members/final image and compressed replay/output remain,one P root. [Retirement](retired.csv).

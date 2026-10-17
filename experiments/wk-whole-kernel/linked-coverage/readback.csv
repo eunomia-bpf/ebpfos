@@ -65,6 +65,12 @@ WK-ready-scheduler,decoded_nonzero_targets,8
 WK-ready-scheduler,controller_errors,0
 WK-ready-scheduler,normal_restored,1
 WK-ready-scheduler,failure_restored,1
+P-cold-entry-selection-20261017,functions,12
+P-cold-entry-selection-20261017,entry_byte_checks,192
+P-cold-entry-selection-20261017,decoded_nonzero_targets,72
+P-cold-entry-selection-20261017,controller_errors,0
+P-cold-entry-selection-20261017,normal_restored,12
+P-cold-entry-selection-20261017,failure_restored,12
 P-boundary-composition,linked_together,9
 P-boundary-composition,retained_lost,0
 P-boundary-composition,original_admission_gains,0

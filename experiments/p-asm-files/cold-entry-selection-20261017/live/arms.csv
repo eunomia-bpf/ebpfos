@@ -1,0 +1,4 @@
+arm,errors,linked_in_place,rolled_back,workload_ok,injected_failure,observers
+native,0,0,0,True,False,0
+compiled,0,12,12,True,False,0
+failure,0,12,12,False,True,0

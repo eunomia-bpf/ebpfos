@@ -535,6 +535,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Source-derived views admit real LRU execution, but a nullable field reload still admits an invalid write destination; rollout stops.
 - [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Initial union walks and expired RCU stores shared PTR_UNTRUSTED; source-derived subobject arguments pass stock global checking without a trust waiver.
 - [An absent configured field was not a verifier rejection](lessons/missing-fixture-prerequisite-not-verdict.md) — A missing source or BTF prerequisite supplied no verifier verdict and required an explicit untested row.
+- [Controller reports cannot depend on workload-created directories](lessons/controller-report-path-before-workload.md) — A missing temporary directory failed userspace reporting after a successful switch and rollback; the child kept running.
 
 - [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
 - [Depending on a loop counter did not prove progress](lessons/ssa-dependence-versus-loop-progress.md) — Machine-operation identity and SSA dependence did not establish an increasing recurrence or a source trip bound.

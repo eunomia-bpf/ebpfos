@@ -314,7 +314,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4433,io_schedule_finish,1,admitted,0,,,,,True,True
 4434,show_state_filter,1,rejected,-13,memory_bounds: access beyond BTF type bounds,28,28,V,False,False
 4435,init_idle,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P,False,False
-4436,cpuset_cpumask_can_shrink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4436,cpuset_cpumask_can_shrink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4437,task_can_attach,1,admitted,0,,,,,True,True
 4438,set_rq_online,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,V,False,False
 4439,set_rq_offline,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,67,V,False,False
@@ -378,7 +378,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4497,attach_entity_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,96,96,V,False,False
 4498,set_task_max_allowed_capacity,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,36,V,False,False
 4499,__do_trace_pelt_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V,False,False
-4500,update_cfs_rq_load_avg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4500,update_cfs_rq_load_avg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4501,detach_entity_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,122,122,V,False,False
 4502,__do_trace_sched_util_est_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V,False,False
 4503,dequeue_entities,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
@@ -418,7 +418,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4537,init_sched_fair_class,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,86,86,V,False,False
 4538,sched_balance_softirq,1,rejected,-13,other: pointer store: destination is not writable,125,125,V,False,False
 4539,yield_to,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
-4540,yield,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4540,yield,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4541,do_sched_yield,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U,True,True
 4542,task_cputime_adjusted,1,admitted,0,,,,,True,True
 4543,cputime_adjust,1,admitted,0,,,,,True,True
@@ -519,7 +519,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4638,__do_trace_pelt_dl_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V,False,False
 4639,update_other_load_avgs,1,admitted,0,,,,,True,True
 4640,enqueue_task_dl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P,False,False
-4641,dequeue_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4641,dequeue_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4642,yield_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
 4643,wakeup_preempt_dl,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",101,101,V,False,False
 4644,balance_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
@@ -533,7 +533,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4652,rq_online_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
 4653,rq_offline_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
 4654,find_lock_later_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
-4655,task_tick_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4655,task_tick_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4656,task_fork_dl,1,admitted,0,,,,,True,True
 4657,switched_from_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
 4658,switched_to_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
@@ -658,9 +658,9 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4777,wait_for_completion_state,1,admitted,0,,,,,True,True
 4778,wait_for_completion_killable_timeout,1,admitted,0,,,,,True,True
 4779,wait_for_completion_killable,1,admitted,0,,,,,True,True
-4780,wait_for_completion_io_timeout,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4780,wait_for_completion_io_timeout,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4781,wait_for_common_io,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V,False,False
-4782,wait_for_completion_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
+4782,wait_for_completion_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,True,False
 4783,wait_for_completion_interruptible_timeout,1,admitted,0,,,,,True,True
 4784,wait_for_completion_interruptible,1,admitted,0,,,,,True,True
 4785,wait_for_completion,1,admitted,0,,,,,True,True

@@ -1139,6 +1139,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4387,cpus_share_cache,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4388,cpus_share_resources,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 2890,cpus_write_lock,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-30
+4430,cpuset_cpumask_can_shrink,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,P-cold-entry-selection-20261017
 4537,cputime_adjust,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 12430,create_init_stack_vma,mm,kernel-src/mm/vma_exec.c,False,False,True,True,RT-batch-30
 3991,cred_fscmp,kernel,kernel-src/kernel/cred.c,False,False,False,False,RT-batch-30
@@ -1168,6 +1169,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 20910,delay_loop,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-30
 20911,delay_tsc,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-30
 6404,delta_to_ns_safe,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-30
+4635,dequeue_task_dl,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,P-cold-entry-selection-20261017
 4459,dequeue_task_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4930,dequeue_task_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 5300,desc_update_last_finalized,kernel/printk,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,False,RT-batch-30
@@ -1291,7 +1293,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1214,encode_dr7,arch/x86/kernel,kernel-src/arch/x86/kernel/hw_breakpoint.c,False,False,False,False,RT-batch-30
 4370,enqueue_task,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-30;U-sized-object-contracts-20261017
 4929,enqueue_task_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
-4450,entity_eligible,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
+4450,entity_eligible,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,P-cold-entry-selection-20261017;RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 20047,epp_visibility,drivers/cpufreq,kernel-src/drivers/cpufreq/amd-pstate.c,False,False,False,False,RT-batch-30
 414,evtsel_ext_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-30;U-field-storage-layout-20261017
 2463,ex_get_fixup_type,arch/x86/mm,kernel-src/arch/x86/mm/extable.c,False,False,False,False,RT-batch-30
@@ -1458,7 +1460,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2912,init_cpu_possible,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-30
 2911,init_cpu_present,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-30
 4690,init_dl_bw,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
-4691,init_dl_rq,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
+4691,init_dl_rq,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,P-cold-entry-selection-20261017;RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4568,init_dl_rq_bw_ratio,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 19066,init_of_cache_level,drivers/base,kernel-src/drivers/base/cacheinfo.c,False,False,False,False,RT-batch-30
 4575,init_rt_rq,kernel/sched,kernel-src/kernel/sched/rt.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
@@ -2093,7 +2095,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18240,serial_port_remove,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-batch-30
 1465,set_cache_aps_delayed_init,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,False,RT-batch-30
 4376,set_cpus_allowed_common,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
-4469,set_cpus_allowed_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
+4469,set_cpus_allowed_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,P-cold-entry-selection-20261017;RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 3984,set_create_files_as,kernel,kernel-src/kernel/cred.c,False,False,False,False,RT-batch-30
 3238,set_current_blocked,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-batch-30
 2604,set_direct_map_default_noflush,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,False,RT-batch-30
@@ -2153,7 +2155,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 989,stop_nmi,arch/x86/kernel,kernel-src/arch/x86/kernel/nmi.c,False,False,False,False,RT-batch-30
 5923,strict_work_handler,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,False,False,RT-batch-30
 4870,sugov_effective_cpu_perf,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
-4850,sugov_get_util,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,P-boundary-composition;RT-batch-30;WK-EV364
+4850,sugov_get_util,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,P-boundary-composition;P-cold-entry-selection-20261017;RT-batch-30;WK-EV364
 4849,sugov_iowait_apply,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4847,sugov_iowait_boost,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4872,sugov_is_governor,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
@@ -2188,6 +2190,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4413,task_sched_runtime,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-30
 3177,task_set_jobctl_pending,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-batch-30
 2467,task_size_32bit,arch/x86/mm,kernel-src/arch/x86/mm/mmap.c,False,False,False,False,RT-batch-30
+4649,task_tick_dl,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,P-cold-entry-selection-20261017
 4751,task_tick_idle,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4938,task_tick_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 14461,task_vsize,fs/proc,kernel-src/fs/proc/task_mmu.c,False,False,False,False,RT-batch-30
@@ -2302,10 +2305,11 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4576,unregister_rt_sched_group,kernel/sched,kernel-src/kernel/sched/rt.c,True,False,False,False,RT-batch-30;WK-EV364
 6186,unwind_deferred_task_work,kernel/unwind,kernel-src/kernel/unwind/deferred.c,False,False,False,False,RT-batch-30
 4998,up_write,kernel/locking,kernel-src/kernel/locking/rwsem.c,False,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
+4494,update_cfs_rq_load_avg,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,P-cold-entry-selection-20261017
 4481,update_curr_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4754,update_curr_idle,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,False,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4941,update_curr_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
-4484,update_deadline,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
+4484,update_deadline,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,P-cold-entry-selection-20261017;RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4527,update_max_interval,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4633,update_other_load_avgs,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 6331,update_process_times,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
@@ -2363,6 +2367,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4779,wait_for_completion,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4778,wait_for_completion_interruptible,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4777,wait_for_completion_interruptible_timeout,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
+4776,wait_for_completion_io,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,P-cold-entry-selection-20261017
+4774,wait_for_completion_io_timeout,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,P-cold-entry-selection-20261017
 4773,wait_for_completion_killable,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4772,wait_for_completion_killable_timeout,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 4771,wait_for_completion_state,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
@@ -2422,6 +2428,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1391,xfeature_get_offset,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,False,RT-batch-30
 10800,xol_mremap,kernel/events,kernel-src/kernel/events/uprobes.c,False,False,False,False,RT-batch-30
 1416,xstate_get_guest_group_perm,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,False,RT-batch-30
+4534,yield,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-cold-entry-selection-20261017
 4931,yield_task_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,False,RT-batch-30;SCH-cpu-offset-joins;WK-EV364
 11959,zap_vma_range_batched,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-30
 322,zen4_ibs_extensions_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-30

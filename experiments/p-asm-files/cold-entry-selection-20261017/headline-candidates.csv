@@ -1,0 +1,13 @@
+function,new_in_saved_ledger
+cpuset_cpumask_can_shrink,True
+dequeue_task_dl,True
+entity_eligible,False
+init_dl_rq,False
+set_cpus_allowed_fair,False
+sugov_get_util,False
+task_tick_dl,True
+update_cfs_rq_load_avg,True
+update_deadline,False
+wait_for_completion_io,True
+wait_for_completion_io_timeout,True
+yield,True

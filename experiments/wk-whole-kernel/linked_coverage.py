@@ -224,15 +224,16 @@ def collect():
         ff,mm,records=checked_split_cohort(path.parent,ROOT/match[1].rstrip('/'),normal)
         normalizations[parent.name]=records
         add('U-'+parent.name,'U',path.parent/'compiled-linked.csv',analysis,records['source'][0]['source_run'],ff,mm,[r['function']for r in ff if r['execution_hits']>0])
-    # WK scoped applications use the same checked runtime receipts as RT/U.
-    for path in sorted((ROOT/'experiments/wk-whole-kernel').glob('*/live/functions.csv')):
-        try:ff,mm=checked_cohort(path.parent)
-        except (OSError,ValueError,KeyError,AssertionError)as e:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused WK runtime cohort',detail=type(e).__name__));continue
-        parent=path.parent.parent;analysis=parent/'analysis.md'
-        match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
-        add('WK-'+parent.name,'WK',path,analysis,match[1].rstrip('/'),ff,mm,
-            [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
+    # Scoped applications use the same checked runtime receipts in every lane.
+    for lane,prefix in [('wk-whole-kernel','WK'),('p-asm-files','P')]:
+        for path in sorted((ROOT/'experiments'/lane).glob('*/live/functions.csv')):
+            try:ff,mm=checked_cohort(path.parent)
+            except (OSError,ValueError,KeyError,AssertionError)as e:
+                pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused '+prefix+' runtime cohort',detail=type(e).__name__));continue
+            parent=path.parent.parent;analysis=parent/'analysis.md'
+            match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
+            add(prefix+'-'+parent.name,prefix,path,analysis,match[1].rstrip('/'),ff,mm,
+                [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
     # Latest P catalog contract family supersedes its earlier 11/10-entry sets.
     p=ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017';pp=rows(p/'scheduler-links.csv');assert all(r['linked_together']=='1'and r['individually_observed']=='0'for r in pp)
     pc={r['metric']:int(r['value'])for r in rows(p/'counts.csv')};assert pc['scheduler_linked_in_place_together']==len(pp)==9 and pc['retained_scheduler_bindings_lost']==0

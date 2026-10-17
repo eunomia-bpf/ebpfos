@@ -1,0 +1,6 @@
+attempt,outcome,evidence,credit
+initial-inspect,18 preparation verdicts;12 closed accepted journals,inspect/all,0
+without-restore-snapshots,normal passes;requested SIGTERM counted as2 errors;missing baseline/restore snapshots,attempts/without-restore-snapshots,0
+reused-guest-folder,host FileExistsError before KVM,p-cold-entry-compiled2.log.gz,0
+missing-tmp-reporting,two guests stopped;watchdog shows successful activation/rollback then waiting for child;report files attempted before /tmp exists,attempts/missing-tmp-reporting;diagnostic;watchdog,0
+final,output-directory reports;SIGTERM identity checked;baseline and restored bytes checked,switch,12
