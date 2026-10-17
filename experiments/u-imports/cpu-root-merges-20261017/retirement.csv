@@ -1,0 +1,2 @@
+path,regular_files,logical_bytes,allocated_file_bytes,observed_open_references,permission_errors,archive,pushed_evidence_commit,state
+.build/u-cpu-roots-20261017,282,1479616896,1480495104,0,0,results/u-cpu-roots-20261017/build.tar.gz,5521815e5a0066a4b8a23c407a6c016ce3d988df,removed
