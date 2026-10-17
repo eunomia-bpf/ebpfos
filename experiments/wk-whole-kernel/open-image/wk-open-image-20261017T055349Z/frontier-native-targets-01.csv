@@ -3,7 +3,7 @@ irqentry_enter,14,P
 irqentry_exit,14,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
-on_each_cpu_cond_mask,8,P
+on_each_cpu_cond_mask,9,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
@@ -31,6 +31,7 @@ __e820__range_update,3,P
 __raw_xsave_addr,3,P
 __x86_pmu_enable_event,3,P
 acpi_table_print_madt_entry,3,P
+apic_soft_disable,3,P
 copy_uabi_to_xstate,3,P
 cpudl_clear,3,P
 cpudl_set,3,P
@@ -73,6 +74,7 @@ __memblock_reserve,2,P
 __migrate_task,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
+__setup_APIC_LVTT,2,P
 __wait_on_bit,2,P
 __xstate_dump_leaves,2,P
 _e820__mapped_any,2,P
@@ -83,6 +85,7 @@ bts_buffer_reset,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
 cleanup,2,P
+clear_local_APIC,2,P
 cmt_get_event_constraints,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
@@ -109,6 +112,7 @@ get_next_freq,2,P
 get_option,2,P
 glc_get_event_constraints,2,P
 handle_level_irq,2,P
+handle_spurious_interrupt,2,P
 intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
@@ -156,6 +160,7 @@ xfeature_get_offset,2,P
 MP_lintsrc_info,1,P
 MP_processor_info,1,P
 __amd_pmu_enable_all,1,P
+__apic_intr_mode_select,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
 __do_trace_call_function_entry,1,P
@@ -171,6 +176,7 @@ __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __flush_tlb_all,1,P
 __getparam_dl,1,P
+__lapic_update_tsc_freq,1,P
 __p4_pmu_enable_event,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
@@ -198,8 +204,8 @@ amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
 apic_needs_pit,1,P
 apic_send_IPI_allbutself,1,P
+apic_set_fixmap,1,P
 apic_smt_update,1,P
-apic_soft_disable,1,P
 append_e820_table,1,P
 apply_alternatives,1,P
 arch_bp_generic_fields,1,P
@@ -220,6 +226,8 @@ check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 clear_ti_thread_flag,1,P
 clockevent_i8253_init,1,P
+clockevents_config,1,P
+clockevents_update_freq,1,P
 cmt_latency_data,1,P
 collect_events,1,P
 cond_local_irq_disable,1,P
@@ -268,6 +276,7 @@ early_iounmap,1,P
 early_memremap,1,P
 early_parse_cmdline,1,P
 effective_cpu_util,1,P
+enable_IO_APIC,1,P
 enqueue_pushable_dl_task,1,P
 ffh_cstate_init,1,P
 find_blobs_in_containers,1,P
@@ -318,6 +327,7 @@ init_tsc_clocksource,1,P
 init_unlink,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
+insert_resource,1,P
 insn_rip_relative,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
@@ -349,6 +359,8 @@ irqentry_nmi_exit,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
+lapic_next_deadline,1,P
+lapic_update_legacy_vectors,1,P
 lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
@@ -436,6 +448,7 @@ set_cpu_online,1,P
 set_cyc2ns_scale,1,P
 set_preempt_buddy,1,P
 setup_APIC_eilvt,1,P
+setup_IO_APIC,1,P
 setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 setup_pebs_time,1,P

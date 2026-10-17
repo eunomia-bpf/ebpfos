@@ -496,3 +496,18 @@ construct_default_ISA_mptable,1977,native-boundary,native-boundary: outside orig
 mpparse_parse_smp_config,1986,native-boundary,native-boundary: outside original function lacks a checked native binding,mpparse_get_smp_config
 mpparse_find_mptable,1987,native-boundary,native-boundary: outside original function lacks a checked native binding,smp_scan_config
 smp_reserve_memory,1989,native-boundary,native-boundary: outside original function lacks a checked native binding,__memblock_reserve;get_mpc_size
+__initstub__kmod_apic__613_2679_lapic_insert_resource7,2000,native-boundary,native-boundary: outside original function lacks a checked native binding,insert_resource
+lapic_update_tsc_freq,2004,native-boundary,native-boundary: outside original function lacks a checked native binding,__lapic_update_tsc_freq;on_each_cpu_cond_mask
+__lapic_update_tsc_freq,2005,native-boundary,native-boundary: outside original function lacks a checked native binding,clockevents_update_freq
+setup_APIC_timer,2008,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,clockevents_config;lapic_next_deadline
+lapic_timer_set_periodic,2017,native-boundary,native-boundary: outside original function lacks a checked native binding,__setup_APIC_LVTT
+lapic_timer_set_oneshot,2018,native-boundary,native-boundary: outside original function lacks a checked native binding,__setup_APIC_LVTT
+apic_soft_disable,2027,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,clear_local_APIC
+disable_local_APIC,2028,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,apic_soft_disable
+lapic_shutdown,2029,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,apic_soft_disable
+apic_intr_mode_select,2031,native-boundary,native-boundary: outside original function lacks a checked native binding,__apic_intr_mode_select
+init_bsp_APIC,2033,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,clear_local_APIC
+apic_bsp_setup,2035,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,enable_IO_APIC;lapic_update_legacy_vectors;setup_IO_APIC
+register_lapic_address,2046,native-boundary,native-boundary: outside original function lacks a checked native binding,apic_set_fixmap
+__spurious_interrupt,2048,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_spurious_interrupt
+__sysvec_spurious_apic_interrupt,2053,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_spurious_interrupt
