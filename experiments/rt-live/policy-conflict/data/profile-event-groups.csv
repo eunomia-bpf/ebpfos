@@ -1,0 +1,9 @@
+arm,group,pid,pgid,pass
+native-event,0,57,57,1
+native-event,1,58,58,1
+compiled-event-1,0,57,57,1
+compiled-event-1,1,58,58,1
+compiled-event-2,0,56,56,1
+compiled-event-2,1,57,57,1
+functional-event,0,56,56,1
+functional-event,1,57,57,1

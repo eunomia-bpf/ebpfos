@@ -176,3 +176,77 @@ Profile-A expanded raw paths are historical; complete actual observations and
 the original database/controller remain in its pushed replay archives. Two
 reusable RT build roots remain, each below3GiB. Current B inputs/raw stay until
 this evidence is pushed. No whole-image compiler/admission batch ran.
+
+
+## Blocking events fix overlap; ten-block confidence criterion still fails
+
+Commit60862e36d preserves the polling profile. The controller now uses dedicated
+command/start/report pipes for each client. Native blocking reads replace all
+start/completion polling sleeps. Selection, CPU assignment and readiness replies
+finish before the parent starts its existing pair clock. Timed pair completion
+still includes native pipe wakeups and completion reporting, identically in all
+cells. No kernel or compiled policy changes. [Controller](applications.cpp).
+
+A fresh full-size functional boot uses8 scan and100 lookup requests per cell,
+matching cost work rather than the earlier short2-request check. All five pairs
+overlap. All42 compatibility observations pass,20 routing rows contain exactly
+432 selected compiled mmap calls and zero wrong-version calls, and both graphs
+retire. The two clients remain different process groups over one read-only inode.
+[Functional intervals](data/profile-event-functional-pairs.csv),
+[jobs](data/profile-event-functional-applications.csv),
+[compatibility](data/profile-event-compatibility.csv),
+[routing](data/profile-event-routing.csv), [leases](data/profile-event-graph-retirement.csv).
+
+The same event-controller binary runs a separate native boot and two independent
+probe-free compiled boots,10 blocks each, with the frozen B database, work counts,
+cell rotation and per-block CPU assignment. All220 cost jobs/110 pairs pass exact
+query values, checksums, CPU, selection, overlap and immutable-file checks.
+The separate native boot has median40.400ms. Within compiled boots:
+
+| Assignment | Replica1 | Replica2 |
+|---|---:|---:|
+| Native global |43.682ms|39.890ms|
+| Unchanged compiled global |42.532ms|39.690ms|
+| Eager global |226.118ms|198.631ms|
+| Eager scan / unchanged lookup |39.373ms|36.818ms|
+| Unchanged scan / eager lookup |214.681ms|199.969ms|
+
+Mixed medians beat each measured fixed global choice in both boots. However,
+**usefulness remains unaccepted for this ten-block run**: the predeclared20,000
+paired-block bootstrap95% interval has upper ratios1.00423 against native and
+1.02431 against unchanged in replica1. Replica2 passes all three comparisons.
+No sample is dropped: replica1 native pairs range41.06–464.96ms, unchanged
+39.86–226.66ms, and mixed37.90–50.44ms. Replica2 also retains a348.83ms mixed
+pair. These elapsed observations do not by themselves attribute the stalls to
+host or guest activity. A promising median is not the declared confidence result.
+[All jobs](data/profile-event-applications.csv), [pairs](data/profile-event-pairs.csv),
+[medians](data/profile-event-summary.csv), [contrasts](data/profile-event-contrasts.csv),
+[per-client summaries](data/profile-event-app-summary.csv).
+
+Median measured start/completion waits fall from milliseconds to90.4/129.6µs
+in replica1 and85.6/121.5µs in replica2. This verifies the intended harness fix;
+it does not turn a failed interval into an accepted benefit.
+[Event waits](data/profile-event-event-overhead.csv).
+
+Both compiled roots and field declarations remain byte-identical to profiles A/B.
+Six actual program loads pass the existing kernel verifier, and all six graph
+instances retire. No verifier, JIT, budget, KOperation or framework hot-path
+instruction changes. Existing task-view dispatch overhead remains; no new per-call
+latency study or zero-overhead claim. [Objects](data/profile-event-objects.csv),
+[admissions](data/profile-event-admission.csv), [images](data/profile-event-images.csv).
+The same representation/locks/lifetimes/callback/in-flight limitations above apply;
+PoCs5/6 remain unaccepted and linked-name gain is0.
+
+Raw:results/rt-policy-conflict-20261017-01/kvm/{native-event,compiled-event-1,
+compiled-event-2,functional-event}/. [Exact frozen replay archives](data/profile-event-archives.csv)
+retain every sample, library, database, controller, source dependency and recipe.
+After60862e36d was pushed,225 completed B raw/source/binary duplicates were removed,
+6,270,976 allocated bytes; all three B archives retain identical hashes and pass
+CRC readback. [Cleanup inventory](data/profile-B-raw-retirement.csv).
+Two reusable RT build roots remain. No whole-image batch ran.
+
+The next confirmation is declared before fresh measurements:32 blocks in each of
+two independent compiled boots, a fresh32-block separate native baseline, the same
+binary/database/policies/work counts/cells, and the same20,000 paired-block
+bootstrap criterion. All ten-block results remain a failed pilot; confirmation
+uses only its newly collected samples and retains every observation.

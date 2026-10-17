@@ -19,9 +19,17 @@ struct Sample {
  long faults=0,major=0;int errors=0,cpu_begin=-1,cpu_end=-1,selection=0;
 };
 struct Control {
- std::atomic<unsigned> ready{0},command{0},selected[2]{{0},{0}},start{0},done[2]{{0},{0}},finish{0};
+ std::atomic<unsigned> command{0},selected[2]{{0},{0}},done[2]{{0},{0}};
  int version[2]{-1,-1};unsigned units[2]{1,16};Sample result[2];
 };
+struct Channel {int command[2],start[2],report[2];};
+static bool send_token(int fd,char token){
+ ssize_t n;do{n=write(fd,&token,1);}while(n<0&&errno==EINTR);return n==1;
+}
+static bool receive_token(int fd,char &token){
+ ssize_t n;do{n=read(fd,&token,1);}while(n<0&&errno==EINTR);return n==1;
+}
+static bool expect_token(int fd,char expected){char token=0;return receive_token(fd,token)&&token==expected;}
 static unsigned long long app_time(){
  timespec t{};if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(70);
  return (unsigned long long)t.tv_sec*1000000000ULL+t.tv_nsec;
@@ -103,7 +111,12 @@ static int compatibility(unsigned g,int backing,const char *uri,bool native,Load
  if(!native)check("restore-native",rt_task_view_select(manager.object,-1),0);
  return errors;
 }
-static int run_child(unsigned g,int backing,Control *s,bool native,bool functional,bool warm,int *views,Loaded &parent){
+static int run_child(unsigned g,int backing,Control *s,Channel *channels,bool native,bool functional,bool warm,int *views,Loaded &parent){
+ for(unsigned i=0;i<2;++i){
+  ::close(channels[i].command[1]);::close(channels[i].start[1]);::close(channels[i].report[0]);
+  if(i!=g){::close(channels[i].command[0]);::close(channels[i].start[0]);::close(channels[i].report[1]);}
+ }
+ auto &channel=channels[g];
  setpgid(0,0);close(parent);Loaded manager{};
  if(!native){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager-g"+std::to_string(g));if(manager.rc)return 21;}
  char uri[128];snprintf(uri,sizeof(uri),"file:/proc/self/fd/%d?immutable=1",backing);
@@ -115,21 +128,25 @@ static int run_child(unsigned g,int backing,Control *s,bool native,bool function
   std::ofstream out("/output/g"+std::to_string(g)+"-warmup.csv");
   out<<"group,native,queries,checksum,errors\n"<<g<<",1,"<<sample.queries<<','<<sample.checksum<<','<<sample.errors<<'\n';
  }
- ++s->ready;unsigned previous=0;
+ if(!send_token(channel.report[1],'R'))return 22;
  for(;;){
-  while(s->command.load()==previous&&!s->finish.load())usleep(50);
-  if(s->finish.load())break;
+  char command=0;if(!receive_token(channel.command[0],command))return 23;
+  if(command=='F')break;
+  if(command!='C')return 24;
   unsigned sequence=s->command.load();int v=s->version[g];
   int rc=native?0:rt_task_view_select(manager.object,v<0?-1:views[v]);
   unsigned block=(sequence-1)/(native?1:5);
   cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(1+((g+block)%2),&cpus);
   errors+=sched_setaffinity(0,sizeof(cpus),&cpus)!=0;
-  s->selected[g].store(sequence);while(s->start.load()<sequence)usleep(50);
+  s->selected[g].store(sequence);
+  if(!send_token(channel.report[1],'S')||!expect_token(channel.start[0],'G'))return 25;
   Sample result=application(g,s->units[g],uri);result.selection=rc;result.errors+=rc!=0;
-  s->result[g]=result;s->done[g].store(sequence);previous=sequence;
+  s->result[g]=result;s->done[g].store(sequence);
+  if(!send_token(channel.report[1],'D'))return 26;
  }
  if(!native){errors+=rt_task_view_select(manager.object,-1)!=0;for(unsigned v=0;v<2;++v)::close(views[v]);}
- close(manager);::close(backing);return errors;
+ close(manager);::close(backing);
+ ::close(channel.command[0]);::close(channel.start[0]);::close(channel.report[1]);return errors;
 }
 int main(int argc,char **argv){
  if(argc!=5&&argc!=6)return 2;
@@ -147,9 +164,10 @@ int main(int argc,char **argv){
  std::ofstream("/output/sqlite-version.txt")<<sqlite3_libversion()<<'\n'<<sqlite3_sourceid()<<'\n';
  int backing=open("/shared.db",O_RDONLY);if(backing<0)return 7;
  auto *s=new(mmap(nullptr,sizeof(Control),3,MAP_SHARED|MAP_ANONYMOUS,-1,0))Control{};
- pid_t children[2];for(unsigned g=0;g<2;++g){children[g]=fork();if(!children[g])_exit(run_child(g,backing,s,native,functional,!calibrate&&!functional,views,manager)?10:0);if(children[g]<0)return 8;}
- auto await=[&](auto predicate){auto until=app_time()+60000000000ULL;while(!predicate()){if(app_time()>until)return false;usleep(50);}return true;};
- if(!await([&]{return s->ready.load()==2;}))return 9;
+ Channel channels[2];for(auto &c:channels)if(pipe2(c.command,O_CLOEXEC)||pipe2(c.start,O_CLOEXEC)||pipe2(c.report,O_CLOEXEC))return 8;
+ pid_t children[2];for(unsigned g=0;g<2;++g){children[g]=fork();if(!children[g])_exit(run_child(g,backing,s,channels,native,functional,!calibrate&&!functional,views,manager)?10:0);if(children[g]<0)return 8;}
+ for(auto &c:channels){::close(c.command[0]);::close(c.start[0]);::close(c.report[1]);}
+ for(auto &c:channels)if(!expect_token(c.report[0],'R'))return 9;
  std::ofstream groups("/output/groups.csv");groups<<"group,pid,pgid,pass\n";
  for(unsigned g=0;g<2;++g){int pgid=getpgid(children[g]);bool pass=pgid==children[g];
   groups<<g<<','<<children[g]<<','<<pgid<<','<<pass<<'\n';errors+=!pass;
@@ -177,8 +195,13 @@ int main(int argc,char **argv){
  for(unsigned block=0;block<blocks;++block){unsigned count=native?1:5;
   for(unsigned order=0;order<count;++order){auto &cell=cells[native?0:(order+block)%5];++seq;
    for(unsigned g=0;g<2;++g){s->version[g]=cell.v[g];s->units[g]=g?point_units:scan_units;}
-   s->command.store(seq);if(!await([&]{return s->selected[0].load()==seq&&s->selected[1].load()==seq;}))return 11;
-   auto begin=app_time();s->start.store(seq);if(!await([&]{return s->done[0].load()==seq&&s->done[1].load()==seq;}))return 12;auto end=app_time();
+   s->command.store(seq);
+   for(auto &c:channels)if(!send_token(c.command[1],'C'))return 11;
+   for(unsigned g=0;g<2;++g)if(!expect_token(channels[g].report[0],'S')||s->selected[g].load()!=seq)return 11;
+   auto begin=app_time();
+   for(auto &c:channels)if(!send_token(c.start[1],'G'))return 12;
+   for(unsigned g=0;g<2;++g)if(!expect_token(channels[g].report[0],'D')||s->done[g].load()!=seq)return 12;
+   auto end=app_time();
    int row_errors=0;for(unsigned g=0;g<2;++g){auto &r=s->result[g];row_errors+=r.errors;
     samples<<block<<','<<cell.name<<','<<seq<<','<<g<<','<<children[g]<<','<<cell.v[g]<<','<<s->units[g]<<','<<r.queries<<','<<r.begin<<','<<r.end<<','<<r.end-r.begin<<','<<r.faults<<','<<r.major<<','<<r.checksum<<','<<r.cpu_begin<<','<<r.cpu_end<<','<<r.selection<<','<<r.errors<<'\n';
    }
@@ -188,7 +211,9 @@ int main(int argc,char **argv){
    samples.flush();pairs.flush();
   }
  }
- s->finish.store(1);for(auto pid:children){int status=0;if(waitpid(pid,&status,0)!=pid||!WIFEXITED(status)||WEXITSTATUS(status))++errors;}
+ for(auto &c:channels)if(!send_token(c.command[1],'F'))++errors;
+ for(auto pid:children){int status=0;if(waitpid(pid,&status,0)!=pid||!WIFEXITED(status)||WEXITSTATUS(status))++errors;}
+ for(auto &c:channels){::close(c.command[1]);::close(c.start[1]);::close(c.report[0]);}
  for(unsigned v=0;v<2;++v)component.detach(v);
  std::ofstream counts("/output/observed.csv");counts<<"pid,slot,calls\n";
  if(component.counts>=0){struct Key{unsigned pid,slot;}key{},next{};bool first=true;while(!bpf_map_get_next_key(component.counts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long value=0;if(!bpf_map_lookup_elem(component.counts,&key,&value))counts<<key.pid<<','<<key.slot<<','<<value<<'\n';}}
