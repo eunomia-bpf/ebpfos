@@ -1,0 +1,33 @@
+function,module,status,stage,reason,diagnostic
+__percpu_rwsem_trylock,kernel/locking,emitted,,,{}
+__x64_sys_getgroups,kernel,emitted,,,{}
+_raw_read_lock_irq,kernel/locking,emitted,,,{}
+_raw_read_lock_irqsave,kernel/locking,emitted,,,{}
+_raw_read_unlock_bh,kernel/locking,emitted,,,{}
+_raw_read_trylock,kernel/locking,emitted,,,{}
+_raw_read_unlock_irq,kernel/locking,emitted,,,{}
+_raw_read_unlock_irqrestore,kernel/locking,emitted,,,{}
+_raw_spin_trylock_bh,kernel/locking,emitted,,,{}
+_raw_spin_lock_bh,kernel/locking,emitted,,,{}
+_raw_spin_unlock_bh,kernel/locking,emitted,,,{}
+_raw_write_lock,kernel/locking,emitted,,,{}
+_raw_write_lock_bh,kernel/locking,emitted,,,{}
+_raw_write_lock_irqsave,kernel/locking,emitted,,,{}
+_raw_write_lock_nested,kernel/locking,emitted,,,{}
+_raw_write_trylock,kernel/locking,emitted,,,{}
+_raw_write_unlock,kernel/locking,emitted,,,{}
+_raw_write_unlock_bh,kernel/locking,emitted,,,{}
+_raw_write_unlock_irqrestore,kernel/locking,emitted,,,{}
+down_write_trylock,kernel/locking,emitted,,,{}
+in_egroup_p,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_egroup_p"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""in_egroup_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+idle_thread_set_boot_cpu,kernel,native,emit,native-entry: outside_live_core_text,{}
+in_group_p,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_group_p"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""in_group_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+in_lock_functions,kernel/locking,native,emit,native-entry: no_entry_trace_site,{}
+legacy_pm_power_off,kernel,emitted,,,{}
+mutex_lock,kernel/locking,emitted,,,{}
+mutex_lock_interruptible,kernel/locking,emitted,,,{}
+mutex_lock_io,kernel/locking,emitted,,,{}
+mutex_lock_killable,kernel/locking,emitted,,,{}
+mutex_spin_on_owner,kernel/locking,emitted,,,{}
+mutex_unlock,kernel/locking,emitted,,,{}
+percpu_is_read_locked,kernel/locking,emitted,,,{}

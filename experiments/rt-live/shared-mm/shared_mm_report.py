@@ -66,6 +66,9 @@ def report(root,out,functional=False):
  summary=dict(checks=len(checks),failed=0,process_groups=2,shared_mm=1,versions=4,peer_vma_reads=36,peer_vma_split_restore=36,fork_calls=36,transfers=3,expected_compiled_calls=sum(expected.values()),actual_compiled_calls=sum(r['actual']for r in routing),graphs_released=len(released))
  conflicts=[]
  for arm,rows in by_arm.items():
+  # Historical shared-mm receipts predate these controls. They retain their
+  # original checks, without invented conflict rounds or failing a new shape.
+  if not any(r['kind']=='15'for r in rows):continue
   for phase in range(6):
    phase_rows=[r for r in rows if int(r['phase'])==phase]
    claims=[r for r in phase_rows if r['kind']=='15']
@@ -77,7 +80,7 @@ def report(root,out,functional=False):
    assert len([r for r in phase_rows if r['kind']=='13'and r['result']=='-22'])==2
    assert len([r for r in phase_rows if r['kind']=='14'and r['result']=='-17'])==2
    conflicts.append(dict(arm=arm,phase=phase,exact_alignment_refusals=2,peer_collision_refusals=2,simultaneous_claims=2,winners=1,losers=1,cross_version_removals=2,remaps=1,passed=1))
- summary.update(conflict_rounds=len(conflicts),exact_alignment_refusals=36,peer_collision_refusals=36,simultaneous_claims=36,cross_version_removals=36,remaps=18,new_timing_samples=0 if functional else len(costs))
+ if conflicts:summary.update(conflict_rounds=len(conflicts),exact_alignment_refusals=len(conflicts)*2,peer_collision_refusals=len(conflicts)*2,simultaneous_claims=len(conflicts)*2,cross_version_removals=len(conflicts)*2,remaps=len(conflicts),new_timing_samples=0 if functional else len(costs))
  for name,rows in [('arms',arms),('checks',checks),('groups',groups),('admission',admission),('released',released),('routing',routing),('setup',setup),('images',images),('cost-samples',costs),('costs',statistics_rows),('conflicts',conflicts),('summary',[summary])]:
   if rows:save(name,rows)
  return summary

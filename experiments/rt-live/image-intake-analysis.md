@@ -441,3 +441,106 @@ KOperation is made. Completed raw and rebuildable scratch retire after this
 analysis/extract push, retaining two reusable RT roots below 3 GiB each.
 
 After `45dfc83e7` was pushed, [retirement](image-intake-data/batch-14/retirement.csv) removed 37,711 completed files / 234,115,072 allocated bytes across 10 owned paths: arrival preparation, three guest exports, dump/build copies and rebuildable preparation diagnostics. Raw directory citations above are now historical. All 6,690 canonical 2,230 object/authority/final-IR references, current manifest, original execution images, source/executable replays and the per-process constructor delivery replays stayed present and hash-identical. [Compact runtime receipts](image-intake-data/batch-14/retained-receipts.csv) retain the exact four load refusals across both copies and arms. [Readback checks](image-intake-data/batch-14/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT roots remain.
+
+## Batch15: 2,256 linked together, with a real mutex fault withheld
+
+**Whole image linked in place:2,256 together (+26)** across74 modules;
+`kernel/sched`268 and canonical BusyBox142/1,012. One bounded cut consumes32
+new complete offers, retains all32 source units and emits28 bodies. Of those,
+26 actually load and link, `__x64_sys_getgroups` is load-refused, and the exact
+`mutex_spin_on_owner` object is withheld after real execution failed.
+[Functions](image-intake-data/batch-15/functions.csv),
+[modules](image-intake-data/batch-15/modules.csv),
+[preparation](image-intake-data/batch-15/preparation.csv).
+This is a scoped runtime arrival cut, not another whole-image compiler run.
+
+The26 arrivals include the read/write/spin lock/unlock variants, mutex
+lock/interruptible/io/killable/unlock, rwsem trylock and per-CPU read-state
+accessors. Four preparation refusals retain two nonregister native argument
+ABIs (`in_group_p`, `in_egroup_p`), init-only text
+(`idle_thread_set_boot_cpu`) and a missing live entry trace site
+(`in_lock_functions`). No prototype, context, verifier or source check is
+relaxed; no native boundary or KOperation is added.
+
+The first two switched boots fault in `mutex_spin_on_owner` at JIT+0x57:
+a compiler guard rejects legitimate NULL `ww_ctx` before a speculative field
+GEP and before the source's guarded use. This guard already exists in the
+offered lowered IR. Those guests have no completed rollback and earn no new
+link/timing credit. [The failure analysis and generic cold feedback recorder](runtime-fault-analysis.md)
+retain both actual serials, registers, source/final IR and native/code dumps.
+The exact failed object is excluded from both retries; a changed object can
+be checked again. [All five attempts](image-intake-data/batch-15/attempts.csv)
+include one separate native boot, two failed boots and two completed retries.
+The compiled function remains one new failed runtime differential, not a
+successful replacement. Its compiler repair remains open. There are now two
+recorded failed versions in this arrival series, including the earlier pgrp
+failure; these are separate from the2,256 successful current bindings.
+
+Both final arms admit, link and restore all2,256 through19 journals, with
+**153,444 matching entry-byte checks and zero controller errors**. The normal
+arm has270 complete BusyBox blocks, including two at the full cohort; the
+forced arm has268 complete blocks and no final-cohort complete block. Every
+complete body matches the separately booted native oracle; the forced
+180-byte tail is partial and uncredited.
+[Arms](image-intake-data/batch-15/arms.csv),
+[progress](image-intake-data/batch-15/progress.csv),
+[workload](image-intake-data/batch-15/workload.csv).
+`__x64_sys_getgroups` retains the real final refusal in both copies/arms:
+sleepable global called from a non-sleepable replacement program, at wrapper
+instruction2 with two processed instructions under1,000,000. Earlier messages
+are not substituted for this cause.
+[Raw-load classification](image-intake-data/batch-15/load-refusals.csv),
+[context](image-intake-data/batch-15/live-load-causes.csv).
+
+Existing automatic observation supplies375,749 spans:52,391 native,
+172,781 normal and150,577 forced. Fifteen functions have nonzero matched
+cost samples; the16th selected function has none. Normal per-function/version
+median deltas range0..+1,140ns. The upper value is `update_curr_fair`
+generation1 with210 compiled samples versus only two native samples. These
+are instrumented, unpaired, state-dependent body/callee spans, not isolated
+binding overhead or a causal compiler comparison. All p99/maxima, omissions,
+recursion losses and empty rows remain in the extracts.
+[Costs](image-intake-data/batch-15/sampled-costs.csv),
+[exclusions](image-intake-data/batch-15/sampled-exclusions.csv),
+[misses](image-intake-data/batch-15/sampled-misses.csv).
+No new targeted timing study is run. All26 new entries remain individually
+unsampled; their per-call cost and hit count are unknown. The automatic scalar
+comparison has498 common input observations for `fault_in_kernel_space`, zero
+mismatches; the other2,255 current functions have no individual source/effect
+differential result. Aggregate BusyBox equality does not fill that gap.
+[Differentials](image-intake-data/batch-15/sampled-differentials.csv).
+
+Static inspection retains9,639 instruction rows over26 new roots, their
+native one-hop boundaries/tail forwarders and343 aligned native caller edges.
+These are machine-code dumps, not a full transitive closure or execution trace;
+no instruction-removal or nanosecond improvement is claimed.
+[Instructions](image-intake-data/batch-15/instructions.csv),
+[counts](image-intake-data/batch-15/code-counts.csv),
+[callers](image-intake-data/batch-15/native-callers.csv).
+All6,768 object/authority/final-IR references in the current2,256-function
+manifest are canonical and retained outside prunable build leaves. The exact
+source/executable replays, failed-object archive and compact actual load
+receipts are checked and retained.
+[Inputs](image-intake-data/batch-15/input-archives.csv),
+[receipts](image-intake-data/batch-15/retained-receipts.csv).
+
+Independent per-process progress is pushed in `54d3c8043`: the
+[shared-mm exact-address fix](shared-mm/conflict-analysis.md) passes936 final
+checks,18 contention/transfer rounds and130/130 actual compiled calls.
+Both hint policies preserve MAP_FIXED_NOREPLACE using their existing mask;
+JIT instruction counts stay96/125 and each body grows3B, with no new timing.
+That advances bounded shared-state compatibility, not scheduler algorithm
+replacement, arbitrary asynchronous closure or agent evolution. Its scratch
+retired in `ef3ad78a9`. The shared-mm reader also preserves historical schemas
+without inventing conflict observations; the current ten functional tables
+still reproduce byte-for-byte after that host-only change.
+
+Raw completed retries: `results/rt-image-intake-20261017-01/batch-15/{native,compiled,failure}/`.
+The actual runtime358 execution/native images, LLVM18.1.3 output, L1 extensions,
+inherited2,048-subprogram ceiling and1,000,000 processed-instruction limit are
+unchanged. No kernel code or ordinary-call selector changes. After the fault
+analysis/CSVs were pushed in `6a3fde124`, failed launch/raw duplicates retired
+in `29a75afe5`:9,105 files /696,803,328 allocated bytes across four owned paths;
+all6,690 preceding canonical references stayed hash-identical. Remaining
+completed arrival raw/build copies retire after this evidence is pushed.
+Two reusable RT roots remain below3GiB.

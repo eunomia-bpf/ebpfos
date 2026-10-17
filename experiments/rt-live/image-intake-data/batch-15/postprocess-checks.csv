@@ -1,0 +1,2 @@
+check,tables,result
+current compact shared-mm receipts after historical-schema compatibility change,10,byte-identical;host postprocessing only

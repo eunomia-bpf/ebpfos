@@ -1,0 +1,5 @@
+arm,function,copy,actual_final_refusal,context,processed,instruction_limit,earlier_unknown_size_message,native_fallback,linked_credit
+compiled,__x64_sys_getgroups,first,sleepable global function __x64_sys_getgroups() called in non-sleepable prog,non-sleepable replacement program,2,1000000,0,1,0
+compiled,__x64_sys_getgroups,second,sleepable global function __x64_sys_getgroups() called in non-sleepable prog,non-sleepable replacement program,2,1000000,0,1,0
+failure,__x64_sys_getgroups,first,sleepable global function __x64_sys_getgroups() called in non-sleepable prog,non-sleepable replacement program,2,1000000,0,1,0
+failure,__x64_sys_getgroups,second,sleepable global function __x64_sys_getgroups() called in non-sleepable prog,non-sleepable replacement program,2,1000000,0,1,0

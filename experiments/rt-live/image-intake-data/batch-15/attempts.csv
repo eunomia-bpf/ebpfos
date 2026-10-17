@@ -1,0 +1,6 @@
+arm,attempt,result,linked_credit,rollback_credit
+native,1,complete,0,0
+compiled,1,actual mutex_spin_on_owner invalid-opcode fault;no complete export,0,0
+failure,1,actual mutex_spin_on_owner invalid-opcode fault;no complete export,0,0
+compiled,2,complete with exact failed object withheld,2256,2256
+failure,2,complete forced rollback with exact failed object withheld,2256,2256
