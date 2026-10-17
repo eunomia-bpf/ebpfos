@@ -1,0 +1,17 @@
+path,files,allocated_bytes
+.build/rt-whole-scheduler-20261016-01/task-views,693,1877598208
+.build/rt-whole-scheduler-20261016-01/image-intake/batch-08,27,8859648
+.build/rt-whole-scheduler-20261016-01/image-intake/open20,19,4698112
+.build/rt-whole-scheduler-20261016-01/image-intake/open20-prepare,168,7065600
+results/rt-task-views-20261017-01/kvm,276,1245184
+results/rt-task-views-20261017-01/kvm-final,314,1429504
+results/rt-task-views-20261017-01/guard/kvm,314,1429504
+results/rt-image-intake-20261017-01/batch-08/kvm/native,24,315392
+results/rt-image-intake-20261017-01/batch-08/kvm/native-output.tar.gz,1,241664
+results/rt-image-intake-20261017-01/batch-08/kvm/native-serial.log.gz,1,233472
+results/rt-image-intake-20261017-01/batch-08/kvm/compiled,17257,74649600
+results/rt-image-intake-20261017-01/batch-08/kvm/compiled-output.tar.gz,1,4755456
+results/rt-image-intake-20261017-01/batch-08/kvm/compiled-serial.log.gz,1,4870144
+results/rt-image-intake-20261017-01/batch-08/kvm/failure,17257,74555392
+results/rt-image-intake-20261017-01/batch-08/kvm/failure-output.tar.gz,1,4653056
+results/rt-image-intake-20261017-01/batch-08/kvm/failure-serial.log.gz,1,4759552
