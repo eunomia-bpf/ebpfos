@@ -1,0 +1,4 @@
+role,path,bytes,sha256
+exact-previously-published-lowered-unit,.build/sch-compiler-tools-20261017-13/sched_balance_rq.bc,1345304,99ff560f890aa9e0181b4a32c8caded7794d429ab07b7003dcc3bbec66639597
+existing-C++-codegen,.build/sch-compiler-tools-20261017-13/compiler/bpf-codegen,65112,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27
+actual-WK-codegen-command,results/sch-compiler-tools-20261017-13/wk-codegen.gz,812,17b630edb57155239a8d189a1ac4eb002b0ff849d3c6a7d32eb9a515e6975802

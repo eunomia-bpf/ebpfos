@@ -1,0 +1,9 @@
+metric,value
+scheduler_linked_in_place,239
+scheduler_total,827
+new_links,0
+new_kvm_loads,0
+host_paired_emissions,2
+compiler_tests,36
+reported_direct_callers_blocked_by_balance,35
+new_pointer_return_rule,0

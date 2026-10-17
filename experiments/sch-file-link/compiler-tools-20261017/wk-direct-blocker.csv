@@ -1,0 +1,2 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+kernel/sched,sched_balance_rq,35,internal BPF linkage,False,codegen: BPF stack limit exceeded,___migrate_enable;__sched_setaffinity;__schedule;__set_cpus_allowed_ptr;__set_cpus_allowed_ptr_locked

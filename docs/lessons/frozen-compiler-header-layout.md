@@ -981,3 +981,8 @@ Restore that unchanged header from the same prior image, retain the failed
 invocation, and compile the complete unit with its frozen configured headers.
 The integrated image path already copies this dependency and now archives the
 factory bitcode, dependency file and relative C++ projection-reader header.
+
+
+## Explicit new tools in an older snapshot, October17
+
+The [SCH compiler-handoff check](../../experiments/sch-file-link/compiler-tools-20261017/analysis.md) finds that iterating only old artifact names silently drops an explicitly requested later `bpf-codegen`; the real selector falls back to `llc-18`. Restore the union of saved and explicitly requested artifacts, keeping the frozen pass recipe unchanged and recording a missing old tool hash as null. Two restoration controls and25 preparation-cache/nine pipeline controls pass. The paired host emission reproduces the existing488-byte sched_balance_rq object exactly, not a new current-WK admission or link. Current stack-record lowering and the backend still need coherent adoption together; do not credit35 new callers from the retained blocker count. Raw commands and corrected diagnostic attempts remain cited by the analysis.

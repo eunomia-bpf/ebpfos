@@ -81,7 +81,10 @@ def timed_status(status, data):
 def restore(build, snapshot, replacements):
     """Restore generated compiler artifacts; never copy canonical assets."""
     with gzip.open(snapshot/'identity.json.gz','rt') as f: identity=json.load(f)
-    for name in identity['compiler']:
+    # An explicitly requested compiler tool can postdate the frozen bundle
+    # (for example bpf-codegen replacing the historical llc fallback). Keep
+    # the saved pass recipe, but actually restore every requested artifact.
+    for name in dict.fromkeys([*identity['compiler'], *replacements]):
         if name in replacements: data=Path(replacements[name]).read_bytes()
         else:
             with gzip.open(snapshot/'compiler'/(name+'.gz'),'rb') as f:data=f.read()
@@ -149,7 +152,7 @@ def pending(args, runner=None):
     plugin=request['plugin'];replacement=Path(request['replacement'])
     with gzip.open(baseline/'identity.json.gz','rt') as f: identity=json.load(f)
     with gzip.open(baseline/'STATUS.md.gz','rt') as f: baseline_status=f.read()
-    if run.digest(replacement)==identity['compiler'][plugin]:
+    if run.digest(replacement)==identity['compiler'].get(plugin):
         raise RuntimeError('benchmark replacement equals baseline; no single-pass change to measure')
     replay=copy.copy(args)
     replay.watch=False;replay.publish=False;replay.resume=None;replay.resume_verification=None
@@ -177,7 +180,7 @@ def pending(args, runner=None):
         baseline=str(baseline.relative_to(run.ROOT)),run=str(measured.relative_to(run.ROOT)),plugin=plugin,
         input=identity['input'],
         change=request.get('purpose'),delta=summary['delta'],
-        baseline_plugin=identity['compiler'][plugin],replacement_plugin=run.digest(replacement),
+        baseline_plugin=identity['compiler'].get(plugin),replacement_plugin=run.digest(replacement),
         elapsed_seconds=elapsed,phase_seconds=phases,operations=metrics['operations'])
     run.packed(measured/'single-pass-timing.json.gz',json.dumps(data).encode())
     if baseline.exists():run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
