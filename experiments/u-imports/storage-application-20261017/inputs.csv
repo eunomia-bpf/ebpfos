@@ -1,0 +1,9 @@
+path,bytes,sha256
+/workspaces/repository/.build/u-bulk-source-access-20261017/before/fields,2866728,3cc72ab5d2e33133c8ac2db30e1757eed6e05fb25d453c1e4ef384e9ccfec5fd
+/workspaces/repository/.build/u-bulk-source-access-20261017/after/fields,2866728,b39cd8d3f7c55992ec1efbafb66ed1175d6ab947e26f387cb659efe0393495db
+/workspaces/repository/.build/u-bulk-source-access-20261017/driver,2177368,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde
+/workspaces/repository/.build/u-bulk-source-access-20261017/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/u-bulk-source-access-20261017/result-codec,1765760,ac36ce71f0091ca55fb4d64dc264d393a268c50a9214ca534bad4c11c1656608
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/repository/results/u-bulk-source-access-20261017/wk-snapshot.jsonl.gz,2045540,8ea79befb377532e17875af2cfbc0172ca67a985498302af8085014288003ef0

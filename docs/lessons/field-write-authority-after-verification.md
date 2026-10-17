@@ -1,5 +1,7 @@
 # Field-write authority was available only after verification
 
+The [expanded 97-function storage application](../../experiments/u-imports/storage-application-20261017/analysis.md) preserves the preceding 77 verified permission tables before comparing the 20 additional members. Reusing their older WK tables initially rediscovered 15 known admissions. The corrected matched run advances five, admits one and loses none; all prior admissions remain. Keep the actual last verified object/table pair as the baseline when applying a rule to an expanding class. The tested bulk-span extension changed only local stack declarations and was withdrawn, without claiming a field-read or coverage result.
+
 The [current source-span application](../../experiments/u-imports/field-writer-spans-20261017/analysis.md)
 checks the related frozen-tool problem: already-landed source-write rules
 were absent from the loading declarations of51 published failures. Updating
