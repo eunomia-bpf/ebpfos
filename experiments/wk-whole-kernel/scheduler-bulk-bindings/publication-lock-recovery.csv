@@ -1,0 +1,2 @@
+observed_utc,lock_inode,lock_mtime_ns,lock_bytes,live_Git_processes,open_file_owners,retried_seconds_at_least,index_sha256_before,action,new_KVM_calls
+2026-10-17T20:29:37.952843+00:00,2384075,1792268800684726166,0,0,0,120,00798dc86c186f5b83ef68e0b0e2f3a061d64a86f7c4fb4351c05f3e684497a1,Remove only the empty abandoned lock after retries and owner checks; preserve lock evidence; shared index unchanged by removal,0

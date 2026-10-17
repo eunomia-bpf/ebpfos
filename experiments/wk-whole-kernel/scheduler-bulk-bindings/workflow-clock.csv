@@ -1,0 +1,2 @@
+start_UTC,start_basis,final_cache_snapshot_UTC,workflow_label_to_snapshot_seconds,resumed_controller_seconds,interrupted_attempt_operations,under_one_hour_workflow,new_KVM_calls,scope
+2026-10-17T18:42:08+00:00,Preparation run label; includes initial interrupted workflow,2026-10-17T20:23:51.941398+00:00,6103.941398,1892.8706267690286,unavailable,False,0,Operational wall-clock span; not an isolated compiler-speed comparison or call/switch cost
