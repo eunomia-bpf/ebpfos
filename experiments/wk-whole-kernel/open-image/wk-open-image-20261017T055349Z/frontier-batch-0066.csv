@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3403,detach_dying_workers,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+3404,reap_dying_workers,1,rejected,-13,other: pointer store: destination is not writable,15,15,V
+3405,__cancel_work_sync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3406,rcu_free_pool,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+3407,__cancel_work,1,admitted,0,,,,
+3408,__flush_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3409,enable_work,1,admitted,0,,,,
+3410,work_grab_pending,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3411,get_work_pool,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',44,44,V
+3412,pwq_dec_nr_in_flight,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",50,50,V
+3413,check_flush_dependency,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+3414,wq_barrier_func,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3415,unbind_worker,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
+3416,alloc_worker,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+3417,format_worker_id,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3418,worker_thread,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+3419,worker_attach_to_pool,1,rejected,-22,ownership: # must be referenced or trusted,83,83,U
+3420,worker_enter_idle,1,rejected,-13,other: pointer store: destination is not writable,23,23,V
+3421,assign_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3422,process_scheduled_works,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3423,__do_trace_workqueue_execute_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+3424,__do_trace_workqueue_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,18,V
+3425,move_linked_works,1,rejected,-13,other: pointer store: destination is not writable,48,48,V
+3426,idle_worker_timeout,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3427,idle_cull_fn,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3428,pool_mayday_timeout,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3429,send_mayday,1,rejected,-13,other: pointer store: destination is not writable,20,20,V
+3430,queue_work_on,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3431,__queue_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3432,__do_trace_workqueue_queue_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,70,70,V
+3433,__bpf_trace_workqueue_queue_work,1,admitted,0,,,,
+3434,__bpf_trace_workqueue_execute_start,1,admitted,0,,,,
+3435,__bpf_trace_workqueue_execute_end,1,admitted,0,,,,
+3436,__bpf_trace_workqueue_activate_work,1,admitted,0,,,,
+3437,workqueue_set_max_active,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3438,wq_adjust_max_active,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,28,28,V
+3439,wq_update_node_max_active,1,rejected,-22,no_diagnostic,93,93,V
+3440,workqueue_congested,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,52,52,V
+3441,work_on_cpu_key,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3442,work_for_cpu_fn,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3443,work_busy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3444,set_worker_desc,1,rejected,-13,other: # type=scalar expected=fp,60,60,V
+3445,queue_work_node,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3446,queue_rcu_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3447,rcu_work_rcufn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3448,queue_delayed_work_on,1,rejected,-13,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",26,26,V
+3449,__queue_delayed_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3450,mod_delayed_work_on,1,admitted,0,,,,
+3451,flush_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3452,flush_rcu_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3453,flush_delayed_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3454,execute_in_process_context,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+3455,enable_delayed_work,1,admitted,0,,,,
+3456,drain_workqueue,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3457,__flush_workqueue,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,58,58,V
+3458,flush_workqueue_prep_pwqs,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,32,32,V
+3459,disable_work_sync,1,admitted,0,,,,
+3460,disable_work,1,admitted,0,,,,
+3461,disable_delayed_work_sync,1,admitted,0,,,,
+3462,disable_delayed_work,1,admitted,0,,,,
+3463,devm_alloc_workqueue_noprof,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3464,alloc_workqueue_va,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3465,devm_workqueue_release,1,admitted,0,,,,
+3466,destroy_workqueue,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

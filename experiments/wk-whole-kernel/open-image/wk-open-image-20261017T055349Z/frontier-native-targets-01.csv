@@ -13,6 +13,8 @@ intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
+__flush_work,5,P
+__queue_work,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
@@ -62,6 +64,7 @@ flag_nproc_exceeded,3,P
 fpu_sync_fpstate,3,P
 get_branch_type,3,P
 get_push_task,3,P
+get_work_pool,3,P
 init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
 microcode_loader_disabled,3,P
@@ -168,6 +171,7 @@ kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
 lock_device_hotplug,2,P
 math_error,2,P
+mayday_cursor_func,2,P
 memblock_free,2,P
 mmdrop_async_fn,2,P
 mp_map_gsi_to_irq,2,P
@@ -237,6 +241,7 @@ __cpa_flush_all,1,P
 __cpa_flush_tlb,1,P
 __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
+__devm_add_action,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
 __do_trace_emulate_vsyscall,1,P
@@ -281,6 +286,7 @@ __sys_setresgid,1,P
 __sys_setresuid,1,P
 __sys_setreuid,1,P
 __sys_setuid,1,P
+__timer_delete,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
 __wrmsr_safe_on_cpu,1,P
@@ -340,6 +346,7 @@ can_nice,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
 cap_validate_magic,1,P
+check_flush_dependency,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
@@ -388,6 +395,7 @@ detect_art,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
 devm_resource_release,1,P
+devm_workqueue_release,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
 dl_clear_root_domain,1,P
@@ -550,7 +558,6 @@ lock_mm_and_find_vma,1,P
 lock_vma_under_rcu,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
-mayday_cursor_func,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
 microcode_bsp_resume,1,P
@@ -628,8 +635,10 @@ ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
+rcu_barrier,1,P
 rcu_free_pool,1,P
 rcu_free_wq,1,P
+rcu_work_rcufn,1,P
 read_cr0,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
@@ -712,6 +721,7 @@ trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
+try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 uid_cache_init,1,P
 umwait_cpu_offline,1,P
@@ -731,8 +741,10 @@ verify_patch,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 walk_system_ram_range,1,P
+work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 workqueue_softirq_dead,1,P
+wq_barrier_func,1,P
 wqattrs_equal,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
