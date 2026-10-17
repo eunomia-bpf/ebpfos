@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2955,__x64_sys_wait4,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2956,__x64_sys_waitpid,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+2957,trace_raw_output_tasklet,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2958,trace_raw_output_softirq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2959,trace_raw_output_irq_handler_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2960,trace_raw_output_irq_handler_entry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2961,trace_event_raw_event_tasklet,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+2962,perf_trace_tasklet,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+2963,trace_event_raw_event_softirq,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+2964,perf_trace_softirq,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+2965,trace_event_raw_event_irq_handler_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+2966,perf_trace_irq_handler_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+2967,trace_event_raw_event_irq_handler_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+2968,perf_trace_irq_handler_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+2969,__traceiter_tasklet_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+2970,__probestub_tasklet_exit,1,admitted,0,,,,
+2971,__traceiter_tasklet_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+2972,__probestub_tasklet_entry,1,admitted,0,,,,
+2973,__traceiter_softirq_raise,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+2974,__probestub_softirq_raise,1,admitted,0,,,,
+2975,__traceiter_softirq_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+2976,__probestub_softirq_exit,1,admitted,0,,,,
+2977,__traceiter_softirq_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+2978,__probestub_softirq_entry,1,admitted,0,,,,
+2979,__traceiter_irq_handler_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+2980,__probestub_irq_handler_exit,1,admitted,0,,,,
+2981,__traceiter_irq_handler_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+2982,__probestub_irq_handler_entry,1,admitted,0,,,,
+2983,__bpf_trace_tasklet,1,admitted,0,,,,
+2984,__bpf_trace_softirq,1,admitted,0,,,,
+2985,__bpf_trace_irq_handler_exit,1,admitted,0,,,,
+2986,__bpf_trace_irq_handler_entry,1,admitted,0,,,,
+2987,tasklet_unlock_wait,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2988,tasklet_unlock_spin_wait,1,admitted,0,,,,
+2989,tasklet_unlock,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
+2990,tasklet_setup,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,12,U
+2991,tasklet_kill,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2992,tasklet_init,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,15,U
+2993,_local_bh_enable,1,admitted,0,,,,
+2994,__tasklet_schedule,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+2995,__tasklet_schedule_common,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+2996,__do_trace_softirq_raise,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+2997,__tasklet_hi_schedule,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+2998,__local_bh_enable_ip,1,admitted,0,,,,
+2999,do_softirq,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+3000,__do_softirq,1,admitted,0,,,,
+3001,handle_softirqs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3002,__initstub__kmod_softirq__502_1176_spawn_ksoftirqdearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3003,spawn_ksoftirqd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3004,takeover_tasklets,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3005,ktimerd_should_run,1,admitted,0,,,,
+3006,run_ktimerd,1,admitted,0,,,,
+3007,ktimerd_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3008,ksoftirqd_should_run,1,admitted,0,,,,
+3009,run_ksoftirqd,1,admitted,0,,,,
+3010,irq_enter_rcu,1,admitted,0,,,,
+3011,irq_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3012,irq_exit_rcu,1,rejected,-22,ownership: # must be referenced or trusted,78,78,U
+3013,irq_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3014,raise_softirq_irqoff,1,rejected,-22,ownership: # must be referenced or trusted,46,46,U
+3015,__raise_softirq_irqoff,1,admitted,0,,,,
+3016,raise_softirq,1,rejected,-22,ownership: # must be referenced or trusted,49,49,U
+3017,open_softirq,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,15,15,V
+3018,softirq_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

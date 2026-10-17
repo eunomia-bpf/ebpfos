@@ -654,3 +654,11 @@ __initstub__kmod_exit__717_124_kernel_exit_sysfs_init7,2934,native-boundary,nati
 kernel_waitid_prepare,2948,"native-boundary: native inline get_current in kernel_waitid_prepare: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,pidfd_get_pid
 do_wait,2950,"native-boundary: native inline get_current in do_wait: refused frame: non-scalar, computational or multi-bl",native-boundary: outside original function lacks a checked native binding,child_wait_callback
 child_wait_callback,2952,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pid_child_should_wake
+tasklet_unlock_wait,2987,native-boundary,native-boundary: outside original function lacks a checked native binding,bit_wait;out_of_line_wait_on_bit
+__initstub__kmod_softirq__502_1176_spawn_ksoftirqdearly,3002,native-boundary,native-boundary: outside original function lacks a checked native binding,spawn_ksoftirqd
+spawn_ksoftirqd,3003,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,takeover_tasklets
+takeover_tasklets,3004,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,workqueue_softirq_dead
+irq_enter,3011,"native-boundary: native inline __preempt_count_add in irq_enter: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,ct_irq_enter
+irq_exit,3013,"native-boundary: native inline get_current in irq_exit: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,ct_irq_exit
+softirq_init,3018,"native-boundary: native inline variable__ffs in softirq_init: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,tasklet_action;tasklet_hi_action
