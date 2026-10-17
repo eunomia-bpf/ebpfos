@@ -257,6 +257,7 @@ __do_trace_vector_reserve_managed,1,P
 __do_trace_vector_setup,1,P
 __do_trace_vector_teardown,1,P
 __do_trace_vector_update,1,P
+__do_trace_workqueue_activate_work,1,P
 __do_trace_x86_fpu_after_save,1,P
 __do_trace_x86_fpu_before_save,1,P
 __do_trace_x86_platform_ipi_entry,1,P
@@ -333,6 +334,8 @@ cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
 calc_global_load_tick,1,P
+call_usermodehelper_exec_async,1,P
+call_usermodehelper_exec_work,1,P
 can_nice,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
@@ -468,6 +471,8 @@ hpet_disable,1,P
 hpet_late_init,1,P
 hsw_hw_config,1,P
 icl_get_event_constraints,1,P
+idle_cull_fn,1,P
+idle_worker_timeout,1,P
 in_task_stack,1,P
 init_bsp_APIC,1,P
 init_cea_offsets,1,P
@@ -528,6 +533,7 @@ irq_matrix_reserve_managed,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 is_errata93,1,P
+jhash,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksys_setsid,1,P
@@ -544,6 +550,7 @@ lock_mm_and_find_vma,1,P
 lock_vma_under_rcu,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
+mayday_cursor_func,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
 microcode_bsp_resume,1,P
@@ -602,6 +609,7 @@ pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
 pnc_latency_data,1,P
 poison_endbr,1,P
+pool_mayday_timeout,1,P
 populate_rootfs,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
@@ -618,6 +626,10 @@ ptrace_register_breakpoint,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
+pwq_release_workfn,1,P
+pwq_tryinc_nr_active,1,P
+rcu_free_pool,1,P
+rcu_free_wq,1,P
 read_cr0,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
@@ -721,6 +733,7 @@ vmemmap_populate_hugepages,1,P
 walk_system_ram_range,1,P
 work_on_cpu_key,1,P
 workqueue_softirq_dead,1,P
+wqattrs_equal,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
 x64_sys_call,1,P
