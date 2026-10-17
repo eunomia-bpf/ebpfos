@@ -1,0 +1,9 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,__wait_on_bit,first,-22,results/rt-image-intake-20261017-01/batch-08/kvm/compiled/__wait_on_bit-first.verifier.gz,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('__wait_on_bit'),6,1000000
+compiled,__wait_on_bit,second,-22,results/rt-image-intake-20261017-01/batch-08/kvm/compiled/__wait_on_bit-second.verifier.gz,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('__wait_on_bit'),6,1000000
+compiled,ds_clear_cea,first,-22,results/rt-image-intake-20261017-01/batch-08/kvm/compiled/ds_clear_cea-first.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('ds_clear_cea'),4,1000000
+compiled,ds_clear_cea,second,-22,results/rt-image-intake-20261017-01/batch-08/kvm/compiled/ds_clear_cea-second.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('ds_clear_cea'),4,1000000
+failure,__wait_on_bit,first,-22,results/rt-image-intake-20261017-01/batch-08/kvm/failure/__wait_on_bit-first.verifier.gz,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('__wait_on_bit'),6,1000000
+failure,__wait_on_bit,second,-22,results/rt-image-intake-20261017-01/batch-08/kvm/failure/__wait_on_bit-second.verifier.gz,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('__wait_on_bit'),6,1000000
+failure,ds_clear_cea,first,-22,results/rt-image-intake-20261017-01/batch-08/kvm/failure/ds_clear_cea-first.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('ds_clear_cea'),4,1000000
+failure,ds_clear_cea,second,-22,results/rt-image-intake-20261017-01/batch-08/kvm/failure/ds_clear_cea-second.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('ds_clear_cea'),4,1000000
