@@ -604,3 +604,15 @@ kernel_map_pages_in_pgd,2614,"native-boundary: {""native_entries"":#,""native_bo
 kernel_unmap_pages_in_pgd,2615,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
 pat_pfn_immune_to_uc_mtrr,2627,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
 pat_pagerange_is_ram,2628,native-boundary,native-boundary: outside original function lacks a checked native binding,pagerange_is_ram_callback;walk_system_ram_range
+pfnmap_track,2637,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
+pfnmap_untrack,2638,native-boundary,native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
+__execute_only_pkey,2641,"native-boundary: native inline variable__ffs in __execute_only_pkey: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,arch_set_user_pkey_access
+bpf_arch_text_poke,2644,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bpf_arch_text_poke
+arch_alloc_bpf_trampoline,2647,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_prog_pack_alloc
+emit_store_stack_imm64,2654,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_mov_imm64
+save_args,2655,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_stx
+emit_mov_imm64,2656,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_mov_imm32
+restore_regs,2659,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_ldx
+emit_ldx_index,2676,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_insn_suffix_SIB
+emit_stx_index,2677,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_insn_suffix_SIB
+bpf_arch_poke_desc_update,2687,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bpf_arch_text_poke
