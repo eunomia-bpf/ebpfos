@@ -1,2 +1,3 @@
 baseline,baseline_sha256,baseline_linked_names,scoped_linked_names,overlap,new_named_replacements,joint_residence_tested
 experiments/rt-live/image-intake-data/batch-14/functions.csv,b804870bd6d0ee8268dd9c55a5c67a77b666613c128bb668b33588afd609bc80,2230,32,0,32,0
+experiments/rt-live/image-intake-data/batch-15/functions.csv,4f0977f4d344e848f9b93d3d5b428983a7894500554afd7c3b25d1b955757697,2256,32,0,32,0

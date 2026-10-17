@@ -1,0 +1,3 @@
+path,files,regular_files,symlinks,logical_bytes,unique_allocated_bytes,analysis_and_extract_pushed,archive_regular_members_matched,archive_symlinks_matched,removed
+.build/u-field-layout-20261017,13855,13696,159,2593358713,2626359296,1,13696,159,1
+results/u-inferred-bound-contracts-20261017,854,854,0,287735355,290873344,1,,,1
