@@ -1,0 +1,14 @@
+metric,value
+canonical_originals,20965
+prepared_units,22788
+completed_rows_in_cutoff,1383
+attempted_originals,178
+compiled_originals,94
+declared_native_originals,21
+failed_originals,63
+attempted_auxiliaries,1205
+compiled_auxiliaries,0
+terminal_cache_reuses,0
+own_body_admission,pending
+closure_complete,pending
+new_links,0
