@@ -7,8 +7,8 @@
 #include <unistd.h>
 /* Process-launch client for an already published view. Call before creating
  * threads: unshare makes this caller's descriptor table private, while all
- * other open file descriptions remain shared. Later in-process updates may
- * use ordinary dup2 on that private table. Object consumers still validate
+ * other open file descriptions remain shared. Later cooperating updates use
+ * function_view_update.h on that private table. Object consumers still validate
  * the view type and required export. Return selected, or -1 with errno.
  * Selection survives exec even when source already equals selected. */
 static inline int rt_function_view_enter_flags(int source, int selected,

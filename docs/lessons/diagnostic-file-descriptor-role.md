@@ -21,3 +21,7 @@ The historical harness corrected the descriptor and retained the failures. The n
 ## Notice it early
 
 Associate each ioctl with the object opened to support it, and report the failed observation separately from build, stock load, binding and execution. Check that the counters came from the control interface actually exercised by the guest.
+
+## Runtime recurrence: a view descriptor is not its constructed object, 2026-10-17
+
+The [RT successful-update measurement](../../experiments/pp-process-versions/success-flags-analysis.md) initially passed a valid function-view descriptor to the existing factory-object fdinfo reader. Function views expose export bindings; only constructed factory objects expose policy_remap_program. Both initial native diagnostic boots stopped at the reader's equality assertion (worker line61, controller result1), before completed inheritance cases. The corrected identical before/after worker constructs a real object through the restored view and reads that object's metadata. Initial logs/source/binaries remain archived; no flag repair or product/compiler regression is inferred from the failed observation. Four corrected native/compiled KVM guests complete the success-path and previous rollback/recovery checks. This is the same handle-role trap, not a new product check or verifier authority.

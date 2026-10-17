@@ -16,7 +16,9 @@
  * apply runs with the new selection and serializes any existing-object update
  * using that object's own locking. It returns a nonnegative result, or -1 and
  * errno without changing the old object bindings. On failure the old selector
- * is restored. If restoration fails, the owner retains the old view and blocks
+ * is restored. Both publication and restoration preserve the selected slot's
+ * descriptor flags, including its close-on-exec policy. If restoration fails,
+ * the owner retains the old view and blocks
  * constructors/updates with EOWNERDEAD until rt_function_view_recover succeeds.
  * The failed update reports the restore errno; apply_error and restore_error
  * preserve both failures. New objects keep the operations acquired at creation; this
@@ -103,7 +105,7 @@ static inline int rt_function_view_update_prepared(struct rt_function_view_proce
  if(incoming<0)goto done;
  saved=fcntl(process->selected,F_DUPFD_CLOEXEC,0);
  if(saved<0)goto done;
- if(dup2(incoming,process->selected)<0)goto done;
+ if(syscall(SYS_dup3,incoming,process->selected,(flags&FD_CLOEXEC)?O_CLOEXEC:0)<0)goto done;
  result=apply(argument);
  if(result<0){
   error=errno;

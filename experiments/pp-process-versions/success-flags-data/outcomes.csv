@@ -1,0 +1,5 @@
+stage,arm,successful_candidate_updates,successful_restoring_updates,real_execs,unwanted_inheritances,correct_inheritable_execs,correct_close_on_execs,callback_flag_mismatches,contended_refusals,failed_selector_restorations,successful_recoveries,split_requests,remap_requests,new_timing_samples
+before,native,8,8,8,4,4,0,4,8,8,8,208,176,0
+before,compiled,8,8,8,4,4,0,4,8,8,8,208,176,0
+after,native,8,8,8,0,4,4,0,8,8,8,208,176,0
+after,compiled,8,8,8,0,4,4,0,8,8,8,208,176,0

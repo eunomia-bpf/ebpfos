@@ -1,0 +1,3 @@
+stage,bytes,selected_offset,live_migration_tested
+before,64,40,0
+after,64,40,0

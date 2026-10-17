@@ -1,0 +1,3 @@
+arm,method,measured_calls,median_ns,tail_ns,scope
+native,split/remap,0,,,No timing study; ordinary call paths unchanged
+compiled,split/remap,0,,,No timing study; ordinary call paths unchanged

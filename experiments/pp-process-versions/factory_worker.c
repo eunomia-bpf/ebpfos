@@ -233,6 +233,42 @@ static void check_policy(int file,unsigned version,unsigned program,unsigned fla
 }
 static void rollback_policy(int file,unsigned version,unsigned program,unsigned flags,unsigned role)
 {check_policy(file,version,program,flags,role,"factory-rollback");}
+struct successful_update {int file,flags;};
+static int construct_selected(void *argument)
+{
+ struct successful_update *update=argument;
+ update->flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD);CHECK(update->flags>=0);
+ update->file=construct(&source);return update->file<0?-1:0;
+}
+/* Unlike rollback, a successful replacement used to clear FD_CLOEXEC. Run
+ * exactly the same diagnostic before and after the owner repair: record the
+ * actual inherited selector rather than repairing it before the exec probe. */
+static void successful_updates(int existing,int incoming,unsigned version,unsigned program,const char *executable)
+{
+ int original_flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD);CHECK(original_flags>=0);
+ int previous=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,0);CHECK(previous>=0);
+ for(unsigned flags=0;flags<2;flags++){
+  CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,flags));unsigned count=fd_count();
+  struct successful_update update={.file=-1,.flags=-1};
+  CHECK(!rt_function_view_update(&owner,incoming,construct_selected,&update)&&update.file>=0);
+  int selected_flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD);CHECK(selected_flags>=0);
+  unsigned generation=0,next_program=description(update.file,memory_id,&generation);CHECK(generation==3-version);
+  pid_t child=fork();CHECK(child>=0);
+  if(!child){execl(executable,executable,"--selector-exec-probe",(char *)NULL);_exit(127);}
+  int status;CHECK(waitpid(child,&status,0)==child&&WIFEXITED(status));
+  int inherited=WEXITSTATUS(status)==10;CHECK(inherited||WEXITSTATUS(status)==11);
+  CHECK(inherited==!(selected_flags&FD_CLOEXEC));
+  check_policy(existing,version,program,flags,0,"factory-success");
+  check_policy(update.file,generation,next_program,flags,1,"factory-success");
+  CHECK(!close(update.file)&&fd_count()==count);
+  CHECK(!rt_function_view_update(&owner,previous,unchanged,NULL));
+  int restored_file=rt_function_view_create(&owner,construct,&source);CHECK(restored_file>=0);
+  unsigned restored=0;CHECK(description(restored_file,memory_id,&restored)==program&&restored==version);
+  CHECK(!close(restored_file)&&fd_count()==count);
+  printf("factory-success-flags,%u,%u,%u,%u,%u,%d,%d,%d,1,1\n",group,phase,flags,version,generation,update.flags,selected_flags,inherited);
+ }
+ CHECK(!close(previous)&&!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,original_flags));
+}
 struct restore_fault {struct rlimit limit;int entered;};
 static int refuse_with_lower_limit(void *argument)
 {
@@ -377,6 +413,10 @@ static void busybox(int file)
 }
 int main(int argc,char **argv)
 {
+ if(argc==2&&!strcmp(argv[1],"--selector-exec-probe")){
+  errno=0;int flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD);
+  return flags>=0?10:errno==EBADF?11:12;
+ }
  if(argc!=8)return 2;
  alarm(90);setvbuf(stdout,NULL,_IOLBF,0);
  group=atoi(argv[1]);device=atoi(argv[2]);int next=atoi(argv[3]),input=atoi(argv[5]),output=atoi(argv[6]);memory_id=atoi(argv[4]);
@@ -396,6 +436,7 @@ int main(int argc,char **argv)
 #ifdef PP_MEMORY_COMPONENT
  rollback_updates(first,group+1,programs[0]);
  restore_faults(first,next,group+1,programs[0]);
+ successful_updates(first,next,group+1,programs[0],argv[0]);
  int previous=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,0);CHECK(previous>=0);
 #endif
  observe(1);token(output,'r',1);token(input,'g',0);
@@ -404,7 +445,8 @@ int main(int argc,char **argv)
  mapping(2,second,2-group);
 #ifdef PP_MEMORY_COMPONENT
  rollback_updates(second,2-group,programs[2]);CHECK(!close(missing_view));
- restore_faults(second,previous,2-group,programs[2]);CHECK(!close(previous));
+ restore_faults(second,previous,2-group,programs[2]);
+ successful_updates(second,previous,2-group,programs[2],argv[0]);CHECK(!close(previous));
 #endif
  observe(3);
  struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);

@@ -106,3 +106,7 @@ is separately established; the final fixture serializes launch code until
 exec, then runs the policy callers together. This checks entry-time scope,
 not future reachability or automatic object migration. Later mm sharing and
 live component updates still need their own ownership protocol.
+
+## Successful view updates must retain the selected descriptor policy, 2026-10-17
+
+The [RT PP success-path run/CSVs](../../experiments/pp-process-versions/success-flags-analysis.md) catches the complementary close-on-exec error in in-process updates. Process entry deliberately clears FD_CLOEXEC, but an application's later selected-slot flag change must survive an update. The updater saved/restored flags on failure while using dup2 for successful publication, clearing FD_CLOEXEC before apply. Four unwanted selector inheritances per separate pre-fix native/compiled KVM guest become zero with atomic dup3 publication using the saved flag; four deliberately inheritable cases still survive exec. The identical worker runs eight real fork/exec probes and sixteen successful updates per guest. Both versions' existing/new object split/remap results, failed-update waiters and real restore-refusal recovery remain correct. These are cooperating process-view updates on the historical272/230-scheduler replay, not automatic task-entry routing, general exec lifetime proof or new current362 entry coverage. Ordinary policy ELF sections stay byte-identical; no timing study or live migration ran. Existing design and AGENTS.md remain the rule locations.

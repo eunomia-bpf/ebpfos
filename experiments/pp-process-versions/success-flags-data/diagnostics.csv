@@ -1,0 +1,3 @@
+stage,arm,controller_rc,worker_failure_line,cause,repair,scope
+before,native,1,61,factory-object reader received a function-view descriptor,construct a real object through restored selection before using object reader,initial fixture failure; no inheritance or completed regression credit
+after,native,1,61,factory-object reader received a function-view descriptor,construct a real object through restored selection before using object reader,initial fixture failure; no inheritance or completed regression credit
