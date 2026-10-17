@@ -1,0 +1,4 @@
+version,changed_descriptors,changed_geps,materialized_instructions,emitted_object_equal_previous,field_table_equal_previous,native_btf_id,trace_address
+original,0,0,0,1,1,62153,-2126922336
+revised,0,0,0,1,1,62153,-2126922336
+faulty,0,0,0,1,1,62153,-2126922336

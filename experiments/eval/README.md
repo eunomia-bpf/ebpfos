@@ -1,5 +1,35 @@
 # Evaluation, 2026-10-17
 
+<!-- cohort-policy-begin -->
+The existing full-C ordinary-memory proposal now runs with all 339 linked
+functions on the retained context8459 image. Eight KVM boots pass 80 fixed
+jobs, 11,304,960 measured updates, 14,490 COW checks and 4,140 access probes;
+all 690 allocations are freed. The other 338 source/authority pairs stay
+byte-identical across versions.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Selected memory entry/return totals match: 492,000 native/1,804,000 compiled; both versions on CPUs 0–3 | [Scope](coverage/cohort-policy-analysis.md), [case counts](coverage/cohort-policy-cases.csv), [input differences](coverage/cohort-policy-version-inputs.csv) |
+| Overhead | Ordinary BusyBox original/native 0.988–1.010x; accounting variation retained; no new per-call price | [Scope/costs](overhead/cohort-policy-analysis.md), [whole-command ratios](overhead/cohort-policy-job-ratios.csv) |
+| Switching | All 339 switch together; 26 of 60 loaded requests intersect measured loops; 6,810 entry observations match | [Limits](switching/cohort-policy-analysis.md), [intersections](switching/cohort-policy-overlap.csv), [requests](switching/cohort-policy-requests.csv) |
+| Safety | Five cold/30 active real faulty-body refusals; 4,915,200 measured updates before next publication | [Bounded result](safety/cohort-policy-analysis.md), [actual diagnostics](safety/cohort-policy-refusal-diagnostics.csv), [work order](switching/cohort-policy-refusal-work-order.csv) |
+| Usefulness | Unlocked batch cost falls 58.5–62.3% one-worker/92.9–93.8% per aggregate update four-worker; unchanged-copy/locked controls retained | [Benefit and limits](usefulness/cohort-policy-analysis.md), [all case ratios](usefulness/cohort-policy-ratios.csv), [worker state](usefulness/cohort-policy-workers.csv) |
+
+Raw: `results/ev-eval-20261017-39/`. Two ordinary native/unchanged-copy/policy
+triples reverse guest and original/revised slot order; two separate boots
+count only the memory predicate. There are no decode errors or observer
+recursion misses. Locked cases have zero target hits and receive no policy
+benefit credit; a 0.7283x locked unchanged-copy ratio and large native/copy/
+accounting variation remain. This is conditional workload benefit, not a
+per-call compiler price or general application speedup. Extra VMAs, larger-
+pool regressions and ENOMEM persisting after code rollback remain; this run's
+recovery clients allocate fresh buffers. All 3,390 healthy loads use stock
+program log level 1, with negative-control logs at level 2; no program,
+verifier or budget change. All 26 CSVs are at most 279,834 bytes. No new source
+policy, scheduler usefulness policy or whole-image batch. [Runner](cohort_policy_run.py),
+[reader](cohort_policy_report.py). The five RQs remain unchanged.
+<!-- cohort-policy-end -->
+
 <!-- linked-coverage-begin -->
 The current RT handoff now has execution counts: 339 entries install together,
 and 147 record calls in fixed workload windows, including 86 outside the

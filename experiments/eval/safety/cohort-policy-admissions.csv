@@ -1,0 +1,11 @@
+group,arm,version,policy,jit_bytes,processed_instructions,instruction_limit
+coverage,policy-counted,1,original,508,220,1000000
+coverage,policy-counted,2,revised,720,279,1000000
+ordinary/repeat-00,identical-plain,1,original-first,508,220,1000000
+ordinary/repeat-00,identical-plain,2,original-second,508,220,1000000
+ordinary/repeat-00,policy-plain,1,original,508,220,1000000
+ordinary/repeat-00,policy-plain,2,revised,720,279,1000000
+ordinary/repeat-01,identical-plain,1,original-first,508,220,1000000
+ordinary/repeat-01,identical-plain,2,original-second,508,220,1000000
+ordinary/repeat-01,policy-plain,1,revised,720,279,1000000
+ordinary/repeat-01,policy-plain,2,original,508,220,1000000

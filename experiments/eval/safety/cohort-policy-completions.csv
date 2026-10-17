@@ -1,0 +1,9 @@
+group,arm,functions,installed,errors,entry_checks
+coverage,native-counted,339,0,0,0
+coverage,policy-counted,339,339,0,1362
+ordinary/repeat-00,identical-plain,339,339,0,1362
+ordinary/repeat-00,native-plain,339,0,0,0
+ordinary/repeat-00,policy-plain,339,339,0,1362
+ordinary/repeat-01,identical-plain,339,339,0,1362
+ordinary/repeat-01,native-plain,339,0,0,0
+ordinary/repeat-01,policy-plain,339,339,0,1362

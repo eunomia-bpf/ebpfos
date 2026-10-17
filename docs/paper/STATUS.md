@@ -8,7 +8,25 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest execution coverage (2026-10-17): the current RT context image installs
+Latest integrated usefulness (2026-10-17): the existing full-C ordinary-memory
+proposal is verified and switched with all 339 linked functions on the retained
+context8459 image, keeping the other 338 source/authority pairs unchanged.
+Eight KVM boots pass 80 jobs/11,304,960 measured updates/14,490 COW checks/
+4,140 access probes; all 690 allocations are freed. Two ordinary reversed-order
+triples retain 58.5–62.3% lower unlocked one-worker batch cost and 92.9–93.8%
+lower cost per aggregate update with four workers. Unchanged-copy variation,
+locked zero-hit cases and a 0.7283x locked copy ratio remain; no benefit is
+credited without target calls. Separate counters confirm both bodies on all
+four CPUs, with matching entry/return totals and no decode/recursion loss.
+Five cold/30 active faulty-body refusals precede 4,915,200 measured updates
+before next publication; native restoration passes fresh-buffer work, not a
+state inverse. Only 26 of 60 loaded requests intersect measured loops. Five
+analyses/26 CSVs: `experiments/eval/*/cohort-policy-*`; raw
+`results/ev-eval-20261017-39/`. No new per-call price, general application
+benefit, source policy, scheduler policy or whole-image batch. The resource/
+ENOMEM counterexample and earlier coverage scopes remain.
+
+Prior execution coverage (2026-10-17): the current RT context image installs
 339 functions in one journal. Two KVM boots pass 64 fixed jobs/1,583 checks/
 678 entry observations with native-equal fixed output. Counters record 147
 fixed-window entries, including 86 non-scheduler functions and 115 canonical

@@ -21,3 +21,18 @@ Counters cheaply reveal actual execution but impose per-component overhead, mult
 ## Notice it early
 
 Inspect the actual BPF instructions and maps used during timing. Separate engagement diagnostics from the final performance subject whenever observation adds material work.
+
+## Engagement and cost stay separate in the full linked cohort, October 17
+
+The [EV 339-function ordinary-memory experiment](../../experiments/eval/usefulness/cohort-policy-analysis.md)
+uses six ordinary boots without observers and two separate memory-counter boots.
+All 338 unrelated source/authority pairs remain identical, but independently
+loaded code copies still vary: unlocked four-worker unchanged-copy ratios are
+1.130/1.150; a locked four-worker unchanged-copy ratio is 0.7283 despite zero
+selected-memory calls. Native locked one-worker cost varies 2,467.837 to
+978.502 ns/update between ordinary boots. Retain those controls and do not
+credit a memory-policy gain to zero-hit cases or subtract a generic observer
+cost. The positive unlocked ratios use only fixed ordinary samples; repeated
+post-refusal work is not independent performance replication. The counters
+establish bounded execution/guard observations, not uninstrumented cost or a
+general application benefit. Raw: `results/ev-eval-20261017-39/`.
