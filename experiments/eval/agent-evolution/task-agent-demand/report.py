@@ -93,6 +93,10 @@ All {counts['checks']:,} checks pass;all {counts['released_graphs']} real graph 
  if p.exists():
   r=json.loads(gzip.decompress(p.read_bytes()));write(out/'retirement.csv',r['removed'])
   with(out/'analysis.md').open('a')as f:f.write('\nAfter result commit `'+r['result_commit']+'` was pushed, '+str(r['archives_compared'])+' archived build members matched;the completed own build and older live-proposal full raw were removed after pushed analysis/CSV readback. [Retirements](retirement.csv) count allocated file bytes,not net physical space freed. Latest transport/demand full raws and six minimal replay inputs remain with the active census.\n')
+ p=raw/'post-retirement-readback.json.gz'
+ if p.exists():
+  r=json.loads(gzip.decompress(p.read_bytes()));write(out/'retirement-readback.csv',[r])
+  with(out/'analysis.md').open('a')as f:f.write('\n[Post-retirement reader check](retirement-readback.csv):all '+str(r['current_existing_csvs_identical'])+' preexisting current CSVs and '+str(r['retained_transport_generated_csvs_identical'])+' generated retained-transport CSVs reproduce byte-for-byte with the removed paths absent;no new KVM execution.\n')
  return counts
 
 def main():
