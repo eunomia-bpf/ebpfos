@@ -1,36 +1,36 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,631,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,638,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,471,U
-native-boundary,352,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",209,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,197,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,163,V
-ownership: # must be referenced or trusted,137,U
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",53,V
+native-boundary,354,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",219,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,199,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,166,V
+ownership: # must be referenced or trusted,141,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",54,V
+other: pointer store: destination is not writable,50,V
 unresolved_symbol: unresolved extern or call binding,50,P
-other: pointer store: destination is not writable,46,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),37,V
-pointer_provenance: # invalid mem access 'scalar',36,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),42,V
+pointer_provenance: # invalid mem access 'scalar',38,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,20,V
 codegen: unsupported argument ABI,19,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",18,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",19,V
 other: # cannot write into rdonly_untrusted_mem,18,V
+other: # type=scalar expected=fp,18,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V
-other: # type=scalar expected=fp,17,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,15,V
 memory_bounds: access beyond BTF type bounds,14,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
+other: # is ptr_<type> invalid negative access: off=-#,14,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
-other: # is ptr_<type> invalid negative access: off=-#,12,V
-btf_metadata: pointer store: stored value is not a BTF pointer,10,V
+btf_metadata: pointer store: stored value is not a BTF pointer,11,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",10,V
 other: pointer store: stored value is untrusted or expired,9,V
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,7,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 other: # is not a scalar,6,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,6,V
 "native-boundary: {""native_scalar_packets"":#}
@@ -57,12 +57,14 @@ btf_metadata: pointer store: incompatible BTF pointee,2,V
 instruction: last insn is not an exit or jmp,2,U
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
+no_diagnostic,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 other: arg2 expected pointer to func,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: math between trusted_ptr_ pointer and # is not allowed,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
@@ -87,6 +89,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 "native-boundary: native inline __arch_hweight64 in topology_unit_count: refused frame: non-scalar, computat",1,V
 native-boundary: native inline __outb in init_8259A: refused frame: inline frame is incomplete or has extra,1,V
 "native-boundary: native inline __preempt_count_add in __balance_push_cpu_stop: refused frame: non-scalar, c",1,V
+"native-boundary: native inline __preempt_count_add in __flush_work: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in __schedule: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline __preempt_count_add in dl_task_timer: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline __preempt_count_add in do_send_specific: refused frame: non-scalar, computat",1,V
@@ -111,6 +114,8 @@ native-boundary: native inline __preempt_count_add in fred_sysvec_reschedule_ipi
 "native-boundary: native inline __preempt_count_add in set_tsc_mode: refused frame: non-scalar, computationa",1,V
 native-boundary: native inline __preempt_count_add in speculation_ctrl_update_current: refused frame: non-s,1,V
 "native-boundary: native inline __preempt_count_add in sysvec_reschedule_ipi: refused frame: non-scalar, com",1,V
+"native-boundary: native inline __preempt_count_add in work_busy: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline __preempt_count_add in work_grab_pending: refused frame: non-scalar, computa",1,V
 native-boundary: native inline __rdmsr in pt_event_start: refused frame: intermediate inline value escapes ,1,V
 native-boundary: native inline __rdmsr in pt_pmu_hw_init: refused frame: inline frame is incomplete or has ,1,V
 native-boundary: native inline __rdmsr in staging_available: refused frame: intermediate inline value escap,1,V
@@ -264,7 +269,6 @@ native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_d
 "native-boundary: {""native_constant_formals"":#}
 {""native_null_formals"":#}
 {""native_entries"":#,""native_bodies",1,V
-no_diagnostic,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
 other: # cannot write into rdonly_mem,1,V
@@ -281,7 +285,6 @@ other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supp
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: pointer store: immediate is not a nullable null pointer,1,V
-"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
