@@ -1,0 +1,67 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+8840,bpf_get_inode,1,rejected,-22,ownership: # must be referenced or trusted,66,U
+8841,bpf_lookup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8842,bpf_symlink,0,not_compiled,,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+8843,bpf_mkdir,0,not_compiled,,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+8844,bpf_destroy_inode,0,not_compiled,,native-boundary,,V
+8845,bpf_free_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+8846,bpf_show_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+8847,find_bpffs_btf_enums,0,not_compiled,,native-boundary,,V
+8848,seq_print_delegate_opts,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+8849,bpf_any_put,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8850,bpf_obj_pin_user,0,not_compiled,,"native-boundary: native inline get_current in bpf_obj_pin_user: refused frame: non-scalar, computational or",,V
+8851,bpf_mkmap,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8852,bpf_mklink,0,not_compiled,,native-boundary,,V
+8853,bpf_mkprog,0,not_compiled,,native-boundary,,V
+8854,bpffs_obj_open,1,admitted,0,,,
+8855,bpffs_map_open,1,rejected,-22,ownership: # must be referenced or trusted,33,U
+8856,bpffs_map_release,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8857,map_iter_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+8858,map_seq_start,1,admitted,0,,,
+8859,map_seq_stop,1,admitted,0,,,
+8860,map_seq_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',63,V
+8861,map_seq_show,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,59,V
+8862,bpf_obj_get_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8863,__bpf_trap,1,admitted,0,,,
+8864,bpf_cast_to_kern_ctx,1,admitted,0,,,
+8865,bpf_copy_from_user_str,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+8866,bpf_copy_from_user_task_str,0,not_compiled,,native-boundary,,V
+8867,bpf_dynptr_adjust,1,not_checked,-22,btf_prototype: arg## has invalid combination of tags,,V
+8868,bpf_dynptr_clone,1,not_checked,-22,btf_prototype: arg## has invalid combination of tags,,V
+8869,bpf_dynptr_copy,0,not_compiled,,native-boundary,,V
+8870,bpf_dynptr_file_discard,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8871,bpf_dynptr_from_file,0,not_compiled,,native-boundary,,V
+8872,bpf_dynptr_is_null,1,not_checked,-22,btf_prototype: arg## has invalid combination of tags,,V
+8873,bpf_dynptr_is_rdonly,1,admitted,0,,,
+8874,bpf_dynptr_memset,0,not_compiled,,native-boundary,,V
+8875,bpf_dynptr_size,1,admitted,0,,,
+8876,bpf_dynptr_slice,0,not_compiled,,native-boundary,,V
+8877,bpf_dynptr_slice_rdwr,0,not_compiled,,native-boundary,,V
+8878,bpf_iter_bits_destroy,0,not_compiled,,native-boundary,,V
+8879,bpf_iter_bits_new,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+8880,bpf_iter_bits_next,1,rejected,-13,other: # type=scalar expected=fp,20,V
+8881,bpf_list_back,1,admitted,0,,,
+8882,bpf_list_front,1,admitted,0,,,
+8883,bpf_list_pop_back,0,not_compiled,,native-boundary,,V
+8884,bpf_list_pop_front,0,not_compiled,,native-boundary,,V
+8885,bpf_list_push_back,0,not_compiled,,native-boundary,,V
+8886,bpf_list_push_back_impl,0,not_compiled,,native-boundary,,V
+8887,bpf_list_push_front,0,not_compiled,,native-boundary,,V
+8888,bpf_list_push_front_impl,0,not_compiled,,native-boundary,,V
+8889,bpf_local_irq_restore,1,admitted,0,,,
+8890,bpf_local_irq_save,1,admitted,0,,,
+8891,bpf_obj_drop,0,not_compiled,,native-boundary,,V
+8892,bpf_obj_drop_impl,0,not_compiled,,native-boundary,,V
+8893,bpf_obj_new,0,not_compiled,,native-boundary,,V
+8894,bpf_obj_new_impl,0,not_compiled,,native-boundary,,V
+8895,bpf_percpu_obj_drop,0,not_compiled,,native-boundary,,V
+8896,bpf_percpu_obj_drop_impl,0,not_compiled,,native-boundary,,V
+8897,bpf_percpu_obj_new,0,not_compiled,,native-boundary,,V
+8898,bpf_percpu_obj_new_impl,0,not_compiled,,native-boundary,,V
+8899,bpf_preempt_disable,1,admitted,0,,,
+8900,bpf_preempt_enable,1,admitted,0,,,
+8901,bpf_rbtree_add,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+8902,bpf_rbtree_add_impl,0,not_compiled,,native-boundary,,V
+8903,bpf_rbtree_first,1,admitted,0,,,
