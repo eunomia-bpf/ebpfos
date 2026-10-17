@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+14473,pid_maps_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+14474,proc_map_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+14475,do_maps_open,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,24,V
+14476,m_start.15454,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+14477,m_stop.15455,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+14478,m_next.15456,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,20,V
+14479,show_map,1,admitted,0,,,,
+14480,show_map_vma,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14481,show_vma_header_prefix,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14482,get_vma_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14483,proc_get_vma,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+14484,unlock_ctx_vma,1,rejected,-13,other: pointer store: destination is not writable,11,11,V
+14485,query_matching_vma,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,8,V
+14486,query_vma_teardown,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+14487,pid_smaps_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+14488,show_smap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14489,smap_gather_stats,1,rejected,-22,ownership: # must be referenced or trusted,74,74,U
+14490,__show_smap,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",22,22,V
+14491,smaps_pte_range,0,not_compiled,,codegen: unsupported argument ABI,,,V
+14492,smaps_pte_hole,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+14493,smaps_page_accumulate,1,admitted,0,,,,
+14494,smaps_rollup_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14495,smaps_rollup_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+14496,show_smaps_rollup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14497,clear_refs_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14498,mmap_write_unlock.15495,1,admitted,0,,,,
+14499,clear_refs_pte_range,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+14500,clear_refs_test_walk,1,admitted,0,,,,
+14501,pagemap_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14502,do_pagemap_cmd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14503,pagemap_open,1,admitted,0,,,,
+14504,pagemap_release,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,13,13,V
+14505,pagemap_scan_pmd_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14506,pagemap_scan_pte_hole,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+14507,pagemap_scan_test_walk,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,33,33,V
+14508,pagemap_scan_output,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,53,53,V
+14509,make_uffd_wp_pte,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,5,V
+14510,mmap_read_unlock.15496,1,admitted,0,,,,
+14511,pagemap_pmd_range,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+14512,pagemap_pte_hole,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+14513,proc_init_kmemcache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14514,init_once.15498,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+14515,proc_invalidate_siblings_dcache,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,52,52,V
+14516,proc_entry_rundown,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,V
+14517,close_pdeo,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,20,20,V
+14518,proc_get_inode,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,V
+14519,proc_reg_llseek,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+14520,proc_reg_read,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+14521,proc_reg_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+14522,proc_reg_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14523,proc_reg_unlocked_ioctl,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+14524,proc_reg_mmap,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,20,V
+14525,proc_reg_open,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,31,31,V
+14526,proc_reg_release,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,22,V
+14527,proc_reg_get_unmapped_area,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14528,proc_reg_read_iter,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,13,13,V
+14529,proc_alloc_inode,1,admitted,0,,,,
+14530,proc_free_inode,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,20,V
+14531,proc_evict_inode,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,33,33,V
+14532,proc_show_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14533,proc_get_link,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14534,proc_put_link,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+14535,proc_root_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14536,proc_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U

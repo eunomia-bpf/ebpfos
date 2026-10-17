@@ -3535,3 +3535,11 @@ anon_inode_create_getfile,14447,native-boundary,native-boundary: outside origina
 __initstub__kmod_anon_inodes__419_359_anon_inode_init5,14448,native-boundary,native-boundary: outside original function lacks a checked native binding,anon_inode_init
 anon_inode_create_getfd,14452,native-boundary,native-boundary: outside original function lacks a checked native binding,__anon_inode_getfd
 load_elf_interp,14462,"native-boundary: native inline get_current in load_elf_interp: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,total_mapping_size
+show_vma_header_prefix,14481,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,seq_put_hex_ll
+get_vma_name,14482,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,arch_vma_name
+smaps_rollup_open,14494,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,show_smaps_rollup
+show_smaps_rollup,14496,"native-boundary: native inline arch_atomic_fetch_add in show_smaps_rollup: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,show_vma_header_prefix
+clear_refs_write,14497,"native-boundary: native inline arch_atomic_inc in clear_refs_write: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,mmap_write_unlock.15495
+pagemap_scan_pmd_entry,14505,native-boundary: native inline __preempt_count_dec_and_test in pagemap_scan_pmd_entry: refused frame: inlin,native-boundary: outside original function lacks a checked native binding,make_uffd_wp_pte
+proc_init_kmemcache,14513,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_once.15498
+proc_get_link,14533,native-boundary,native-boundary: outside original function lacks a checked native binding,proc_put_link

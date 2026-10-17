@@ -613,6 +613,7 @@ apply_vma_lock_flags,2,P
 arch_exit_to_user_mode_prepare.842,2,P
 arch_set_user_pkey_access,2,P
 arch_tlbbatch_flush,2,P
+arch_vma_name,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
 async_run_entry_fn,2,P
@@ -1468,7 +1469,6 @@ arch_stack_walk_user,1,P
 arch_task_cache_init,1,P
 arch_uninstall_hw_breakpoint,1,P
 arch_uprobe_ignore,1,P
-arch_vma_name,1,P
 arena_free_irq,1,P
 arena_free_worker,1,P
 arg_join_imprecise,1,P
@@ -2161,6 +2161,7 @@ init_hw_perf_events,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
+init_once.15498,1,P
 init_per_zone_wmark_min,1,P
 init_pipe_fs,1,P
 init_pod_type,1,P
@@ -2322,6 +2323,7 @@ lru_add_drain_per_cpu,1,P
 lruvec_unlock_irq,1,P
 make_alloc_exact,1,P
 make_bad_inode,1,P
+make_uffd_wp_pte,1,P
 map_check_btf,1,P
 map_create,1,P
 map_delete_elem,1,P
@@ -2370,6 +2372,7 @@ mm_drop_all_locks,1,P
 mm_free_global_asid,1,P
 mmap_action_prepare,1,P
 mmap_init,1,P
+mmap_write_unlock.15495,1,P
 mmput_async_fn,1,P
 mnt_init,1,P
 mnt_ns_release,1,P
@@ -2537,6 +2540,7 @@ printk_sprint,1,P
 probe_sched_switch,1,P
 probe_sched_wakeup,1,P
 proc_clear_tty,1,P
+proc_put_link,1,P
 process_fetch_insn_bottom,1,P
 process_srcu,1,P
 prog_array_map_clear_deferred,1,P
@@ -2696,6 +2700,7 @@ send_sigurg_to_task,1,P
 seq_buf_hex_dump,1,P
 seq_buf_path,1,P
 seq_buf_to_user,1,P
+seq_put_hex_ll,1,P
 set_anon_super_fc,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
@@ -2725,8 +2730,10 @@ shmem_next_opt,1,P
 shmem_put_link,1,P
 should_flush_tlb,1,P
 show_mountinfo,1,P
+show_smaps_rollup,1,P
 show_vfsmnt,1,P
 show_vfsstat,1,P
+show_vma_header_prefix,1,P
 shrink_slab,1,P
 shrinker_free_rcu_cb,1,P
 sigaction_compat_abi,1,P
