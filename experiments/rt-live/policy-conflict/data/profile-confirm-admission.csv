@@ -1,0 +1,7 @@
+arm,version,function,slot,load_rc,compiled_id,native_id,target
+compiled-confirm-1,0,__x64_sys_mmap,0,0,17,36697,18446744072098939856
+compiled-confirm-1,1,__x64_sys_mmap,16,0,17,36697,18446744072098940388
+compiled-confirm-2,0,__x64_sys_mmap,0,0,17,36697,18446744072098939864
+compiled-confirm-2,1,__x64_sys_mmap,16,0,17,36697,18446744072098940364
+functional-event,0,__x64_sys_mmap,0,0,17,36697,18446744072098939860
+functional-event,1,__x64_sys_mmap,16,0,17,36697,18446744072098940808

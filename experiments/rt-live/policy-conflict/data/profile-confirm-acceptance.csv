@@ -1,0 +1,9 @@
+property,value,pass_result,source
+two-independent-compiled-boots,2,True,fresh32-block confirmation
+correct-cost-jobs,704,True,fresh32-block confirmation
+overlapping-cost-pairs,352,True,fresh32-block confirmation
+paired-bootstrap-upper-below-parity,6/6,True,fresh32-block confirmation
+compatibility-observations,42/42,True,functional-event;7f911d6a4;unchanged controller/roots/image/work
+exact-compiled-routing-calls,432;wrong-version0,True,functional-event;7f911d6a4;unchanged controller/roots/image/work
+new-linked-names,0,True,already-counted __x64_sys_mmap;two policy versions
+general-PoC5-6-accepted,false,False,larger rollback/shared-state criteria remain open

@@ -1,4 +1,18 @@
-# Per-process database policies: first usefulness profile is negative
+# Per-process database policies for conflicting SQLite workloads
+
+The fresh32-block confirmation passes usefulness experiment2 for the declared
+policy catalogue: eager mapping for the scan client and unchanged mapping for
+the lookup client beats every measured fixed global choice in both independent
+KVM replicas. Median pair completion falls5.58%/6.35% against the best global
+choice; all six paired-bootstrap95% intervals stay below parity. This is one
+memory-policy usefulness case on the real mmap entry,with zero new linked names.
+[Final confirmation](#fresh-32-block-confirmation-passes-the-declared-catalogue),
+[acceptance scope](data/profile-confirm-acceptance.csv).
+
+The earlier profiles and failed ten-block confidence check remain below,with
+all their observations. Their failures are not replaced by the successful fresh
+confirmation. General PoCs5/6 and zero total call overhead remain unestablished.
+
 
 Two verified versions of the real Linux mmap syscall coexist for two SQLite
 clients sharing one immutable database inode and page cache. The new generic
@@ -250,3 +264,97 @@ two independent compiled boots, a fresh32-block separate native baseline, the sa
 binary/database/policies/work counts/cells, and the same20,000 paired-block
 bootstrap criterion. All ten-block results remain a failed pilot; confirmation
 uses only its newly collected samples and retains every observation.
+
+
+## Fresh 32-block confirmation passes the declared catalogue
+
+The confirmation was declared in7f911d6a4 before any new cost observation. It uses
+32 blocks per compiled boot,two independent boots,and a fresh32-block separate
+native baseline. Only the sample count changes from the failed event pilot:
+the controller binary,database,library,policies,work counts,rotation,CPU schedule,
+parent-wall primary metric and20,000 paired-block bootstrap rule remain fixed.
+All704 fresh cost jobs and352 pairs have exact query values/checksums,correct
+CPU/selection,positive overlap and identical database hashes before/after each
+boot. All samples,including stalls,remain in the extract. Pilot samples are
+excluded from this confirmation. [Jobs](data/profile-confirm-applications.csv),
+[pairs](data/profile-confirm-pairs.csv), [process groups](data/profile-confirm-groups.csv),
+[native warm-up](data/profile-confirm-warmup.csv), [event waits](data/profile-confirm-event-overhead.csv).
+
+| Assignment | Confirmation1 | Confirmation2 |
+|---|---:|---:|
+| Original native global |38.999ms|40.562ms|
+| Unchanged compiled global |38.573ms|40.065ms|
+| Eager global |196.471ms|194.972ms|
+| Eager scan / unchanged lookup |36.419ms|37.522ms|
+| Unchanged scan / eager lookup |192.915ms|197.209ms|
+
+Mixed policies reduce pair completion by5.58% and6.35% against the best measured
+global choice,unchanged compiled. The paired-bootstrap95% intervals for the
+mixed/global ratios are[0.93143,0.95833] and[0.92083,0.95177]. Against the original
+native global arms,the improvements are6.62%/7.49%,with intervals
+[0.92013,0.95236] and[0.90960,0.94143]. Both eager-global comparisons also pass.
+Thus all six predeclared comparisons pass in the fresh data.
+[Exact medians](data/profile-confirm-summary.csv), [confidence intervals](data/profile-confirm-contrasts.csv).
+
+The independent native-only boot has median40.970ms;the mixed medians are11.11%
+and8.42% lower numerically. Those cross-boot percentages are secondary readbacks,
+not paired estimates. All boots use the same L1-enabled Linux7.1.8 execution
+image. The separate native-only boot loads no component views and executes the
+original native mmap implementation. This is not a separately built stock-kernel
+comparison. Same-image native arms isolate the assignment comparison from image
+changes. [Actual image hashes/versions](data/profile-confirm-images.csv).
+
+The client preferences are conditional on their co-runner's policy. Holding the
+lookup client unchanged,the scan finishes36.239/37.311ms with eager mapping
+versus38.345/39.856ms unchanged. Holding the scan eager,the lookup finishes
+7.543/7.814ms unchanged versus196.241/194.728ms eager. Its median minor-fault count
+is297/299 unchanged versus102,700 eager;the original scan reads every row and
+the indexed request touches only its selected row. This is a useful conflict for
+the two measured clients,not a claim about all SQLite servers or every adaptive
+global algorithm. The finite global catalogue is original native,unchanged
+compiled and eager compiled;the reverse mixed assignment is a negative control.
+[Client elapsed/fault summaries](data/profile-confirm-app-summary.csv).
+
+The full-size functional evidence is reused from the already pushed
+functional-event boot,not presented as a new boot: same exact controller binary,
+roots,field declarations,image and8/100 requests. Its42 observations,432 exactly
+selected compiled calls,zero wrong-version calls and5 overlapping pairs still
+apply. The four newly loaded compiled graph instances in the confirmation also
+pass admission and retire. Entries labelled functional-event in these extracts
+are the prior two instances. [Compatibility](data/profile-confirm-compatibility.csv),
+[routing](data/profile-confirm-routing.csv), [actual loads](data/profile-confirm-admission.csv),
+[graph retirement](data/profile-confirm-graph-retirement.csv).
+
+| Compatibility obligation | Checked boundary and observation | Remaining limit |
+|---|---|---|
+| Representation | Original signature/layout/fields;only bounded MAP_POPULATE addition;other arguments retained | No layout change or migration |
+| Synchronization/lock order | Pure scalar policy has no memory/locks/atomics/calls;both use original Linux mapping/fault operations | Native Linux synchronization is relied on,not re-proved |
+| Ownership/lifetimes | No added pointers/references;read-only same-inode aliases and live SQLite connections survive switches;graphs retire | No concurrent writer or new stateful allocator |
+| Callbacks | Policy has no calls/addresses/escaping values | Worker/IRQ version selection not covered |
+| In-flight calls | Task self-selection at the native bpf boundary between synchronous mmap calls;existing graph leases | Not an arbitrary whole-kernel drain proof |
+| Migration/rollback | Unchanged representation;invalid selector returns EBADF;live mapping survives selection and restore | Restoring code does not undo population/residency effects |
+
+These are explicit obligations for composition with one existing legal Linux
+mmap flag. The compiler checks the pure bounded interface,and the existing kernel
+verifies every actual program. This does not establish compatibility of two new
+stateful algorithms. It does not accept the larger aliased-effect rollback PoC5
+or shared-state PoC6. No kernel/verifier/JIT/budget/KOperation change is made.
+The existing task-table load/indirect dispatch remains on the call path;no new
+framework hot instruction is added and zero total overhead is not established.
+These are application timings;no new per-call latency distribution is claimed.
+
+The demonstration headline gains one bounded memory-component usefulness case:
+two process groups,two versions of one already-linked function. Linked-name
+gain is0. The current named union is read back with source commit/time in
+[headline scopes](data/profile-confirm-linked-headline.csv);it is not one jointly
+resident cohort,and other lanes' names are not credited to this step. Scheduler
+algorithm conflict and the broader compatibility goals remain open.
+
+Raw:results/rt-policy-conflict-20261017-01/kvm/{native-confirm,compiled-confirm-1,
+compiled-confirm-2}/. [Frozen confirmation replay archives](data/profile-confirm-archives.csv)
+retain exact inputs,compiler IR,controller/source/library/database,plans,recipes,
+and complete outputs. Referenced functional raw remains in profile-event-outputs.zip.
+After7f911d6a4 pushed,144 completed event raw duplicates were removed,688,128
+allocated bytes;both CRC-checked event archives remain hash-identical.
+[Cleanup inventory](data/profile-event-raw-retirement.csv).
+Two reusable RT build roots remain;no whole-image compiler/admission batch ran.
