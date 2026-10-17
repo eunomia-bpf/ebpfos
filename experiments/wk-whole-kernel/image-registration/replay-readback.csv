@@ -1,0 +1,6 @@
+check,actual,passed
+all archived members read back,197,True
+frozen launch helper included,1,True
+verified triple matches raw final artifacts,3,True
+actual entry bytes checked,10,True
+new compiler/KVM calls during readback,0,True

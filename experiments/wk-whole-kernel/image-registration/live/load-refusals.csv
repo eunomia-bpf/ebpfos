@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,perf_sample_event_took,first,-2,/workspaces/repository/results/wk-image-registration-20261017T170822Z/kvm/compiled/perf_sample_event_took-first.verifier.gz,,,,,kfunc btf_id 41301 is not registered as a KOperation,0,1000000
+compiled,perf_sample_event_took,second,-2,/workspaces/repository/results/wk-image-registration-20261017T170822Z/kvm/compiled/perf_sample_event_took-second.verifier.gz,,,,,kfunc btf_id 41301 is not registered as a KOperation,0,1000000
+failure,perf_sample_event_took,first,-2,/workspaces/repository/results/wk-image-registration-20261017T170822Z/kvm/failure/perf_sample_event_took-first.verifier.gz,,,,,kfunc btf_id 41301 is not registered as a KOperation,0,1000000
+failure,perf_sample_event_took,second,-2,/workspaces/repository/results/wk-image-registration-20261017T170822Z/kvm/failure/perf_sample_event_took-second.verifier.gz,,,,,kfunc btf_id 41301 is not registered as a KOperation,0,1000000

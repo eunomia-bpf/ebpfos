@@ -1,0 +1,4 @@
+function,body,verdict,basis,processed
+perf_sample_event_took,perf_sample_event_took,not checked,registration refused before body verification,0
+perf_sched_delayed,perf_sched_delayed,admitted,complete real-body load succeeded,65
+perf_sched_delayed,__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,admitted,explicit verifier safe-body message,

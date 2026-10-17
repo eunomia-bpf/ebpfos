@@ -1,0 +1,2 @@
+function,object_member,fields_member,ir_member
+perf_sched_delayed,build/prepare/13/component/component.o,build/prepare/13/component/fields.tsv,build/prepare/13/component/component-final.bc

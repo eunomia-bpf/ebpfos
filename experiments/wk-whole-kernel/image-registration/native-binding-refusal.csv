@@ -1,0 +1,2 @@
+function,prior_btf_id,btf_id,symbol,prior_processed,processed,prior_cause,cause,newly_admitted,advanced,regressed,comparison
+perf_sample_event_took,41180,41301,bpf_ebpfos_kop_percpu_area_regstore64,0,0,native_binding: existing per-CPU register-store KOperation unavailable in replacement context,native_binding: existing per-CPU register-store KOperation unavailable in replacement context,0,0,0,different composed image; exact source IR unchanged; BTF rebased; same first stop

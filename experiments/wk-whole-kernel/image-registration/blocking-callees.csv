@@ -1,0 +1,2 @@
+callee,functions_blocked,compiled_dependency_missing,status,owner
+bpf_ebpfos_kop_percpu_area_regstore64,1,0,existing operation; context registration unavailable,P/RT

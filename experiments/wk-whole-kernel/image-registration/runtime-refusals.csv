@@ -1,0 +1,2 @@
+function,cause,owner,instruction,processed,stop_subprogram,source_scope
+perf_sample_event_took,native_binding: existing per-CPU register-store KOperation unavailable in replacement context,P/RT,,0,,/workspaces/repository/results/wk-image-registration-20261017T170822Z/runtime/compiled

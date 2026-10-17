@@ -1,0 +1,5 @@
+cause,functions,owner
+native_binding: existing per-CPU register-store KOperation unavailable in replacement context,1,P/RT
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC
