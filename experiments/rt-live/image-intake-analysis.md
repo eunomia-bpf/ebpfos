@@ -2235,3 +2235,5 @@ before KVM;the corrected recipe explicitly uses the preceding2,422 manifest.
 No guest receipt or admission came from that failed setup.
 Prior cleanupf61b3e905 removed344 files/15,806,464 allocated bytes;this batch's
 owned duplicate trees retire after analysis and extracts push.
+
+After `51246a1f4` was pushed, [retirement](image-intake-data/batch-31/retirement.csv) removed 41,036 completed files/257,056,768 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,348 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all three execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-31/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
