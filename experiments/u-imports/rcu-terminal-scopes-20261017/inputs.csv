@@ -1,0 +1,18 @@
+role,path,bytes,sha256
+admission BTF,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+boot,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+native catalog,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+before compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/before-null.so,267088,6ac16740802f39a2deb1e2ce09e9c78aefef673e1492f5f9f2bfb2d876fb7650
+before compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/before-loop-counts.so,1056208,f870fe97c18c126cf1b7d4ce5bb11a727aa073e46c6e1779e77219c990293e90
+before compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/before-global-bounds.so,111240,53d223cf493ab8edbdd2799d5f567000ae39be3050e95ea3c53ec184d80dd642
+before compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/before-percpu-bounds.so,142024,c28f32f65833eb720ae897784190ab34a043173192565ca39a01051f1b0e9432
+after compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/after-null.so,286328,b61b1cada81210044f76e7cffdaf470e2a953972450425b2a6d6b325c4c2f838
+after compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/after-loop-counts.so,1071008,4ea148674e4ed4f7a6a48bb678c4f13b62bb00a32feaaf7faeeca1924d9d7dba
+after compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/after-global-bounds.so,126640,001c9626732fe2031c0f5d23280f9e873dad6727d27095ada3968c01eb1fadee
+after compiler,/workspaces/repository/.build/u-rcu-terminal-20261017/after-percpu-bounds.so,157248,ee272f2dcf81987a1049b023d6d270882e1ff11f647a1fba0361c8d7fc27c9d6
+shared scope producer,/workspaces/repository/.build/u-rcu-terminal-20261017/after-subprograms.so,735136,4933c67990cfb0136063bae95edb0cb2ee2dcc110344f408e6e40e7fd0b7f7fe
+type compiler,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/types.so,2271288,731c409509598148c49126f94c16e0d5ad223dc961ba87ebfc4f1f138cad9e0c
+caller compiler,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/driver,2215144,71c1d72e3098abf2466a6c2a1ef3056c2badab1c777e9f0a3b40ab11b92bf448
+field compiler,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/field-tool,2341664,5aed525ab47db775f07f323a70eb5496eec473b6465b9789974f4cc8069909b4
+loader,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+BPF codegen,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65

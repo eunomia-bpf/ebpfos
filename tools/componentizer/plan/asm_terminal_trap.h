@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "koperation_emitter.h"
+#include "../component_link/compiler_rcu_scopes.h"
 #include "llvm/Object/ObjectFile.h"
 
 namespace asm_lifter {
@@ -39,6 +40,7 @@ inline void retainHardwareEntries(CallInst &call,ArrayRef<StringRef> entries) {
       operation->isAlignStack(),operation->getDialect(),operation->canThrow()));
 }
 inline void emitTerminalTrap(IRBuilder<> &builder,unsigned descriptor) {
+  component_link::closeCompilerRcuBeforeTerminal(builder);
   auto *call=cast<CallInst>(koperation_data::emitKoperation(builder,descriptor,
       descriptor,{},64,true));
   call->addFnAttr(Attribute::NoReturn);

@@ -1,0 +1,13 @@
+id,function,removed_failure_unlocks,rc,diff
+4794,remove_wait_queue,3,0,
+4789,swake_up_all,8,0,
+4795,prepare_to_wait_exclusive,3,0,
+4796,prepare_to_wait_event,13,0,
+4797,prepare_to_wait,6,0,
+4798,prepare_to_swait_exclusive,4,0,
+4799,prepare_to_swait_event,8,0,
+4802,finish_wait,2,0,
+4831,add_wait_queue_priority,3,0,
+4817,finish_swait,2,0,
+4832,add_wait_queue_exclusive,1,0,
+4833,add_wait_queue,3,0,

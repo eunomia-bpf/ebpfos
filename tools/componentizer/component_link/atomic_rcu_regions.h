@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image.h"
 #include "../native_set/call_witness.h"
+#include "compiler_rcu_scopes.h"
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -153,11 +154,15 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
       debug.finalize();return f;
     };
     auto *lock=declaration("bpf_rcu_read_lock"),*unlock=declaration("bpf_rcu_read_unlock");
+    DenseMap<Value *,MDNode *> scopes;
+    for(auto *object:needed)scopes[object]=MDNode::getDistinct(module.getContext(),{});
     for(auto [start,object]:starts)if(needed.contains(object)) {
-      IRBuilder<> builder(start->getNextNode());builder.SetCurrentDebugLocation(start->getDebugLoc());builder.CreateCall(lock);++count;
+      IRBuilder<> builder(start->getNextNode());builder.SetCurrentDebugLocation(start->getDebugLoc());
+      markCompilerRcu(*builder.CreateCall(lock),scopes[object],true);++count;
     }
     for(auto [end,object]:ends)if(needed.contains(object)) {
-      IRBuilder<> builder(end);builder.SetCurrentDebugLocation(end->getDebugLoc());builder.CreateCall(unlock);
+      IRBuilder<> builder(end);builder.SetCurrentDebugLocation(end->getDebugLoc());
+      markCompilerRcu(*builder.CreateCall(unlock),scopes[object],false);
     }
     function.addFnAttr("ebpfos.atomic.rcu.regions");affected.insert(&function);
   }

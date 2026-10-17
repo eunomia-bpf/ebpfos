@@ -237,6 +237,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       if(stockExit) {
         // -EFAULT is an error, not a substitute value for the failed load.
         // Stock bpf_throw exits the entire program and checks live resources.
+        component_link::closeCompilerRcuBeforeTerminal(failure);
         failure.CreateCall(stockExit,{failure.getInt64(uint64_t(int64_t(-14)))});
         // BPF still requires a structural exit after a final kfunc call.
         // The verifier knows bpf_throw exits the complete program, so this

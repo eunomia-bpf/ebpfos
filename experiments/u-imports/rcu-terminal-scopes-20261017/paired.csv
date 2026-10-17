@@ -1,0 +1,13 @@
+id,function,before_rc,after_rc,advanced,admitted,lost,authority_unchanged,before_cause,after_cause,before_stop,after_stop
+4789,swake_up_all,-22,-13,1,0,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,pointer store: stored value is not a BTF pointer,21: (b7) r0 = 6,27: (7b) *(u64 *)(r3 +8) = r5
+4794,remove_wait_queue,-22,-13,1,0,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,pointer store: stored value is not a BTF pointer,15: (b7) r0 = 6,29: (7b) *(u64 *)(r7 +32) = r1
+4795,prepare_to_wait_exclusive,-22,0,1,1,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,accepted,38: (b7) r0 = 6,
+4796,prepare_to_wait_event,-22,-22,1,0,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,same insn cannot be used with different pointers,38: (b7) r0 = 6,118: (7b) *(u64 *)(r1 +0) = r2
+4797,prepare_to_wait,-22,-22,1,0,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,same insn cannot be used with different pointers,38: (b7) r0 = 6,63: (7b) *(u64 *)(r1 +8) = r2
+4798,prepare_to_swait_exclusive,-22,0,1,1,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,accepted,22: (b7) r0 = 6,
+4799,prepare_to_swait_event,-22,0,1,1,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,accepted,38: (b7) r0 = 6,
+4802,finish_wait,-22,0,1,1,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,accepted,40: (b7) r0 = 6,
+4817,finish_swait,-22,0,1,1,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,accepted,41: (b7) r0 = 6,
+4831,add_wait_queue_priority,-22,-22,1,0,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,same insn cannot be used with different pointers,27: (b7) r0 = 6,63: (7b) *(u64 *)(r6 +0) = r1
+4832,add_wait_queue_exclusive,-22,0,1,1,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,accepted,28: (b7) r0 = 6,
+4833,add_wait_queue,-22,-22,1,0,0,True,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,same insn cannot be used with different pointers,27: (b7) r0 = 6,63: (7b) *(u64 *)(r6 +0) = r1

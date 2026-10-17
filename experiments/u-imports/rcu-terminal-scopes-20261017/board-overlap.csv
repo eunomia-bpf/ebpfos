@@ -1,0 +1,7 @@
+function,already_linked,new_named_link
+add_wait_queue_exclusive,True,0
+finish_swait,True,0
+finish_wait,True,0
+prepare_to_swait_event,True,0
+prepare_to_swait_exclusive,True,0
+prepare_to_wait_exclusive,True,0

@@ -1,0 +1,4 @@
+id,function,admitted_both,elf_identical,authority_identical
+4413,nr_running,True,True,True
+4581,init_rt_rq,True,True,True
+4623,init_sched_rt_class,True,True,True

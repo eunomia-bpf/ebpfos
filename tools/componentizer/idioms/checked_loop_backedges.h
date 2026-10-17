@@ -107,12 +107,12 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       if(planned.empty())continue;
       IRBuilder<> builder(module.getContext());
       std::map<std::vector<unsigned>,BasicBlock *> failures;
+      SmallVector<std::pair<BasicBlock *,BasicBlock *>,8> cleanup;
       for(auto [latch,header]:planned) {
         auto &failed=failures[iterators.cleanupKey(latch)];
         if(!failed) {
           failed=BasicBlock::Create(module.getContext(),"loop.exhausted",&function);
-          builder.SetInsertPoint(failed);iterators.emitCleanup(builder,latch);
-          asm_lifter::emitTerminalTrap(builder,abort);builder.CreateUnreachable();
+          cleanup.push_back({failed,latch});
         }
         auto *gate=SplitEdge(latch,header);
         if(!gate)report_fatal_error("cannot split checked loop backedge");
@@ -126,6 +126,12 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
         auto *operation=InlineAsm::get(type,assembly,"!i",true);
         builder.CreateCallBr(type,operation,normal,{failed});old->eraseFromParent();
         ++checked;
+      }
+      // Build every incoming escape edge first. Cleanup must see the actual
+      // source scope at the failure, including all shared predecessors.
+      for(auto [failed,latch]:cleanup) {
+        builder.SetInsertPoint(failed);iterators.emitCleanup(builder,latch);
+        asm_lifter::emitTerminalTrap(builder,abort);builder.CreateUnreachable();
       }
       for(auto attribute:{Attribute::Memory,Attribute::NoSync,Attribute::NoFree,
                           Attribute::WillReturn,Attribute::MustProgress})

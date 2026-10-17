@@ -91,9 +91,6 @@ struct CheckedPerCpuArrays:PassInfoMixin<CheckedPerCpuArrays> {
    auto *before=call->getParent();auto *after=before->splitBasicBlock(call,"percpu.array.join");
    before->getTerminator()->eraseFromParent();
    auto *failure=BasicBlock::Create(module.getContext(),"percpu.array.outside",function,after);
-   IRBuilder<> error(failure);error.SetCurrentDebugLocation(call->getDebugLoc());
-   if(integer)error.CreateRet(ConstantInt::get(result,uint64_t(int64_t(-34))));
-   else {asm_lifter::emitTerminalTrap(error,trap);error.CreateUnreachable();}
    IRBuilder<> branch(before);branch.SetCurrentDebugLocation(call->getDebugLoc());
    auto *dispatch=branch.CreateSwitch(site.index,failure,site.count);
    auto *value=call->getType()->isVoidTy()?nullptr:
@@ -123,6 +120,11 @@ struct CheckedPerCpuArrays:PassInfoMixin<CheckedPerCpuArrays> {
     generated->eraseFromParent();generatedCall->eraseFromParent();body.Insert(copy);
     if(value)value->addIncoming(copy,arm);body.CreateBr(after);
    }
+   // Compute failure cleanup after both the default edge and normal arms
+   // exist, including any source loop paths through the continuation.
+   IRBuilder<> error(failure);error.SetCurrentDebugLocation(call->getDebugLoc());
+   if(integer)error.CreateRet(ConstantInt::get(result,uint64_t(int64_t(-34))));
+   else {asm_lifter::emitTerminalTrap(error,trap);error.CreateUnreachable();}
    if(value)call->replaceAllUsesWith(value);call->eraseFromParent();site.gep->eraseFromParent();
    records.push_back(json::Object{{"function",function->getName()},{"array_elements",int64_t(site.count)},
       {"bytes",int64_t(site.bytes)},{"payload",int64_t(site.payload)},
